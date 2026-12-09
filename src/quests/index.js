@@ -484,6 +484,8 @@ export class QuestSystem {
     const inTown = G.world.id === 'town';
     const list = [...this.active(), ...this.available().filter((q) => q.kind === 'main' || inTown)];
     for (const q of list) {
+      // Katalog-Entwürfe (Akt II+) haben noch keine Spielinhalte: kein Marker auf ihren Gebern (Maren blieb sonst markiert)
+      if (!QUEST_BY_ID[q.id]) continue;
       const st = this.state(q.id);
       let obj = st === 'active' ? this.objective(q.id) : null;
       let marker = obj ? (obj.marker || (obj.target ? { area: obj.area, target: obj.target } : null)) : { area: 'town', target: q.giver };
@@ -518,8 +520,57 @@ export class QuestSystem {
       this._reachT = 0.25;
       this._checkReach();
       this._scanFlags();
+      this._syncFacts();
     }
     this.markers.update(dt, realDt);
+  }
+
+  /**
+   * Gespeicherte Weltfakten auf aktive Quests nachtragen: Glutstein, Saatgut, Alpha-Wolf, Schädel, Gerettete,
+   * geläuterte Haine und beruhigte Weidetiere zählten bisher nur im Moment der Tat. Wer das vor der Annahme erledigt
+   * hatte (oder bevor eine Quest aktiv wurde), blieb für immer an diesem Schritt hängen.
+   */
+  _syncFacts() {
+    const d = this.data, c = G.character, f = this.flags;
+    if (!d || !c || !f) return;
+    const FACTS = [
+      ['pureCinderCollected', { type: 'collect', target: 'pureCinder', area: 'greyfields' }],
+      ['ancientSeedsCollected', { type: 'collect', target: 'ancientSeeds', area: 'greyfields' }],
+      ['alphaAshWolfSlain', { type: 'kill', target: 'alphaAshWolf', area: 'greyfields' }],
+      ['alphaWolfSkullCollected', { type: 'collect', target: 'alphaWolfSkull', area: 'greyfields' }],
+      ['wrenRescued', { type: 'interact', target: 'wren', area: 'greyfields' }],
+      ['voranRescued', { type: 'interact', target: 'voran', area: 'greyfields' }],
+      ['lyraRescued', { type: 'interact', target: 'lyra', area: 'greyfields' }],
+      ['theronRescued', { type: 'interact', target: 'theron', area: 'greyfields' }],
+    ];
+    for (const [flag, evt] of FACTS) {
+      if (!f[flag]) continue;
+      const ids = [];
+      for (const q of QUESTS) {
+        const r = d[q.id];
+        if (!r || r.state !== 'active') continue;
+        for (let i = r.step; i < q.objectives.length; i++) {
+          const o = q.objectives[i];
+          if (i > r.step && o.type === 'talk') break;
+          if (this._matches(o, evt)) { ids.push(q.id); break; }
+        }
+      }
+      if (ids.length) this.notify({ ...evt, only: ids });
+    }
+    // Zähl-Ziele aus dem Spielstand: geläuterte Haine, beruhigte Weidetiere
+    const counted = [
+      ['purifyTwelveGroves', 'purifyAll', Array.isArray(c.healedGroves) ? c.healedGroves.length : 0],
+      ['lostLivestock', 'findCattle', [0, 1, 2].filter((i) => f[`lostCattleRescued_${i}`]).length],
+    ];
+    for (const [qid, oid, n] of counted) {
+      const q = QUEST_BY_ID[qid], r = d[qid];
+      if (!q || !r || r.state !== 'active' || !n) continue;
+      const o = q.objectives[r.step];
+      if (!o || o.id !== oid || n <= r.count) continue;
+      r.count = Math.min(o.count || 1, n);
+      if (r.count >= (o.count || 1)) this._advance(q, r.step + 1);
+      else G.events.emit('quest:updated', { questId: qid, step: r.step, count: r.count });
+    }
   }
 
   /** Boss flags set by other systems / debug directly in character.flags still drive the quests (idempotent). */

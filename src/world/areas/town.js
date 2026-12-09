@@ -221,6 +221,11 @@ export default {
       { id: 'boran', x: -22.5, z: -17.5, rot: -2.35, mode: 'work' },
       { id: 'darin', x: -25.2, z: -3.5, rot: 0, mode: 'work' },
       { id: 'elise', x: 21.5, z: -2.5, rot: -PI / 2, mode: 'work' },
+      // Questgeber der Nebenquests (Hunger-Rudel, Herbsternte, verlorenes Vieh): fehlten bisher im Dorf,
+      // ihre Quests ließen sich deshalb nie abgeben. Tagesablauf: villagerAI (torin / gerwin / martha).
+      { id: 'torin', x: -3.4, z: -38.8, rot: PI / 2 - 0.4, mode: 'work' },
+      { id: 'gerwin', x: -23.5, z: 26.5, rot: 0.3, mode: 'work' },
+      { id: 'martha', x: 22.0, z: 22.0, rot: PI, mode: 'work' },
     ];
     if (wrenHome) npcSpots.push({ id: 'wren', x: -0.8, z: 8.2, rot: PI * 0.9, mode: 'idle', talkEvery: 8 });
     if (voranHome) npcSpots.push({ id: 'voran', x: -26.0, z: -17.0, rot: 0.8, mode: 'work' });

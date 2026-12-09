@@ -153,6 +153,8 @@ export class Input {
     if (isEditable(e.target)) return;
     if (BLOCK_DEFAULT.has(e.code) || (e.code === 'F5' && G.state === 'playing')) e.preventDefault();
     if (e.repeat) return;
+    // ein Tastendruck ist eine Nutzergeste: die Maus gleich wieder einfangen (nicht erst beim nächsten Klick)
+    if (e.code !== 'Escape' && !this.locked && !this.lockUnavailable && G.cam?.wantsPointerLock) this.lockPointer();
     if (!this.keys.has(e.code)) this.pressedCodes.add(e.code);
     this.keys.add(e.code);
   }
@@ -275,7 +277,9 @@ export class Input {
     const cross = this._crosshair();
     const on = this.aiming;
     cross.style.display = on ? 'block' : 'none';
-    this.canvas.style.cursor = this.aimMode && !this.locked ? 'none' : '';
+    // nicht eingefangen: Zeiger sichtbar lassen. Unsichtbar wirkte es eingefangen, die Kamera drehte aber nur, bis
+    // der echte Zeiger den Bildschirmrand erreichte ("hängt", "nur minimal drehen")
+    this.canvas.style.cursor = '';
     if (!on) return;
     const r = this.canvas.getBoundingClientRect();
     this.mouse.ndc.set(AIM_NDC.x, AIM_NDC.y);

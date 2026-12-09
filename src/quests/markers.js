@@ -254,7 +254,7 @@ export class QuestMarkers {
       for (const t of list) {
         const key = `${Math.round(t.x)}:${Math.round(t.z)}`;
         if (seen.has(key)) { const o = seen.get(key); if (t.focus) { o.kind = 'quest'; o.focus = true; o.color = '#ffb347'; } if (t.glyph === '?' || (t.glyph && !o.glyph)) o.glyph = t.glyph; continue; }
-        const m = { id: `quest:${t.questId}`, questId: t.questId, x: t.x, z: t.z, kind: t.focus ? 'quest' : 'objective', label: t.label, glyph: t.glyph || null, focus: !!t.focus };
+        const m = { id: `quest:${t.questId}`, questId: t.questId, x: t.x, z: t.z, kind: t.focus ? 'quest' : 'objective', label: t.label, glyph: t.glyph || null, focus: !!t.focus, route: !!t.route };
         if (t.focus) m.color = '#ffb347';
         seen.set(key, m);
         marks.push(m);

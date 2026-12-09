@@ -342,7 +342,8 @@ export function drawQuestMarker(ctx, mk, x, y, s = 1) {
   ctx.fillStyle = col;
   ctx.beginPath(); ctx.arc(x, y, (9 + pulse * 4) * s, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
-  drawMarker(ctx, 'quest', x, y, s * (mk.focus ? 1.15 : 1), col, mk.glyph || null);
+  // Weg in ein anderes Gebiet: Tor-Symbol in Questfarbe statt „!“ (dort selbst ist nichts zu erledigen)
+  drawMarker(ctx, mk.route ? 'entrance' : 'quest', x, y, s * (mk.focus ? 1.15 : 1), col, mk.glyph || null);
 }
 
 /** Pfeil am Kartenrand zu einem Questziel außerhalb des Ausschnitts. */

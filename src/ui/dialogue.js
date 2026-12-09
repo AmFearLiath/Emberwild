@@ -107,9 +107,18 @@ export class DialoguePanel {
     // dialogue:open) — the lines of the new state follow the greeting (e.g. Oda's introduction, then her briefing)
     this._loadLines();
     const before = this.lines.slice();
+    // Quests, die bei diesem Gespräch abgegeben werden: dann nicht erst die alte Aufgabe wiederholen, sondern gleich
+    // mit dem Abschlusstext beginnen und danach die Zeilen des neuen Stands zeigen
+    let turning = [];
+    try { turning = (G.quests?.forNpc?.(npcId)?.ready || []).slice(); } catch (e) { turning = []; }
     G.events.emit('dialogue:open', { id: npcId });
     this._loadLines();
-    if (this.lines.join('|') !== before.join('|')) { this.lines = before.concat(this.lines.filter((l) => !before.includes(l))); this._show(0); }
+    const finished = turning.filter((q) => questState(q.id) === 'done');
+    if (finished.length) {
+      const ct = finished.map((q) => G.t?.(`quests.${q.id}.completeText`) || q.completeText).filter(Boolean);
+      this.lines = [...ct, ...this.lines.filter((l) => !ct.includes(l))];
+      this._show(0);
+    } else if (this.lines.join('|') !== before.join('|')) { this.lines = before.concat(this.lines.filter((l) => !before.includes(l))); this._show(0); }
     G.ui.open('dialogue');
     document.getElementById('ui')?.classList.add('dialogue-open');
     // lean the camera in a little while talking (restored on close unless the player zoomed meanwhile)
