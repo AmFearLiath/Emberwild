@@ -3,7 +3,7 @@
 // class starter gear as real items, debug hooks (give, fillInventory, openStash …), the F2 'Inventory' section and the UI.
 // One call from main.js: installInventory(loop) — after installDebug so `G.debug.give` is ours.
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { Inventory } from './inventory.js';
 import { Equipment, EQUIP_SLOTS } from './equipment.js';
 import { Stash } from './stash.js';

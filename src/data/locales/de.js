@@ -126,9 +126,13 @@ export default {
       "loot_filter": "Beutefilter",
       "loot_filter_desc": "Gewöhnliche Gegenstände am Boden ausblenden (im Spiel mit Z)",
       "camera_view": "Kameraansicht",
-      "camera_view_desc": "Isometrisch oder Third-Person (im Spiel mit V). Third-Person nutzt immer WASD; mittlere Maustaste dreht die Kamera",
+      "camera_view_desc": "Isometrisch oder Third-Person (im Spiel mit F5). Third-Person nutzt immer WASD; mittlere Maustaste dreht die Kamera",
       "camera_iso": "Isometrisch",
-      "camera_third": "Third-Person"
+      "camera_third": "Third-Person",
+      "tp_mouse_look": "Kamera folgt der Maus (Third-Person)",
+      "tp_mouse_look_desc": "Die Maus wird eingefangen und dreht die Kamera; Zielmarke in der Bildmitte. Alt oder Esc gibt den Zeiger frei",
+      "mouse_sensitivity": "Mausempfindlichkeit",
+      "mouse_sensitivity_desc": "Wie schnell die Kamera der Maus folgt"
     },
     "controls": {
       "hint": "Klicke auf eine Belegung und drücke die gewünschte Taste oder Maustaste. Esc bricht ab. Wird eine bereits belegte Taste gewählt, tauschen die Aktionen.",

@@ -9,7 +9,7 @@
 // comet, wall and strike carries a LightPool light or a light flash.
 // Tunables live in HEX below (feel.js belongs to the Ironclad/combat owner); legendary params: LEGENDARY_MODS.
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { defineSkill, SKILL_DEFS } from './skillSystem.js';
 import { LEGENDARY_MODS } from '../data/items/legendaries.js';
 import { HexFx } from './hexFx.js';

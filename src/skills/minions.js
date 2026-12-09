@@ -17,7 +17,7 @@
 // across area changes (snapshot on area:exit → re-raised beside the hero on area:enter) and across sessions (permanent
 // ones are saved on the character as `minions`). Events: 'minion:raised' {minion, kind} (+ the manager's 'minion:died').
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { MONSTER_TYPES } from '../entities/monsters/types.js';
 import { MONSTERS as FEEL_MON } from '../game/feel.js';
 

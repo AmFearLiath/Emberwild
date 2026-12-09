@@ -44,7 +44,7 @@ export const DEFAULT_SERVER_CONFIG = {
 
   // 4. Engine & Graphics Performance
   engine: {
-    engineType: 'ember', // 'ember' (Clean-Room v2) | 'legacy' (Classic Engine)
+    engineType: 'emberwild', // es gibt nur noch eine Engine (E1)
     physicsSubsteps: 2, // 1 | 2 | 4
     shadowResolution: '2048', // 'off' | '1024' | '2048' | '4096'
     lodDistanceMeters: 160,
@@ -127,9 +127,6 @@ export class AdminServerConfigModule {
     try {
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('emberwild_server_config', JSON.stringify(this.config));
-        if (this.config.engine.engineType !== (G.activeEngineType || 'ember')) {
-          localStorage.setItem('ew_engine_override', this.config.engine.engineType);
-        }
       }
     } catch (e) {
       console.warn('[ServerConfig] Failed to save config to localStorage', e);
@@ -617,7 +614,7 @@ export class AdminServerConfigModule {
     card.innerHTML = `
       <div class="ew-admin-card-header">
         <div class="card-title">🚀 Game-Engine, Grafik & Physik-Kernel</div>
-        <div class="card-badge highlight-blue">EmberEngine v2.0</div>
+        <div class="card-badge highlight-blue">Emberwild Engine v3.0</div>
       </div>
       <div class="ew-admin-card-body">
         <div class="config-grid">
@@ -627,10 +624,9 @@ export class AdminServerConfigModule {
               <span>Aktive Game-Engine Weiche</span>
             </div>
             <select class="ew-admin-select" id="cfg-engine-type">
-              <option value="ember" ${en.engineType === 'ember' ? 'selected' : ''}>Ember Engine (v2.0 High-Performance Clean-Room)</option>
-              <option value="legacy" ${en.engineType === 'legacy' ? 'selected' : ''}>Klassische Engine (Fallback)</option>
+              <option value="emberwild" selected>Emberwild Engine v3.0</option>
             </select>
-            <div class="config-field-hint">Clean-Room Engine eliminiert Altlasten und maximiert FPS.</div>
+            <div class="config-field-hint">Seit E1 gibt es nur eine Engine; die Auswahl dient nur der Anzeige.</div>
           </div>
 
           <!-- Physics Substeps -->

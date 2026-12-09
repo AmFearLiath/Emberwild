@@ -126,9 +126,13 @@ export default {
       "loot_filter": "Loot filter",
       "loot_filter_desc": "Hide common items on the ground (toggle in game with Z)",
       "camera_view": "Camera view",
-      "camera_view_desc": "Isometric or third person (toggle in game with V). Third person always uses WASD; middle mouse rotates the camera",
+      "camera_view_desc": "Isometric or third person (toggle in game with F5). Third person always uses WASD; middle mouse rotates the camera",
       "camera_iso": "Isometric",
-      "camera_third": "Third person"
+      "camera_third": "Third person",
+      "tp_mouse_look": "Camera follows the mouse (third person)",
+      "tp_mouse_look_desc": "The mouse is captured and turns the camera; aim marker near the centre. Alt or Esc releases the pointer",
+      "mouse_sensitivity": "Mouse sensitivity",
+      "mouse_sensitivity_desc": "How fast the camera follows the mouse"
     },
     "controls": {
       "hint": "Click a binding, then press a key — or click the glowing box with the mouse button you want. Esc or a click elsewhere cancels. Taking a key another action uses swaps the two.",

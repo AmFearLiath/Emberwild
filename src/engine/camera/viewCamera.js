@@ -1,8 +1,10 @@
 // Emberwild ViewCamera – eigene Implementierung (Engine-Paket E2, ersetzt render/camera.js aus ASHFALL).
 //
-// Ansichten (G.cam.view, Einstellung 'cameraView', Taste 'cycleView' = V):
+// Ansichten (G.cam.view, Einstellung 'cameraView', Taste 'cycleView' = F5):
 //   iso    – schräg von oben (52°), drehbar mit gedrückter mittlerer Maustaste oder den Pfeiltasten
-//   third  – Third-Person hinter dem Helden, Maus-Orbit (mittlere Maustaste), Bewegung immer per Tastatur
+//   third  – Third-Person hinter dem Helden; die Kamera folgt der Maus (eingefangener Zeiger, Zielmarke), Alt oder
+//            ein offenes Fenster geben den Zeiger frei. Ohne Pointer Lock dreht der Zeiger am Bildrand die Kamera.
+//            Bewegung immer per Tastatur.
 // Wechsel werden weich überblendet (Abstand, Neigung, Sichtfeld). Der Baumodus erzwingt die Isometrie.
 //
 // Weitere Betriebsarten (G.cam.mode): follow | cinematic | free (Fotomodus) | manual (Menüs).
@@ -247,6 +249,7 @@ export class ViewCamera {
     const third = this.activeView === 'third';
     const prof = PROFILES[this.activeView];
 
+    this._syncPointerLock(inp);
     if (this.mode === 'follow' && playing) this._handleControls(dt, inp, third, prof);
     this._lastMouse = inp ? { x: inp.mouse.x, y: inp.mouse.y } : null;
 
@@ -277,14 +280,45 @@ export class ViewCamera {
     this.camera.updateMatrixWorld();
   }
 
+  /** Soll die Maus gerade eingefangen sein? (Third-Person-Maussteuerung, freies Spiel, kein Fenster offen) */
+  get wantsPointerLock() {
+    if (this.activeView !== 'third' || this.mode !== 'follow' || G.state !== 'playing') return false;
+    if (G.settings?.get?.('tpMouseLook') === false || G.buildMode?.active) return false;
+    if ((G.ui?.stack?.length || 0) > 0 || G.ui?.photo?.active) return false;
+    return !G.input?.alt;   // Alt gedrückt: Zeiger frei, um Beute-Schilder oder die Leiste anzuklicken
+  }
+
+  _syncPointerLock(inp) {
+    if (!inp || !inp.lockPointer) return;
+    const want = this.wantsPointerLock;
+    if (want && !inp.locked && navigator.userActivation?.isActive) inp.lockPointer();
+    else if (!want && inp.locked) inp.unlockPointer();
+  }
+
   _handleControls(dt, inp, third, prof) {
     if (!inp) return;
     if (!G.buildMode?.active && inp.pressed('cycleView')) { inp.consume('cycleView'); this.cycleView(); }
+    const building = !!G.buildMode?.active;
+
+    // Third-Person mit eingefangener Maus: die Kamera folgt der Mausbewegung
+    if (third && inp.locked) {
+      const sens = 0.0026 * (G.settings?.get?.('mouseSensitivity') ?? 1);
+      this.yaw = wrapAngle(this.yaw - inp.lookDX * sens);
+      this.tpPitch = THREE.MathUtils.clamp(this.tpPitch + inp.lookDY * sens * 0.8, prof.pitchMin, prof.pitchMax);
+    }
+
+    // Ohne Pointer Lock (z. B. eingebettete Browser): Zeiger nahe am linken/rechten Rand dreht die Kamera
+    if (third && !inp.locked && inp.lockUnavailable && this.wantsPointerLock && inp.mouse.inside && !inp.mouse.overUI) {
+      const edge = Math.abs(inp.mouse.ndc.x) - 0.55;
+      if (edge > 0) {
+        const speed = 2.6 * Math.min(1, edge / 0.4) ** 1.5 * (G.settings?.get?.('mouseSensitivity') ?? 1);
+        this.yaw = wrapAngle(this.yaw - Math.sign(inp.mouse.ndc.x) * speed * dt);
+      }
+    }
 
     // Drehen: mittlere Maustaste ziehen (beide Ansichten), Pfeiltasten – nicht im Baumodus (eigene Steuerung)
     const last = this._lastMouse;
-    const building = !!G.buildMode?.active;
-    if (last && !building && inp.down('camRotate')) {
+    if (last && !building && !inp.locked && inp.down('camRotate')) {
       const dx = inp.mouse.x - last.x, dy = inp.mouse.y - last.y;
       this.yaw = wrapAngle(this.yaw - dx * 0.0065);
       if (third) this.tpPitch = THREE.MathUtils.clamp(this.tpPitch + dy * 0.0045, prof.pitchMin, prof.pitchMax);

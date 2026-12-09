@@ -12,7 +12,7 @@
 // The allocation lives in the save character (`character.talents` = {nodeId: rank}); debug bonus points in
 // `character.talentBonus`. installTalents(loop) creates G.talents, the talent panel (N) + HUD badge, debug hooks and F2.
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import {
   talentTree, TALENT_BY_ID, pointsSpent, branchPoints, canLearn, canUnlearn, talentEffects, talentEffectText, nodeGate,
   respecCost, TALENT_MOD_SKILL, ROW_REQ,

@@ -1,7 +1,7 @@
 // Modes (Brief #110 demo mode F3, #112 companion bot B): both are driven by the shared bot brain (brain.js).
 //   installModes(loop) → G.demo, G.companion; debug hooks demo(on), demoStats(), companion(on), companionInfo()
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { DemoMode } from './demo.js';
 import { Companion } from './companion.js';
 

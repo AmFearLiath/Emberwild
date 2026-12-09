@@ -7,7 +7,7 @@
 // Essence: kills near the hero +4 (combat), every hero hit +0.5 (combat), every Bone Shards hit +GRAVE.boneShards.essence.
 // Tunables: GRAVE below; legendary params: LEGENDARY_MODS (src/data/items/legendaries.js).
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { defineSkill } from './skillSystem.js';
 import { LEGENDARY_MODS } from '../data/items/legendaries.js';
 import { GraveFx, SIGIL } from './graveFx.js';

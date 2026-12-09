@@ -221,7 +221,7 @@ export class SettingsPanel {
         ),
         this.row(
           G.t?.('settings.gameplay.camera_view') || 'Camera view',
-          G.t?.('settings.gameplay.camera_view_desc') || 'Isometric or third person (V)',
+          G.t?.('settings.gameplay.camera_view_desc') || 'Isometric or third person (F5)',
           segmented(
             [
               { value: 'iso', label: G.t?.('settings.gameplay.camera_iso') || 'Isometric' },
@@ -230,6 +230,16 @@ export class SettingsPanel {
             () => G.cam?.view || S.get('cameraView') || 'iso',
             (v) => { if (G.cam) G.cam.setView(v, { announce: false }); else S.set('cameraView', v); }
           )
+        ),
+        this.row(
+          G.t?.('settings.gameplay.tp_mouse_look') || 'Camera follows the mouse (third person)',
+          G.t?.('settings.gameplay.tp_mouse_look_desc') || 'Captures the mouse; Alt or Esc releases it',
+          toggle('', () => S.get('tpMouseLook') !== false, (v) => S.set('tpMouseLook', v))
+        ),
+        this.row(
+          G.t?.('settings.gameplay.mouse_sensitivity') || 'Mouse sensitivity',
+          G.t?.('settings.gameplay.mouse_sensitivity_desc') || 'How fast the camera follows the mouse',
+          this.slider(() => S.get('mouseSensitivity') ?? 1, (v) => S.set('mouseSensitivity', v), { min: 0.3, max: 2.5, step: 0.05, id: 'set-mousesens' })
         ),
         this.row(
           G.t?.('settings.gameplay.damage_numbers') || 'Damage numbers',

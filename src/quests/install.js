@@ -1,7 +1,7 @@
 // Progression install (pass 5 "progression"): G.difficulty, G.quests (+ Grey Fields quest objects and markers), the
 // quest log (J), the HUD quest tracker, the difficulty selector and the ending sequence. One call from main.js.
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { installDifficulty } from '../game/difficulty.js';
 import { installQuests } from './index.js';
 import { DifficultyPanel } from '../ui/difficulty.js';

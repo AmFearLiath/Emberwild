@@ -5,7 +5,7 @@
 // wrap that lets hero attacks break props, debug hooks (G.debug.worldsys) and the F2 "World" section.
 // API reference: docs/contracts/pass5.md "worldsys — as built".
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { loadKit, preloadKits, PROPS_GLB, TOWN_GLB, FIELDS_GLB, pushOutHero, root, state } from './common.js';
 import { Interact } from './interact.js?v=63';
 import { Destructibles } from './destructibles.js';

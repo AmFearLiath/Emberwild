@@ -12,7 +12,7 @@
 //   G.quests.flag(k) / setFlag(k, v) · tracked (quest id) · track(id) · targets() (marker list)
 // Events: quest:accepted {questId} · quest:updated {questId} · quest:completed {questId} · flag:changed {key, value}
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { QUESTS, QUEST_BY_ID, QUEST_ITEMS } from '../data/text/quests.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
 import { NPCS } from '../data/text/dialogue.js';

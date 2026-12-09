@@ -86,9 +86,12 @@ export class LightPool {
       if (i < this.shadowSlots) {
         l.castShadow = true;
         l.shadow.mapSize.set(preset.pointShadowSize, preset.pointShadowSize);
-        l.shadow.bias = -0.002;
-        l.shadow.normalBias = 0.05;
-        l.shadow.radius = 2;
+        // Würfel-Schatten: an den Kanten der sechs Würfelseiten tastete der weiche PCF-Filter (radius 2) in die
+        // Nachbarseite und zeichnete gestrichelte dunkle Linien als Quadrat (Seitenlänge = 2 × Lichthöhe) um die
+        // Lichtquelle – beim Heldenlicht (4 m) ein ~8 m großes Quadrat um den Helden. Engerer Filter + mehr Bias.
+        l.shadow.bias = -0.005;
+        l.shadow.normalBias = 0.08;
+        l.shadow.radius = 1;
         l.shadow.camera.near = 0.2;
         hookShadowPass(l.shadow, 'point');
       }

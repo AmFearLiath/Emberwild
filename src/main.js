@@ -13,13 +13,13 @@ import { Quality } from './core/quality.js';
 import { SaveSystem } from './core/save.js';
 import { AssetLibrary } from './core/assets.js';
 import { Input } from './engine/input/inputSystem.js';
-import { Loop, ORDER } from './core/loop.js';
+import { GameLoop, ORDER } from './engine/core/gameLoop.js';
 import { SpatialHash } from './core/spatial.js';
 import { createAudioStub } from './core/stubs.js';
 import audio, { attachAudioHooks } from './audio/index.js';
 import { itemsApi } from './items/index.js';
-import { Engine } from './render/engine.js';
-import { EmberKernel, DayNightCycle } from './engine/index.js';
+import { RenderContext } from './engine/core/renderContext.js';
+import { DayNightCycle } from './engine/index.js';
 import { ViewCamera } from './engine/camera/viewCamera.js';
 import { LightPool } from './render/lights.js';
 import { PostFX } from './render/post.js';
@@ -123,20 +123,13 @@ async function boot() {
     }
   } catch (e) {}
 
-  // Determine active engine: Query param > localStorage override > config.json > 'legacy'
-  const engineOverride = params.get('engine') || (typeof localStorage !== 'undefined' ? localStorage.getItem('ew_engine_override') : null);
-  const activeEngineType = engineOverride || G.config.engine || 'legacy';
-  G.activeEngineType = activeEngineType;
+  // Eine Engine (E1): alte Umschalter aus früheren Versionen entfernen
+  try { localStorage.removeItem('ew_engine_override'); } catch { /* kein localStorage */ }
+  G.activeEngineType = 'emberwild';
 
   // ---------------------------------------------------------------- render
   const canvas = document.getElementById('game');
-  if (activeEngineType === 'ember') {
-    console.log('[main] 🚀 Booting EmberEngine Clean-Room Kernel (60Hz Decoupled Tick)...');
-    G.engine = new EmberKernel(canvas);
-  } else {
-    console.log('[main] Booting Legacy Engine Architecture...');
-    G.engine = new Engine(canvas);
-  }
+  G.engine = new RenderContext(canvas);
   G.engine.init();
   G.input = new Input(canvas);
   G.input.init();
@@ -196,7 +189,7 @@ async function boot() {
   G.authDialog = authDialog;
 
   // ---------------------------------------------------------------- frame order (ARCHITECTURE §1)
-  const loop = G.loop = (activeEngineType === 'ember' ? G.engine : new Loop());
+  const loop = G.loop = new GameLoop();
   loop.add('input', ORDER.input, () => G.input.update());
   loop.add('spatial', ORDER.spatial, () => G.spatial.update());
   loop.add('player', ORDER.player, (dt) => G.player.update(dt));
@@ -223,7 +216,7 @@ async function boot() {
   loop.add('intro', ORDER.ui - 2, (rdt) => intro.update(rdt), { real: true });
   loop.add('hud', ORDER.ui - 1, (rdt) => hud.update(rdt), { real: true });
   loop.add('ui', ORDER.ui, (rdt) => G.ui.update(rdt), { real: true });
-  loop.setRender((rdt) => { G.renderer.info.reset(); G.post.render(rdt); });
+  loop.setRender((rdt) => G.engine.render(rdt));
   loop.start();
 
   installDebug();
@@ -328,18 +321,8 @@ async function boot() {
     title.show();
   }
   window.EMBERWILD.ready = true;
-  window.EMBERWILD.ready = true;
   window.EMBERWILD.dayNight = G.dayNight;
-  window.EMBERWILD.currentEngine = activeEngineType;
-  window.EMBERWILD.switchEngine = (engine) => {
-    if (engine !== 'ember' && engine !== 'legacy') {
-      console.error('[EmberEngine] Ungültige Engine. Bitte "ember" oder "legacy" wählen.');
-      return;
-    }
-    localStorage.setItem('ew_engine_override', engine);
-    console.log(`[EmberEngine] Engine gewechselt zu: "${engine}". Seite wird neu geladen...`);
-    location.reload();
-  };
+  window.EMBERWILD.currentEngine = G.activeEngineType;
   G.events.emit('game:ready', {});
 }
 

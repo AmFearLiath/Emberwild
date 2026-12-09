@@ -1,92 +1,28 @@
-// ============================================================================
-// EMBERENGINE CLEAN-ROOM REWRITE — LIVE RUNTIME VERIFICATION
-// ----------------------------------------------------------------------------
-// Probes the active G.engine instance against the configured engine type,
-// verifies constructor integrity, and generates authoritative status reports.
-// ============================================================================
-
+// Emberwild – Engine-Bericht für Titelbild (Fußzeile) und Admin-Oberfläche.
+// Seit E1 gibt es genau eine Engine (engine/core/renderContext.js + gameLoop.js), daher kein Abgleich mehr zwischen
+// "konfigurierter" und "geladener" Engine. isCleanRoom bleibt false, solange noch ASHFALL-Pakete im Spiel stecken
+// (siehe documents/ENTWICKLUNGSPLAN_EMBERWILD.md, Abschnitt 0.2).
 import { G } from '../core/G.js';
+import { ENGINE_ID, ENGINE_NAME, ENGINE_VERSION } from './core/renderContext.js';
 
 export function verifyEngineState() {
-  const configuredType = (G.activeEngineType || G.config?.engine || 'legacy').toLowerCase();
-  const gameVersion = G.config?.version || (typeof window !== 'undefined' && window.EMBERWILD?.version) || '2.0.0-dev';
-  const cleanGameVersion = gameVersion.replace(/^v/, '');
-
-  const engine = G.engine;
-
-  // If engine is not yet booted
-  if (!engine) {
-    return {
-      verified: false,
-      status: 'pending',
-      configuredType,
-      activeType: 'unloaded',
-      engineName: 'Engine initialisiert...',
-      engineVersion: '0.0.0',
-      gameVersion: cleanGameVersion,
-      badgeText: `v${cleanGameVersion} · Booting...`,
-      footerLeft: `v${cleanGameVersion} · Initialisiere Engine...`,
-      footerRight: 'Kernel Lädt',
-      isCleanRoom: false,
-      mismatch: false
-    };
-  }
-
-  // Probe live instance properties
-  const isEmberInstance = !!(engine.isEmberKernel || engine.constructor?.name === 'EmberKernel' || typeof engine.tick === 'function');
-  const actualType = isEmberInstance ? 'ember' : 'legacy';
-  const isMismatch = (configuredType !== actualType);
-
-  let engineName = '';
-  let engineVersion = '';
-  let footerRight = '';
-  let isCleanRoom = false;
-
-  if (isEmberInstance) {
-    engineName = engine.engineName || 'EmberEngine Clean-Room';
-    engineVersion = engine.engineVersion || 'v2.0';
-    footerRight = '60Hz Fixed Kernel · 0ms Jitter';
-    isCleanRoom = true;
-  } else {
-    engineName = engine.engineName || 'Emberwild Classic Engine';
-    engineVersion = engine.engineVersion || 'v1.0';
-    footerRight = 'Standard Loop · RAF Decoupled';
-    isCleanRoom = false;
-  }
-
-  if (isMismatch) {
-    const errorMsg = `Engine-Mismatch! Konfiguriert: '${configuredType}', Live geladen: '${actualType}'`;
-    return {
-      verified: false,
-      status: 'mismatch',
-      configuredType,
-      activeType: actualType,
-      engineName,
-      engineVersion,
-      gameVersion: cleanGameVersion,
-      badgeText: `v${cleanGameVersion} · [⚠️ Mismatch: ${actualType.toUpperCase()}]`,
-      footerLeft: `v${cleanGameVersion} · ${engineName} ${engineVersion} [⚠️ Mismatch: Gewollt ${configuredType.toUpperCase()}]`,
-      footerRight,
-      isCleanRoom,
-      mismatch: true,
-      error: errorMsg
-    };
-  }
-
-  const verBadge = isCleanRoom ? '[Verifiziert ✓ Clean-Room]' : '[Verifiziert ✓ Legacy Core]';
+  const version = String(G.config?.version || (typeof window !== 'undefined' && window.EMBERWILD?.version) || '2.0.0-dev').replace(/^v/, '');
+  const booted = !!G.engine && G.engine.engineId === ENGINE_ID;
+  const name = booted ? ENGINE_NAME : 'Engine startet …';
+  const engineVersion = booted ? ENGINE_VERSION : '';
+  const label = `v${version} · ${name}${engineVersion ? ` ${engineVersion}` : ''}`;
   return {
-    verified: true,
-    status: 'verified',
-    configuredType,
-    activeType: actualType,
-    engineName,
+    verified: booted,
+    status: booted ? 'verified' : 'pending',
+    configuredType: ENGINE_ID,
+    activeType: booted ? ENGINE_ID : 'unloaded',
+    engineName: name,
     engineVersion,
-    gameVersion: cleanGameVersion,
-    badgeText: `v${cleanGameVersion} · ${engineName} ${engineVersion} ${verBadge}`,
-    footerLeft: `v${cleanGameVersion} · ${engineName} ${engineVersion} ${verBadge}`,
-    footerRight,
-    isCleanRoom,
-    mismatch: false
+    gameVersion: version,
+    badgeText: label,
+    footerLeft: label,
+    footerRight: booted ? `${G.loop?.stats?.fps ? Math.round(G.loop.stats.fps) + ' FPS · ' : ''}Teilschritt-Logik` : '',
+    isCleanRoom: false,
+    mismatch: false,
   };
 }
-

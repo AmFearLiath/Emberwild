@@ -1,7 +1,7 @@
 // Wires the skill pass into the game (one call from main.js at the SYSTEMS marker, after installCombat):
 // G.skills (SkillSystem), the Ironclad skill set + its combat hooks, the skills panel (K), debug hooks and F2 "Skills".
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { SkillSystem, SKILL_DEFS } from './skillSystem.js';
 import { installIronclad } from './ironclad.js';
 import { installHexweaver } from './hexweaver.js';   // Hexweaver set (pass 3+4, src/skills/hexweaver.js + hexFx.js)

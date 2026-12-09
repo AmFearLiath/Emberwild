@@ -4,7 +4,7 @@
 // character's stats → return to Emberwatch with the next difficulty unlocked + toast. Esc / click skips each phase.
 //   G.ending.play() · G.ending.running · G.ending.armFromBoss() · debug: G.debug.ending()
 import { G, setState } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { el, injectCSS, clear } from './dom.js';
 import { ENDING_DURATION, endingFor } from '../data/text/ending.js';
 

@@ -1,8 +1,9 @@
 // ============================================================================
-// EMBERENGINE CLEAN-ROOM REWRITE — ENGINE PACKAGE ROOT
+// EMBERWILD ENGINE — PAKETWURZEL
 // ============================================================================
 
-export { EmberKernel, ENGINE_STAGES } from './emberKernel.js';
+export { GameLoop, ORDER } from './core/gameLoop.js';
+export { RenderContext } from './core/renderContext.js';
 export { disposeHierarchy, disposeMaterial, disposeGeometry } from './disposal.js';
 export { DayNightCycle, DAY_PHASES } from './environment/dayNightCycle.js';
 export { verifyEngineState } from './verification.js';

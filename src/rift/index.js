@@ -9,7 +9,7 @@
 //   events rift:start / rift:progress / rift:guardian / rift:complete / rift:failed {pct, ...}
 //   debug: G.debug.startRift(opts), riftProgress(p), riftTimer(s), riftInfo(), riftObelisk()
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { Rng } from '../core/rng.js';
 import { getDifficulty } from '../data/difficulty.js';
 import { RiftHud } from '../ui/rift.js';

@@ -1,7 +1,7 @@
 // Wires the combat pass into the game (one call from main.js at the SYSTEMS marker):
 // G.combat, G.stats, G.progression, G.killstreak, G.potions, the death screen, loop order, debug hooks, F2 'Combat'.
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { Combat } from './index.js';
 import { StatsSystem } from '../game/stats.js';
 import { Progression } from '../game/progression.js';

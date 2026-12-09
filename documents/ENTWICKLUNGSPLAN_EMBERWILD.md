@@ -358,8 +358,16 @@ Spielstände weiter laden. Sie werden in den Engine-Paketen migriert.
 ## 13. Engine-Paket E2: Kamera und Eingabe (09.12.2026, erledigt)
 
 - `src/render/camera.js` und `src/core/input.js` (ASHFALL) sind gelöscht. Neu: `src/engine/camera/viewCamera.js` (`ViewCamera`) und `src/engine/input/inputSystem.js` (`Input`), gleiche Schnittstelle für den Rest des Spiels.
-- Wählbare Ansichten: **Isometrisch** (wie bisher) und **Third-Person** (Schulterkamera, 55° Sichtfeld, Abstand 3,5–12 m per Mausrad). Umschalten mit **V**, in Einstellungen → Spiel oder per `G.cam.setView('iso'|'third')`; die Wahl wird gespeichert (`cameraView`).
+- Wählbare Ansichten: **Isometrisch** (wie bisher) und **Third-Person** (Schulterkamera, 55° Sichtfeld, Abstand 3,5–12 m per Mausrad). Umschalten mit **F5** (V gehört dem Siedlungsbau in Hallstein), in Einstellungen → Spiel oder per `G.cam.setView('iso'|'third')`; die Wahl wird gespeichert (`cameraView`).
 - Kamera drehen: mittlere Maustaste halten und ziehen (beide Ansichten; in Third-Person auch neigen) oder Pfeiltasten links/rechts. Wechsel zurück zur Isometrie stellt den 45°-Winkel wieder her. Der Baumodus erzwingt die Isometrie.
 - Third-Person nutzt immer Tastatur-Bewegung relativ zur Kamera (`keyboardMovement()`), Linksklick greift direkt an. Die Bodenauswahl begrenzt in Third-Person Ziele über dem Horizont auf 28 m in Blickrichtung.
 - Neue belegbare Aktionen (Gruppe Kamera): `cycleView`, `camRotate`, `camLeft`, `camRight`.
-- Offen: E1 (Spielschleife `core/loop.js`, `render/engine.js`) ist noch ASHFALL-Code. Ego-Perspektive folgt nach E6.
+- Third-Person: Die Kamera folgt der Maus (Pointer Lock, Zielmarke über dem Helden). Alt, Esc oder ein offenes Fenster geben den Zeiger frei; ein Klick fängt ihn wieder ein. Wo der Browser kein Pointer Lock erlaubt (eingebettete Vorschau), dreht der Zeiger am linken/rechten Bildrand die Kamera. Einstellungen: `tpMouseLook`, `mouseSensitivity`.
+- Ego-Perspektive folgt nach E6.
+
+## 14. Engine-Paket E1: Kern und Schleife (09.12.2026, erledigt)
+
+- `src/core/loop.js`, `src/render/engine.js` (ASHFALL) und der ungenutzte `src/engine/emberKernel.js` sind gelöscht. Neu: `src/engine/core/gameLoop.js` (`GameLoop`, `ORDER`) und `src/engine/core/renderContext.js` (`RenderContext` = `G.engine`).
+- Es gibt nur noch eine Engine; Umschalter (`?engine=`, `ew_engine_override`, `config.json` → `engine`) sind entfernt. Titelbild-Fußzeile: „Emberwild Engine v3.0“.
+- Teilschritte: Spielzeit eines Bilds wird in Logik-Schritte von höchstens 1/30 s aufgeteilt (max. 4). Unter 30 FPS läuft das Spiel dadurch nicht mehr in Zeitlupe. Tasten-Flanken sehen Spielsysteme nur im ersten Teilschritt; Echtzeit-Systeme (Kamera, UI) laufen einmal pro Bild.
+- Punktlicht-Schatten: engerer Filter gegen gestrichelte Würfelkanten (Quadrat um den Helden).

@@ -7,6 +7,12 @@
 //   G.input.mouse {x, y, ndc, inside, overUI, worldDown[]}    Mauszustand
 //   G.input.wheel                                             Mausrad-Summe dieses Bilds (+ = herauszoomen)
 //   G.input.captureNext(cb, {mouseTarget, onCancel})          nächste Taste für die Tastenbelegung abfangen
+//   G.input.locked / lookDX / lookDY                          Maus eingefangen (Third-Person-Maussteuerung) und
+//                                                             Mausbewegung dieses Bilds in Pixeln
+//
+// Eingefangene Maus (Pointer Lock): Der Zeiger steht fest auf der Zielmarke (AIM_NDC); Klicks gehen immer in die
+// Spielwelt. Wer das Einfangen will (G.cam.wantsPointerLock), bekommt es beim nächsten Klick auf die Spielwelt – dieser
+// Klick wird verschluckt – oder direkt nach einer Taste (Nutzeraktivierung des Browsers).
 //
 // Bodenauswahl: Trifft der Strahl den Boden nicht oder (in Third-Person) erst sehr weit weg (flacher Blick über den
 // Horizont), wird der Punkt in Blickrichtung auf MAX_PICK_RANGE Meter vor dem Helden begrenzt. So bleiben Zielen und
@@ -15,6 +21,8 @@ import * as THREE from 'three';
 import { G } from '../../core/G.js';
 
 const MAX_PICK_RANGE = 28;
+/** Zielmarke der Third-Person-Maussteuerung (NDC): etwas über der Bildmitte, damit der Held sie nicht verdeckt. */
+export const AIM_NDC = { x: 0, y: 0.22 };
 const BLOCK_DEFAULT = new Set(['Tab', 'Space', 'AltLeft', 'AltRight', 'F1', 'F2', 'F3', 'F4',
   'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backquote']);
 
@@ -33,6 +41,7 @@ export class Input {
   constructor(canvas) {
     this.canvas = canvas;
     this.enabled = true;
+    this.edgesMuted = false;          // GameLoop: Spielsysteme sehen Flanken nur im ersten Teilschritt
     this.keys = new Set();            // gehaltene Codes (auch MouseN)
     this.pressedCodes = new Set();    // in diesem Bild gedrückt
     this.releasedCodes = new Set();   // in diesem Bild losgelassen
@@ -40,6 +49,11 @@ export class Input {
     this.worldPresses = new Set();    // Maustasten, die in diesem Bild über der Spielwelt gedrückt wurden
     this.mouse = { x: 0, y: 0, ndc: new THREE.Vector2(), inside: false, overUI: false, worldDown: [false, false, false], lastTarget: null };
     this.wheel = 0;
+    this.lookDX = 0;                  // Mausbewegung (px) in diesem Bild, nur bei eingefangener Maus
+    this.lookDY = 0;
+    this._lockAsked = 0;
+    this._lockFails = 0;
+    this.lockUnavailable = false;     // Browser/Einbettung erlaubt kein Einfangen (dann Rand-Steuerung der Kamera)
     this.ground = new THREE.Vector3();
     this.groundValid = false;
     this.groundClamped = false;       // Punkt wurde in Blickrichtung begrenzt (kein echter Bodentreffer)
@@ -61,7 +75,12 @@ export class Input {
     window.addEventListener('contextmenu', (e) => { if (!isEditable(e.target)) e.preventDefault(); });
     window.addEventListener('blur', () => this.reset());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.reset(); });
-    document.addEventListener('mouseleave', () => { this.mouse.inside = false; });
+    document.addEventListener('mouseleave', () => { if (!this.locked) this.mouse.inside = false; });
+    document.addEventListener('pointerlockchange', () => this._lockChanged());
+    document.addEventListener('pointerlockerror', () => {
+      this._lockAsked = performance.now() + 1500;
+      if (++this._lockFails >= 3) this.lockUnavailable = true;
+    });
   }
 
   /** Für Kompatibilität: die Belegung wird bei jeder Abfrage direkt aus den Einstellungen gelesen. */
@@ -105,18 +124,18 @@ export class Input {
   }
 
   pressed(action) {
-    if (!this.enabled || this.consumed.has(action)) return false;
+    if (!this.enabled || this.edgesMuted || this.consumed.has(action)) return false;
     return this._codes(action).some((code) => this.pressedCodes.has(code) && (!isMouseCode(code) || this.worldPresses.has(code)));
   }
 
   released(action) {
-    if (!this.enabled) return false;
+    if (!this.enabled || this.edgesMuted) return false;
     return this._codes(action).some((code) => this.releasedCodes.has(code));
   }
 
   consume(action) { this.consumed.add(action); }
   keyDown(code) { return this.keys.has(code); }
-  keyPressed(code) { return this.pressedCodes.has(code); }
+  keyPressed(code) { return !this.edgesMuted && this.pressedCodes.has(code); }
 
   get alt() { return this.keys.has('AltLeft') || this.keys.has('AltRight') || this.down('showItems'); }
   get shift() { return this.keys.has('ShiftLeft') || this.keys.has('ShiftRight'); }
@@ -132,7 +151,7 @@ export class Input {
       return;
     }
     if (isEditable(e.target)) return;
-    if (BLOCK_DEFAULT.has(e.code)) e.preventDefault();
+    if (BLOCK_DEFAULT.has(e.code) || (e.code === 'F5' && G.state === 'playing')) e.preventDefault();
     if (e.repeat) return;
     if (!this.keys.has(e.code)) this.pressedCodes.add(e.code);
     this.keys.add(e.code);
@@ -158,8 +177,14 @@ export class Input {
       }
       this.cancelCapture();   // Klick woanders: Erfassung abbrechen, Klick normal verarbeiten
     }
+    if (e.target === this.canvas && !this.locked && !this.lockUnavailable && G.cam?.wantsPointerLock) {
+      // erster Klick fängt nur die Maus ein, er löst keine Aktion in der Welt aus
+      e.preventDefault();
+      this.lockPointer();
+      return;
+    }
     this._trackPointer(e);
-    const onWorld = e.target === this.canvas;
+    const onWorld = e.target === this.canvas || this.locked;
     this.mouse.overUI = !onWorld;
     this.keys.add(code);
     this.pressedCodes.add(code);
@@ -177,10 +202,76 @@ export class Input {
   }
 
   _mouseMove(e) {
+    if (this.locked) {
+      this.lookDX += e.movementX || 0;
+      this.lookDY += e.movementY || 0;
+      this.mouse.inside = true;
+      this.mouse.overUI = false;
+      return;
+    }
     this._trackPointer(e);
     this.mouse.inside = true;
     this.mouse.overUI = e.target !== this.canvas;
     this.mouse.lastTarget = e.target;
+  }
+
+  // ------------------------------------------------------------------ Maus einfangen (Pointer Lock)
+
+  get locked() { return document.pointerLockElement === this.canvas; }
+
+  /** Maus einfangen; ohne vorherige Nutzeraktion lehnt der Browser ab (dann klappt es beim nächsten Klick). */
+  lockPointer() {
+    if (this.locked || this.lockUnavailable || !this.canvas.requestPointerLock || performance.now() < this._lockAsked) {
+      if (!this.canvas.requestPointerLock) this.lockUnavailable = true;
+      return;
+    }
+    this._lockAsked = performance.now() + 400;
+    try {
+      const r = this.canvas.requestPointerLock?.({ unadjustedMovement: false });
+      if (r && typeof r.catch === 'function') r.catch((err) => this._lockFailed(err));
+    } catch (err) { this._lockFailed(err); }
+  }
+
+  _lockFailed(err) {
+    this._lockAsked = performance.now() + 1500;
+    const name = err?.name || '';
+    if (name === 'WrongDocumentError' || name === 'NotSupportedError' || ++this._lockFails >= 3) this.lockUnavailable = true;
+  }
+
+  unlockPointer() { if (this.locked) document.exitPointerLock?.(); }
+
+  _lockChanged() {
+    const crosshair = this._crosshair();
+    if (this.locked) {
+      // Zeiger auf die Zielmarke setzen: Hover-Abfragen (Gegner, Beute) arbeiten mit mouse.x/y
+      const r = this.canvas.getBoundingClientRect();
+      this.mouse.ndc.set(AIM_NDC.x, AIM_NDC.y);
+      this.mouse.x = r.left + (AIM_NDC.x + 1) / 2 * r.width;
+      this.mouse.y = r.top + (1 - AIM_NDC.y) / 2 * r.height;
+      this.mouse.overUI = false;
+      this.mouse.inside = true;
+      crosshair.style.left = `${this.mouse.x}px`;
+      crosshair.style.top = `${this.mouse.y}px`;
+      crosshair.style.display = 'block';
+    } else {
+      crosshair.style.display = 'none';
+      this.mouse.worldDown.fill(false);
+    }
+    this.lookDX = 0; this.lookDY = 0;
+  }
+
+  _crosshair() {
+    if (this._cross) return this._cross;
+    const el = document.createElement('div');
+    el.id = 'ew-crosshair';
+    el.style.cssText = 'position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;z-index:50;display:none;'
+      + 'border:2px solid rgba(255,205,140,.85);border-radius:50%;box-shadow:0 0 4px rgba(0,0,0,.8);';
+    const dot = document.createElement('div');
+    dot.style.cssText = 'position:absolute;left:50%;top:50%;width:2px;height:2px;margin:-1px 0 0 -1px;background:rgba(255,205,140,.95);';
+    el.append(dot);
+    document.body.append(el);
+    this._cross = el;
+    return el;
   }
 
   _trackPointer(e) {
@@ -236,5 +327,7 @@ export class Input {
     this.consumed.clear();
     this.worldPresses.clear();
     this.wheel = 0;
+    this.lookDX = 0;
+    this.lookDY = 0;
   }
 }

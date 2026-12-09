@@ -10,7 +10,7 @@
 // Debug: G.debug.boss(id, {here, level, skipIntro}), G.debug.guardian(template), G.debug.bossInfo(),
 //   G.debug.bossPhase(n) (sets hp to the threshold), G.debug.bossKill().
 import { G } from '../core/G.js';
-import { ORDER } from '../core/loop.js';
+import { ORDER } from '../engine/core/gameLoop.js';
 import { BossActor } from './core.js';
 import { BELL_WARDEN } from './bellWarden.js';
 import { MOTHER } from './mother.js';

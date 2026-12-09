@@ -22,7 +22,7 @@ export const ACTIONS = [
   { id: 'moveDown', label: 'Move down (WASD mode)', group: 'Movement', keys: ['KeyS'] },
   { id: 'moveLeft', label: 'Move left (WASD mode)', group: 'Movement', keys: ['KeyA'] },
   { id: 'moveRight', label: 'Move right (WASD mode)', group: 'Movement', keys: ['KeyD'] },
-  { id: 'cycleView', label: 'Kameraansicht wechseln', group: 'Camera', keys: ['KeyV'] },
+  { id: 'cycleView', label: 'Kameraansicht wechseln', group: 'Camera', keys: ['F5'] },
   { id: 'camRotate', label: 'Kamera drehen (halten)', group: 'Camera', keys: ['Mouse1'] },
   { id: 'camLeft', label: 'Kamera links drehen', group: 'Camera', keys: ['ArrowLeft'] },
   { id: 'camRight', label: 'Kamera rechts drehen', group: 'Camera', keys: ['ArrowRight'] },
@@ -59,6 +59,8 @@ export const DEFAULTS = {
   volume: { master: 0.8, music: 0.6, sfx: 0.85, ambience: 0.7, ui: 0.7 },
   wasd: false,                     // camera-relative WASD movement
   cameraView: 'iso',               // iso | third (engine/camera/viewCamera.js)
+  tpMouseLook: true,               // Third-Person: Kamera folgt der Maus (Pointer Lock)
+  mouseSensitivity: 1,             // Faktor für die Maussteuerung der Kamera
   damageNumbers: true,
   showFps: false,
   screenShake: 1,                  // 0..1 multiplier
@@ -96,6 +98,8 @@ export class Settings {
       this.data = deepMerge(DEFAULTS, null);
     }
     for (const a of ACTIONS) if (!Array.isArray(this.data.keybinds[a.id])) this.data.keybinds[a.id] = a.keys.slice();
+    // V gehört dem Siedlungsbau in Hallstein: Kameraansicht aus der ersten E2-Fassung auf F5 umlegen
+    if (JSON.stringify(this.data.keybinds.cycleView) === '["KeyV"]') this.data.keybinds.cycleView = ['F5'];
     // Migrate legacy companion 'KeyB' to 'F4' so [B] is dedicated to 3D Build Mode
     if (Array.isArray(this.data.keybinds.companion) && this.data.keybinds.companion.includes('KeyB')) {
       this.data.keybinds.companion = ['F4'];

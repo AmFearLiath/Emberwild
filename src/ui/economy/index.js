@@ -9,7 +9,7 @@
 //  • G.ui.inventory.insidePanel() counts the shop panels (a drop there never falls to the ground);
 //  • the bag grid's right-click sells (merchant) / selects for the anvil (blacksmith) while a shop is open, else equips.
 import { G } from '../../core/G.js';
-import { ORDER } from '../../core/loop.js';
+import { ORDER } from '../../engine/core/gameLoop.js';
 import { el } from '../dom.js';
 import { makePanel } from '../inventory/panelStyle.js';
 import { injectEcoCSS } from './style.js';

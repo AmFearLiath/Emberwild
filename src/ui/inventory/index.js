@@ -3,7 +3,7 @@
 // `stash` (stash left, bag right; F2 / G.debug.openStash() until the town chest of pass 6). Owns the 3D icon cache, the
 // live hero portrait, drag & drop, tooltips and the HUD gold readout. G.ui.inventory = this; G.ui.itemTooltip.
 import { G } from '../../core/G.js';
-import { ORDER } from '../../core/loop.js';
+import { ORDER } from '../../engine/core/gameLoop.js';
 import { el, injectCSS } from '../dom.js';
 import { ItemIconRenderer } from './icons3d.js';
 import { HeroPortrait } from './portrait.js';
