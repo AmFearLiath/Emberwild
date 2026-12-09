@@ -1,0 +1,88 @@
+{
+  "report_id": "E4-SOURCE-DEPENDENCIES-002",
+  "catalog_id": "E4",
+  "catalog_version": "0.2",
+  "status": "draft",
+  "scope": "Quellmaterialien und Komponenten für alle Metallbearbeitungswerkzeuge.",
+  "canonical_sources": {
+    "Eisenbarren": "mat.metal.iron_ingot",
+    "Stahlbarren": "mat.metal.steel_ingot",
+    "Dunkelstahlbarren": "mat.metal.darksteel_ingot",
+    "Resonanzmetallbarren": "mat.metal.resonance_metal_ingot",
+    "Metallstange": "mat.metal.metal_rod",
+    "Metallprofil": "mat.metal.metal_bar",
+    "Metallblech": "mat.metal.metal_sheet",
+    "Metallbeschläge": "mat.metal.metal_fittings",
+    "Holzleisten": "mat.wood.wooden_slats",
+    "Holzbretter": "mat.wood.planks",
+    "Feuerfester Ziegel": "mat.stone.firebrick",
+    "Keramikmasse": "mat.stone.ceramic_body",
+    "Schleifmittel": "consumable.maintenance.grinding_compound",
+    "Resonanzkristall": "mat.enchanted.resonance_crystal",
+    "Äthermetall": "mat.enchanted.ether_metal",
+    "Tiefenwurzelholz": "res.wood.deep_root"
+  },
+  "unresolved_dependencies": [
+    {
+      "name": "Gehärteter Stahl",
+      "affected_items": [
+        "tool.metalworking.metal_file",
+        "tool.metalworking.precision_file_set",
+        "tool.metalworking.metal_drill",
+        "tool.metalworking.tap_and_die_set"
+      ],
+      "reason": "Keine eigenständige kanonische Materialdefinition für gehärteten Werkzeugstahl im aktiven Materialkatalog gefunden."
+    },
+    {
+      "name": "Metallsägeblatt",
+      "affected_items": [
+        "tool.metalworking.hacksaw"
+      ],
+      "reason": "Austauschbares Sägeblatt ist nicht als eigenes Item definiert."
+    },
+    {
+      "name": "Zahnräder",
+      "affected_items": [
+        "tool.metalworking.hand_drill"
+      ],
+      "reason": "Mechanische Antriebskomponenten sind noch nicht als kanonische Items definiert."
+    },
+    {
+      "name": "Mineralische Zuschlagstoffe",
+      "affected_items": [
+        "tool.metalworking.crucible"
+      ],
+      "reason": "Zusammensetzung und Itemidentität sind offen."
+    },
+    {
+      "name": "Formmaterial",
+      "affected_items": [
+        "tool.metalworking.casting_mold"
+      ],
+      "reason": "Konkretes Formmaterial und Wiederverwendbarkeit sind nicht festgelegt."
+    },
+    {
+      "name": "Poliermaterial",
+      "affected_items": [
+        "tool.metalworking.metal_polishing_set"
+      ],
+      "reason": "Schleifmittel ist kanonisch vorhanden; ein separates Poliermaterial fehlt."
+    },
+    {
+      "name": "Feinmechanische Komponenten",
+      "affected_items": [
+        "tool.metalworking.ether_precision_tools"
+      ],
+      "reason": "Sammelbegriff ohne eigenständige Itemidentität."
+    }
+  ],
+  "design_decisions": [
+    "Allgemeiner Schmiedehammer, Handhammer, schwerer Schmiedehammer, Kreuzschlaghammer und Rundhammer bleiben funktional getrennt.",
+    "Schmiedezange, Flachmaulzange, Rundmaulzange, Glühzange und Tiegelzange bleiben eigenständige Werkzeugidentitäten.",
+    "Schmiedeamboss ist stationäres Werkstattmittel; Handamboss ist kompakt und transportabel.",
+    "Metallbohrer ist das Schneidwerkzeug; Handbohrmaschine ist das vollständige manuelle Gerät.",
+    "Schmiedewerkzeugset ist ein Bündel vorhandener Items und erzeugt keine neuen Item-IDs.",
+    "Dunkelstahlschmiedehammer verwendet das kanonische Tiefenwurzelholz; Resonanzkristall und Äthermetall sind als B6-Items kanonisch vorhanden."
+  ],
+  "balance_policy": "Keine Basiswerte, Gewichte, Haltbarkeit, Verbrauchsmengen, Produktionszeiten oder Herstellkosten festgelegt."
+}

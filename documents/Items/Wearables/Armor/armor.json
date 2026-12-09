@@ -1,0 +1,1114 @@
+{
+  "catalog_id": "catalog.armor",
+  "version": "1.0.0",
+  "count": 15,
+  "items": [
+    {
+      "id": "armor.helm.light.hood.scout_hood.24d35c79",
+      "item_key": "scout_hood",
+      "display_name": "Späherkapuze",
+      "category": "armor",
+      "equipment_slot": "helm",
+      "armor_profile": "light",
+      "family": "hood",
+      "subtype": "scout_hood",
+      "description": "Eine leichte Kapuze mit verstärkten Partien an Stirn und Schläfen.",
+      "base_defense_values": {
+        "physical_protection": 8,
+        "impact_protection": 5,
+        "elemental_resistance": 2,
+        "arcane_resistance": 2,
+        "coverage": 0.55
+      },
+      "handling_values": {
+        "mobility_multiplier": 1.18,
+        "stamina_cost_multiplier": 0.88
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.light",
+        "subtype_proficiency_id": "proficiency.armor.light.scout_hood",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "light",
+        "concealment"
+      ]
+    },
+    {
+      "id": "armor.helm.medium.helm.reinforced_helm.8002841f",
+      "item_key": "reinforced_helm",
+      "display_name": "Verstärkter Helm",
+      "category": "armor",
+      "equipment_slot": "helm",
+      "armor_profile": "medium",
+      "family": "helm",
+      "subtype": "reinforced_helm",
+      "description": "Ein geschlossener, verstärkter Helm mit ausgewogenem Schutz und Sichtfeld.",
+      "base_defense_values": {
+        "physical_protection": 17,
+        "impact_protection": 16,
+        "elemental_resistance": 4,
+        "arcane_resistance": 3,
+        "coverage": 0.82
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.98,
+        "stamina_cost_multiplier": 1.0
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.medium",
+        "subtype_proficiency_id": "proficiency.armor.medium.reinforced_helm",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "medium",
+        "balanced"
+      ]
+    },
+    {
+      "id": "armor.helm.heavy.great_helm.iron_great_helm.166b1aef",
+      "item_key": "iron_great_helm",
+      "display_name": "Eiserner Großhelm",
+      "category": "armor",
+      "equipment_slot": "helm",
+      "armor_profile": "heavy",
+      "family": "great_helm",
+      "subtype": "iron_great_helm",
+      "description": "Ein schwerer Großhelm mit hoher Abdeckung und robuster Konstruktion.",
+      "base_defense_values": {
+        "physical_protection": 27,
+        "impact_protection": 29,
+        "elemental_resistance": 5,
+        "arcane_resistance": 4,
+        "coverage": 0.96
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.78,
+        "stamina_cost_multiplier": 1.18
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.heavy",
+        "subtype_proficiency_id": "proficiency.armor.heavy.iron_great_helm",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "heavy",
+        "high_coverage"
+      ]
+    },
+    {
+      "id": "armor.chest.light.jerkin.reinforced_leather_jerkin.b36db34a",
+      "item_key": "reinforced_leather_jerkin",
+      "display_name": "Verstärkte Lederweste",
+      "category": "armor",
+      "equipment_slot": "chest",
+      "armor_profile": "light",
+      "family": "jerkin",
+      "subtype": "reinforced_leather_jerkin",
+      "description": "Eine bewegliche Lederweste mit verstärkten Zonen an Brust und Rücken.",
+      "base_defense_values": {
+        "physical_protection": 14,
+        "impact_protection": 9,
+        "elemental_resistance": 4,
+        "arcane_resistance": 3,
+        "coverage": 0.62
+      },
+      "handling_values": {
+        "mobility_multiplier": 1.15,
+        "stamina_cost_multiplier": 0.9
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [
+          "shoulder"
+        ],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.light",
+        "subtype_proficiency_id": "proficiency.armor.light.reinforced_leather_jerkin",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "light",
+        "flexible"
+      ]
+    },
+    {
+      "id": "armor.chest.medium.cuirass.lamellar_cuirass.80cbb8db",
+      "item_key": "lamellar_cuirass",
+      "display_name": "Lamellenbrustpanzer",
+      "category": "armor",
+      "equipment_slot": "chest",
+      "armor_profile": "medium",
+      "family": "cuirass",
+      "subtype": "lamellar_cuirass",
+      "description": "Ein Brustpanzer aus überlappenden Lamellen, der Schutz und Beweglichkeit verbindet.",
+      "base_defense_values": {
+        "physical_protection": 27,
+        "impact_protection": 26,
+        "elemental_resistance": 7,
+        "arcane_resistance": 5,
+        "coverage": 0.84
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.96,
+        "stamina_cost_multiplier": 1.02
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [
+          "shoulder"
+        ],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.medium",
+        "subtype_proficiency_id": "proficiency.armor.medium.lamellar_cuirass",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "medium",
+        "balanced"
+      ]
+    },
+    {
+      "id": "armor.chest.heavy.plate.full_plate_cuirass.a55031f0",
+      "item_key": "full_plate_cuirass",
+      "display_name": "Vollplattenbrust",
+      "category": "armor",
+      "equipment_slot": "chest",
+      "armor_profile": "heavy",
+      "family": "plate",
+      "subtype": "full_plate_cuirass",
+      "description": "Eine massive Brustplatte mit hoher physischer und kinetischer Schutzwirkung.",
+      "base_defense_values": {
+        "physical_protection": 42,
+        "impact_protection": 45,
+        "elemental_resistance": 9,
+        "arcane_resistance": 7,
+        "coverage": 0.98
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.74,
+        "stamina_cost_multiplier": 1.22
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [
+          "shoulder"
+        ],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.heavy",
+        "subtype_proficiency_id": "proficiency.armor.heavy.full_plate_cuirass",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "heavy",
+        "high_protection"
+      ]
+    },
+    {
+      "id": "armor.gloves.light.gloves.grip_leather_gloves.5eeef25f",
+      "item_key": "grip_leather_gloves",
+      "display_name": "Grifflederhandschuhe",
+      "category": "armor",
+      "equipment_slot": "gloves",
+      "armor_profile": "light",
+      "family": "gloves",
+      "subtype": "grip_leather_gloves",
+      "description": "Leichte Handschuhe mit verstärkten Handflächen für sicheren Waffengriff.",
+      "base_defense_values": {
+        "physical_protection": 5,
+        "impact_protection": 4,
+        "elemental_resistance": 1,
+        "arcane_resistance": 2,
+        "coverage": 0.35
+      },
+      "handling_values": {
+        "mobility_multiplier": 1.12,
+        "stamina_cost_multiplier": 0.9
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [
+          "forearm"
+        ],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.light",
+        "subtype_proficiency_id": "proficiency.armor.light.grip_leather_gloves",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "light",
+        "grip"
+      ]
+    },
+    {
+      "id": "armor.gloves.medium.gauntlets.reinforced_gauntlets.30324af6",
+      "item_key": "reinforced_gauntlets",
+      "display_name": "Verstärkte Stulpenhandschuhe",
+      "category": "armor",
+      "equipment_slot": "gloves",
+      "armor_profile": "medium",
+      "family": "gauntlets",
+      "subtype": "reinforced_gauntlets",
+      "description": "Verstärkte Handschuhe mit Schutz für Finger, Handrücken und Handgelenk.",
+      "base_defense_values": {
+        "physical_protection": 11,
+        "impact_protection": 10,
+        "elemental_resistance": 3,
+        "arcane_resistance": 3,
+        "coverage": 0.58
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.96,
+        "stamina_cost_multiplier": 1.02
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [
+          "forearm"
+        ],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.medium",
+        "subtype_proficiency_id": "proficiency.armor.medium.reinforced_gauntlets",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "medium",
+        "balanced"
+      ]
+    },
+    {
+      "id": "armor.gloves.heavy.plate_gauntlets.iron_plate_gauntlets.520b097f",
+      "item_key": "iron_plate_gauntlets",
+      "display_name": "Eiserne Plattenhandschuhe",
+      "category": "armor",
+      "equipment_slot": "gloves",
+      "armor_profile": "heavy",
+      "family": "plate_gauntlets",
+      "subtype": "iron_plate_gauntlets",
+      "description": "Schwere Plattenhandschuhe mit hoher Widerstandsfähigkeit bei direktem Kontakt.",
+      "base_defense_values": {
+        "physical_protection": 17,
+        "impact_protection": 19,
+        "elemental_resistance": 4,
+        "arcane_resistance": 4,
+        "coverage": 0.78
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.78,
+        "stamina_cost_multiplier": 1.18
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [
+          "forearm"
+        ],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.heavy",
+        "subtype_proficiency_id": "proficiency.armor.heavy.iron_plate_gauntlets",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "heavy",
+        "high_protection"
+      ]
+    },
+    {
+      "id": "armor.pants.light.trousers.reinforced_trousers.793686ca",
+      "item_key": "reinforced_trousers",
+      "display_name": "Verstärkte Beinkleider",
+      "category": "armor",
+      "equipment_slot": "pants",
+      "armor_profile": "light",
+      "family": "trousers",
+      "subtype": "reinforced_trousers",
+      "description": "Leichte Beinkleider mit beweglichen Verstärkungen an Hüfte und Oberschenkeln.",
+      "base_defense_values": {
+        "physical_protection": 10,
+        "impact_protection": 7,
+        "elemental_resistance": 3,
+        "arcane_resistance": 2,
+        "coverage": 0.52
+      },
+      "handling_values": {
+        "mobility_multiplier": 1.16,
+        "stamina_cost_multiplier": 0.88
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.light",
+        "subtype_proficiency_id": "proficiency.armor.light.reinforced_trousers",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "light",
+        "flexible"
+      ]
+    },
+    {
+      "id": "armor.pants.medium.greaves.layered_leg_armor.41a7c997",
+      "item_key": "layered_leg_armor",
+      "display_name": "Geschichteter Beinschutz",
+      "category": "armor",
+      "equipment_slot": "pants",
+      "armor_profile": "medium",
+      "family": "greaves",
+      "subtype": "layered_leg_armor",
+      "description": "Mehrlagiger Beinschutz mit beweglichen Segmenten an Oberschenkeln und Knien.",
+      "base_defense_values": {
+        "physical_protection": 20,
+        "impact_protection": 19,
+        "elemental_resistance": 5,
+        "arcane_resistance": 4,
+        "coverage": 0.78
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.96,
+        "stamina_cost_multiplier": 1.02
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.medium",
+        "subtype_proficiency_id": "proficiency.armor.medium.layered_leg_armor",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "medium",
+        "balanced"
+      ]
+    },
+    {
+      "id": "armor.pants.heavy.plate_legs.iron_plate_leggings.7046d7c6",
+      "item_key": "iron_plate_leggings",
+      "display_name": "Eiserne Plattenhose",
+      "category": "armor",
+      "equipment_slot": "pants",
+      "armor_profile": "heavy",
+      "family": "plate_legs",
+      "subtype": "iron_plate_leggings",
+      "description": "Schwere Beinplatten mit hoher Abdeckung und ausgeprägtem Impulsschutz.",
+      "base_defense_values": {
+        "physical_protection": 32,
+        "impact_protection": 35,
+        "elemental_resistance": 7,
+        "arcane_resistance": 5,
+        "coverage": 0.94
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.74,
+        "stamina_cost_multiplier": 1.2
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.heavy",
+        "subtype_proficiency_id": "proficiency.armor.heavy.iron_plate_leggings",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "heavy",
+        "high_protection"
+      ]
+    },
+    {
+      "id": "armor.shoes.light.boots.silent_travel_boots.093538d0",
+      "item_key": "silent_travel_boots",
+      "display_name": "Leise Reisestiefel",
+      "category": "armor",
+      "equipment_slot": "shoes",
+      "armor_profile": "light",
+      "family": "boots",
+      "subtype": "silent_travel_boots",
+      "description": "Leichte Stiefel mit flexiblem Aufbau für schnelle Schritte und leise Bewegung.",
+      "base_defense_values": {
+        "physical_protection": 6,
+        "impact_protection": 4,
+        "elemental_resistance": 2,
+        "arcane_resistance": 2,
+        "coverage": 0.38
+      },
+      "handling_values": {
+        "mobility_multiplier": 1.2,
+        "stamina_cost_multiplier": 0.86
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.light",
+        "subtype_proficiency_id": "proficiency.armor.light.silent_travel_boots",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "light",
+        "quiet_movement"
+      ]
+    },
+    {
+      "id": "armor.shoes.medium.boots.reinforced_combat_boots.a8031fd0",
+      "item_key": "reinforced_combat_boots",
+      "display_name": "Verstärkte Kampfstiefel",
+      "category": "armor",
+      "equipment_slot": "shoes",
+      "armor_profile": "medium",
+      "family": "boots",
+      "subtype": "reinforced_combat_boots",
+      "description": "Robuste Kampfstiefel mit verstärktem Schaft und ausgewogenem Halt.",
+      "base_defense_values": {
+        "physical_protection": 12,
+        "impact_protection": 12,
+        "elemental_resistance": 3,
+        "arcane_resistance": 3,
+        "coverage": 0.6
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.98,
+        "stamina_cost_multiplier": 1.0
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.medium",
+        "subtype_proficiency_id": "proficiency.armor.medium.reinforced_combat_boots",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "medium",
+        "balanced"
+      ]
+    },
+    {
+      "id": "armor.shoes.heavy.sabaton.iron_sabatons.76a3e6db",
+      "item_key": "iron_sabatons",
+      "display_name": "Eiserne Eisenschuhe",
+      "category": "armor",
+      "equipment_slot": "shoes",
+      "armor_profile": "heavy",
+      "family": "sabaton",
+      "subtype": "iron_sabatons",
+      "description": "Schwere Fußplatten mit hoher Schutzwirkung und reduzierter Beweglichkeit.",
+      "base_defense_values": {
+        "physical_protection": 19,
+        "impact_protection": 22,
+        "elemental_resistance": 4,
+        "arcane_resistance": 4,
+        "coverage": 0.8
+      },
+      "handling_values": {
+        "mobility_multiplier": 0.76,
+        "stamina_cost_multiplier": 1.16
+      },
+      "attribute_interaction": {
+        "attribute.strength": "may_support_effective_handling_of_heavy_profiles",
+        "attribute.dexterity": "may_support_mobility_and_evasive_actions",
+        "attribute.constitution": "may_support_endurance_and_impact_handling",
+        "hard_attribute_requirement": false
+      },
+      "resource_profile": {
+        "passive_wear_cost": null,
+        "physical_action_costs": "determined_by_action_and_equipped_armor_profiles",
+        "no_separate_encumbrance_meter": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "received_impacts",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "slot_rules": {
+        "occupies_only_defined_slot": true,
+        "integrated_coverage": [],
+        "does_not_create_additional_equipment_slot": true
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.armor.heavy",
+        "subtype_proficiency_id": "proficiency.armor.heavy.iron_sabatons",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "heavy",
+        "high_protection"
+      ]
+    }
+  ]
+}

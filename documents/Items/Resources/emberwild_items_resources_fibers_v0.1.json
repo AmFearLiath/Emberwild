@@ -1,0 +1,594 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.fibers",
+        "name": "Fasern und pflanzliche Rohstoffe",
+        "category": "resources",
+        "subcategory": "fibers_and_plant_materials",
+        "version": "0.1.0",
+        "status": "draft",
+        "filename": "emberwild_items_resources_fibers_v0.1.json",
+        "description": "Unverarbeitete pflanzliche Fasern, Rinden, Bastmaterialien und sonstige pflanzliche Rohstoffe aus Oberwelt und Unterwelt. Sie dienen als Ausgangsmaterial für Textilien, Seile, Papier, Polsterungen, Bauteile und handwerkliche Erzeugnisse.",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_scale": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        },
+        "quality_scale": [
+            "Einfach",
+            "Standard",
+            "Hochwertig",
+            "Meisterhaft",
+            "Außergewöhnlich"
+        ],
+        "value_definition": "Basiswerte werden im späteren Wirtschafts- und Balancingprozess festgelegt."
+    },
+    "items": [
+        {
+            "id": "res.fiber.flax",
+            "name": "Flachs",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine kultivierbare Faserpflanze mit langen, stabilen Pflanzenfasern. Sie bildet eine wichtige Grundlage für die Herstellung von Leinenstoffen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Flachsfelder",
+                "Landwirtschaft",
+                "Wildbestände"
+            ],
+            "uses": [
+                "Leinenfasern",
+                "Textilien",
+                "Seile",
+                "Papierherstellung"
+            ],
+            "tradable": true,
+            "notes": "Die Verarbeitung zu Leinenfasern erfolgt später in Kategorie B."
+        },
+        {
+            "id": "res.fiber.hemp",
+            "name": "Hanf",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine widerstandsfähige Faserpflanze, deren Stängel kräftige und langlebige Fasern enthalten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Hanfplantagen",
+                "Felder",
+                "Landwirtschaft"
+            ],
+            "uses": [
+                "Seile",
+                "Segeltuch",
+                "Säcke",
+                "Grobe Textilien",
+                "Netze"
+            ],
+            "tradable": true,
+            "notes": "Besonders geeignet für robuste und belastbare Erzeugnisse."
+        },
+        {
+            "id": "res.fiber.cotton",
+            "name": "Baumwolle",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Weiche Pflanzenfasern, die sich um die Samen einer kultivierbaren Pflanze bilden. Sie eignen sich für leichte und angenehm zu tragende Textilien.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Warme Regionen",
+                "Baumwollfelder",
+                "Landwirtschaft"
+            ],
+            "uses": [
+                "Stoffe",
+                "Kleidung",
+                "Polsterungen",
+                "Bandagen"
+            ],
+            "tradable": true,
+            "notes": "Anbau bevorzugt warme Klimazonen."
+        },
+        {
+            "id": "res.fiber.jute",
+            "name": "Jutefaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine grobe Pflanzenfaser, die aus den Stängeln einer schnell wachsenden Nutzpflanze gewonnen wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Feuchte Felder",
+                "Flussniederungen",
+                "Landwirtschaft"
+            ],
+            "uses": [
+                "Säcke",
+                "Grobe Stoffe",
+                "Seile",
+                "Verpackungsmaterial"
+            ],
+            "tradable": true,
+            "notes": "Eine günstige Alternative für einfache Gebrauchsgegenstände."
+        },
+        {
+            "id": "res.fiber.nettle",
+            "name": "Brennnesselfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine natürliche Faser, die aus den Stängeln bestimmter Brennnesselarten gewonnen wird. Sie ist überraschend reißfest und vielseitig verwendbar.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Waldlichtungen",
+                "Feuchte Wiesen",
+                "Wildbestände"
+            ],
+            "uses": [
+                "Textilien",
+                "Seile",
+                "Netze",
+                "Papierherstellung"
+            ],
+            "tradable": true,
+            "notes": "Kann ohne landwirtschaftlichen Anbau gesammelt werden."
+        },
+        {
+            "id": "res.fiber.bast",
+            "name": "Bast",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Faseriges Pflanzengewebe zwischen Rinde und Holz verschiedener Baumarten. Es lässt sich zu einfachen Bindematerialien verarbeiten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Baumrinden",
+                "Jungbäume",
+                "Holzverarbeitung"
+            ],
+            "uses": [
+                "Bindematerial",
+                "Seile",
+                "Geflechte",
+                "Einfache Körbe"
+            ],
+            "tradable": true,
+            "notes": "Kann als Nebenprodukt der Holzernte anfallen."
+        },
+        {
+            "id": "res.fiber.tree_bark",
+            "name": "Rindenfasern",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Faserige Bestandteile bestimmter Baumrinden. Sie sind gröber als Bast und werden vor allem für robuste Handwerksarbeiten genutzt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Baumrinden",
+                "Forstwirtschaft",
+                "Holzverarbeitung"
+            ],
+            "uses": [
+                "Grobe Seile",
+                "Matten",
+                "Flechtwerk",
+                "Einfache Textilien"
+            ],
+            "tradable": true,
+            "notes": "Abgrenzung zu Bast: Rindenfasern sind ein gröberes, weniger hochwertiges Material."
+        },
+        {
+            "id": "res.fiber.reed",
+            "name": "Schilf",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine hoch wachsende Sumpf- und Wasserpflanze mit langen, hohlen Halmen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Seen",
+                "Flussufer",
+                "Sümpfe"
+            ],
+            "uses": [
+                "Matten",
+                "Dachmaterial",
+                "Körbe",
+                "Leichte Bauteile"
+            ],
+            "tradable": true,
+            "notes": "Die Halme können auch als Ausgangsmaterial für einfache Schreib- und Zeichenwerkzeuge dienen."
+        },
+        {
+            "id": "res.fiber.cattail",
+            "name": "Rohrkolben",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine Sumpfpflanze mit festen Blättern und charakteristischen kolbenförmigen Blütenständen. Ihre Fasern und Samenstände sind vielseitig verwendbar.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Sümpfe",
+                "Seeufer",
+                "Feuchte Niederungen"
+            ],
+            "uses": [
+                "Polstermaterial",
+                "Flechtwerk",
+                "Dämmmaterial",
+                "Einfache Textilien"
+            ],
+            "tradable": true,
+            "notes": "Kann auch als Füllmaterial für Kissen und einfache Lagerstätten dienen."
+        },
+        {
+            "id": "res.fiber.flax_straw",
+            "name": "Flachsstroh",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Die holzigen und faserigen Rückstände der Flachspflanze nach der Fasergewinnung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Flachsverarbeitung",
+                "Landwirtschaft"
+            ],
+            "uses": [
+                "Brennmaterial",
+                "Einstreu",
+                "Einfache Dämmstoffe"
+            ],
+            "tradable": true,
+            "notes": "Nebenprodukt der späteren Flachsverarbeitung."
+        },
+        {
+            "id": "res.fiber.wood_pulp",
+            "name": "Holzfasermasse",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Einfach",
+            "description": "Zerkleinerte pflanzliche Holzfasern, die als Ausgangsmaterial für Papier und andere Faserprodukte dienen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzverarbeitung",
+                "Rindenverarbeitung",
+                "Pflanzenreste"
+            ],
+            "uses": [
+                "Papierherstellung",
+                "Pappe",
+                "Faserplatten"
+            ],
+            "tradable": true,
+            "notes": "Grenzfall zwischen Rohstoff und Zwischenprodukt. Wird hier als einfache Fasergrundmasse geführt."
+        },
+        {
+            "id": "res.fiber.root_fiber",
+            "name": "Wurzelfasern",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Lange, zähe Fasern aus dem Wurzelgewebe verschiedener Pflanzen. Sie eignen sich für Bindungen und robuste Flechtarbeiten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wurzelwerk",
+                "Waldpflanzen",
+                "Unterirdische Wurzelsysteme"
+            ],
+            "uses": [
+                "Seile",
+                "Flechtwerk",
+                "Netze",
+                "Textilien"
+            ],
+            "tradable": true,
+            "notes": "Kann mit den Wurzelressourcen aus A1 verknüpft werden."
+        },
+        {
+            "id": "res.fiber.moss_fiber",
+            "name": "Moosfasern",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Faserige Bestandteile bestimmter Moosarten. Sie speichern Feuchtigkeit und eignen sich als Füll- und Dämmmaterial.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Moosbestände",
+                "Feuchte Felsflächen",
+                "Waldgebiete",
+                "Höhlen"
+            ],
+            "uses": [
+                "Polsterung",
+                "Dämmmaterial",
+                "Füllmaterial",
+                "Einfache Verbände"
+            ],
+            "tradable": true,
+            "notes": "Die Fasergewinnung kann je nach Moosart unterschiedlich ausfallen."
+        },
+        {
+            "id": "res.fiber.deep_root_fiber",
+            "name": "Tiefenwurzelfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine besonders feste Faser aus den tief reichenden Wurzelsystemen der Unterwelt. Sie ist widerstandsfähig gegen Feuchtigkeit und mechanische Belastung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tiefenwurzelwerk",
+                "Unterirdische Wälder",
+                "Alte Wurzelnetzwerke"
+            ],
+            "uses": [
+                "Hochwertige Seile",
+                "Robuste Textilien",
+                "Netze",
+                "Rüstungsbestandteile"
+            ],
+            "tradable": true,
+            "notes": "Kann als hochwertige Alternative zu gewöhnlichen Pflanzenfasern dienen."
+        },
+        {
+            "id": "res.fiber.shade_fiber",
+            "name": "Schattenfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine dunkle, feine Pflanzenfaser aus Gewächsen der lichtarmen Unterwelt. Sie ist leicht, flexibel und nimmt Farbstoffe besonders gut auf.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schattenpflanzen",
+                "Unterirdische Wälder",
+                "Tiefe Höhlen"
+            ],
+            "uses": [
+                "Dunkle Textilien",
+                "Kleidung",
+                "Tarnmaterial",
+                "Dekoration"
+            ],
+            "tradable": true,
+            "notes": "Kann später für spezielle Kleidung und Ausrüstung genutzt werden."
+        },
+        {
+            "id": "res.fiber.glow_fiber",
+            "name": "Leuchtfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Eine seltene Pflanzenfaser, die einen schwachen natürlichen Lichtschein abgibt. Ihre Leuchtwirkung bleibt auch nach der Ernte eine gewisse Zeit erhalten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Leuchtpflanzen",
+                "Leuchtpilze",
+                "Resonanzreiche Höhlen"
+            ],
+            "uses": [
+                "Leuchttextilien",
+                "Dekoration",
+                "Besondere Ausrüstung",
+                "Lichtmarkierungen"
+            ],
+            "tradable": true,
+            "notes": "Die Dauer der Leuchtwirkung ist später als Gameplay-Eigenschaft festzulegen."
+        },
+        {
+            "id": "res.fiber.crystal_fiber",
+            "name": "Kristallfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Eine ungewöhnliche, faserartige Struktur, die in bestimmten kristallinen Pflanzen vorkommt. Sie verbindet Flexibilität mit hoher Festigkeit.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Kristallpflanzen",
+                "Kristallhöhlen",
+                "Mineralreiche Wurzelgebiete"
+            ],
+            "uses": [
+                "Hochwertige Textilien",
+                "Verstärkungen",
+                "Spezielle Rüstungsmaterialien"
+            ],
+            "tradable": true,
+            "notes": "Abgrenzung zu mineralischen Kristallen aus A2 erforderlich."
+        },
+        {
+            "id": "res.fiber.ancient_bast",
+            "name": "Urbast",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Eine außergewöhnlich zähe Pflanzenfaser aus uralten Baum- und Wurzelarten. Selbst dünne Stränge besitzen eine bemerkenswerte Reißfestigkeit.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Uralte Bäume",
+                "Geflechtwurzeln",
+                "Verborgene Naturstätten"
+            ],
+            "uses": [
+                "Außergewöhnliche Seile",
+                "Artefaktbindungen",
+                "Besondere Textilien"
+            ],
+            "tradable": true,
+            "notes": "Mögliche Verbindung zu den ursprünglichen Pflanzenarten vor der Spaltung der Welten."
+        },
+        {
+            "id": "res.fiber.lifethread",
+            "name": "Lebensfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Eine seltene, beinahe seidige Faser aus Pflanzen, die stark vom Geflecht beeinflusst wurden. Sie scheint eine ungewöhnliche innere Spannung und Lebendigkeit zu besitzen.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Geflechtbäume",
+                "Wiederhergestellte magische Knoten",
+                "Uralte Wurzelstätten"
+            ],
+            "uses": [
+                "Magische Textilien",
+                "Artefaktbindungen",
+                "Besondere Rüstungen"
+            ],
+            "tradable": true,
+            "notes": "Die Ressource könnte mit der Wiederherstellung des Geflechts wieder verfügbar werden."
+        },
+        {
+            "id": "res.fiber.first_fiber",
+            "name": "Urfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Eine einzigartige Faser aus einer ursprünglichen Pflanzenform, deren Existenz bis in die Zeit vor der Spaltung der Welten zurückreicht.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Ursprüngliche Geflechtstätten",
+                "Uralte Relikte",
+                "Besondere Welt-Ereignisse"
+            ],
+            "uses": [
+                "Einzigartige Artefakte",
+                "Uralte Textilien",
+                "Lore-Quests"
+            ],
+            "tradable": true,
+            "notes": "Einzigartige Lore-Ressource. Keine gewöhnliche Produktions- oder Farmressource."
+        }
+    ]
+}

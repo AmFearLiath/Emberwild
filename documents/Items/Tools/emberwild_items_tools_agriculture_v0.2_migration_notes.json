@@ -1,0 +1,21 @@
+{
+  "catalog_id": "E5",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-014"
+  ],
+  "changes": [
+    {
+      "type": "remove_duplicate_definition",
+      "id": "tool.agriculture.shovel",
+      "target_item_id": "tool.gathering.shovel",
+      "reason": "Die allgemeine Schaufel wird zentral in E1 geführt."
+    },
+    {
+      "type": "retain_canonical",
+      "id": "tool.agriculture.sickle",
+      "reason": "Die Basissichel bleibt als Erntewerkzeug in E5."
+    }
+  ]
+}

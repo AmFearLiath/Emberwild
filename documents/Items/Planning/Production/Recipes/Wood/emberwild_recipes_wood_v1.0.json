@@ -1,0 +1,2141 @@
+{
+  "document": {
+    "id": "emberwild.recipes.wood",
+    "title": "Produktionsrezepte – Holzverarbeitung",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_recipe_schema_v1.1.json",
+  "semantics": {
+    "alternative_groups": "Alle Inputs mit derselben alternative_group sind Alternativen; pro Batch wird genau eine davon ausgewählt.",
+    "wood_origin": "Die konkrete Holzart wird bei generischen Holzhalbzeugen über Herkunfts-/Materialursprungsdaten erhalten. Es wird keine material_variant_id aus MAT-006 verwendet.",
+    "quantity_policy": "quantity=null und quantity_status=pending_balance bedeuten, dass die Menge bewusst nicht festgelegt wurde. Konzeptrezepte sind nicht ausführbar, bis Mengen und Ausbeuten balanciert sind."
+  },
+  "recipes": [
+    {
+      "recipe_id": "recipe.wood.sawmill.planks",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Holzbretter sägen",
+      "description": "Schneidet geeignete Holzstämme zu standardisierten Brettern. Die konkrete Holzart bleibt über die Herkunftsinformation des Ergebnisses erhalten.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.forest",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.spruce",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.oak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.birch",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.beech",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.ash",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.pine",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.silvergrove",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.thornroot",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.amberoak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.planks",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.sawmill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "sawing",
+          "plank_cutting",
+          "origin_preservation"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Silberhainholz, Dornwurzholz und Bernsteineichenholz sind als besondere Holzarten zugelassen; abweichende Ausbeuten oder Freischaltungen sind noch nicht festgelegt.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.beams",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Holzbalken zuschneiden",
+      "description": "Fertigt massive tragende Balken aus geeigneten Holzarten.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.forest",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "structural_wood"
+        },
+        {
+          "item_id": "res.wood.spruce",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "structural_wood"
+        },
+        {
+          "item_id": "res.wood.oak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "structural_wood"
+        },
+        {
+          "item_id": "res.wood.beech",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "structural_wood"
+        },
+        {
+          "item_id": "res.wood.ash",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "structural_wood"
+        },
+        {
+          "item_id": "res.wood.pine",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "structural_wood"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.beams",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.sawmill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "sawing",
+          "beam_cutting",
+          "structural_timber"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.square_timber",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Kantholz zuschneiden",
+      "description": "Bearbeitet Holz zu vierseitig standardisiertem Kantholz.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.forest",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.spruce",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.oak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.birch",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.beech",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.ash",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.pine",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.square_timber",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.sawmill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "sawing",
+          "squaring",
+          "standard_timber"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.round_timber",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Rundholz vorbereiten",
+      "description": "Entastet und kürzt Holzstämme, ohne ihren natürlichen runden Querschnitt vollständig aufzutrennen.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.forest",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.spruce",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.oak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.birch",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.beech",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.ash",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        },
+        {
+          "item_id": "res.wood.pine",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "wood_log"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.round_timber",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.sawmill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "debarking_optional",
+          "trimming",
+          "round_timber"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Ob Rinde als separates Nebenprodukt anfällt, hängt vom konkreten Arbeitsgang ab und wird nicht pauschal angenommen.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.fine_boards",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Feinbretter herstellen",
+      "description": "Schneidet und glättet ausgewählte Holzarten zu besonders gleichmäßigen Feinbrettern.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.oak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "fine_wood_log"
+        },
+        {
+          "item_id": "res.wood.birch",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "fine_wood_log"
+        },
+        {
+          "item_id": "res.wood.beech",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "fine_wood_log"
+        },
+        {
+          "item_id": "res.wood.ash",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "fine_wood_log"
+        },
+        {
+          "item_id": "res.wood.silvergrove",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "fine_wood_log"
+        },
+        {
+          "item_id": "res.wood.amberoak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "fine_wood_log"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.boards_fine",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.sawmill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "precision_sawing",
+          "surface_finishing",
+          "fine_timber"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.veneer",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Holzfurnier herstellen",
+      "description": "Trennt sehr dünne Holzblätter von ausgewählten Stämmen für die Oberflächenveredelung.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.oak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "veneer_wood"
+        },
+        {
+          "item_id": "res.wood.birch",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "veneer_wood"
+        },
+        {
+          "item_id": "res.wood.beech",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "veneer_wood"
+        },
+        {
+          "item_id": "res.wood.ash",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "veneer_wood"
+        },
+        {
+          "item_id": "res.wood.silvergrove",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "veneer_wood"
+        },
+        {
+          "item_id": "res.wood.amberoak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "veneer_wood"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.veneer",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.sawmill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "veneer_cutting",
+          "precision_processing"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Die Eignung einzelner Holzarten und die Qualitätsanforderungen bleiben Gegenstand des Balancings.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.carpentry.slats",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Holzleisten herstellen",
+      "description": "Schneidet standardisierte schmale Leisten aus Brettern oder Kantholz.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "mat.wood.planks",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "slat_feedstock"
+        },
+        {
+          "item_id": "mat.wood.square_timber",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "slat_feedstock"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.wooden_slats",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Verschnitt aus dem Zuschnitt; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.carpentry_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ripping",
+          "dimensioning"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.carpentry.dowels",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Holzdübel herstellen",
+      "description": "Formt kleine zylindrische Verbindungselemente aus geeignetem Holzhalbzeug.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "mat.wood.square_timber",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "dowel_feedstock"
+        },
+        {
+          "item_id": "mat.wood.planks",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "dowel_feedstock"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.wooden_dowels",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Abtrag beim Formen; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.carpentry_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "turning",
+          "shaping",
+          "joinery_components"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.carpentry.wooden_sheets",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Holzplatten verleimen",
+      "description": "Verbindet mehrere Holzlagen oder Bretter mit Holzleim zu einem flächigen Holzwerkstoff.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.wood.planks",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed"
+        },
+        {
+          "item_id": "mat.wood.wooden_glue",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.wooden_sheets",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.carpentry_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "lamination",
+          "gluing",
+          "panel_making"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Die Anzahl der Lagen, Leimmenge, Pressdauer und zulässigen Holzarten sind offen.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.charcoal.standard",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Holzkohle brennen",
+      "description": "Verkohlt geeignetes Holz unter kontrollierter Sauerstoffzufuhr in einer Köhlerei.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.wood.forest",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "charcoal_feedstock"
+        },
+        {
+          "item_id": "res.wood.spruce",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "charcoal_feedstock"
+        },
+        {
+          "item_id": "res.wood.oak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "charcoal_feedstock"
+        },
+        {
+          "item_id": "res.wood.birch",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "charcoal_feedstock"
+        },
+        {
+          "item_id": "res.wood.beech",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "charcoal_feedstock"
+        },
+        {
+          "item_id": "res.wood.ash",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "charcoal_feedstock"
+        },
+        {
+          "item_id": "res.wood.pine",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "charcoal_feedstock"
+        },
+        {
+          "item_id": "res.wood.branch",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "charcoal_feedstock"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.charcoal",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.charcoal_kiln",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [
+          {
+            "item_id": "res.wood.kindling",
+            "quantity": null,
+            "quantity_status": "pending_balance",
+            "unit": "item",
+            "consumption": "fuel"
+          }
+        ],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "carbonization",
+          "oxygen_limited_burning"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Das Einsatzholz ist Rohstoff und wird umgewandelt; Reisig dient als separat bilanziertes Anfeuermaterial.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.charcoal.hardwood",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Hartholzkohle brennen",
+      "description": "Verkohlt ausgewählte Harthölzer zu einer für anspruchsvollere Brennprozesse vorgesehenen Kohle.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.wood.oak",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "hardwood_feedstock"
+        },
+        {
+          "item_id": "res.wood.beech",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "hardwood_feedstock"
+        },
+        {
+          "item_id": "res.wood.ash",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "hardwood_feedstock"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.hardwood_charcoal",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.charcoal_kiln",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [
+          {
+            "item_id": "res.wood.kindling",
+            "quantity": null,
+            "quantity_status": "pending_balance",
+            "unit": "item",
+            "consumption": "fuel"
+          }
+        ],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "carbonization",
+          "hardwood_selection"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Als Hartholzquellen sind zunächst Eiche, Buche und Esche zugelassen. Besondere Holzarten werden erst nach Materialprüfung ergänzt.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.underworld.root_boards",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Wurzelplatten herstellen",
+      "description": "Schneidet und bearbeitet kräftige Wurzelmaterialien zu flächigen Werkstoffen für Unterwelt- und Spezialkonstruktionen.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.root",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "root_wood"
+        },
+        {
+          "item_id": "res.wood.deep_root",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed",
+          "alternative_group": "root_wood"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.root_boards",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.sawmill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "root_wood_sawing",
+          "panel_cutting"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Die jeweilige Rohstoffherkunft bleibt am Ergebnis erhalten. Die Materialeigenschaften der beiden Wurzelarten sind nicht gleichzusetzen.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.underworld.mushroom_lumber",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Pilzholzplatten herstellen",
+      "description": "Verdichtet und formt ausgehärtetes Pilzholz zu leichten Platten für Unterweltkonstruktionen.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.mushroom",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.mushroom_lumber",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.sawmill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "mushroom_material_processing",
+          "cutting",
+          "compaction"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Die erforderliche Verdichtung und Belastbarkeit sind noch nicht definiert.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.underworld.crystal_wood",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Kristallholzplatten herstellen",
+      "description": "Bearbeitet mineralisierte Kristallrinde zu besonderen kristallin durchzogenen Holzplatten.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.crystal_bark",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.crystal_wood",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.carpentry_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "mineralized_wood_processing",
+          "precision_cutting"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Kristallrinde ist mineralisierte Pflanzenrinde und darf nicht als gewöhnlicher Holzstamm behandelt werden. Bearbeitungsrisiken und Materialverluste sind offen.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.magical.lifewood",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Geflechtbretter herstellen",
+      "description": "Bearbeitet Geflechtholz zu Geflechtbrettern, wobei die natürliche Geflechtprägung erhalten bleibt.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.weave",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.lifewood",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [
+        {
+          "item_id": "mat.wood.sawdust",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        },
+        {
+          "item_id": "mat.wood.wood_chips",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Nebenprodukt der spanenden Bearbeitung; Ausbeute offen."
+          ]
+        }
+      ],
+      "process": {
+        "facility_id": "facility.carpentry_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "weave_wood_processing",
+          "resonance_preservation"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Verfügbarkeit an wiederhergestellte Geflechtzonen und geeignete Geflechtbäume gebunden. Keine zusätzliche magische Veredelung wird durch dieses Rezept erzeugt.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "recipe_id": "recipe.wood.primordial.firstwood",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Erstholz bearbeiten",
+      "description": "Wählt, schneidet und bearbeitet Erstholz mechanisch zu Bearbeitetem Erstholz. Eine zusätzliche magische Stabilisierung findet hier ausdrücklich nicht statt.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "res.wood.firstwood",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "consumption": "consumed"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.wood.primordial_timber",
+          "quantity": null,
+          "quantity_status": "pending_balance",
+          "unit": "item",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": []
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.carpentry_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "firstwood_selection",
+          "precision_woodworking"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute und Verarbeitungsverluste werden im Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Holzart, Rohstoffqualität, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion muss über Zielbestände, Eingangsreserven und Produktionsobergrenzen begrenzt werden."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Bei Holzhalbzeugen bleibt die konkrete Holzart als Herkunfts-/Materialursprungsinformation erhalten. Keine material_variant_id aus MAT-006 verwenden; diese Entscheidung gilt dort ausschließlich für Metallhalbzeuge."
+        ]
+      },
+      "notes": [
+        "Entspricht MAT-001: B1 Bearbeitetes Erstholz ist ein mechanisches Zwischenprodukt; B6 Urholz bleibt eine gesonderte magische Veredelungsstufe.",
+        "Alle Mengen, Ausbeuten, Produktionszeiten und Arbeitswerte sind bewusst offen (pending_balance); keine erfundenen Balancingwerte."
+      ],
+      "source_decisions": [
+        "Items/Resources/emberwild_items_resources_wood_v0.2.json",
+        "Items/Processed/emberwild_items_processed_wood_v0.2.json",
+        "Items/Planning/emberwild_material_variant_model_MAT-006_v1.0.json"
+      ],
+      "created_at": null,
+      "updated_at": null
+    }
+  ]
+}

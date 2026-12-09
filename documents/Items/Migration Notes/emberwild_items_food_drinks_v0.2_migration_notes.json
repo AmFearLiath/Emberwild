@@ -1,0 +1,21 @@
+{
+    "document": {
+        "id": "emberwild.migration.mat007012.c5",
+        "version": "1.0.0",
+        "status": "draft"
+    },
+    "migration": {
+        "file": "emberwild_items_food_drinks_v0.2.json",
+        "from": "0.1",
+        "to": "0.2",
+        "changes": [
+            {
+                "type": "remove_duplicate",
+                "ids": [
+                    "food.drink.milk"
+                ],
+                "reason": "Frische Milch ist bereits als kanonisches Lebensmittel in C1 definiert und kann dort auch als Getränk verwendet werden. Buttermilch, Honigmilch und Molke bleiben eigenständige Getränke in C5."
+            }
+        ]
+    }
+}

@@ -1,0 +1,401 @@
+{
+  "document": {
+    "id": "emberwild.material_variant_model",
+    "title": "Materialvarianten für Metallhalbzeuge",
+    "decision_id": "MAT-006",
+    "version": "1.1.0",
+    "status": "architecture_extension",
+    "language": "de"
+  },
+  "decision": {
+    "model": "generic_form_with_material_variant",
+    "summary": "Ein Halbzeug wird als kanonisches Grund-Item geführt. Die konkrete Metallart wird als Materialvariante an der Item-Instanz gespeichert. Materialvarianten erzeugen keine eigenen Item-Definitionen pro Form. Das Modell enthält jetzt zusätzlich die in der Metallurgie benötigten Varianten und eine explizite Freigabeliste je Halbzeugform."
+  },
+  "principles": [
+    "Die kanonische Item-Identität beschreibt die Form beziehungsweise Funktion des Halbzeugs, nicht die Kombination aus Form und Metallart.",
+    "Die Materialvariante wird auf der konkreten Inventar- beziehungsweise Produktionsinstanz gespeichert.",
+    "Gegenstände mit unterschiedlicher Materialvariante sind nicht stapelkompatibel.",
+    "Rezepte können eine konkrete Materialvariante verlangen oder eine definierte Menge zulässiger Varianten akzeptieren.",
+    "Handel, Wertberechnung, Qualität und Herkunftsauswertung berücksichtigen sowohl die Grundform als auch die Materialvariante.",
+    "Spezielle Werkstoffe dürfen zusätzliche Verarbeitungsregeln und Eigenschaften besitzen; daraus folgt nicht automatisch eine eigene Item-ID für jede Halbzeugform.",
+    "Materialvarianten sind keine eigenständigen Item-Definitionen und werden nicht als separate Items in der kanonischen Item-Registry geführt."
+  ],
+  "instance_data_contract": {
+    "base_item_id": "mat.metal.metal_plate",
+    "material_variant_id": "metal.darksteel",
+    "display_name_rule": "<Materialname> + <Formname>, sofern keine lokalisierte Sonderbezeichnung definiert ist.",
+    "stack_key": [
+      "base_item_id",
+      "material_variant_id",
+      "quality",
+      "rarity",
+      "provenance",
+      "other_stack_relevant_state"
+    ],
+    "required_validation": [
+      "base_item_id muss ein kanonisches Halbzeug sein.",
+      "material_variant_id muss für die Grundform zugelassen sein.",
+      "Unterschiedliche material_variant_id-Werte dürfen nicht gestapelt werden."
+    ]
+  },
+  "canonical_forms": [
+    {
+      "item_id": "mat.metal.metal_plate",
+      "name": "Metallplatte",
+      "form": "plate"
+    },
+    {
+      "item_id": "mat.metal.thick_plate",
+      "name": "Starke Metallplatte",
+      "form": "thick_plate"
+    },
+    {
+      "item_id": "mat.metal.metal_sheet",
+      "name": "Metallblech",
+      "form": "sheet"
+    },
+    {
+      "item_id": "mat.metal.metal_rod",
+      "name": "Metallstange",
+      "form": "rod"
+    },
+    {
+      "item_id": "mat.metal.metal_bar",
+      "name": "Metallprofil",
+      "form": "profile"
+    },
+    {
+      "item_id": "mat.metal.metal_wire",
+      "name": "Metalldraht",
+      "form": "wire"
+    }
+  ],
+  "material_variants": [
+    {
+      "id": "metal.iron",
+      "material_item_id": "mat.metal.iron_ingot",
+      "name": "Eisen"
+    },
+    {
+      "id": "metal.copper",
+      "material_item_id": "mat.metal.copper_ingot",
+      "name": "Kupfer"
+    },
+    {
+      "id": "metal.tin",
+      "material_item_id": "mat.metal.tin_ingot",
+      "name": "Zinn"
+    },
+    {
+      "id": "metal.lead",
+      "material_item_id": "mat.metal.lead_ingot",
+      "name": "Blei"
+    },
+    {
+      "id": "metal.silver",
+      "material_item_id": "mat.metal.silver_ingot",
+      "name": "Silber"
+    },
+    {
+      "id": "metal.gold",
+      "material_item_id": "mat.metal.gold_ingot",
+      "name": "Gold"
+    },
+    {
+      "id": "metal.nickel",
+      "material_item_id": "mat.metal.nickel_ingot",
+      "name": "Nickel"
+    },
+    {
+      "id": "metal.blood_iron",
+      "material_item_id": "mat.metal.blood_iron_ingot",
+      "name": "Bluteisen"
+    },
+    {
+      "id": "metal.star_iron",
+      "material_item_id": "mat.metal.star_iron_ingot",
+      "name": "Sterneneisen"
+    },
+    {
+      "id": "metal.shadow_iron",
+      "material_item_id": "mat.metal.shadow_iron_ingot",
+      "name": "Schatteneisen"
+    },
+    {
+      "id": "metal.darksteel",
+      "material_item_id": "mat.metal.darksteel_ingot",
+      "name": "Dunkelstahl"
+    },
+    {
+      "id": "metal.resonance_metal",
+      "material_item_id": "mat.metal.resonance_metal_ingot",
+      "name": "Resonanzmetall"
+    },
+    {
+      "id": "metal.heart_metal",
+      "material_item_id": "mat.metal.heart_metal_ingot",
+      "name": "Herzmetall"
+    },
+    {
+      "id": "metal.primordial_metal",
+      "material_item_id": "mat.metal.primordial_metal_ingot",
+      "name": "Urmetall"
+    },
+    {
+      "id": "metal.bronze",
+      "material_item_id": "mat.metal.bronze_ingot",
+      "name": "Bronze"
+    },
+    {
+      "id": "metal.brass",
+      "material_item_id": "mat.metal.brass_ingot",
+      "name": "Messing"
+    },
+    {
+      "id": "metal.steel",
+      "material_item_id": "mat.metal.steel_ingot",
+      "name": "Stahl"
+    },
+    {
+      "id": "metal.wrought_iron",
+      "material_item_id": "mat.metal.wrought_iron",
+      "name": "Schmiedeeisen"
+    },
+    {
+      "id": "metal.zinc",
+      "material_item_id": "mat.metal.zinc_ingot",
+      "name": "Zink"
+    },
+    {
+      "id": "metal.glow_iron",
+      "material_item_id": "mat.metal.glow_iron_ingot",
+      "name": "Gluteisen"
+    },
+    {
+      "id": "metal.deep_copper",
+      "material_item_id": "mat.metal.deep_copper_ingot",
+      "name": "Tiefenkupfer"
+    },
+    {
+      "id": "metal.voidsilver",
+      "material_item_id": "mat.metal.voidsilver_ingot",
+      "name": "Leersilber"
+    }
+  ],
+  "form_variant_policy": {
+    "default": "Eine Materialvariante ist nicht automatisch für jede Halbzeugform zulässig. Die Produktionsdefinition muss die zulässigen Formen festlegen.",
+    "initially_supported_forms": [
+      "plate",
+      "thick_plate",
+      "sheet",
+      "rod",
+      "profile",
+      "wire"
+    ],
+    "notes": "Die konkrete Zulassung je Metallvariante und Form wird in den späteren Produktionsrezepten festgelegt. Aus der Existenz eines Metallbarrens folgt nicht automatisch, dass jede Form daraus hergestellt werden kann."
+  },
+  "legacy_id_migrations": [
+    {
+      "legacy_item_id": "mat.metal.darksteel_plate",
+      "target_item_id": "mat.metal.metal_plate",
+      "material_variant_id": "metal.darksteel",
+      "legacy_name": "Dunkelstahlplatte",
+      "reason": "Entspricht der allgemeinen Metallplatte mit Dunkelstahl-Materialvariante.",
+      "migration": "Beim Laden alter Bestände in Grundform + Materialvariante überführen; die alte ID bleibt als Migrationsalias dauerhaft auflösbar."
+    },
+    {
+      "legacy_item_id": "mat.metal.resonance_metal_plate",
+      "target_item_id": "mat.metal.metal_plate",
+      "material_variant_id": "metal.resonance_metal",
+      "legacy_name": "Resonanzmetallplatte",
+      "reason": "Entspricht der allgemeinen Metallplatte mit Resonanzmetall-Materialvariante.",
+      "migration": "Beim Laden alter Bestände in Grundform + Materialvariante überführen; die alte ID bleibt als Migrationsalias dauerhaft auflösbar."
+    }
+  ],
+  "out_of_scope": [
+    "Keine Änderung an Inventar- oder Rezept-Implementierung in diesem Katalogabschnitt.",
+    "Keine Festlegung von Materialwerten, Gewichten, Haltbarkeit oder Kampfwerten.",
+    "Keine pauschale Freigabe jeder Metallvariante für jede Halbzeugform."
+  ],
+  "recipe_transfer_contract": {
+    "rule": "Bei einem Rezept mit output_mode=variant_preserving wird die Materialvariante des ausgewählten Materialinputs auf das ausgegebene kanonische Halbzeug übertragen. Die konkrete Zuordnung erfolgt über material_item_id → material_variant_id aus material_variants.",
+    "input_mapping": "Ein Rezept darf mehrere Materialbarren über eine alternative_group anbieten. Es wird genau ein Barren ausgewählt; dessen Materialvariante bestimmt die Ausgabe.",
+    "output_storage": "Das Rezept kann material_variant_id im statischen Output null lassen, wenn die Laufzeit den Wert aus dem ausgewählten Input ableitet. Das ist kein unbekannter Werkstoff, sondern eine dynamische Variantentransformation.",
+    "stacking": "Die material_variant_id bleibt Teil des Stack-Schlüssels. Unterschiedliche Metallvarianten dürfen nicht zusammen gestapelt werden.",
+    "provenance": "Zusätzlich zur Materialvariante bleiben Herkunft, Qualität, Seltenheit und Premiumherkunft gemäß dem allgemeinen Provenienzmodell erhalten."
+  },
+  "form_variant_allowlist": [
+    {
+      "item_id": "mat.metal.metal_plate",
+      "form": "plate",
+      "allowed_material_variant_ids": [
+        "metal.iron",
+        "metal.copper",
+        "metal.tin",
+        "metal.lead",
+        "metal.silver",
+        "metal.gold",
+        "metal.nickel",
+        "metal.blood_iron",
+        "metal.star_iron",
+        "metal.shadow_iron",
+        "metal.darksteel",
+        "metal.resonance_metal",
+        "metal.heart_metal",
+        "metal.primordial_metal",
+        "metal.bronze",
+        "metal.brass",
+        "metal.steel",
+        "metal.wrought_iron",
+        "metal.zinc",
+        "metal.glow_iron",
+        "metal.deep_copper",
+        "metal.voidsilver"
+      ],
+      "notes": [
+        "Grundform für alle im Modell geführten Metallarten. Sonderfälle können durch Rezept- und Gebäudefreigaben weiter eingeschränkt werden."
+      ]
+    },
+    {
+      "item_id": "mat.metal.thick_plate",
+      "form": "thick_plate",
+      "allowed_material_variant_ids": [
+        "metal.iron",
+        "metal.steel",
+        "metal.wrought_iron",
+        "metal.blood_iron",
+        "metal.star_iron",
+        "metal.shadow_iron",
+        "metal.darksteel",
+        "metal.glow_iron",
+        "metal.resonance_metal",
+        "metal.heart_metal",
+        "metal.primordial_metal",
+        "metal.bronze"
+      ],
+      "notes": [
+        "Nur ausreichend belastbare Werkstoffe. Die Liste ist eine Produktionsfreigabe, keine Aussage über konkrete Materialwerte."
+      ]
+    },
+    {
+      "item_id": "mat.metal.metal_sheet",
+      "form": "sheet",
+      "allowed_material_variant_ids": [
+        "metal.iron",
+        "metal.copper",
+        "metal.tin",
+        "metal.lead",
+        "metal.silver",
+        "metal.gold",
+        "metal.nickel",
+        "metal.blood_iron",
+        "metal.star_iron",
+        "metal.shadow_iron",
+        "metal.darksteel",
+        "metal.glow_iron",
+        "metal.deep_copper",
+        "metal.voidsilver",
+        "metal.resonance_metal",
+        "metal.heart_metal",
+        "metal.primordial_metal",
+        "metal.bronze",
+        "metal.brass",
+        "metal.steel",
+        "metal.zinc",
+        "metal.wrought_iron"
+      ],
+      "notes": [
+        "Dünnes Blech; Edelmetallblech bleibt als eigene Spezialform erhalten."
+      ]
+    },
+    {
+      "item_id": "mat.metal.metal_rod",
+      "form": "rod",
+      "allowed_material_variant_ids": [
+        "metal.iron",
+        "metal.copper",
+        "metal.tin",
+        "metal.lead",
+        "metal.silver",
+        "metal.gold",
+        "metal.nickel",
+        "metal.blood_iron",
+        "metal.star_iron",
+        "metal.shadow_iron",
+        "metal.darksteel",
+        "metal.resonance_metal",
+        "metal.heart_metal",
+        "metal.primordial_metal",
+        "metal.bronze",
+        "metal.brass",
+        "metal.steel",
+        "metal.wrought_iron",
+        "metal.zinc",
+        "metal.glow_iron",
+        "metal.deep_copper",
+        "metal.voidsilver"
+      ],
+      "notes": [
+        "Die Materialvariante wird erhalten; Durchmesser und Querschnitt sind zusätzliche Herstellungsparameter."
+      ]
+    },
+    {
+      "item_id": "mat.metal.metal_bar",
+      "form": "profile",
+      "allowed_material_variant_ids": [
+        "metal.iron",
+        "metal.copper",
+        "metal.nickel",
+        "metal.blood_iron",
+        "metal.star_iron",
+        "metal.shadow_iron",
+        "metal.darksteel",
+        "metal.glow_iron",
+        "metal.deep_copper",
+        "metal.voidsilver",
+        "metal.resonance_metal",
+        "metal.heart_metal",
+        "metal.primordial_metal",
+        "metal.bronze",
+        "metal.brass",
+        "metal.steel",
+        "metal.zinc",
+        "metal.wrought_iron"
+      ],
+      "notes": [
+        "Profile werden nur aus geeigneten Werkstoffen hergestellt; konkrete Profilquerschnitte bleiben spätere Parameter."
+      ]
+    },
+    {
+      "item_id": "mat.metal.metal_wire",
+      "form": "wire",
+      "allowed_material_variant_ids": [
+        "metal.iron",
+        "metal.copper",
+        "metal.tin",
+        "metal.silver",
+        "metal.gold",
+        "metal.nickel",
+        "metal.blood_iron",
+        "metal.deep_copper",
+        "metal.bronze",
+        "metal.brass",
+        "metal.steel",
+        "metal.zinc"
+      ],
+      "notes": [
+        "Drahtzug nur für ausreichend duktil verarbeitbare Metallarten. Stahl ist als Federdraht vorgesehen; spezielle Werkstoffe benötigen gesonderte Freigaben."
+      ]
+    }
+  ],
+  "special_material_items": [
+    {
+      "item_id": "mat.metal.precious_metal_sheet",
+      "rule": "Bleibt eigenständige Spezialform außerhalb der sechs generischen MAT-006-Grundformen. Edelmetallart (Silber oder Gold) wird zunächst über Produktionsherkunft und Provenienz erhalten."
+    },
+    {
+      "item_id": "mat.metal.metal_powder",
+      "rule": "Bleibt zunächst generisch. Metallart und Reinheit werden über Provenienz-/Produktionsmetadaten erhalten; ein eigenes Materialvariantenmodell für Pulver ist noch nicht beschlossen."
+    }
+  ]
+}

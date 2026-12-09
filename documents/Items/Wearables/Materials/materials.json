@@ -1,0 +1,2264 @@
+{
+  "catalog_id": "catalog.materials",
+  "version": "1.0.0",
+  "count": 35,
+  "materials": [
+    {
+      "id": "material.wood/soft/pine_log.babbc543",
+      "material_key": "pine_log",
+      "display_name": "Kiefern-Stamm",
+      "group": "wood",
+      "family": "softwood",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Leichtes, gut verfügbares Nadelholz für einfache Konstruktionen und Ausrüstung.",
+      "physical_profile": {
+        "hardness": 22,
+        "flexibility": 38,
+        "density": 35,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "hafts",
+          "bows",
+          "construction",
+          "fuel"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "wood",
+          "construction",
+          "fuel"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.wood/soft/spruce_log.edd318e8",
+      "material_key": "spruce_log",
+      "display_name": "Fichten-Stamm",
+      "group": "wood",
+      "family": "softwood",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Elastisches Nadelholz für leichte Bauteile und Bögen.",
+      "physical_profile": {
+        "hardness": 20,
+        "flexibility": 42,
+        "density": 32,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "hafts",
+          "bows",
+          "construction",
+          "fuel"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "wood",
+          "construction",
+          "fuel"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.wood/hard/oak_log.9db0be7a",
+      "material_key": "oak_log",
+      "display_name": "Eichen-Stamm",
+      "group": "wood",
+      "family": "hardwood",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Dichtes Hartholz mit guter Widerstandsfähigkeit.",
+      "physical_profile": {
+        "hardness": 48,
+        "flexibility": 28,
+        "density": 62,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "weapon_handles",
+          "shields",
+          "furniture",
+          "construction"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "wood",
+          "construction",
+          "durable"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.wood/hard/ash_log.93c6c7d8",
+      "material_key": "ash_log",
+      "display_name": "Eschen-Stamm",
+      "group": "wood",
+      "family": "hardwood",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Zähes, elastisches Holz, besonders geeignet für lange Schäfte und Bögen.",
+      "physical_profile": {
+        "hardness": 36,
+        "flexibility": 55,
+        "density": 50,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "spears",
+          "bows",
+          "hafts",
+          "shields"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "wood",
+          "flexible",
+          "weapon_craft"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.wood/ancient/heartwood.5e43166b",
+      "material_key": "heartwood",
+      "display_name": "Uraltes Kernholz",
+      "group": "wood",
+      "family": "ancient_wood",
+      "form": "raw",
+      "rarity_band": "rare",
+      "description": "Altes, ungewöhnlich resonantes Holz mit leichter magischer Affinität.",
+      "physical_profile": {
+        "hardness": 58,
+        "flexibility": 48,
+        "density": 66,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 12,
+        "scale": "relative_0_100",
+        "domains": [
+          "magical"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "staves",
+          "relics",
+          "magical_foci",
+          "high_tier_construction"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "wood",
+          "ancient",
+          "magical"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.wood/underworld/blackroot.96c53412",
+      "material_key": "blackroot",
+      "display_name": "Schwarzwurzelholz",
+      "group": "wood",
+      "family": "underworld_wood",
+      "form": "raw",
+      "rarity_band": "rare",
+      "description": "Dunkles Holz aus unterweltlich geprägten Regionen; reagiert auf bestimmte magische Einflüsse.",
+      "physical_profile": {
+        "hardness": 52,
+        "flexibility": 34,
+        "density": 58,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 28,
+        "scale": "relative_0_100",
+        "domains": [
+          "underworld",
+          "shadow",
+          "magical"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "underworld_foci",
+          "ritual_components",
+          "special_staves"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "wood",
+          "underworld",
+          "shadow",
+          "magical"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.ore/iron/ore.0dfe9d50",
+      "material_key": "ore",
+      "display_name": "Eisenerz",
+      "group": "ore",
+      "family": "iron",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Gewöhnliches Erz als Ausgangsstoff für Eisenverarbeitung.",
+      "physical_profile": {
+        "hardness": 35,
+        "flexibility": 0,
+        "density": 72,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "iron_ingots",
+          "tools",
+          "weapons",
+          "armor"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "ore",
+          "metal",
+          "smelting"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.ore/copper/ore.48d8523a",
+      "material_key": "ore",
+      "display_name": "Kupfererz",
+      "group": "ore",
+      "family": "copper",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Kupferhaltiges Erz für leitfähige Bauteile und Legierungen.",
+      "physical_profile": {
+        "hardness": 24,
+        "flexibility": 0,
+        "density": 64,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "copper_ingots",
+          "components",
+          "conductors"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "ore",
+          "metal",
+          "conductive"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.ore/silver/ore.559c40ba",
+      "material_key": "ore",
+      "display_name": "Silbererz",
+      "group": "ore",
+      "family": "silver",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Edelmetallhaltiges Erz mit guter Eignung für Schmuck und magische Leiter.",
+      "physical_profile": {
+        "hardness": 28,
+        "flexibility": 0,
+        "density": 68,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 8,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "jewelry",
+          "catalysts",
+          "ornaments",
+          "conductors"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "ore",
+          "metal",
+          "precious",
+          "conductive"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.ore/gold/ore.a06ce0f5",
+      "material_key": "ore",
+      "display_name": "Golderz",
+      "group": "ore",
+      "family": "gold",
+      "form": "raw",
+      "rarity_band": "rare",
+      "description": "Seltenes Edelmetall für Schmuck und hochwertige Verzierungen.",
+      "physical_profile": {
+        "hardness": 18,
+        "flexibility": 0,
+        "density": 78,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 4,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "jewelry",
+          "ornaments",
+          "high_value_components"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "ore",
+          "metal",
+          "precious"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.ore/mythril/ore.c5aea545",
+      "material_key": "ore",
+      "display_name": "Mithrilerz",
+      "group": "ore",
+      "family": "mythril",
+      "form": "raw",
+      "rarity_band": "epic",
+      "description": "Leichtes, außergewöhnlich belastbares Erz mit ausgeprägter magischer Resonanz.",
+      "physical_profile": {
+        "hardness": 62,
+        "flexibility": 0,
+        "density": 54,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 38,
+        "scale": "relative_0_100",
+        "domains": [
+          "magical"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "high_tier_weapons",
+          "armor",
+          "magical_components"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "ore",
+          "metal",
+          "mythril",
+          "magical",
+          "lightweight"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.ore/starmetal/ore.6efac553",
+      "material_key": "ore",
+      "display_name": "Sternenmetallerz",
+      "group": "ore",
+      "family": "starmetal",
+      "form": "raw",
+      "rarity_band": "legendary",
+      "description": "Extrem seltenes Metall, dessen Eigenschaften auf einen außerweltlichen Ursprung hindeuten.",
+      "physical_profile": {
+        "hardness": 74,
+        "flexibility": 0,
+        "density": 82,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 55,
+        "scale": "relative_0_100",
+        "domains": [
+          "magical"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "relics",
+          "legendary_equipment",
+          "advanced_foci"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "ore",
+          "metal",
+          "celestial",
+          "magical",
+          "rare"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.stone/granite/chunk.9cffbaaa",
+      "material_key": "chunk",
+      "display_name": "Granitbrocken",
+      "group": "stone",
+      "family": "granite",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Hartes, schweres Gestein für robuste Bauwerke und Werkzeuge.",
+      "physical_profile": {
+        "hardness": 78,
+        "flexibility": 0,
+        "density": 90,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "construction",
+          "grinding_tools",
+          "fortifications"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "stone",
+          "construction",
+          "heavy"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.stone/limestone/chunk.319a59e8",
+      "material_key": "chunk",
+      "display_name": "Kalksteinbrocken",
+      "group": "stone",
+      "family": "limestone",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Relativ weiches Gestein, das sich gut bearbeiten und weiterverarbeiten lässt.",
+      "physical_profile": {
+        "hardness": 42,
+        "flexibility": 0,
+        "density": 58,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "mortar",
+          "construction",
+          "alchemical_processing"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "stone",
+          "construction",
+          "processing"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.stone/obsidian/shard.975f7da8",
+      "material_key": "shard",
+      "display_name": "Obsidiansplitter",
+      "group": "stone",
+      "family": "obsidian",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Vulkanisches Glas mit scharfen Bruchkanten; spröde trotz hoher Härte.",
+      "physical_profile": {
+        "hardness": 88,
+        "flexibility": 0,
+        "density": 48,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 6,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "cutting_edges",
+          "ritual_tools",
+          "special_components"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "stone",
+          "sharp",
+          "volcanic"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.hide/beast/raw_hide.570d4d61",
+      "material_key": "raw_hide",
+      "display_name": "Rohhaut",
+      "group": "hide",
+      "family": "beast_hide",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Unbehandelte Tierhaut als Grundlage für Leder und Riemen.",
+      "physical_profile": {
+        "hardness": 28,
+        "flexibility": 52,
+        "density": 30,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "leather",
+          "light_armor",
+          "straps"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "hide",
+          "leatherworking",
+          "organic"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.hide/predator/thick_hide.2ac317b5",
+      "material_key": "thick_hide",
+      "display_name": "Dicke Raubtierhaut",
+      "group": "hide",
+      "family": "predator_hide",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Dichte Haut eines kräftigen Raubtiers mit hoher mechanischer Widerstandsfähigkeit.",
+      "physical_profile": {
+        "hardness": 52,
+        "flexibility": 46,
+        "density": 48,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "reinforced_leather",
+          "medium_armor",
+          "heavy_straps"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "hide",
+          "leatherworking",
+          "durable"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.hide/underworld/shadow_hide.f7b8b33f",
+      "material_key": "shadow_hide",
+      "display_name": "Schattenhaut",
+      "group": "hide",
+      "family": "underworld_hide",
+      "form": "raw",
+      "rarity_band": "rare",
+      "description": "Ungewöhnlich flexible Haut mit einer schwachen, aber stabilen Unterweltresonanz.",
+      "physical_profile": {
+        "hardness": 40,
+        "flexibility": 62,
+        "density": 34,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 32,
+        "scale": "relative_0_100",
+        "domains": [
+          "underworld",
+          "magical"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "special_leather",
+          "enchanted_armor",
+          "underworld_equipment"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "hide",
+          "underworld",
+          "magical",
+          "flexible"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.fiber/flax/bundle.899d5afd",
+      "material_key": "bundle",
+      "display_name": "Flachsbündel",
+      "group": "fiber",
+      "family": "flax",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Pflanzliche Faser für Textilien, Seile und leichte Ausrüstung.",
+      "physical_profile": {
+        "hardness": 8,
+        "flexibility": 72,
+        "density": 12,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "linen",
+          "cordage",
+          "light_armor_lining"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "fiber",
+          "textile",
+          "organic"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.fiber/silk/spool.e87dd1ff",
+      "material_key": "spool",
+      "display_name": "Seidenstrang",
+      "group": "fiber",
+      "family": "silk",
+      "form": "processed",
+      "rarity_band": "uncommon",
+      "description": "Feine, belastbare Faser für hochwertige Textilien.",
+      "physical_profile": {
+        "hardness": 12,
+        "flexibility": 88,
+        "density": 10,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 2,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "fine_clothing",
+          "enchanted_fabric",
+          "light_armor"
+        ],
+        "processing_state": "processed",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": false,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "fiber",
+          "textile",
+          "fine"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.fiber/moonweave/thread.09d679a3",
+      "material_key": "thread",
+      "display_name": "Mondgeflecht-Faden",
+      "group": "fiber",
+      "family": "moonweave",
+      "form": "processed",
+      "rarity_band": "rare",
+      "description": "Magisch resonanter Faden, der auf Geflechtmagie anspricht.",
+      "physical_profile": {
+        "hardness": 18,
+        "flexibility": 92,
+        "density": 8,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 34,
+        "scale": "relative_0_100",
+        "domains": [
+          "magical",
+          "weave"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "magical_fabric",
+          "spell_foci",
+          "special_armor"
+        ],
+        "processing_state": "processed",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": false,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "fiber",
+          "magical",
+          "weave",
+          "fine"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.bone/beast/bone.3045de49",
+      "material_key": "bone",
+      "display_name": "Bestienknochen",
+      "group": "bone",
+      "family": "beast_bone",
+      "form": "raw",
+      "rarity_band": "common",
+      "description": "Vielseitiger Knochen als Werkstoff für einfache Bauteile.",
+      "physical_profile": {
+        "hardness": 46,
+        "flexibility": 0,
+        "density": 38,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "handles",
+          "needles",
+          "components",
+          "ornaments"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "bone",
+          "organic",
+          "crafting"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.bone/elder/tusk.58df3919",
+      "material_key": "tusk",
+      "display_name": "Uralter Hauer",
+      "group": "bone",
+      "family": "elder_bone",
+      "form": "raw",
+      "rarity_band": "rare",
+      "description": "Dichter Hauer eines uralten Wesens, geeignet für besondere Komponenten.",
+      "physical_profile": {
+        "hardness": 68,
+        "flexibility": 0,
+        "density": 52,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 10,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "relic_components",
+          "weapon_details",
+          "ritual_tools"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": true,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "bone",
+          "rare",
+          "organic"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.reagent/ember_ash.05bfebc6",
+      "material_key": "ember_ash",
+      "display_name": "Glutasche",
+      "group": "reagent",
+      "family": "elemental_ash",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Feine Rückstände intensiver Hitze mit einer ausgeprägten Feuerresonanz.",
+      "physical_profile": {
+        "hardness": 0,
+        "flexibility": 0,
+        "density": 0,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 18,
+        "scale": "relative_0_100",
+        "domains": [
+          "fire"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "fire_catalysts",
+          "potions",
+          "enchanting"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "reagent",
+          "fire",
+          "alchemical"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.reagent/frost_crystal.d86692a6",
+      "material_key": "frost_crystal",
+      "display_name": "Frostkristall",
+      "group": "reagent",
+      "family": "elemental_crystal",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Kalter Kristall, der magische Kälte zuverlässig speichert.",
+      "physical_profile": {
+        "hardness": 0,
+        "flexibility": 0,
+        "density": 0,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 18,
+        "scale": "relative_0_100",
+        "domains": [
+          "ice"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "ice_catalysts",
+          "potions",
+          "enchanting"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "reagent",
+          "ice",
+          "alchemical"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.reagent/storm_salt.8792b1fe",
+      "material_key": "storm_salt",
+      "display_name": "Sturmsalz",
+      "group": "reagent",
+      "family": "elemental_salt",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Leitfähiges Salz, das elektrische und blitzartige Energie bindet.",
+      "physical_profile": {
+        "hardness": 0,
+        "flexibility": 0,
+        "density": 0,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 20,
+        "scale": "relative_0_100",
+        "domains": [
+          "lightning"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "lightning_catalysts",
+          "conductors",
+          "enchanting"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "reagent",
+          "lightning",
+          "conductive"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.reagent/void_resin.00924f0a",
+      "material_key": "void_resin",
+      "display_name": "Leerenharz",
+      "group": "reagent",
+      "family": "void_resin",
+      "form": "raw",
+      "rarity_band": "rare",
+      "description": "Zähes Harz mit unsteter, aber kontrollierbarer Resonanz zur Leere.",
+      "physical_profile": {
+        "hardness": 0,
+        "flexibility": 0,
+        "density": 0,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 42,
+        "scale": "relative_0_100",
+        "domains": [
+          "void",
+          "magical"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "void_catalysts",
+          "relics",
+          "advanced_enchanting"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "reagent",
+          "void",
+          "mystical",
+          "magical"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.reagent/lifebloom_pollen.b05b9650",
+      "material_key": "lifebloom_pollen",
+      "display_name": "Lebensblüten-Pollen",
+      "group": "reagent",
+      "family": "life_pollen",
+      "form": "raw",
+      "rarity_band": "uncommon",
+      "description": "Pollen einer seltenen Blüte, der lebensbezogene alchemistische Prozesse unterstützt.",
+      "physical_profile": {
+        "hardness": 0,
+        "flexibility": 0,
+        "density": 0,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 22,
+        "scale": "relative_0_100",
+        "domains": [
+          "life",
+          "nature"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "healing_potions",
+          "life_catalysts",
+          "enchanting"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "reagent",
+          "life",
+          "nature",
+          "alchemical"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.reagent/soul_residue.bfd5eb38",
+      "material_key": "soul_residue",
+      "display_name": "Seelenrückstand",
+      "group": "reagent",
+      "family": "soul_residue",
+      "form": "raw",
+      "rarity_band": "epic",
+      "description": "Ein konzentrierter Rückstand seelischer Energie; nur für entsprechend vorbereitete Verfahren geeignet.",
+      "physical_profile": {
+        "hardness": 0,
+        "flexibility": 0,
+        "density": 0,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 58,
+        "scale": "relative_0_100",
+        "domains": [
+          "soul"
+        ]
+      },
+      "crafting": {
+        "common_uses": [
+          "soul_rituals",
+          "relics",
+          "soul_magic_components"
+        ],
+        "processing_state": "raw",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": true,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "reagent",
+          "soul",
+          "mystical",
+          "rare"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.component/charcoal.74e7aa4c",
+      "material_key": "charcoal",
+      "display_name": "Holzkohle",
+      "group": "component",
+      "family": "fuel",
+      "form": "processed",
+      "rarity_band": "common",
+      "description": "Verarbeiteter Brennstoff für Schmiede- und Veredelungsprozesse.",
+      "physical_profile": {
+        "hardness": 0,
+        "flexibility": 0,
+        "density": 0,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "smelting",
+          "forging",
+          "alchemical_processing"
+        ],
+        "processing_state": "processed",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": false,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "component",
+          "fuel",
+          "smelting"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.component/iron_ingot.80c95b83",
+      "material_key": "iron_ingot",
+      "display_name": "Eisenbarren",
+      "group": "component",
+      "family": "refined_metal",
+      "form": "processed",
+      "rarity_band": "common",
+      "description": "Geschmolzenes und gegossenes Eisen als standardisierter Metallwerkstoff.",
+      "physical_profile": {
+        "hardness": 48,
+        "flexibility": 0,
+        "density": 78,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "weapons",
+          "armor",
+          "tools",
+          "hardware"
+        ],
+        "processing_state": "processed",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": false,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "component",
+          "metal",
+          "refined"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.component/copper_ingot.e3658372",
+      "material_key": "copper_ingot",
+      "display_name": "Kupferbarren",
+      "group": "component",
+      "family": "refined_metal",
+      "form": "processed",
+      "rarity_band": "common",
+      "description": "Raffiniertes Kupfer für leitfähige und dekorative Bauteile.",
+      "physical_profile": {
+        "hardness": 30,
+        "flexibility": 0,
+        "density": 68,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "conductors",
+          "jewelry",
+          "components"
+        ],
+        "processing_state": "processed",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": false,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "component",
+          "metal",
+          "conductive",
+          "refined"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.component/leather.5c200130",
+      "material_key": "leather",
+      "display_name": "Gegerbtes Leder",
+      "group": "component",
+      "family": "processed_hide",
+      "form": "processed",
+      "rarity_band": "common",
+      "description": "Gegerbte und haltbar gemachte Tierhaut.",
+      "physical_profile": {
+        "hardness": 34,
+        "flexibility": 60,
+        "density": 34,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "light_armor",
+          "straps",
+          "grips",
+          "belts"
+        ],
+        "processing_state": "processed",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": false,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "component",
+          "leather",
+          "flexible"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.component/linen_cloth.15a5fe23",
+      "material_key": "linen_cloth",
+      "display_name": "Leinenstoff",
+      "group": "component",
+      "family": "processed_fiber",
+      "form": "processed",
+      "rarity_band": "common",
+      "description": "Gewebter Stoff aus Flachsfasern.",
+      "physical_profile": {
+        "hardness": 10,
+        "flexibility": 76,
+        "density": 12,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "clothing",
+          "armor_lining",
+          "bags"
+        ],
+        "processing_state": "processed",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": false,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "component",
+          "textile",
+          "flexible"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    },
+    {
+      "id": "material.component/tempered_wood.96f0c5d6",
+      "material_key": "tempered_wood",
+      "display_name": "Vergütetes Holz",
+      "group": "component",
+      "family": "processed_wood",
+      "form": "processed",
+      "rarity_band": "uncommon",
+      "description": "Getrocknetes und gezielt behandeltes Holz mit verbesserten mechanischen Eigenschaften.",
+      "physical_profile": {
+        "hardness": 42,
+        "flexibility": 52,
+        "density": 48,
+        "scale": "relative_0_100; zero_means_not_applicable_or_not_defined"
+      },
+      "magical_affinity": {
+        "value": 0,
+        "scale": "relative_0_100",
+        "domains": []
+      },
+      "crafting": {
+        "common_uses": [
+          "bows",
+          "weapon_handles",
+          "shields"
+        ],
+        "processing_state": "processed",
+        "can_be_used_as_primary_material": false,
+        "can_be_used_as_secondary_component": true,
+        "requires_processing_before_use": false,
+        "processing_recipe_refs": []
+      },
+      "compatibility": {
+        "weapon_families": [],
+        "armor_profiles": [],
+        "jewelry_families": [],
+        "compatible_item_types": "resolved_by_recipe_material_requirements"
+      },
+      "quality_interaction": {
+        "can_influence_crafting_quality": true,
+        "quality_contribution": "recipe_defined",
+        "deterministic": true,
+        "note": "Material quality contribution is resolved by the selected recipe and its processing state."
+      },
+      "properties": {
+        "property_refs": [],
+        "tags": [
+          "component",
+          "wood",
+          "reinforced"
+        ]
+      },
+      "durability_contribution": {
+        "mode": "recipe_defined",
+        "note": "Material durability contribution is interpreted by the crafted item recipe."
+      },
+      "provenance": {
+        "source": "baseline_catalog_definition",
+        "biome_refs": [],
+        "creature_refs": [],
+        "quest_refs": []
+      }
+    }
+  ]
+}

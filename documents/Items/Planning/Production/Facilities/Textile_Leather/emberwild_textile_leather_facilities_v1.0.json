@@ -1,0 +1,251 @@
+{
+  "document": {
+    "id": "emberwild.facilities.textile_leather",
+    "title": "Produktionsstätten Textil- und Lederverarbeitung",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_production_facility_schema_v1.0.json",
+  "facilities": [
+    {
+      "facility_id": "facility.spinning_mill",
+      "name": "Spinnerei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "fiber_preparation",
+        "spinning",
+        "yarn_production"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Bereitet aufgeschlossene pflanzliche und tierische Rohfasern auf und verspinnt sie zu Garn. Fasertyp und Herkunft bleiben am Ergebnis erhalten."
+      ]
+    },
+    {
+      "facility_id": "facility.weaving_workshop",
+      "name": "Weberei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "weaving",
+        "fabric_production",
+        "rope_making",
+        "net_weaving"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Verarbeitet Garn und Seilmaterial zu Stoffen, Kordeln, Seilen und Netzhalbzeugen. Vollständige wiederverwendbare Fanggeräte bleiben außerhalb dieser Produktionsstätte."
+      ]
+    },
+    {
+      "facility_id": "facility.tannery",
+      "name": "Gerberei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "hide_cleaning",
+        "tanning",
+        "fur_processing",
+        "silk_refining"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Reinigt und gerbt Tierhäute, bereitet Felle und Rohseide auf. Seltene Kreaturenmaterialien benötigen gegebenenfalls spezialisierte Freischaltungen."
+      ]
+    },
+    {
+      "facility_id": "facility.leather_workshop",
+      "name": "Lederwerkstatt",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "crafting",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "leather_cutting",
+        "leather_treatment",
+        "leather_components",
+        "parchment"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Schneidet, formt und veredelt gegerbtes Leder zu Werkstoffen und Zwischenprodukten."
+      ]
+    },
+    {
+      "facility_id": "facility.felting_workshop",
+      "name": "Filzerei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "felting",
+        "fiber_padding"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Verdichtet geeignete tierische Fasern zu Filz und bereitet textile Polstermaterialien auf."
+      ]
+    },
+    {
+      "facility_id": "facility.animal_materials_workshop",
+      "name": "Werkstatt für tierische Werkstoffe",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "crafting",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "bone_processing",
+        "horn_processing",
+        "chitin_processing",
+        "scale_processing",
+        "sinew_processing",
+        "animal_adhesive"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Verarbeitet Knochen, Horn, Chitin, Schuppen, Sehnen und tierische Leimrohstoffe zu standardisierten Werkstoffen."
+      ]
+    }
+  ]
+}

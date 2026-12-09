@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Emberwild Settings Panel Stylesheet
+   Controls #settings, tabs, key rebinding & audio sliders
+   ========================================================================== */
+
+#settings {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(680px, 94vw);
+  z-index: 30;
+}
+
+#settings .tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 14px 0;
+}
+
+#settings .tab {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--parch-dim);
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+#settings .tab.active {
+  color: var(--ember-hot);
+  border-color: #4a4038;
+  background: rgba(255,140,60,.05);
+}
+
+#settings .body {
+  height: min(430px, 58vh);
+  padding: 14px 26px 18px;
+  border-top: 1px solid #3a332c;
+}
+
+#settings .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,220,180,.05);
+  gap: 16px;
+}
+
+#settings .row .lbl {
+  font-size: 15px;
+}
+
+#settings .row .lbl small {
+  display: block;
+  font-size: 12px;
+  color: var(--parch-dim);
+}
+
+#settings .row input[type=range] {
+  width: 200px;
+}
+
+#settings .vol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#settings .vol span {
+  width: 36px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--parch-dim);
+}
+
+#settings .grp {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ember-hot);
+  margin: 14px 0 2px;
+}
+
+#settings .bind {
+  min-width: 110px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 5px 10px;
+  color: var(--parch-bright);
+  background: #0d0e10;
+  border: 1px solid var(--iron-500);
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: center;
+}
+
+#settings .bind:hover {
+  border-color: var(--ember);
+}
+
+#settings .bind.wait {
+  border-color: var(--ember);
+  color: var(--ember-hot);
+  animation: bindPulse 1s infinite;
+}
+
+@keyframes bindPulse {
+  50% { box-shadow: 0 0 10px var(--ember-glow); }
+}
+
+#settings .bind.swapped {
+  border-color: #8a7a52;
+  color: var(--ember-hot);
+}
+
+#settings .hint {
+  font-size: 12px;
+  color: var(--parch-dim);
+  line-height: 1.45;
+  padding: 2px 0 4px;
+}
+
+#settings .swapnote {
+  font-size: 13px;
+  color: var(--ember-hot);
+  padding: 6px 10px;
+  margin: 6px 0 2px;
+  border: 1px solid rgba(255,140,60,.28);
+  background: rgba(255,140,60,.06);
+}
+
+#settings .foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 18px 16px;
+  border-top: 1px solid #3a332c;
+}
+
+#settings .foot .primary {
+  margin-left: auto;
+}
+
+#settings.panel {
+  background: linear-gradient(180deg, rgba(24,25,28,.985), rgba(13,14,16,.99));
+}
+
+#settings-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  background: rgba(5,5,7,.55);
+  pointer-events: auto;
+}
+

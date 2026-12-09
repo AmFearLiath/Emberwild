@@ -1,0 +1,16 @@
+{
+  "catalog_id": "C3",
+  "from_version": "0.2",
+  "to_version": "0.3",
+  "issue_ids": [
+    "MAT-021"
+  ],
+  "changes": [
+    {
+      "type": "add_item",
+      "id": "food.processed.lard",
+      "name": "Schmalz",
+      "reason": "Eigenständiges aufbereitetes Speisefett aus Tierfett."
+    }
+  ]
+}

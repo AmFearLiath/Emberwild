@@ -1,0 +1,49 @@
+{
+  "migration": {
+    "catalog_id": "emberwild.items.processed.leather",
+    "from_version": "0.1.0",
+    "to_version": "0.2.0",
+    "issue_ids": [
+      "PROD-TL-001"
+    ],
+    "date": null
+  },
+  "counts": {
+    "before": 28,
+    "after": 28,
+    "added": 0,
+    "removed": 0,
+    "renamed": 0
+  },
+  "changes": [
+    {
+      "item_id": "mat.leather.raw_leather",
+      "change": "description_and_notes_refined",
+      "reason": "Herkunftsidentität und Materialqualität müssen durch die Gerb- und Weiterverarbeitung erhalten bleiben."
+    },
+    {
+      "item_id": "mat.leather.felt",
+      "change": "notes_refined",
+      "reason": "Filz wird als verarbeitetes tierisches Faserflächenmaterial eingeordnet."
+    },
+    {
+      "item_id": "mat.leather.refined_sea_silk",
+      "change": "notes_refined",
+      "reason": "Seidenzwischenprodukt als Eingang der Garnherstellung präzisiert."
+    },
+    {
+      "item_id": "mat.leather.deep_silk",
+      "change": "notes_refined",
+      "reason": "Tiefenseidenzwischenprodukt als Eingang der Garnherstellung präzisiert."
+    },
+    {
+      "item_id": "mat.leather.primordial_hide",
+      "change": "notes_refined",
+      "reason": "Einzigartige Welt-/Kreaturenquelle ausdrücklich von normaler Serienproduktion abgegrenzt."
+    }
+  ],
+  "validation": {
+    "canonical_ids_preserved": true,
+    "item_count_unchanged": true
+  }
+}

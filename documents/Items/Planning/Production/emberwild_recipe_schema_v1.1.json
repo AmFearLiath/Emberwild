@@ -1,0 +1,611 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emberwild.invalid/schemas/production/recipe.schema.v1.1.json",
+  "title": "Emberwild Production Recipe v1.1",
+  "description": "Kanonische Produktionsdefinition. Item-Eigenschaften bleiben ausschließlich in ihren Heimatkatalogen; Zutaten und Ergebnisse referenzieren Item-IDs aus der Item Registry. Mengen dürfen bis zum Balancing explizit null sein und werden dann über quantity_status als offen gekennzeichnet.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recipe_id",
+    "version",
+    "status",
+    "name",
+    "output_mode",
+    "inputs",
+    "outputs",
+    "process",
+    "availability"
+  ],
+  "properties": {
+    "recipe_id": {
+      "type": "string",
+      "pattern": "^recipe\\.[a-z0-9_.-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "concept",
+        "draft",
+        "review",
+        "validated",
+        "active",
+        "deprecated"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "output_mode": {
+      "enum": [
+        "fixed",
+        "choice",
+        "variant_preserving",
+        "conversion"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input"
+      },
+      "minItems": 1
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/output"
+      },
+      "minItems": 1
+    },
+    "byproducts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/output"
+      },
+      "default": []
+    },
+    "process": {
+      "$ref": "#/$defs/process"
+    },
+    "availability": {
+      "$ref": "#/$defs/availability"
+    },
+    "quality_rules": {
+      "$ref": "#/$defs/quality_rules"
+    },
+    "economic_rules": {
+      "$ref": "#/$defs/economic_rules"
+    },
+    "provenance_rules": {
+      "$ref": "#/$defs/provenance_rules"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "item_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "quantity",
+        "unit",
+        "quantity_status"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "quantity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "g",
+            "kg",
+            "ml",
+            "l",
+            "portion",
+            "charge",
+            "use",
+            "meter",
+            "piece"
+          ]
+        },
+        "material_variant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "quality_requirement": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "minimum": {
+              "type": "string"
+            },
+            "maximum": {
+              "type": "string"
+            },
+            "accepted": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rarity_requirement": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance_requirement": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "allowed_origins": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "premium_origin_allowed": {
+              "type": "boolean"
+            },
+            "required_tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "consumption": {
+          "enum": [
+            "consumed",
+            "catalyst",
+            "tool",
+            "fuel",
+            "container"
+          ]
+        },
+        "optional": {
+          "type": "boolean",
+          "default": false
+        },
+        "alternative_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Eingaben mit derselben alternative_group sind Alternativen. Pro Produktionsbatch wird genau eine dieser Eingaben ausgewählt; sie werden nicht gemeinsam verbraucht. Ohne alternative_group werden alle Eingaben benötigt."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quantity_status": {
+          "enum": [
+            "defined",
+            "provisional",
+            "pending_balance"
+          ],
+          "description": "Kennzeichnet, ob die Produktionsmenge festgelegt, vorläufig oder noch nicht balanciert ist."
+        }
+      }
+    },
+    "input": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/item_ref"
+        }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "quantity",
+        "unit",
+        "quantity_status"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "quantity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "g",
+            "kg",
+            "ml",
+            "l",
+            "portion",
+            "charge",
+            "use",
+            "meter",
+            "piece"
+          ]
+        },
+        "material_variant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "quality_effect": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "inherits_input_quality": {
+              "type": "boolean"
+            },
+            "minimum_output_quality": {
+              "type": "string"
+            },
+            "quality_modifier": {
+              "type": "number"
+            }
+          }
+        },
+        "provenance_behavior": {
+          "enum": [
+            "inherit_all_inputs",
+            "inherit_selected_inputs",
+            "premium_if_any_premium_input",
+            "new_origin",
+            "not_applicable"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quantity_status": {
+          "enum": [
+            "defined",
+            "provisional",
+            "pending_balance"
+          ],
+          "description": "Kennzeichnet, ob die Produktionsmenge festgelegt, vorläufig oder noch nicht balanciert ist."
+        }
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "facility_id",
+        "duration_seconds",
+        "labor"
+      ],
+      "properties": {
+        "facility_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^facility\\.[a-z0-9_.-]+$"
+        },
+        "facility_tier": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "profession_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^profession\\.[a-z0-9_.-]+$"
+        },
+        "required_skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "skill_id",
+              "minimum_level"
+            ],
+            "properties": {
+              "skill_id": {
+                "type": "string",
+                "pattern": "^skill\\.[a-z0-9_.-]+$"
+              },
+              "minimum_level": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "duration_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "labor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "work_units"
+          ],
+          "properties": {
+            "work_units": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "labor_cost_model": {
+              "enum": [
+                "none",
+                "fixed_per_batch",
+                "per_unit",
+                "time_based",
+                "later_defined"
+              ]
+            }
+          }
+        },
+        "fuel_inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item_ref"
+          }
+        },
+        "capacity_per_batch": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "parallel_slots": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "process_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "loss_model": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "enum": [
+                "implicit_in_output_yield",
+                "fixed_loss",
+                "percentage_loss",
+                "byproduct_conversion",
+                "none",
+                "later_defined"
+              ]
+            },
+            "loss_rate": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worlds",
+        "unlock_conditions"
+      ],
+      "properties": {
+        "worlds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "upper_world",
+              "underworld"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "unlock_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "seasonal": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "faction_restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "quality_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quality_source": {
+          "enum": [
+            "lowest_input",
+            "weighted_inputs",
+            "worker_skill",
+            "facility_tier",
+            "fixed",
+            "combined",
+            "later_defined"
+          ]
+        },
+        "rarity_source": {
+          "enum": [
+            "fixed",
+            "input_driven",
+            "world_unlock",
+            "combined",
+            "later_defined"
+          ]
+        },
+        "quality_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "economic_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "direct_gold_output": {
+          "const": false
+        },
+        "npc_production_allowed": {
+          "type": "boolean"
+        },
+        "stock_target_controlled": {
+          "type": "boolean"
+        },
+        "premium_provenance_policy": {
+          "enum": [
+            "inherit",
+            "premium_if_any_input",
+            "separate_ledger",
+            "not_applicable",
+            "later_defined"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provenance_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inherit_from_inputs": {
+          "type": "boolean"
+        },
+        "premium_if_any_premium_input": {
+          "type": "boolean"
+        },
+        "preserve_origin_tags": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

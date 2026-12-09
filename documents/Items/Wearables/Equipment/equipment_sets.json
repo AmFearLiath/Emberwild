@@ -1,0 +1,259 @@
+{
+  "catalog_id": "catalog.equipment_sets",
+  "version": "1.0.0",
+  "count": 3,
+  "sets": [
+    {
+      "id": "equipment_set.pathfinder_regalia.ab86ff68",
+      "set_key": "pathfinder_regalia",
+      "display_name": "Gewandung des Pfadfinders",
+      "theme": "Leichte Rüstung, Beweglichkeit und Präzision",
+      "description": "Ein leichtes Set für Kundschafter, die Beweglichkeit und präzise Angriffe bevorzugen.",
+      "piece_count": 5,
+      "piece_requirements": [
+        {
+          "item_ref": "armor.helm.light.hood.scout_hood.24d35c79",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "armor.chest.light.jerkin.reinforced_leather_jerkin.b36db34a",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "armor.gloves.light.gloves.grip_leather_gloves.5eeef25f",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "armor.pants.light.trousers.reinforced_trousers.793686ca",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "armor.shoes.light.boots.silent_travel_boots.093538d0",
+          "required_quantity": 1
+        }
+      ],
+      "counting_rules": {
+        "count_equipped_instances": true,
+        "same_definition_multiple_instances": "count_each_valid_instance",
+        "only_equipped_items_count": true
+      },
+      "bonuses": [
+        {
+          "required_pieces": 2,
+          "bonus_key": "leichter_schritt",
+          "display_name": "Leichter Schritt",
+          "property_refs": [
+            "property.attribute/dexterity.52245a39"
+          ],
+          "values": {
+            "dexterity": 1
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        },
+        {
+          "required_pieces": 3,
+          "bonus_key": "wachsame_sinne",
+          "display_name": "Wachsame Sinne",
+          "property_refs": [
+            "property.combat/precision.ab6d2dbb"
+          ],
+          "values": {
+            "precision": 2
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        },
+        {
+          "required_pieces": 5,
+          "bonus_key": "meister_der_wildnis",
+          "display_name": "Meister der Wildnis",
+          "property_refs": [
+            "property.attribute/dexterity.52245a39",
+            "property.combat/physical_damage.bf0962c8"
+          ],
+          "values": {
+            "dexterity": 2,
+            "physical_damage": 2
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        }
+      ],
+      "activation": "recalculate_when_equipment_changes",
+      "class_restrictions": [],
+      "tags": [
+        "equipment_set",
+        "pathfinder_regalia"
+      ]
+    },
+    {
+      "id": "equipment_set.ironward_vanguard.fdfccebf",
+      "set_key": "ironward_vanguard",
+      "display_name": "Rüstung der Eisenwacht",
+      "theme": "Schwere Verteidigung und Standhaftigkeit",
+      "description": "Ein vollständiger Plattensatz für Frontkämpfer mit Fokus auf Schutz und stabile Abwehr.",
+      "piece_count": 5,
+      "piece_requirements": [
+        {
+          "item_ref": "armor.helm.heavy.great_helm.iron_great_helm.166b1aef",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "armor.chest.heavy.plate.full_plate_cuirass.a55031f0",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "armor.gloves.heavy.plate_gauntlets.iron_plate_gauntlets.520b097f",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "armor.pants.heavy.plate_legs.iron_plate_leggings.7046d7c6",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "armor.shoes.heavy.sabaton.iron_sabatons.76a3e6db",
+          "required_quantity": 1
+        }
+      ],
+      "counting_rules": {
+        "count_equipped_instances": true,
+        "same_definition_multiple_instances": "count_each_valid_instance",
+        "only_equipped_items_count": true
+      },
+      "bonuses": [
+        {
+          "required_pieces": 2,
+          "bonus_key": "geschlossener_schutz",
+          "display_name": "Geschlossener Schutz",
+          "property_refs": [
+            "property.resistance/physical.b27ffdd5"
+          ],
+          "values": {
+            "physical": 2
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        },
+        {
+          "required_pieces": 3,
+          "bonus_key": "unbeugsam",
+          "display_name": "Unbeugsam",
+          "property_refs": [
+            "property.attribute/constitution.218ae430"
+          ],
+          "values": {
+            "constitution": 2
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        },
+        {
+          "required_pieces": 5,
+          "bonus_key": "bollwerk",
+          "display_name": "Bollwerk",
+          "property_refs": [
+            "property.combat/block_stability.3680d38d",
+            "property.resistance/physical.b27ffdd5"
+          ],
+          "values": {
+            "block_stability": 3,
+            "physical": 3
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        }
+      ],
+      "activation": "recalculate_when_equipment_changes",
+      "class_restrictions": [],
+      "tags": [
+        "equipment_set",
+        "ironward_vanguard"
+      ]
+    },
+    {
+      "id": "equipment_set.stormweaver_regalia.b174bd8f",
+      "set_key": "stormweaver_regalia",
+      "display_name": "Insignien des Sturmwirkers",
+      "theme": "Elementarmagische Hybridführung",
+      "description": "Ein magisches Set für Kämpfer, die Elementarmagie und Hybridtechniken verbinden.",
+      "piece_count": 5,
+      "piece_requirements": [
+        {
+          "item_ref": "weapon.two_handed.staff.arcane_staff.a3fed776",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "jewelry.necklace.focus.spellweaver_talisman.4ade0068",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "jewelry.ring.gemstone.elemental_resonance_ring.cc513b26",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "jewelry.necklace.amulet.clarity_amulet.5266297e",
+          "required_quantity": 1
+        },
+        {
+          "item_ref": "jewelry.ring.gemstone.mana_gem_ring.1f94c770",
+          "required_quantity": 1
+        }
+      ],
+      "counting_rules": {
+        "count_equipped_instances": true,
+        "same_definition_multiple_instances": "count_each_valid_instance",
+        "only_equipped_items_count": true
+      },
+      "bonuses": [
+        {
+          "required_pieces": 2,
+          "bonus_key": "resonanz",
+          "display_name": "Resonanz",
+          "property_refs": [
+            "property.attribute/intelligence.80701807"
+          ],
+          "values": {
+            "intelligence": 1
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        },
+        {
+          "required_pieces": 3,
+          "bonus_key": "stromführung",
+          "display_name": "Stromführung",
+          "property_refs": [
+            "property.magic/elemental_efficiency.eb096447"
+          ],
+          "values": {
+            "elemental_efficiency": 2
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        },
+        {
+          "required_pieces": 5,
+          "bonus_key": "sturmkonvergenz",
+          "display_name": "Sturmkonvergenz",
+          "property_refs": [
+            "property.resource/mana_regeneration.f896a9e6",
+            "property.magic/hybrid_efficiency.f0f28acc"
+          ],
+          "values": {
+            "mana_regeneration": 0.5,
+            "hybrid_efficiency": 3
+          },
+          "stacking": "fully_additive_with_other_sources",
+          "automatic_diminishing_returns": false
+        }
+      ],
+      "activation": "recalculate_when_equipment_changes",
+      "class_restrictions": [],
+      "tags": [
+        "equipment_set",
+        "stormweaver_regalia"
+      ]
+    }
+  ]
+}

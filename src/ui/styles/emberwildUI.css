@@ -1,0 +1,340 @@
+/* ============================================================================
+ * EMBERWILD UNIFIED AAA DARK-FANTASY UI DESIGN SYSTEM (emberwildUI.css)
+ * Reusable across Building Workshop, Village/Province Build Mode, and all game UIs.
+ * ============================================================================ */
+
+:root {
+  --ew-bg-obsidian: rgba(11, 14, 19, 0.92);
+  --ew-bg-panel: linear-gradient(165deg, rgba(20, 25, 34, 0.94) 0%, rgba(11, 14, 20, 0.96) 100%);
+  --ew-bg-card: linear-gradient(180deg, rgba(28, 34, 46, 0.86) 0%, rgba(17, 21, 29, 0.92) 100%);
+  --ew-border-gold: rgba(222, 180, 100, 0.36);
+  --ew-border-gold-bright: rgba(245, 205, 112, 0.78);
+  --ew-border-subtle: rgba(148, 163, 184, 0.18);
+  --ew-gold-light: #ffe49e;
+  --ew-gold-main: #f5cd70;
+  --ew-gold-deep: #c8963e;
+  --ew-cyan-glow: #38bdf8;
+  --ew-emerald-glow: #4ade80;
+  --ew-crimson-glow: #f87171;
+  --ew-text-primary: #f3ead8;
+  --ew-text-secondary: #b5aa99;
+  --ew-text-muted: #7c766b;
+  --ew-shadow-panel: 0 14px 38px rgba(0, 0, 0, 0.78), 0 0 18px rgba(245, 205, 112, 0.08), inset 0 1px 0 rgba(255, 235, 185, 0.14);
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. GLOBAL CUSTOM INGAME-TOOLTIP (.ew-global-tooltip)
+ * --------------------------------------------------------------------------- */
+.ew-global-tooltip {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  min-width: 170px;
+  max-width: 310px;
+  padding: 9px 12px;
+  background: linear-gradient(165deg, rgba(18, 22, 31, 0.98) 0%, rgba(9, 12, 17, 0.99) 100%);
+  border: 1px solid var(--ew-border-gold-bright);
+  border-radius: 7px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.88), 0 0 16px rgba(245, 205, 112, 0.22), inset 0 1px 0 rgba(255, 232, 175, 0.22);
+  color: var(--ew-text-primary);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  backdrop-filter: blur(10px);
+  animation: ewTooltipFadeIn 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ewTooltipFadeIn {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ew-gtt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.ew-gtt-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ew-gold-light);
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.ew-gtt-key {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(245, 205, 112, 0.16);
+  border: 1px solid rgba(245, 205, 112, 0.45);
+  color: var(--ew-gold-light);
+  font-family: Consolas, monospace;
+  white-space: nowrap;
+}
+
+.ew-gtt-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ew-cyan-glow);
+  margin-bottom: 4px;
+}
+
+.ew-gtt-desc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ew-text-secondary);
+}
+
+.ew-gtt-cost {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(245, 205, 112, 0.18);
+  font-size: 11px;
+  font-weight: 600;
+  color: #e6c67c;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. DRAGGABLE & COLLAPSIBLE TOOL WINDOWS
+ * --------------------------------------------------------------------------- */
+.ew-draggable-handle {
+  cursor: grab;
+  user-select: none;
+  position: relative;
+}
+
+.ew-draggable-handle:active {
+  cursor: grabbing;
+}
+
+.ew-drag-grip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(245, 205, 112, 0.55);
+  margin-right: 6px;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.ew-draggable-handle:hover .ew-drag-grip-icon {
+  color: var(--ew-gold-light);
+  transform: scale(1.08);
+}
+
+.ew-panel-collapse-btn {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid rgba(245, 205, 112, 0.25);
+  background: rgba(15, 20, 28, 0.75);
+  color: var(--ew-gold-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ew-panel-collapse-btn:hover {
+  border-color: var(--ew-gold-light);
+  background: rgba(245, 205, 112, 0.18);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(245, 205, 112, 0.3);
+}
+
+.ew-panel-dragging {
+  z-index: 9500 !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.92), 0 0 24px rgba(245, 205, 112, 0.35) !important;
+  border-color: var(--ew-gold-light) !important;
+  transition: none !important;
+}
+
+.ew-panel-collapsed {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 46px !important;
+  overflow: hidden !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. GRAPHIC ICON BUTTONS WITH SHEEN, GLOW & ANIMATION (.ew-icon-btn)
+ * --------------------------------------------------------------------------- */
+.ew-icon-btn,
+.ew-workshop-btn,
+.ew-build-tool-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.18s ease,
+              box-shadow 0.2s ease,
+              background 0.2s ease,
+              color 0.18s ease;
+}
+
+/* Guarantee SVG icons inside ANY button or span wrapper never collapse to 0x0! */
+.ew-icon-btn svg,
+.ew-workshop-btn svg,
+.ew-build-tool-btn svg,
+.ew-ws-floor-ctrl-btn svg,
+.ew-ws-floor-cutaway-btn svg,
+.ew-panel-collapse-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+/* Subtle metallic light sweep across buttons on hover */
+.ew-icon-btn::after,
+.ew-workshop-btn::after,
+.ew-build-tool-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 175, 0.18), transparent);
+  transform: rotate(25deg);
+  transition: left 0.45s ease;
+  pointer-events: none;
+}
+
+.ew-icon-btn:hover:not(:disabled)::after,
+.ew-workshop-btn:hover:not(:disabled)::after,
+.ew-build-tool-btn:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.ew-icon-btn:hover:not(:disabled) svg,
+.ew-workshop-btn:hover:not(:disabled) svg,
+.ew-build-tool-btn:hover:not(:disabled) svg {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(245, 205, 112, 0.55));
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. UNIFIED FORM CONTROLS (Dropdowns, Sliders, Checkboxes, Steppers, Scrollbars)
+ * --------------------------------------------------------------------------- */
+select.ew-ws-input,
+select.ew-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgba(14, 18, 26, 0.92);
+  background-image: linear-gradient(45deg, transparent 50%, #f5cd70 50%),
+                    linear-gradient(135deg, #f5cd70 50%, transparent 50%);
+  background-position: calc(100% - 14px) center, calc(100% - 9px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding: 6px 28px 6px 10px;
+  border: 1px solid rgba(222, 180, 100, 0.34);
+  border-radius: 6px;
+  color: var(--ew-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+select.ew-ws-input:hover,
+select.ew-select:hover,
+select.ew-ws-input:focus,
+select.ew-select:focus {
+  outline: none;
+  border-color: var(--ew-gold-main);
+  box-shadow: 0 0 10px rgba(245, 205, 112, 0.22), inset 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+select.ew-ws-input option,
+select.ew-select option,
+select.ew-ws-input optgroup,
+select.ew-select optgroup {
+  background-color: #12161f;
+  color: #f3ead8;
+}
+
+/* Unified Dark-Fantasy Range Sliders */
+input[type="range"].ew-slider,
+.ew-workshop-modal input[type="range"],
+#build-mode-panel input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: linear-gradient(90deg, rgba(245, 205, 112, 0.35), rgba(56, 189, 248, 0.35));
+  border: 1px solid rgba(222, 180, 100, 0.3);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].ew-slider::-webkit-slider-thumb,
+.ew-workshop-modal input[type="range"]::-webkit-slider-thumb,
+#build-mode-panel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff3c4, #f5cd70 55%, #b88428 100%);
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 8px rgba(245, 205, 112, 0.65);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].ew-slider::-webkit-slider-thumb:hover,
+.ew-workshop-modal input[type="range"]::-webkit-slider-thumb:hover,
+#build-mode-panel input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 12px rgba(245, 205, 112, 0.95);
+}
+
+/* Unified Checkboxes */
+input[type="checkbox"].ew-checkbox,
+.ew-workshop-modal input[type="checkbox"],
+#build-mode-panel input[type="checkbox"] {
+  accent-color: #f5cd70;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Unified Custom Scrollbars */
+.ew-workshop-modal ::-webkit-scrollbar,
+#build-mode-panel ::-webkit-scrollbar,
+.ew-custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ew-workshop-modal ::-webkit-scrollbar-track,
+#build-mode-panel ::-webkit-scrollbar-track,
+.ew-custom-scroll::-webkit-scrollbar-track {
+  background: rgba(10, 13, 18, 0.65);
+  border-radius: 4px;
+}
+
+.ew-workshop-modal ::-webkit-scrollbar-thumb,
+#build-mode-panel ::-webkit-scrollbar-thumb,
+.ew-custom-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(222, 180, 100, 0.45), rgba(168, 125, 52, 0.55));
+  border-radius: 4px;
+}
+
+.ew-workshop-modal ::-webkit-scrollbar-thumb:hover,
+#build-mode-panel ::-webkit-scrollbar-thumb:hover,
+.ew-custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(245, 205, 112, 0.8), rgba(204, 154, 68, 0.85));
+}
+

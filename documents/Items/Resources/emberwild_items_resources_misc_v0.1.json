@@ -1,0 +1,806 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.misc",
+        "name": "Sonstige natürliche Ressourcen",
+        "category": "resources",
+        "subcategory": "miscellaneous_natural_resources",
+        "version": "0.1.0",
+        "status": "draft",
+        "filename": "emberwild_items_resources_misc_v0.1.json",
+        "description": "Natürliche Rohstoffe und Substanzen, die keiner der übrigen Ressourcenunterkategorien eindeutig zugeordnet werden können. Dazu gehören natürliche Öle, Harze, Salze, Schwefelverbindungen, Gase, mineralische Naturstoffe und besondere organische oder anorganische Substanzen.",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_scale": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        },
+        "quality_scale": [
+            "Einfach",
+            "Standard",
+            "Hochwertig",
+            "Meisterhaft",
+            "Außergewöhnlich"
+        ],
+        "value_definition": "Basiswerte werden im späteren Wirtschafts- und Balancingprozess festgelegt."
+    },
+    "items": [
+        {
+            "id": "res.misc.natural_oil",
+            "name": "Naturöl",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Natürlich vorkommendes Öl aus pflanzlichen oder mineralischen Quellen. Die genaue Zusammensetzung hängt von seiner Herkunft ab.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Ölhaltige Pflanzen",
+                "Natürliche Ölquellen"
+            ],
+            "uses": [
+                "Handwerk",
+                "Pflegeprodukte",
+                "Brennstoff",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Pflanzliche und mineralische Öle können später als separate Untertypen geführt werden."
+        },
+        {
+            "id": "res.misc.animal_fat",
+            "name": "Tierfett",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Natürliches Fett aus tierischen Quellen. Es dient als Ausgangsstoff für Brennstoffe, Pflegeprodukte und verschiedene Handwerksprozesse.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tierkadaver",
+                "Tierhaltung",
+                "Jagd"
+            ],
+            "uses": [
+                "Seifenherstellung",
+                "Kerzenherstellung",
+                "Brennstoffe",
+                "Lebensmittel"
+            ],
+            "tradable": true,
+            "notes": "Überschneidung mit A6. Später entscheiden, ob Tierfett vollständig dort geführt wird."
+        },
+        {
+            "id": "res.misc.plant_oil",
+            "name": "Pflanzenöl",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Öl aus ölhaltigen Pflanzensamen oder Früchten. Es kann durch Pressen oder andere natürliche Gewinnungsverfahren gewonnen werden.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Ölsaaten",
+                "Ölfrüchte",
+                "Pflanzenpressung"
+            ],
+            "uses": [
+                "Lebensmittel",
+                "Seifen",
+                "Lampenöl",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Die Gewinnung erfolgt über eine spätere Verarbeitungskette."
+        },
+        {
+            "id": "res.misc.mineral_oil",
+            "name": "Mineralöl",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Natürlich vorkommende ölartige Substanz aus geologischen Lagerstätten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Natürliche Öllagerstätten",
+                "Unterirdische Gesteinsschichten"
+            ],
+            "uses": [
+                "Brennstoffe",
+                "Alchemie",
+                "Technische Anwendungen"
+            ],
+            "tradable": true,
+            "notes": "Die genaue chemische Zusammensetzung und Verfügbarkeit sind noch offen."
+        },
+        {
+            "id": "res.misc.tree_resin",
+            "name": "Baumharz",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Klebrige natürliche Substanz, die von bestimmten Bäumen abgesondert wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Nadelbäume",
+                "Harzreiche Bäume"
+            ],
+            "uses": [
+                "Klebstoffe",
+                "Versiegelungen",
+                "Handwerk",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Baumharz ist bereits in A1 enthalten. Eintrag dort bevorzugen und hier nicht doppelt führen."
+        },
+        {
+            "id": "res.misc.natural_latex",
+            "name": "Naturlatex",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Elastischer Pflanzensaft bestimmter Pflanzen, der sich zu flexiblen Materialien verarbeiten lässt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Latexhaltige Pflanzen",
+                "Besondere Unterweltgewächse"
+            ],
+            "uses": [
+                "Elastische Materialien",
+                "Versiegelungen",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Der unverarbeitete Pflanzensaft ist von fertigem Gummi zu unterscheiden."
+        },
+        {
+            "id": "res.misc.bee_wax",
+            "name": "Bienenwachs",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Natürlicher Wachsrohstoff aus Bienenstöcken.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Bienenstöcke",
+                "Imkerei"
+            ],
+            "uses": [
+                "Kerzen",
+                "Versiegelungen",
+                "Pflegeprodukte"
+            ],
+            "tradable": true,
+            "notes": "Bereits in A6 enthalten. Dieser Eintrag ist als Dublette markiert."
+        },
+        {
+            "id": "res.misc.earth_wax",
+            "name": "Erdwachs",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Natürlich vorkommende wachsartige Substanz aus mineralischen Lagerstätten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Mineralische Ablagerungen",
+                "Unterirdische Lagerstätten"
+            ],
+            "uses": [
+                "Kerzen",
+                "Versiegelungen",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Kann als mineralische Alternative zu Bienenwachs dienen."
+        },
+        {
+            "id": "res.misc.common_salt",
+            "name": "Steinsalz",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Natürliches kristallines Salz aus unterirdischen Salzlagerstätten.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Salzminen",
+                "Salzlagerstätten",
+                "Verdunstungsbecken"
+            ],
+            "uses": [
+                "Lebensmittel",
+                "Konservierung",
+                "Alchemie",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Wichtiger Rohstoff für Versorgung und Handel."
+        },
+        {
+            "id": "res.misc.sea_salt",
+            "name": "Meersalz",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Durch Verdunstung von Meerwasser gewonnenes natürliches Salz.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Küsten",
+                "Salzgärten",
+                "Salinen"
+            ],
+            "uses": [
+                "Lebensmittel",
+                "Konservierung",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Nur verfügbar, wenn die Welt entsprechende Küsten- oder Salzgewinnungsgebiete besitzt."
+        },
+        {
+            "id": "res.misc.mineral_salts",
+            "name": "Mineralsalze",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Natürlich vorkommende Salze und mineralische Verbindungen unterschiedlicher Zusammensetzung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Mineraladern",
+                "Salzablagerungen",
+                "Verdunstungsgebiete"
+            ],
+            "uses": [
+                "Alchemie",
+                "Düngemittel",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Konkrete Salzarten können später als eigene Items ergänzt werden."
+        },
+        {
+            "id": "res.misc.sulfur",
+            "name": "Schwefel",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Gelblicher, natürlich vorkommender elementarer Rohstoff aus mineralischen und vulkanischen Lagerstätten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Vulkanische Gebiete",
+                "Schwefelquellen",
+                "Mineralische Ablagerungen"
+            ],
+            "uses": [
+                "Alchemie",
+                "Verarbeitung",
+                "Besondere Handwerksrezepte"
+            ],
+            "tradable": true,
+            "notes": "Bereits in A2 enthalten. Dort als mineralischer Rohstoff bevorzugen."
+        },
+        {
+            "id": "res.misc.niter",
+            "name": "Salpeter",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Natürlich vorkommende Nitratablagerungen aus bestimmten trockenen oder organisch beeinflussten Umgebungen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Höhlenablagerungen",
+                "Trockene Lagerstätten",
+                "Organisch beeinflusste Böden"
+            ],
+            "uses": [
+                "Alchemie",
+                "Düngemittel",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Bereits in A2 enthalten. Dort als mineralischer Rohstoff bevorzugen."
+        },
+        {
+            "id": "res.misc.alum",
+            "name": "Alaun",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Ein natürlich vorkommendes Salzmineral, das in verschiedenen Handwerks- und Verarbeitungsprozessen eingesetzt werden kann.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Mineralische Lagerstätten",
+                "Verwitterte Gesteinsformationen"
+            ],
+            "uses": [
+                "Färberei",
+                "Gerberei",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Kann als Beizmittel in der späteren Textil- und Lederproduktion dienen."
+        },
+        {
+            "id": "res.misc.graphite",
+            "name": "Graphit",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Weiches, dunkles Mineral aus natürlichem Kohlenstoff.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Metamorphe Gesteine",
+                "Mineralische Lagerstätten"
+            ],
+            "uses": [
+                "Schreibmaterial",
+                "Schmiermittel",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Kann später auch in einer eigenen Mineralienunterkategorie geführt werden."
+        },
+        {
+            "id": "res.misc.natural_coal",
+            "name": "Naturkohle",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Natürlich vorkommender kohlenstoffreicher Brennstoff aus geologischen Ablagerungen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Kohleflöze",
+                "Unterirdische Lagerstätten"
+            ],
+            "uses": [
+                "Brennstoff",
+                "Metallverarbeitung",
+                "Wärmeerzeugung"
+            ],
+            "tradable": true,
+            "notes": "Von Holzkohle zu unterscheiden, die durch Verarbeitung von Holz entsteht."
+        },
+        {
+            "id": "res.misc.natural_gas",
+            "name": "Erdgas",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Natürlich vorkommendes brennbares Gas aus geologischen Lagerstätten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Unterirdische Gaslagerstätten",
+                "Geothermale Regionen"
+            ],
+            "uses": [
+                "Brennstoff",
+                "Wärmeerzeugung",
+                "Technische Anwendungen"
+            ],
+            "tradable": true,
+            "notes": "Die Lagerung und der Transport benötigen später eine geeignete Behälter- oder Versorgungslösung."
+        },
+        {
+            "id": "res.misc.mineral_gas",
+            "name": "Mineralisches Quellgas",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Einfach",
+            "description": "Natürlich austretendes Gas aus mineralischen und geologischen Quellen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Quellen",
+                "Spalten",
+                "Geothermale Gebiete"
+            ],
+            "uses": [
+                "Alchemie",
+                "Technische Anwendungen",
+                "Besondere Rezepturen"
+            ],
+            "tradable": true,
+            "notes": "Kann je nach Herkunft unterschiedliche Eigenschaften besitzen."
+        },
+        {
+            "id": "res.misc.geothermal_fluid",
+            "name": "Thermalwasser",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Natürlich erwärmtes Wasser aus geothermischen Quellen, das gelöste Mineralstoffe enthalten kann.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Heiße Quellen",
+                "Geothermale Gebiete",
+                "Unterirdische Wasseradern"
+            ],
+            "uses": [
+                "Alchemie",
+                "Bäder",
+                "Mineralgewinnung"
+            ],
+            "tradable": true,
+            "notes": "Wasser als Grundressource kann alternativ in einer eigenen Kategorie geführt werden."
+        },
+        {
+            "id": "res.misc.natural_bitumen",
+            "name": "Naturbitumen",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Eine zähe, dunkle und natürlich vorkommende organische Substanz aus geologischen Lagerstätten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Bitumenquellen",
+                "Ölhaltige Gesteine",
+                "Unterirdische Ablagerungen"
+            ],
+            "uses": [
+                "Abdichtungen",
+                "Bauarbeiten",
+                "Versiegelungen"
+            ],
+            "tradable": true,
+            "notes": "Von verarbeitetem Teer und künstlichen Bindemitteln zu unterscheiden."
+        },
+        {
+            "id": "res.misc.pumice",
+            "name": "Bimsstein",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein poröses, leichtes vulkanisches Gesteinsmaterial.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Vulkanische Gebiete",
+                "Alte Lavafelder"
+            ],
+            "uses": [
+                "Schleifmittel",
+                "Leichte Baustoffe",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Kann auch in A2 als Gesteinsrohstoff geführt werden."
+        },
+        {
+            "id": "res.misc.natural_tar",
+            "name": "Naturteer",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine zähflüssige, dunkle Substanz aus natürlichen organischen Ablagerungen oder bestimmten geologischen Quellen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Organische Ablagerungen",
+                "Natürliche Teerquellen"
+            ],
+            "uses": [
+                "Abdichtungen",
+                "Holzschutz",
+                "Bauarbeiten"
+            ],
+            "tradable": true,
+            "notes": "Die konkrete Gewinnungsmethode ist noch festzulegen."
+        },
+        {
+            "id": "res.misc.natural_pigment",
+            "name": "Naturpigment",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Natürlich vorkommende farbgebende mineralische oder organische Substanz.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Mineralische Ablagerungen",
+                "Farbige Erden",
+                "Pflanzenstoffe"
+            ],
+            "uses": [
+                "Färberei",
+                "Farbenherstellung",
+                "Dekoration",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Konkrete Farbpigmente können später als einzelne Items ergänzt werden."
+        },
+        {
+            "id": "res.misc.magnetic_ore_dust",
+            "name": "Magnetischer Mineralstaub",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Feines mineralisches Material mit ausgeprägten magnetischen Eigenschaften.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Magnetithaltige Lagerstätten",
+                "Besondere Gesteinsformationen"
+            ],
+            "uses": [
+                "Technische Handwerksarbeiten",
+                "Alchemie",
+                "Besondere Mechanismen"
+            ],
+            "tradable": true,
+            "notes": "Kann später für technische oder magische Mechanismen relevant werden."
+        },
+        {
+            "id": "res.misc.resonance_dust",
+            "name": "Resonanzstaub",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Feiner natürlicher Staub aus Materialien, die eine ungewöhnliche magische Resonanz aufweisen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Resonanzreiche Mineralien",
+                "Uralte Naturstätten",
+                "Magische Knoten"
+            ],
+            "uses": [
+                "Alchemie",
+                "Magische Handwerksrezepte",
+                "Artefaktverarbeitung"
+            ],
+            "tradable": true,
+            "notes": "Die genaue Herkunft und Abgrenzung zu Kristallstaub aus A7 müssen noch festgelegt werden."
+        },
+        {
+            "id": "res.misc.ether_vapor",
+            "name": "Ätherdampf",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Ein seltenes natürliches Dampf- oder Gasphänomen, das an Orten mit außergewöhnlicher magischer Aktivität auftreten kann.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Aktive magische Knoten",
+                "Ätherreiche Höhlen",
+                "Besondere Welt-Ereignisse"
+            ],
+            "uses": [
+                "Alchemie",
+                "Magische Mechanismen",
+                "Artefaktherstellung"
+            ],
+            "tradable": true,
+            "notes": "Lore-Ressource. Erfordert später eine geeignete Gewinnungs- und Lagerungsmechanik."
+        },
+        {
+            "id": "res.misc.lifefluid",
+            "name": "Lebensfluid",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Eine seltene natürliche Flüssigkeit aus besonders lebendigen und magisch beeinflussten Lebensräumen. Sie weist eine ungewöhnlich hohe biologische Aktivität auf.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Geflechtbäume",
+                "Uralte Naturstätten",
+                "Besondere Geflechtzonen"
+            ],
+            "uses": [
+                "Alchemie",
+                "Besondere Pflanzenzucht",
+                "Magische Handwerksrezepte"
+            ],
+            "tradable": true,
+            "notes": "Lore-Ressource. Muss später gegenüber Lebensharz aus A1 abgegrenzt werden."
+        },
+        {
+            "id": "res.misc.primordial_essence",
+            "name": "Uressenz",
+            "category": "resources",
+            "subcategory": "miscellaneous_natural_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Eine einzigartige natürliche Substanz aus uralten Quellen, die eine außergewöhnlich reine Form ursprünglicher Lebenskraft enthält.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Uralte Geflechtkerne",
+                "Einzigartige Welt-Ereignisse",
+                "Vergessene Naturstätten"
+            ],
+            "uses": [
+                "Einzigartige Artefakte",
+                "Besondere Weltmechanismen",
+                "Lore-Quests"
+            ],
+            "tradable": true,
+            "notes": "Einzigartige Lore-Ressource. Die Beziehung zur Macht Vaeliths muss später genauer definiert werden."
+        }
+    ]
+}

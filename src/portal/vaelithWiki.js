@@ -1,0 +1,1261 @@
+/**
+ * VAELITH – THE FRACTURED VEIL
+ * Official Archives & Interactive Encyclopedia (Die Wiki)
+ *
+ * Dedicated subpage controller featuring:
+ * - Wiki Header with title, live database statistics, and instant global search
+ * - Contextual Sidebar with filters (Rarity R1-R6, Category, Subcategory, World/Civilization, Act, Sort)
+ * - 4 Major Compendium Areas:
+ *   1. Items (1,122+ items + 234 recipes, In-Game Style Hover Tooltips + Full Inspector Modal)
+ *   2. NPCs (Full character profiles, schedules, work/alt spots, barks, and linked quests)
+ *   3. Quests (Acts I-VI questlines, prerequisites, follow-ups, multi-page dialogues, rewards, world mutations)
+ *   4. Lore (The 6 Story Acts, Dual Civilizations, Vaelith Weave & 7 Resonance Stages, Timeline & Curated Chronicles)
+ */
+
+import { itemCatalogue } from '../core/catalog/itemCatalogue.js';
+import { questCatalogue, STORY_ACTS } from '../core/catalog/questCatalogue.js';
+import { npcCatalogue } from '../core/catalog/npcCatalogue.js';
+import { vaelithI18n } from './vaelithI18n.js';
+
+export const RARITY_META = {
+  R1: { code: 'R1', key: 'common', labelDe: 'Gewöhnlich (R1)', labelEn: 'Common (R1)', color: '#9ca3af', border: 'rgba(156,163,175,0.4)', bg: 'rgba(156,163,175,0.08)' },
+  R2: { code: 'R2', key: 'uncommon', labelDe: 'Ungewöhnlich (R2)', labelEn: 'Uncommon (R2)', color: '#4ade80', border: 'rgba(74,222,128,0.45)', bg: 'rgba(74,222,128,0.09)' },
+  R3: { code: 'R3', key: 'rare', labelDe: 'Selten (R3)', labelEn: 'Rare (R3)', color: '#38bdf8', border: 'rgba(56,189,248,0.5)', bg: 'rgba(56,189,248,0.10)' },
+  R4: { code: 'R4', key: 'epic', labelDe: 'Episch (R4)', labelEn: 'Epic (R4)', color: '#c084fc', border: 'rgba(192,132,252,0.55)', bg: 'rgba(192,132,252,0.11)' },
+  R5: { code: 'R5', key: 'legendary', labelDe: 'Legendär (R5)', labelEn: 'Legendary (R5)', color: '#fb923c', border: 'rgba(251,146,60,0.6)', bg: 'rgba(251,146,60,0.12)' },
+  R6: { code: 'R6', key: 'unique', labelDe: 'Mythisch / Vaelith-Relikt (R6)', labelEn: 'Mythic / Vaelith Relic (R6)', color: '#2ed3c6', border: 'rgba(46,211,198,0.75)', bg: 'rgba(46,211,198,0.14)' },
+};
+
+const LORE_COMPENDIUM_CHAPTERS = [
+  {
+    id: 'lore_duality',
+    category: 'civilizations',
+    badge: 'Zivilisationen & Kosmologie',
+    title: 'Die Zwei Welten: Oberwelt (Sonnenglanz) & Unterwelt (Kaelor)',
+    subtitle: 'Zwei getrennte Kulturen, vereint durch ein vergessenes Erbe',
+    summary: 'Seit der Großen Katastrophe entwickelten sich die Oberfläche und die Tiefe völlig unabhängig voneinander – und besitzen doch genau das, was der anderen Seite zum Überleben fehlt.',
+    content: `
+      <h4>Die Oberwelt – Reich des Sonnenglanzes</h4>
+      <p>Die Oberwelt ist geprägt von weiten Wäldern, fruchtbaren Ebenen, mittelalterlichen Wehrstädten wie <strong>Emberwatch</strong> und den nebelverhangenen <strong>Grauen Feldern</strong>. Ihre Bewohner beherrschen Landwirtschaft, Viehzucht, Holzverarbeitung, Naturheilkunde und traditionelle Schmiedekunst. Doch für sie sind die alten Ruinen ihrer Vorfahren bloße Stätten des Aberglaubens.</p>
+      <h4>Die Unterwelt – Die Techno-Magischen Kuppeln von Kaelor</h4>
+      <p>Tief unter der Erdkruste erstrecken sich gigantische, von biolumineszenten Kristallen und Vaelith-Leitungen erleuchtete Kavernen. In <strong>Kaelor</strong> hat eine hochentwickelte Zivilisation überlebt, die Präzisionsmechanik, Kristall-Energietechnik und Resonanz-Schmiedekunst vereint. Doch der Unterwelt mangelt es an organischen Rohstoffen, Saatgut, Holz und frischer Biomasse.</p>
+      <h4>Das Gesetz der Symbiose</h4>
+      <p>Der Vater des Helden erkannte als Erster: Keine der beiden Welten kann langfristig allein bestehen. Die Oberwelt braucht das Wissen, die Energie und den Schutz der Tiefe – die Unterwelt braucht die lebendige Natur der Oberfläche.</p>
+    `,
+  },
+  {
+    id: 'lore_vaelith_weave',
+    category: 'weave',
+    badge: 'Das Magische System',
+    title: 'Das Vaelith-Geflecht & Die 7 Stufen der Resonanz',
+    subtitle: 'Keine gewöhnliche Zauberei, sondern die Harmonie der Welt selbst',
+    summary: 'Vaelith ist ein lebendiges, weltumspannendes Resonanznetzwerk aus Ley-Linien, Obelisken und Kristallknoten, das beide Reiche durchzieht.',
+    content: `
+      <h4>Was ist Vaelith?</h4>
+      <p>In dieser Welt wirkt der Spieler keine losgelösten Sprüche aus dem Nichts. Stattdessen trägt er das Blut beider Welten in sich und kann dadurch mit <strong>Vaelith</strong> in Resonanz treten. Wo Vaelith geschwächt ist, breiten sich Asche-Dürre und Verfall aus; wo Knotenpunkte geheilt werden, kehren Licht, reine Luft und kristalline Ordnung zurück.</p>
+      <h4>Die 7 Stufen der Vaelith-Resonanz</h4>
+      <ul>
+        <li><strong>Stufe 1 – Das Flüstern:</strong> Erste Wahrnehmung von Ley-Linien und verborgenen Siegeln durch das Amulett der Mutter.</li>
+        <li><strong>Stufe 2 – Knoten-Impuls:</strong> Fähigkeit, erloschene Feldschreine und kleinere Obelisken wieder zu entzünden.</li>
+        <li><strong>Stufe 3 – Harmonische Brücke:</strong> Öffnen versiegelter Tore und uralter Aufzugsschächte zwischen Ober- und Unterwelt.</li>
+        <li><strong>Stufe 4 – Geflecht-Schmiedekunst:</strong> Verschmelzen von Oberwelt-Stahl mit Kaelor-Resonanzkristallen (Seltenheit R4–R5).</li>
+        <li><strong>Stufe 5 – Äther-Transfer:</strong> Aktivierung des antiken Transport- und Schnellreisenetzwerks.</li>
+        <li><strong>Stufe 6 – Architekten-Resonanz:</strong> Rekonstruktion ganzer Siedlungen und monumentaler Bauwerke über das Geflecht.</li>
+        <li><strong>Stufe 7 – Krone der Wiedervereinigung:</strong> Vollständige Synchronisation beider Zivilisationen im Neuen Zeitalter (R6-Artefakte).</li>
+      </ul>
+    `,
+  },
+  {
+    id: 'lore_catastrophe_timeline',
+    category: 'history',
+    badge: 'Chronologie',
+    title: 'Die Große Katastrophe & Die Chronik der Trennung',
+    subtitle: 'Vom Goldenen Zeitalter der Erbauer bis zum Erwachen des Erben',
+    summary: 'Wie ein Überlastungsbruch im zentralen Vaelith-Kern die Kontinente spaltete und warum der Vater alles riskierte, um den Schleier zu heilen.',
+    content: `
+      <h4>Zeitalter I: Die Ära der Erbauer</h4>
+      <p>Ober- und Unterwelt waren einst durch gewaltige Aufzugstürme und leuchtende Resonanzstraßen verbunden. Das Vaelith-Geflecht versorgte Städte am Himmel wie in der Tiefe gleichermaßen.</p>
+      <h4>Zeitalter II: Der Riss des Schleiers (The Fractured Veil)</h4>
+      <p>Durch eine katastrophale Resonanz-Überladung zerbrach der Hauptknoten. Um die Welt vor dem völligen Kollaps zu retten, versiegelten die Architekten die Schächte. Die Oberfläche fiel in ein mittelalterliches Zeitalter zurück, während die Tiefe im Verborgenen weiterforschte.</p>
+      <h4>Zeitalter III: Die Reise des Vaters</h4>
+      <p>Jahrhunderte später gelang es einem brillanten Ingenieur und Gelehrten aus Kaelor – deinem Vater –, einen vergessenen Aufzug zu reparieren. Er stieg in die Oberwelt auf, verliebte sich in deine Mutter und hinterließ überall in der Welt verschlüsselte Relikte und Tagebücher, die nur ihr gemeinsames Kind aktivieren kann.</p>
+    `,
+  },
+  {
+    id: 'lore_transport_reconstruction',
+    category: 'systems',
+    badge: 'Weltmechanik & Fortschritt',
+    title: 'Siedlungs-Wiederaufbau, NPC-Reaktionsstufen & Handelsnetzwerke',
+    subtitle: 'Wie jede erfüllte Quest die physische Spielwelt sichtbar verändert',
+    summary: 'In Vaelith bleibt kein Fortschritt abstrakt: Ruinen werden zu blühenden Stützpunkten, Misstrauen wandelt sich in Bündnisse.',
+    content: `
+      <h4>Dynamische Weltveränderung</h4>
+      <p>Wenn du in einem Gebiet Vaelith-Knoten reinigst und Handelswege sicherst, verändert sich die Umgebung dauerhaft: Eingestürzte Brücken werden repariert, Laternen leuchten in türkis-goldenem Licht, und Händler aus Kaelor errichten Stände neben den Handwerkern von Emberwatch.</p>
+      <h4>Die 5 NPC-Reaktionsstufen</h4>
+      <p>Bewohner reagieren dynamisch auf deinen Resonanzrang und deine Taten: Von anfänglicher <em>Skepsis</em> über <em>Neugier</em> und <em>Respekt</em> bis hin zu <em>Tiefer Verbundenheit</em> und <em>Verehrung als Hüter des Geflechts</em>.</p>
+    `,
+  },
+];
+
+export class VaelithWikiController {
+  constructor(portalApp) {
+    this.portal = portalApp;
+    this.activeSection = 'items'; // 'items' | 'npcs' | 'quests' | 'lore'
+    this.searchQuery = '';
+
+    // Item Filters
+    this.itemCategory = 'all';
+    this.itemSubcategory = 'all';
+    this.itemRarity = 'all';
+    this.itemCivilization = 'all';
+    this.itemQuality = 'all';
+    this.itemSort = 'rarity_desc';
+    this.itemPage = 1;
+    this.itemsPerPage = 48;
+    this.showRecipesOnly = false;
+
+    // NPC Filters
+    this.npcCivilization = 'all';
+    this.npcRoleFilter = 'all';
+
+    // Quest Filters
+    this.questAct = 'all';
+    this.questKind = 'all';
+    this.questArea = 'all';
+
+    // Lore Filters
+    this.loreCategory = 'all';
+
+    // Tooltip & Modal state
+    this.tooltipEl = null;
+  }
+
+  initTooltipContainer() {
+    if (document.getElementById('v-wiki-ingame-tooltip')) {
+      this.tooltipEl = document.getElementById('v-wiki-ingame-tooltip');
+      return;
+    }
+    const el = document.createElement('div');
+    el.id = 'v-wiki-ingame-tooltip';
+    el.className = 'v-ingame-tooltip';
+    el.style.display = 'none';
+    document.body.appendChild(el);
+    this.tooltipEl = el;
+  }
+
+  setSection(sec) {
+    if (['items', 'npcs', 'quests', 'lore'].includes(sec)) {
+      this.activeSection = sec;
+      this.itemPage = 1;
+      this.refreshView();
+    }
+  }
+
+  refreshView() {
+    const container = document.getElementById('v-wiki-mount');
+    if (!container) return;
+    container.innerHTML = this.renderWikiLayout();
+    this.bindEvents(container);
+  }
+
+  getRarityInfo(item) {
+    const grade = item.rarityGrade || (
+      item.rarity === 'unique' ? 'R6' :
+      item.rarity === 'legendary' ? 'R5' :
+      item.rarity === 'epic' ? 'R4' :
+      item.rarity === 'rare' ? 'R3' :
+      item.rarity === 'uncommon' || item.rarity === 'magic' ? 'R2' : 'R1'
+    );
+    return RARITY_META[grade] || RARITY_META.R1;
+  }
+
+  getFilteredItems() {
+    const q = this.searchQuery.trim().toLowerCase();
+    let list = itemCatalogue.getAll();
+
+    if (this.itemCategory !== 'all') {
+      list = list.filter(it => it.category === this.itemCategory);
+    }
+    if (this.itemSubcategory !== 'all') {
+      list = list.filter(it => (it.subcategory || it.type) === this.itemSubcategory);
+    }
+    if (this.itemRarity !== 'all') {
+      list = list.filter(it => {
+        const r = this.getRarityInfo(it);
+        return r.code === this.itemRarity || it.rarity === this.itemRarity;
+      });
+    }
+    if (this.itemCivilization !== 'all') {
+      list = list.filter(it => it.civilization === this.itemCivilization || it.civilization === 'both');
+    }
+    if (this.itemQuality !== 'all') {
+      list = list.filter(it => (it.quality || 'Normal') === this.itemQuality);
+    }
+    if (q) {
+      list = list.filter(it =>
+        it.name.toLowerCase().includes(q) ||
+        it.id.toLowerCase().includes(q) ||
+        (it.category && it.category.toLowerCase().includes(q)) ||
+        (it.subcategory && it.subcategory.toLowerCase().includes(q)) ||
+        (it.lore && it.lore.toLowerCase().includes(q))
+      );
+    }
+
+    // Sorting
+    const rarityRank = { R1: 1, R2: 2, R3: 3, R4: 4, R5: 5, R6: 6 };
+    list.sort((a, b) => {
+      const ra = rarityRank[this.getRarityInfo(a).code] || 1;
+      const rb = rarityRank[this.getRarityInfo(b).code] || 1;
+      if (this.itemSort === 'rarity_desc') return rb - ra || a.name.localeCompare(b.name);
+      if (this.itemSort === 'rarity_asc') return ra - rb || a.name.localeCompare(b.name);
+      if (this.itemSort === 'name_asc') return a.name.localeCompare(b.name);
+      if (this.itemSort === 'value_desc') return (b.baseValue || 0) - (a.baseValue || 0);
+      return 0;
+    });
+
+    return list;
+  }
+
+  getFilteredNpcs() {
+    const q = this.searchQuery.trim().toLowerCase();
+    let list = npcCatalogue.getAll();
+    if (this.npcCivilization !== 'all') {
+      list = list.filter(n => n.civilization === this.npcCivilization);
+    }
+    if (this.npcRoleFilter !== 'all') {
+      list = list.filter(n => n.workMode === this.npcRoleFilter || n.jobId === this.npcRoleFilter);
+    }
+    if (q) {
+      list = list.filter(n =>
+        n.name.toLowerCase().includes(q) ||
+        (n.title && n.title.toLowerCase().includes(q)) ||
+        (n.jobTitle && n.jobTitle.toLowerCase().includes(q)) ||
+        (n.lore && n.lore.toLowerCase().includes(q))
+      );
+    }
+    return list;
+  }
+
+  getFilteredQuests() {
+    const q = this.searchQuery.trim().toLowerCase();
+    let list = questCatalogue.getAll();
+    if (this.questAct !== 'all') {
+      list = list.filter(qu => String(qu.act || 1) === String(this.questAct));
+    }
+    if (this.questKind !== 'all') {
+      list = list.filter(qu => qu.kind === this.questKind);
+    }
+    if (this.questArea !== 'all') {
+      list = list.filter(qu => qu.area === this.questArea);
+    }
+    if (q) {
+      list = list.filter(qu =>
+        (qu.title && qu.title.toLowerCase().includes(q)) ||
+        qu.id.toLowerCase().includes(q) ||
+        (qu.summary && qu.summary.toLowerCase().includes(q)) ||
+        (qu.description && qu.description.toLowerCase().includes(q))
+      );
+    }
+    return list;
+  }
+
+  renderWikiLayout() {
+    const totalItems = itemCatalogue.getAll().length;
+    const totalRecipes = itemCatalogue.getRecipes().length;
+    const totalNpcs = npcCatalogue.getAll().length;
+    const totalQuests = questCatalogue.getAll().length;
+
+    return `
+      <div class="v-wiki-page">
+        <!-- WIKI TOP HEADER -->
+        <header class="v-wiki-header">
+          <div class="v-wiki-header-inner">
+            <div class="v-wiki-title-block">
+              <div class="v-wiki-breadcrumb">
+                <button class="v-wiki-back-btn" onclick="window.vaelithPortal.navigateTo('awakening')">
+                  ← Zurück zur Hauptseite
+                </button>
+                <span class="v-wiki-crumb-sep">/</span>
+                <span class="v-wiki-crumb-curr">The Archives · Das Große Kompendium</span>
+              </div>
+              <h1 class="v-wiki-main-title">THE ARCHIVES <span class="v-wiki-title-sub">— ENZYKLOPÄDIE VON VAELITH</span></h1>
+              <p class="v-wiki-main-desc">
+                Vollständiges, live mit der Spieldatenbank synchronisiertes Wissensarchiv über alle ${totalItems.toLocaleString('de-DE')} Gegenstände, ${totalRecipes} Handwerksrezepte, ${totalNpcs} Persönlichkeiten, ${totalQuests} Quests und die Chroniken der sechs Akte.
+              </p>
+            </div>
+
+            <div class="v-wiki-header-right">
+              <div class="v-wiki-global-search">
+                <span class="v-wiki-search-icon">🔍</span>
+                <input
+                  type="text"
+                  id="v-wiki-search-input"
+                  value="${this._escapeHtml(this.searchQuery)}"
+                  placeholder="Archiv durchsuchen (Name, ID, Lore, Beruf, Region...)"
+                />
+                ${this.searchQuery ? `<button class="v-wiki-search-clear" id="v-wiki-search-clear" title="Suche leeren">✕</button>` : ''}
+              </div>
+
+              <div class="v-wiki-stat-pills">
+                <div class="v-wiki-stat-pill ${this.activeSection === 'items' ? 'active' : ''}" onclick="window.vaelithPortal.wiki.setSection('items')">
+                  <span class="v-wsp-val">${totalItems}</span>
+                  <span class="v-wsp-lbl">Items & ${totalRecipes} Rezepte</span>
+                </div>
+                <div class="v-wiki-stat-pill ${this.activeSection === 'npcs' ? 'active' : ''}" onclick="window.vaelithPortal.wiki.setSection('npcs')">
+                  <span class="v-wsp-val">${totalNpcs}</span>
+                  <span class="v-wsp-lbl">NPCs & Seelen</span>
+                </div>
+                <div class="v-wiki-stat-pill ${this.activeSection === 'quests' ? 'active' : ''}" onclick="window.vaelithPortal.wiki.setSection('quests')">
+                  <span class="v-wsp-val">${totalQuests}</span>
+                  <span class="v-wsp-lbl">Quests (Akte I–VI)</span>
+                </div>
+                <div class="v-wiki-stat-pill ${this.activeSection === 'lore' ? 'active' : ''}" onclick="window.vaelithPortal.wiki.setSection('lore')">
+                  <span class="v-wsp-val">6 Akte</span>
+                  <span class="v-wsp-lbl">Lore & Chronik</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 CENTRAL WIKI AREA TABS -->
+          <div class="v-wiki-major-tabs">
+            <button class="v-wiki-major-tab ${this.activeSection === 'items' ? 'active' : ''}" data-sec="items">
+              <span class="v-wmt-icon">⚔️</span>
+              <div class="v-wmt-text">
+                <strong>ITEMS & ARTEFAKTE</strong>
+                <span>${totalItems} Gegenstände · ${totalRecipes} Rezepte · R1–R6</span>
+              </div>
+            </button>
+            <button class="v-wiki-major-tab ${this.activeSection === 'npcs' ? 'active' : ''}" data-sec="npcs">
+              <span class="v-wmt-icon">👥</span>
+              <div class="v-wmt-text">
+                <strong>NPC'S & BEWOHNER</strong>
+                <span>${totalNpcs} Charaktere · Berufe & Tagesabläufe</span>
+              </div>
+            </button>
+            <button class="v-wiki-major-tab ${this.activeSection === 'quests' ? 'active' : ''}" data-sec="quests">
+              <span class="v-wmt-icon">📜</span>
+              <div class="v-wmt-text">
+                <strong>QUESTS & GESCHICHTEN</strong>
+                <span>${totalQuests} Quests · Questreihen & Weltfolgen</span>
+              </div>
+            </button>
+            <button class="v-wiki-major-tab ${this.activeSection === 'lore' ? 'active' : ''}" data-sec="lore">
+              <span class="v-wmt-icon">🏛️</span>
+              <div class="v-wmt-text">
+                <strong>LORE & WELTGEFÜGE</strong>
+                <span>Oberwelt, Unterwelt & Das Vaelith-Geflecht</span>
+              </div>
+            </button>
+          </div>
+        </header>
+
+        <!-- WIKI BODY: SIDEBAR + MAIN STAGE -->
+        <div class="v-wiki-workspace">
+          <aside class="v-wiki-sidebar">
+            ${this.renderSidebar()}
+          </aside>
+          <section class="v-wiki-main-content">
+            ${this.renderActiveSectionContent()}
+          </section>
+        </div>
+      </div>
+    `;
+  }
+
+  renderSidebar() {
+    if (this.activeSection === 'items') {
+      const categories = itemCatalogue.getCategories();
+      const subcategories = itemCatalogue.getSubcategories(this.itemCategory);
+      return `
+        <div class="v-wiki-sidebar-box">
+          <div class="v-wsb-header">
+            <h3>🎛️ ITEM-FILTER & ANSICHT</h3>
+            <button class="v-wsb-reset" id="v-wiki-reset-filters">Zurücksetzen</button>
+          </div>
+
+          <!-- Mode Switch: Items vs Recipes -->
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Katalog-Modus</label>
+            <div class="v-wsb-toggle-row">
+              <button class="v-wsb-mode-btn ${!this.showRecipesOnly ? 'active' : ''}" data-recipe-mode="items">
+                📦 Gegenstände (${itemCatalogue.getAll().length})
+              </button>
+              <button class="v-wsb-mode-btn ${this.showRecipesOnly ? 'active' : ''}" data-recipe-mode="recipes">
+                📜 Rezepte (${itemCatalogue.getRecipes().length})
+              </button>
+            </div>
+          </div>
+
+          <!-- Rarity R1-R6 -->
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Seltenheitsstufe (R1 – R6)</label>
+            <div class="v-wsb-rarity-pills">
+              <button class="v-rarity-pill ${this.itemRarity === 'all' ? 'active' : ''}" data-rarity="all">Alle Stufen</button>
+              ${Object.values(RARITY_META).map(r => `
+                <button
+                  class="v-rarity-pill ${this.itemRarity === r.code ? 'active' : ''}"
+                  data-rarity="${r.code}"
+                  style="--r-color: ${r.color}; --r-border: ${r.border}; --r-bg: ${r.bg};"
+                >
+                  <span class="v-rp-dot" style="background:${r.color}"></span>
+                  <span>${r.labelDe}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Hauptkategorie</label>
+            <select id="v-wiki-item-cat" class="v-wsb-select">
+              <option value="all" ${this.itemCategory === 'all' ? 'selected' : ''}>Alle Kategorien</option>
+              ${categories.map(cat => `
+                <option value="${cat}" ${this.itemCategory === cat ? 'selected' : ''}>
+                  ${itemCatalogue.getCategoryName(cat)} (${itemCatalogue.getByCategory(cat).length})
+                </option>
+              `).join('')}
+            </select>
+          </div>
+
+          <!-- Subcategory -->
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Unterkategorie / Typ</label>
+            <select id="v-wiki-item-subcat" class="v-wsb-select">
+              <option value="all" ${this.itemSubcategory === 'all' ? 'selected' : ''}>Alle Unterkategorien (${subcategories.length})</option>
+              ${subcategories.map(sub => `
+                <option value="${sub}" ${this.itemSubcategory === sub ? 'selected' : ''}>${sub}</option>
+              `).join('')}
+            </select>
+          </div>
+
+          <!-- World / Civilization Origin -->
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Herkunft / Zivilisation</label>
+            <select id="v-wiki-item-civ" class="v-wsb-select">
+              <option value="all" ${this.itemCivilization === 'all' ? 'selected' : ''}>Alle Reiche</option>
+              <option value="oberwelt" ${this.itemCivilization === 'oberwelt' ? 'selected' : ''}>☀️ Oberwelt (Sonnenglanz)</option>
+              <option value="unterwelt" ${this.itemCivilization === 'unterwelt' ? 'selected' : ''}>🔥 Unterwelt (Kaelor / Tiefenglut)</option>
+              <option value="vaelith" ${this.itemCivilization === 'vaelith' ? 'selected' : ''}>✨ Vaelith-Geflecht</option>
+              <option value="both" ${this.itemCivilization === 'both' ? 'selected' : ''}>☯️ Vereinte Reiche</option>
+            </select>
+          </div>
+
+          <!-- Sort Order -->
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Sortierung</label>
+            <select id="v-wiki-item-sort" class="v-wsb-select">
+              <option value="rarity_desc" ${this.itemSort === 'rarity_desc' ? 'selected' : ''}>Seltenheit (R6 → R1)</option>
+              <option value="rarity_asc" ${this.itemSort === 'rarity_asc' ? 'selected' : ''}>Seltenheit (R1 → R6)</option>
+              <option value="name_asc" ${this.itemSort === 'name_asc' ? 'selected' : ''}>Alphabetisch (A → Z)</option>
+              <option value="value_desc" ${this.itemSort === 'value_desc' ? 'selected' : ''}>Handelswert (Höchster zuerst)</option>
+            </select>
+          </div>
+
+          <div class="v-wsb-info-card">
+            <h4>💡 In-Game Tooltip & Inspector</h4>
+            <p>Bewege die Maus über ein Item für den <strong>Live In-Game-Tooltip</strong> oder klicke auf eine Karte für das vollständige <strong>Datenblatt inkl. Rezepten & Fundorten</strong>.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    if (this.activeSection === 'npcs') {
+      return `
+        <div class="v-wiki-sidebar-box">
+          <div class="v-wsb-header">
+            <h3>👥 NPC-FILTER</h3>
+            <button class="v-wsb-reset" id="v-wiki-reset-filters">Zurücksetzen</button>
+          </div>
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Zugehörigkeit / Fraktion</label>
+            <select id="v-wiki-npc-civ" class="v-wsb-select">
+              <option value="all" ${this.npcCivilization === 'all' ? 'selected' : ''}>Alle Fraktionen</option>
+              <option value="crown" ${this.npcCivilization === 'crown' ? 'selected' : ''}>👑 Krone & Oberwelt-Garnison</option>
+              <option value="oberwelt" ${this.npcCivilization === 'oberwelt' ? 'selected' : ''}>☀️ Freie Siedler der Oberwelt</option>
+              <option value="unterwelt" ${this.npcCivilization === 'unterwelt' ? 'selected' : ''}>⚙️ Kaelor & Unterwelt</option>
+            </select>
+          </div>
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Tagesablauf / Arbeitsmodus</label>
+            <select id="v-wiki-npc-role" class="v-wsb-select">
+              <option value="all" ${this.npcRoleFilter === 'all' ? 'selected' : ''}>Alle Tätigkeiten</option>
+              <option value="work" ${this.npcRoleFilter === 'work' ? 'selected' : ''}>⚒️ Handwerk & Stationäre Arbeit</option>
+              <option value="patrol" ${this.npcRoleFilter === 'patrol' ? 'selected' : ''}>🛡️ Patrouille & Wachdienst</option>
+              <option value="idle" ${this.npcRoleFilter === 'idle' ? 'selected' : ''}>📖 Chronik, Handel & Studium</option>
+            </select>
+          </div>
+          <div class="v-wsb-info-card">
+            <h4>🔗 Dynamische Seelen-Verknüpfung</h4>
+            <p>Jeder NPC im Archiv zeigt seine exakten Arbeitsplätze, Ruhepunkte, Zitate und sämtliche mit ihm verknüpften Quests.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    if (this.activeSection === 'quests') {
+      return `
+        <div class="v-wiki-sidebar-box">
+          <div class="v-wsb-header">
+            <h3>📜 QUEST-FILTER</h3>
+            <button class="v-wsb-reset" id="v-wiki-reset-filters">Zurücksetzen</button>
+          </div>
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Story-Akt (Akte I – VI)</label>
+            <div class="v-wsb-rarity-pills">
+              <button class="v-rarity-pill ${this.questAct === 'all' ? 'active' : ''}" data-qact="all">Alle 6 Akte</button>
+              ${STORY_ACTS.map(a => `
+                <button class="v-rarity-pill ${String(this.questAct) === String(a.id) ? 'active' : ''}" data-qact="${a.id}">
+                  <span>${a.title}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Quest-Typ</label>
+            <select id="v-wiki-quest-kind" class="v-wsb-select">
+              <option value="all" ${this.questKind === 'all' ? 'selected' : ''}>Alle Quest-Arten</option>
+              <option value="main" ${this.questKind === 'main' ? 'selected' : ''}>🌟 Hauptquest (Story-Linie)</option>
+              <option value="side" ${this.questKind === 'side' ? 'selected' : ''}>🧭 Nebenquest & Welterkundung</option>
+            </select>
+          </div>
+          <div class="v-wsb-group">
+            <label class="v-wsb-label">Zielregion</label>
+            <select id="v-wiki-quest-area" class="v-wsb-select">
+              <option value="all" ${this.questArea === 'all' ? 'selected' : ''}>Alle Regionen</option>
+              <option value="town" ${this.questArea === 'town' ? 'selected' : ''}>🏰 Emberwatch / Sanktuarium</option>
+              <option value="greyfields" ${this.questArea === 'greyfields' ? 'selected' : ''}>🌫️ Die Grauen Felder</option>
+              <option value="catacombs" ${this.questArea === 'catacombs' ? 'selected' : ''}>🏛️ Die Ertrunkenen Katakomben</option>
+              <option value="hollow" ${this.questArea === 'hollow' ? 'selected' : ''}>🔥 Die Brennende Senke & Kaelor</option>
+              <option value="throne" ${this.questArea === 'throne' ? 'selected' : ''}>👑 Der Aschethron & Vaelith-Kern</option>
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    // Lore sidebar
+    return `
+      <div class="v-wiki-sidebar-box">
+        <div class="v-wsb-header">
+          <h3>🏛️ LORE-KAPITEL</h3>
+        </div>
+        <div class="v-wsb-rarity-pills">
+          <button class="v-rarity-pill ${this.loreCategory === 'all' ? 'active' : ''}" data-lorecat="all">Alle Überlieferungen</button>
+          <button class="v-rarity-pill ${this.loreCategory === 'acts' ? 'active' : ''}" data-lorecat="acts">📖 Die 6 Story-Akte</button>
+          <button class="v-rarity-pill ${this.loreCategory === 'civilizations' ? 'active' : ''}" data-lorecat="civilizations">⚖️ Oberwelt & Unterwelt</button>
+          <button class="v-rarity-pill ${this.loreCategory === 'weave' ? 'active' : ''}" data-lorecat="weave">✨ Das Vaelith-Geflecht</button>
+          <button class="v-rarity-pill ${this.loreCategory === 'history' ? 'active' : ''}" data-lorecat="history">⏳ Chronologie & Katastrophe</button>
+        </div>
+      </div>
+    `;
+  }
+
+  renderActiveSectionContent() {
+    if (this.activeSection === 'items') {
+      return this.showRecipesOnly ? this.renderRecipesCatalog() : this.renderItemsCatalog();
+    }
+    if (this.activeSection === 'npcs') {
+      return this.renderNpcsCatalog();
+    }
+    if (this.activeSection === 'quests') {
+      return this.renderQuestsCatalog();
+    }
+    return this.renderLoreCatalog();
+  }
+
+  renderItemsCatalog() {
+    const filtered = this.getFilteredItems();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / this.itemsPerPage));
+    if (this.itemPage > totalPages) this.itemPage = totalPages;
+    const startIdx = (this.itemPage - 1) * this.itemsPerPage;
+    const pageItems = filtered.slice(startIdx, startIdx + this.itemsPerPage);
+
+    return `
+      <div class="v-wiki-results-bar">
+        <div>
+          <strong>${filtered.length.toLocaleString('de-DE')}</strong> Gegenstände gefunden
+          <span class="v-wrb-sub">(Zeige ${filtered.length ? startIdx + 1 : 0}–${Math.min(startIdx + this.itemsPerPage, filtered.length)} · Seite ${this.itemPage} von ${totalPages})</span>
+        </div>
+        <div class="v-wiki-pagination">
+          <button class="v-page-btn" data-page="${this.itemPage - 1}" ${this.itemPage <= 1 ? 'disabled' : ''}>◀ Vorherige</button>
+          <span class="v-page-indicator">Seite ${this.itemPage} / ${totalPages}</span>
+          <button class="v-page-btn" data-page="${this.itemPage + 1}" ${this.itemPage >= totalPages ? 'disabled' : ''}>Nächste ▶</button>
+        </div>
+      </div>
+
+      <div class="v-wiki-items-grid">
+        ${pageItems.map(item => {
+          const r = this.getRarityInfo(item);
+          const catLabel = itemCatalogue.getCategoryName(item.category);
+          const civLabel = itemCatalogue.getCivilizationName(item.civilization);
+          const recipesCount = itemCatalogue.getRecipesForItem(item.id).length;
+
+          return `
+            <article
+              class="v-wiki-item-card"
+              data-item-id="${this._escapeHtml(item.id)}"
+              style="--item-r-color: ${r.color}; --item-r-border: ${r.border}; --item-r-bg: ${r.bg};"
+            >
+              <div class="v-wic-top">
+                <div class="v-wic-icon-wrap">
+                  <span class="v-wic-icon">${item.icon || '📦'}</span>
+                </div>
+                <div class="v-wic-badges">
+                  <span class="v-wic-rarity-badge">${r.code}</span>
+                  ${item.quality && item.quality !== 'Normal' ? `<span class="v-wic-qual-badge">${this._escapeHtml(item.quality)}</span>` : ''}
+                </div>
+              </div>
+
+              <h3 class="v-wic-name">${this._escapeHtml(item.name)}</h3>
+              <div class="v-wic-meta">
+                <span>${this._escapeHtml(catLabel)}</span>
+                ${item.subcategory ? `<span>• ${this._escapeHtml(item.subcategory)}</span>` : ''}
+              </div>
+
+              <p class="v-wic-lore">${this._escapeHtml(item.lore || 'Ein katalogisiertes Objekt aus den Archiven von Vaelith.')}</p>
+
+              <div class="v-wic-stats-strip">
+                ${item.combatValues?.base_damage ? `<span class="v-wic-stat">⚔️ Schaden: <strong>${item.combatValues.base_damage}</strong></span>` : ''}
+                ${item.defenseValues?.physical_protection ? `<span class="v-wic-stat">🛡️ Schutz: <strong>${item.defenseValues.physical_protection}</strong></span>` : ''}
+                ${item.durability ? `<span class="v-wic-stat">🔧 Haltbarkeit: <strong>${item.durability}</strong></span>` : ''}
+                <span class="v-wic-stat">🪙 Wert: <strong>${item.baseValue || 10}</strong></span>
+                ${recipesCount > 0 ? `<span class="v-wic-stat v-wic-recipe-tag">📜 ${recipesCount} Rezept(e)</span>` : ''}
+              </div>
+
+              <div class="v-wic-footer">
+                <span class="v-wic-civ">${this._escapeHtml(civLabel)}</span>
+                <span class="v-wic-inspect-link">Details & Werte →</span>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+
+      ${totalPages > 1 ? `
+        <div class="v-wiki-results-bar v-wiki-bottom-bar">
+          <div class="v-wiki-pagination">
+            <button class="v-page-btn" data-page="1" ${this.itemPage <= 1 ? 'disabled' : ''}>⏮ Erste</button>
+            <button class="v-page-btn" data-page="${this.itemPage - 1}" ${this.itemPage <= 1 ? 'disabled' : ''}>◀ Zurück</button>
+            <span class="v-page-indicator">Seite ${this.itemPage} von ${totalPages}</span>
+            <button class="v-page-btn" data-page="${this.itemPage + 1}" ${this.itemPage >= totalPages ? 'disabled' : ''}>Weiter ▶</button>
+            <button class="v-page-btn" data-page="${totalPages}" ${this.itemPage >= totalPages ? 'disabled' : ''}>Letzte ⏭</button>
+          </div>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  renderRecipesCatalog() {
+    const q = this.searchQuery.trim().toLowerCase();
+    let recipes = itemCatalogue.getRecipes();
+    if (q) {
+      recipes = recipes.filter(r =>
+        (r.recipe_id || '').toLowerCase().includes(q) ||
+        (r.station || '').toLowerCase().includes(q) ||
+        (r.output?.item_id || '').toLowerCase().includes(q)
+      );
+    }
+
+    return `
+      <div class="v-wiki-results-bar">
+        <div><strong>${recipes.length}</strong> Handwerks- & Resonanzrezepte katalogisiert</div>
+      </div>
+      <div class="v-wiki-recipes-grid">
+        ${recipes.slice(0, 120).map(r => {
+          const outId = r.output?.item_id || r.output?.id;
+          const outItem = itemCatalogue.get(outId);
+          const inputs = Array.isArray(r.inputs) ? r.inputs : [];
+          return `
+            <div class="v-wiki-recipe-card" ${outItem ? `data-item-id="${this._escapeHtml(outItem.id)}"` : ''}>
+              <div class="v-wrc-head">
+                <span class="v-wrc-icon">${outItem?.icon || '⚒️'}</span>
+                <div>
+                  <h4>${this._escapeHtml(outItem ? outItem.name : (r.recipe_id || 'Rezept'))}</h4>
+                  <span class="v-wrc-station">Station: ${this._escapeHtml(r.station || 'Werkbank')} · Dauer: ${r.craft_time_seconds || 5}s</span>
+                </div>
+              </div>
+              <div class="v-wrc-inputs">
+                <strong>Benötigte Materialien:</strong>
+                <ul>
+                  ${inputs.map(inp => {
+                    const inItem = itemCatalogue.get(inp.item_id || inp.id);
+                    return `<li>${inp.amount || inp.quantity || 1}× ${this._escapeHtml(inItem ? inItem.name : (inp.item_id || 'Material'))}</li>`;
+                  }).join('')}
+                </ul>
+              </div>
+              <div class="v-wrc-foot">
+                <span>Ergebnis: ${r.output?.amount || r.output?.quantity || 1}×</span>
+                ${outItem ? `<span class="v-wic-inspect-link">Ergebnis-Item öffnen →</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  renderNpcsCatalog() {
+    const npcs = this.getFilteredNpcs();
+    return `
+      <div class="v-wiki-results-bar">
+        <div><strong>${npcs.length}</strong> Persönlichkeiten & Seelen in den Chroniken gefunden</div>
+      </div>
+      <div class="v-wiki-npcs-grid">
+        ${npcs.map(npc => {
+          const linkedQuests = npcCatalogue.getQuestsForNpc(npc.id);
+          return `
+            <article class="v-wiki-npc-card" data-npc-id="${this._escapeHtml(npc.id)}">
+              <div class="v-wnc-header">
+                <div class="v-wnc-avatar">${npc.gender === 'female' ? '🧝‍♀️' : '🧙‍♂️'}</div>
+                <div class="v-wnc-identity">
+                  <span class="v-wnc-job-badge">${this._escapeHtml(npc.jobTitle || npc.title || 'Bewohner')}</span>
+                  <h3>${this._escapeHtml(npc.name)}</h3>
+                  <span class="v-wnc-subtitle">${this._escapeHtml(npc.title || '')} · ${npc.age || 35} Jahre</span>
+                </div>
+              </div>
+
+              <p class="v-wnc-lore">${this._escapeHtml(npc.lore || '')}</p>
+
+              <div class="v-wnc-schedule-box">
+                <div><strong>📍 Arbeitsplatz:</strong> ${this._escapeHtml(npc.workSpot?.label || 'Siedlung')}</div>
+                <div><strong>🏕️ Ruheort:</strong> ${this._escapeHtml(npc.despawnPoint?.label || 'Unterkunft')}</div>
+                ${Array.isArray(npc.altSpots) && npc.altSpots.length > 0 ? `
+                  <div><strong>🔄 Stationen (${npc.altSpots.length}):</strong> ${npc.altSpots.map(s => this._escapeHtml(s.name)).join(', ')}</div>
+                ` : ''}
+              </div>
+
+              ${Array.isArray(npc.barks) && npc.barks.length > 0 ? `
+                <blockquote class="v-wnc-bark">„${this._escapeHtml(npc.barks[0])}“</blockquote>
+              ` : ''}
+
+              <div class="v-wnc-quests">
+                <strong>📜 Verknüpfte Quests (${linkedQuests.length}):</strong>
+                <div class="v-wnc-quest-tags">
+                  ${linkedQuests.slice(0, 4).map(lq => `
+                    <button class="v-wnc-quest-pill" data-open-quest="${this._escapeHtml(lq.quest.id)}">
+                      ${this._escapeHtml(lq.quest.title)}
+                    </button>
+                  `).join('')}
+                  ${linkedQuests.length > 4 ? `<span class="v-wnc-more">+${linkedQuests.length - 4} weitere</span>` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  renderQuestsCatalog() {
+    const quests = this.getFilteredQuests();
+    return `
+      <div class="v-wiki-results-bar">
+        <div><strong>${quests.length}</strong> Quests & Handlungsstränge gefunden</div>
+      </div>
+      <div class="v-wiki-quests-grid">
+        ${quests.map(q => {
+          const giverNpc = npcCatalogue.get(q.giver);
+          const objectives = Array.isArray(q.objectives) ? q.objectives : [];
+          const followUps = questCatalogue.getFollowUpQuests ? questCatalogue.getFollowUpQuests(q.id) : [];
+
+          return `
+            <article class="v-wiki-quest-card" data-quest-id="${this._escapeHtml(q.id)}">
+              <div class="v-wqc-top">
+                <span class="v-wqc-act-badge">Akt ${q.act || 1} · ${q.kind === 'main' ? 'Hauptquest' : 'Nebenquest'}</span>
+                <span class="v-wqc-area-badge">📍 ${this._escapeHtml(q.area || 'Oberwelt')}</span>
+              </div>
+              <h3 class="v-wqc-title">${this._escapeHtml(q.title)}</h3>
+              <p class="v-wqc-summary">${this._escapeHtml(q.summary || q.description || '')}</p>
+
+              <div class="v-wqc-details">
+                <div><strong>👤 Questgeber:</strong> ${this._escapeHtml(giverNpc ? giverNpc.name : (q.giver || 'Unbekannt'))}</div>
+                <div><strong>🎯 Aufgaben (${objectives.length}):</strong> ${objectives.slice(0, 2).map(o => this._escapeHtml(o.text || o.id)).join(' · ')}</div>
+              </div>
+
+              <div class="v-wqc-rewards">
+                ${q.rewards?.xp ? `<span class="v-wqc-rew">✨ ${q.rewards.xp} XP</span>` : ''}
+                ${q.rewards?.gold ? `<span class="v-wqc-rew">🪙 ${q.rewards.gold} Gold</span>` : ''}
+                ${q.rewards?.vaelithResonance ? `<span class="v-wqc-rew v-rew-vaelith">⚡ +${q.rewards.vaelithResonance} Vaelith-Resonanz</span>` : ''}
+                ${followUps.length > 0 ? `<span class="v-wqc-rew">🔗 ${followUps.length} Folgequest(s)</span>` : ''}
+              </div>
+
+              <div class="v-wic-footer">
+                <span class="v-wic-civ">ID: ${this._escapeHtml(q.id)}</span>
+                <span class="v-wic-inspect-link">Vollständiger Quest-Eintrag →</span>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  renderLoreCatalog() {
+    const showActs = this.loreCategory === 'all' || this.loreCategory === 'acts';
+    const chapters = this.loreCategory === 'all'
+      ? LORE_COMPENDIUM_CHAPTERS
+      : LORE_COMPENDIUM_CHAPTERS.filter(c => c.category === this.loreCategory);
+
+    return `
+      <div class="v-wiki-lore-Wrap">
+        ${showActs ? `
+          <div class="v-wiki-lore-acts-section">
+            <h2 class="v-wla-heading">📖 Die Sechs Akte von Vaelith – The Fractured Veil</h2>
+            <p class="v-wla-lead">Die dramatische Struktur der Hauptkampagne vom ersten Hinweis im Haus der Mutter bis zur Wiedervereinigung von Ober- und Unterwelt.</p>
+            <div class="v-wiki-acts-timeline">
+              ${STORY_ACTS.map(act => {
+                const actQuests = questCatalogue.getByAct(act.id);
+                return `
+                  <div class="v-wiki-act-card">
+                    <div class="v-wac-num">AKT 0${act.id}</div>
+                    <div class="v-wac-body">
+                      <h3>${this._escapeHtml(act.title)}</h3>
+                      <p>${this._escapeHtml(act.summary)}</p>
+                      <div class="v-wac-quest-links">
+                        <span>Verknüpfte Story-Quests (${actQuests.length}):</span>
+                        ${actQuests.map(aq => `
+                          <button class="v-wnc-quest-pill" data-open-quest="${this._escapeHtml(aq.id)}">${this._escapeHtml(aq.title)}</button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="v-wiki-lore-articles">
+          ${chapters.map(ch => `
+            <article class="v-wiki-lore-article">
+              <div class="v-wla-badge">${this._escapeHtml(ch.badge)}</div>
+              <h2>${this._escapeHtml(ch.title)}</h2>
+              <div class="v-wla-subtitle">${this._escapeHtml(ch.subtitle)}</div>
+              <p class="v-wla-summary">${this._escapeHtml(ch.summary)}</p>
+              <div class="v-wla-rich-body">${ch.content}</div>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------------------------------------------------------------------------
+  // IN-GAME STYLE TOOLTIP & DETAIL INSPECTOR MODAL
+  // ---------------------------------------------------------------------------
+
+  showItemTooltip(itemId, clientX, clientY) {
+    this.initTooltipContainer();
+    const item = itemCatalogue.get(itemId);
+    if (!item || !this.tooltipEl) return;
+
+    const r = this.getRarityInfo(item);
+    const catLabel = itemCatalogue.getCategoryName(item.category);
+    const civLabel = itemCatalogue.getCivilizationName(item.civilization);
+    const cv = item.combatValues;
+    const dv = item.defenseValues;
+    const hv = item.handlingValues;
+
+    this.tooltipEl.innerHTML = `
+      <div class="v-igt-frame" style="--r-color: ${r.color}; --r-border: ${r.border};">
+        <div class="v-igt-header">
+          <span class="v-igt-icon">${item.icon || '📦'}</span>
+          <div class="v-igt-title-col">
+            <div class="v-igt-name" style="color:${r.color}">${this._escapeHtml(item.name)}</div>
+            <div class="v-igt-sub">${this._escapeHtml(r.labelDe)} · ${this._escapeHtml(catLabel)}</div>
+          </div>
+        </div>
+
+        <div class="v-igt-divider"></div>
+
+        <div class="v-igt-stats">
+          ${item.slot ? `<div class="v-igt-row"><span>Ausrüstungsplatz:</span><strong>${this._escapeHtml(item.slot.toUpperCase())}</strong></div>` : ''}
+          ${item.subcategory ? `<div class="v-igt-row"><span>Archetyp / Familie:</span><strong>${this._escapeHtml(item.subcategory)}</strong></div>` : ''}
+          ${cv ? `
+            <div class="v-igt-row v-igt-highlight"><span>⚔️ Grundschaden:</span><strong>${cv.base_damage} (${item.dmg ? `${item.dmg[0]}–${item.dmg[1]}` : cv.base_damage})</strong></div>
+            <div class="v-igt-row"><span>⚡ Angriffsgeschwindigkeit:</span><strong>${cv.attack_speed}/s</strong></div>
+            <div class="v-igt-row"><span>🎯 Kritische Trefferchance:</span><strong>${Math.round((cv.crit_chance || 0) * 100)}%</strong></div>
+            <div class="v-igt-row"><span>💥 Durchschlag / Stagger:</span><strong>${cv.armor_penetration || 0} / ${cv.stagger_power || 0}</strong></div>
+          ` : ''}
+          ${dv ? `
+            <div class="v-igt-row v-igt-highlight"><span>🛡️ Physischer Schutz:</span><strong>${dv.physical_protection}</strong></div>
+            <div class="v-igt-row"><span>🗡️ Schnitt / Stich / Wucht:</span><strong>${dv.slash_resistance} / ${dv.pierce_resistance} / ${dv.blunt_resistance}</strong></div>
+            <div class="v-igt-row"><span>✨ Vaelith- & Elementar-Schutz:</span><strong>${dv.elemental_protection}</strong></div>
+            <div class="v-igt-row"><span>⚖️ Stabilität (Poise):</span><strong>${dv.poise || 0}</strong></div>
+          ` : ''}
+          ${hv ? `
+            <div class="v-igt-row"><span>🪶 Gewicht & Ausdauer-Kosten:</span><strong>${hv.weight} kg · ${hv.stamina_cost} Ausdauer</strong></div>
+          ` : ''}
+          ${item.durability ? `<div class="v-igt-row"><span>🔧 Haltbarkeit:</span><strong>${item.durability} / ${item.durability}</strong></div>` : ''}
+          <div class="v-igt-row"><span>🏛️ Herkunft:</span><strong>${this._escapeHtml(civLabel)}</strong></div>
+          <div class="v-igt-row"><span>🪙 Handelswert:</span><strong>${item.baseValue || 10} Gold (Max. Stapel: ${item.stackLimit || 1})</strong></div>
+        </div>
+
+        ${item.lore ? `
+          <div class="v-igt-divider"></div>
+          <div class="v-igt-lore">„${this._escapeHtml(item.lore)}“</div>
+        ` : ''}
+
+        <div class="v-igt-hint">Klicken für vollständiges Datenblatt & Handwerksrezepte</div>
+      </div>
+    `;
+
+    this.tooltipEl.style.display = 'block';
+    this.positionTooltip(clientX, clientY);
+  }
+
+  positionTooltip(clientX, clientY) {
+    if (!this.tooltipEl || this.tooltipEl.style.display === 'none') return;
+    const pad = 18;
+    const rect = this.tooltipEl.getBoundingClientRect();
+    let left = clientX + pad;
+    let top = clientY + pad;
+
+    if (left + rect.width > window.innerWidth - 16) {
+      left = Math.max(16, clientX - rect.width - pad);
+    }
+    if (top + rect.height > window.innerHeight - 16) {
+      top = Math.max(16, window.innerHeight - rect.height - 16);
+    }
+    this.tooltipEl.style.left = `${left}px`;
+    this.tooltipEl.style.top = `${top}px`;
+  }
+
+  hideTooltip() {
+    if (this.tooltipEl) {
+      this.tooltipEl.style.display = 'none';
+    }
+  }
+
+  openItemDetailModal(itemId) {
+    this.hideTooltip();
+    const item = itemCatalogue.get(itemId);
+    if (!item) return;
+
+    const r = this.getRarityInfo(item);
+    const recipes = itemCatalogue.getRecipesForItem(item.id);
+    const cv = item.combatValues;
+    const dv = item.defenseValues;
+    const hv = item.handlingValues;
+
+    this._openModal(`
+      <div class="v-wiki-detail-modal" style="--r-color: ${r.color}; --r-border: ${r.border};">
+        <div class="v-wdm-header">
+          <div class="v-wdm-icon">${item.icon || '📦'}</div>
+          <div class="v-wdm-title-wrap">
+            <span class="v-wdm-rarity" style="color:${r.color}">${this._escapeHtml(r.labelDe)} · Qualitätsstufe: ${this._escapeHtml(item.quality || 'Normal')}</span>
+            <h2>${this._escapeHtml(item.name)}</h2>
+            <span class="v-wdm-id">Katalog-ID: <code>${this._escapeHtml(item.id)}</code> · Kategorie: ${this._escapeHtml(itemCatalogue.getCategoryName(item.category))}</span>
+          </div>
+        </div>
+
+        <p class="v-wdm-lore">${this._escapeHtml(item.lore || 'Keine zusätzliche Überlieferung vorhanden.')}</p>
+
+        <div class="v-wdm-grid">
+          <div class="v-wdm-panel">
+            <h4>📊 Grunddaten & Ökonomie</h4>
+            <div class="v-wdm-kv"><span>Zivilisation / Welt:</span><strong>${this._escapeHtml(itemCatalogue.getCivilizationName(item.civilization))}</strong></div>
+            <div class="v-wdm-kv"><span>Unterkategorie:</span><strong>${this._escapeHtml(item.subcategory || item.type || 'Allgemein')}</strong></div>
+            <div class="v-wdm-kv"><span>Gegenstandsstufe (iLvl):</span><strong>Stufe ${item.ilvl || 10} (Tier ${item.tier || 1})</strong></div>
+            <div class="v-wdm-kv"><span>Basis-Handelswert:</span><strong>🪙 ${item.baseValue || 10} Gold</strong></div>
+            <div class="v-wdm-kv"><span>Stapelgröße:</span><strong>${item.stackLimit || 1} Stück</strong></div>
+            ${item.durability ? `<div class="v-wdm-kv"><span>Haltbarkeit:</span><strong>🔧 ${item.durability} Punkte</strong></div>` : ''}
+          </div>
+
+          ${cv ? `
+            <div class="v-wdm-panel">
+              <h4>⚔️ Kampf- & Waffenparameter</h4>
+              <div class="v-wdm-kv"><span>Grundschaden:</span><strong>${cv.base_damage}</strong></div>
+              <div class="v-wdm-kv"><span>Angriffsgeschwindigkeit:</span><strong>${cv.attack_speed} Angriffe/Sek.</strong></div>
+              <div class="v-wdm-kv"><span>Kritische Chance / Multiplikator:</span><strong>${Math.round((cv.crit_chance || 0) * 100)}% / ×${cv.crit_multiplier || 1.5}</strong></div>
+              <div class="v-wdm-kv"><span>Rüstungsdurchschlag:</span><strong>${cv.armor_penetration || 0}</strong></div>
+              <div class="v-wdm-kv"><span>Wucht / Taumel-Kraft:</span><strong>${cv.stagger_power || 0}</strong></div>
+              ${hv ? `<div class="v-wdm-kv"><span>Gewicht / Reichweite:</span><strong>${hv.weight} kg · ${hv.reach}m</strong></div>` : ''}
+            </div>
+          ` : ''}
+
+          ${dv ? `
+            <div class="v-wdm-panel">
+              <h4>🛡️ Verteidigungs- & Rüstungswerte</h4>
+              <div class="v-wdm-kv"><span>Physischer Gesamtschutz:</span><strong>${dv.physical_protection}</strong></div>
+              <div class="v-wdm-kv"><span>Schnitt- / Stich- / Wucht-Resistenz:</span><strong>${dv.slash_resistance} / ${dv.pierce_resistance} / ${dv.blunt_resistance}</strong></div>
+              <div class="v-wdm-kv"><span>Elementar- & Vaelith-Schutz:</span><strong>${dv.elemental_protection}</strong></div>
+              <div class="v-wdm-kv"><span>Stabilität (Poise):</span><strong>${dv.poise || 0}</strong></div>
+              ${hv ? `<div class="v-wdm-kv"><span>Gewicht / Beweglichkeits-Abzug:</span><strong>${hv.weight} kg · ${hv.mobility_penalty}</strong></div>` : ''}
+            </div>
+          ` : ''}
+
+          <div class="v-wdm-panel">
+            <h4>🧭 Herkunft (Sources) & Verwendung (Uses)</h4>
+            <div class="v-wdm-kv">
+              <span>Fundorte / Gewinnung:</span>
+              <strong>${Array.isArray(item.sources) && item.sources.length ? item.sources.join(', ') : 'Weltfunde, Händler & Handwerk'}</strong>
+            </div>
+            <div class="v-wdm-kv">
+              <span>Verwendungszwecke:</span>
+              <strong>${Array.isArray(item.uses) && item.uses.length ? item.uses.join(', ') : 'Ausrüstung, Handel & Resonanz'}</strong>
+            </div>
+          </div>
+        </div>
+
+        ${recipes.length > 0 ? `
+          <div class="v-wdm-recipes-section">
+            <h4>📜 Verknüpfte Handwerksrezepte (${recipes.length})</h4>
+            <div class="v-wdm-recipes-list">
+              ${recipes.map(rc => {
+                const outId = rc.output?.item_id || rc.output?.id;
+                const outIt = itemCatalogue.get(outId);
+                return `
+                  <div class="v-wdm-recipe-item">
+                    <div>
+                      <strong>${this._escapeHtml(outIt ? outIt.name : rc.recipe_id)}</strong>
+                      <span>(Station: ${this._escapeHtml(rc.station || 'Werkbank')})</span>
+                    </div>
+                    <div class="v-wdm-recipe-mats">
+                      ${(rc.inputs || []).map(inp => {
+                        const mIt = itemCatalogue.get(inp.item_id || inp.id);
+                        return `<span class="v-wdm-mat-chip">${inp.amount || 1}× ${this._escapeHtml(mIt ? mIt.name : inp.item_id)}</span>`;
+                      }).join(' + ')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `);
+  }
+
+  openQuestDetailModal(questId) {
+    const q = questCatalogue.get(questId);
+    if (!q) return;
+    const giverNpc = npcCatalogue.get(q.giver);
+    const followUps = questCatalogue.getFollowUpQuests ? questCatalogue.getFollowUpQuests(q.id) : [];
+
+    this._openModal(`
+      <div class="v-wiki-detail-modal">
+        <div class="v-wdm-header">
+          <div class="v-wdm-icon">📜</div>
+          <div class="v-wdm-title-wrap">
+            <span class="v-wdm-rarity">Akt ${q.act || 1} · ${q.kind === 'main' ? 'Hauptkampagne' : 'Nebenquest'} · Region: ${this._escapeHtml(q.area || 'Oberwelt')}</span>
+            <h2>${this._escapeHtml(q.title)}</h2>
+            <span class="v-wdm-id">Quest-ID: <code>${this._escapeHtml(q.id)}</code> · Questgeber: <strong>${this._escapeHtml(giverNpc ? giverNpc.name : (q.giver || 'Unbekannt'))}</strong></span>
+          </div>
+        </div>
+
+        <p class="v-wdm-lore">${this._escapeHtml(q.description || q.summary || '')}</p>
+
+        <div class="v-wdm-grid">
+          <div class="v-wdm-panel">
+            <h4>🎯 Quest-Ziele & Aufgaben</h4>
+            <ul class="v-wdm-list">
+              ${(q.objectives || []).map(o => `
+                <li><strong>${this._escapeHtml(o.text || o.id)}</strong> <span>(${o.type || 'Ziel'} · Anzahl: ${o.count || 1})</span></li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="v-wdm-panel">
+            <h4>🏆 Belohnungen & Weltveränderungen</h4>
+            <div class="v-wdm-kv"><span>Erfahrung (XP):</span><strong>✨ ${q.rewards?.xp || 0} XP</strong></div>
+            <div class="v-wdm-kv"><span>Goldmünzen:</span><strong>🪙 ${q.rewards?.gold || 0} Gold</strong></div>
+            ${q.rewards?.vaelithResonance ? `<div class="v-wdm-kv"><span>Vaelith-Resonanz:</span><strong>⚡ +${q.rewards.vaelithResonance} Stufe</strong></div>` : ''}
+            ${Array.isArray(q.worldChanges) && q.worldChanges.length > 0 ? `
+              <div class="v-wdm-kv"><span>Dauerhafte Weltfolgen:</span><strong>${q.worldChanges.join(', ')}</strong></div>
+            ` : ''}
+            ${followUps.length > 0 ? `
+              <div class="v-wdm-kv"><span>Folge-Quests:</span><strong>${followUps.map(f => f.title).join(', ')}</strong></div>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `);
+  }
+
+  _openModal(innerHtml) {
+    let modal = document.getElementById('v-wiki-inspector-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'v-wiki-inspector-modal';
+      modal.className = 'v-modal-backdrop active';
+      document.body.appendChild(modal);
+    } else {
+      modal.classList.add('active');
+    }
+
+    modal.innerHTML = `
+      <div class="v-wiki-modal-dialog">
+        <button class="v-wiki-modal-close" id="v-wiki-modal-close-btn">✕ Schließen</button>
+        ${innerHtml}
+      </div>
+    `;
+
+    modal.onclick = (e) => {
+      if (e.target === modal || e.target.closest('#v-wiki-modal-close-btn')) {
+        modal.classList.remove('active');
+      }
+    };
+  }
+
+  bindEvents(container) {
+    // Search input
+    const searchInput = container.querySelector('#v-wiki-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        this.searchQuery = e.target.value;
+        this.itemPage = 1;
+        this.refreshView();
+        const newInput = document.getElementById('v-wiki-search-input');
+        if (newInput) {
+          newInput.focus();
+          newInput.setSelectionRange(newInput.value.length, newInput.value.length);
+        }
+      });
+    }
+
+    const clearBtn = container.querySelector('#v-wiki-search-clear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        this.searchQuery = '';
+        this.itemPage = 1;
+        this.refreshView();
+      });
+    }
+
+    // Major Area Tabs
+    container.querySelectorAll('.v-wiki-major-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.setSection(btn.getAttribute('data-sec'));
+      });
+    });
+
+    // Reset Filters
+    const resetBtn = container.querySelector('#v-wiki-reset-filters');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        this.searchQuery = '';
+        this.itemCategory = 'all';
+        this.itemSubcategory = 'all';
+        this.itemRarity = 'all';
+        this.itemCivilization = 'all';
+        this.itemQuality = 'all';
+        this.showRecipesOnly = false;
+        this.npcCivilization = 'all';
+        this.npcRoleFilter = 'all';
+        this.questAct = 'all';
+        this.questKind = 'all';
+        this.questArea = 'all';
+        this.itemPage = 1;
+        this.refreshView();
+      });
+    }
+
+    // Item vs Recipe mode
+    container.querySelectorAll('[data-recipe-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.showRecipesOnly = btn.getAttribute('data-recipe-mode') === 'recipes';
+        this.refreshView();
+      });
+    });
+
+    // Rarity pills
+    container.querySelectorAll('[data-rarity]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.itemRarity = btn.getAttribute('data-rarity');
+        this.itemPage = 1;
+        this.refreshView();
+      });
+    });
+
+    // Select dropdowns
+    const bindSelect = (selId, prop) => {
+      const el = container.querySelector(selId);
+      if (el) {
+        el.addEventListener('change', (e) => {
+          this[prop] = e.target.value;
+          if (prop === 'itemCategory') this.itemSubcategory = 'all';
+          this.itemPage = 1;
+          this.refreshView();
+        });
+      }
+    };
+    bindSelect('#v-wiki-item-cat', 'itemCategory');
+    bindSelect('#v-wiki-item-subcat', 'itemSubcategory');
+    bindSelect('#v-wiki-item-civ', 'itemCivilization');
+    bindSelect('#v-wiki-item-sort', 'itemSort');
+    bindSelect('#v-wiki-npc-civ', 'npcCivilization');
+    bindSelect('#v-wiki-npc-role', 'npcRoleFilter');
+    bindSelect('#v-wiki-quest-kind', 'questKind');
+    bindSelect('#v-wiki-quest-area', 'questArea');
+
+    // Quest Act buttons
+    container.querySelectorAll('[data-qact]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.questAct = btn.getAttribute('data-qact');
+        this.refreshView();
+      });
+    });
+
+    // Lore Category buttons
+    container.querySelectorAll('[data-lorecat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.loreCategory = btn.getAttribute('data-lorecat');
+        this.refreshView();
+      });
+    });
+
+    // Pagination buttons
+    container.querySelectorAll('.v-page-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetPage = parseInt(btn.getAttribute('data-page'), 10);
+        if (!isNaN(targetPage) && targetPage >= 1) {
+          this.itemPage = targetPage;
+          this.refreshView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Item Cards: In-Game Hover Tooltip + Detail Modal on click
+    container.querySelectorAll('[data-item-id]').forEach(card => {
+      const itemId = card.getAttribute('data-item-id');
+      card.addEventListener('mouseenter', (e) => {
+        this.showItemTooltip(itemId, e.clientX, e.clientY);
+      });
+      card.addEventListener('mousemove', (e) => {
+        this.positionTooltip(e.clientX, e.clientY);
+      });
+      card.addEventListener('mouseleave', () => {
+        this.hideTooltip();
+      });
+      card.addEventListener('click', () => {
+        this.openItemDetailModal(itemId);
+      });
+    });
+
+    // Quest Cards & Quest Jump Pills
+    container.querySelectorAll('[data-quest-id]').forEach(card => {
+      card.addEventListener('click', () => {
+        this.openQuestDetailModal(card.getAttribute('data-quest-id'));
+      });
+    });
+    container.querySelectorAll('[data-open-quest]').forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.openQuestDetailModal(pill.getAttribute('data-open-quest'));
+      });
+    });
+  }
+
+  _escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+}
+

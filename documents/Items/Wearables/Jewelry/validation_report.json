@@ -1,0 +1,35 @@
+{
+  "validation_status": "passed",
+  "checks": [
+    {
+      "check": "unique_jewelry_ids",
+      "status": "passed",
+      "count": 15
+    },
+    {
+      "check": "one_necklace_slot",
+      "status": "passed"
+    },
+    {
+      "check": "two_ring_positions",
+      "status": "passed"
+    },
+    {
+      "check": "slot_assignment",
+      "status": "passed"
+    },
+    {
+      "check": "family_and_proficiency_references",
+      "status": "passed"
+    },
+    {
+      "check": "quality_reference",
+      "status": "passed"
+    }
+  ],
+  "notes": [
+    "Jewelry bonuses are typed baseline values; final calculations belong to the central referenced systems.",
+    "Mana regeneration values are per global resource tick; the global tick duration is not defined in this category.",
+    "Durability is disabled by default for jewelry but can be enabled per definition."
+  ]
+}

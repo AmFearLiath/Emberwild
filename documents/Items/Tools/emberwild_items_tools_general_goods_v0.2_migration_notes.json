@@ -1,0 +1,22 @@
+{
+  "catalog_id": "E8",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-016",
+    "MAT-017"
+  ],
+  "changes": [
+    {
+      "type": "move_item_in",
+      "id": "consumable.misc.fire_flint_kit",
+      "from_catalog": "D6",
+      "reason": "Wiederverwendbares Feuersteinset."
+    },
+    {
+      "type": "add_item",
+      "id": "goods.general.water_filter",
+      "reason": "Wiederverwendbares Wasserfiltergerät mit austauschbarem Filtereinsatz."
+    }
+  ]
+}

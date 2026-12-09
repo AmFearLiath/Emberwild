@@ -1,0 +1,38 @@
+{
+  "catalog": "Emberwild Jewelry",
+  "catalog_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "created": "2026-11-12",
+  "language": "de-DE",
+  "status": "initial_baseline_catalog",
+  "files": [
+    "jewelry.json",
+    "jewelry_slots.json",
+    "jewelry_families.json",
+    "jewelry_proficiency.json",
+    "jewelry_rules.json",
+    "equipment_quality.json",
+    "validation_report.json",
+    "README.md"
+  ],
+  "id_policy": {
+    "format": "jewelry.{slot}.{family}.{subtype}.{stable_suffix}",
+    "suffix": "first_8_hex_characters_of_sha1_of_canonical_path",
+    "immutable_after_registration": true,
+    "generated_by": "catalog_importer",
+    "item_key_separate_from_display_name": true
+  },
+  "shared_catalog_references": {
+    "quality_system": "equipment_quality.7_tiers",
+    "attributes": "attribute.*",
+    "resources": "resource.*",
+    "resistances": "resistance.*",
+    "damage_types": "damage.*",
+    "magic_properties": "magic.*",
+    "materials": "material.*",
+    "enchantments": "enchantment.*",
+    "socket_layouts": "socket_layout.*",
+    "properties": "property.*",
+    "equipment_sets": "equipment_set.*"
+  }
+}

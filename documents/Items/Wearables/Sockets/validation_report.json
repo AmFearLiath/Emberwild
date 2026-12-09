@@ -1,0 +1,33 @@
+{
+  "validation_status": "passed",
+  "socketable_count": 24,
+  "unique_id_count": 24,
+  "socket_type_count": 5,
+  "checks": [
+    {
+      "check": "unique_socketable_ids",
+      "status": "passed"
+    },
+    {
+      "check": "socket_type_assignment",
+      "status": "passed"
+    },
+    {
+      "check": "compatibility_group_assignment",
+      "status": "passed"
+    },
+    {
+      "check": "npc_service_references",
+      "status": "passed"
+    },
+    {
+      "check": "socket_rules_do_not_override_host_layout",
+      "status": "passed"
+    }
+  ],
+  "notes": [
+    "No universal socket counts are assigned; host item definitions remain authoritative.",
+    "Socketable baseline modifiers require balancing and resolve through central systems.",
+    "Removal consequences and service costs remain recipe/service-defined."
+  ]
+}

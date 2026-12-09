@@ -1,0 +1,1899 @@
+{
+  "catalog_id": "catalog.weapons",
+  "version": "1.0.0",
+  "count": 24,
+  "items": [
+    {
+      "id": "weapon.one_handed.sword.short_sword.b8ddef8c",
+      "item_key": "short_sword",
+      "display_name": "Kurzschwert",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "sword",
+      "subtype": "short_sword",
+      "description": "Kurzschwert: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 22,
+        "attack_speed": 1.25,
+        "reach": 1.8,
+        "precision": 1.7,
+        "stamina_cost_multiplier": 1.1,
+        "critical_potential": 1.0
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.2,
+          "attribute.dexterity": 0.8
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": true,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "fast_attacks",
+        "dual_wield_eligible"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.sword",
+        "subtype_proficiency_id": "proficiency.weapon.sword.short_sword",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.sword.arming_sword.0b44744c",
+      "item_key": "arming_sword",
+      "display_name": "Einhandschwert",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "sword",
+      "subtype": "arming_sword",
+      "description": "Einhandschwert: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 27,
+        "attack_speed": 1.05,
+        "reach": 2.0,
+        "precision": 1.5,
+        "stamina_cost_multiplier": 1.0,
+        "critical_potential": 1.0
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.2,
+          "attribute.dexterity": 0.8
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": true,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "balanced",
+        "dual_wield_eligible"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.sword",
+        "subtype_proficiency_id": "proficiency.weapon.sword.arming_sword",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.sword.rapier.4d6e1172",
+      "item_key": "rapier",
+      "display_name": "Rapier",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "sword",
+      "subtype": "rapier",
+      "description": "Rapier: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 23,
+        "attack_speed": 1.2,
+        "reach": 2.2,
+        "precision": 1.9,
+        "stamina_cost_multiplier": 0.9,
+        "critical_potential": 1.3
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.1,
+          "attribute.dexterity": 0.9
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "precision",
+        "thrust_focused"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.sword",
+        "subtype_proficiency_id": "proficiency.weapon.sword.rapier",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.two_handed.sword.longsword.0c87a6f6",
+      "item_key": "longsword",
+      "display_name": "Langschwert",
+      "category": "weapon",
+      "hand_usage": "two_handed",
+      "family": "sword",
+      "subtype": "longsword",
+      "description": "Langschwert: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 39,
+        "attack_speed": 0.88,
+        "reach": 2.7,
+        "precision": 1.4,
+        "stamina_cost_multiplier": 1.35,
+        "critical_potential": 0.9
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.25,
+          "attribute.dexterity": 0.75
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 2,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "two_handed",
+        "combo_focused"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.sword",
+        "subtype_proficiency_id": "proficiency.weapon.sword.longsword",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.two_handed.sword.greatsword.9fdfa249",
+      "item_key": "greatsword",
+      "display_name": "Großschwert",
+      "category": "weapon",
+      "hand_usage": "two_handed",
+      "family": "sword",
+      "subtype": "greatsword",
+      "description": "Großschwert: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 52,
+        "attack_speed": 0.68,
+        "reach": 3.1,
+        "precision": 1.15,
+        "stamina_cost_multiplier": 1.7,
+        "critical_potential": 0.75
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.3,
+          "attribute.dexterity": 0.7
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 2,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "two_handed",
+        "wide_arc",
+        "high_impact"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.sword",
+        "subtype_proficiency_id": "proficiency.weapon.sword.greatsword",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.axe.hand_axe.19f00911",
+      "item_key": "hand_axe",
+      "display_name": "Handaxt",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "axe",
+      "subtype": "hand_axe",
+      "description": "Handaxt: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 29,
+        "attack_speed": 1.0,
+        "reach": 1.6,
+        "precision": 1.35,
+        "stamina_cost_multiplier": 1.15,
+        "critical_potential": 0.8
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.65,
+          "attribute.dexterity": 0.35
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": true,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "balanced",
+        "dual_wield_eligible"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.axe",
+        "subtype_proficiency_id": "proficiency.weapon.axe.hand_axe",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.axe.battle_axe.76a88f40",
+      "item_key": "battle_axe",
+      "display_name": "Kampfaxt",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "axe",
+      "subtype": "battle_axe",
+      "description": "Kampfaxt: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 35,
+        "attack_speed": 0.86,
+        "reach": 1.9,
+        "precision": 1.2,
+        "stamina_cost_multiplier": 1.4,
+        "critical_potential": 0.75
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.75,
+          "attribute.dexterity": 0.25
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "high_impact",
+        "dual_wield_limited"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.axe",
+        "subtype_proficiency_id": "proficiency.weapon.axe.battle_axe",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.two_handed.axe.greataxe.a09a0fa5",
+      "item_key": "greataxe",
+      "display_name": "Streitaxt",
+      "category": "weapon",
+      "hand_usage": "two_handed",
+      "family": "axe",
+      "subtype": "greataxe",
+      "description": "Streitaxt: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 55,
+        "attack_speed": 0.62,
+        "reach": 2.5,
+        "precision": 0.95,
+        "stamina_cost_multiplier": 1.8,
+        "critical_potential": 0.65
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.9,
+          "attribute.dexterity": 0.1
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 2,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "two_handed",
+        "high_impact",
+        "wide_arc"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.axe",
+        "subtype_proficiency_id": "proficiency.weapon.axe.greataxe",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.hammer.mace.33879ae8",
+      "item_key": "mace",
+      "display_name": "Streitkolben",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "hammer",
+      "subtype": "mace",
+      "description": "Streitkolben: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 31,
+        "attack_speed": 0.95,
+        "reach": 1.55,
+        "precision": 1.25,
+        "stamina_cost_multiplier": 1.3,
+        "critical_potential": 0.7
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.75,
+          "attribute.dexterity": 0.25
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "impact",
+        "interrupt"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.hammer",
+        "subtype_proficiency_id": "proficiency.weapon.hammer.mace",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.hammer.warhammer.3ff223fc",
+      "item_key": "warhammer",
+      "display_name": "Kriegshammer",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "hammer",
+      "subtype": "warhammer",
+      "description": "Kriegshammer: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 38,
+        "attack_speed": 0.78,
+        "reach": 1.8,
+        "precision": 1.0,
+        "stamina_cost_multiplier": 1.55,
+        "critical_potential": 0.65
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.85,
+          "attribute.dexterity": 0.15
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "impact",
+        "armor_pressure",
+        "dual_wield_limited"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.hammer",
+        "subtype_proficiency_id": "proficiency.weapon.hammer.warhammer",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.two_handed.hammer.maul.0a22bddc",
+      "item_key": "maul",
+      "display_name": "Kriegsschlegel",
+      "category": "weapon",
+      "hand_usage": "two_handed",
+      "family": "hammer",
+      "subtype": "maul",
+      "description": "Kriegsschlegel: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 58,
+        "attack_speed": 0.55,
+        "reach": 2.3,
+        "precision": 0.8,
+        "stamina_cost_multiplier": 1.95,
+        "critical_potential": 0.55
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.95,
+          "attribute.dexterity": 0.05
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 2,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "two_handed",
+        "impact",
+        "high_interrupt"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.hammer",
+        "subtype_proficiency_id": "proficiency.weapon.hammer.maul",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.dagger.dagger.67a813d5",
+      "item_key": "dagger",
+      "display_name": "Dolch",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "dagger",
+      "subtype": "dagger",
+      "description": "Dolch: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 18,
+        "attack_speed": 1.45,
+        "reach": 1.0,
+        "precision": 2.0,
+        "stamina_cost_multiplier": 0.75,
+        "critical_potential": 1.4
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.05,
+          "attribute.dexterity": 0.95
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": true,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "fast_attacks",
+        "precision",
+        "dual_wield_eligible"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.dagger",
+        "subtype_proficiency_id": "proficiency.weapon.dagger.dagger",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.polearm.spear.c8ec2a0f",
+      "item_key": "spear",
+      "display_name": "Speer",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "polearm",
+      "subtype": "spear",
+      "description": "Speer: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 30,
+        "attack_speed": 0.95,
+        "reach": 3.0,
+        "precision": 1.3,
+        "stamina_cost_multiplier": 1.1,
+        "critical_potential": 1.0
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.45,
+          "attribute.dexterity": 0.55
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "reach",
+        "thrust_focused",
+        "one_hand_or_two_hand"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.polearm",
+        "subtype_proficiency_id": "proficiency.weapon.polearm.spear",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.two_handed.polearm.halberd.2d1bf2a9",
+      "item_key": "halberd",
+      "display_name": "Hellebarde",
+      "category": "weapon",
+      "hand_usage": "two_handed",
+      "family": "polearm",
+      "subtype": "halberd",
+      "description": "Hellebarde: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 47,
+        "attack_speed": 0.72,
+        "reach": 3.2,
+        "precision": 1.0,
+        "stamina_cost_multiplier": 1.55,
+        "critical_potential": 0.85
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.7,
+          "attribute.dexterity": 0.3
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 2,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "two_handed",
+        "reach",
+        "mixed_attack"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.polearm",
+        "subtype_proficiency_id": "proficiency.weapon.polearm.halberd",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.two_handed.polearm.glaive.5ef36ba7",
+      "item_key": "glaive",
+      "display_name": "Glefe",
+      "category": "weapon",
+      "hand_usage": "two_handed",
+      "family": "polearm",
+      "subtype": "glaive",
+      "description": "Glefe: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 43,
+        "attack_speed": 0.82,
+        "reach": 3.4,
+        "precision": 1.2,
+        "stamina_cost_multiplier": 1.4,
+        "critical_potential": 0.95
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.55,
+          "attribute.dexterity": 0.45
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 2,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "two_handed",
+        "reach",
+        "wide_arc"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.polearm",
+        "subtype_proficiency_id": "proficiency.weapon.polearm.glaive",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.ranged.bow.shortbow.91062483",
+      "item_key": "shortbow",
+      "display_name": "Kurzbogen",
+      "category": "weapon",
+      "hand_usage": "ranged",
+      "family": "bow",
+      "subtype": "shortbow",
+      "description": "Kurzbogen: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 24,
+        "attack_speed": 1.15,
+        "reach": 0.0,
+        "precision": 1.75,
+        "stamina_cost_multiplier": 0.95,
+        "critical_potential": 1.25
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.15,
+          "attribute.dexterity": 0.85
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "ammunition",
+        "catalog_key": "ammunition.arrow",
+        "resolution": "later_catalog_link"
+      },
+      "tags": [
+        "ranged",
+        "draw_weapon",
+        "fast_reload"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.bow",
+        "subtype_proficiency_id": "proficiency.weapon.bow.shortbow",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.ranged.bow.longbow.437a6260",
+      "item_key": "longbow",
+      "display_name": "Langbogen",
+      "category": "weapon",
+      "hand_usage": "ranged",
+      "family": "bow",
+      "subtype": "longbow",
+      "description": "Langbogen: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 38,
+        "attack_speed": 0.78,
+        "reach": 0.0,
+        "precision": 1.25,
+        "stamina_cost_multiplier": 1.25,
+        "critical_potential": 1.05
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.2,
+          "attribute.dexterity": 0.8
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "ammunition",
+        "catalog_key": "ammunition.arrow",
+        "resolution": "later_catalog_link"
+      },
+      "tags": [
+        "ranged",
+        "draw_weapon",
+        "long_range"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.bow",
+        "subtype_proficiency_id": "proficiency.weapon.bow.longbow",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.ranged.crossbow.light_crossbow.1f222716",
+      "item_key": "light_crossbow",
+      "display_name": "Leichte Armbrust",
+      "category": "weapon",
+      "hand_usage": "ranged",
+      "family": "crossbow",
+      "subtype": "light_crossbow",
+      "description": "Leichte Armbrust: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 34,
+        "attack_speed": 0.88,
+        "reach": 0.0,
+        "precision": 1.05,
+        "stamina_cost_multiplier": 1.15,
+        "critical_potential": 1.0
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.35,
+          "attribute.dexterity": 0.65
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "ammunition",
+        "catalog_key": "ammunition.bolt",
+        "resolution": "later_catalog_link"
+      },
+      "tags": [
+        "ranged",
+        "reload",
+        "armor_pressure"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.crossbow",
+        "subtype_proficiency_id": "proficiency.weapon.crossbow.light_crossbow",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.ranged.crossbow.heavy_crossbow.35d4d7bc",
+      "item_key": "heavy_crossbow",
+      "display_name": "Schwere Armbrust",
+      "category": "weapon",
+      "hand_usage": "ranged",
+      "family": "crossbow",
+      "subtype": "heavy_crossbow",
+      "description": "Schwere Armbrust: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 51,
+        "attack_speed": 0.58,
+        "reach": 0.0,
+        "precision": 0.72,
+        "stamina_cost_multiplier": 1.65,
+        "critical_potential": 0.8
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.5,
+          "attribute.dexterity": 0.5
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "ammunition",
+        "catalog_key": "ammunition.bolt",
+        "resolution": "later_catalog_link"
+      },
+      "tags": [
+        "ranged",
+        "reload",
+        "high_impact",
+        "long_range"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.crossbow",
+        "subtype_proficiency_id": "proficiency.weapon.crossbow.heavy_crossbow",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.two_handed.staff.combat_staff.bdf42a32",
+      "item_key": "combat_staff",
+      "display_name": "Kampfstab",
+      "category": "weapon",
+      "hand_usage": "two_handed",
+      "family": "staff",
+      "subtype": "combat_staff",
+      "description": "Kampfstab: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 28,
+        "attack_speed": 1.05,
+        "reach": 2.6,
+        "precision": 1.4,
+        "stamina_cost_multiplier": 1.0,
+        "critical_potential": 0.95
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.35,
+          "attribute.dexterity": 0.65
+        },
+        "magical": {
+          "attribute.intelligence": 0.2,
+          "attribute.willpower": 0.1
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 2,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "none",
+        "catalog_key": null,
+        "resolution": "not_required"
+      },
+      "tags": [
+        "two_handed",
+        "defensive_control",
+        "magic_channel_capable"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.staff",
+        "subtype_proficiency_id": "proficiency.weapon.staff.combat_staff",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.two_handed.staff.arcane_staff.a3fed776",
+      "item_key": "arcane_staff",
+      "display_name": "Arkaner Stab",
+      "category": "weapon",
+      "hand_usage": "two_handed",
+      "family": "staff",
+      "subtype": "arcane_staff",
+      "description": "Arkaner Stab: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 20,
+        "attack_speed": 0.95,
+        "reach": 2.4,
+        "precision": 1.15,
+        "stamina_cost_multiplier": 0.75,
+        "critical_potential": 1.0
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.0,
+          "attribute.dexterity": 0.0
+        },
+        "magical": {
+          "attribute.intelligence": 1.0,
+          "attribute.willpower": 0.5
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 2,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "spellcasting",
+        "catalog_key": "magic.domain",
+        "resolution": "later_catalog_link"
+      },
+      "tags": [
+        "two_handed",
+        "magic_channel",
+        "spellcasting"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.staff",
+        "subtype_proficiency_id": "proficiency.weapon.staff.arcane_staff",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.wand.wand.f13970b1",
+      "item_key": "wand",
+      "display_name": "Zauberstab",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "wand",
+      "subtype": "wand",
+      "description": "Zauberstab: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 14,
+        "attack_speed": 1.3,
+        "reach": 1.2,
+        "precision": 1.6,
+        "stamina_cost_multiplier": 0.55,
+        "critical_potential": 1.3
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.0,
+          "attribute.dexterity": 0.0
+        },
+        "magical": {
+          "attribute.intelligence": 1.15,
+          "attribute.willpower": 0.57
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": false
+      },
+      "ammunition_or_focus": {
+        "mode": "spellcasting",
+        "catalog_key": "magic.domain",
+        "resolution": "later_catalog_link"
+      },
+      "tags": [
+        "one_handed",
+        "magic_channel",
+        "spellcasting",
+        "dual_wield_limited"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.wand",
+        "subtype_proficiency_id": "proficiency.weapon.wand.wand",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.throwing.throwing_axe.752ee371",
+      "item_key": "throwing_axe",
+      "display_name": "Wurfaxt",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "throwing",
+      "subtype": "throwing_axe",
+      "description": "Wurfaxt: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 25,
+        "attack_speed": 0.92,
+        "reach": 0.0,
+        "precision": 1.05,
+        "stamina_cost_multiplier": 1.1,
+        "critical_potential": 0.85
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.45,
+          "attribute.dexterity": 0.55
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": false,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "ammunition",
+        "catalog_key": "ammunition.throwing_axe",
+        "resolution": "later_catalog_link"
+      },
+      "tags": [
+        "ranged",
+        "throwable",
+        "recoverable"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.throwing",
+        "subtype_proficiency_id": "proficiency.weapon.throwing.throwing_axe",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    },
+    {
+      "id": "weapon.one_handed.throwing.throwing_knife.54518dbf",
+      "item_key": "throwing_knife",
+      "display_name": "Wurfmesser",
+      "category": "weapon",
+      "hand_usage": "one_handed",
+      "family": "throwing",
+      "subtype": "throwing_knife",
+      "description": "Wurfmesser: eigenständige Waffenbasis mit waffentypischer Handhabung und Proficiency-Zuordnung.",
+      "base_combat_values": {
+        "base_damage": 16,
+        "attack_speed": 1.25,
+        "reach": 0.0,
+        "precision": 1.55,
+        "stamina_cost_multiplier": 0.7,
+        "critical_potential": 1.3
+      },
+      "attribute_scaling": {
+        "physical": {
+          "attribute.strength": 0.05,
+          "attribute.dexterity": 0.95
+        },
+        "magical": {
+          "attribute.intelligence": 0.0,
+          "attribute.willpower": 0.0
+        }
+      },
+      "resource_profile": {
+        "stamina_costs": "action_dependent",
+        "mana_costs": "magical_actions_or_combined_techniques_only",
+        "combined_techniques_may_consume_both": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "use",
+          "impact",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "hand_configuration": {
+        "required_hands": 1,
+        "dual_wield_eligible": true,
+        "shield_compatible": true
+      },
+      "ammunition_or_focus": {
+        "mode": "ammunition",
+        "catalog_key": "ammunition.throwing_knife",
+        "resolution": "later_catalog_link"
+      },
+      "tags": [
+        "ranged",
+        "throwable",
+        "recoverable",
+        "dual_wield_eligible"
+      ],
+      "proficiency": {
+        "family_proficiency_id": "proficiency.weapon.throwing",
+        "subtype_proficiency_id": "proficiency.weapon.throwing.throwing_knife",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null
+      }
+    }
+  ]
+}

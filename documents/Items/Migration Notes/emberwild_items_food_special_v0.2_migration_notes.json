@@ -1,0 +1,15 @@
+{
+  "catalog_id": "C6",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-022"
+  ],
+  "changes": [
+    {
+      "type": "clarify_lore_identity",
+      "id": "food.special.vaelith_essence",
+      "reason": "Essenz der Lebenskraft bleibt eine einzigartige, nicht handelbare Lore-Ressource und wird nicht mit Lebensfluid oder Uressenz gleichgesetzt."
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "report_id": "E6-SOURCE-DEPENDENCIES-003",
+  "catalog_id": "E6",
+  "catalog_version": "0.3",
+  "status": "draft",
+  "scope": "Quellmaterialien, Komponenten und Set-Referenzen für Jagd-, Fischerei- und Tierhaltungswerkzeuge.",
+  "canonical_sources": {
+    "Angelhakenset": "tool.fishing.fishing_hook_set",
+    "Angelrute": "tool.fishing.fishing_rod",
+    "Aufbrechhaken": "tool.hunting.gutting_hook",
+    "Eisenbarren": "mat.metal.iron_ingot",
+    "Fischernetz": "tool.fishing.fishing_net",
+    "Fischernetzgeflecht": "mat.net.fishing",
+    "Fischmesser": "tool.fishing.fish_gutting_knife",
+    "Futtertrog": "tool.animal_husbandry.feed_trough",
+    "Fährtenleserset": "tool.hunting.tracking_kit",
+    "Hanfseil": "mat.rope.hemp",
+    "Holzbretter": "mat.wood.planks",
+    "Holzleisten": "mat.wood.wooden_slats",
+    "Häutungsmesser": "tool.hunting.skinning_knife",
+    "Jagdmesser": "tool.hunting.hunting_knife",
+    "Lederstreifen": "mat.leather.leather_strips",
+    "Metallbeschläge": "mat.metal.metal_fittings",
+    "Metallblech": "mat.metal.metal_sheet",
+    "Metallkette": "mat.metal.metal_chain",
+    "Seil": "consumable.misc.rope",
+    "Tiefenwurzelholz": "res.wood.deep_root",
+    "Tierführleine": "tool.animal_husbandry.animal_lead",
+    "Tierpflegebürste": "tool.animal_husbandry.grooming_brush",
+    "Wassertrog": "tool.animal_husbandry.water_trough"
+  },
+  "unresolved_dependencies": [
+    {
+      "name": "Angelschnur",
+      "affected_items": [
+        "tool.fishing.fishing_rod"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Aufbewahrungstasche",
+      "affected_items": [
+        "tool.hunting.tracking_kit"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Befestigungsseil",
+      "affected_items": [
+        "tool.fishing.fishing_spear"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Dunkelstahl",
+      "affected_items": [
+        "tool.animal_husbandry.underworld_grooming_set"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Eisen",
+      "affected_items": [
+        "tool.fishing.fishing_hook_set"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Eisenplatten",
+      "affected_items": [
+        "tool.hunting.foot_trap"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Eisenspitze",
+      "affected_items": [
+        "tool.fishing.fishing_spear"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Eisenstange",
+      "affected_items": [
+        "tool.hunting.gutting_hook"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Fangleine",
+      "affected_items": [
+        "tool.fishing.cast_net"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Feines Metallgitter",
+      "affected_items": [
+        "tool.animal_husbandry.milk_strainer"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Feines Netzgewebe",
+      "affected_items": [
+        "tool.fishing.cast_net"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Hartholz",
+      "affected_items": [
+        "tool.fishing.reinforced_fishing_rod"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Holz",
+      "affected_items": [
+        "tool.animal_husbandry.milking_pail"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Holzgriff",
+      "affected_items": [
+        "tool.animal_husbandry.grooming_brush",
+        "tool.animal_husbandry.hive_tool",
+        "tool.animal_husbandry.hoof_knife",
+        "tool.fishing.fish_gutting_knife",
+        "tool.fishing.fish_scaler",
+        "tool.hunting.bone_saw",
+        "tool.hunting.butcher_knife",
+        "tool.hunting.hunting_knife",
+        "tool.hunting.skinning_knife"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Holzpflock",
+      "affected_items": [
+        "tool.hunting.hunting_trap"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Holzrahmen",
+      "affected_items": [
+        "tool.animal_husbandry.milk_strainer"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Holzstange",
+      "affected_items": [
+        "tool.fishing.fishing_rod",
+        "tool.fishing.fishing_spear"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Kleine Schneidwerkzeuge",
+      "affected_items": [
+        "tool.hunting.field_dressing_set"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Kleine Werkzeuge",
+      "affected_items": [
+        "tool.hunting.tracking_kit"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Leder",
+      "affected_items": [
+        "tool.animal_husbandry.animal_lead",
+        "tool.animal_husbandry.grooming_brush",
+        "tool.hunting.hunting_knife"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Lederband",
+      "affected_items": [
+        "tool.animal_husbandry.animal_halter"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Markierungsmaterial",
+      "affected_items": [
+        "tool.hunting.tracking_kit"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallfedern",
+      "affected_items": [
+        "tool.hunting.foot_trap"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallgitter",
+      "affected_items": [
+        "tool.hunting.cage_trap"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallhaken",
+      "affected_items": [
+        "tool.fishing.fishing_rod"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallniet",
+      "affected_items": [
+        "tool.animal_husbandry.shearing_shears"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallreifen",
+      "affected_items": [
+        "tool.animal_husbandry.milking_pail"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallring",
+      "affected_items": [
+        "tool.animal_husbandry.animal_lead"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallstangen",
+      "affected_items": [
+        "tool.hunting.cage_trap"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallwerkzeug",
+      "affected_items": [
+        "tool.animal_husbandry.hive_tool"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Metallöse",
+      "affected_items": [
+        "tool.hunting.hunting_trap"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Netzgewebe",
+      "affected_items": [
+        "tool.fishing.fish_trap",
+        "tool.hunting.hunting_net"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Netzgewichte",
+      "affected_items": [
+        "tool.fishing.cast_net",
+        "tool.fishing.fishing_net"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Schutzmaterial",
+      "affected_items": [
+        "tool.animal_husbandry.hive_tool"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Stahl",
+      "affected_items": [
+        "tool.fishing.fishing_hook_set"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Stahlhaken",
+      "affected_items": [
+        "tool.fishing.reinforced_fishing_rod"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Stahlklinge",
+      "affected_items": [
+        "tool.animal_husbandry.hoof_knife",
+        "tool.fishing.fish_gutting_knife",
+        "tool.hunting.butcher_knife",
+        "tool.hunting.skinning_knife"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Stahlklingen",
+      "affected_items": [
+        "tool.animal_husbandry.shearing_shears"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Stahlrahmen",
+      "affected_items": [
+        "tool.hunting.bone_saw"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Stoff",
+      "affected_items": [
+        "tool.animal_husbandry.egg_collection_basket"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Stroh",
+      "affected_items": [
+        "tool.animal_husbandry.egg_collection_basket"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Sägeblatt",
+      "affected_items": [
+        "tool.hunting.bone_saw"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Tierborsten",
+      "affected_items": [
+        "tool.animal_husbandry.grooming_brush"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Verarbeitete Tiefenseide",
+      "affected_items": [
+        "tool.animal_husbandry.underworld_grooming_set"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Verschlussmechanismus",
+      "affected_items": [
+        "tool.hunting.cage_trap"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Verstärkte Angelschnur",
+      "affected_items": [
+        "tool.fishing.reinforced_fishing_rod"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Verstärkte Kanten",
+      "affected_items": [
+        "tool.hunting.hunting_net"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    },
+    {
+      "name": "Weidenruten",
+      "affected_items": [
+        "tool.animal_husbandry.egg_collection_basket",
+        "tool.fishing.fish_trap"
+      ],
+      "reason": "Komponenten- oder Materialbezeichnung ohne eindeutige kanonische Item-Definition anhand eines exakten Namensabgleichs. Eine konkrete Materialvariante oder eigenständige Bauteil-ID ist nicht festgelegt."
+    }
+  ],
+  "design_decisions": [
+    "Fangnetz bleibt ein Jagdgerät; Fischernetz bleibt ein eigenständiges Fischereigerät. Die Fischereiausrüstung referenziert ausschließlich Fischernetz.",
+    "Fischereiausrüstung, Jagdausrüstung und Tierhaltungsausrüstung sind Bündel bereits definierter Items und erzeugen keine zusätzlichen Komponenten-IDs.",
+    "Fischmesser und Fleischermesser bleiben getrennt: Fischmesser dient dem Ausnehmen und Säubern von Fisch; Fleischermesser dem Zerlegen und Portionieren unterschiedlicher tierischer Erzeugnisse.",
+    "Fischernetz, Wurfnetz, Fischreuse und Fangnetz bleiben getrennt, da Bauform und Fangmechanik unterschiedlich beschrieben sind.",
+    "Eiersammelkorb bleibt ein spezialisiertes, gepolstertes Transportgerät. Der allgemeine Flechtkorb aus E8 ist keine vollständige Funktionsgleichheit, solange Polsterung und Schutzfunktion eigenständig bleiben.",
+    "Melkeimer bleibt ein spezialisiertes Auffanggerät für Milch und ist nicht mit dem allgemeinen Holzeimer aus E8 gleichzusetzen.",
+    "Futtertrog und Wassertrog bleiben als tierhaltungsspezifische Ausstattung in E6; ihre mögliche Einordnung als stationäre Betriebsausstattung ist eine spätere Facility-Entscheidung.",
+    "Fischspeer bleibt als Fischereigerät geführt. Eine zusätzliche Waffenidentität wird nicht erzeugt; eine spätere Kampfmechanik kann dieselbe kanonische ID referenzieren.",
+    "Keine neuen Item-IDs und keine Alias-Migrationen sind für E6 v0.3 erforderlich."
+  ],
+  "balance_policy": "Keine Basiswerte, Gewichte, Haltbarkeit, Verbrauchsmengen, Fangraten, Produktionszeiten oder Herstellkosten festgelegt."
+}

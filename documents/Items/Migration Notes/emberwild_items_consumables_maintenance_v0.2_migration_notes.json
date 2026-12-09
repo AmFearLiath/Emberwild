@@ -1,0 +1,18 @@
+{
+  "catalog_id": "D5",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-020"
+  ],
+  "changes": [
+    {
+      "type": "clarify_finished_consumables",
+      "ids": [
+        "consumable.maintenance.weapon_oil",
+        "consumable.maintenance.premium_weapon_oil"
+      ],
+      "reason": "Waffenöle sind fertige Wartungsprodukte, die bei Anwendung verbraucht werden."
+    }
+  ]
+}

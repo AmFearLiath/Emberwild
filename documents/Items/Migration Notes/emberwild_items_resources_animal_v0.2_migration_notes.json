@@ -1,0 +1,285 @@
+{
+  "migration": {
+    "catalog_id": "emberwild.items.resources.animal",
+    "source_file": "emberwild_items_resources_animal_v0.1.json",
+    "target_file": "emberwild_items_resources_animal_v0.2.json",
+    "source_version": "0.1.0",
+    "target_version": "0.2.0",
+    "status": "draft",
+    "summary": "A6 wurde inhaltlich präzisiert, die Abgrenzung zu verarbeiteten Werkstoffen und Lebensmitteln geschärft und Tierdarm als fehlender tierischer Nebenrohstoff ergänzt."
+  },
+  "counts": {
+    "source_items": 37,
+    "target_items": 38,
+    "added_items": 1,
+    "removed_items": 0,
+    "updated_items": 37
+  },
+  "added_items": [
+    {
+      "id": "res.animal.intestine",
+      "name": "Tierdarm",
+      "reason": "Schließt eine konkrete Lücke für die Herstellung von Wursthüllen und nutzt ein Nebenprodukt der Tierverwertung. Die Ressource ist unverarbeitet und gehört daher nach A6; fertige Wurstwaren gehören nach C3/C4."
+    }
+  ],
+  "updated_items": [
+    {
+      "id": "res.animal.hide_small",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.hide_medium",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.hide_large",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.fur_common",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.fur_winter",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.wool",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.wool_fine",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.feather",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.feather_large",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.down",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.bone",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.large_bone",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.horn",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.antler",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.teeth",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.fang",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.tendon",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.leather_scraps",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.scale",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.chitin",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.hard_chitin",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.shell",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.silk",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.deep_silk",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.venom",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.venom_gland",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.scent_gland",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.musk",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.egg",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.milk",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.wax",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.honey",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.adhesive",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.abyssal_scale",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.void_chitin",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.lifebound_sinew",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    },
+    {
+      "id": "res.animal.primordial_shell",
+      "changes": [
+        "Beschreibung und Abgrenzung zu anderen Rohstoffen bzw. Verarbeitungsstufen präzisiert."
+      ]
+    }
+  ],
+  "category_boundaries": [
+    "A6 enthält unverarbeitete tierische Rohstoffe und Nebenprodukte. Fertige Leder-, Pelz-, Knochen-, Horn-, Chitin- und Seidenwerkstoffe gehören in B4/B5.",
+    "Haut ohne Fell und Fell mit anhaftendem Haar sind getrennte Rohstoffe. Rohleder und aufbereitete Pelzmaterialien gehören nach B4.",
+    "Horn ist keratinbasiert; Geweih ist knöchernes Material. Die beiden Einträge sind nicht austauschbar.",
+    "Chitin bezeichnet das Material des Außenskeletts von Gliederfüßern. Tierischer Panzer ist ein weiter gefasster Eintrag für unterschiedliche biologische Schutzpanzer.",
+    "Seidenfaden und Tiefenseide werden als gewonnene Rohseide in A6 geführt. Garn, Stoff und Schnur gehören nach B5. Kokons werden nicht zusätzlich als Inventar-Item eingeführt, solange keine eigenständige Kokon-Verarbeitung vorgesehen ist.",
+    "Tierisches Gift ist das gewonnene Sekret; Giftdrüse ist das intakte Organ. Fertige Giftpräparate und Gegengifte gehören nach D3.",
+    "Duftdrüse ist das Organ; Moschus ist das daraus gewonnene Sekret.",
+    "Tierischer Leimrohstoff ist die Ausgangsware; fertiger tierischer Leim gehört nach B4.",
+    "Ei, Rohmilch und Honig sind tierische Rohzutaten. Verarbeitete Lebensmittel und Getränke gehören nach C. Bienenwachs bleibt als tierischer Naturstoff in A6.",
+    "Tierdarm ist ein unverarbeiteter tierischer Nebenrohstoff. Gereinigte und vorbereitete Därme können als Zutat für Wursthüllen dienen; fertige Wurst gehört nach C3/C4.",
+    "Geflechtsehne bleibt eine seltene natürliche Ressource. Geflechtsehnengewebe ist die verarbeitete Stufe; keine automatische Kampfwertsteigerung."
+  ],
+  "open_follow_up_work": [
+    "A8 prüfen und identische Einträge für Bienenwachs und Honig entfernen, falls sie dort tatsächlich als eigenständige Items geführt werden.",
+    "C1/C3/C4 prüfen: Ei, Rohmilch, Honig und Tierdarm den passenden Rohzutaten- bzw. Verarbeitungsstufen zuordnen; keine identischen Inventar-Items duplizieren.",
+    "B4/B5 prüfen: Seidenfaden → Seidengarn → Seidenstoff bzw. Seidenschnur; Tiefenseide entsprechend als Rohseide → Tiefenseidengarn → Tiefenseidenstoff/-schnur abbilden.",
+    "D3 prüfen: Tierisches Gift als Rohstoff von einsatzfertigen Giftpräparaten trennen; Gegengifte ausschließlich D3 zuordnen.",
+    "Kreaturenkatalog später definieren: konkrete Quellen für Abgrundschuppe, Leerenchitin, Geflechtsehne und Urschalenfragment fehlen noch.",
+    "Bei Tierhaltung und Jagd nachhaltige Gewinnung, Schlachtnebenprodukte und Bestandsregeneration festlegen."
+  ],
+  "validation": {
+    "json_parse": "passed",
+    "unique_item_ids": "passed",
+    "required_item_fields": "passed",
+    "base_value_and_weight": "null_preserved",
+    "schema": "Originalschema beibehalten; keine Feldnamen oder Katalogstrukturen geändert."
+  },
+  "additions_from_A8_review": [
+    {
+      "id": "res.animal.tallow",
+      "name": "Tierfett",
+      "decision": "Neu in A6 aufgenommen.",
+      "reason": "Aus A8 migriert, da es ein tierisches Schlacht- und Jagdnebenprodukt ist."
+    }
+  ]
+}

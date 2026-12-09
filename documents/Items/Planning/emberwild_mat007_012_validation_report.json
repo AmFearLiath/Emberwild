@@ -1,0 +1,44 @@
+{
+    "archive_basis": "Emberwild-Items_complete_A1-A8_MAT-001-006.zip",
+    "active_catalog_count": 34,
+    "canonical_item_count": 1000,
+    "alias_count": 11,
+    "id_collision_count": 0,
+    "json_files_parsed": 77,
+    "updated_catalogs": {
+        "A4": {
+            "version": "0.3",
+            "source_file": "Items/Resources/emberwild_items_resources_plants_v0.3.json"
+        },
+        "A6": {
+            "version": "0.3",
+            "source_file": "Items/Resources/emberwild_items_resources_animal_v0.3.json"
+        },
+        "C1": {
+            "version": "0.2",
+            "source_file": "Items/Food/emberwild_items_food_raw_v0.2.json"
+        },
+        "C3": {
+            "version": "0.2",
+            "source_file": "Items/Food/emberwild_items_food_processed_v0.2.json"
+        },
+        "C5": {
+            "version": "0.2",
+            "source_file": "Items/Food/emberwild_items_food_drinks_v0.2.json"
+        }
+    },
+    "catalog_item_counts": {
+        "A4": 48,
+        "A6": 36,
+        "C1": 32,
+        "C3": 35,
+        "C5": 27
+    },
+    "checks": [
+        "All JSON files parse",
+        "No duplicate active canonical IDs",
+        "All registry source_file references resolve",
+        "All alias targets exist",
+        "All legacy alias IDs are absent from active canonical definitions"
+    ]
+}

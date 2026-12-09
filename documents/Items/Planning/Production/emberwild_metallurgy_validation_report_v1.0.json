@@ -1,0 +1,49 @@
+{
+  "document": {
+    "id": "emberwild.metallurgy.validation_report",
+    "title": "Validierungsbericht Metallurgie",
+    "version": "1.0.0",
+    "status": "validated",
+    "language": "de"
+  },
+  "source_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Wood-Processing.zip",
+  "target_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Metallurgy.zip",
+  "counts": {
+    "active_catalogs": 34,
+    "canonical_items": 1003,
+    "registry_aliases": 14,
+    "ore_items": 18,
+    "metallurgy_recipes": 39,
+    "metallurgy_facilities": 9,
+    "B3_metals_items": 39
+  },
+  "checks": {
+    "catalog_json_and_required_fields": "passed",
+    "recipe_schema_validation": "passed",
+    "facility_schema_validation": "passed",
+    "canonical_item_references": "passed",
+    "facility_references": "passed",
+    "material_variant_mapping": "passed",
+    "all_A3_ores_have_processing_route": "passed",
+    "new_B3_ingots_have_recipe_outputs": "passed",
+    "canonical_ID_collisions": "passed",
+    "alloy_provenance_inherits_all_inputs": "passed"
+  },
+  "errors": {
+    "catalog_errors": [],
+    "recipe_schema_errors": [],
+    "facility_schema_errors": [],
+    "missing_item_references": [],
+    "missing_facility_references": [],
+    "variant_mapping_errors": [],
+    "missing_ore_routes": [],
+    "new_ingot_output_missing": []
+  },
+  "notes": [
+    "Alle Rezepte bleiben Konzeptrezepte; Mengen und Prozessparameter sind absichtlich offen.",
+    "Das Dunkelstahl-Legierungsrezept ist nicht aktivierbar, bis die Zusammensetzung festgelegt ist.",
+    "Die drei ergänzten B3-Barren schließen die in A3 bereits dokumentierten Verwendungsreferenzen für Gluteisen, Tiefenkupfer und Leersilber.",
+    "Die Metallhalbzeug-Varianten werden über MAT-006 v1.1 und nicht über separate Item-IDs abgebildet.",
+    "Legierungsrezepte übernehmen die Provenienz sämtlicher erforderlicher Metallinputs."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "catalog_id": "catalog.armor_profiles",
+  "version": "1.0.0",
+  "profiles": [
+    {
+      "profile": "light",
+      "display_name": "Leichte Rüstung",
+      "description": "Priorisiert Beweglichkeit, geringe Aktionsbeeinträchtigung und flexible Reaktionen.",
+      "family_proficiency_id": "proficiency.armor.light",
+      "subtypes": [
+        {
+          "subtype_key": "scout_hood",
+          "subtype_proficiency_id": "proficiency.armor.light.scout_hood"
+        },
+        {
+          "subtype_key": "reinforced_leather_jerkin",
+          "subtype_proficiency_id": "proficiency.armor.light.reinforced_leather_jerkin"
+        },
+        {
+          "subtype_key": "grip_leather_gloves",
+          "subtype_proficiency_id": "proficiency.armor.light.grip_leather_gloves"
+        },
+        {
+          "subtype_key": "reinforced_trousers",
+          "subtype_proficiency_id": "proficiency.armor.light.reinforced_trousers"
+        },
+        {
+          "subtype_key": "silent_travel_boots",
+          "subtype_proficiency_id": "proficiency.armor.light.silent_travel_boots"
+        }
+      ]
+    },
+    {
+      "profile": "medium",
+      "display_name": "Mittlere Rüstung",
+      "description": "Bietet ausgewogene Schutzwerte und moderate Auswirkungen auf Beweglichkeit und Ausdauer.",
+      "family_proficiency_id": "proficiency.armor.medium",
+      "subtypes": [
+        {
+          "subtype_key": "reinforced_helm",
+          "subtype_proficiency_id": "proficiency.armor.medium.reinforced_helm"
+        },
+        {
+          "subtype_key": "lamellar_cuirass",
+          "subtype_proficiency_id": "proficiency.armor.medium.lamellar_cuirass"
+        },
+        {
+          "subtype_key": "reinforced_gauntlets",
+          "subtype_proficiency_id": "proficiency.armor.medium.reinforced_gauntlets"
+        },
+        {
+          "subtype_key": "layered_leg_armor",
+          "subtype_proficiency_id": "proficiency.armor.medium.layered_leg_armor"
+        },
+        {
+          "subtype_key": "reinforced_combat_boots",
+          "subtype_proficiency_id": "proficiency.armor.medium.reinforced_combat_boots"
+        }
+      ]
+    },
+    {
+      "profile": "heavy",
+      "display_name": "Schwere Rüstung",
+      "description": "Priorisiert Schutz, Abdeckung und Stabilität bei höheren Anforderungen an Bewegung und Ausdauer.",
+      "family_proficiency_id": "proficiency.armor.heavy",
+      "subtypes": [
+        {
+          "subtype_key": "iron_great_helm",
+          "subtype_proficiency_id": "proficiency.armor.heavy.iron_great_helm"
+        },
+        {
+          "subtype_key": "full_plate_cuirass",
+          "subtype_proficiency_id": "proficiency.armor.heavy.full_plate_cuirass"
+        },
+        {
+          "subtype_key": "iron_plate_gauntlets",
+          "subtype_proficiency_id": "proficiency.armor.heavy.iron_plate_gauntlets"
+        },
+        {
+          "subtype_key": "iron_plate_leggings",
+          "subtype_proficiency_id": "proficiency.armor.heavy.iron_plate_leggings"
+        },
+        {
+          "subtype_key": "iron_sabatons",
+          "subtype_proficiency_id": "proficiency.armor.heavy.iron_sabatons"
+        }
+      ]
+    }
+  ]
+}

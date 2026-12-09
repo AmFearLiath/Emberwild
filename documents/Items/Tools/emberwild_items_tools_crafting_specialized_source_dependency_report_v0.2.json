@@ -1,0 +1,86 @@
+{
+  "document": {
+    "id": "emberwild.items.tools.crafting_specialized.source_dependencies",
+    "title": "E7 – Quellabhängigkeitsbericht",
+    "version": "0.2.0",
+    "status": "analysis_draft",
+    "language": "de"
+  },
+  "catalog_id": "E7",
+  "catalog_version": "0.2",
+  "source_file": "Items/Tools/emberwild_items_tools_crafting_specialized_v0.2.json",
+  "summary": {
+    "items_analyzed": 36,
+    "distinct_source_identifiers": 9,
+    "source_references_total": 36,
+    "resolved_against_authoritative_station_catalog": 0,
+    "unresolved_source_identifiers": 9
+  },
+  "source_identifiers": [
+    {
+      "source_id": "crafting_station.alchemy_workbench",
+      "references": 1,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    },
+    {
+      "source_id": "crafting_station.arcane_workshop",
+      "references": 2,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    },
+    {
+      "source_id": "crafting_station.carpentry_workbench",
+      "references": 8,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    },
+    {
+      "source_id": "crafting_station.crafting_bench",
+      "references": 2,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    },
+    {
+      "source_id": "crafting_station.glassworks",
+      "references": 3,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    },
+    {
+      "source_id": "crafting_station.leatherworking_bench",
+      "references": 1,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    },
+    {
+      "source_id": "crafting_station.smithy",
+      "references": 15,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    },
+    {
+      "source_id": "crafting_station.stoneworking_bench",
+      "references": 1,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    },
+    {
+      "source_id": "crafting_station.tailor_workbench",
+      "references": 3,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist kein verbindlicher Katalog enthalten, der diese crafting_station.*-Kennung als kanonische Produktionsstätten-ID definiert."
+    }
+  ],
+  "interpretation": "Die Quellenangaben werden nicht eigenmächtig in facility.*-Kennungen umgeschrieben. Der Produktionsstätten-Seed enthält facility.*-Vorschläge, ist aber ausdrücklich eine Planungsliste und kein verbindlicher Stationskatalog.",
+  "non_numeric_dependencies": [
+    "Werkzeugmaterialien und konkrete Herstellungsrezepte",
+    "Werkzeugverschleiß und Reparaturregeln",
+    "Qualitätsabhängige Präzision und Materialverluste",
+    "Berufs- und Skillanforderungen"
+  ],
+  "rules": [
+    "Keine Mengen, Produktionszeiten, Werte oder Gewichte ableiten.",
+    "Stations-IDs erst nach einer Architekturentscheidung systemweit migrieren."
+  ]
+}

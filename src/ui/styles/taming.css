@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Emberwild Wild Animal Taming & Village Transfer Modal Stylesheet
+   Controls #taming-modal-overlay, destination selection & action buttons
+   ========================================================================== */
+
+#taming-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(6, 4, 3, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: auto;
+}
+
+#taming-modal-overlay.hidden {
+  display: none !important;
+}
+
+.taming-modal {
+  width: 780px;
+  max-width: 94vw;
+  background: linear-gradient(180deg, #181310 0%, #0d0a08 100%);
+  border: 1px solid #7c582c;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.95), inset 0 0 0 1px rgba(255, 215, 140, 0.12);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  color: #efe0cb;
+  font-family: "Palatino Linotype", Georgia, serif;
+  overflow: hidden;
+  animation: tamingPopIn 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes tamingPopIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.taming-header {
+  padding: 16px 24px;
+  background: linear-gradient(90deg, rgba(82, 45, 16, 0.6), transparent);
+  border-bottom: 1px solid rgba(180, 130, 65, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.taming-header h2 {
+  margin: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 21px;
+  color: #ffd87a;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.taming-header span {
+  font-size: 13px;
+  color: #c9ab86;
+}
+
+.taming-body {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.taming-creature-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: rgba(20, 16, 12, 0.7);
+  border: 1px solid rgba(140, 100, 50, 0.35);
+  border-radius: 6px;
+  padding: 14px 18px;
+}
+
+.taming-creature-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  background: #110e0c;
+  border: 2px solid #5a3c1e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
+}
+
+.taming-creature-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.taming-creature-name {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff0d0;
+}
+
+.taming-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.taming-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.taming-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+.taming-option-card {
+  background: linear-gradient(180deg, #1d1712 0%, #110d0a 100%);
+  border: 1px solid #5a3e20;
+  border-radius: 6px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.taming-option-card:hover {
+  border-color: #ffd87a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255, 215, 120, 0.2);
+}
+
+.taming-option-icon {
+  font-size: 26px;
+  margin-bottom: 2px;
+}
+
+.taming-option-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffd87a;
+}
+
+.taming-option-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #c9ab86;
+  flex: 1;
+}
+
+.taming-option-yield {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0d890;
+  background: rgba(20, 40, 15, 0.45);
+  border: 1px solid rgba(100, 180, 80, 0.25);
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+.taming-actions {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+.taming-btn {
+  background: linear-gradient(180deg, #442a12 0%, #201308 100%);
+  border: 1px solid #7c582c;
+  color: #ffe0b0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.taming-btn:hover {
+  background: linear-gradient(180deg, #6c451e 0%, #301d0c 100%);
+  border-color: #ffd87a;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 215, 120, 0.35);
+}
+
+.taming-btn.primary {
+  background: linear-gradient(180deg, #2b4b6f 0%, #14283d 100%);
+  border-color: #5599dd;
+  color: #e5f2ff;
+}
+
+.taming-btn.primary:hover {
+  background: linear-gradient(180deg, #3d6a9d 0%, #1c3653 100%);
+  border-color: #88c2ff;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(85, 153, 221, 0.4);
+}
+

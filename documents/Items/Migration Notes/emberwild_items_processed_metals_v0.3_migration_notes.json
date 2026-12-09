@@ -1,0 +1,82 @@
+{
+  "document": {
+    "id": "emberwild.migration.processed_metals.v0_3",
+    "title": "Migrationsnotizen – Metalle und Legierungen",
+    "version": "0.3.0",
+    "status": "draft",
+    "language": "de"
+  },
+  "source_file": "Items/Processed/emberwild_items_processed_metals_v0.2.json",
+  "target_file": "Items/Processed/emberwild_items_processed_metals_v0.3.json",
+  "changes": [
+    {
+      "type": "catalog_version",
+      "target": "catalog.version",
+      "before": "0.2.0",
+      "after": "0.3.0",
+      "reason": "Metallurgie-Produktionskette und fehlende kanonische Metallbarren ergänzen."
+    },
+    {
+      "type": "add_item",
+      "item_id": "mat.metal.glow_iron_ingot",
+      "name": "Gluteisenbarren",
+      "reason": "A3 führt Gluteisenerz mit Gluteisenbarren als vorgesehener Verwendung; B3 hatte bislang keine passende Item-Definition."
+    },
+    {
+      "type": "add_item",
+      "item_id": "mat.metal.deep_copper_ingot",
+      "name": "Tiefenkupferbarren",
+      "reason": "A3 führt Tiefenkupfererz mit Tiefenkupferbarren als vorgesehener Verwendung; B3 hatte bislang keine passende Item-Definition."
+    },
+    {
+      "type": "add_item",
+      "item_id": "mat.metal.voidsilver_ingot",
+      "name": "Leersilberbarren",
+      "reason": "A3 führt Leersilbererz mit Leersilberbarren als vorgesehener Verwendung; B3 hatte bislang keine passende Item-Definition."
+    },
+    {
+      "type": "edit_description",
+      "item_id": "mat.metal.brass_ingot",
+      "reason": "Veralteten Hinweis entfernen, dass Zink noch nicht als eigener Rohstoff definiert sei; Zinkbarren ist durch MAT-003 vorhanden."
+    },
+    {
+      "type": "edit_notes",
+      "item_id": "mat.metal.shadow_iron_ingot",
+      "reason": "Schreibweise an kanonischen Rohstoffnamen Schatteneisen angleichen."
+    },
+    {
+      "type": "edit_notes",
+      "item_ids": [
+        "mat.metal.metal_plate",
+        "mat.metal.thick_plate",
+        "mat.metal.metal_sheet",
+        "mat.metal.metal_rod",
+        "mat.metal.metal_bar",
+        "mat.metal.metal_wire"
+      ],
+      "reason": "MAT-006 Materialvariantenmodell in den Item-Beschreibungen präzisieren."
+    },
+    {
+      "type": "edit_notes",
+      "item_id": "mat.metal.metal_powder",
+      "reason": "Festhalten, dass ein separates Variantenmodell für Metallpulver noch nicht beschlossen ist."
+    }
+  ],
+  "preservation": {
+    "existing_item_ids": "Alle 36 bestehenden IDs bleiben unverändert.",
+    "new_item_ids": [
+      "mat.metal.glow_iron_ingot",
+      "mat.metal.deep_copper_ingot",
+      "mat.metal.voidsilver_ingot"
+    ],
+    "base_value": "null",
+    "weight": "null",
+    "removed_items": [],
+    "renamed_items": []
+  },
+  "validation": {
+    "item_count_before": 36,
+    "item_count_after": 39,
+    "id_collisions": 0
+  }
+}

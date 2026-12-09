@@ -1,0 +1,86 @@
+{
+  "catalog_id": "catalog.material_groups",
+  "version": "1.0.0",
+  "groups": [
+    {
+      "group": "wood",
+      "name": "Holz",
+      "families": [
+        "softwood",
+        "hardwood",
+        "ancient_wood",
+        "underworld_wood"
+      ]
+    },
+    {
+      "group": "ore",
+      "name": "Erze",
+      "families": [
+        "iron",
+        "copper",
+        "silver",
+        "gold",
+        "mythril",
+        "starmetal"
+      ]
+    },
+    {
+      "group": "stone",
+      "name": "Gestein und Mineralien",
+      "families": [
+        "granite",
+        "limestone",
+        "obsidian"
+      ]
+    },
+    {
+      "group": "hide",
+      "name": "Häute",
+      "families": [
+        "beast_hide",
+        "predator_hide",
+        "underworld_hide"
+      ]
+    },
+    {
+      "group": "fiber",
+      "name": "Fasern und Textilien",
+      "families": [
+        "flax",
+        "silk",
+        "moonweave"
+      ]
+    },
+    {
+      "group": "bone",
+      "name": "Knochen und organische Werkstoffe",
+      "families": [
+        "beast_bone",
+        "elder_bone"
+      ]
+    },
+    {
+      "group": "reagent",
+      "name": "Alchemistische und magische Reagenzien",
+      "families": [
+        "elemental_ash",
+        "elemental_crystal",
+        "elemental_salt",
+        "void_resin",
+        "life_pollen",
+        "soul_residue"
+      ]
+    },
+    {
+      "group": "component",
+      "name": "Verarbeitete Komponenten",
+      "families": [
+        "fuel",
+        "refined_metal",
+        "processed_hide",
+        "processed_fiber",
+        "processed_wood"
+      ]
+    }
+  ]
+}

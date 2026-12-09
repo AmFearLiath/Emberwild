@@ -1,0 +1,22 @@
+{
+  "catalog_id": "E8",
+  "from_version": "0.2",
+  "to_version": "0.3",
+  "issue_ids": [
+    "MAT-024"
+  ],
+  "changes": [
+    {
+      "type": "move_item_in",
+      "id": "consumable.misc.rope",
+      "from_catalog": "D6",
+      "reason": "Wiederverwendbares Seil als Expeditionsausrüstung."
+    },
+    {
+      "type": "move_item_in",
+      "id": "consumable.misc.grappling_rope",
+      "from_catalog": "D6",
+      "reason": "Wiederverwendbares Wurfseil als Expeditionsausrüstung."
+    }
+  ]
+}

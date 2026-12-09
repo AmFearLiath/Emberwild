@@ -1,0 +1,628 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.2",
+  "category_id": "D1",
+  "category": "consumables",
+  "subcategory": "medicine",
+  "version": "0.2",
+  "status": "draft",
+  "items": [
+    {
+      "id": "consumable.medicine.clean_bandage",
+      "name": "Sauberer Verband",
+      "category": "consumables",
+      "subcategory": "bandage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein sauberer Stoffstreifen zum Abdecken und Schützen kleinerer Wunden.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Leinenstoff",
+        "Sauberes Wasser"
+      ],
+      "uses": [
+        "Wundversorgung",
+        "Blutstillung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Keine garantierte Heilwirkung. Dient zunächst der grundlegenden Wundversorgung."
+      ]
+    },
+    {
+      "id": "consumable.medicine.sterile_bandage",
+      "name": "Steriler Verband",
+      "category": "consumables",
+      "subcategory": "bandage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Besonders sorgfältig gereinigter und vorbereiteter Verband für die Versorgung schwererer Verletzungen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Leinenstoff",
+        "Reinigungsmittel",
+        "Sauberes Wasser"
+      ],
+      "uses": [
+        "Wundversorgung",
+        "Verletzungsbehandlung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.medicine.pressure_bandage",
+      "name": "Druckverband",
+      "category": "consumables",
+      "subcategory": "bandage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Verstärkter Verband zur Versorgung stärker blutender Verletzungen.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Leinenstoff",
+        "Lederstreifen",
+        "Sauberes Wasser"
+      ],
+      "uses": [
+        "Blutstillung",
+        "Wundversorgung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.medicine.herbal_bandage",
+      "name": "Kräuterverband",
+      "category": "consumables",
+      "subcategory": "bandage",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Verband mit eingearbeiteten oder aufgetragenen Pflanzenbestandteilen zur Unterstützung der Wundversorgung.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Leinenstoff",
+        "Waldminze",
+        "Wiesenkerbel",
+        "Pflanzenöl"
+      ],
+      "uses": [
+        "Wundversorgung",
+        "Erste Hilfe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Konkrete Heilwirkung und Wirkdauer müssen später definiert werden."
+      ]
+    },
+    {
+      "id": "consumable.medicine.deep_root_bandage",
+      "name": "Tiefenwurzelverband",
+      "category": "consumables",
+      "subcategory": "bandage",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Besonderer Verband aus Fasern und Pflanzenbestandteilen der Unterwelt.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Tiefenwurzelfaser",
+        "Tiefenwurz",
+        "Pflanzenöl"
+      ],
+      "uses": [
+        "Wundversorgung",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die medizinischen Eigenschaften der Tiefenwurz müssen noch ausgearbeitet werden."
+      ]
+    },
+    {
+      "id": "consumable.medicine.wound_salve",
+      "name": "Wundsalbe",
+      "category": "consumables",
+      "subcategory": "salve",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfache Salbe zur äußerlichen Behandlung kleinerer Wunden und Hautverletzungen.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Pflanzenöl",
+        "Bienenwachs",
+        "Wiesenkerbel"
+      ],
+      "uses": [
+        "Wundversorgung",
+        "Erste Hilfe"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.medicine.healing_salve",
+      "name": "Heilsalbe",
+      "category": "consumables",
+      "subcategory": "salve",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Sorgfältig hergestellte Salbe aus ausgewählten Heilpflanzen zur Unterstützung der Regeneration.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Blutwurz",
+        "Wiesenkerbel",
+        "Pflanzenöl",
+        "Bienenwachs"
+      ],
+      "uses": [
+        "Wundversorgung",
+        "Regenerationsunterstützung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Heilwirkung und Regenerationsdauer sind noch nicht festgelegt."
+      ]
+    },
+    {
+      "id": "consumable.medicine.deep_healing_salve",
+      "name": "Tiefenheilsalbe",
+      "category": "consumables",
+      "subcategory": "salve",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Seltene Salbe aus Pflanzen und natürlichen Rohstoffen der Unterwelt.",
+      "base_value": null,
+      "stack_size": 15,
+      "weight": null,
+      "sources": [
+        "Tiefenwurz",
+        "Leuchtmoos",
+        "Pflanzenöl",
+        "Bienenwachs"
+      ],
+      "uses": [
+        "Wundversorgung",
+        "Regenerationsunterstützung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Eigenschaften der verwendeten Pflanzen müssen noch geprüft werden."
+      ]
+    },
+    {
+      "id": "consumable.medicine.lifebloom_salve",
+      "name": "Lebensblütensalbe",
+      "category": "consumables",
+      "subcategory": "salve",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Außergewöhnliche Salbe aus seltenen Lebensblüten. Ihre Herstellung erfordert besondere Kenntnisse im Umgang mit natürlichen Resonanzstoffen.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Lebensblüte",
+        "Lebensharz",
+        "Pflanzenöl"
+      ],
+      "uses": [
+        "Besondere Wundversorgung",
+        "Forschung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Keine festgelegte magische Heilwirkung. Verbrauch und Verfügbarkeit der Lebensblüte müssen begrenzt werden."
+      ]
+    },
+    {
+      "id": "consumable.medicine.herbal_compress",
+      "name": "Kräuterkompresse",
+      "category": "consumables",
+      "subcategory": "compress",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Mit einem Kräuteraufguss getränkter Stoff zur äußerlichen Behandlung und Versorgung.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Leinenstoff",
+        "Waldminze",
+        "Wiesenkerbel",
+        "Sauberes Wasser"
+      ],
+      "uses": [
+        "Erste Hilfe",
+        "Wundversorgung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.medicine.cooling_compress",
+      "name": "Kühlkompresse",
+      "category": "consumables",
+      "subcategory": "compress",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Kompresse zur äußerlichen Kühlung und Behandlung von Schwellungen und Überhitzung.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Leinenstoff",
+        "Sauberes Wasser",
+        "Kühlmaterial"
+      ],
+      "uses": [
+        "Erste Hilfe",
+        "Kühlung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kühlmaterial ist noch nicht als eigenständige Ressource definiert."
+      ]
+    },
+    {
+      "id": "consumable.medicine.antiseptic",
+      "name": "Wundreiniger",
+      "category": "consumables",
+      "subcategory": "medical_solution",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Aufbereitete Flüssigkeit zur Reinigung von Wunden und medizinischen Hilfsmitteln.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Reinigungsalkohol",
+        "Kräuterextrakte",
+        "Sauberes Wasser"
+      ],
+      "uses": [
+        "Wundreinigung",
+        "Medizinische Versorgung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Reinigungsalkohol benötigt eine eigene Produktionsdefinition."
+      ]
+    },
+    {
+      "id": "consumable.medicine.antiseptic_herbal",
+      "name": "Kräuterdesinfektionsmittel",
+      "category": "consumables",
+      "subcategory": "medical_solution",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Aufbereitete Reinigungslösung aus ausgewählten pflanzlichen und mineralischen Bestandteilen.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Kräuterextrakte",
+        "Alkoholische Basis",
+        "Sauberes Wasser"
+      ],
+      "uses": [
+        "Wundreinigung",
+        "Medizinische Versorgung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.medicine.splint",
+      "name": "Einfache Schiene",
+      "category": "consumables",
+      "subcategory": "medical_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Stabile Schiene zur vorübergehenden Ruhigstellung verletzter Gliedmaßen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Leinenstoff"
+      ],
+      "uses": [
+        "Versorgung von Knochenverletzungen",
+        "Erste Hilfe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als wiederverwendbares Hilfsmittel statt als klassisches Verbrauchsitem umgesetzt werden."
+      ]
+    },
+    {
+      "id": "consumable.medicine.reinforced_splint",
+      "name": "Verstärkte Schiene",
+      "category": "consumables",
+      "subcategory": "medical_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Verstärkte medizinische Schiene zur Stabilisierung schwererer Verletzungen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Metallbeschläge",
+        "Leinenstoff"
+      ],
+      "uses": [
+        "Versorgung von Knochenverletzungen",
+        "Erste Hilfe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wiederverwendbarkeit und Haltbarkeit sind noch festzulegen."
+      ]
+    },
+    {
+      "id": "consumable.medicine.medical_kit",
+      "name": "Erste-Hilfe-Set",
+      "category": "consumables",
+      "subcategory": "medical_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Zusammenstellung grundlegender medizinischer Hilfsmittel für die Versorgung unterschiedlicher Verletzungen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Sauberer Verband",
+        "Wundsalbe",
+        "Kräuterkompresse",
+        "Wundreiniger"
+      ],
+      "uses": [
+        "Erste Hilfe",
+        "Expeditionen",
+        "Gruppenversorgung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann alternativ als Behälter mit mehreren einzeln verbrauchbaren Bestandteilen umgesetzt werden."
+      ]
+    },
+    {
+      "id": "consumable.medicine.advanced_medical_kit",
+      "name": "Erweitertes Medizinkit",
+      "category": "consumables",
+      "subcategory": "medical_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Umfangreich ausgestattetes medizinisches Set für die Versorgung schwererer Verletzungen und längerer Expeditionen.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Steriler Verband",
+        "Druckverband",
+        "Heilsalbe",
+        "Wundreiniger",
+        "Einfache Schiene"
+      ],
+      "uses": [
+        "Erste Hilfe",
+        "Expeditionen",
+        "Gruppenversorgung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.medicine.recovery_pack",
+      "name": "Regenerationspaket",
+      "category": "consumables",
+      "subcategory": "medical_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Zusammenstellung verschiedener medizinischer Hilfsmittel zur Unterstützung der Erholung nach anstrengenden Kämpfen und Expeditionen.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Heilsalbe",
+        "Kräuterkompresse",
+        "Steriler Verband"
+      ],
+      "uses": [
+        "Regeneration",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Regenerationseffekte werden später im Status- und Gesundheitssystem definiert."
+      ]
+    },
+    {
+      "id": "consumable.medicine.splint_bundle",
+      "name": "Schienenpaket",
+      "category": "consumables",
+      "subcategory": "medical_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Kompaktes Paket mit medizinischen Schienen und Befestigungsmaterial für die Versorgung von Knochenverletzungen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Einfache Schiene",
+        "Leinenstoff",
+        "Lederriemen"
+      ],
+      "uses": [
+        "Erste Hilfe",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.medicine.trauma_dressing",
+      "name": "Traumaverband",
+      "category": "consumables",
+      "subcategory": "bandage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Besonders stabiler Verband für die Versorgung schwerer Verletzungen unter schwierigen Bedingungen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Verstärkter Stoff",
+        "Steriler Verband",
+        "Druckmaterial"
+      ],
+      "uses": [
+        "Schwere Wundversorgung",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Druckmaterial muss später als Herstellungsbestandteil definiert werden."
+      ]
+    },
+    {
+      "id": "consumable.medicine.herbal_poultice",
+      "name": "Kräuterbrei",
+      "category": "consumables",
+      "subcategory": "poultice",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Zubereitete Pflanzenmasse zur äußerlichen Anwendung bei kleineren Verletzungen und Beschwerden.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Blutwurz",
+        "Wiesenkerbel",
+        "Wasser"
+      ],
+      "uses": [
+        "Erste Hilfe",
+        "Wundversorgung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.medicine.anti_inflammatory_salve",
+      "name": "Beruhigende Salbe",
+      "category": "consumables",
+      "subcategory": "salve",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Pflanzliche Salbe zur äußerlichen Behandlung gereizter Haut und leichter Entzündungen.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Waldminze",
+        "Pflanzenöl",
+        "Bienenwachs"
+      ],
+      "uses": [
+        "Hautpflege",
+        "Medizinische Versorgung"
+      ],
+      "tradable": true,
+      "notes": []
+    }
+  ]
+}

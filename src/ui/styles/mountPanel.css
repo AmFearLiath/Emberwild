@@ -1,0 +1,479 @@
+#mount-panel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 6, 5, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: auto;
+}
+#mount-panel-overlay.hidden {
+  display: none !important;
+}
+
+.mount-modal {
+  width: 1060px;
+  max-width: 96vw;
+  max-height: 90vh;
+  background: linear-gradient(180deg, #181310 0%, #0d0a08 100%);
+  border: 1px solid #7c582c;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.95), inset 0 0 0 1px rgba(255, 215, 140, 0.12);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  color: #efe0cb;
+  font-family: "Palatino Linotype", Georgia, serif;
+  overflow: hidden;
+  animation: mountPopIn 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.25);
+}
+
+@keyframes mountPopIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.mount-header {
+  padding: 14px 24px;
+  background: linear-gradient(90deg, rgba(82, 45, 16, 0.55), transparent);
+  border-bottom: 1px solid rgba(180, 130, 65, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mount-header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mount-header-title h2 {
+  margin: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 20px;
+  color: #ffd87a;
+  letter-spacing: 0.08em;
+}
+.mount-header-title span {
+  font-size: 13px;
+  color: #c9ab86;
+}
+.mount-close-btn {
+  background: transparent;
+  border: 1px solid rgba(180, 130, 65, 0.4);
+  color: #ffd87a;
+  font-size: 18px;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.mount-close-btn:hover {
+  background: #7c582c;
+  color: #ffffff;
+}
+
+.mount-body {
+  display: grid;
+  grid-template-columns: 310px 310px 1fr;
+  gap: 16px;
+  padding: 18px 22px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(90vh - 65px);
+}
+
+.mount-body::-webkit-scrollbar, .gear-quick-list::-webkit-scrollbar {
+  width: 5px;
+}
+.mount-body::-webkit-scrollbar-track, .gear-quick-list::-webkit-scrollbar-track {
+  background: rgba(10, 8, 6, 0.6);
+}
+.mount-body::-webkit-scrollbar-thumb, .gear-quick-list::-webkit-scrollbar-thumb {
+  background: #7c582c;
+  border-radius: 3px;
+}
+
+/* Wing 1: Mount Profile & Stats */
+.mount-col {
+  background: rgba(18, 14, 11, 0.65);
+  border: 1px solid rgba(140, 100, 50, 0.3);
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mount-col-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffd87a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(180, 130, 65, 0.25);
+  padding-bottom: 8px;
+  margin-bottom: 2px;
+}
+
+.mount-portrait-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(45, 32, 20, 0.8), rgba(15, 11, 8, 0.95));
+  border: 1px solid #5a3c1e;
+  border-radius: 6px;
+  padding: 14px 10px;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+.mount-avatar-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid #b07a40;
+  background: #0f0b08;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  box-shadow: 0 0 16px rgba(180, 130, 65, 0.3), inset 0 0 10px rgba(0,0,0,0.9);
+}
+.mount-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mount-name-text {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff0d0;
+  text-align: center;
+}
+.mount-rename-btn {
+  background: transparent;
+  border: none;
+  color: #ffd87a;
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+.mount-rename-btn:hover {
+  opacity: 1;
+}
+
+.mount-pill-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.mount-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mount-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mount-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mount-stat-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c9ab86;
+}
+.mount-stat-head b {
+  color: #ffd87a;
+}
+.mount-stat-bar-track {
+  height: 7px;
+  background: #110e0b;
+  border: 1px solid #3d2b1a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mount-stat-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.mount-actions-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+}
+.mount-action-btn {
+  background: linear-gradient(180deg, #442a12 0%, #201308 100%);
+  border: 1px solid #7c582c;
+  color: #ffe0b0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+.mount-action-btn:hover {
+  background: linear-gradient(180deg, #6c451e 0%, #301d0c 100%);
+  border-color: #ffd87a;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 215, 120, 0.35);
+}
+.mount-action-btn.active-mount {
+  background: linear-gradient(180deg, #2b4b6f 0%, #14283d 100%);
+  border-color: #5599dd;
+  color: #e5f2ff;
+}
+
+/* Wing 2: Mount Equipment */
+.gear-slots-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gear-slot-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(14, 11, 8, 0.7);
+  border: 1px solid #4a341e;
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.gear-slot-card:hover {
+  border-color: #ffd87a;
+  background: rgba(30, 22, 16, 0.85);
+}
+.gear-slot-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  border: 1px solid #6b4d2a;
+  background: #110e0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.85);
+}
+.gear-slot-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gear-slot-icon-box .slot-watermark {
+  font-size: 22px;
+  opacity: 0.45;
+}
+.gear-slot-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gear-slot-type {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 11px;
+  color: #9c8369;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.gear-slot-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f5dfba;
+}
+.gear-slot-stats {
+  font-size: 11px;
+  color: #88c2ff;
+}
+.gear-unequip-btn {
+  background: transparent;
+  border: 1px solid rgba(180, 80, 60, 0.4);
+  color: #ff9988;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.gear-unequip-btn:hover {
+  opacity: 1;
+  background: rgba(180, 40, 20, 0.3);
+  border-color: #ff5544;
+}
+
+.gear-quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+.gear-quick-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #16110d;
+  border: 1px solid #3d2b1a;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.gear-quick-item:hover {
+  border-color: #5599dd;
+  background: #201812;
+}
+
+/* Wing 3: Saddlebags Grid (Shared Mount Storage) */
+.saddlebags-header-desc {
+  font-size: 12px;
+  color: #c9ab86;
+  margin-top: -6px;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+.saddlebags-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 48px);
+  grid-template-rows: repeat(4, 48px);
+  gap: 5px;
+  background: #0d0a08;
+  border: 1px solid #5a3c1e;
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: inset 0 0 16px rgba(0,0,0,0.9);
+  justify-content: center;
+}
+.saddle-cell {
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(ellipse at 50% 50%, #201912 0%, #120e0a 100%);
+  border: 1px solid #3c2a1a;
+  border-radius: 3px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-sizing: border-box;
+}
+.saddle-cell:hover {
+  border-color: #ffd87a;
+  box-shadow: 0 0 8px rgba(255, 215, 120, 0.4);
+}
+.saddle-cell img {
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  object-fit: contain;
+  pointer-events: none;
+}
+.saddle-cell.r-common { border-color: rgba(180, 168, 149, 0.5); }
+.saddle-cell.r-magic { border-color: #6f8dff; box-shadow: inset 0 0 8px rgba(111, 141, 255, 0.25); }
+.saddle-cell.r-rare { border-color: #ffd54a; box-shadow: inset 0 0 8px rgba(255, 213, 74, 0.25); }
+.saddle-cell.r-legendary { border-color: #ff8a2a; box-shadow: inset 0 0 10px rgba(255, 138, 42, 0.35); }
+.saddle-cell.r-unique { border-color: #e5b364; box-shadow: inset 0 0 12px rgba(229, 179, 100, 0.45); }
+
+.saddlebags-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.saddlebags-ctrl-btn {
+  flex: 1;
+  background: #221810;
+  border: 1px solid #5a3c1e;
+  color: #c9ab86;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+.saddlebags-ctrl-btn:hover {
+  border-color: #ffd87a;
+  color: #ffffff;
+  background: #362518;
+}
+
+/* Quick Backpack Stash Section */
+.mount-backpack-quick {
+  margin-top: 10px;
+  border-top: 1px solid rgba(140, 100, 50, 0.25);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mount-backpack-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd87a;
+  display: flex;
+  justify-content: space-between;
+}
+.mount-backpack-tray {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  max-width: 100%;
+}
+.mount-bag-mini-item {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: #140f0c;
+  border: 1px solid #4a341e;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.mount-bag-mini-item:hover {
+  border-color: #ffd87a;
+  transform: translateY(-2px);
+}
+.mount-bag-mini-item img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  pointer-events: none;
+}

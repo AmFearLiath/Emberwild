@@ -1,0 +1,14 @@
+{
+  "reference_only": true,
+  "system_id": "equipment_quality.7_tiers",
+  "tiers": [
+    "Einfach",
+    "Normal",
+    "Gut",
+    "Hervorragend",
+    "Hervorragend+",
+    "Meisterhaft",
+    "Meisterhaft+"
+  ],
+  "note": "Zentrale Qualitätsdefinition; Socketables besitzen eine eigene Seltenheit und werden nicht über diese Qualitätsstufen definiert."
+}

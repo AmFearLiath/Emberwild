@@ -1,0 +1,41 @@
+{
+  "validation_status": "passed",
+  "counts": {
+    "properties": 42,
+    "enchantments": 18
+  },
+  "unique_property_ids": 42,
+  "unique_enchantment_ids": 18,
+  "checks": [
+    {
+      "check": "unique_property_ids",
+      "status": "passed"
+    },
+    {
+      "check": "unique_enchantment_ids",
+      "status": "passed"
+    },
+    {
+      "check": "enchantment_property_references_resolve",
+      "status": "passed"
+    },
+    {
+      "check": "central_status_and_effect_definitions",
+      "status": "passed"
+    },
+    {
+      "check": "enchantment_slot_rules_reference_host_item",
+      "status": "passed"
+    },
+    {
+      "check": "npc_service_requirements",
+      "status": "passed"
+    }
+  ],
+  "notes": [
+    "All enchantment property references resolve to central property definitions in this package.",
+    "Trigger magnitudes and durations are source-defined; status definitions do not invent universal durations.",
+    "NPC service references are integration contracts for the existing NPC system, not new NPC implementations.",
+    "Baseline values require later balancing and playtesting."
+  ]
+}

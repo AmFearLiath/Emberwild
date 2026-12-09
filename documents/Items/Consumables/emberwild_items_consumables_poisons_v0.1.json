@@ -1,0 +1,567 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "D3",
+    "category": "consumables",
+    "subcategory": "poisons_and_antidotes",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "consumable.poison.weak_toxin",
+            "name": "Schwaches Toxin",
+            "category": "consumables",
+            "subcategory": "natural_poison",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein einfaches natürliches Gift aus ausgewählten giftigen Pflanzenbestandteilen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Nachtschatten",
+                "Giftschlinge"
+            ],
+            "uses": [
+                "Alchemistische Weiterverarbeitung",
+                "Giftforschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Rohstoff. Keine direkte Anwendung ohne weitere Verarbeitung vorgesehen."
+            ]
+        },
+        {
+            "id": "consumable.poison.strong_toxin",
+            "name": "Starkes Toxin",
+            "category": "consumables",
+            "subcategory": "natural_poison",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Konzentrierter Giftrohstoff aus besonders giftigen Pflanzen.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Nachtschatten",
+                "Dornkraut",
+                "Tierisches Gift"
+            ],
+            "uses": [
+                "Alchemistische Weiterverarbeitung",
+                "Giftforschung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.poison.deep_toxin",
+            "name": "Toxin der Tiefe",
+            "category": "consumables",
+            "subcategory": "natural_poison",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Giftiger Rohstoff aus Pflanzen und Organismen der Unterwelt.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Schattenfarn",
+                "Tiefenbestienfleisch",
+                "Tierisches Gift"
+            ],
+            "uses": [
+                "Alchemistische Weiterverarbeitung",
+                "Giftforschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Giftigkeit der verwendeten Organismen muss im Kreaturenkatalog bestätigt werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.paralytic_toxin",
+            "name": "Lähmungstoxin",
+            "category": "consumables",
+            "subcategory": "natural_poison",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Seltenes Toxin, das aus bestimmten tierischen Giftdrüsen gewonnen wird.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Giftdrüse",
+                "Raubtierzahn"
+            ],
+            "uses": [
+                "Alchemistische Weiterverarbeitung",
+                "Giftforschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Konkrete Herkunft muss an eine passende Kreaturenart gebunden werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.venom_extract",
+            "name": "Giftiger Extrakt",
+            "category": "consumables",
+            "subcategory": "poison_extract",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Aufbereiteter Extrakt aus natürlichen Giftstoffen.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Tierisches Gift",
+                "Pflanzenöl"
+            ],
+            "uses": [
+                "Giftproduktion",
+                "Alchemistische Weiterverarbeitung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.poison.contact_poison",
+            "name": "Kontaktgift",
+            "category": "consumables",
+            "subcategory": "contact_poison",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Alchemistisch aufbereitetes Gift, das bei Kontakt mit dem Körper einen schädigenden Statuseffekt verursachen kann.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Starkes Toxin",
+                "Pflanzenöl",
+                "Naturharz"
+            ],
+            "uses": [
+                "Giftanwendung",
+                "Alchemistische Forschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Konkrete Spielanwendung und Übertragungsmechanik müssen festgelegt werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.weapon_poison",
+            "name": "Waffengift",
+            "category": "consumables",
+            "subcategory": "weapon_coating",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine giftige Beschichtung zur zeitlich begrenzten Anwendung auf geeigneten Waffen.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Giftiger Extrakt",
+                "Pflanzenöl",
+                "Bindemittel"
+            ],
+            "uses": [
+                "Waffenbeschichtung",
+                "Kampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wirkungsdauer, Trefferanzahl und Kompatibilität müssen später definiert werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.bleeding_poison",
+            "name": "Blutgift",
+            "category": "consumables",
+            "subcategory": "weapon_coating",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein alchemistisches Gift, das bei Anwendung eine anhaltende Schädigung verursachen kann.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Starkes Toxin",
+                "Blutwurz",
+                "Tierisches Gift"
+            ],
+            "uses": [
+                "Waffenbeschichtung",
+                "Kampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Blutungsmechanik und Giftwirkung müssen voneinander abgegrenzt werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.paralytic_poison",
+            "name": "Lähmungsgift",
+            "category": "consumables",
+            "subcategory": "weapon_coating",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Eine seltene Waffenbeschichtung, die die Bewegungsfähigkeit eines getroffenen Ziels beeinträchtigen kann.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Lähmungstoxin",
+                "Tierfett",
+                "Bindemittel"
+            ],
+            "uses": [
+                "Waffenbeschichtung",
+                "Kampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Starke Einschränkungen dürfen nicht zu dauerhaftem Kontrollverlust führen."
+            ]
+        },
+        {
+            "id": "consumable.poison.weakness_poison",
+            "name": "Schwächegift",
+            "category": "consumables",
+            "subcategory": "weapon_coating",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine Giftmischung, die bei erfolgreicher Anwendung die körperliche Leistungsfähigkeit eines Ziels beeinträchtigen kann.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Giftiger Extrakt",
+                "Schattenfarn",
+                "Bindemittel"
+            ],
+            "uses": [
+                "Waffenbeschichtung",
+                "Kampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Konkrete Schwächungseffekte werden später definiert."
+            ]
+        },
+        {
+            "id": "consumable.poison.mana_disruptor",
+            "name": "Manastörendes Gift",
+            "category": "consumables",
+            "subcategory": "weapon_coating",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Eine seltene alchemistische Mischung, die magische Konzentration und die Stabilität von Zaubern beeinträchtigen kann.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Toxin der Tiefe",
+                "Resonanzstaub",
+                "Pflanzenöl"
+            ],
+            "uses": [
+                "Waffenbeschichtung",
+                "Magische Kampfbeeinflussung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Keine vollständige Magieunterdrückung ohne gesonderte Balancingentscheidung."
+            ]
+        },
+        {
+            "id": "consumable.poison.basic_antidote",
+            "name": "Einfaches Gegengift",
+            "category": "consumables",
+            "subcategory": "antidote",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Eine einfache alchemistische Zubereitung zur Behandlung leichter natürlicher Vergiftungen.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Wiesenkerbel",
+                "Waldminze",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Behandlung leichter Vergiftungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wirkt nicht gegen alle Giftarten."
+            ]
+        },
+        {
+            "id": "consumable.poison.antidote",
+            "name": "Gegengift",
+            "category": "consumables",
+            "subcategory": "antidote",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein sorgfältig hergestelltes Gegenmittel zur Behandlung verbreiteter natürlicher Gifte.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Wiesenkerbel",
+                "Blutwurz",
+                "Reinigungsmittel"
+            ],
+            "uses": [
+                "Behandlung von Vergiftungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wirksamkeit hängt von der Giftklasse ab."
+            ]
+        },
+        {
+            "id": "consumable.poison.strong_antidote",
+            "name": "Starkes Gegengift",
+            "category": "consumables",
+            "subcategory": "antidote",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein aufwendig hergestelltes Gegenmittel für schwere und komplexe Vergiftungen.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Blutwurz",
+                "Gedankenwurzel",
+                "Reinigungsmittel",
+                "Essig"
+            ],
+            "uses": [
+                "Behandlung schwerer Vergiftungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Nicht zwangsläufig gegen spezielle Unterweltgifte wirksam."
+            ]
+        },
+        {
+            "id": "consumable.poison.deep_antidote",
+            "name": "Gegengift der Tiefe",
+            "category": "consumables",
+            "subcategory": "antidote",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein unterweltliches Gegenmittel zur Behandlung bestimmter Gifte aus den Organismen der Tiefe.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Tiefenwurz",
+                "Leuchtkappe",
+                "Tiefenpilz"
+            ],
+            "uses": [
+                "Behandlung unterweltlicher Vergiftungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Wirksamkeit muss an konkrete Giftarten gebunden werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.paralysis_antidote",
+            "name": "Gegengift gegen Lähmung",
+            "category": "consumables",
+            "subcategory": "antidote",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Ein seltenes Gegenmittel zur Behandlung bestimmter lähmender Giftwirkungen.",
+            "base_value": null,
+            "stack_size": 3,
+            "weight": null,
+            "sources": [
+                "Gedankenwurzel",
+                "Lebensblüte",
+                "Mineralwasser"
+            ],
+            "uses": [
+                "Behandlung von Lähmungsgiften"
+            ],
+            "tradable": true,
+            "notes": [
+                "Seltene Zutaten begrenzen die Verfügbarkeit."
+            ]
+        },
+        {
+            "id": "consumable.poison.mana_antidote",
+            "name": "Magisches Gegenmittel",
+            "category": "consumables",
+            "subcategory": "antidote",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Ein alchemistisches Gegenmittel zur Behandlung bestimmter Störungen der magischen Energie.",
+            "base_value": null,
+            "stack_size": 3,
+            "weight": null,
+            "sources": [
+                "Silberblatt",
+                "Ätherblüte",
+                "Resonanzstaub"
+            ],
+            "uses": [
+                "Behandlung magischer Vergiftungen",
+                "Magische Stabilisierung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Abgrenzung zwischen Vergiftung und magischer Resonanzstörung muss noch ausgearbeitet werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.purification_draught",
+            "name": "Reinigungstrank",
+            "category": "consumables",
+            "subcategory": "purification",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine alchemistische Zubereitung zur Unterstützung der Behandlung leichter schädlicher Einflüsse im Körper.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Wiesenkerbel",
+                "Sauberes Wasser",
+                "Reinigungsmittel"
+            ],
+            "uses": [
+                "Unterstützung der Behandlung von Vergiftungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kein universelles Gegenmittel. Konkrete Wirkung muss definiert werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.purifying_herbs",
+            "name": "Reinigungskräuter",
+            "category": "consumables",
+            "subcategory": "antidote_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ausgewählte Pflanzenbestandteile, die als Grundlage für verschiedene Gegengifte dienen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Wiesenkerbel",
+                "Waldminze"
+            ],
+            "uses": [
+                "Alchemistische Weiterverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann alternativ direkt als Kombination der ursprünglichen Kräuter umgesetzt werden."
+            ]
+        },
+        {
+            "id": "consumable.poison.venom_neutralizer",
+            "name": "Toxinneutralisator",
+            "category": "consumables",
+            "subcategory": "antidote",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine speziell aufbereitete alchemistische Mischung zur Neutralisierung bestimmter natürlicher Toxine.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Reinigungsmittel",
+                "Kräuterextrakte",
+                "Mineralsalze"
+            ],
+            "uses": [
+                "Behandlung spezifischer Vergiftungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Neutralisierung erfolgt nur bei kompatiblen Giftklassen."
+            ]
+        }
+    ]
+}

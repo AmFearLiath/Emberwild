@@ -1,0 +1,255 @@
+{
+  "catalog": {
+    "id": "emberwild.items.resources.misc.migration_notes",
+    "source_version": "0.1",
+    "target_version": "0.2",
+    "status": "draft",
+    "title": "Migrations- und Änderungsnotizen – Sonstige natürliche Ressourcen"
+  },
+  "summary": {
+    "original_item_count": 28,
+    "target_item_count": 20,
+    "removed_from_this_catalog": 8,
+    "new_items": 0,
+    "updated_items": 20,
+    "existing_ids_preserved_for_retained_items": true
+  },
+  "removed_or_reassigned": [
+    {
+      "id": "res.misc.natural_oil",
+      "name": "Naturöl",
+      "decision": "Aus A8 entfernt.",
+      "reason": "Zu unspezifischer Sammelbegriff, der Pflanzenöl und geologisches Rohöl vermischt. Die beiden konkreten Ressourcen bleiben als getrennte Items erhalten."
+    },
+    {
+      "id": "res.misc.animal_fat",
+      "name": "Tierfett",
+      "decision": "Nach A6 – Tierische Rohstoffe migriert; dort als res.animal.tallow neu angelegt.",
+      "reason": "Tierisches Nebenprodukt und damit fachlich A6 zuzuordnen. A6 hatte bisher keinen Tierfett-Datensatz."
+    },
+    {
+      "id": "res.misc.tree_resin",
+      "name": "Baumharz",
+      "decision": "Aus A8 entfernt; A1 res.wood.resin ist maßgeblich.",
+      "reason": "Direkte Dublette eines bereits vorhandenen natürlichen Waldrohstoffs."
+    },
+    {
+      "id": "res.misc.bee_wax",
+      "name": "Bienenwachs",
+      "decision": "Aus A8 entfernt; A6 res.animal.wax ist maßgeblich.",
+      "reason": "Direkte Dublette eines bereits vorhandenen tierischen Naturstoffs."
+    },
+    {
+      "id": "res.misc.sulfur",
+      "name": "Schwefel",
+      "decision": "Aus A8 entfernt; A2 res.stone.sulfur ist maßgeblich.",
+      "reason": "Definierter mineralischer Rohstoff."
+    },
+    {
+      "id": "res.misc.niter",
+      "name": "Salpeter",
+      "decision": "Aus A8 entfernt; A2 res.stone.saltpeter ist maßgeblich.",
+      "reason": "Definierter mineralischer Rohstoff."
+    },
+    {
+      "id": "res.misc.pumice",
+      "name": "Bimsstein",
+      "decision": "Aus A8 entfernt; A2 res.stone.pumice ist maßgeblich.",
+      "reason": "Natürliches vulkanisches Gestein."
+    },
+    {
+      "id": "res.misc.graphite",
+      "name": "Graphit",
+      "decision": "Nach A2 – Steine und Gesteine migriert; dort als res.stone.graphite neu angelegt.",
+      "reason": "Graphit ist ein klar bestimmtes natürliches Mineral und kein sonstiger Naturstoff."
+    }
+  ],
+  "updated_items": [
+    {
+      "id": "res.misc.plant_oil",
+      "name": "Pflanzenöl",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.mineral_oil",
+      "name": "Rohöl",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.natural_latex",
+      "name": "Naturlatex",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.earth_wax",
+      "name": "Erdwachs",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.common_salt",
+      "name": "Steinsalz",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.sea_salt",
+      "name": "Meersalz",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.mineral_salts",
+      "name": "Mineralsalze",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.alum",
+      "name": "Alaun",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.natural_coal",
+      "name": "Naturkohle",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.natural_gas",
+      "name": "Erdgas",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.mineral_gas",
+      "name": "Mineralisches Quellgas",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.geothermal_fluid",
+      "name": "Thermalwasser",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.natural_bitumen",
+      "name": "Naturbitumen",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.natural_tar",
+      "name": "Natürlicher Teer",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.natural_pigment",
+      "name": "Naturpigment",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.magnetic_ore_dust",
+      "name": "Magnetischer Mineralstaub",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.resonance_dust",
+      "name": "Resonanzstaub",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.ether_vapor",
+      "name": "Ätherdampf",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.lifefluid",
+      "name": "Lebensfluid",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    },
+    {
+      "id": "res.misc.primordial_essence",
+      "name": "Uressenz",
+      "changes": [
+        "Beschreibung, Quellen, Verwendungszwecke und Abgrenzungsnotizen präzisiert."
+      ]
+    }
+  ],
+  "cross_catalog_changes": [
+    {
+      "catalog": "A6 – Tierische Rohstoffe",
+      "file": "emberwild_items_resources_animal_v0.2.json",
+      "change": "Neues Item res.animal.tallow – Tierfett ergänzt.",
+      "count_before": 38,
+      "count_after": 39
+    },
+    {
+      "catalog": "A2 – Steine und Gesteine",
+      "file": "emberwild_items_resources_stone_v0.2.json",
+      "change": "Neues Item res.stone.graphite – Graphit ergänzt.",
+      "count_before": 33,
+      "count_after": 34
+    }
+  ],
+  "category_boundaries": [
+    "A8 führt Pflanzenöl als gewonnenen, noch nicht weiterveredelten Naturrohstoff; Ölsaaten und Ölfrüchte bleiben botanische Rohstoffe in A4. Raffinierte oder speziell zusammengesetzte Öle gehören in B5.",
+    "Geologisches Rohöl ist von Naturbitumen und natürlichem Teer getrennt: Rohöl ist flüssiger, unverarbeiteter Erdölrohstoff; Naturbitumen ist stark viskos bis fest; natürlicher Teer stammt aus natürlichen organischen Ablagerungen. Holzteer aus Verarbeitung gehört nicht nach A8.",
+    "Naturlatex ist unverarbeiteter Pflanzensaft; fertiger Gummi gehört in B5.",
+    "Erdwachs ist geologischen Ursprungs; Bienenwachs ist tierischen Ursprungs und bleibt A6.",
+    "Steinsalz und Meersalz sind eigenständige natürliche Salzquellen. Mineralsalze ist nur ein Sammelbegriff für nicht näher klassifizierte natürliche Salzgemische. Salzboden bleibt A7.",
+    "Schwefel und Salpeter bleiben in A2. Alaun bleibt in A8 als natürlicher Salz-/Beizrohstoff; aufbereitete Beizmittel gehören in die Verarbeitung.",
+    "Naturkohle ist geologischer Rohstoff. Holzkohle und Koks sind verarbeitete Brennstoffe in B1 beziehungsweise den Metallverarbeitungsketten.",
+    "Erdgas ist als brennbares geologisches Gas definiert. Mineralisches Quellgas bleibt ein nicht näher spezifizierter Quellgas-Sammelbegriff; Zusammensetzung und Brennbarkeit sind nicht festgelegt.",
+    "Thermalwasser ist natürlich erwärmtes Rohwasser; konzentrierte Mineralsalzprodukte sind daraus gewonnene Verarbeitungsprodukte.",
+    "Naturpigment bleibt ein Sammelrohstoff für natürlich gewonnene farbgebende Materialien. Fertige Farben, Tinten und Beizmittel gehören in Verarbeitungskategorien.",
+    "Magnetischer Mineralstaub ist feine natürliche Ablagerung und von grobem magnetithaltigem Gestein in A2 zu unterscheiden.",
+    "Resonanzstaub reagiert spezifisch auf das Geflecht; Kristallstaub in A7 ist gewöhnliches feines Kristallsediment. Beide sind keine Synonyme.",
+    "Lebensfluid ist eine flüssige, biologisch aktive Ressource; Lebensharz in A1 ist ein zähes Harz beziehungsweise Pflanzensekret.",
+    "Uressenz bleibt eine einzigartige Lore-Ressource. Ihre Beziehung zu Vaelith und den Ursprüngen des Geflechts ist noch nicht abschließend definiert."
+  ],
+  "open_follow_up_work": [
+    "A8: Prüfen, ob natürliche Teerquellen in der Welt tatsächlich eigenständig neben Naturbitumen existieren. Falls nicht, beide Items konsolidieren.",
+    "A8: Zusammensetzung und konkrete Nutzung des mineralischen Quellgases erst festlegen, wenn entsprechende Weltorte und Rezeptketten definiert sind.",
+    "A8/A4/B5: Pflanzenöl-Gewinnung über Ölsaaten und Pressen als konkrete Verarbeitungskette ausarbeiten.",
+    "A8/B1/B3: Naturkohle, Holzkohle und Koks in den Brennstoff- und Metallproduktionsketten mengenmäßig abgrenzen.",
+    "A8: Resonanzstaub, Ätherdampf, Lebensfluid und Uressenz an die Emberwild-Lore und die Weltmechaniken binden; keine automatischen Kampfboni vergeben."
+  ],
+  "validation": {
+    "json_parse": "passed",
+    "unique_item_ids": "passed",
+    "required_item_fields": "passed",
+    "base_value_and_weight": "null_preserved",
+    "schema": "Originalschema beibehalten; bestehende Itemfelder und Katalogstruktur nicht verändert."
+  }
+}

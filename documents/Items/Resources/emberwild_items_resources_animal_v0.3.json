@@ -1,0 +1,1042 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.animal",
+        "name": "Tierische Rohstoffe",
+        "category": "resources",
+        "subcategory": "animal_materials",
+        "version": "0.3.0",
+        "status": "draft",
+        "filename": "emberwild_items_resources_animal_v0.3.json",
+        "description": "Unverarbeitete Rohstoffe tierischen Ursprungs aus der Fauna von Oberwelt und Unterwelt. Die Kategorie umfasst Häute, Felle, Wolle, Federn, Knochen, Zähne, Hörner, Sehnen, Schuppen, Chitin, tierische Sekrete sowie weitere natürliche Erzeugnisse aus Jagd, Tierhaltung und Sammelgewinnung. Verarbeitete Leder-, Knochen-, Horn-, Chitin- und Textilprodukte gehören in die jeweiligen Materialkategorien; Lebensmittel werden nach ihrer Rohstoff- oder Verarbeitungsstufe in Bereich C geführt.",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_scale": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        },
+        "quality_scale": [
+            "Einfach",
+            "Standard",
+            "Hochwertig",
+            "Meisterhaft",
+            "Außergewöhnlich"
+        ],
+        "value_definition": "Basiswerte werden im späteren Wirtschafts- und Balancingprozess festgelegt."
+    },
+    "items": [
+        {
+            "id": "res.animal.hide_small",
+            "name": "Kleintierhaut",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Die dünne, vergleichsweise leichte Haut kleiner Tiere. Sie lässt sich mit geringem Materialaufwand zu einfachen Lederwaren verarbeiten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Kaninchenartige",
+                "Kleine Waldtiere",
+                "Kleinsäuger"
+            ],
+            "uses": [
+                "Einfache Lederwaren",
+                "Kleine Taschen",
+                "Handwerksmaterialien"
+            ],
+            "tradable": true,
+            "notes": "Die Haut wird ohne Fell geführt. Abgezogene Felle bleiben als Tierfell ein eigener Rohstoff; die Gerbung und das daraus entstehende Leder gehören nach B4."
+        },
+        {
+            "id": "res.animal.hide_medium",
+            "name": "Wildtierhaut",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine vielseitig verwendbare Haut mittelgroßer Wild- und Nutztiere. Sie bietet eine ausgewogene Grundlage für gewöhnliche Lederwaren.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Hirsche",
+                "Wildschweine",
+                "Waldtiere"
+            ],
+            "uses": [
+                "Lederherstellung",
+                "Kleidung",
+                "Rüstungsbestandteile"
+            ],
+            "tradable": true,
+            "notes": "Die Haut wird ohne Fell geführt. Qualität und nutzbare Fläche können je nach Tierart und Zustand variieren."
+        },
+        {
+            "id": "res.animal.hide_large",
+            "name": "Großtierhaut",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine dicke, großflächige Haut kräftiger Tiere. Sie liefert viel Material, benötigt aber eine entsprechend leistungsfähige Gerberei und längere Verarbeitung.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Bären",
+                "Große Pflanzenfresser",
+                "Große Raubtiere"
+            ],
+            "uses": [
+                "Dickleder",
+                "Schwere Kleidung",
+                "Rüstungsbestandteile"
+            ],
+            "tradable": true,
+            "notes": "Von kleineren Häuten durch Größe und Materialstärke getrennt; das fertige Stark- oder Dickleder gehört nach B4."
+        },
+        {
+            "id": "res.animal.fur_common",
+            "name": "Tierfell",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein abgezogenes Fell mit anhaftendem Haar. Es verbindet die tierische Haut mit einer isolierenden Haarschicht und eignet sich für warme, einfache Fellwaren.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Waldtiere",
+                "Wildtiere",
+                "Kleinsäuger"
+            ],
+            "uses": [
+                "Fellkleidung",
+                "Decken",
+                "Polsterung",
+                "Winterausrüstung"
+            ],
+            "tradable": true,
+            "notes": "Nicht mit einer bereits enthaarten Tierhaut verwechseln. Aufbereitetes Pelzmaterial und Feinpelz gehören nach B4."
+        },
+        {
+            "id": "res.animal.fur_winter",
+            "name": "Winterfell",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein dichtes, besonders isolierendes Winterfell kälteangepasster Tiere. Die dichte Unterwolle macht es zu einem wertvollen Rohstoff für Kälteschutz.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Gebirgstiere",
+                "Nordische Wildtiere",
+                "Kälteangepasste Säugetiere"
+            ],
+            "uses": [
+                "Winterkleidung",
+                "Warme Decken",
+                "Kälteschutz"
+            ],
+            "tradable": true,
+            "notes": "Die saisonale Fellqualität kann sich auf die Güte des gewonnenen Materials auswirken; Seltenheit und Qualität bleiben getrennte Eigenschaften."
+        },
+        {
+            "id": "res.animal.wool",
+            "name": "Schafwolle",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gewaschene oder zur Reinigung bereitgestellte Schafwolle aus der Schur. Sie ist ein erneuerbarer tierischer Faserrohstoff für Garn und Textilien.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schafhaltung",
+                "Landwirtschaft"
+            ],
+            "uses": [
+                "Wollgarn",
+                "Textilien",
+                "Decken",
+                "Polsterungen"
+            ],
+            "tradable": true,
+            "notes": "Die Wolle ist Rohfaser; Wollgarn und Wollstoff gehören nach B5. Die Schur ermöglicht eine wiederkehrende Gewinnung ohne Schlachtung."
+        },
+        {
+            "id": "res.animal.wool_fine",
+            "name": "Feinwolle",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Besonders feine, weiche Rohwolle ausgewählter Zucht- oder Hochlandtiere. Ihre gleichmäßige Faserstruktur ermöglicht hochwertige Garne und Stoffe.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Hochlandschafe",
+                "Besondere Zuchttiere"
+            ],
+            "uses": [
+                "Feine Textilien",
+                "Hochwertige Kleidung",
+                "Luxuswaren"
+            ],
+            "tradable": true,
+            "notes": "Feinwolle ist eine Rohstoffqualität und keine eigene Verarbeitungsstufe. Feinwollgarn und Feinwollstoff gehören nach B5."
+        },
+        {
+            "id": "res.animal.feather",
+            "name": "Federn",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gesammelte Vogelfedern unterschiedlicher Größe. Sie fallen bei der Mauser, in Nestern oder bei der Verarbeitung von Jagdbeute an.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Vögel",
+                "Vogelnester",
+                "Tierhaltung"
+            ],
+            "uses": [
+                "Pfeilbefiederung",
+                "Dekoration",
+                "Handwerksarbeiten"
+            ],
+            "tradable": true,
+            "notes": "Federn können durch Mauser- und Nestersammlung gewonnen werden. Befiederte Pfeile und andere fertige Produkte gehören in die entsprechenden Herstellungs- bzw. Ausrüstungskategorien."
+        },
+        {
+            "id": "res.animal.feather_large",
+            "name": "Großfedern",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Große, tragfähige Federn kräftiger Vogelarten. Ihre Länge und Stabilität machen sie für spezielle Handwerks- und Befiederungsarbeiten geeignet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Greifvögel",
+                "Große Waldvögel",
+                "Wasservögel"
+            ],
+            "uses": [
+                "Dekoration",
+                "Pfeilherstellung",
+                "Kostüme",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Von gewöhnlichen Federn nach Größe und Eignung getrennt; keine pauschalen magischen Eigenschaften."
+        },
+        {
+            "id": "res.animal.down",
+            "name": "Daunen",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Die feinen, weichen Unterfedern bestimmter Vogelarten. Daunen schließen viel Luft ein und besitzen dadurch eine gute natürliche Isolierwirkung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wasservögel",
+                "Kälteangepasste Vögel",
+                "Vogelnester"
+            ],
+            "uses": [
+                "Kissen",
+                "Decken",
+                "Warme Kleidung",
+                "Polsterung"
+            ],
+            "tradable": true,
+            "notes": "Daunen sind ein Füll- und Isolierrohstoff. Fertige Polsterwatte oder textile Füllmaterialien gehören nach B4/B5."
+        },
+        {
+            "id": "res.animal.bone",
+            "name": "Knochen",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gereinigte Knochen gewöhnlicher Tiere. Sie können zerlegt, gemahlen oder zu einfachen Werkstoffen und Gebrauchsgegenständen verarbeitet werden.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tierkadaver",
+                "Jagd",
+                "Tierhaltung"
+            ],
+            "uses": [
+                "Knochenwerkzeuge",
+                "Griffe",
+                "Knochenschmuck",
+                "Dünger"
+            ],
+            "tradable": true,
+            "notes": "Knochenmehl und Knochenwerkstoff sind verarbeitete Produkte in B4. Knochen aus Jagd und Tierhaltung sollten möglichst als Nebenprodukt der Tierverwertung anfallen."
+        },
+        {
+            "id": "res.animal.large_bone",
+            "name": "Große Knochen",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Massive Knochen großer Tiere. Ihre Abmessungen und Wandstärken ermöglichen Werkstücke, die aus gewöhnlichen Knochen nicht gewonnen werden können.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Große Säugetiere",
+                "Große Raubtiere",
+                "Riesentiere"
+            ],
+            "uses": [
+                "Werkzeuge",
+                "Konstruktionen",
+                "Dekoration",
+                "Rüstungsbestandteile"
+            ],
+            "tradable": true,
+            "notes": "Von gewöhnlichen Knochen durch Größe und nutzbare Materialstärke getrennt; bearbeitete Knochenplatten und Komponenten gehören nach B4."
+        },
+        {
+            "id": "res.animal.horn",
+            "name": "Horn",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Abgetrenntes Hornmaterial horntragender Tiere. Es besteht überwiegend aus Keratin und kann zu Griffen, Kämmen und Werkstoffteilen verarbeitet werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Hirsche",
+                "Ziegenartige",
+                "Große Pflanzenfresser"
+            ],
+            "uses": [
+                "Griffe",
+                "Kämme",
+                "Verzierungen",
+                "Handwerksmaterialien"
+            ],
+            "tradable": true,
+            "notes": "Horn ist keratinbasiert und klar von Geweih zu unterscheiden, das aus Knochengewebe besteht. Hornwerkstoff und Hornplatten gehören nach B4."
+        },
+        {
+            "id": "res.animal.antler",
+            "name": "Geweih",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Abgeworfenes oder gewonnenes Geweih geweihtragender Tiere. Das knöcherne Material lässt sich schnitzen und zu Griffen oder Werkstoffteilen verarbeiten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Hirsche",
+                "Geweihtragende Wildtiere",
+                "Natürliche Abwurfplätze"
+            ],
+            "uses": [
+                "Werkzeuggriffe",
+                "Verzierungen",
+                "Knochenschnitzerei",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Natürlich abgeworfenes Geweih kann ohne Jagd gesammelt werden. Geweih ist knöchernes Material und kein Keratinhorn."
+        },
+        {
+            "id": "res.animal.teeth",
+            "name": "Tierische Zähne",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gereinigte Zähne verschiedener Tierarten. Sie dienen als kleiner, harter Rohstoff für Schmuck, Spitzen und einfache Werkstücke.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tierkadaver",
+                "Jagd",
+                "Raubtiere"
+            ],
+            "uses": [
+                "Schmuck",
+                "Werkzeugspitzen",
+                "Trophäen",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Besonders große Fangzähne werden als Raubtierzahn geführt. Fertige Schmuck- und Werkzeugteile sind verarbeitete Produkte."
+        },
+        {
+            "id": "res.animal.fang",
+            "name": "Raubtierzahn",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein kräftiger, deutlich ausgeprägter Fangzahn eines Raubtiers. Seine Form und Härte machen ihn zu einem besonderen Werkstoff für Spitzen, Schmuck und Trophäen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Große Raubtiere",
+                "Waldjäger",
+                "Unterwelträuber"
+            ],
+            "uses": [
+                "Schmuck",
+                "Trophäen",
+                "Werkzeugspitzen",
+                "Besondere Rezepte"
+            ],
+            "tradable": true,
+            "notes": "Von gewöhnlichen Tierzähnen nach Größe und Form getrennt; die Herkunft sollte über die konkrete Kreaturenart nachvollziehbar bleiben."
+        },
+        {
+            "id": "res.animal.tendon",
+            "name": "Sehnen",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Gereinigte tierische Sehnen aus dem Bewegungsapparat. Sie besitzen eine hohe Zugfestigkeit und können zu Bindematerial oder Bogensehnen verarbeitet werden.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tierkadaver",
+                "Jagd",
+                "Tierhaltung"
+            ],
+            "uses": [
+                "Bogensehnen",
+                "Bindungen",
+                "Handwerksmaterialien",
+                "Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": "Sehnen sind Rohmaterial. Fertige Bogensehnen und Schnüre gehören zu den hergestellten Ausrüstungs- oder Textilprodukten; Geflechtsehne bleibt eine eigene seltene Ressource."
+        },
+        {
+            "id": "res.animal.leather_scraps",
+            "name": "Hautreste",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Kleine, unregelmäßige Haut- und Lederabschnitte, die beim Zerlegen oder Zuschneiden anfallen. Sie sind für große Werkstücke ungeeignet, aber weiterhin nutzbar.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Jagd",
+                "Häuteverarbeitung",
+                "Gerbereien"
+            ],
+            "uses": [
+                "Kleine Lederwaren",
+                "Flicken",
+                "Einfache Handwerksarbeiten"
+            ],
+            "tradable": true,
+            "notes": "Dieser Eintrag bezeichnet tierische Hautreste vor bzw. während der Materialaufbereitung. Bereits zugeschnittene Lederstreifen und andere Lederhalbzeuge gehören nach B4."
+        },
+        {
+            "id": "res.animal.scale",
+            "name": "Tierische Schuppen",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Einzelne harte Schuppen schuppenbedeckter Tiere und Kreaturen. Beschaffenheit, Größe und Festigkeit hängen stark von der Herkunftsart ab.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Reptilien",
+                "Schuppenbestien",
+                "Unterweltfauna"
+            ],
+            "uses": [
+                "Rüstungsbestandteile",
+                "Verzierungen",
+                "Schutzmaterialien"
+            ],
+            "tradable": true,
+            "notes": "Gewöhnliche tierische Schuppen bleiben von der besonderen Abgrundschuppe getrennt. Schuppenplatten sind verarbeitete Werkstoffe in B4."
+        },
+        {
+            "id": "res.animal.chitin",
+            "name": "Chitin",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Abgelöste Chitinplatten oder -stücke aus dem Außenskelett von Insekten und anderen Gliederfüßern. Das Material ist leicht und zugleich widerstandsfähig.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Insekten",
+                "Käfer",
+                "Gliederfüßer"
+            ],
+            "uses": [
+                "Rüstungsbestandteile",
+                "Werkzeuge",
+                "Verstärkungen",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Chitin ist biologisches Außenskelettmaterial. Fertige Chitinplatten und gehärtetes Chitin gehören nach B4."
+        },
+        {
+            "id": "res.animal.hard_chitin",
+            "name": "Hartchitin",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Besonders dickes und widerstandsfähiges Chitin großer Unterwelt-Gliederfüßer. Die natürliche Panzerstruktur liefert hochwertiges Rohmaterial.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Große Höhlenkäfer",
+                "Unterweltinsekten",
+                "Panzertragende Gliederfüßer"
+            ],
+            "uses": [
+                "Hochwertige Rüstungen",
+                "Schutzplatten",
+                "Werkzeugverstärkungen"
+            ],
+            "tradable": true,
+            "notes": "Hartchitin ist eine natürliche Rohstoffqualität, kein bereits gehärtetes oder veredeltes Werkstück. Verarbeitete Platten gehören nach B4."
+        },
+        {
+            "id": "res.animal.shell",
+            "name": "Tierischer Panzer",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein abgelöster, zusammenhängender Schutzpanzer bestimmter Tiere. Je nach Art besteht er aus unterschiedlichen biologischen Strukturen und kann als größere natürliche Platte genutzt werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Schildkröten",
+                "Krebstiere",
+                "Panzertragende Kreaturen"
+            ],
+            "uses": [
+                "Schutzplatten",
+                "Schilde",
+                "Dekoration",
+                "Konstruktionen"
+            ],
+            "tradable": true,
+            "notes": "Der Begriff umfasst nicht ausschließlich Chitin. Bei Rezepten muss die konkrete Panzerart berücksichtigt werden; Chitin bleibt ein eigener Rohstoff."
+        },
+        {
+            "id": "res.animal.silk",
+            "name": "Seidenfaden",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Gewonnene Rohseide in Form feiner, noch nicht zu Garn versponnener Fäden oder Faserstränge seidenproduzierender Tiere. Das Material ist leicht und zugfest.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Seidenspinner",
+                "Spinnentiere",
+                "Zuchtanlagen"
+            ],
+            "uses": [
+                "Feine Textilien",
+                "Kleidung",
+                "Näharbeiten",
+                "Besondere Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": "A6 führt die gewonnene Rohseide. Seidengarn, Seidenstoff und Seidenschnur gehören nach B5. Kokons sind eine mögliche Ernteform, aber kein zusätzlicher Inventareintrag, solange keine eigene Verarbeitungskette dafür benötigt wird."
+        },
+        {
+            "id": "res.animal.deep_silk",
+            "name": "Tiefenseide",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Rohseide aus den Gespinsten großer Unterweltspinnen. Die dunklen, widerstandsfähigen Fäden sind ein seltener Ausgangsstoff für besondere Textilien.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tiefenspinnen",
+                "Verlassene Höhlennetze",
+                "Unterirdische Spinnenkolonien"
+            ],
+            "uses": [
+                "Hochwertige Textilien",
+                "Leichte Rüstungen",
+                "Besondere Seile"
+            ],
+            "tradable": true,
+            "notes": "A6 führt die gewonnene Tiefenrohseide. Tiefenseidengarn, Tiefenseidenstoff und Tiefenseidenschnur gehören nach B5. Die Gewinnung kann gefährlich sein."
+        },
+        {
+            "id": "res.animal.venom",
+            "name": "Tierisches Gift",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Abgesondertes tierisches Gift, das nach sicherer Gewinnung und Aufbereitung als alchemistischer Rohstoff genutzt werden kann. Seine Wirkung ist abhängig von der erzeugenden Kreaturenart.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Giftschlangen",
+                "Skorpione",
+                "Giftinsekten",
+                "Unterwelträuber"
+            ],
+            "uses": [
+                "Alchemie",
+                "Giftmischungen",
+                "Waffenbeschichtungen"
+            ],
+            "tradable": true,
+            "notes": "Das Gift ist ein Rohstoff, kein fertiges Giftpräparat oder Gegengift. Alchemistische Produkte und einsatzfertige Gifte gehören nach D3; unterschiedliche Wirkprofile sollten bei Bedarf über eigene Items abgebildet werden."
+        },
+        {
+            "id": "res.animal.venom_gland",
+            "name": "Giftdrüse",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Eine möglichst intakt entnommene tierische Drüse, die Gift produziert oder speichert. Sie kann direkt als Rezeptzutat dienen oder zur Gewinnung des Sekrets verarbeitet werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Giftschlangen",
+                "Skorpione",
+                "Giftinsekten"
+            ],
+            "uses": [
+                "Alchemie",
+                "Giftgewinnung",
+                "Spezielle Rezepturen"
+            ],
+            "tradable": true,
+            "notes": "Die Drüse ist ein eigenständiger biologischer Rohstoff und nicht mit dem daraus gewonnenen Gift identisch. Gewinnung und Verarbeitung erfordern geeignete Verfahren."
+        },
+        {
+            "id": "res.animal.scent_gland",
+            "name": "Duftdrüse",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine tierische Duftdrüse mit konzentrierten Signal- und Geruchsstoffen. Sie kann als Ausgangsmaterial für Lockstoffe und alchemistische Rezepturen dienen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Waldtiere",
+                "Raubtiere",
+                "Unterweltfauna"
+            ],
+            "uses": [
+                "Lockstoffe",
+                "Alchemie",
+                "Tierhaltung",
+                "Köder"
+            ],
+            "tradable": true,
+            "notes": "Von bereits gewonnenem Moschus unterschieden: Die Drüse ist das biologische Organ, Moschus das daraus aufbereitete Sekret."
+        },
+        {
+            "id": "res.animal.musk",
+            "name": "Moschus",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein aufbereiteter, stark riechender tierischer Naturstoff aus speziellen Duftdrüsen. Er wird als Lockstoff und für ausgewählte Handwerks- oder Alchemieprodukte verwendet.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Moschustiere",
+                "Bestimmte Säugetiere"
+            ],
+            "uses": [
+                "Parfümherstellung",
+                "Lockstoffe",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Moschus ist das gewonnene Sekret, nicht die intakte Duftdrüse. Eine schonende Gewinnung kann als erneuerbare Produktionsquelle dienen."
+        },
+        {
+            "id": "res.animal.wax",
+            "name": "Bienenwachs",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Bienenwachs aus Waben und dem Imkereibetrieb. Es ist ein formbarer tierischer Naturstoff für Kerzen, Abdichtungen und Handwerksprodukte.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Bienenstöcke",
+                "Imkerei",
+                "Wilde Bienennester"
+            ],
+            "uses": [
+                "Kerzen",
+                "Versiegelungen",
+                "Pflegeprodukte",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Bienenwachs bleibt als tierischer Rohstoff in A6. Falls ein gleichnamiger Eintrag in A8 existiert, ist dieser dort als Dublette zu entfernen; fertige Kerzen und Versiegelungen gehören in die Verarbeitung."
+        },
+        {
+            "id": "res.animal.adhesive",
+            "name": "Tierischer Leimrohstoff",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Tierische Gewebe und Nebenprodukte mit kollagenhaltigen Bestandteilen, aus denen durch Auskochen und Aufbereitung ein natürlicher Leim gewonnen werden kann.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Knochen",
+                "Häute",
+                "Sehnen",
+                "Tierische Nebenprodukte"
+            ],
+            "uses": [
+                "Leimherstellung",
+                "Schreinerei",
+                "Bogenbau",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Dieser Eintrag ist der Rohstoffmix bzw. die Ausgangsware. Fertiger tierischer Leim gehört nach B4; die Rohstoffgewinnung sollte Nebenprodukte der Tierverwertung nutzen."
+        },
+        {
+            "id": "res.animal.abyssal_scale",
+            "name": "Abgrundschuppe",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Eine außergewöhnlich harte, dunkle Schuppe großer Unterweltlebewesen. Ihre dichte, fast steinartige Oberfläche unterscheidet sie von gewöhnlichen Tierschuppen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Große Tiefenbestien",
+                "Unterirdische Gewässer",
+                "Verborgene Höhlen"
+            ],
+            "uses": [
+                "Hochwertige Rüstungen",
+                "Schutzplatten",
+                "Besondere Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": "Die konkrete Herkunftsfauna ist noch nicht festgelegt. Bis zur Definition der Kreaturen bleibt die Ressource ein seltener Unterweltrohstoff; verarbeitete Schuppenplatten gehören nach B4."
+        },
+        {
+            "id": "res.animal.void_chitin",
+            "name": "Leerenchitin",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Ein ungewöhnlich leichtes, dunkles Chitin seltener Unterweltkreaturen. Seine Struktur ist widerstandsfähig, ohne die Masse gewöhnlicher Panzerplatten zu besitzen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Seltene Höhlenkreaturen",
+                "Tiefe Spalten",
+                "Verborgene Unterweltbiome"
+            ],
+            "uses": [
+                "Besondere Rüstungen",
+                "Leichte Schutzplatten",
+                "Seltene Handwerkswaren"
+            ],
+            "tradable": true,
+            "notes": "Natürlicher Rohstoff und seltene Alternative zu Hartchitin. Keine automatische magische oder kampfsteigernde Wirkung festlegen; verarbeitete Komponenten gehören nach B4."
+        },
+        {
+            "id": "res.animal.lifebound_sinew",
+            "name": "Geflechtsehne",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Eine außergewöhnlich zugfeste Sehne von Lebewesen, die stark vom Geflecht geprägt wurden. Sie bewahrt eine ungewöhnliche natürliche Spannung und reagiert schwach auf ihre Umgebung.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Geflechtbeeinflusste Kreaturen",
+                "Uralte Naturstätten",
+                "Wiederhergestellte Geflechtzonen"
+            ],
+            "uses": [
+                "Außergewöhnliche Bogensehnen",
+                "Artefaktbindungen",
+                "Besondere Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": "Lore-Ressource, nicht von gewöhnlichen Tieren erhältlich. Geflechtsehnengewebe in B4 ist die verarbeitete Stufe; keine automatische Kampfwertsteigerung."
+        },
+        {
+            "id": "res.animal.primordial_shell",
+            "name": "Urschalenfragment",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Ein einzigartiges Fragment eines uralten biologischen Schutzpanzers. Seine Struktur ist keiner bekannten gewöhnlichen Tierart zuzuordnen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Uralte Kreaturen",
+                "Vergessene Reliktstätten",
+                "Besondere Welt-Ereignisse"
+            ],
+            "uses": [
+                "Einzigartige Artefakte",
+                "Uralte Rüstungen",
+                "Lore-Quests"
+            ],
+            "tradable": true,
+            "notes": "Einzigartiger Lore-Rohstoff R6. Herkunft und Funktion müssen durch die Weltgeschichte festgelegt werden; keine reguläre Sammel- oder Farmressource."
+        },
+        {
+            "id": "res.animal.intestine",
+            "name": "Tierdarm",
+            "category": "resources",
+            "subcategory": "animal_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Gereinigte Därme geschlachteter oder erlegter Tiere. Das natürliche Gewebe ist elastisch und kann als Wursthülle oder für einfache handwerkliche Anwendungen vorbereitet werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tierkadaver",
+                "Schlachtung in der Tierhaltung",
+                "Jagd und Zerlegung"
+            ],
+            "uses": [
+                "Wursthüllen",
+                "Lebensmittelverarbeitung",
+                "Einfache Bindematerialien"
+            ],
+            "tradable": true,
+            "notes": "Tierdarm ist ein Nebenprodukt der Tierverwertung und muss gereinigt und vorbereitet werden. Fertige Wurstwaren gehören nach C3/C4; Tierdarm ist kein fertiges Lebensmittel."
+        },
+        {
+            "id": "res.animal.tallow",
+            "name": "Tierfett",
+            "category": "resources",
+            "subcategory": "animal_resources",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Abgetrenntes und grob gereinigtes Fett aus tierischen Schlacht- und Jagdnebenprodukten. Es dient als tierischer Rohstoff für Lebensmittelverarbeitung, Brennstoffe, Kerzen und weitere Handwerksprozesse.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tierkadaver",
+                "Schlachtung",
+                "Jagd",
+                "Tierhaltung"
+            ],
+            "uses": [
+                "Lebensmittelverarbeitung",
+                "Kerzenherstellung",
+                "Seifenherstellung",
+                "Brennstoffe",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Tierischer Rohstoff und Nebenprodukt. Von Pflanzenöl und geologischem Rohöl in A8 unterscheiden; aufbereitete Fette und Seifen gehören in die Verarbeitungskategorien."
+        }
+    ]
+}

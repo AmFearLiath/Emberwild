@@ -1,0 +1,12 @@
+{
+  "system_id": "equipment_set_rules.v1",
+  "principles": [
+    "Set membership uses exact item-definition references.",
+    "Only equipped valid instances count.",
+    "Each equipped instance counts independently.",
+    "Bonuses activate at configured piece thresholds and recalculate on equipment changes.",
+    "Set bonuses stack additively with other sources.",
+    "Sets do not impose class or role restrictions.",
+    "Set bonuses do not replace quality, materials, enchantments, socketables or upgrades."
+  ]
+}

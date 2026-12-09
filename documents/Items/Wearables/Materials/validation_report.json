@@ -1,0 +1,32 @@
+{
+  "validation_status": "passed",
+  "material_count": 35,
+  "unique_id_count": 35,
+  "checks": [
+    {
+      "check": "unique_material_ids",
+      "status": "passed"
+    },
+    {
+      "check": "material_group_assignment",
+      "status": "passed"
+    },
+    {
+      "check": "raw_and_processed_forms_separated",
+      "status": "passed"
+    },
+    {
+      "check": "quality_reference_present",
+      "status": "passed"
+    },
+    {
+      "check": "no_duplicate_material_definitions",
+      "status": "passed"
+    }
+  ],
+  "notes": [
+    "Material profile scales are relative and are not direct combat percentages.",
+    "Recipes, exact quantities, yields, processing times and costs are intentionally outside this package.",
+    "Biomes and creature sources are left as empty references rather than inventing world locations or creature drops."
+  ]
+}

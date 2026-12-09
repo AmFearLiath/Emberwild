@@ -1,0 +1,26 @@
+{
+  "document": {
+    "id": "emberwild.migration.mat001006.b1",
+    "version": "1.0.0",
+    "status": "draft"
+  },
+  "migration": {
+    "file": "emberwild_items_processed_wood_v0.2.json",
+    "from": "0.1.0",
+    "to": "0.2.0",
+    "changes": [
+      {
+        "type": "rename",
+        "id": "mat.wood.primordial_timber",
+        "old_name": "Urholz",
+        "new_name": "Bearbeitetes Erstholz",
+        "reason": "Trennung der mechanischen Verarbeitung in B1 von der magischen Stabilisierung in B6."
+      },
+      {
+        "type": "clarify",
+        "id": "mat.wood.primordial_timber",
+        "reason": "Beschreibung, Quellen, Verwendungen und Notizen grenzen B1 als mechanisch bearbeitetes Zwischenprodukt ab."
+      }
+    ]
+  }
+}

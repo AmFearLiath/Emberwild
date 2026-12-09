@@ -1,0 +1,29 @@
+{
+  "catalog": "Emberwild Recipes and Equipment Sets",
+  "catalog_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "created": "2026-11-12",
+  "language": "de-DE",
+  "status": "initial_integrated_catalog",
+  "counts": {
+    "crafting_recipes": 14,
+    "equipment_sets": 3,
+    "set_bonus_thresholds": 9
+  },
+  "files": [
+    "crafting_recipes.json",
+    "equipment_sets.json",
+    "quality_calculation.json",
+    "equipment_set_rules.json",
+    "equipment_service_integrations.json",
+    "catalog_import_references.json",
+    "validation_report.json",
+    "README.md"
+  ],
+  "id_policy": {
+    "recipe_format": "recipe.{canonical_path}.{stable_suffix}",
+    "equipment_set_format": "equipment_set.{set_key}.{stable_suffix}",
+    "immutable_after_registration": true,
+    "instance_id_separate_from_definition_id": true
+  }
+}

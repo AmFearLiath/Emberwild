@@ -1,0 +1,608 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.1",
+  "category_id": "B6",
+  "category": "processed_materials",
+  "subcategory": "enchanted_materials",
+  "version": "0.2",
+  "status": "draft",
+  "items": [
+    {
+      "id": "mat.enchanted.resonance_metal",
+      "name": "Resonanzmetall",
+      "category": "processed_materials",
+      "subcategory": "enchanted_metal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Gewonnenes Resonanzmetall, das in einem kontrollierten magischen Verfahren gezielt auf das Geflecht abgestimmt und stabilisiert wurde. Erst diese Behandlung ermöglicht eine verlässlich nutzbare, kontrollierte Resonanz für anspruchsvolle magische Konstruktionen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Resonanzmetallerz"
+      ],
+      "uses": [
+        "Magische Ausrüstung",
+        "Arkane Konstruktionen",
+        "Resonanzmechanismen",
+        "Artefaktherstellung"
+      ],
+      "tradable": true,
+      "notes": [
+        "B6 ist die gezielt magisch abgestimmte Stufe. Das natürliche Resonanzverhalten des B3-Barrens ist davon zu unterscheiden."
+      ]
+    },
+    {
+      "id": "mat.enchanted.heart_metal",
+      "name": "Herzmetall",
+      "category": "processed_materials",
+      "subcategory": "enchanted_metal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Gewonnenes Herzmetall, dessen natürliche innere Stabilität durch ein kontrolliertes magisches Verfahren gezielt auf Lebenskräfte des Geflechts abgestimmt und verstärkt wurde. Die Behandlung schafft einen reproduzierbar nutzbaren Werkstoff für besondere Konstruktionen.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Herzmetallerz"
+      ],
+      "uses": [
+        "Hochwertige magische Ausrüstung",
+        "Geflechtmechanismen",
+        "Besondere Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "B6 ist die gezielt magisch abgestimmte Stufe. Natürliche Stabilität des B3-Barrens ist keine bereits erfolgte magische Veredelung. Nicht mit Herzstein aus A2 gleichsetzen."
+      ]
+    },
+    {
+      "id": "mat.enchanted.primordial_metal",
+      "name": "Urmetall",
+      "category": "processed_materials",
+      "subcategory": "enchanted_metal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Gewonnenes Urmetall, das durch ein außergewöhnliches kontrolliertes Verfahren magisch stabilisiert und für gezielte Anwendungen vorbereitet wurde. Seine ursprüngliche Materialstruktur bleibt erhalten, wird jedoch bewusst auf die jeweilige magische Nutzung abgestimmt.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Urmetall"
+      ],
+      "uses": [
+        "Einzigartige Ausrüstung",
+        "Uralte Mechanismen",
+        "Legendäre Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "B6 ist die gezielt magisch stabilisierte Stufe nach dem Urmetallbarren aus B3. Die genaue Behandlung und ihre Grenzen bleiben lore- und systemseitig festzulegen."
+      ]
+    },
+    {
+      "id": "mat.enchanted.darksteel",
+      "name": "Veredelter Dunkelstahl",
+      "category": "processed_materials",
+      "subcategory": "enchanted_metal",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Dunkelstahl, der nach seiner metallurgischen Herstellung einem zusätzlichen magischen Stabilisierungsschritt unterzogen wurde. Die Behandlung verändert beziehungsweise kontrolliert seine Reaktion auf Belastung und Geflechtkräfte; sie ist keine bloße Umformung zum Barren.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Dunkelstahlbarren"
+      ],
+      "uses": [
+        "Unterwelt-Ausrüstung",
+        "Verstärkte Konstruktionen",
+        "Besondere Werkzeuge"
+      ],
+      "tradable": true,
+      "notes": [
+        "B6-Stufe nach dem regulären Dunkelstahlbarren aus B3. Das konkrete Stabilisierungsmittel und die Prozessparameter bleiben offen."
+      ]
+    },
+    {
+      "id": "mat.enchanted.ether_metal",
+      "name": "Äthermetall",
+      "category": "processed_materials",
+      "subcategory": "enchanted_metal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Magisch verändertes Metall, das eine starke Affinität zu ätherischen Energien besitzt. Es kann magische Energie aufnehmen und kontrolliert weiterleiten.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Silberbarren",
+        "Äthergestein"
+      ],
+      "uses": [
+        "Magische Fokusgegenstände",
+        "Arkane Konstruktionen",
+        "Magische Ausrüstung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Äthermetall ist eine Veredelung und kein eigenständiges Erz."
+      ]
+    },
+    {
+      "id": "mat.enchanted.resonance_crystal",
+      "name": "Resonanzkristall",
+      "category": "processed_materials",
+      "subcategory": "enchanted_crystal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Bearbeiteter Kristall, dessen innere Struktur auf magische Schwingungen abgestimmt wurde. Er kann Resonanz aufnehmen, bündeln und weitergeben.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Resonanzstein",
+        "Kristallsplitter"
+      ],
+      "uses": [
+        "Magische Fokusse",
+        "Resonanzmechanismen",
+        "Arkane Geräte"
+      ],
+      "tradable": true,
+      "notes": [
+        "Von unbearbeiteten Resonanzsteinen und Kristallsplittern aus A2 unterscheiden."
+      ]
+    },
+    {
+      "id": "mat.enchanted.ether_crystal",
+      "name": "Ätherkristall",
+      "category": "processed_materials",
+      "subcategory": "enchanted_crystal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Kristalliner Werkstoff, der durch ätherische Veredelung eine außergewöhnlich hohe Affinität zu magischer Energie erhält.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Äthergestein",
+        "Ätherdampf"
+      ],
+      "uses": [
+        "Magische Fokusse",
+        "Arkane Geräte",
+        "Besondere Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Ätherkristall ist ein verarbeitetes Material, kein unbearbeiteter Kristallrohstoff."
+      ]
+    },
+    {
+      "id": "mat.enchanted.heart_crystal",
+      "name": "Herzkristall",
+      "category": "processed_materials",
+      "subcategory": "enchanted_crystal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Seltener Kristall, der auf die Lebensresonanz des Geflechts abgestimmt wurde. Seine Struktur reagiert besonders empfindlich auf Veränderungen lebendiger Energie.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Herzstein"
+      ],
+      "uses": [
+        "Geflechtmechanismen",
+        "Lebensenergie-Fokusse",
+        "Besondere Artefakte"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die konkrete Wirkung der Lebensresonanz ist noch nicht festgelegt."
+      ]
+    },
+    {
+      "id": "mat.enchanted.primordial_crystal",
+      "name": "Urkristall",
+      "category": "processed_materials",
+      "subcategory": "enchanted_crystal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Ein außergewöhnlicher kristalliner Werkstoff, dessen Struktur aus der ursprünglichen Ordnung der Welt stammt. Er lässt sich nicht mit gewöhnlichen Verfahren bearbeiten.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Urstein"
+      ],
+      "uses": [
+        "Einzigartige Artefakte",
+        "Uralte Mechanismen",
+        "Weltverändernde Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Sollte an besondere Orte, Ereignisse oder Weltfortschritte gebunden sein."
+      ]
+    },
+    {
+      "id": "mat.enchanted.living_wood",
+      "name": "Belebtes Geflechtholz",
+      "category": "processed_materials",
+      "subcategory": "enchanted_organic",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Magisch behandeltes Geflechtholz, dessen natürliche Struktur einen Teil seiner ursprünglichen Lebenskraft bewahrt hat. Es reagiert schwach auf die Nähe des Geflechts.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Geflechtholz",
+        "Lebensfluid"
+      ],
+      "uses": [
+        "Lebendige Konstruktionen",
+        "Magische Gebäude",
+        "Geflechtmechanismen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Bezeichnung ist vorläufig. Das Material sollte nicht mit lebenden Pflanzen verwechselt werden."
+      ]
+    },
+    {
+      "id": "mat.enchanted.primordial_wood",
+      "name": "Urholz",
+      "category": "processed_materials",
+      "subcategory": "enchanted_organic",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Mechanisch bearbeitetes Erstholz, das durch eine eigenständige magische Behandlung stabilisiert wird. Das daraus entstehende Urholz bewahrt seine ursprüngliche Struktur und erhält zusätzlich eine kontrollierte Verbindung zu den ursprünglichen Geflechtkräften.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Erstholz"
+      ],
+      "uses": [
+        "Einzigartige Konstruktionen",
+        "Uralte Artefakte",
+        "Besondere Weltmechanismen"
+      ],
+      "tradable": true,
+      "notes": [
+        "B6-Endstufe nach dem mechanisch bearbeiteten Erstholz aus B1. Die magische Behandlung muss einen eigenständigen Mehrwert gegenüber dem B1-Material besitzen; konkrete Effekte und Herstellungsbedingungen bleiben offen."
+      ]
+    },
+    {
+      "id": "mat.enchanted.life_wood",
+      "name": "Lebensholz",
+      "category": "processed_materials",
+      "subcategory": "enchanted_organic",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Holz, das durch die Einwirkung von Lebensharz und Geflechtsenergie dauerhaft magisch stabilisiert wurde.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Wurzelholz",
+        "Lebensharz"
+      ],
+      "uses": [
+        "Magische Möbel",
+        "Verstärkte Konstruktionen",
+        "Magische Werkzeuge"
+      ],
+      "tradable": true,
+      "notes": [
+        "Nicht mit Belebtem Geflechtholz gleichsetzen. Lebensholz ist stabilisiert, Belebtes Geflechtholz bewahrt eine aktive Resonanz."
+      ]
+    },
+    {
+      "id": "mat.enchanted.ether_wood",
+      "name": "Ätherholz",
+      "category": "processed_materials",
+      "subcategory": "enchanted_organic",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Magisch veredeltes Holz, das ätherische Energie aufnehmen und über seine natürliche Faserstruktur weiterleiten kann.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Silberhainholz",
+        "Ätherdampf"
+      ],
+      "uses": [
+        "Magische Stäbe",
+        "Arkane Konstruktionen",
+        "Magische Möbel"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "mat.enchanted.life_fiber",
+      "name": "Veredelte Lebensfaser",
+      "category": "processed_materials",
+      "subcategory": "enchanted_fiber",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Magisch stabilisierte Lebensfaser, die ihre natürliche Geflechtsresonanz auch nach der Verarbeitung bewahrt.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Lebensfaser",
+        "Uressenz"
+      ],
+      "uses": [
+        "Magische Textilien",
+        "Geflechtmechanismen",
+        "Besondere Ausrüstung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Von gewöhnlichem Lebensfasergarn und Lebensfasergewebe aus B5 unterscheiden."
+      ]
+    },
+    {
+      "id": "mat.enchanted.primordial_fiber",
+      "name": "Urfasergewebe",
+      "category": "processed_materials",
+      "subcategory": "enchanted_fiber",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Einzigartiges Gewebe aus magisch stabilisierten Urfasern. Es bewahrt eine ursprüngliche Struktur, die sich mit gewöhnlichen Textilien nicht vergleichen lässt.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Urfaser"
+      ],
+      "uses": [
+        "Einzigartige Ausrüstung",
+        "Uralte Artefakte",
+        "Besondere Weltmechanismen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Herstellung sollte an seltene Fähigkeiten oder besondere Orte gebunden sein."
+      ]
+    },
+    {
+      "id": "mat.enchanted.essence_alloy",
+      "name": "Essenzlegierung",
+      "category": "processed_materials",
+      "subcategory": "enchanted_alloy",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Eine Metalllegierung, die während der Herstellung mit konzentrierter Essenz verbunden wird. Sie ist besonders für magische Konstruktionen geeignet.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Resonanzstaub",
+        "Uressenz"
+      ],
+      "uses": [
+        "Arkane Konstruktionen",
+        "Magische Ausrüstung",
+        "Besondere Mechanismen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die genaue Rezeptur muss später festgelegt werden. Die Verwendung von Uressenz sollte optional geprüft werden."
+      ]
+    },
+    {
+      "id": "mat.enchanted.resonance_alloy",
+      "name": "Geflechtlegierung",
+      "category": "processed_materials",
+      "subcategory": "enchanted_alloy",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Eine besondere Legierung, deren Metallstruktur gezielt auf die Resonanz des Geflechts abgestimmt wurde. Sie dient als Werkstoff für komplexe magische Mechanismen.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Resonanzmetall",
+        "Lebensfluid"
+      ],
+      "uses": [
+        "Geflechtmechanismen",
+        "Magische Konstruktionen",
+        "Besondere Ausrüstung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Nicht mit Resonanzmetall verwechseln: Die Geflechtlegierung ist ein weiterverarbeitetes Verbundmaterial."
+      ]
+    },
+    {
+      "id": "mat.enchanted.ether_glass",
+      "name": "Ätherglas",
+      "category": "processed_materials",
+      "subcategory": "enchanted_glass",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Glas, das während der Herstellung mit ätherischer Energie behandelt wurde. Es kann Licht und magische Schwingungen auf besondere Weise leiten.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Glas",
+        "Ätherdampf"
+      ],
+      "uses": [
+        "Magische Fenster",
+        "Fokusse",
+        "Arkane Geräte",
+        "Dekorationen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Glas als Grundmaterial muss in einer späteren Verarbeitungskategorie eindeutig geführt werden."
+      ]
+    },
+    {
+      "id": "mat.enchanted.resonance_glass",
+      "name": "Resonanzglas",
+      "category": "processed_materials",
+      "subcategory": "enchanted_glass",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Besonders behandeltes Glas, dessen Struktur auf magische Schwingungen abgestimmt wurde. Es kann Resonanz sichtbar machen oder gezielt weiterleiten.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Glas",
+        "Resonanzstaub"
+      ],
+      "uses": [
+        "Resonanzanzeigen",
+        "Magische Geräte",
+        "Geflechtmechanismen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "mat.enchanted.living_resin",
+      "name": "Geflechtsharz",
+      "category": "processed_materials",
+      "subcategory": "enchanted_binder",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Magisch veredeltes Harz, das eine stabile Verbindung zwischen organischen und mineralischen Werkstoffen ermöglicht.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Lebensharz",
+        "Uressenz"
+      ],
+      "uses": [
+        "Magische Verbundstoffe",
+        "Konstruktionen",
+        "Artefaktherstellung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Von unverarbeitetem Lebensharz aus A1 unterscheiden."
+      ]
+    },
+    {
+      "id": "mat.enchanted.ether_binder",
+      "name": "Ätherischer Bindestoff",
+      "category": "processed_materials",
+      "subcategory": "enchanted_binder",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Hochwertig",
+      "description": "Magisch behandelter Bindestoff, der unterschiedliche Materialien dauerhaft miteinander verbinden kann, ohne ihre besonderen Eigenschaften vollständig zu verändern.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Tierischer Leim",
+        "Ätherdampf"
+      ],
+      "uses": [
+        "Magische Verbundstoffe",
+        "Ausrüstung",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": []
+    }
+  ]
+}

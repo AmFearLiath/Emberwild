@@ -1,0 +1,40 @@
+{
+  "document": {
+    "id": "emberwild.wood_processing_validation",
+    "title": "Validierungsbericht Holzverarbeitung",
+    "version": "1.0.0",
+    "status": "validated",
+    "language": "de"
+  },
+  "source_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Foundation.zip",
+  "source_registry_version": "1.4.0",
+  "checks": {
+    "recipe_schema": "Draft 2020-12 valid",
+    "recipe_count": 16,
+    "recipe_validation_errors": 0,
+    "facility_schema": "Draft 2020-12 valid",
+    "facility_count": 4,
+    "facility_validation_errors": 0,
+    "canonical_item_reference_count": 37,
+    "missing_item_references": 0,
+    "raw_wood_input_references_valid": true,
+    "processed_wood_input_references_valid": true,
+    "all_recipe_quantities_explicitly_pending_balance": true,
+    "catalogs_modified": false,
+    "canonical_item_ids_modified": false
+  },
+  "notes": [
+    "Rezeptmengen und Ausbeuten wurden nicht erfunden.",
+    "Alle Rezepte sind Konzeptdatensätze und bis zum Balancing nicht ausführbar.",
+    "Alternative Gruppen sind als genau-eine-Auswahl pro Batch dokumentiert.",
+    "Holzart wird über Herkunftsdaten erhalten; MAT-006-Metallvarianten werden nicht auf Holz übertragen."
+  ],
+  "deferred_processes": [
+    "wood_pulp",
+    "wood_glue",
+    "treated_timber",
+    "bentwood",
+    "wood_ash",
+    "bark_and_resin_extraction"
+  ]
+}

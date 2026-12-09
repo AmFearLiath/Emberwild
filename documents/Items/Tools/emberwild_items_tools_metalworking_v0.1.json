@@ -1,0 +1,815 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "E4",
+    "category": "tools",
+    "subcategory": "metalworking",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "tool.metalworking.blacksmith_hammer",
+            "name": "Schmiedehammer",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein vielseitiger Hammer für grundlegende Schmiedearbeiten und die Formgebung erhitzter Metalle.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Metallverarbeitung",
+                "Schmieden",
+                "Formgebung von Metall"
+            ],
+            "tradable": true,
+            "notes": [
+                "Grundwerkzeug für nahezu alle Schmiedebetriebe."
+            ]
+        },
+        {
+            "id": "tool.metalworking.hand_hammer",
+            "name": "Handhammer",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein leichter Hammer für kleinere Schmiedearbeiten und allgemeine Metallbearbeitung.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Kleinere Schmiedearbeiten",
+                "Metallbearbeitung",
+                "Montagearbeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.sledge_hammer",
+            "name": "Schwerer Schmiedehammer",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein schwerer Hammer zur Bearbeitung größerer Metallstücke und zur Ausführung kräftiger Schmiedeschläge.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Verstärkter Holzgriff"
+            ],
+            "uses": [
+                "Schwere Schmiedearbeiten",
+                "Formgebung großer Werkstücke"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann für bestimmte Arbeiten einen zweiten NPC oder eine spezielle Arbeitsstation erfordern."
+            ]
+        },
+        {
+            "id": "tool.metalworking.cross_peen_hammer",
+            "name": "Kreuzschlaghammer",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein Schmiedehammer mit quer zur Stielachse liegender Finne zur gezielten Verformung und Streckung von Metall.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Metallstreckung",
+                "Schmiedearbeiten",
+                "Präzise Formgebung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.rounding_hammer",
+            "name": "Rundhammer",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein Spezialhammer mit gerundeter Schlagfläche für kontrollierte Verformungen und das Bearbeiten gewölbter Metallflächen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Rundformen",
+                "Blechbearbeitung",
+                "Feinschmiedearbeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.blacksmith_tongs",
+            "name": "Schmiedezange",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine hitzebeständige Zange zum Greifen, Halten und Positionieren erhitzter Metallstücke.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren"
+            ],
+            "uses": [
+                "Schmiedearbeiten",
+                "Handhabung erhitzter Werkstücke"
+            ],
+            "tradable": true,
+            "notes": [
+                "Unterschiedliche Zangenformen können später als Varianten oder spezialisierte Werkzeuge geführt werden."
+            ]
+        },
+        {
+            "id": "tool.metalworking.flat_jaw_tongs",
+            "name": "Flachmaulzange",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine Schmiedezange mit flachen Greifflächen für Blech und flache Metallstücke.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren"
+            ],
+            "uses": [
+                "Blechbearbeitung",
+                "Schmiedearbeiten",
+                "Werkstückhandhabung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.round_jaw_tongs",
+            "name": "Rundmaulzange",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine Zange mit gerundeten Greifflächen für Stangen, Rundmaterial und kleinere Metallkörper.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren"
+            ],
+            "uses": [
+                "Stangenbearbeitung",
+                "Werkstückhandhabung",
+                "Schmiedearbeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.anvil",
+            "name": "Schmiedeamboss",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein massiver Amboss mit Arbeitsfläche und Horn zur Formgebung und Bearbeitung von Metallwerkstücken.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahl",
+                "Eisenbarren"
+            ],
+            "uses": [
+                "Schmieden",
+                "Metallformung",
+                "Herstellung von Metallhalbzeugen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Stationäres Arbeitsmittel. Kann als Bestandteil einer Schmiedestation geführt werden."
+            ]
+        },
+        {
+            "id": "tool.metalworking.small_anvil",
+            "name": "Handamboss",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein kompakter Amboss für kleinere Schmiedearbeiten und die Bearbeitung kleiner Metallteile.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren"
+            ],
+            "uses": [
+                "Kleinschmiedearbeiten",
+                "Metallmontage",
+                "Feinbearbeitung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.blacksmith_chisel",
+            "name": "Metallmeißel",
+            "category": "tools",
+            "subcategory": "cutting",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein Meißel zum Trennen, Abschneiden und Bearbeiten kalter oder entsprechend vorbereiteter Metallstücke.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Stahlbarren"
+            ],
+            "uses": [
+                "Metalltrennung",
+                "Metallbearbeitung",
+                "Werkstückanpassung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.metal_file",
+            "name": "Metallfeile",
+            "category": "tools",
+            "subcategory": "finishing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein Handwerkzeug zur Glättung, Entgratung und Formkorrektur von Metallteilen.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Gehärteter Stahl"
+            ],
+            "uses": [
+                "Entgraten",
+                "Metallglättung",
+                "Feinbearbeitung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.precision_file_set",
+            "name": "Präzisionsfeilenset",
+            "category": "tools",
+            "subcategory": "finishing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Eine Zusammenstellung feiner Metallfeilen für die genaue Bearbeitung kleiner Bauteile und passgenauer Verbindungen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Gehärteter Stahl",
+                "Holzgriffe"
+            ],
+            "uses": [
+                "Feinmechanik",
+                "Präzisionsbearbeitung",
+                "Werkzeugbau"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.hacksaw",
+            "name": "Metallsäge",
+            "category": "tools",
+            "subcategory": "cutting",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine Handsäge mit auswechselbarem Sägeblatt zum Trennen von Metallstangen und kleineren Werkstücken.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlrahmen",
+                "Metallsägeblatt",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Metalltrennung",
+                "Zuschnitt von Metallprofilen",
+                "Werkstattarbeiten"
+            ],
+            "tradable": true,
+            "notes": [
+                "Sägeblätter sind separat austauschbare Komponenten."
+            ]
+        },
+        {
+            "id": "tool.metalworking.metal_shears",
+            "name": "Metallschere",
+            "category": "tools",
+            "subcategory": "cutting",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine kräftige Schere zum Schneiden dünner Metallbleche und geeigneter Metallbänder.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren"
+            ],
+            "uses": [
+                "Blechzuschnitt",
+                "Metallbearbeitung",
+                "Herstellung von Beschlägen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.metal_drill",
+            "name": "Metallbohrer",
+            "category": "tools",
+            "subcategory": "machining",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein Bohrwerkzeug zur Herstellung präziser Öffnungen in geeigneten Metallwerkstücken.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Gehärteter Stahl",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Metallbohrungen",
+                "Montagearbeiten",
+                "Metallverbindungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann mit einer Handbohrmaschine oder einer stationären Bohrmaschine verwendet werden."
+            ]
+        },
+        {
+            "id": "tool.metalworking.hand_drill",
+            "name": "Handbohrmaschine",
+            "category": "tools",
+            "subcategory": "machining",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein manuelles Bohrgerät mit Kurbelmechanismus zur kontrollierten Bearbeitung von Metallteilen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Metallstangen",
+                "Zahnräder",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Metallbohrungen",
+                "Werkstattarbeiten",
+                "Feinmechanik"
+            ],
+            "tradable": true,
+            "notes": [
+                "Mechanische Komponenten gehören in eine spätere Kategorie für Mechanik und Maschinen."
+            ]
+        },
+        {
+            "id": "tool.metalworking.tap_and_die_set",
+            "name": "Gewindeschneidset",
+            "category": "tools",
+            "subcategory": "machining",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Werkzeugsatz zur Herstellung von Innen- und Außengewinden in geeigneten Metallteilen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Gehärteter Stahl",
+                "Präzisionsfeilen"
+            ],
+            "uses": [
+                "Gewindeschneiden",
+                "Mechanik",
+                "Herstellung präziser Verbindungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Erfordert entsprechende Kenntnisse in Metallbearbeitung und Mechanik."
+            ]
+        },
+        {
+            "id": "tool.metalworking.crucible",
+            "name": "Schmelztiegel",
+            "category": "tools",
+            "subcategory": "casting",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein hitzebeständiger Behälter zum Schmelzen und Aufbereiten geeigneter Metalle.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Feuerfeste Keramik",
+                "Mineralische Zuschlagstoffe"
+            ],
+            "uses": [
+                "Metallschmelze",
+                "Legierungsherstellung",
+                "Metallguss"
+            ],
+            "tradable": true,
+            "notes": [
+                "Material und maximale Arbeitstemperatur müssen zur jeweiligen Metallart passen."
+            ]
+        },
+        {
+            "id": "tool.metalworking.casting_mold",
+            "name": "Metallgussform",
+            "category": "tools",
+            "subcategory": "casting",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine hitzebeständige Form zur Herstellung von Metallteilen durch Gießen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Feuerfeste Keramik",
+                "Formmaterial"
+            ],
+            "uses": [
+                "Metallguss",
+                "Herstellung standardisierter Metallteile"
+            ],
+            "tradable": true,
+            "notes": [
+                "Für unterschiedliche Werkstücke werden passende Formen benötigt."
+            ]
+        },
+        {
+            "id": "tool.metalworking.ingot_mold",
+            "name": "Barrenform",
+            "category": "tools",
+            "subcategory": "casting",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine robuste Gussform zur Herstellung standardisierter Metallbarren.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Hitzebeständiges Material",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Barrenherstellung",
+                "Metallverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann je nach Metallart unterschiedliche Temperatur- und Materialanforderungen besitzen."
+            ]
+        },
+        {
+            "id": "tool.metalworking.tongs_crucible",
+            "name": "Tiegelzange",
+            "category": "tools",
+            "subcategory": "casting",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine verstärkte Zange zum sicheren Greifen und Bewegen heißer Schmelztiegel.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren"
+            ],
+            "uses": [
+                "Gießerei",
+                "Schmelzarbeiten",
+                "Handhabung heißer Tiegel"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.metal_scraper",
+            "name": "Metallschaber",
+            "category": "tools",
+            "subcategory": "finishing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein Werkzeug zum Entfernen von Rückständen und zum Nacharbeiten metallischer Oberflächen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Oberflächenbearbeitung",
+                "Reinigung",
+                "Feinbearbeitung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.metal_polishing_set",
+            "name": "Metallpolierset",
+            "category": "tools",
+            "subcategory": "finishing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein Set aus Polierwerkzeugen zur Glättung und Veredelung metallischer Oberflächen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Poliermaterial",
+                "Schleifmittel",
+                "Holzgriffe"
+            ],
+            "uses": [
+                "Metallpolitur",
+                "Dekorative Metallbearbeitung",
+                "Feinbearbeitung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.heat_tongs",
+            "name": "Glühzange",
+            "category": "tools",
+            "subcategory": "forging",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Eine hitzebeständige Spezialzange zur Handhabung besonders heißer oder großer Metallwerkstücke.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren"
+            ],
+            "uses": [
+                "Schwere Schmiedearbeiten",
+                "Metallverarbeitung",
+                "Gießerei"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.metalworking.darksteel_hammer",
+            "name": "Dunkelstahlschmiedehammer",
+            "category": "tools",
+            "subcategory": "specialized_forging",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Ein spezialisierter Schmiedehammer aus widerstandsfähigem Dunkelstahl für die Verarbeitung besonders anspruchsvoller Metalllegierungen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Dunkelstahl",
+                "Tiefenwurzelholz"
+            ],
+            "uses": [
+                "Dunkelstahlverarbeitung",
+                "Unterweltschmiedearbeiten",
+                "Bearbeitung besonderer Legierungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Erfordert eine entsprechend ausgelegte Schmiedestation."
+            ]
+        },
+        {
+            "id": "tool.metalworking.resonance_forging_set",
+            "name": "Resonanzschmiedeset",
+            "category": "tools",
+            "subcategory": "specialized_forging",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Meisterhaft",
+            "description": "Ein präzise abgestimmter Werkzeugsatz zur kontrollierten Bearbeitung resonanzfähiger Metalle.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Resonanzmetall",
+                "Stahl",
+                "Resonanzkristall"
+            ],
+            "uses": [
+                "Resonanzmetallverarbeitung",
+                "Herstellung resonanzfähiger Bauteile",
+                "Spezialisierte Schmiedearbeiten"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Resonanz dient der kontrollierten Materialbearbeitung und gewährt nicht automatisch magische Kampfboni."
+            ]
+        },
+        {
+            "id": "tool.metalworking.ether_precision_tools",
+            "name": "Ätherisches Präzisionswerkzeugset",
+            "category": "tools",
+            "subcategory": "specialized_machining",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Ein außergewöhnlich präziser Werkzeugsatz zur Bearbeitung empfindlicher ätherisch veredelter Metallkomponenten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Äthermetall",
+                "Resonanzmetall",
+                "Feinmechanische Komponenten"
+            ],
+            "uses": [
+                "Äthermetallverarbeitung",
+                "Präzisionsmechanik",
+                "Herstellung besonderer Bauteile"
+            ],
+            "tradable": true,
+            "notes": [
+                "Soll nur für entsprechend anspruchsvolle Werkstücke benötigt werden."
+            ]
+        },
+        {
+            "id": "tool.metalworking.blacksmith_tool_set",
+            "name": "Schmiedewerkzeugset",
+            "category": "tools",
+            "subcategory": "tool_sets",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Eine Grundausstattung aus Hammer, Zangen, Meißeln und weiteren Werkzeugen für eine vollständig eingerichtete Schmiedewerkstatt.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Schmiedehammer",
+                "Schmiedezange",
+                "Metallmeißel",
+                "Metallfeile"
+            ],
+            "uses": [
+                "Schmiedewerkstatt",
+                "Metallverarbeitung",
+                "Handwerksproduktion"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann als gebündelte Inventarvariante oder als Werkstattausstattung umgesetzt werden."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+  "catalog_id": "E6",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-015"
+  ],
+  "changes": [
+    {
+      "type": "clarify_tool_definition",
+      "id": "tool.fishing.fishing_net",
+      "reason": "Das Item bezeichnet das vollständige, wiederverwendbare Fischereigerät; das Netzgeflecht ist eine Materialkomponente in B5."
+    }
+  ]
+}

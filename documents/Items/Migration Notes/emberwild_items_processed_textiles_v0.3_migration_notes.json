@@ -1,0 +1,24 @@
+{
+  "catalog_id": "B5",
+  "from_version": "0.2",
+  "to_version": "0.3",
+  "issue_ids": [
+    "MAT-024"
+  ],
+  "changes": [
+    {
+      "type": "clarify_material_role",
+      "ids": [
+        "mat.rope.hemp",
+        "mat.rope.flax",
+        "mat.rope.jute",
+        "mat.rope.wool_cord",
+        "mat.rope.silk_cord",
+        "mat.rope.deep_silk",
+        "mat.rope.root_fiber",
+        "mat.rope.deep_fiber"
+      ],
+      "reason": "Seil- und Schnurprodukte sind verarbeitete Materialinputs, nicht einsatzfertige Expeditionsgeräte."
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.ores",
+        "name": "Erze und metallische Rohstoffe",
+        "category": "resources",
+        "subcategory": "ores_and_metals",
+        "version": "0.1.0",
+        "status": "draft",
+        "filename": "emberwild_items_resources_ores_v0.1.json",
+        "description": "Natürlich vorkommende Erze, metallhaltige Gesteine und metallische Rohstoffe aus Oberwelt und Unterwelt.",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_scale": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        },
+        "quality_scale": [
+            "Einfach",
+            "Standard",
+            "Hochwertig",
+            "Meisterhaft",
+            "Außergewöhnlich"
+        ],
+        "value_definition": "Basiswerte werden im späteren Wirtschafts- und Balancingprozess festgelegt."
+    },
+    "items": [
+        {
+            "id": "res.ore.iron",
+            "name": "Eisenerz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein weit verbreitetes Erz mit hohem Eisenanteil. Grundlage für zahlreiche Werkzeuge, Waffen und Konstruktionen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Eisenminen",
+                "Gebirgsregionen",
+                "Felsformationen"
+            ],
+            "uses": [
+                "Eisenbarren",
+                "Werkzeuge",
+                "Waffen",
+                "Rüstungen",
+                "Bauteile"
+            ],
+            "tradable": true,
+            "notes": "Wichtigster metallischer Grundrohstoff der Oberwelt."
+        },
+        {
+            "id": "res.ore.copper",
+            "name": "Kupfererz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein rötliches Erz, das sich leicht verarbeiten lässt und für frühe Werkzeuge sowie technische Bauteile verwendet wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Kupferminen",
+                "Hügelregionen",
+                "Gesteinsadern"
+            ],
+            "uses": [
+                "Kupferbarren",
+                "Werkzeuge",
+                "Beschläge",
+                "Leitungen",
+                "Verzierungen"
+            ],
+            "tradable": true,
+            "notes": "Grundrohstoff für frühe Metallverarbeitung."
+        },
+        {
+            "id": "res.ore.tin",
+            "name": "Zinnerz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein silbrig schimmerndes Erz, das vor allem zur Herstellung von Bronze und anderen Metallmischungen benötigt wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Zinnminen",
+                "Gebirgsregionen",
+                "Flussablagerungen"
+            ],
+            "uses": [
+                "Zinnbarren",
+                "Bronzeherstellung",
+                "Metallverarbeitung"
+            ],
+            "tradable": true,
+            "notes": "Wichtiger Bestandteil früher Legierungen."
+        },
+        {
+            "id": "res.ore.lead",
+            "name": "Bleierz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein schweres, graues Erz, das sich leicht schmelzen und formen lässt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Bleiminen",
+                "Gesteinsadern",
+                "Gebirgsregionen"
+            ],
+            "uses": [
+                "Bleibarren",
+                "Gewichte",
+                "Schutzmaterialien",
+                "Spezielle Handwerksrezepte"
+            ],
+            "tradable": true,
+            "notes": "Kann aufgrund seiner Eigenschaften auch für besondere technische Anwendungen benötigt werden."
+        },
+        {
+            "id": "res.ore.silver",
+            "name": "Silbererz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein helles Erz mit sichtbaren Silberadern. Begehrt für Schmuck, hochwertige Gegenstände und besondere Handwerksarbeiten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Silberminen",
+                "Gebirge",
+                "Tiefere Erzadern"
+            ],
+            "uses": [
+                "Silberbarren",
+                "Schmuck",
+                "Verzierungen",
+                "Hochwertige Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": "Silber kann später auch als Bestandteil besonderer magischer Rezepturen dienen."
+        },
+        {
+            "id": "res.ore.gold",
+            "name": "Golderz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein goldhaltiges Erz, das in tiefen Gesteinsadern und vereinzelt in natürlichen Ablagerungen vorkommt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Goldminen",
+                "Gebirge",
+                "Flussablagerungen"
+            ],
+            "uses": [
+                "Goldbarren",
+                "Schmuck",
+                "Verzierungen",
+                "Hochwertige Handwerkswaren"
+            ],
+            "tradable": true,
+            "notes": "Von der regulären Spielwährung zu unterscheiden. Das Erz ist ein handelbarer Rohstoff."
+        },
+        {
+            "id": "res.ore.blood_iron",
+            "name": "Bluteisen",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein dunkelrotes, eisenreiches Erz, dessen Oberfläche an getrocknetes Blut erinnert. Es enthält ungewöhnlich viele metallische Einschlüsse.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Alte Erzadern",
+                "Verwitterte Gebirgsformationen",
+                "Verlassene Minen"
+            ],
+            "uses": [
+                "Hochwertige Eisenbarren",
+                "Speziallegierungen",
+                "Besondere Waffen und Rüstungen"
+            ],
+            "tradable": true,
+            "notes": "Übernimmt den bisherigen Entwurf Bluteisenstein aus A2. Dort als umzuzuordnender Rohstoff geführt."
+        },
+        {
+            "id": "res.ore.meteoric_iron",
+            "name": "Sterneneisen",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Ein seltenes, metallisches Material, das aus Himmelskörpern stammt. Es besitzt eine ungewöhnliche Dichte und eine eigenartige Struktur.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Meteoriteneinschläge",
+                "Alte Einschlagskrater",
+                "Seltene Himmelsereignisse"
+            ],
+            "uses": [
+                "Außergewöhnliche Legierungen",
+                "Besondere Waffen",
+                "Artefaktkomponenten"
+            ],
+            "tradable": true,
+            "notes": "Mögliche Verbindung zu alten Ereignissen und der Geschichte Emberwilds."
+        },
+        {
+            "id": "res.ore.dark_iron",
+            "name": "Schatteneisen",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein tiefschwarzes Erz aus den dunklen Gesteinsschichten der Unterwelt. Es ist ungewöhnlich widerstandsfähig und schwer zu bearbeiten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tiefenminen",
+                "Schattengebirge",
+                "Dunkle Gesteinsadern"
+            ],
+            "uses": [
+                "Schatteneisenbarren",
+                "Waffen",
+                "Rüstungen",
+                "Robuste Konstruktionen"
+            ],
+            "tradable": true,
+            "notes": "Ein eigenständiger Rohstoff der Unterwelt, nicht bloß eine dunkle Variante gewöhnlichen Eisens."
+        },
+        {
+            "id": "res.ore.darksteel",
+            "name": "Dunkelstahlerz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Ein seltenes, metallreiches Gestein mit dunklen, beinahe metallisch glänzenden Adern. Seine Bestandteile reagieren bei hohen Temperaturen ungewöhnlich miteinander.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tiefe Erzadern",
+                "Unterweltgebirge",
+                "Alte Bergbaustätten"
+            ],
+            "uses": [
+                "Dunkelstahl",
+                "Hochwertige Waffen",
+                "Rüstungen",
+                "Spezialkonstruktionen"
+            ],
+            "tradable": true,
+            "notes": "Dunkelstahl als fertige Legierung wird später in B geführt."
+        },
+        {
+            "id": "res.ore.glow_iron",
+            "name": "Gluteisen",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein rötlich schimmerndes Erz aus den heißen Regionen der Unterwelt. Im Inneren sind feine, glühende Einschlüsse sichtbar.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Vulkanische Höhlen",
+                "Glutadern",
+                "Heiße Gesteinsformationen"
+            ],
+            "uses": [
+                "Gluteisenbarren",
+                "Hitzebeständige Werkzeuge",
+                "Waffen",
+                "Ofenkomponenten"
+            ],
+            "tradable": true,
+            "notes": "Kann besondere Anforderungen an Brennstoff und Verarbeitung stellen."
+        },
+        {
+            "id": "res.ore.deep_copper",
+            "name": "Tiefenkupfer",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein dunkles Kupfererz aus den unteren Gesteinsschichten der Unterwelt. Es besitzt eine andere mineralische Zusammensetzung als oberirdisches Kupfererz.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Unterweltminen",
+                "Tiefengestein",
+                "Mineraladern"
+            ],
+            "uses": [
+                "Tiefenkupferbarren",
+                "Spezielle Legierungen",
+                "Handwerksmaterialien"
+            ],
+            "tradable": true,
+            "notes": "Eigenständiger Rohstoff mit möglichen besonderen Verarbeitungseigenschaften."
+        },
+        {
+            "id": "res.ore.voidsilver",
+            "name": "Leersilbererz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Ein ungewöhnlich blasses Erz, das in völliger Dunkelheit einen schwachen silbrigen Schimmer besitzt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tiefe Höhlen",
+                "Schattenadern",
+                "Verlassene Unterweltminen"
+            ],
+            "uses": [
+                "Leersilberbarren",
+                "Arkane Werkzeuge",
+                "Magische Komponenten"
+            ],
+            "tradable": true,
+            "notes": "Die genaue Beziehung zur Unterweltmagie ist noch offen."
+        },
+        {
+            "id": "res.ore.molten_nickel",
+            "name": "Glutnickelerz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein metallhaltiges Erz, das in der Nähe vulkanischer Aktivität vorkommt. Es ist für seine Widerstandsfähigkeit gegenüber Hitze bekannt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Vulkanische Regionen",
+                "Glutadern",
+                "Heiße Tiefenminen"
+            ],
+            "uses": [
+                "Nickelbarren",
+                "Hitzebeständige Legierungen",
+                "Werkzeuge",
+                "Konstruktionsmaterialien"
+            ],
+            "tradable": true,
+            "notes": "Nickel ist ein möglicher Bestandteil späterer Speziallegierungen."
+        },
+        {
+            "id": "res.ore.resonant_metal",
+            "name": "Resonanzmetallerz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Ein seltenes Erz, dessen metallische Struktur auf bestimmte Schwingungen und magische Einflüsse reagiert.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Resonanzzonen",
+                "Magische Tiefenadern",
+                "Nähe alter Mechanismen"
+            ],
+            "uses": [
+                "Resonanzmetall",
+                "Arkane Werkzeuge",
+                "Mechanismen",
+                "Magische Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": "Kann mit dem Geflecht in Verbindung stehen, muss aber nicht ausschließlich durch Vaelith beeinflusst sein."
+        },
+        {
+            "id": "res.ore.heart_metal",
+            "name": "Herzmetallerz",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Ein äußerst seltenes metallisches Vorkommen, das in der Nähe uralter, tief liegender Strukturen gefunden werden kann. Es scheint eine außergewöhnliche innere Stabilität zu besitzen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Uralte Tiefenstätten",
+                "Verborgene Unterweltadern",
+                "Besondere Fundorte"
+            ],
+            "uses": [
+                "Außergewöhnliche Legierungen",
+                "Artefakte",
+                "Uralte Mechanismen"
+            ],
+            "tradable": true,
+            "notes": "Mögliche Verbindung zu den ältesten Strukturen der Unterwelt."
+        },
+        {
+            "id": "res.ore.primordial_metal",
+            "name": "Urmetall",
+            "category": "resources",
+            "subcategory": "ores_and_metals",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Ein einzigartiger metallischer Rohstoff, dessen Ursprung weit vor den bekannten Zivilisationen liegt. Seine natürliche Struktur scheint von der ursprünglichen Ordnung der beiden Welten geprägt zu sein.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Uralte Reliktstätten",
+                "Verborgene Ursprungsorte",
+                "Besondere Welt-Ereignisse"
+            ],
+            "uses": [
+                "Einzigartige Artefakte",
+                "Uralte Mechanismen",
+                "Besondere Questgegenstände"
+            ],
+            "tradable": true,
+            "notes": "Ein Lore-Gegenstand mit sehr begrenzter Verfügbarkeit. Seine Herkunft und genaue Funktion sind noch nicht abschließend festgelegt."
+        }
+    ]
+}

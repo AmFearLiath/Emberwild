@@ -1,0 +1,3704 @@
+/* ============================================================================
+   VAELITH – THE FRACTURED VEIL
+   Official Web Portal Master Design System & Stylesheet
+   ============================================================================ */
+
+:root {
+  /* Core Master Palette */
+  --v-obsidian: #0D0C0B;
+  --v-obsidian-glass: rgba(13, 12, 11, 0.78);
+  --v-dark-bronze: #21180F;
+  --v-bronze-border: rgba(166, 124, 49, 0.28);
+  --v-ancient-gold: #A67C31;
+  --v-pale-gold: #D4B879;
+  --v-gold-glow: rgba(212, 184, 121, 0.22);
+  --v-energy-turquoise: #2ed3c6;
+  --v-energy-glow: rgba(46, 211, 198, 0.35);
+  --v-text-primary: #F4EAD6;
+  --v-text-secondary: #B9AD9A;
+  --v-text-muted: #7E7465;
+
+  /* Typography */
+  --v-font-display: "Cinzel", "Trajan Pro", "Georgia", serif;
+  --v-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --v-font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --v-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Layout & Measurements */
+  --v-header-height: 76px;
+  --v-max-width: 1440px;
+  --v-border-radius: 4px;
+  --v-transition-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset & Setup - Enforce normal document scrolling on the portal */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background-color: var(--v-bg-canvas, #090807);
+  color: var(--v-text-primary);
+  font-family: var(--v-font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Portal Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 9, 8, 0.85);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(166, 124, 49, 0.4);
+  border-radius: 4px;
+  border: 1px solid rgba(212, 184, 121, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--v-pale-gold);
+}
+
+/* ============================================================================
+   PORTAL HEADER & NAVIGATION
+   ============================================================================ */
+.v-portal-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--v-header-height);
+  background: linear-gradient(180deg, rgba(13, 12, 11, 0.94) 0%, rgba(13, 12, 11, 0.78) 75%, transparent 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(166, 124, 49, 0.16);
+  z-index: 1000;
+  transition: var(--v-transition-smooth);
+}
+
+.v-portal-header.scrolled {
+  background: rgba(13, 12, 11, 0.96);
+  border-bottom-color: rgba(166, 124, 49, 0.28);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.v-header-container {
+  max-width: var(--v-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand / Logo Group */
+.v-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.v-brand-symbol {
+  width: 36px;
+  height: 36px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v-brand-symbol svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px var(--v-accent-glow));
+}
+
+.v-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.v-brand-title {
+  font-family: var(--v-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--v-pale-gold);
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 0 0 16px rgba(212, 184, 121, 0.35);
+}
+
+.v-brand-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.32em;
+  color: var(--v-accent-energy);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Navigation Links */
+.v-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.v-nav-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  text-decoration: none;
+  color: var(--v-text-secondary);
+  border-radius: var(--v-border-radius);
+  transition: var(--v-transition-smooth);
+}
+
+.v-nav-link-main {
+  font-family: var(--v-font-display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--v-text-primary);
+  transition: color 0.2s ease;
+}
+
+.v-nav-link-sub {
+  font-size: 9.5px;
+  color: var(--v-text-muted);
+  letter-spacing: 0.05em;
+  transition: color 0.2s ease;
+}
+
+.v-nav-link:hover,
+.v-nav-link.active {
+  background: rgba(166, 124, 49, 0.08);
+  color: var(--v-pale-gold);
+}
+
+.v-nav-link:hover .v-nav-link-main,
+.v-nav-link.active .v-nav-link-main {
+  color: var(--v-pale-gold);
+  text-shadow: 0 0 10px rgba(212, 184, 121, 0.4);
+}
+
+.v-nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--v-accent-energy), transparent);
+  box-shadow: 0 0 8px var(--v-accent-glow);
+}
+
+/* Action Controls & Launch Game Button */
+.v-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.v-btn-login-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(212, 184, 121, 0.12);
+  border: 1px solid var(--v-pale-gold);
+  color: var(--v-pale-gold);
+  font-family: var(--v-font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 99px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--v-transition-smooth);
+  box-shadow: 0 0 12px rgba(212, 184, 121, 0.2);
+}
+
+.v-btn-login-header:hover {
+  background: var(--v-pale-gold);
+  color: #0d0c0b;
+  box-shadow: 0 0 22px var(--v-gold-glow);
+  transform: translateY(-1px);
+}
+
+/* The Grand Launch Button (Controlled Manual Game Start) */
+.v-btn-launch {
+  font-family: var(--v-font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0b0c0e;
+  background: linear-gradient(135deg, #ffe4a0 0%, #d4b879 50%, #a67c31 100%);
+  border: 1px solid rgba(255, 230, 160, 0.4);
+  border-radius: 4px;
+  padding: 9px 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 4px 18px rgba(166, 124, 49, 0.35);
+  transition: var(--v-transition-smooth);
+  text-decoration: none;
+}
+
+.v-btn-launch:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(212, 184, 121, 0.5), 0 0 14px var(--v-accent-glow);
+  filter: brightness(1.08);
+}
+
+/* Mobile Hamburger Toggle */
+.v-mobile-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-pale-gold);
+  font-size: 20px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ============================================================================
+   PAGE LAYOUT & SECTIONS CONTAINER
+   ============================================================================ */
+.v-portal-viewport {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: var(--v-header-height);
+  position: relative;
+}
+
+/* Main Container */
+.v-container {
+  max-width: var(--v-max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Section Header Shared Component */
+.v-section-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 52px;
+}
+
+.v-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--v-font-display);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--v-accent-energy);
+  margin-bottom: 12px;
+}
+
+.v-eyebrow::before,
+.v-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--v-accent-energy);
+  opacity: 0.6;
+}
+
+.v-title-monumental {
+  font-family: var(--v-font-display);
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--v-pale-gold);
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+}
+
+.v-lead-text {
+  font-family: var(--v-font-serif);
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: var(--v-text-secondary);
+}
+
+/* ============================================================================
+   1. THE AWAKENING (Cinematic Hero & Living Scroll)
+   ============================================================================ */
+.v-hero-section {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--v-header-height));
+  min-height: 580px;
+  max-height: 1080px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 18px 24px 24px;
+  box-sizing: border-box;
+}
+
+.v-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/portal/hero_veil.jpg');
+  background-size: cover;
+  background-position: center 38%;
+  transform: scale(1.02);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.v-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center 40%, rgba(9, 8, 7, 0.25) 0%, rgba(9, 8, 7, 0.78) 75%, #090807 100%),
+              linear-gradient(180deg, rgba(9, 8, 7, 0.6) 0%, transparent 40%, rgba(9, 8, 7, 0.92) 90%, #090807 100%);
+  z-index: 2;
+}
+
+.v-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 920px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.v-hero-motto {
+  font-family: var(--v-font-serif);
+  font-style: italic;
+  font-size: clamp(16px, 2.2vw, 22px);
+  color: var(--v-accent-energy);
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+  text-shadow: 0 0 16px var(--v-accent-glow);
+}
+
+.v-hero-logo {
+  font-family: var(--v-font-display);
+  font-size: clamp(56px, 9.8vw, 124px);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(180deg, #fff7e4 0%, #d4b879 45%, #a67c31 75%, #5a421b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 6px 28px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 32px var(--v-gold-glow));
+}
+
+.v-hero-sub {
+  font-family: var(--v-font-display);
+  font-size: clamp(14px, 2vw, 24px);
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+  color: var(--v-text-primary);
+  margin-bottom: 28px;
+  opacity: 0.92;
+}
+
+.v-hero-divider {
+  position: relative;
+  width: min(440px, 80%);
+  height: 2px;
+  margin: 0 auto 32px;
+  background: linear-gradient(90deg, transparent, var(--v-ancient-gold) 30%, var(--v-accent-energy) 50%, var(--v-ancient-gold) 70%, transparent);
+  box-shadow: 0 0 14px var(--v-accent-glow);
+}
+
+.v-hero-narrative {
+  font-family: var(--v-font-serif);
+  font-size: clamp(16px, 1.8vw, 19.5px);
+  line-height: 1.8;
+  color: var(--v-text-secondary);
+  max-width: 760px;
+  margin: 0 auto 44px;
+}
+
+.v-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* Secondary Button Component */
+.v-btn-secondary {
+  font-family: var(--v-font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v-text-primary);
+  background: rgba(22, 18, 14, 0.75);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 4px;
+  padding: 11px 26px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--v-transition-smooth);
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+
+.v-btn-secondary:hover {
+  border-color: var(--v-pale-gold);
+  color: var(--v-pale-gold);
+  box-shadow: 0 0 20px var(--v-gold-glow);
+  transform: translateY(-1px);
+}
+
+/* Interactive Duality Veil Showcase (Oberwelt vs. Unterwelt) */
+.v-duality-section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.v-duality-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.v-duality-card {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--v-bronze-border);
+  background: var(--v-bg-surface);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+  transition: var(--v-transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.v-duality-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--v-pale-gold);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 24px var(--v-gold-glow);
+}
+
+.v-duality-img-wrap {
+  width: 100%;
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+}
+
+.v-duality-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.v-duality-card:hover .v-duality-img {
+  transform: scale(1.04);
+}
+
+.v-duality-content {
+  padding: 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.v-duality-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--v-font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+
+.v-duality-card.oberwelt .v-duality-badge {
+  background: rgba(212, 184, 121, 0.14);
+  color: var(--v-pale-gold);
+  border: 1px solid rgba(212, 184, 121, 0.35);
+}
+
+.v-duality-card.unterwelt .v-duality-badge {
+  background: rgba(46, 211, 198, 0.12);
+  color: var(--v-energy-turquoise);
+  border: 1px solid rgba(46, 211, 198, 0.35);
+}
+
+.v-duality-title {
+  font-family: var(--v-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--v-pale-gold);
+  margin-bottom: 14px;
+}
+
+.v-duality-text {
+  font-family: var(--v-font-serif);
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--v-text-secondary);
+}
+
+/* ============================================================================
+   2. THE WORLD (Cartography & Lore Explorer)
+   ============================================================================ */
+.v-world-section {
+  padding: 100px 0;
+  background: radial-gradient(circle at 50% 10%, rgba(33, 24, 15, 0.45) 0%, transparent 60%);
+}
+
+.v-world-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.v-tab-btn {
+  font-family: var(--v-font-display);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  background: rgba(18, 16, 14, 0.85);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-text-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+}
+
+.v-tab-btn:hover,
+.v-tab-btn.active {
+  color: var(--v-pale-gold);
+  border-color: var(--v-pale-gold);
+  background: rgba(166, 124, 49, 0.14);
+  box-shadow: 0 0 16px var(--v-gold-glow);
+}
+
+.v-region-grid {
+  display: block;
+  columns: 3 310px;
+  column-gap: 20px;
+  column-fill: balance;
+  width: 100%;
+}
+
+.v-region-card {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  padding: 20px;
+  transition: var(--v-transition-smooth);
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  display: inline-flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 0 20px 0;
+  box-sizing: border-box;
+}
+
+.v-region-card:hover {
+  border-color: var(--v-pale-gold);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.v-region-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.v-region-name {
+  font-family: var(--v-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--v-pale-gold);
+}
+
+.v-region-civ {
+  font-size: 11px;
+  color: var(--v-accent-energy);
+  letter-spacing: 0.1em;
+}
+
+.v-region-desc {
+  font-size: 14.5px;
+  color: var(--v-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.v-region-features {
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--v-text-muted);
+  border-top: 1px solid rgba(166, 124, 49, 0.14);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v-region-features li::before {
+  content: "✦ ";
+  color: var(--v-accent-energy);
+}
+
+/* ============================================================================
+   3. THE ARCHIVES (Live Synchronized Game Knowledge Codex)
+   ============================================================================ */
+.v-archives-section {
+  padding: 100px 0;
+}
+
+.v-archive-search-box {
+  max-width: 680px;
+  margin: 0 auto 36px;
+  position: relative;
+}
+
+.v-archive-input {
+  width: 100%;
+  padding: 16px 24px 16px 52px;
+  background: rgba(14, 12, 11, 0.9);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  color: var(--v-text-primary);
+  font-size: 15px;
+  outline: none;
+  transition: var(--v-transition-smooth);
+}
+
+.v-archive-input:focus {
+  border-color: var(--v-accent-energy);
+  box-shadow: 0 0 20px var(--v-accent-glow);
+}
+
+.v-archive-search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--v-text-muted);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.v-archive-categories {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.v-archive-cat-btn {
+  font-family: var(--v-font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  padding: 8px 16px;
+  background: rgba(20, 17, 14, 0.7);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-text-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v-archive-cat-btn:hover,
+.v-archive-cat-btn.active {
+  color: var(--v-pale-gold);
+  border-color: var(--v-pale-gold);
+  background: rgba(166, 124, 49, 0.14);
+}
+
+.v-archive-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.v-archive-item-card {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 5px;
+  padding: 18px;
+  transition: var(--v-transition-smooth);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.v-archive-item-card:hover {
+  border-color: var(--v-pale-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.v-item-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.v-item-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(8, 7, 6, 0.85);
+  border: 1px solid rgba(166, 124, 49, 0.3);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.v-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.v-item-name {
+  font-family: var(--v-font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--v-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v-item-meta {
+  font-size: 11px;
+  color: var(--v-text-muted);
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.v-item-lore {
+  font-size: 12.5px;
+  color: var(--v-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+/* Editorial Layer Annotation Box */
+.v-item-editorial {
+  background: rgba(46, 211, 198, 0.05);
+  border-left: 2px solid var(--v-accent-energy);
+  padding: 8px 12px;
+  font-size: 11.5px;
+  color: var(--v-accent-energy);
+  border-radius: 0 4px 4px 0;
+  margin-top: 8px;
+}
+
+/* ============================================================================
+   4. THE ARCHITECT (3D Blueprint Studio Integration)
+   ============================================================================ */
+.v-architect-section {
+  padding: 100px 0;
+  background: radial-gradient(circle at 50% 50%, rgba(26, 20, 14, 0.5) 0%, transparent 70%);
+}
+
+.v-architect-banner {
+  background: linear-gradient(135deg, rgba(22, 18, 14, 0.95) 0%, rgba(13, 11, 9, 0.98) 100%);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 8px;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  margin-bottom: 50px;
+}
+
+.v-architect-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 24px 0 32px;
+}
+
+.v-architect-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--v-text-secondary);
+}
+
+.v-architect-features li strong {
+  color: var(--v-pale-gold);
+}
+
+.v-architect-preview {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--v-bronze-border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8);
+}
+
+.v-architect-preview img {
+  width: 100%;
+  display: block;
+}
+
+.v-blueprints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 22px;
+}
+
+.v-blueprint-card {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  padding: 22px;
+  transition: var(--v-transition-smooth);
+}
+
+.v-blueprint-card:hover {
+  border-color: var(--v-pale-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+
+/* ============================================================================
+   5. THE SANCTUARY (Player Sanctuary & Discord Integration)
+   ============================================================================ */
+.v-sanctuary-section {
+  padding: 100px 0;
+}
+
+.v-sanctuary-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--v-bg-surface-elevated);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 8px;
+  padding: 48px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+}
+
+.v-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(166, 124, 49, 0.16);
+}
+
+.v-avatar-box {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--v-pale-gold);
+  overflow: hidden;
+  box-shadow: 0 0 20px var(--v-gold-glow);
+  flex-shrink: 0;
+}
+
+.v-avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v-profile-info {
+  flex: 1;
+}
+
+.v-profile-name {
+  font-family: var(--v-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--v-pale-gold);
+}
+
+.v-profile-role-badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: rgba(212, 184, 121, 0.15);
+  border: 1px solid rgba(212, 184, 121, 0.35);
+  color: var(--v-pale-gold);
+  margin-top: 6px;
+}
+
+.v-discord-connect-box {
+  background: rgba(14, 12, 10, 0.75);
+  border: 1px solid rgba(88, 101, 242, 0.3);
+  border-radius: 6px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.v-btn-discord {
+  background: #5865F2;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: var(--v-transition-smooth);
+}
+
+.v-btn-discord:hover {
+  background: #4752c4;
+  box-shadow: 0 0 16px rgba(88, 101, 242, 0.5);
+}
+
+/* ============================================================================
+   CONTROLLED GAME LAUNCH MODAL (NO AUTOSTART)
+   ============================================================================ */
+.v-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 4, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.v-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.v-launch-modal {
+  max-width: 540px;
+  width: 100%;
+  background: var(--v-bg-surface-elevated);
+  border: 1px solid var(--v-pale-gold);
+  border-radius: 6px;
+  padding: 36px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.9), 0 0 32px var(--v-gold-glow);
+  text-align: center;
+  position: relative;
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v-modal-backdrop.open .v-launch-modal {
+  transform: scale(1);
+}
+
+.v-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--v-text-muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.v-modal-close:hover {
+  color: var(--v-pale-gold);
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+.v-portal-footer {
+  border-top: 1px solid rgba(166, 124, 49, 0.16);
+  background: #070706;
+  padding: 60px 0 30px;
+  margin-top: 80px;
+}
+
+.v-footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.v-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--v-text-muted);
+}
+
+/* ============================================================================
+   RESPONSIVE QUERIES
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .v-duality-grid {
+    grid-template-columns: 1fr;
+  }
+  .v-architect-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .v-nav-menu {
+    display: none;
+    position: absolute;
+    top: var(--v-header-height);
+    left: 0;
+    right: 0;
+    background: rgba(13, 12, 11, 0.98);
+    border-bottom: 1px solid var(--v-bronze-border);
+    flex-direction: column;
+    padding: 20px;
+  }
+  .v-nav-menu.open {
+    display: flex;
+  }
+  .v-mobile-toggle {
+    display: block;
+  }
+}
+
+
+
+/* ============================================================================
+   6. HERO GLOW ANIMATION, STORY SLIDESHOW & WEATHER CANVAS OVERLAY
+   ============================================================================ */
+.v-hero-slides-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.v-hero-slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 38%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.4s ease, transform 7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v-hero-slide-bg.active {
+  opacity: 1;
+  transform: scale(1.0);
+}
+
+.v-hero-weather-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.v-hero-overlay {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.v-hero-content {
+  z-index: 4;
+  max-width: 980px;
+}
+
+.v-hero-top-pill-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.v-hero-chapter-pill,
+.v-hero-weather-pill {
+  font-family: var(--v-font-display);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: rgba(13, 12, 11, 0.78);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-pale-gold);
+  backdrop-filter: blur(8px);
+}
+
+.v-hero-weather-pill {
+  color: var(--v-accent-energy);
+  border-color: rgba(46, 211, 198, 0.35);
+}
+
+/* Imposing Multi-Layer Glowing Animation for VAELITH Title */
+.v-hero-logo-stage {
+  position: relative;
+  display: inline-block;
+  margin: 4px auto 10px;
+  padding: 6px 24px;
+}
+
+.v-hero-logo-aura {
+  position: absolute;
+  inset: -18px -40px;
+  background: radial-gradient(ellipse at center, rgba(46, 211, 198, 0.28) 0%, rgba(212, 184, 121, 0.22) 42%, transparent 72%);
+  filter: blur(22px);
+  animation: vaelithAuraPulse 4.5s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.v-hero-logo-glow {
+  position: relative;
+  z-index: 1;
+  font-family: var(--v-font-display);
+  font-size: clamp(48px, 8.2vw, 106px);
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(
+    110deg,
+    #fff7e4 0%,
+    #d4b879 22%,
+    #2ed3c6 48%,
+    #fff7e4 54%,
+    #a67c31 78%,
+    #ffe4a0 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: vaelithTitleShimmer 7s linear infinite, vaelithTitleBreath 3.8s ease-in-out infinite alternate;
+  margin: 0 0 4px;
+}
+
+.v-hero-logo-glow::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(46, 211, 198, 0.45);
+  filter: blur(10px);
+  opacity: 0.75;
+  animation: vaelithRuneGlow 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes vaelithTitleShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 240% 50%; }
+}
+
+@keyframes vaelithTitleBreath {
+  0% {
+    filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.95))
+            drop-shadow(0 0 18px rgba(212, 184, 121, 0.45))
+            drop-shadow(0 0 34px rgba(46, 211, 198, 0.25));
+    transform: scale(1);
+  }
+  100% {
+    filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.98))
+            drop-shadow(0 0 28px rgba(255, 228, 160, 0.75))
+            drop-shadow(0 0 54px rgba(46, 211, 198, 0.65));
+    transform: scale(1.018);
+  }
+}
+
+@keyframes vaelithAuraPulse {
+  0% { opacity: 0.55; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes vaelithRuneGlow {
+  0% { opacity: 0.35; filter: blur(8px); }
+  100% { opacity: 0.85; filter: blur(16px); }
+}
+
+/* Discrete Chapter Line directly under VAELITH title */
+.v-hero-chapter-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--v-font-display);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--v-pale-gold);
+  margin-bottom: 12px;
+  opacity: 0.92;
+}
+
+.v-hero-chapter-txt {
+  color: var(--v-accent-energy);
+}
+
+.v-hero-chapter-sep {
+  opacity: 0.45;
+}
+
+.v-hero-story-title {
+  color: var(--v-text-primary);
+  font-weight: 600;
+}
+
+/* Discreet, seamlessly integrated narrative text (Subtle, non-intrusive container) */
+.v-hero-story-container {
+  max-width: 740px;
+  margin: 0 auto 14px;
+  padding: 4px 18px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.v-hero-story-container .v-hero-narrative {
+  font-family: var(--v-font-serif);
+  font-size: clamp(14.5px, 1.5vw, 17.5px);
+  line-height: 1.7;
+  color: var(--v-text-primary);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 0, 0, 0.85);
+  margin: 0;
+}
+
+/* Minimalist Navigation Arrows & Progress - Anchored near viewport bottom edge */
+.v-hero-slideshow-nav {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(13, 12, 11, 0.75);
+  border: 1px solid rgba(166, 124, 49, 0.35);
+  padding: 6px 18px;
+  border-radius: 99px;
+  backdrop-filter: blur(12px);
+  z-index: 10;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+.v-slide-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--v-pale-gold);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--v-transition-smooth);
+}
+
+.v-slide-arrow-btn:hover {
+  color: var(--v-accent-energy);
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 8px var(--v-accent-glow));
+}
+
+.v-slide-counter {
+  font-family: var(--v-font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--v-text-secondary);
+}
+
+.v-sc-current {
+  color: var(--v-accent-energy);
+  font-weight: 700;
+}
+
+.v-sc-sep {
+  opacity: 0.4;
+  margin: 0 4px;
+}
+
+/* ============================================================================
+   7. INTERACTIVE WORLD ZONES & REGION SUBPAGES
+   ============================================================================ */
+.v-world-filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0 46px;
+}
+
+.v-world-filter-btn {
+  font-family: var(--v-font-display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  border-radius: 4px;
+  background: rgba(18, 15, 12, 0.85);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-text-secondary);
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+}
+
+.v-world-filter-btn.active,
+.v-world-filter-btn:hover {
+  border-color: var(--v-pale-gold);
+  color: var(--v-pale-gold);
+  background: rgba(166, 124, 49, 0.16);
+  box-shadow: 0 0 16px var(--v-gold-glow);
+}
+
+.v-region-grid-interactive {
+  display: block;
+  columns: 3 310px;
+  column-gap: 20px;
+  column-fill: balance;
+  width: 100%;
+}
+
+.v-region-card-clickable {
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 0 20px 0;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  box-sizing: border-box;
+  vertical-align: top;
+  border-radius: 6px;
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.v-region-card-clickable:hover {
+  border-color: var(--v-pale-gold);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px var(--v-gold-glow);
+  transform: translateY(-3px);
+}
+
+.v-region-card-banner {
+  height: 125px;
+  background-size: cover;
+  background-position: center;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(166, 124, 49, 0.22);
+  position: relative;
+}
+
+.v-region-danger {
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(13, 12, 11, 0.86);
+  border: 1px solid rgba(212, 184, 121, 0.35);
+  color: var(--v-pale-gold);
+  padding: 3px 8px;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.v-region-card-body {
+  padding: 16px 18px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.v-region-card-body .v-region-name {
+  font-family: var(--v-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--v-pale-gold);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.v-region-sub {
+  font-size: 11.5px;
+  color: var(--v-accent-energy);
+  margin: 3px 0 8px;
+  line-height: 1.35;
+}
+
+.v-region-desc {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--v-text-secondary);
+  margin: 0 0 12px;
+}
+
+.v-region-landmarks-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.v-rlp-chip {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(166, 124, 49, 0.22);
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--v-text-secondary);
+}
+
+.v-region-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(166, 124, 49, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.v-rcf-cta {
+  color: var(--v-pale-gold);
+  font-weight: 700;
+}
+
+/* Gateway Strip on Main Page */
+.v-subpages-gateway-section {
+  padding: 40px 0 80px;
+}
+
+.v-gateway-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.v-gateway-card {
+  background: linear-gradient(145deg, rgba(24, 19, 15, 0.94) 0%, rgba(12, 11, 10, 0.98) 100%);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 8px;
+  padding: 36px;
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.65);
+}
+
+.v-gateway-card:hover {
+  border-color: var(--v-pale-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.85), 0 0 24px var(--v-gold-glow);
+}
+
+.v-gc-eyebrow {
+  font-family: var(--v-font-display);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--v-accent-energy);
+  margin-bottom: 8px;
+}
+
+.v-gateway-card h3 {
+  font-family: var(--v-font-display);
+  font-size: 24px;
+  color: var(--v-pale-gold);
+  margin-bottom: 12px;
+}
+
+.v-gateway-card p {
+  color: var(--v-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.v-gc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v-gc-pills span {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: rgba(166, 124, 49, 0.12);
+  border: 1px solid rgba(166, 124, 49, 0.3);
+  color: var(--v-text-primary);
+}
+
+/* Zone Subpage Layout */
+.v-zone-hero {
+  position: relative;
+  padding: 64px 28px 54px;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--v-bronze-border);
+  overflow: hidden;
+}
+
+.v-zone-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: var(--v-max-width);
+  margin: 0 auto;
+}
+
+.v-zone-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 12px;
+}
+
+.v-zone- badges span,
+.v-zone-badge-realm,
+.v-zone-badge-danger,
+.v-zone-badge-climate {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: rgba(13, 12, 11, 0.82);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-pale-gold);
+}
+
+.v-zone-title {
+  font-family: var(--v-font-display);
+  font-size: clamp(30px, 4vw, 52px);
+  color: var(--v-pale-gold);
+  margin-bottom: 8px;
+}
+
+.v-zone-subtitle {
+  font-family: var(--v-font-serif);
+  font-size: 18px;
+  color: var(--v-text-secondary);
+  margin-bottom: 24px;
+}
+
+.v-zone-switcher-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v-zone-switch-pill {
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: rgba(14, 12, 10, 0.8);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-text-secondary);
+  cursor: pointer;
+  font-family: var(--v-font-display);
+  font-size: 11.5px;
+}
+
+.v-zone-switch-pill.active,
+.v-zone-switch-pill:hover {
+  border-color: var(--v-accent-energy);
+  color: var(--v-accent-energy);
+}
+
+.v-zone-body-container {
+  max-width: var(--v-max-width);
+  margin: 36px auto 80px;
+  padding: 0 28px;
+  columns: 2 460px;
+  column-gap: 24px;
+  column-fill: balance;
+}
+
+.v-zone-body-container.single-panel-active {
+  columns: 1;
+}
+
+.v-zone-panel {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 24px;
+  vertical-align: top;
+}
+
+.v-zone-main-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 28px;
+}
+
+.v-zone-card {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  padding: 22px 24px;
+  margin-bottom: 0;
+}
+
+.v-zone-card h2,
+.v-zone-card h3 {
+  font-family: var(--v-font-display);
+  color: var(--v-pale-gold);
+  margin-bottom: 14px;
+}
+
+.v-zone-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.v-zone-rich-lore p {
+  color: var(--v-text-secondary);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.v-zone-landmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.v-zone-landmark-item {
+  background: rgba(10, 9, 8, 0.65);
+  border: 1px solid rgba(166, 124, 49, 0.22);
+  border-radius: 5px;
+  padding: 14px;
+}
+
+.v-zone-landmark-item h4 {
+  color: var(--v-pale-gold);
+  margin-bottom: 6px;
+}
+
+.v-zone-landmark-item p {
+  font-size: 13px;
+  color: var(--v-text-secondary);
+}
+
+.v-zone-quest-row,
+.v-zone-npc-row,
+.v-zone-mini-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 5px;
+  background: rgba(10, 9, 8, 0.6);
+  border: 1px solid rgba(166, 124, 49, 0.18);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+}
+
+.v-zone-quest-row:hover,
+.v-zone-npc-row:hover,
+.v-zone-mini-item:hover {
+  border-color: var(--v-pale-gold);
+  background: rgba(166, 124, 49, 0.1);
+}
+
+.v-zone-items-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.v-zmi-icon,
+.v-znr-avatar {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.v-zmi-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.v-zmi-info strong {
+  font-size: 13px;
+  color: var(--v-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v-zmi-info span {
+  font-size: 11px;
+  color: var(--v-text-muted);
+}
+
+/* ============================================================================
+   8. THE ARCHIVES (DEDICATED WIKI SUBPAGE, SIDEBAR, 4 AREAS & IN-GAME TOOLTIP)
+   ============================================================================ */
+.v-wiki-page {
+  min-height: calc(100vh - var(--v-header-height));
+  display: flex;
+  flex-direction: column;
+}
+
+.v-wiki-header {
+  background: linear-gradient(180deg, rgba(22, 18, 14, 0.96) 0%, rgba(12, 11, 10, 0.98) 100%);
+  border-bottom: 1px solid var(--v-bronze-border);
+  padding: 28px 28px 0;
+}
+
+.v-wiki-header-inner {
+  max-width: var(--v-max-width);
+  margin: 0 auto 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.v-wiki-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+
+.v-wiki-back-btn {
+  background: rgba(166, 124, 49, 0.14);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-pale-gold);
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--v-font-display);
+  font-size: 11.5px;
+}
+
+.v-wiki-back-btn:hover {
+  border-color: var(--v-pale-gold);
+  background: rgba(166, 124, 49, 0.25);
+}
+
+.v-wiki-main-title {
+  font-family: var(--v-font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  color: var(--v-pale-gold);
+  letter-spacing: 0.08em;
+}
+
+.v-wiki-title-sub {
+  font-size: 0.65em;
+  color: var(--v-accent-energy);
+  font-weight: 400;
+}
+
+.v-wiki-main-desc {
+  color: var(--v-text-secondary);
+  max-width: 680px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.v-wiki-header-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: min(480px, 100%);
+}
+
+.v-wiki-global-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.v-wiki-global-search input {
+  width: 100%;
+  padding: 12px 38px 12px 42px;
+  background: rgba(8, 7, 6, 0.92);
+  border: 1px solid var(--v-pale-gold);
+  border-radius: 5px;
+  color: var(--v-text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.v-wiki-search-icon {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+}
+
+.v-wiki-search-clear {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--v-text-muted);
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.v-wiki-stat-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.v-wiki-stat-pill {
+  background: rgba(14, 12, 10, 0.8);
+  border: 1px solid rgba(166, 124, 49, 0.25);
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.v-wiki-stat-pill.active {
+  border-color: var(--v-accent-energy);
+  background: rgba(46, 211, 198, 0.1);
+}
+
+.v-wsp-val {
+  display: block;
+  font-family: var(--v-font-display);
+  font-weight: 700;
+  color: var(--v-pale-gold);
+  font-size: 15px;
+}
+
+.v-wsp-lbl {
+  font-size: 10.5px;
+  color: var(--v-text-muted);
+}
+
+/* 4 Central Area Tabs */
+.v-wiki-major-tabs {
+  max-width: var(--v-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.v-wiki-major-tab {
+  background: rgba(16, 14, 12, 0.85);
+  border: 1px solid var(--v-bronze-border);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--v-text-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: var(--v-transition-smooth);
+}
+
+.v-wiki-major-tab .v-wmt-icon {
+  font-size: 26px;
+}
+
+.v-wiki-major-tab .v-wmt-text strong {
+  display: block;
+  font-family: var(--v-font-display);
+  font-size: 14px;
+  color: var(--v-text-primary);
+  letter-spacing: 0.08em;
+}
+
+.v-wiki-major-tab .v-wmt-text span {
+  font-size: 11.5px;
+  color: var(--v-text-muted);
+}
+
+.v-wiki-major-tab.active,
+.v-wiki-major-tab:hover {
+  background: rgba(33, 24, 15, 0.95);
+  border-color: var(--v-pale-gold);
+  box-shadow: 0 -4px 18px rgba(212, 184, 121, 0.18);
+}
+
+.v-wiki-major-tab.active .v-wmt-text strong {
+  color: var(--v-pale-gold);
+}
+
+/* Wiki Workspace: Sidebar + Content */
+.v-wiki-workspace {
+  max-width: var(--v-max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.v-wiki-sidebar {
+  position: sticky;
+  top: calc(var(--v-header-height) + 20px);
+}
+
+.v-wiki-sidebar-box {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.v-wsb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(166, 124, 49, 0.2);
+}
+
+.v-wsb-header h3 {
+  font-family: var(--v-font-display);
+  font-size: 13.5px;
+  color: var(--v-pale-gold);
+}
+
+.v-wsb-reset {
+  background: none;
+  border: none;
+  color: var(--v-accent-energy);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.v-wsb-group {
+  margin-bottom: 18px;
+}
+
+.v-wsb-label {
+  display: block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--v-text-muted);
+  margin-bottom: 8px;
+}
+
+.v-wsb-toggle-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.v-wsb-mode-btn {
+  padding: 8px;
+  font-size: 11.5px;
+  border-radius: 4px;
+  background: rgba(10, 9, 8, 0.8);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-text-secondary);
+  cursor: pointer;
+}
+
+.v-wsb-mode-btn.active {
+  border-color: var(--v-pale-gold);
+  color: var(--v-pale-gold);
+  background: rgba(166, 124, 49, 0.2);
+}
+
+.v-wsb-rarity-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v-rarity-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(10, 9, 8, 0.75);
+  border: 1px solid rgba(166, 124, 49, 0.22);
+  color: var(--v-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.v-rarity-pill.active,
+.v-rarity-pill:hover {
+  border-color: var(--r-color, var(--v-pale-gold));
+  background: var(--r-bg, rgba(166, 124, 49, 0.16));
+  color: var(--v-text-primary);
+}
+
+.v-rp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.v-wsb-select {
+  width: 100%;
+  padding: 9px 12px;
+  background: rgba(10, 9, 8, 0.9);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 4px;
+  color: var(--v-text-primary);
+  font-size: 13px;
+}
+
+.v-wsb-info-card {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 5px;
+  background: rgba(46, 211, 198, 0.06);
+  border: 1px solid rgba(46, 211, 198, 0.25);
+  font-size: 12px;
+  color: var(--v-text-secondary);
+}
+
+.v-wsb-info-card h4 {
+  color: var(--v-accent-energy);
+  margin-bottom: 4px;
+}
+
+/* Wiki Results Bar & Cards */
+.v-wiki-results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(16, 14, 12, 0.85);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 5px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+}
+
+.v-wrb-sub {
+  color: var(--v-text-muted);
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.v-wiki-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v-page-btn {
+  padding: 5px 12px;
+  background: rgba(24, 20, 16, 0.9);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-pale-gold);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.v-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.v-wiki-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.v-wiki-item-card {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--item-r-border, var(--v-bronze-border));
+  border-radius: 6px;
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: var(--v-transition-smooth);
+}
+
+.v-wiki-item-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--item-r-color, var(--v-pale-gold));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+}
+
+.v-wic-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.v-wic-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 5px;
+  background: var(--item-r-bg, rgba(16, 14, 12, 0.9));
+  border: 1px solid var(--item-r-border, var(--v-bronze-border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.v-wic-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.v-wic-rarity-badge {
+  font-family: var(--v-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: var(--item-r-color);
+  background: var(--item-r-bg);
+  border: 1px solid var(--item-r-border);
+}
+
+.v-wic-qual-badge {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(212, 184, 121, 0.14);
+  color: var(--v-pale-gold);
+}
+
+.v-wic-name {
+  font-family: var(--v-font-display);
+  font-size: 15px;
+  color: var(--item-r-color, var(--v-text-primary));
+  margin-bottom: 4px;
+}
+
+.v-wic-meta {
+  font-size: 11.5px;
+  color: var(--v-text-muted);
+  margin-bottom: 10px;
+}
+
+.v-wic-lore {
+  font-size: 12.5px;
+  color: var(--v-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.v-wic-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.v-wic-stat {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--v-text-secondary);
+}
+
+.v-wic-recipe-tag {
+  color: var(--v-accent-energy);
+  border: 1px solid rgba(46, 211, 198, 0.3);
+}
+
+.v-wic-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(166, 124, 49, 0.15);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+
+.v-wic-civ {
+  color: var(--v-text-muted);
+}
+
+.v-wic-inspect-link {
+  color: var(--v-pale-gold);
+  font-weight: 600;
+}
+
+/* NPCs, Quests, Recipes & Lore Grids */
+.v-wiki-npcs-grid,
+.v-wiki-quests-grid,
+.v-wiki-recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.v-wiki-npc-card,
+.v-wiki-quest-card,
+.v-wiki-recipe-card {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.v-wiki-quest-card,
+.v-wiki-recipe-card {
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+}
+
+.v-wiki-quest-card:hover,
+.v-wiki-recipe-card:hover {
+  border-color: var(--v-pale-gold);
+  transform: translateY(-2px);
+}
+
+.v-wnc-header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.v-wnc-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(166, 124, 49, 0.16);
+  border: 1px solid var(--v-pale-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.v-wnc-job-badge,
+.v-wqc-act-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(46, 211, 198, 0.12);
+  color: var(--v-accent-energy);
+  margin-bottom: 4px;
+}
+
+.v-wnc-schedule-box {
+  background: rgba(8, 7, 6, 0.6);
+  border: 1px solid rgba(166, 124, 49, 0.18);
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--v-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.v-wnc-bark {
+  font-family: var(--v-font-serif);
+  font-style: italic;
+  color: var(--v-pale-gold);
+  font-size: 13px;
+  border-left: 2px solid var(--v-pale-gold);
+  padding-left: 10px;
+}
+
+.v-wnc-quest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.v-wnc-quest-pill {
+  background: rgba(166, 124, 49, 0.14);
+  border: 1px solid rgba(166, 124, 49, 0.35);
+  color: var(--v-pale-gold);
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.v-wnc-quest-pill:hover {
+  border-color: var(--v-accent-energy);
+  color: var(--v-accent-energy);
+}
+
+/* Lore Section */
+.v-wiki-acts-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 20px 0 36px;
+}
+
+.v-wiki-act-card {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.v-wac-num {
+  font-family: var(--v-font-display);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--v-accent-energy);
+  margin-bottom: 6px;
+}
+
+.v-wiki-lore-article {
+  background: var(--v-bg-surface);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.v-wla-badge {
+  display: inline-block;
+  font-family: var(--v-font-display);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--v-accent-energy);
+  margin-bottom: 8px;
+}
+
+.v-wiki-lore-article h2 {
+  font-family: var(--v-font-display);
+  color: var(--v-pale-gold);
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.v-wla-subtitle {
+  font-family: var(--v-font-serif);
+  font-style: italic;
+  color: var(--v-text-muted);
+  margin-bottom: 16px;
+}
+
+.v-wla-rich-body h4 {
+  font-family: var(--v-font-display);
+  color: var(--v-pale-gold);
+  margin: 18px 0 8px;
+}
+
+.v-wla-rich-body p,
+.v-wla-rich-body li {
+  color: var(--v-text-secondary);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+
+.v-wla-rich-body ul {
+  padding-left: 20px;
+}
+
+/* In-Game Style Hover Tooltip */
+.v-ingame-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: 340px;
+}
+
+.v-igt-frame {
+  background: rgba(10, 9, 8, 0.97);
+  border: 1.5px solid var(--r-color, var(--v-pale-gold));
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.92), 0 0 18px var(--r-border, rgba(212, 184, 121, 0.25));
+}
+
+.v-igt-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.v-igt-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  background: rgba(24, 20, 16, 0.9);
+  border: 1px solid var(--r-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.v-igt-name {
+  font-family: var(--v-font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.v-igt-sub {
+  font-size: 11px;
+  color: var(--v-text-muted);
+}
+
+.v-igt-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(166, 124, 49, 0.4), transparent);
+  margin: 10px 0;
+}
+
+.v-igt-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 2px 0;
+  color: var(--v-text-secondary);
+}
+
+.v-igt-row strong {
+  color: var(--v-text-primary);
+}
+
+.v-igt-highlight strong {
+  color: var(--v-pale-gold);
+}
+
+.v-igt-lore {
+  font-family: var(--v-font-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--v-pale-gold);
+  line-height: 1.45;
+}
+
+.v-igt-hint {
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: var(--v-accent-energy);
+  text-align: center;
+}
+
+/* Wiki Inspector Modal */
+.v-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.v-wiki-modal-dialog {
+  max-width: 820px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: rgba(14, 12, 10, 0.98);
+  border: 1px solid var(--v-pale-gold);
+  border-radius: 8px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
+}
+
+.v-wiki-modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  background: rgba(24, 20, 16, 0.9);
+  border: 1px solid var(--v-bronze-border);
+  color: var(--v-pale-gold);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.v-wdm-header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.v-wdm-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  background: rgba(24, 20, 16, 0.9);
+  border: 1px solid var(--r-color, var(--v-pale-gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.v-wdm-lore {
+  font-family: var(--v-font-serif);
+  font-style: italic;
+  color: var(--v-text-secondary);
+  padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.4);
+  border-left: 3px solid var(--r-color, var(--v-pale-gold));
+  margin-bottom: 22px;
+}
+
+.v-wdm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.v-wdm-panel {
+  background: rgba(22, 18, 14, 0.75);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.v-wdm-panel h4 {
+  font-family: var(--v-font-display);
+  color: var(--v-pale-gold);
+  margin-bottom: 10px;
+}
+
+.v-wdm-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================================================
+   9. THE ARCHITECT SUBPAGE (STANDALONE EMBEDDED 3D STUDIO)
+   ============================================================================ */
+.v-architect-subpage {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--v-header-height));
+  width: 100%;
+  overflow: hidden;
+}
+
+.v-arch-subbar {
+  background: rgba(14, 12, 10, 0.96);
+  border-bottom: 1px solid var(--v-bronze-border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  z-index: 20;
+}
+
+.v-arch-subbar-left,
+.v-arch-subbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.v-arch-title-pill strong {
+  font-family: var(--v-font-display);
+  color: var(--v-pale-gold);
+  margin-right: 8px;
+}
+
+.v-arch-title-pill span {
+  font-size: 12px;
+  color: var(--v-text-muted);
+}
+
+.v-arch-preset-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--v-text-secondary);
+}
+
+.v-arch-preset-switcher select {
+  width: auto;
+  min-width: 220px;
+  padding: 5px 10px;
+}
+
+.v-arch-perm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--v-bronze-border);
+}
+
+.v-arch-perm-badge.authorized {
+  background: rgba(46, 211, 198, 0.12);
+  border-color: rgba(46, 211, 198, 0.45);
+  color: var(--v-accent-energy);
+}
+
+.v-arch-perm-badge.demo {
+  background: rgba(212, 184, 121, 0.12);
+  border-color: rgba(212, 184, 121, 0.4);
+  color: var(--v-pale-gold);
+}
+
+.v-apb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.v-architect-studio-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0e1217;
+}
+
+.v-architect-studio-host .ew-workshop-overlay.v-embedded-workshop {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 10 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * EMBEDDED WORKSHOP ICON & LAYOUT HARDENING
+ * Ensures SVG icons never explode to viewport size, inspector panels dock neatly,
+ * and card illustrations fit cards perfectly.
+ * --------------------------------------------------------------------------- */
+.ew-workshop-overlay svg:not(.ew-ws-card-illustration svg):not(.ew-ws-slot-svg svg) {
+  width: 18px;
+  height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  flex-shrink: 0;
+}
+
+.ew-workshop-btn svg,
+.ew-icon-btn svg,
+.ew-ws-floor-btn svg,
+.ew-ws-floor-ctrl-btn svg,
+.ew-ws-floor-cutaway-btn svg,
+.ew-ws-actionbar-btn svg,
+.ew-ws-tool-btn svg,
+.ew-panel-collapse-btn svg,
+.ew-ws-header-btn svg,
+.ew-workshop-group-label svg,
+.ew-ws-magnet-icon svg,
+.ew-ws-lib-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ew-workshop-crown svg {
+  width: 32px !important;
+  height: 32px !important;
+  max-width: 32px !important;
+  max-height: 32px !important;
+}
+
+.ew-ws-slot-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+}
+
+.ew-ws-card-illustration svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 64px !important;
+  max-height: 64px !important;
+  object-fit: contain;
+}
+
+.ew-ws-card-illustration {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================================
+   FIXED FLOATING CONTROLS FOOTER (BOTTOM-RIGHT: SOUND, LANG, THEME DROPDOWN)
+   ============================================================================ */
+.v-portal-floating-controls {
+  position: fixed;
+  bottom: 18px;
+  right: 22px;
+  z-index: 9000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(14, 12, 10, 0.94);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 99px;
+  padding: 5px 12px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.75), 0 0 16px rgba(0, 0, 0, 0.4);
+  transition: var(--v-transition-smooth);
+}
+
+.v-portal-floating-controls:hover {
+  border-color: rgba(212, 184, 121, 0.45);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85), 0 0 18px var(--v-gold-glow);
+}
+
+.v-pfc-btn {
+  background: transparent;
+  border: none;
+  color: var(--v-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-family: var(--v-font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 5px 9px;
+  border-radius: 6px;
+  transition: var(--v-transition-smooth);
+}
+
+.v-pfc-btn:hover,
+.v-pfc-btn.active {
+  color: var(--v-pale-gold);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.v-pfc-btn.active {
+  color: var(--v-accent-energy);
+}
+
+.v-pfc-theme-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.v-pfc-theme-select {
+  background: transparent;
+  border: none;
+  color: var(--v-pale-gold);
+  font-family: var(--v-font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  outline: none;
+  text-transform: capitalize;
+}
+
+.v-pfc-theme-select option {
+  background: #141210;
+  color: #fff;
+  padding: 4px;
+}
+
+/* Portal Toast Notifications */
+.v-portal-toast-stack {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v-portal-toast {
+  background: rgba(16, 14, 12, 0.96);
+  border: 1px solid var(--v-pale-gold);
+  color: var(--v-text-primary);
+  padding: 12px 18px;
+  border-radius: 5px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  font-size: 13.5px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.v-portal-toast.fade-out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (max-width: 1024px) {
+  .v-wiki-workspace {
+    grid-template-columns: 1fr;
+  }
+  .v-wiki-sidebar {
+    position: static;
+  }
+  .v-wiki-major-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .v-gateway-grid,
+  .v-zone-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   HEADER USER PROFILE BADGE & FLOATING FLYOUT
+   ============================================================================ */
+.v-header-profile-wrap {
+  position: relative;
+}
+
+.v-profile-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(22, 18, 14, 0.75);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 99px;
+  padding: 4px 12px 4px 4px;
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+  color: var(--v-text-primary);
+}
+
+.v-profile-badge-btn:hover {
+  border-color: var(--v-pale-gold);
+  box-shadow: 0 0 16px var(--v-gold-glow);
+  background: rgba(30, 24, 18, 0.88);
+}
+
+.v-pbb-avatar-frame {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--v-pale-gold);
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v-pbb-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v-pbb-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.v-pbb-name {
+  font-family: var(--v-font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--v-pale-gold);
+  max-width: 105px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v-pbb-role {
+  font-size: 10px;
+  color: var(--v-text-secondary);
+  text-transform: capitalize;
+}
+
+.v-pbb-arrow {
+  font-size: 10px;
+  color: var(--v-text-secondary);
+  margin-left: 2px;
+}
+
+/* Floating Profile Flyout */
+.v-profile-flyout {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 310px;
+  background: rgba(14, 12, 10, 0.97);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(16px);
+  padding: 16px;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1050;
+  animation: vFlyoutSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v-profile-flyout.open {
+  display: flex;
+}
+
+@keyframes vFlyoutSlide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.v-pfo-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(166, 124, 49, 0.2);
+}
+
+.v-pfo-avatar-lg {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--v-pale-gold);
+  overflow: hidden;
+  box-shadow: 0 0 14px var(--v-gold-glow);
+}
+
+.v-pfo-avatar-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v-pfo-name {
+  margin: 0;
+  font-family: var(--v-font-display);
+  font-size: 15px;
+  color: #fff;
+}
+
+.v-pfo-badge {
+  font-size: 10px;
+  background: rgba(212, 184, 121, 0.15);
+  color: var(--v-pale-gold);
+  border: 1px solid rgba(212, 184, 121, 0.3);
+  padding: 2px 7px;
+  border-radius: 99px;
+  display: inline-block;
+  margin-top: 3px;
+}
+
+.v-pfo-sub {
+  font-size: 10px;
+  color: var(--v-text-muted);
+  margin-top: 2px;
+}
+
+.v-pfo-discord-status {
+  background: rgba(88, 101, 242, 0.1);
+  border: 1px solid rgba(88, 101, 242, 0.25);
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #c4c9ff;
+}
+
+.v-pfo-discord-status.linked {
+  background: rgba(46, 211, 198, 0.1);
+  border-color: rgba(46, 211, 198, 0.3);
+  color: #9feee6;
+}
+
+.v-pfo-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v-pfo-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: var(--v-text-secondary);
+  text-decoration: none;
+  font-size: 12.5px;
+  transition: var(--v-transition-smooth);
+}
+
+.v-pfo-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--v-pale-gold);
+  transform: translateX(3px);
+}
+
+.v-pfo-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================================================
+   UNIFIED WORLD SECTION (DUALITY & COMPACT SECTION HEAD)
+   ============================================================================ */
+.v-section-head-compact {
+  margin-bottom: 34px;
+}
+
+.v-section-head-compact .v-title-compact {
+  font-size: clamp(28px, 4.4vw, 46px);
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+
+.v-section-head-compact .v-lead-text {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 2 Duality Main Row Cards (Oberwelt vs. Unterwelt) */
+.v-duality-main-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.v-duality-main-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--v-bronze-border);
+  min-height: 240px;
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+}
+
+.v-duality-main-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--v-pale-gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 22px var(--v-gold-glow);
+}
+
+.v-duality-main-card.selected {
+  border-color: var(--v-accent-energy);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 26px var(--v-accent-glow);
+}
+
+.v-dmc-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s ease;
+  z-index: 1;
+}
+
+.v-duality-main-card:hover .v-dmc-bg {
+  transform: scale(1.04);
+}
+
+.v-dmc-content {
+  position: relative;
+  z-index: 2;
+  padding: 26px 28px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+}
+
+.v-dmc-badge {
+  font-family: var(--v-font-display);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--v-pale-gold);
+  margin-bottom: 8px;
+}
+
+.v-dmc-title {
+  font-family: var(--v-font-display);
+  font-size: 22px;
+  color: #fff;
+  margin: 0 0 8px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.v-dmc-desc {
+  font-size: 13.5px;
+  color: #ddd;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  max-width: 460px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.v-dmc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 10px;
+  font-size: 12.5px;
+}
+
+.v-dmc-count {
+  color: var(--v-pale-gold);
+  font-weight: 600;
+}
+
+.v-dmc-action {
+  color: var(--v-accent-energy);
+  font-weight: 700;
+}
+
+/* ============================================================================
+   ELEVATED INTERACTIVE GATEWAYS (THE ARCHIVES & THE ARCHITECT)
+   ============================================================================ */
+.v-gateway-grid-elevated {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.v-gc-elevated {
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px;
+  background: radial-gradient(circle at top right, rgba(30, 24, 18, 0.6) 0%, rgba(13, 12, 11, 0.96) 80%);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 8px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+  transition: var(--v-transition-smooth);
+}
+
+.v-gc-elevated:hover {
+  border-color: rgba(212, 184, 121, 0.45);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.85), 0 0 24px rgba(212, 184, 121, 0.15);
+}
+
+.v-gc-header {
+  margin-bottom: 16px;
+}
+
+.v-gc-badge {
+  font-family: var(--v-font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--v-pale-gold);
+  margin-bottom: 6px;
+}
+
+.v-gc-title {
+  font-family: var(--v-font-display);
+  font-size: 22px;
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.v-gc-lead {
+  font-size: 13.5px;
+  color: var(--v-text-secondary);
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+/* Live Search Box inside Archives Card */
+.v-gc-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(166, 124, 49, 0.28);
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin-bottom: 14px;
+}
+
+.v-gcs-icon {
+  font-size: 13px;
+  color: var(--v-pale-gold);
+}
+
+.v-gcs-input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  width: 100%;
+  outline: none;
+}
+
+.v-gcs-input::placeholder {
+  color: var(--v-text-muted);
+}
+
+/* Category Tabs inside Teasers */
+.v-gat-tabs-bar {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+}
+
+.v-gat-tab-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  color: var(--v-text-secondary);
+  font-size: 12px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+  white-space: nowrap;
+}
+
+.v-gat-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.v-gat-tab-btn.active {
+  background: rgba(212, 184, 121, 0.2);
+  border-color: var(--v-pale-gold);
+  color: var(--v-pale-gold);
+  font-weight: 700;
+}
+
+.v-gat-content-stage {
+  flex: 1;
+  min-height: 160px;
+  margin-bottom: 18px;
+}
+
+.v-gat-view {
+  display: none;
+}
+
+.v-gat-view.active {
+  display: block;
+}
+
+.v-gat-items-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v-gat-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+}
+
+.v-gat-item-row:hover {
+  background: rgba(212, 184, 121, 0.12);
+  border-color: rgba(212, 184, 121, 0.3);
+  transform: translateX(2px);
+}
+
+.v-gir-icon {
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.v-gir-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.v-gir-name {
+  font-size: 13.5px;
+}
+
+.v-gir-sub {
+  font-size: 11px;
+  color: var(--v-text-muted);
+}
+
+/* Architect Preview Box */
+.v-arch-preview-box {
+  display: flex;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.v-arch-preview-screen {
+  position: relative;
+  width: 140px;
+  height: 130px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(46, 211, 198, 0.3);
+}
+
+.v-arch-pimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v-arch-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(46, 211, 198, 0.1) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(46, 211, 198, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+
+.v-arch-3d-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--v-accent-energy);
+  font-size: 9px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--v-font-display);
+}
+
+.v-arch-info-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ============================================================================
+   SANCTUARY MULTIPLAYER NEXUS GRID
+   ============================================================================ */
+.v-sanctuary-nexus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.v-sng-card {
+  background: rgba(22, 18, 14, 0.7);
+  border: 1px solid var(--v-bronze-border);
+  border-radius: 8px;
+  padding: 26px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+  transition: var(--v-transition-smooth);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.v-sng-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--v-pale-gold);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.8), 0 0 20px var(--v-gold-glow);
+}
+
+.v-sng-icon {
+  font-size: 38px;
+  margin-bottom: 14px;
+}
+
+.v-sng-title {
+  font-family: var(--v-font-display);
+  font-size: 18px;
+  color: var(--v-pale-gold);
+  margin: 0 0 10px;
+}
+
+.v-sng-text {
+  font-size: 13.5px;
+  color: var(--v-text-secondary);
+  line-height: 1.6;
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.v-sng-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  align-self: flex-start;
+  font-family: var(--v-font-display);
+}
+
+.v-sng-badge.ready {
+  background: rgba(46, 211, 198, 0.15);
+  color: var(--v-accent-energy);
+  border: 1px solid rgba(46, 211, 198, 0.3);
+}
+
+.v-sng-badge.progress {
+  background: rgba(212, 184, 121, 0.15);
+  color: var(--v-pale-gold);
+  border: 1px solid rgba(212, 184, 121, 0.3);
+}
+
+.v-sng-badge.concept {
+  background: rgba(160, 160, 160, 0.15);
+  color: #ccc;
+  border: 1px solid rgba(160, 160, 160, 0.3);
+}
+
+/* ============================================================================
+   REGION SUBPAGE STICKY NAVIGATION & CATEGORIES
+   ============================================================================ */
+.v-zone-nav-sticky {
+  position: sticky;
+  top: var(--v-header-height);
+  z-index: 100;
+  background: rgba(13, 12, 11, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(166, 124, 49, 0.2);
+  padding: 10px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.v-zone-nav-container {
+  max-width: var(--v-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.v-zone-tabs-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.v-zone-tab-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  color: var(--v-text-secondary);
+  font-size: 12.5px;
+  padding: 7px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--v-transition-smooth);
+}
+
+.v-zone-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.v-zone-tab-btn.active {
+  background: rgba(212, 184, 121, 0.2);
+  border-color: var(--v-pale-gold);
+  color: var(--v-pale-gold);
+  font-weight: 700;
+  box-shadow: 0 0 12px var(--v-gold-glow);
+}
+
+.v-zone-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(166, 124, 49, 0.3);
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+.v-zsb-icon {
+  font-size: 12px;
+  color: var(--v-pale-gold);
+}
+
+.v-zone-search-input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 12.5px;
+  outline: none;
+  width: 180px;
+}
+
+.v-zone-subcat-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.v-zsp-pill {
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3px 9px;
+  border-radius: 99px;
+  color: var(--v-text-secondary);
+  cursor: pointer;
+  transition: var(--v-transition-smooth);
+}
+
+.v-zsp-pill:hover,
+.v-zsp-pill.active {
+  background: rgba(212, 184, 121, 0.2);
+  border-color: var(--v-pale-gold);
+  color: var(--v-pale-gold);
+}
+
+@media (max-width: 1024px) {
+  .v-region-grid,
+  .v-region-grid-interactive {
+    columns: 2 280px;
+  }
+  .v-zone-body-container {
+    columns: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .v-duality-main-row,
+  .v-gateway-grid-elevated,
+  .v-sanctuary-nexus-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .v-region-grid,
+  .v-region-grid-interactive {
+    columns: 1;
+  }
+}
+

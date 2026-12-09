@@ -1,0 +1,20 @@
+{
+  "name": "emberwild",
+  "version": "1.0.0",
+  "description": "Emberwild - ARPG & Living Kingdom",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "compile:map": "node tools/compile_worldmap.js",
+    "check": "node -c src/main.js src/core/G.js src/ui/map.js src/ui/dialogue.js src/ui/talents.js src/ui/worldMap.js src/ui/travelModal.js src/world/areas/provinceZone.js src/quests/provinceQuests.js"
+  },
+  "keywords": [
+    "arpg",
+    "webgl",
+    "threejs",
+    "multiplayer",
+    "game"
+  ],
+  "author": "",
+  "license": "ISC"
+}
+

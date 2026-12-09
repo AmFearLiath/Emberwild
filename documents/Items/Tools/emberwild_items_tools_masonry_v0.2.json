@@ -1,0 +1,770 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.2",
+  "category_id": "E3",
+  "category": "tools",
+  "subcategory": "masonry_and_construction",
+  "version": "0.2",
+  "status": "draft",
+  "items": [
+    {
+      "id": "tool.masonry.stone_hammer",
+      "name": "Steinhammer",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein handlicher Hammer für allgemeine Steinbearbeitung und leichte Schlagarbeiten an Gestein.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Gesteinsbearbeitung",
+        "Steinspaltung",
+        "Baumaterialgewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Grundwerkzeug für allgemeine Steinbearbeitung; von Fäustel und Steinspalthammer funktional getrennt."
+      ]
+    },
+    {
+      "id": "tool.masonry.sledgehammer",
+      "name": "Fäustel",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein schwerer Schlaghammer zum Antreiben von Meißeln und für kräftige, kontrollierte Schläge bei der Steinbearbeitung.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Steinbearbeitung",
+        "Meißelarbeiten",
+        "Steinspaltung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Schwerer Schlaghammer zum Antreiben von Meißeln; nicht mit dem Steinspalthammer zur Blockspaltung gleichzusetzen."
+      ]
+    },
+    {
+      "id": "tool.masonry.stone_chisel",
+      "name": "Steinmeißel",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein robustes Werkzeug zum Abtragen und Formen von Steinoberflächen.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Eisenbarren"
+      ],
+      "uses": [
+        "Steinbearbeitung",
+        "Steinformung",
+        "Herstellung behauener Steine"
+      ],
+      "tradable": true,
+      "notes": [
+        "Allgemeiner Steinmeißel für Standardarbeiten; Spitz- und Flachmeißel bleiben eigenständige spezialisierte Werkzeuge."
+      ]
+    },
+    {
+      "id": "tool.masonry.point_chisel",
+      "name": "Spitzmeißel",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein spitz zulaufender Meißel zur groben Bearbeitung harter Gesteine und zum Entfernen größerer Materialmengen.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Eisenbarren"
+      ],
+      "uses": [
+        "Grobe Steinbearbeitung",
+        "Steinspaltung",
+        "Abtragen von Gestein"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.flat_chisel",
+      "name": "Flachmeißel",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein breiter Meißel zur Herstellung ebener Flächen und zum präzisen Abtragen von Gestein.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Eisenbarren"
+      ],
+      "uses": [
+        "Glätten von Steinflächen",
+        "Kantenbearbeitung",
+        "Steinveredelung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.steel_chisel",
+      "name": "Stahlmeißel",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein gehärteter Meißel für die präzise Bearbeitung besonders widerstandsfähiger Gesteine.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Stahlbarren"
+      ],
+      "uses": [
+        "Harte Gesteinsbearbeitung",
+        "Präzisionsarbeiten",
+        "Steinveredelung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Höhere Widerstandsfähigkeit für harte Gesteine; der Granitmeißel bleibt auf bestimmte Gesteinsarten spezialisiert."
+      ]
+    },
+    {
+      "id": "tool.masonry.stone_splitter",
+      "name": "Steinspalthammer",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein schweres Werkzeug zum Spalten größerer Steinblöcke und Gesteinsstücke entlang geeigneter Bruchlinien.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Steinspaltung",
+        "Gewinnung von Steinblöcken",
+        "Steinbrucharbeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.stone_cutter",
+      "name": "Steinmetzschlägel",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein spezialisierter Steinmetzschlägel zur kontrollierten Formgebung und Bearbeitung von Steinblöcken, insbesondere in Verbindung mit Meißeln.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Steinformung",
+        "Behauen von Steinblöcken",
+        "Bausteinherstellung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Bezeichnung präzisiert: Steinmetzschlägel. Wird zur kontrollierten Formgebung von Steinblöcken eingesetzt und bleibt vom Fäustel als schwerem Meißelhammer abgegrenzt."
+      ]
+    },
+    {
+      "id": "tool.masonry.stone_file",
+      "name": "Steinfeile",
+      "category": "tools",
+      "subcategory": "finishing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein Schleifwerkzeug zur Nachbearbeitung von Steinkanten und kleineren Unebenheiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Harter Schleifstein",
+        "Metallgriff"
+      ],
+      "uses": [
+        "Steinfeinarbeiten",
+        "Kantenbearbeitung",
+        "Oberflächenglättung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Quellen Harter Schleifstein und Metallgriff sind noch nicht als kanonische Items definiert."
+      ]
+    },
+    {
+      "id": "tool.masonry.stone_polisher",
+      "name": "Steinpolierer",
+      "category": "tools",
+      "subcategory": "finishing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein Werkzeug zur Glättung und Politur von Steinoberflächen und dekorativen Gesteinswerkstücken.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzgriff",
+        "Schleifmittel",
+        "Poliermaterial"
+      ],
+      "uses": [
+        "Steinpolitur",
+        "Dekorative Steinbearbeitung",
+        "Oberflächenveredelung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Holzgriff und Poliermaterial sind noch nicht als kanonische Items definiert; Schleifmittel verweist auf das bestehende D5-Item."
+      ]
+    },
+    {
+      "id": "tool.masonry.masons_trowel",
+      "name": "Maurerkelle",
+      "category": "tools",
+      "subcategory": "masonry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein handliches Werkzeug zum Auftragen, Verteilen und Glätten von Mörtel und anderen Bindemitteln.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Metallblech",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Mauerarbeiten",
+        "Mörtelverarbeitung",
+        "Steinverlegung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.pointing_trowel",
+      "name": "Fugenkelle",
+      "category": "tools",
+      "subcategory": "masonry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine schmale Kelle zur Bearbeitung und Verfüllung von Fugen zwischen Mauersteinen und Bauelementen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Metallblech",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Fugenarbeiten",
+        "Mauerwerk",
+        "Reparatur von Mauerflächen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.mortar_board",
+      "name": "Mörtelbrett",
+      "category": "tools",
+      "subcategory": "masonry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein tragbares Brett zum Bereithalten und Verteilen kleinerer Mörtelmengen während der Maurerarbeiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzbretter"
+      ],
+      "uses": [
+        "Mörtelverarbeitung",
+        "Maurerarbeiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wiederverwendbares Arbeitsmittel."
+      ]
+    },
+    {
+      "id": "tool.masonry.brick_tongs",
+      "name": "Ziegelzange",
+      "category": "tools",
+      "subcategory": "masonry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Greifwerkzeug zum sicheren Transportieren und Positionieren geeigneter Ziegel und Bausteine.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Metallstange"
+      ],
+      "uses": [
+        "Ziegeltransport",
+        "Mauerarbeiten",
+        "Baustellenlogistik"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.brick_cutting_tool",
+      "name": "Ziegelschneider",
+      "category": "tools",
+      "subcategory": "masonry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein Werkzeug zum Anpassen und Trennen von Ziegeln und geeigneten keramischen Bauteilen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Stahlkante",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Ziegelbearbeitung",
+        "Bauteilanpassung",
+        "Mauerarbeiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Manuelle Ausführung. Eine stationäre Schneidevorrichtung wäre eine eigene Arbeitsstation."
+      ]
+    },
+    {
+      "id": "tool.masonry.masons_hammer",
+      "name": "Maurerhammer",
+      "category": "tools",
+      "subcategory": "masonry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein vielseitiger Hammer mit geeigneter Schlagfläche zur Bearbeitung von Mauersteinen und Ziegeln.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Steinbearbeitung",
+        "Ziegelanpassung",
+        "Mauerarbeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.level",
+      "name": "Wasserwaage",
+      "category": "tools",
+      "subcategory": "measuring",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein Messwerkzeug zur Kontrolle waagerechter und senkrechter Ausrichtungen bei Bauarbeiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Glas",
+        "Metallbeschläge"
+      ],
+      "uses": [
+        "Bauvermessung",
+        "Mauerwerksausrichtung",
+        "Konstruktionsarbeiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Glas ist als eigenständiges Grundmaterial noch nicht im aktiven Registry-Bestand definiert."
+      ]
+    },
+    {
+      "id": "tool.masonry.plumb_bob",
+      "name": "Senklot",
+      "category": "tools",
+      "subcategory": "measuring",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein beschwertes Lot zur Überprüfung senkrechter Linien und Flächen bei Bauarbeiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Metallgewicht",
+        "Seil"
+      ],
+      "uses": [
+        "Bauvermessung",
+        "Ausrichtung",
+        "Mauerwerkskontrolle"
+      ],
+      "tradable": true,
+      "notes": [
+        "Das Metallgewicht ist noch nicht als eigenständiges kanonisches Item definiert; Seil verweist auf das bestehende E8-Item."
+      ]
+    },
+    {
+      "id": "tool.masonry.measuring_rod",
+      "name": "Messlatte",
+      "category": "tools",
+      "subcategory": "measuring",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine markierte Holzlatte zur Überprüfung von Längen und Abständen bei Bau- und Steinmetzarbeiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Naturpigment"
+      ],
+      "uses": [
+        "Bauvermessung",
+        "Längenmessung",
+        "Bauteilplanung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.straightedge",
+      "name": "Richtscheit",
+      "category": "tools",
+      "subcategory": "measuring",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine lange gerade Leiste zur Kontrolle ebener Flächen und gerader Baukanten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzbalken"
+      ],
+      "uses": [
+        "Mauerwerkskontrolle",
+        "Flächenausrichtung",
+        "Putzarbeiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Quellenbezeichnung wurde auf das kanonische Item Holzbalken vereinheitlicht."
+      ]
+    },
+    {
+      "id": "tool.masonry.mortar_mixer",
+      "name": "Mörtelrührer",
+      "category": "tools",
+      "subcategory": "masonry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein manuelles Rührwerkzeug zur gleichmäßigen Vermischung von Mörtel und anderen mineralischen Bindemitteln.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Metallstange",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Mörtelherstellung",
+        "Baustoffverarbeitung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Eine größere mechanische Mischanlage gehört in den Gebäudekatalog."
+      ]
+    },
+    {
+      "id": "tool.masonry.tile_cutter",
+      "name": "Plattenschneider",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein Werkzeug zum präzisen Trennen und Anpassen von Steinplatten und dünnen mineralischen Bauelementen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Schleifmittel",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Steinplattenbearbeitung",
+        "Bauteilanpassung",
+        "Dekorative Bauarbeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.granite_chisel",
+      "name": "Granitmeißel",
+      "category": "tools",
+      "subcategory": "specialized_stoneworking",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein besonders widerstandsfähiger Meißel für die Bearbeitung harter Gesteine wie Granit und Basalt.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Stahlbarren"
+      ],
+      "uses": [
+        "Granitbearbeitung",
+        "Basaltbearbeitung",
+        "Steinverarbeitung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.masonry.deepstone_hammer",
+      "name": "Tiefensteinhammer",
+      "category": "tools",
+      "subcategory": "specialized_stoneworking",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein verstärktes Schlagwerkzeug zur Bearbeitung besonders dichter und widerstandsfähiger Gesteinsformationen der Unterwelt.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Dunkelstahlbarren",
+        "Tiefenwurzelholz"
+      ],
+      "uses": [
+        "Unterweltsteinbearbeitung",
+        "Bearbeitung von Tiefengranit",
+        "Steinbrucharbeiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Deutlich robuster als ein gewöhnlicher Steinhammer."
+      ]
+    },
+    {
+      "id": "tool.masonry.crystal_stone_chisel",
+      "name": "Kristallsteinmeißel",
+      "category": "tools",
+      "subcategory": "specialized_stoneworking",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein fein abgestimmter Meißel zur kontrollierten Bearbeitung kristallhaltiger Gesteinsformationen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Resonanzmetall",
+        "Kristallsplitter"
+      ],
+      "uses": [
+        "Kristallhaltige Gesteinsbearbeitung",
+        "Präzisionsabbau",
+        "Mineralgewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Abgrenzung zum Kristallmeißel aus E1: dieses Werkzeug ist für die Bearbeitung und Formgebung von Gestein gedacht."
+      ]
+    },
+    {
+      "id": "tool.masonry.stonemason_set",
+      "name": "Steinmetzwerkzeugset",
+      "category": "tools",
+      "subcategory": "stoneworking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Eine abgestimmte Zusammenstellung aus Meißeln, Schlagwerkzeugen, Steinfeile und Messwerkzeugen für die professionelle Bearbeitung und Formgebung von Naturstein.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlmeißel",
+        "Fäustel",
+        "Steinfeile",
+        "Wasserwaage",
+        "Senklot",
+        "Messlatte",
+        "Richtscheit"
+      ],
+      "uses": [
+        "Steinmetzarbeiten",
+        "Herstellung hochwertiger Bauteile",
+        "Dekorative Steinbearbeitung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als Voraussetzung für hochwertige Steinmetzrezepte dienen."
+      ]
+    },
+    {
+      "id": "tool.masonry.underworld_masonry_set",
+      "name": "Tiefensteinmetzset",
+      "category": "tools",
+      "subcategory": "specialized_stoneworking",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein spezialisiertes Werkzeugset zur Bearbeitung der außergewöhnlich harten und mineralisch komplexen Gesteine der Unterwelt.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Dunkelstahlbarren",
+        "Resonanzmetall",
+        "Tiefengranit"
+      ],
+      "uses": [
+        "Unterweltsteinmetzarbeiten",
+        "Hochwertige Bauteile",
+        "Bearbeitung besonderer Mineralien"
+      ],
+      "tradable": true,
+      "notes": [
+        "Dunkelstahl wurde auf das kanonische Ausgangsmaterial Dunkelstahlbarren präzisiert; keine automatische Gleichsetzung mit magisch veredeltem Dunkelstahl."
+      ]
+    }
+  ]
+}

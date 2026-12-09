@@ -1,0 +1,908 @@
+{
+  "catalog_id": "catalog.jewelry",
+  "version": "1.0.0",
+  "count": 15,
+  "items": [
+    {
+      "id": "jewelry.necklace.chain.simple_chain.ddfba3f9",
+      "item_key": "simple_chain",
+      "display_name": "Einfache Halskette",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "chain",
+      "subtype": "simple_chain",
+      "description": "Eine schlichte Kette mit geringfügiger Unterstützung für Beweglichkeit und Willenskraft.",
+      "base_bonuses": {
+        "attribute.dexterity": 1,
+        "attribute.willpower": 1
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.chain",
+        "subtype_proficiency_id": "proficiency.jewelry.chain.simple_chain",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "basic",
+        "balanced"
+      ]
+    },
+    {
+      "id": "jewelry.necklace.amulet.vitality_amulet.fadfe073",
+      "item_key": "vitality_amulet",
+      "display_name": "Amulett der Lebenskraft",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "amulet",
+      "subtype": "vitality_amulet",
+      "description": "Ein Amulett, das die körperliche Widerstandskraft und das maximale Lebenspolster unterstützt.",
+      "base_bonuses": {
+        "attribute.constitution": 3,
+        "resource.health.maximum": 12
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.amulet",
+        "subtype_proficiency_id": "proficiency.jewelry.amulet.vitality_amulet",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "vitality",
+        "defensive"
+      ]
+    },
+    {
+      "id": "jewelry.necklace.amulet.clarity_amulet.5266297e",
+      "item_key": "clarity_amulet",
+      "display_name": "Amulett der Klarheit",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "amulet",
+      "subtype": "clarity_amulet",
+      "description": "Ein klares Fokusamulett zur Unterstützung geistiger Präzision und des maximalen Manavorrats.",
+      "base_bonuses": {
+        "attribute.intelligence": 3,
+        "resource.mana.maximum": 14
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.amulet",
+        "subtype_proficiency_id": "proficiency.jewelry.amulet.clarity_amulet",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "intelligence",
+        "magical"
+      ]
+    },
+    {
+      "id": "jewelry.necklace.pendant.ember_pendant.7d807324",
+      "item_key": "ember_pendant",
+      "display_name": "Glutanhänger",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "pendant",
+      "subtype": "ember_pendant",
+      "description": "Ein Anhänger mit einer auf Feuer ausgerichteten Resonanz.",
+      "base_bonuses": {
+        "resistance.fire": 5,
+        "damage.fire": 2
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.pendant",
+        "subtype_proficiency_id": "proficiency.jewelry.pendant.ember_pendant",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "fire",
+        "elemental"
+      ]
+    },
+    {
+      "id": "jewelry.necklace.pendant.frost_pendant.cb520576",
+      "item_key": "frost_pendant",
+      "display_name": "Frostanhänger",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "pendant",
+      "subtype": "frost_pendant",
+      "description": "Ein Anhänger mit einer auf Eis ausgerichteten Resonanz.",
+      "base_bonuses": {
+        "resistance.ice": 5,
+        "damage.ice": 2
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.pendant",
+        "subtype_proficiency_id": "proficiency.jewelry.pendant.frost_pendant",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "ice",
+        "elemental"
+      ]
+    },
+    {
+      "id": "jewelry.necklace.pendant.storm_pendant.761ec231",
+      "item_key": "storm_pendant",
+      "display_name": "SturmAnhänger",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "pendant",
+      "subtype": "storm_pendant",
+      "description": "Ein Anhänger mit einer auf Blitz ausgerichteten Resonanz.",
+      "base_bonuses": {
+        "resistance.lightning": 5,
+        "damage.lightning": 2
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.pendant",
+        "subtype_proficiency_id": "proficiency.jewelry.pendant.storm_pendant",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "lightning",
+        "elemental"
+      ]
+    },
+    {
+      "id": "jewelry.necklace.relic.warding_relic.7ef7db18",
+      "item_key": "warding_relic",
+      "display_name": "Relikt der Abwehr",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "relic",
+      "subtype": "warding_relic",
+      "description": "Ein altes Relikt, das Schutz gegen arkane und schattenbezogene Einwirkungen bietet.",
+      "base_bonuses": {
+        "resistance.arcane": 5,
+        "resistance.shadow": 3
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.relic",
+        "subtype_proficiency_id": "proficiency.jewelry.relic.warding_relic",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "warding",
+        "mystical"
+      ]
+    },
+    {
+      "id": "jewelry.necklace.focus.spellweaver_talisman.4ade0068",
+      "item_key": "spellweaver_talisman",
+      "display_name": "Talisman des Zauberwebers",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "focus",
+      "subtype": "spellweaver_talisman",
+      "description": "Ein magischer Talisman, der die Manaregeneration und die Effizienz beim Kanalisieren unterstützt.",
+      "base_bonuses": {
+        "resource.mana.regeneration": 0.8,
+        "magic.channeling.efficiency": 2
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.focus",
+        "subtype_proficiency_id": "proficiency.jewelry.focus.spellweaver_talisman",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "spellcasting",
+        "mana_regeneration"
+      ]
+    },
+    {
+      "id": "jewelry.necklace.focus.battle_caster_medallion.131a2700",
+      "item_key": "battle_caster_medallion",
+      "display_name": "Medallion des Kampfmagiers",
+      "category": "jewelry",
+      "equipment_slot": "necklace",
+      "family": "focus",
+      "subtype": "battle_caster_medallion",
+      "description": "Ein Hybridfokus für Charaktere, die körperliche Angriffe und Magie miteinander verbinden.",
+      "base_bonuses": {
+        "attribute.intelligence": 2,
+        "attribute.strength": 1,
+        "resource.mana.regeneration": 0.4
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "necklace",
+        "ring_slot_count": null,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.focus",
+        "subtype_proficiency_id": "proficiency.jewelry.focus.battle_caster_medallion",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "hybrid",
+        "battle_mage"
+      ]
+    },
+    {
+      "id": "jewelry.ring.band.iron_band_ring.1b736ce8",
+      "item_key": "iron_band_ring",
+      "display_name": "Eiserner Bandring",
+      "category": "jewelry",
+      "equipment_slot": "ring",
+      "family": "band",
+      "subtype": "iron_band_ring",
+      "description": "Ein robuster Ring mit leichtem Bonus auf Konstitution und physischen Widerstand.",
+      "base_bonuses": {
+        "attribute.constitution": 2,
+        "resistance.physical": 2
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "ring",
+        "ring_slot_count": 2,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.band",
+        "subtype_proficiency_id": "proficiency.jewelry.band.iron_band_ring",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "defensive",
+        "basic"
+      ]
+    },
+    {
+      "id": "jewelry.ring.band.agility_band.5b1020ce",
+      "item_key": "agility_band",
+      "display_name": "Ring der Geschicklichkeit",
+      "category": "jewelry",
+      "equipment_slot": "ring",
+      "family": "band",
+      "subtype": "agility_band",
+      "description": "Ein schmaler Ring, der Beweglichkeit und Präzision unterstützt.",
+      "base_bonuses": {
+        "attribute.dexterity": 3,
+        "combat.precision": 1
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "ring",
+        "ring_slot_count": 2,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.band",
+        "subtype_proficiency_id": "proficiency.jewelry.band.agility_band",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "agility",
+        "precision"
+      ]
+    },
+    {
+      "id": "jewelry.ring.signet.signet_of_might.b3694bed",
+      "item_key": "signet_of_might",
+      "display_name": "Siegelring der Stärke",
+      "category": "jewelry",
+      "equipment_slot": "ring",
+      "family": "signet",
+      "subtype": "signet_of_might",
+      "description": "Ein schwerer Siegelring zur Unterstützung körperlicher Durchsetzungskraft.",
+      "base_bonuses": {
+        "attribute.strength": 3,
+        "combat.impact": 1
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "ring",
+        "ring_slot_count": 2,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.signet",
+        "subtype_proficiency_id": "proficiency.jewelry.signet.signet_of_might",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "strength",
+        "physical"
+      ]
+    },
+    {
+      "id": "jewelry.ring.gemstone.mana_gem_ring.1f94c770",
+      "item_key": "mana_gem_ring",
+      "display_name": "Edelsteinring des Manas",
+      "category": "jewelry",
+      "equipment_slot": "ring",
+      "family": "gemstone",
+      "subtype": "mana_gem_ring",
+      "description": "Ein Ring mit eingesetztem Fokusstein zur Erweiterung und Regeneration des Manavorrats.",
+      "base_bonuses": {
+        "resource.mana.maximum": 10,
+        "resource.mana.regeneration": 0.5
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "ring",
+        "ring_slot_count": 2,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.gemstone",
+        "subtype_proficiency_id": "proficiency.jewelry.gemstone.mana_gem_ring",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "mana",
+        "magical"
+      ]
+    },
+    {
+      "id": "jewelry.ring.gemstone.elemental_resonance_ring.cc513b26",
+      "item_key": "elemental_resonance_ring",
+      "display_name": "Ring der Elementarresonanz",
+      "category": "jewelry",
+      "equipment_slot": "ring",
+      "family": "gemstone",
+      "subtype": "elemental_resonance_ring",
+      "description": "Ein Resonanzring, der elementare Zauberführung unterstützt.",
+      "base_bonuses": {
+        "magic.elemental.efficiency": 2,
+        "resource.mana.regeneration": 0.3
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "ring",
+        "ring_slot_count": 2,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.gemstone",
+        "subtype_proficiency_id": "proficiency.jewelry.gemstone.elemental_resonance_ring",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "elemental",
+        "spellcasting"
+      ]
+    },
+    {
+      "id": "jewelry.ring.relic.soul_ward_ring.dfe09e55",
+      "item_key": "soul_ward_ring",
+      "display_name": "Ring der Seelenwacht",
+      "category": "jewelry",
+      "equipment_slot": "ring",
+      "family": "relic",
+      "subtype": "soul_ward_ring",
+      "description": "Ein Reliktring mit Schutzwirkung gegen seelen- und todesbezogene Einflüsse.",
+      "base_bonuses": {
+        "resistance.soul": 5,
+        "resistance.death": 3
+      },
+      "bonus_semantics": {
+        "values_are_baseline_item_bonuses": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "no_global_bonus_cap_assumed": true,
+        "final_effect_resolution": "central_property_and_attribute_system"
+      },
+      "hand_and_slot_rules": {
+        "occupies_slot": "ring",
+        "ring_slot_count": 2,
+        "duplicate_item_instances_allowed": true,
+        "unique_equipment_instance_required": true
+      },
+      "durability": {
+        "enabled_by_default": false,
+        "can_be_enabled_per_definition": true,
+        "wear_sources": [
+          "only_if_durability_enabled"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.jewelry.relic",
+        "subtype_proficiency_id": "proficiency.jewelry.relic.soul_ward_ring",
+        "subtype_use_contributes_to_family": true,
+        "passive_bonus_items_do_not_require_proficiency_to_equip": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "set_membership_refs": []
+      },
+      "tags": [
+        "soul",
+        "warding"
+      ]
+    }
+  ]
+}

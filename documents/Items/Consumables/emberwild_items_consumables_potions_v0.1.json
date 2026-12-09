@@ -1,0 +1,756 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "D2",
+    "category": "consumables",
+    "subcategory": "potions_and_elixirs",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "consumable.potion.minor_health",
+            "name": "Kleiner Heiltrank",
+            "category": "consumables",
+            "subcategory": "health_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein einfacher alchemistischer Trank zur Unterstützung der körperlichen Regeneration.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Wiesenkerbel",
+                "Waldminze",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Lebensregeneration"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wiederherstellungsmenge und Wirkungsdauer werden später festgelegt."
+            ]
+        },
+        {
+            "id": "consumable.potion.health",
+            "name": "Heiltrank",
+            "category": "consumables",
+            "subcategory": "health_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein bewährter Heiltrank aus sorgfältig ausgewählten Heilpflanzen.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Blutwurz",
+                "Wiesenkerbel",
+                "Pflanzenöl",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Lebensregeneration"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.potion.greater_health",
+            "name": "Starker Heiltrank",
+            "category": "consumables",
+            "subcategory": "health_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein konzentrierter Heiltrank mit hochwertigen pflanzlichen Bestandteilen.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Blutwurz",
+                "Silberblatt",
+                "Lebensblüte",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Lebensregeneration"
+            ],
+            "tradable": true,
+            "notes": [
+                "Lebensblüten als seltene Zutat dürfen die Verfügbarkeit begrenzen."
+            ]
+        },
+        {
+            "id": "consumable.potion.deep_health",
+            "name": "Tiefenheiltrank",
+            "category": "consumables",
+            "subcategory": "health_potion",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein alchemistischer Trank aus widerstandsfähigen Pflanzen der Unterwelt.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Tiefenwurz",
+                "Leuchtkappe",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Lebensregeneration"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Verträglichkeit der Unterweltbestandteile muss noch geprüft werden."
+            ]
+        },
+        {
+            "id": "consumable.potion.mana_minor",
+            "name": "Kleiner Manatrank",
+            "category": "consumables",
+            "subcategory": "mana_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein einfacher Trank zur Wiederherstellung eines Teils der magischen Energie.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Silberblatt",
+                "Waldminze",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Manaregeneration"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wiederherstellungsmenge und Wirkungsdauer werden später festgelegt."
+            ]
+        },
+        {
+            "id": "consumable.potion.mana",
+            "name": "Manatrank",
+            "category": "consumables",
+            "subcategory": "mana_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein alchemistischer Trank zur Wiederherstellung magischer Energie.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Silberblatt",
+                "Mondblume",
+                "Kristallsplitter",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Manaregeneration"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.potion.greater_mana",
+            "name": "Starker Manatrank",
+            "category": "consumables",
+            "subcategory": "mana_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein hoch konzentrierter Trank zur Wiederherstellung größerer Mengen magischer Energie.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Mondblume",
+                "Ätherblüte",
+                "Resonanzstaub",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Manaregeneration"
+            ],
+            "tradable": true,
+            "notes": [
+                "Ätherblüten und Resonanzstaub müssen als seltene Produktionsbestandteile berücksichtigt werden."
+            ]
+        },
+        {
+            "id": "consumable.potion.deep_mana",
+            "name": "Tiefenmanatrank",
+            "category": "consumables",
+            "subcategory": "mana_potion",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Trank aus unterweltlichen Pflanzen und Mineralien, der magische Energie wiederherstellt.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Gedankenwurzel",
+                "Leuchtkappe",
+                "Nachtkristall",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Manaregeneration"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die besondere Resonanz der Gedankenwurzel muss noch definiert werden."
+            ]
+        },
+        {
+            "id": "consumable.potion.stamina_minor",
+            "name": "Kleiner Ausdauertrank",
+            "category": "consumables",
+            "subcategory": "stamina_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein leichter Trank zur Unterstützung der körperlichen Belastbarkeit.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Waldminze",
+                "Hafer",
+                "Honig",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Ausdauerregeneration"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.potion.stamina",
+            "name": "Ausdauertrank",
+            "category": "consumables",
+            "subcategory": "stamina_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein kräftigender Trank zur Wiederherstellung körperlicher Ausdauer.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Hafer",
+                "Honig",
+                "Sonnenblüte",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Ausdauerregeneration"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.potion.greater_stamina",
+            "name": "Starker Ausdauertrank",
+            "category": "consumables",
+            "subcategory": "stamina_potion",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein besonders kräftigender Trank für lange Märsche und anstrengende Kämpfe.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Hafer",
+                "Honig",
+                "Tiefenwurz",
+                "Pflanzenöl"
+            ],
+            "uses": [
+                "Ausdauerregeneration"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.potion.health_regeneration",
+            "name": "Regenerationstrank",
+            "category": "consumables",
+            "subcategory": "regeneration_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Trank, der über einen begrenzten Zeitraum die natürliche Regeneration des Körpers unterstützt.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Blutwurz",
+                "Lebensblüte",
+                "Honig",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Zeitlich begrenzte Lebensregeneration"
+            ],
+            "tradable": true,
+            "notes": [
+                "Nicht mit sofortiger Heilung gleichzusetzen."
+            ]
+        },
+        {
+            "id": "consumable.potion.mana_regeneration",
+            "name": "Mana-Regenerationstrank",
+            "category": "consumables",
+            "subcategory": "regeneration_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Trank, der die natürliche Wiederherstellung magischer Energie über einen begrenzten Zeitraum unterstützt.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Mondblume",
+                "Ätherblüte",
+                "Resonanzstaub"
+            ],
+            "uses": [
+                "Zeitlich begrenzte Manaregeneration"
+            ],
+            "tradable": true,
+            "notes": [
+                "Nicht mit sofortiger Manawiederherstellung gleichzusetzen."
+            ]
+        },
+        {
+            "id": "consumable.potion.stamina_regeneration",
+            "name": "Ausdauer-Regenerationstrank",
+            "category": "consumables",
+            "subcategory": "regeneration_potion",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein Trank zur zeitlich begrenzten Unterstützung der Ausdauerregeneration.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Hafer",
+                "Honig",
+                "Waldminze"
+            ],
+            "uses": [
+                "Zeitlich begrenzte Ausdauerregeneration"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.potion.fire_resistance",
+            "name": "Feuerresistenztrank",
+            "category": "consumables",
+            "subcategory": "resistance_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein alchemistischer Trank, der die Widerstandsfähigkeit gegen Hitze und Feuerschäden zeitlich begrenzt unterstützt.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Glutlilie",
+                "Schwefel",
+                "Mineralwasser"
+            ],
+            "uses": [
+                "Feuerresistenz",
+                "Hitzeschutz"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.potion.frost_resistance",
+            "name": "Kälteresistenztrank",
+            "category": "consumables",
+            "subcategory": "resistance_potion",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Trank zur zeitlich begrenzten Verbesserung der Widerstandsfähigkeit gegen Kälte.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Glutlilie",
+                "Tierfett",
+                "Mineralwasser"
+            ],
+            "uses": [
+                "Kälteresistenz",
+                "Kälteschutz"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.potion.poison_resistance",
+            "name": "Giftresistenztrank",
+            "category": "consumables",
+            "subcategory": "resistance_potion",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein vorbeugender Trank zur zeitlich begrenzten Unterstützung der Widerstandsfähigkeit gegen bestimmte Gifte.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Wiesenkerbel",
+                "Waldminze",
+                "Reinigungsmittel"
+            ],
+            "uses": [
+                "Giftresistenz"
+            ],
+            "tradable": true,
+            "notes": [
+                "Ersetzt kein spezifisches Gegengift."
+            ]
+        },
+        {
+            "id": "consumable.potion.light_resistance",
+            "name": "Resistenztrank der Dämmerung",
+            "category": "consumables",
+            "subcategory": "resistance_potion",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein unterweltlicher Trank, der die Widerstandsfähigkeit gegen besondere Einflüsse dunkler und lichtarmer Regionen unterstützt.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Schattenfarn",
+                "Leuchtmoos",
+                "Nachtkristall"
+            ],
+            "uses": [
+                "Unterweltresistenz"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die konkrete Schadens- oder Statuseffektklasse muss noch definiert werden."
+            ]
+        },
+        {
+            "id": "consumable.potion.focus",
+            "name": "Konzentrationstrank",
+            "category": "consumables",
+            "subcategory": "support_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein Trank zur zeitlich begrenzten Unterstützung von Konzentration und geistiger Klarheit.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Mondblume",
+                "Waldminze",
+                "Honig"
+            ],
+            "uses": [
+                "Konzentration",
+                "Forschung",
+                "Magische Tätigkeiten"
+            ],
+            "tradable": true,
+            "notes": [
+                "Keine direkte Erhöhung von Kampfwerten festgelegt."
+            ]
+        },
+        {
+            "id": "consumable.potion.perception",
+            "name": "Wahrnehmungstrank",
+            "category": "consumables",
+            "subcategory": "support_potion",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein seltenes Elixier zur zeitlich begrenzten Verbesserung der Wahrnehmung und Aufmerksamkeit.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Gedankenwurzel",
+                "Silberblatt",
+                "Kristallsplitter"
+            ],
+            "uses": [
+                "Wahrnehmung",
+                "Erkundung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Konkrete Wahrnehmungsmechaniken müssen noch definiert werden."
+            ]
+        },
+        {
+            "id": "consumable.potion.swiftness",
+            "name": "Trank der Behändigkeit",
+            "category": "consumables",
+            "subcategory": "support_potion",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Trank zur zeitlich begrenzten Unterstützung von Beweglichkeit und körperlicher Reaktionsfähigkeit.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Sonnenblüte",
+                "Waldminze",
+                "Honig"
+            ],
+            "uses": [
+                "Beweglichkeit",
+                "Erkundung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Bewegungs- und Kampfboni müssen separat balanciert werden."
+            ]
+        },
+        {
+            "id": "consumable.potion.underworld_breath",
+            "name": "Atem der Tiefe",
+            "category": "consumables",
+            "subcategory": "support_potion",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein unterweltlicher Trank zur zeitlich begrenzten Unterstützung bei der Erkundung lebensfeindlicher Höhlenbereiche.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Tiefenwurz",
+                "Leuchtkappe",
+                "Mineralwasser"
+            ],
+            "uses": [
+                "Erkundung",
+                "Umweltresistenz"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die konkrete Umweltwirkung, beispielsweise Schutz vor schlechter Atemluft, ist noch festzulegen."
+            ]
+        },
+        {
+            "id": "consumable.potion.essence",
+            "name": "Essenztrank",
+            "category": "consumables",
+            "subcategory": "magical_potion",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Ein alchemistischer Trank mit konzentrierten magischen Bestandteilen zur Unterstützung der magischen Resonanz.",
+            "base_value": null,
+            "stack_size": 3,
+            "weight": null,
+            "sources": [
+                "Resonanzstaub",
+                "Ätherblüte",
+                "Ätherkristall",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Magische Resonanz",
+                "Forschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Keine automatische Erhöhung der maximalen Magie oder dauerhaften Charakterwerte."
+            ]
+        },
+        {
+            "id": "consumable.potion.lifebloom_elixir",
+            "name": "Elixier der Lebensblüte",
+            "category": "consumables",
+            "subcategory": "magical_elixir",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Ein seltenes Elixier aus den Bestandteilen einer Lebensblüte. Es trägt eine besonders starke Resonanz des Geflechts.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Lebensblüte",
+                "Lebensharz",
+                "Lebensfaser",
+                "Uressenz"
+            ],
+            "uses": [
+                "Besondere Regeneration",
+                "Magische Forschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wirkung und Herstellung müssen eng an die Lore gebunden werden. Keine unbegrenzte Wiederherstellung oder automatische Wiederbelebung."
+            ]
+        },
+        {
+            "id": "consumable.potion.ether_elixir",
+            "name": "Ätherelixier",
+            "category": "consumables",
+            "subcategory": "magical_elixir",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Ein aufwendig hergestelltes Elixier mit konzentrierter ätherischer Energie.",
+            "base_value": null,
+            "stack_size": 3,
+            "weight": null,
+            "sources": [
+                "Ätherblüte",
+                "Ätherkristall",
+                "Ätherdampf"
+            ],
+            "uses": [
+                "Magische Regeneration",
+                "Magische Forschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wirkungsdauer und Resonanzverhalten müssen noch definiert werden."
+            ]
+        },
+        {
+            "id": "consumable.potion.heart_elixir",
+            "name": "Herzelixier",
+            "category": "consumables",
+            "subcategory": "magical_elixir",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Ein äußerst seltenes Elixier, das aus den besonderen Resonanzstoffen der Unterwelt hergestellt wird.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Herzkristall",
+                "Herzmetall",
+                "Herzerde"
+            ],
+            "uses": [
+                "Besondere magische Anwendungen",
+                "Forschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die drei Zutaten müssen loreseitig miteinander verbunden werden. Keine festgelegte dauerhafte Charakterverbesserung."
+            ]
+        },
+        {
+            "id": "consumable.potion.ancient_elixir",
+            "name": "Elixier der Ursprünge",
+            "category": "consumables",
+            "subcategory": "magical_elixir",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Ein einzigartiges Elixier aus ursprünglichen Bestandteilen des Geflechts. Seine Herstellung ist an außergewöhnliche Ereignisse und besondere Orte gebunden.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Erstblüte",
+                "Urkristall",
+                "Urmetall",
+                "Uressenz"
+            ],
+            "uses": [
+                "Einzigartige magische Anwendung",
+                "Weltgeschichte"
+            ],
+            "tradable": false,
+            "notes": [
+                "Einzigartiger Gegenstand. Wirkung, Verfügbarkeit und Questbindung müssen Teil der Hauptgeschichte sein."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,171 @@
+{
+  "document": {
+    "id": "emberwild.wood_facilities",
+    "title": "Produktionsstätten – Holzverarbeitung",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_production_facility_schema_v1.0.json",
+  "facilities": [
+    {
+      "facility_id": "facility.sawmill",
+      "name": "Sägewerk",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "wood_sawing",
+        "timber_cutting",
+        "wood_byproducts"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Primäre mechanische Verarbeitung von Holzstämmen und geeigneten Unterwelt-Holzmaterialien.",
+        "Verarbeitet keine magischen Materialien automatisch; deren Herkunftseigenschaften müssen erhalten bleiben."
+      ]
+    },
+    {
+      "facility_id": "facility.carpentry_workshop",
+      "name": "Schreinerei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "crafting",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "fine_woodworking",
+        "wood_joinery",
+        "wood_panels",
+        "special_woodworking"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Feinbearbeitung, Verbindung, Verleimung und Herstellung spezialisierter Holzprodukte.",
+        "Spezialverfahren wie Imprägnierung, Biegen und Aufschluss zu Holzfasermasse benötigen noch eigene Prozessdefinitionen."
+      ]
+    },
+    {
+      "facility_id": "facility.charcoal_kiln",
+      "name": "Köhlerei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "wood_carbonization",
+        "charcoal_production"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Kontrollierte Verkohlung von Holz unter begrenzter Sauerstoffzufuhr.",
+        "Brennstoff für das Anfeuern wird getrennt vom eigentlichen Verkohlungsholz bilanziert."
+      ]
+    },
+    {
+      "facility_id": "facility.forestry_camp",
+      "name": "Forstbetrieb",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "gathering",
+      "worlds": [
+        "upper_world"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "forestry",
+        "wood_gathering",
+        "seed_collection"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Verwaltet Aufforstung, Holzgewinnung und forstwirtschaftliche Nebenprodukte.",
+        "Die eigentliche Ressourcengewinnung bleibt vorerst eine Welt-/Sammelaktion und wird nicht als Verarbeitungsrezept modelliert."
+      ]
+    }
+  ]
+}

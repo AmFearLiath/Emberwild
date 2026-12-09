@@ -1,0 +1,21 @@
+{
+  "catalog_id": "E1",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-014"
+  ],
+  "changes": [
+    {
+      "type": "retain_canonical",
+      "id": "tool.gathering.shovel",
+      "reason": "Allgemeine Schaufel für Erdarbeiten bleibt in E1."
+    },
+    {
+      "type": "remove_duplicate_definition",
+      "id": "tool.gathering.sickle",
+      "target_item_id": "tool.agriculture.sickle",
+      "reason": "Die Basissichel wird zentral in E5 geführt."
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "catalog": {
+    "id": "emberwild.items.resources.ores",
+    "name": "Erze und metallische Rohstoffe",
+    "category": "resources",
+    "subcategory": "ores_and_metals",
+    "version": "0.3.0",
+    "status": "draft",
+    "filename": "emberwild_items_resources_ores_v0.3.json",
+    "description": "Natürlich vorkommende Erze und metallhaltige Rohstoffe aus Oberwelt und Unterwelt. Verarbeitete Metalle und Legierungen werden separat in Bereich B geführt.",
+    "worlds": [
+      "upper_world",
+      "underworld"
+    ],
+    "rarity_scale": {
+      "R1": "Gewöhnlich",
+      "R2": "Ungewöhnlich",
+      "R3": "Selten",
+      "R4": "Sehr selten",
+      "R5": "Exotisch",
+      "R6": "Einzigartig"
+    },
+    "quality_scale": [
+      "Einfach",
+      "Standard",
+      "Hochwertig",
+      "Meisterhaft",
+      "Außergewöhnlich"
+    ],
+    "value_definition": "Basiswerte werden im späteren Wirtschafts- und Balancingprozess festgelegt."
+  },
+  "items": [
+    {
+      "id": "res.ore.iron",
+      "name": "Eisenerz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein weit verbreitetes, eisenreiches Erz aus oberirdischen Lagerstätten. Es bildet die wichtigste Grundlage für die Gewinnung von Eisen und die anschließende Herstellung von Stahl und Eisenwerkstoffen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Eisenminen",
+        "Gebirgsregionen",
+        "Felsformationen"
+      ],
+      "uses": [
+        "Eisenbarren",
+        "Metallverarbeitung",
+        "Werkzeuge",
+        "Waffen",
+        "Rüstungen",
+        "Bauteile"
+      ],
+      "tradable": true,
+      "notes": "Gewöhnlicher Eisenrohstoff der Oberwelt. Stahl ist kein natürliches Erz, sondern ein verarbeitetes Produkt aus Bereich B."
+    },
+    {
+      "id": "res.ore.copper",
+      "name": "Kupfererz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein rötliches Erz, das sich leicht verarbeiten lässt und für frühe Werkzeuge sowie technische Bauteile verwendet wird.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Kupferminen",
+        "Hügelregionen",
+        "Gesteinsadern"
+      ],
+      "uses": [
+        "Kupferbarren",
+        "Werkzeuge",
+        "Beschläge",
+        "Leitungen",
+        "Verzierungen"
+      ],
+      "tradable": true,
+      "notes": "Grundrohstoff für frühe Metallverarbeitung."
+    },
+    {
+      "id": "res.ore.tin",
+      "name": "Zinnerz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein silbrig schimmerndes Erz, aus dem Zinn gewonnen wird. Zinn wird insbesondere als Bestandteil von Bronze und weiteren gezielten Metallmischungen benötigt.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Zinnminen",
+        "Gebirgsregionen",
+        "Flussablagerungen"
+      ],
+      "uses": [
+        "Zinnbarren",
+        "Bronzeherstellung",
+        "Metallverarbeitung"
+      ],
+      "tradable": true,
+      "notes": "Wichtiger Legierungsrohstoff. Bronze wird als verarbeitetes Produkt in Bereich B geführt."
+    },
+    {
+      "id": "res.ore.lead",
+      "name": "Bleierz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein schweres, graues Erz, aus dem Blei gewonnen wird. Das Metall lässt sich vergleichsweise leicht schmelzen und formen, ist jedoch aufgrund seiner Giftigkeit nicht für beliebige Anwendungen geeignet.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Bleiminen",
+        "Gesteinsadern",
+        "Gebirgsregionen"
+      ],
+      "uses": [
+        "Bleibarren",
+        "Gewichte",
+        "Abschirmmaterialien",
+        "Spezielle Handwerksrezepte"
+      ],
+      "tradable": true,
+      "notes": "Bei späteren Rezepten die Giftigkeit von Blei berücksichtigen; nicht als universelles Bau- oder Ausrüstungsmetall behandeln."
+    },
+    {
+      "id": "res.ore.silver",
+      "name": "Silbererz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein helles Erz mit sichtbaren Silberadern. Begehrt für Schmuck, hochwertige Gegenstände und besondere Handwerksarbeiten.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Silberminen",
+        "Gebirge",
+        "Tiefere Erzadern"
+      ],
+      "uses": [
+        "Silberbarren",
+        "Schmuck",
+        "Verzierungen",
+        "Hochwertige Ausrüstung"
+      ],
+      "tradable": true,
+      "notes": "Silber kann später auch als Bestandteil besonderer magischer Rezepturen dienen."
+    },
+    {
+      "id": "res.ore.gold",
+      "name": "Golderz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein goldhaltiges Erz, das in tiefen Gesteinsadern und vereinzelt in natürlichen Ablagerungen vorkommt.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Goldminen",
+        "Gebirge",
+        "Flussablagerungen"
+      ],
+      "uses": [
+        "Goldbarren",
+        "Schmuck",
+        "Verzierungen",
+        "Hochwertige Handwerkswaren"
+      ],
+      "tradable": true,
+      "notes": "Von der regulären Spielwährung zu unterscheiden. Das Erz ist ein handelbarer Rohstoff."
+    },
+    {
+      "id": "res.ore.blood_iron",
+      "name": "Bluteisen",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein dunkelrotes, eisenreiches Erz, dessen Oberfläche an getrocknetes Blut erinnert. Es enthält ungewöhnlich viele metallische Einschlüsse und unterscheidet sich in Zusammensetzung und Gewinnung von gewöhnlichem Eisenerz.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Alte Erzadern",
+        "Verwitterte Gebirgsformationen",
+        "Verlassene Minen"
+      ],
+      "uses": [
+        "Bluteisenbarren",
+        "Speziallegierungen",
+        "Besondere Metallwerkstoffe"
+      ],
+      "tradable": true,
+      "notes": "Übernimmt den bisherigen Entwurf Bluteisenstein aus A2. Bluteisen bezeichnet das aus diesem Erz gewonnene Metall beziehungsweise dessen Werkstoffstufe in B; Erz und Metall sind getrennte Items."
+    },
+    {
+      "id": "res.ore.meteoric_iron",
+      "name": "Sterneneisen",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Ein seltenes metallisches Rohmaterial aus Meteoriteneinschlägen. Es besitzt eine ungewöhnliche Dichte und Struktur und tritt nicht als gewöhnliche, dauerhaft verfügbare Erzader auf.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Meteoriteneinschläge",
+        "Alte Einschlagskrater",
+        "Seltene Himmelsereignisse"
+      ],
+      "uses": [
+        "Sterneneisenbarren",
+        "Außergewöhnliche Legierungen",
+        "Artefaktkomponenten"
+      ],
+      "tradable": true,
+      "notes": "Die Verfügbarkeit ist an seltene Himmelsereignisse und Fundorte gebunden. Sterneneisen bleibt ein Rohstoff; daraus gefertigte Werkstoffe gehören nach B."
+    },
+    {
+      "id": "res.ore.dark_iron",
+      "name": "Schatteneisen",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein tiefschwarzes Erz aus den dunklen Gesteinsschichten der Unterwelt. Es ist ungewöhnlich widerstandsfähig und schwer zu bearbeiten und bildet eine eigenständige metallische Rohstoffklasse.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Tiefenminen",
+        "Schattengebirge",
+        "Dunkle Gesteinsadern"
+      ],
+      "uses": [
+        "Schatteneisenbarren",
+        "Waffen",
+        "Rüstungen",
+        "Robuste Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Eigenständiger Unterweltrohstoff, nicht bloß eine dunkle Variante gewöhnlichen Eisens. Deutsche Bezeichnung und ID bleiben aus Gründen stabiler Referenzen unverändert."
+    },
+    {
+      "id": "res.ore.darksteel",
+      "name": "Dunkelstahlerz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein seltenes, metallreiches Gestein mit dunklen, beinahe metallisch glänzenden Adern. Seine Bestandteile reagieren bei hohen Temperaturen ungewöhnlich miteinander und ermöglichen die Gewinnung eines besonderen metallischen Werkstoffs.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Tiefe Erzadern",
+        "Unterweltgebirge",
+        "Alte Bergbaustätten"
+      ],
+      "uses": [
+        "Dunkelstahlherstellung",
+        "Hochwertige Metallwerkstoffe",
+        "Spezialkonstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Dunkelstahlerz ist der natürliche Rohstoff. Dunkelstahl beziehungsweise Dunkelstahlbarren sind verarbeitete Produkte in B; das Erz ist keine fertige Legierung."
+    },
+    {
+      "id": "res.ore.glow_iron",
+      "name": "Gluteisen",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein rötlich schimmerndes Erz aus den heißen Regionen der Unterwelt. Im Inneren sind feine, glühende Einschlüsse sichtbar; seine Gewinnung und Verarbeitung kann hohe Temperaturen erfordern.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Vulkanische Höhlen",
+        "Glutadern",
+        "Heiße Gesteinsformationen"
+      ],
+      "uses": [
+        "Gluteisenbarren",
+        "Hitzebeständige Werkstoffe",
+        "Ofenkomponenten",
+        "Spezialwerkzeuge"
+      ],
+      "tradable": true,
+      "notes": "Eigenständiger Unterweltrohstoff. Hitzebeständigkeit der daraus gefertigten Produkte muss später über konkrete Material- und Rezeptwerte definiert werden."
+    },
+    {
+      "id": "res.ore.deep_copper",
+      "name": "Tiefenkupfer",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein dunkles Kupfererz aus den unteren Gesteinsschichten der Unterwelt. Seine mineralische Zusammensetzung unterscheidet sich von oberirdischem Kupfererz und kann eigene Verarbeitungsschritte erfordern.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Unterweltminen",
+        "Tiefengestein",
+        "Mineraladern"
+      ],
+      "uses": [
+        "Tiefenkupferbarren",
+        "Spezielle Legierungen",
+        "Handwerksmaterialien"
+      ],
+      "tradable": true,
+      "notes": "Eigenständige Unterweltvariante. Nicht mit gewöhnlichem Kupfererz zusammenführen, solange Zusammensetzung und Verarbeitungsunterschiede spielmechanisch relevant bleiben."
+    },
+    {
+      "id": "res.ore.voidsilver",
+      "name": "Leersilbererz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein ungewöhnlich blasses Erz, das selbst in völliger Dunkelheit einen schwachen silbrigen Schimmer besitzt. Es kommt in abgelegenen Tiefen- und Schattenadern der Unterwelt vor.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Tiefe Höhlen",
+        "Schattenadern",
+        "Verlassene Unterweltminen"
+      ],
+      "uses": [
+        "Leersilberbarren",
+        "Arkane Werkstoffe",
+        "Magische Komponenten"
+      ],
+      "tradable": true,
+      "notes": "Die genaue Beziehung zur Unterweltmagie bleibt offen. Leersilbererz ist ein Rohstoff; Leersilberbarren und daraus gefertigte Werkstoffe gehören nach B."
+    },
+    {
+      "id": "res.ore.molten_nickel",
+      "name": "Glutnickelerz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein nickelhaltiges Erz aus der Nähe vulkanischer Aktivität. Es ist für seine Herkunft aus heißen Regionen bekannt; eine besondere Hitzebeständigkeit fertiger Produkte muss durch spätere Rezept- und Materialregeln belegt werden.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Vulkanische Regionen",
+        "Glutadern",
+        "Heiße Tiefenminen"
+      ],
+      "uses": [
+        "Nickelbarren",
+        "Hitzebeständige Legierungen",
+        "Werkzeuge",
+        "Konstruktionsmaterialien"
+      ],
+      "tradable": true,
+      "notes": "Einzige vorgesehene natürliche Nickelquelle im aktuellen Katalog. Nicht zusätzlich ein generisches Nickelerz anlegen, solange diese Quelle ausreicht."
+    },
+    {
+      "id": "res.ore.resonant_metal",
+      "name": "Resonanzmetallerz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein seltenes natürliches Erz, dessen metallische Struktur auf bestimmte Schwingungen und magische Einflüsse reagiert. Es kann als Ausgangsstoff für Resonanzmetall dienen, ist selbst jedoch noch kein veredeltes Metall.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Resonanzzonen",
+        "Magische Tiefenadern",
+        "Nähe alter Mechanismen"
+      ],
+      "uses": [
+        "Resonanzmetallherstellung",
+        "Arkane Werkzeuge",
+        "Resonanzmechanismen"
+      ],
+      "tradable": true,
+      "notes": "Rohstoffstufe. Resonanzmetallbarren gehören nach B3; magisch weiterveredelte Varianten und Werkstoffe nach B6. Die Verbindung zum Geflecht ist möglich, aber nicht exklusiv festgelegt."
+    },
+    {
+      "id": "res.ore.heart_metal",
+      "name": "Herzmetallerz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Ein äußerst seltenes metallisches Erz aus der Nähe uralter, tief liegender Strukturen. Seine natürliche Struktur besitzt eine außergewöhnliche innere Stabilität und unterscheidet es von gewöhnlichen Erzen.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Uralte Tiefenstätten",
+        "Verborgene Unterweltadern",
+        "Besondere Fundorte"
+      ],
+      "uses": [
+        "Herzmetallherstellung",
+        "Außergewöhnliche Legierungen",
+        "Artefaktkomponenten",
+        "Uralte Mechanismen"
+      ],
+      "tradable": true,
+      "notes": "Herzmetallerz ist die natürliche Rohstoffstufe. Herzmetall als gewonnenes Metall gehört nach B3; daraus gefertigte besondere Werkstoffe nach B6. Nicht mit Herzstein aus A2 gleichsetzen."
+    },
+    {
+      "id": "res.ore.primordial_metal",
+      "name": "Urmetallerz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Ein einzigartiges, metallhaltiges Erz, dessen Ursprung weit vor den bekannten Zivilisationen liegt. Seine natürliche Struktur scheint von der ursprünglichen Ordnung der beiden Welten geprägt zu sein. Durch außergewöhnliche Verarbeitung kann daraus Urmetall gewonnen werden.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Uralte Reliktstätten",
+        "Verborgene Ursprungsorte",
+        "Besondere Welt-Ereignisse"
+      ],
+      "uses": [
+        "Gewinnung von Urmetall",
+        "Einzigartige Artefakte",
+        "Uralte Mechanismen",
+        "Besondere Questgegenstände"
+      ],
+      "tradable": true,
+      "notes": "Natürliches Erz beziehungsweise metallhaltiger Rohstoff. Der Name Urmetall ist für das gewonnene Metall in B3 reserviert. Lore-Gegenstand mit äußerst begrenzter Verfügbarkeit; Herkunft und Gewinnungsverfahren bleiben offen."
+    },
+    {
+      "id": "res.ore.zinc",
+      "name": "Zinkerz",
+      "category": "resources",
+      "subcategory": "ores_and_metals",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein meist unscheinbares, mineralisch gebundenes Erz, aus dem Zink gewonnen werden kann. Es tritt in eigenen Lagerstätten sowie in Verbindung mit anderen Metalladern auf und ergänzt die Rohstoffbasis für Messing.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Zinkminen",
+        "Gebirgsregionen",
+        "Metallhaltige Lagerstätten"
+      ],
+      "uses": [
+        "Zinkgewinnung",
+        "Messingherstellung",
+        "Metallverarbeitung"
+      ],
+      "tradable": true,
+      "notes": "Neu ergänzt, da Zink als notwendiger Bestandteil der Messingherstellung bisher keine natürliche Rohstoffquelle besaß. Gewonnenes Zink wird als verarbeitetes Metall in B3 geführt."
+    }
+  ]
+}

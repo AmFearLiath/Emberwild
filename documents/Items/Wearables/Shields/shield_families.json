@@ -1,0 +1,107 @@
+{
+  "catalog_id": "catalog.shield_families",
+  "version": "1.0.0",
+  "families": [
+    {
+      "family_key": "buckler",
+      "display_name": "Faustschilde",
+      "subtypes": [
+        "buckler"
+      ],
+      "family_proficiency_id": "proficiency.shield.buckler",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.buckler.buckler"
+      ]
+    },
+    {
+      "family_key": "round_shield",
+      "display_name": "Rundschilde",
+      "subtypes": [
+        "wooden_round_shield",
+        "reinforced_round_shield"
+      ],
+      "family_proficiency_id": "proficiency.shield.round_shield",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.round_shield.wooden_round_shield",
+        "proficiency.shield.round_shield.reinforced_round_shield"
+      ]
+    },
+    {
+      "family_key": "heater_shield",
+      "display_name": "Heiterschilde",
+      "subtypes": [
+        "heater_shield"
+      ],
+      "family_proficiency_id": "proficiency.shield.heater_shield",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.heater_shield.heater_shield"
+      ]
+    },
+    {
+      "family_key": "kite_shield",
+      "display_name": "Drachenschilde",
+      "subtypes": [
+        "kite_shield"
+      ],
+      "family_proficiency_id": "proficiency.shield.kite_shield",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.kite_shield.kite_shield"
+      ]
+    },
+    {
+      "family_key": "tower_shield",
+      "display_name": "Turmschilde",
+      "subtypes": [
+        "tower_shield"
+      ],
+      "family_proficiency_id": "proficiency.shield.tower_shield",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.tower_shield.tower_shield"
+      ]
+    },
+    {
+      "family_key": "pavise",
+      "display_name": "Pavesen",
+      "subtypes": [
+        "field_pavise"
+      ],
+      "family_proficiency_id": "proficiency.shield.pavise",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.pavise.field_pavise"
+      ]
+    },
+    {
+      "family_key": "parrying_shield",
+      "display_name": "Parierschilde",
+      "subtypes": [
+        "dueling_parrying_shield"
+      ],
+      "family_proficiency_id": "proficiency.shield.parrying_shield",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.parrying_shield.dueling_parrying_shield"
+      ]
+    },
+    {
+      "family_key": "combat_shield",
+      "display_name": "Kampfschilde",
+      "subtypes": [
+        "studded_combat_shield"
+      ],
+      "family_proficiency_id": "proficiency.shield.combat_shield",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.combat_shield.studded_combat_shield"
+      ]
+    },
+    {
+      "family_key": "ward_shield",
+      "display_name": "Magische Wehrschilde",
+      "subtypes": [
+        "runic_ward_shield"
+      ],
+      "family_proficiency_id": "proficiency.shield.ward_shield",
+      "subtype_proficiency_ids": [
+        "proficiency.shield.ward_shield.runic_ward_shield"
+      ]
+    }
+  ]
+}

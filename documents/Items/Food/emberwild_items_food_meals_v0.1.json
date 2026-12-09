@@ -1,0 +1,793 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "C4",
+    "category": "food",
+    "subcategory": "prepared_meals",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "food.meal.simple_soup",
+            "name": "Einfache Gemüsesuppe",
+            "category": "food",
+            "subcategory": "soup",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Einfache, warme Suppe aus saisonalem Gemüse und Wasser. Ein preiswertes und vielseitiges Grundgericht.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Möhre",
+                "Zwiebel",
+                "Kartoffel",
+                "Wasser",
+                "Speisesalz"
+            ],
+            "uses": [
+                "Nahrungsversorgung",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.root_vegetable_stew",
+            "name": "Wurzelgemüseeintopf",
+            "category": "food",
+            "subcategory": "stew",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Sättigender Eintopf aus Wurzelgemüse, der sich gut in größeren Mengen zubereiten lässt.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Möhre",
+                "Kartoffel",
+                "Rote Bete",
+                "Zwiebel",
+                "Speisesalz"
+            ],
+            "uses": [
+                "Nahrungsversorgung",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.mushroom_soup",
+            "name": "Pilzsuppe",
+            "category": "food",
+            "subcategory": "soup",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Aromatische Suppe aus essbaren Waldpilzen und Kräutern.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Speisepilz",
+                "Zwiebel",
+                "Frische Milch",
+                "Waldminze"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.deep_mushroom_soup",
+            "name": "Tiefenpilzsuppe",
+            "category": "food",
+            "subcategory": "soup",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Kräftige Suppe aus essbaren Pilzen der Unterwelt mit einem erdigen, würzigen Aroma.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Tiefenspeisepilz",
+                "Tiefenbeeren",
+                "Speisesalz"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Unterweltversorgung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Essbarkeit der verwendeten Tiefenbeeren und Pilze muss im Rohstoffkatalog bestätigt werden."
+            ]
+        },
+        {
+            "id": "food.meal.meat_stew",
+            "name": "Fleischeintopf",
+            "category": "food",
+            "subcategory": "stew",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Sättigender Eintopf mit Fleisch, Gemüse und kräftiger Brühe.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Wildfleisch",
+                "Kartoffel",
+                "Möhre",
+                "Zwiebel",
+                "Knochenbrühe"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.hearty_stew",
+            "name": "Deftiger Eintopf",
+            "category": "food",
+            "subcategory": "stew",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Reichhaltiger Eintopf aus Fleisch, Gemüse und Hülsenfrüchten. Besonders sättigend und beliebt in Tavernen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Großtierfleisch",
+                "Bohnen",
+                "Kartoffel",
+                "Zwiebel",
+                "Speisefett"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Tavernenbetrieb",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Bohnen müssen als Nahrungsrohstoff in C1 ergänzt werden."
+            ]
+        },
+        {
+            "id": "food.meal.roasted_meat",
+            "name": "Gebratenes Fleisch",
+            "category": "food",
+            "subcategory": "roasted_meal",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Über offenem Feuer oder in einer Pfanne gegartes Fleisch.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Wildfleisch",
+                "Speisefett",
+                "Salz"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.roasted_game",
+            "name": "Wildbraten",
+            "category": "food",
+            "subcategory": "roasted_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Gebratener Braten aus hochwertigem Wildfleisch, häufig mit Kräutern gewürzt.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Wildfleisch",
+                "Waldminze",
+                "Thymian",
+                "Speisefett"
+            ],
+            "uses": [
+                "Festmahle",
+                "Tavernenbetrieb",
+                "Handelsware"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.roasted_poultry",
+            "name": "Gebratenes Geflügel",
+            "category": "food",
+            "subcategory": "roasted_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Im Ganzen gebratenes Geflügel mit knuspriger Haut und saftigem Fleisch.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Geflügelfleisch",
+                "Speisefett",
+                "Kräuter"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Festmahle",
+                "Tavernenbetrieb"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.roasted_fish",
+            "name": "Gebratener Fisch",
+            "category": "food",
+            "subcategory": "fish_meal",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Frisch gebratener Fisch, gewürzt mit Salz und Kräutern.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Süßwasserfisch",
+                "Speisefett",
+                "Waldminze"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.fish_stew",
+            "name": "Fischeintopf",
+            "category": "food",
+            "subcategory": "stew",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Warmer Eintopf aus Fisch, Gemüse und würziger Brühe.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Süßwasserfisch",
+                "Kartoffel",
+                "Zwiebel",
+                "Knochenbrühe"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Tavernenbetrieb"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.fried_eggs",
+            "name": "Spiegeleier",
+            "category": "food",
+            "subcategory": "egg_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "In Fett gebratene Eier, eine einfache und nahrhafte Mahlzeit.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Ei",
+                "Speisefett",
+                "Speisesalz"
+            ],
+            "uses": [
+                "Frühstück",
+                "Mahlzeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.vegetable_omelette",
+            "name": "Gemüseomelett",
+            "category": "food",
+            "subcategory": "egg_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eiergericht mit gebratenem Gemüse und Kräutern.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Ei",
+                "Möhre",
+                "Zwiebel",
+                "Waldminze"
+            ],
+            "uses": [
+                "Frühstück",
+                "Mahlzeiten",
+                "Tavernenbetrieb"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.meat_pie",
+            "name": "Fleischpastete",
+            "category": "food",
+            "subcategory": "baked_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Gebackene Pastete mit würziger Fleischfüllung in einer Teighülle.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Brotteig",
+                "Wildfleisch",
+                "Zwiebel",
+                "Speisefett"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Reiseproviant",
+                "Tavernenbetrieb"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.vegetable_pie",
+            "name": "Gemüsepastete",
+            "category": "food",
+            "subcategory": "baked_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Gebackene Pastete mit einer herzhaften Füllung aus Gemüse und Kräutern.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Brotteig",
+                "Kartoffel",
+                "Möhre",
+                "Zwiebel"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Reiseproviant",
+                "Tavernenbetrieb"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.fish_pie",
+            "name": "Fischpastete",
+            "category": "food",
+            "subcategory": "baked_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Gebackene Pastete mit Fischfüllung und Kräutern.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Brotteig",
+                "Süßwasserfisch",
+                "Zwiebel",
+                "Kräuter"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Tavernenbetrieb",
+                "Handelsware"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.baked_potatoes",
+            "name": "Ofenkartoffeln",
+            "category": "food",
+            "subcategory": "baked_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Im Ofen gegarte Kartoffeln, die als einfache Beilage oder eigenständige Mahlzeit dienen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Kartoffel",
+                "Speisesalz"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Beilagen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.stuffed_mushrooms",
+            "name": "Gefüllte Pilze",
+            "category": "food",
+            "subcategory": "baked_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Große Speisepilze mit einer würzigen Füllung aus Kräutern und weiteren Zutaten.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Speisepilz",
+                "Frischkäse",
+                "Kräuter"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Tavernenbetrieb",
+                "Festmahle"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.cheese_platter",
+            "name": "Käseplatte",
+            "category": "food",
+            "subcategory": "prepared_meal",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Zusammenstellung verschiedener Käsesorten, die als eigenständige Mahlzeit oder Beilage serviert wird.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Gereifter Käse",
+                "Hartkäse",
+                "Brot"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Tavernenbetrieb",
+                "Festmahle"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.berry_porridge",
+            "name": "Beerenbrei",
+            "category": "food",
+            "subcategory": "porridge",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Warmer Getreidebrei mit frischen oder getrockneten Beeren.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Hafer",
+                "Frische Milch",
+                "Rote Beeren",
+                "Blaubeeren"
+            ],
+            "uses": [
+                "Frühstück",
+                "Mahlzeiten",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.honey_porridge",
+            "name": "Honigbrei",
+            "category": "food",
+            "subcategory": "porridge",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Süßer Getreidebrei mit Honig, der sich besonders als einfaches Frühstück eignet.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Hafer",
+                "Frische Milch",
+                "Honig"
+            ],
+            "uses": [
+                "Frühstück",
+                "Mahlzeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.berry_tart",
+            "name": "Beerenkuchen",
+            "category": "food",
+            "subcategory": "dessert",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Gebackener Kuchen mit einer Füllung aus süßen Waldbeeren.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Mehl",
+                "Ei",
+                "Butter",
+                "Rote Beeren",
+                "Zucker"
+            ],
+            "uses": [
+                "Süßspeisen",
+                "Festmahle",
+                "Tavernenbetrieb"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.honey_cake",
+            "name": "Honigkuchen",
+            "category": "food",
+            "subcategory": "dessert",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Süßes Gebäck mit Honig und einer aromatischen Gewürzmischung.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Mehl",
+                "Honig",
+                "Ei",
+                "Butter"
+            ],
+            "uses": [
+                "Süßspeisen",
+                "Festmahle",
+                "Handelsware"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.fruit_salad",
+            "name": "Obstsalat",
+            "category": "food",
+            "subcategory": "salad",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Frische Zusammenstellung verschiedener Früchte als leichte Mahlzeit oder Beilage.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Äpfel",
+                "Birnen",
+                "Rote Beeren",
+                "Blaubeeren"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Beilagen",
+                "Siedlungsverpflegung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.deep_berry_dessert",
+            "name": "Tiefenbeerenspeise",
+            "category": "food",
+            "subcategory": "dessert",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Süße Speise aus seltenen Früchten der Unterwelt, die in der Oberwelt kaum erhältlich sind.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Tiefenbeeren",
+                "Honig",
+                "Frischkäse"
+            ],
+            "uses": [
+                "Süßspeisen",
+                "Festmahle",
+                "Handelsware"
+            ],
+            "tradable": true,
+            "notes": [
+                "Tiefenbeeren müssen als essbare Ressource bestätigt werden."
+            ]
+        },
+        {
+            "id": "food.meal.trail_ration",
+            "name": "Reiseration",
+            "category": "food",
+            "subcategory": "travel_meal",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Kompakte Zusammenstellung haltbarer Lebensmittel für längere Reisen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Hartbrot",
+                "Trockenfleisch",
+                "Dörrobst"
+            ],
+            "uses": [
+                "Reiseproviant",
+                "Expeditionen",
+                "Notversorgung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.adventurer_ration",
+            "name": "Abenteurerration",
+            "category": "food",
+            "subcategory": "travel_meal",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Sorgfältig zusammengestellte Proviantportion mit Fleisch, Trockenfrüchten und weiteren nahrhaften Bestandteilen.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Hartbrot",
+                "Trockenfleisch",
+                "Dörrobst",
+                "Geröstete Nüsse"
+            ],
+            "uses": [
+                "Expeditionen",
+                "Reiseproviant",
+                "Notversorgung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meal.feast_platter",
+            "name": "Festmahlplatte",
+            "category": "food",
+            "subcategory": "feast",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Außergewöhnlich",
+            "description": "Aufwendig angerichtete Auswahl aus Fleisch, Käse, Gemüse und Beilagen für besondere Anlässe.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Wildbraten",
+                "Gereifter Käse",
+                "Brot",
+                "Eingelegtes Gemüse"
+            ],
+            "uses": [
+                "Festmahle",
+                "Siedlungsveranstaltungen",
+                "Tavernenbetrieb"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann später als Gruppenmahlzeit mit gemeinschaftlichem Versorgungseffekt umgesetzt werden."
+            ]
+        }
+    ]
+}

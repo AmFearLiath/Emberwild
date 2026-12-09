@@ -1,0 +1,1267 @@
+{
+  "catalog_id": "catalog.properties",
+  "version": "1.0.0",
+  "count": 42,
+  "properties": [
+    {
+      "id": "property.attribute/strength.76926c4f",
+      "property_key": "strength",
+      "display_name": "Stärke",
+      "category": "attribute",
+      "property_kind": "attribute",
+      "target_ref": "attribute.strength",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "physical",
+      "description": "Unterstützt körperliche Kraft und entsprechend skalierende Aktionen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "attribute",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.attribute/dexterity.52245a39",
+      "property_key": "dexterity",
+      "display_name": "Geschicklichkeit",
+      "category": "attribute",
+      "property_kind": "attribute",
+      "target_ref": "attribute.dexterity",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "physical",
+      "description": "Unterstützt Beweglichkeit, Präzision und entsprechend skalierende Aktionen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "attribute",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.attribute/constitution.218ae430",
+      "property_key": "constitution",
+      "display_name": "Konstitution",
+      "category": "attribute",
+      "property_kind": "attribute",
+      "target_ref": "attribute.constitution",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "physical",
+      "description": "Unterstützt körperliche Widerstandskraft.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "attribute",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.attribute/intelligence.80701807",
+      "property_key": "intelligence",
+      "display_name": "Intelligenz",
+      "category": "attribute",
+      "property_kind": "attribute",
+      "target_ref": "attribute.intelligence",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "mental",
+      "description": "Unterstützt magische und analytische Fähigkeiten.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "attribute",
+        "mental"
+      ]
+    },
+    {
+      "id": "property.attribute/willpower.3bed0a0c",
+      "property_key": "willpower",
+      "display_name": "Willenskraft",
+      "category": "attribute",
+      "property_kind": "attribute",
+      "target_ref": "attribute.willpower",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "mental",
+      "description": "Unterstützt geistige Standhaftigkeit und magische Kontrolle.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "attribute",
+        "mental"
+      ]
+    },
+    {
+      "id": "property.resource/health_maximum.de39bf43",
+      "property_key": "health_maximum",
+      "display_name": "Lebenskraft",
+      "category": "resource",
+      "property_kind": "resource",
+      "target_ref": "resource.health.maximum",
+      "baseline_value": 10,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "life",
+      "description": "Erhöht den maximalen Lebensvorrat.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resource",
+        "life"
+      ]
+    },
+    {
+      "id": "property.resource/mana_maximum.8608eb8d",
+      "property_key": "mana_maximum",
+      "display_name": "Manavorrat",
+      "category": "resource",
+      "property_kind": "resource",
+      "target_ref": "resource.mana.maximum",
+      "baseline_value": 10,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "magic",
+      "description": "Erhöht den maximalen Manavorrat.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resource",
+        "magic"
+      ]
+    },
+    {
+      "id": "property.resource/health_regeneration.d3b4a677",
+      "property_key": "health_regeneration",
+      "display_name": "Lebensregeneration",
+      "category": "resource",
+      "property_kind": "resource",
+      "target_ref": "resource.health.regeneration",
+      "baseline_value": 0.3,
+      "activation_model": "passive",
+      "operation": "flat_per_tick",
+      "domain": "life",
+      "description": "Erhöht die Lebensregeneration pro globalem Ressourcentick.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resource",
+        "life"
+      ]
+    },
+    {
+      "id": "property.resource/mana_regeneration.f896a9e6",
+      "property_key": "mana_regeneration",
+      "display_name": "Manaregeneration",
+      "category": "resource",
+      "property_kind": "resource",
+      "target_ref": "resource.mana.regeneration",
+      "baseline_value": 0.3,
+      "activation_model": "passive",
+      "operation": "flat_per_tick",
+      "domain": "magic",
+      "description": "Erhöht die Manaregeneration pro globalem Ressourcentick.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resource",
+        "magic"
+      ]
+    },
+    {
+      "id": "property.combat/physical_damage.bf0962c8",
+      "property_key": "physical_damage",
+      "display_name": "Körperlicher Schaden",
+      "category": "combat",
+      "property_kind": "combat",
+      "target_ref": "combat.physical_damage",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "physical",
+      "description": "Erhöht den körperlichen Schadensbeitrag.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "combat",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.combat/precision.ab6d2dbb",
+      "property_key": "precision",
+      "display_name": "Präzision",
+      "category": "combat",
+      "property_kind": "combat",
+      "target_ref": "combat.precision",
+      "baseline_value": 1,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "physical",
+      "description": "Unterstützt die Präzision geeigneter Kampfaktionen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "combat",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.combat/impact.cde5f628",
+      "property_key": "impact",
+      "display_name": "Wucht",
+      "category": "combat",
+      "property_kind": "combat",
+      "target_ref": "combat.impact",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "physical",
+      "description": "Unterstützt Wucht und Trefferwirkung.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "combat",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.combat/block_stability.3680d38d",
+      "property_key": "block_stability",
+      "display_name": "Blockstabilität",
+      "category": "combat",
+      "property_kind": "combat",
+      "target_ref": "combat.block_stability",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "defense",
+      "description": "Unterstützt die Stabilität geeigneter Blocks.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "combat",
+        "defense"
+      ]
+    },
+    {
+      "id": "property.magic/elemental_efficiency.eb096447",
+      "property_key": "elemental_efficiency",
+      "display_name": "Elementare Effizienz",
+      "category": "magic",
+      "property_kind": "magic",
+      "target_ref": "magic.elemental.efficiency",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "elemental",
+      "description": "Unterstützt die Effizienz elementarer Zauber.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "magic",
+        "elemental"
+      ]
+    },
+    {
+      "id": "property.magic/arcane_efficiency.be6d33e7",
+      "property_key": "arcane_efficiency",
+      "display_name": "Arkane Effizienz",
+      "category": "magic",
+      "property_kind": "magic",
+      "target_ref": "magic.arcane.efficiency",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "arcane",
+      "description": "Unterstützt arkane Zauberführung.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "magic",
+        "arcane"
+      ]
+    },
+    {
+      "id": "property.magic/channeling_efficiency.390227dc",
+      "property_key": "channeling_efficiency",
+      "display_name": "Kanalisierungseffizienz",
+      "category": "magic",
+      "property_kind": "magic",
+      "target_ref": "magic.channeling.efficiency",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "magic",
+      "description": "Unterstützt das Kanalisieren von Magie.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "magic",
+        "magic"
+      ]
+    },
+    {
+      "id": "property.magic/hybrid_efficiency.f0f28acc",
+      "property_key": "hybrid_efficiency",
+      "display_name": "Hybrid-Effizienz",
+      "category": "magic",
+      "property_kind": "magic",
+      "target_ref": "magic.hybrid.efficiency",
+      "baseline_value": 2,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "hybrid",
+      "description": "Unterstützt kombinierte körperliche und magische Aktionen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "magic",
+        "hybrid"
+      ]
+    },
+    {
+      "id": "property.resistance/physical.b27ffdd5",
+      "property_key": "physical",
+      "display_name": "Physischer Widerstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.physical",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "physical",
+      "description": "Verringert die Wirkung physischer Schadensarten gemäß Combat-Auswertung.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.resistance/fire.fddc8664",
+      "property_key": "fire",
+      "display_name": "Feuerwiderstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.fire",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "fire",
+      "description": "Widerstand gegen Feuereinwirkung.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "fire"
+      ]
+    },
+    {
+      "id": "property.resistance/ice.efabad18",
+      "property_key": "ice",
+      "display_name": "Eiswiderstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.ice",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "ice",
+      "description": "Widerstand gegen Kälteeinwirkung.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "ice"
+      ]
+    },
+    {
+      "id": "property.resistance/lightning.578cd5df",
+      "property_key": "lightning",
+      "display_name": "Blitzwiderstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.lightning",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "lightning",
+      "description": "Widerstand gegen Blitzeinwirkung.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "lightning"
+      ]
+    },
+    {
+      "id": "property.resistance/poison.7b82658d",
+      "property_key": "poison",
+      "display_name": "Giftwiderstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.poison",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "poison",
+      "description": "Widerstand gegen Giftwirkungen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "poison"
+      ]
+    },
+    {
+      "id": "property.resistance/arcane.2701d416",
+      "property_key": "arcane",
+      "display_name": "Arkaner Widerstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.arcane",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "arcane",
+      "description": "Widerstand gegen arkane Einwirkungen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "arcane"
+      ]
+    },
+    {
+      "id": "property.resistance/shadow.6cfdb071",
+      "property_key": "shadow",
+      "display_name": "Schattenwiderstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.shadow",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "shadow",
+      "description": "Widerstand gegen Schatteneinwirkungen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "shadow"
+      ]
+    },
+    {
+      "id": "property.resistance/death.715aca9f",
+      "property_key": "death",
+      "display_name": "Todeswiderstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.death",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "death",
+      "description": "Widerstand gegen todesbezogene Einwirkungen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "death"
+      ]
+    },
+    {
+      "id": "property.resistance/soul.b8d1edd2",
+      "property_key": "soul",
+      "display_name": "Seelenwiderstand",
+      "category": "resistance",
+      "property_kind": "resistance",
+      "target_ref": "resistance.soul",
+      "baseline_value": 3,
+      "activation_model": "passive",
+      "operation": "flat",
+      "domain": "soul",
+      "description": "Widerstand gegen seelenbezogene Einwirkungen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "permanent_while_equipped",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "resistance",
+        "soul"
+      ]
+    },
+    {
+      "id": "property.effect/on_hit_burn.e7c13fb6",
+      "property_key": "on_hit_burn",
+      "display_name": "Verbrennung bei Treffer",
+      "category": "effect",
+      "property_kind": "effect",
+      "target_ref": "effect.on_hit.burn",
+      "baseline_value": 1,
+      "activation_model": "triggered",
+      "operation": "status_application",
+      "domain": "fire",
+      "description": "Kann bei einem gültigen Treffer einen Brandstatus auslösen; Chance und Dauer werden vom Träger/Enchantment definiert.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "effect",
+        "fire"
+      ]
+    },
+    {
+      "id": "property.effect/on_hit_chill.18b9c86c",
+      "property_key": "on_hit_chill",
+      "display_name": "Abkühlung bei Treffer",
+      "category": "effect",
+      "property_kind": "effect",
+      "target_ref": "effect.on_hit.chill",
+      "baseline_value": 1,
+      "activation_model": "triggered",
+      "operation": "status_application",
+      "domain": "ice",
+      "description": "Kann bei einem gültigen Treffer einen Kältestatus auslösen; Stärke und Dauer werden vom Träger/Enchantment definiert.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "effect",
+        "ice"
+      ]
+    },
+    {
+      "id": "property.effect/on_hit_shock.2d9aba71",
+      "property_key": "on_hit_shock",
+      "display_name": "Elektrisierung bei Treffer",
+      "category": "effect",
+      "property_kind": "effect",
+      "target_ref": "effect.on_hit.shock",
+      "baseline_value": 1,
+      "activation_model": "triggered",
+      "operation": "status_application",
+      "domain": "lightning",
+      "description": "Kann bei einem gültigen Treffer einen Schockstatus auslösen; Stärke und Dauer werden vom Träger/Enchantment definiert.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "effect",
+        "lightning"
+      ]
+    },
+    {
+      "id": "property.effect/on_block_ward.6cea9705",
+      "property_key": "on_block_ward",
+      "display_name": "Schutz nach Block",
+      "category": "effect",
+      "property_kind": "effect",
+      "target_ref": "effect.on_block.ward",
+      "baseline_value": 1,
+      "activation_model": "triggered",
+      "operation": "temporary_modifier",
+      "domain": "defense",
+      "description": "Erzeugt nach einem gültigen Block einen zeitlich begrenzten Schutzbeitrag.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "effect",
+        "defense"
+      ]
+    },
+    {
+      "id": "property.effect/on_spell_cast_focus.bcb16eb9",
+      "property_key": "on_spell_cast_focus",
+      "display_name": "Fokus nach Zauber",
+      "category": "effect",
+      "property_kind": "effect",
+      "target_ref": "effect.on_spell_cast.focus",
+      "baseline_value": 1,
+      "activation_model": "triggered",
+      "operation": "temporary_modifier",
+      "domain": "magic",
+      "description": "Erzeugt nach einem gültigen Zauber einen zeitlich begrenzten Fokusbeitrag.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "effect",
+        "magic"
+      ]
+    },
+    {
+      "id": "property.effect/on_kill_mana.9ab3690d",
+      "property_key": "on_kill_mana",
+      "display_name": "Mana bei Niederstreckung",
+      "category": "effect",
+      "property_kind": "effect",
+      "target_ref": "effect.on_kill.mana",
+      "baseline_value": 1,
+      "activation_model": "triggered",
+      "operation": "resource_restore",
+      "domain": "magic",
+      "description": "Stellt bei einem gültigen besiegten Gegner Mana wieder her.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "effect",
+        "magic"
+      ]
+    },
+    {
+      "id": "property.effect/on_dodge_agility.4a9e2219",
+      "property_key": "on_dodge_agility",
+      "display_name": "Beweglichkeit nach Ausweichen",
+      "category": "effect",
+      "property_kind": "effect",
+      "target_ref": "effect.on_dodge.agility",
+      "baseline_value": 1,
+      "activation_model": "triggered",
+      "operation": "temporary_modifier",
+      "domain": "physical",
+      "description": "Erzeugt nach einem gültigen Ausweichmanöver einen zeitlich begrenzten Beweglichkeitsbeitrag.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "effect",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.effect/on_damage_taken_thorns.a39fc092",
+      "property_key": "on_damage_taken_thorns",
+      "display_name": "Dornenreaktion",
+      "category": "effect",
+      "property_kind": "effect",
+      "target_ref": "effect.on_damage_taken.thorns",
+      "baseline_value": 1,
+      "activation_model": "triggered",
+      "operation": "retaliation",
+      "domain": "physical",
+      "description": "Kann nach erlittenem Treffer einen definierten Rückwirkungseffekt auslösen.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "effect",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.status/burning.0f230a0d",
+      "property_key": "burning",
+      "display_name": "Brennend",
+      "category": "status",
+      "property_kind": "status",
+      "target_ref": "status.burning",
+      "baseline_value": 1,
+      "activation_model": "damage_over_time",
+      "operation": "periodic_damage",
+      "domain": "fire",
+      "description": "Ein zeitlich begrenzter Feuerschaden-Status; Intensität und Dauer kommen aus der auslösenden Quelle.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "status",
+        "fire"
+      ]
+    },
+    {
+      "id": "property.status/chilled.495dc8fe",
+      "property_key": "chilled",
+      "display_name": "Unterkühlt",
+      "category": "status",
+      "property_kind": "status",
+      "target_ref": "status.chilled",
+      "baseline_value": 1,
+      "activation_model": "control",
+      "operation": "movement_modifier",
+      "domain": "ice",
+      "description": "Ein zeitlich begrenzter Kältestatus, der Bewegung oder Aktionen gemäß Statusregeln beeinflussen kann.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "status",
+        "ice"
+      ]
+    },
+    {
+      "id": "property.status/shocked.f75ada0c",
+      "property_key": "shocked",
+      "display_name": "Geschockt",
+      "category": "status",
+      "property_kind": "status",
+      "target_ref": "status.shocked",
+      "baseline_value": 1,
+      "activation_model": "control",
+      "operation": "action_disruption",
+      "domain": "lightning",
+      "description": "Ein zeitlich begrenzter Schockstatus, dessen Unterbrechungswirkung durch Quelle und Statusregeln bestimmt wird.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "status",
+        "lightning"
+      ]
+    },
+    {
+      "id": "property.status/poisoned.9e51320c",
+      "property_key": "poisoned",
+      "display_name": "Vergiftet",
+      "category": "status",
+      "property_kind": "status",
+      "target_ref": "status.poisoned",
+      "baseline_value": 1,
+      "activation_model": "damage_over_time",
+      "operation": "periodic_damage",
+      "domain": "poison",
+      "description": "Ein zeitlich begrenzter Giftschaden-Status.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "status",
+        "poison"
+      ]
+    },
+    {
+      "id": "property.status/weakened.8c1f8ad8",
+      "property_key": "weakened",
+      "display_name": "Geschwächt",
+      "category": "status",
+      "property_kind": "status",
+      "target_ref": "status.weakened",
+      "baseline_value": 1,
+      "activation_model": "debuff",
+      "operation": "attribute_modifier",
+      "domain": "physical",
+      "description": "Ein negativer Attributbeitrag, dessen Stärke und Dauer von der Quelle bestimmt werden.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "status",
+        "physical"
+      ]
+    },
+    {
+      "id": "property.status/empowered.7c581d46",
+      "property_key": "empowered",
+      "display_name": "Gestärkt",
+      "category": "status",
+      "property_kind": "status",
+      "target_ref": "status.empowered",
+      "baseline_value": 1,
+      "activation_model": "buff",
+      "operation": "attribute_modifier",
+      "domain": "general",
+      "description": "Ein positiver Attribut- oder Aktionsbeitrag, dessen konkrete Ausprägung von der Quelle bestimmt wird.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "status",
+        "general"
+      ]
+    },
+    {
+      "id": "property.status/arcane_focus.a6e9419e",
+      "property_key": "arcane_focus",
+      "display_name": "Arkaner Fokus",
+      "category": "status",
+      "property_kind": "status",
+      "target_ref": "status.arcane_focus",
+      "baseline_value": 1,
+      "activation_model": "buff",
+      "operation": "magic_modifier",
+      "domain": "arcane",
+      "description": "Ein zeitlich begrenzter positiver Magieeffekt.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "status",
+        "arcane"
+      ]
+    },
+    {
+      "id": "property.status/soul_marked.e973e4bd",
+      "property_key": "soul_marked",
+      "display_name": "Seelengezeichnet",
+      "category": "status",
+      "property_kind": "status",
+      "target_ref": "status.soul_marked",
+      "baseline_value": 1,
+      "activation_model": "debuff",
+      "operation": "soul_interaction",
+      "domain": "soul",
+      "description": "Ein seelenbezogener Statusmarker für Fähigkeiten und spezielle Effekte.",
+      "stacking": {
+        "same_kind": "fully_additive",
+        "automatic_diminishing_returns": false,
+        "global_cap": null,
+        "source_specific_limits": "may_be_defined_by_the_source_or_target_subsystem"
+      },
+      "duration_model": "source_defined",
+      "requirements": {
+        "equipment_types": [],
+        "material_refs": [],
+        "domain_proficiency_refs": [],
+        "specialization_refs": []
+      },
+      "tags": [
+        "status",
+        "soul"
+      ]
+    }
+  ]
+}

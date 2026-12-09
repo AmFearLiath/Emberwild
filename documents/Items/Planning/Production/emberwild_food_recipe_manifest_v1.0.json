@@ -1,0 +1,610 @@
+{
+  "document": {
+    "id": "emberwild.recipe_manifest.food",
+    "title": "Rezeptmanifest Lebensmittel und Getränke",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_recipe_schema_v1.1.json",
+  "recipe_file": "Items/Planning/Production/Recipes/Food/emberwild_recipes_food_v1.0.json",
+  "recipe_count": 99,
+  "facility_file": "Items/Planning/Production/Facilities/Food/emberwild_food_facilities_v1.0.json",
+  "facility_count": 12,
+  "recipes": [
+    {
+      "recipe_id": "recipe.food.milling.flour_weizen",
+      "name": "Weizen mahlen",
+      "facility_id": "facility.mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.milling.flour_roggen",
+      "name": "Roggen mahlen",
+      "facility_id": "facility.mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.milling.flour_gerste",
+      "name": "Gerste mahlen",
+      "facility_id": "facility.mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.milling.flour_mais",
+      "name": "Mais mahlen",
+      "facility_id": "facility.mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.milling.flour_hafer",
+      "name": "Hafer mahlen",
+      "facility_id": "facility.mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.ingredients.sugar",
+      "name": "Zucker gewinnen",
+      "facility_id": "facility.food_processing_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.ingredients.edible_salt",
+      "name": "Speisesalz aufbereiten",
+      "facility_id": "facility.food_processing_workshop",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.ingredients.edible_oil",
+      "name": "Speiseöl aufbereiten",
+      "facility_id": "facility.food_processing_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.bakery.basic_dough",
+      "name": "Grundteig herstellen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.bakery.leavened_dough",
+      "name": "Gegärten Teig herstellen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.bakery.bread",
+      "name": "Brot backen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.bakery.dark_bread",
+      "name": "Dunkles Bauernbrot backen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.bakery.flatbread",
+      "name": "Fladenbrot backen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.bakery.hard_bread",
+      "name": "Hartbrot herstellen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.bakery.crackers",
+      "name": "Getreidefladen herstellen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.butcher.broth_stock",
+      "name": "Knochenbrühe auskochen",
+      "facility_id": "facility.butcher",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.butcher.render_fat",
+      "name": "Speisefett auslassen",
+      "facility_id": "facility.butcher",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.dried_meat",
+      "name": "Trockenfleisch herstellen",
+      "facility_id": "facility.drying_house",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.smoked_meat",
+      "name": "Räucherfleisch herstellen",
+      "facility_id": "facility.smokehouse",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.salted_meat",
+      "name": "Pökelfleisch herstellen",
+      "facility_id": "facility.smokehouse",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.butcher.sausage",
+      "name": "Wurst herstellen",
+      "facility_id": "facility.butcher",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.butcher.smoked_sausage",
+      "name": "Räucherwurst herstellen",
+      "facility_id": "facility.smokehouse",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.bacon",
+      "name": "Speck herstellen",
+      "facility_id": "facility.smokehouse",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.dried_fish",
+      "name": "Trockenfisch herstellen",
+      "facility_id": "facility.drying_house",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.smoked_fish",
+      "name": "Räucherfisch herstellen",
+      "facility_id": "facility.smokehouse",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.salted_fish",
+      "name": "Salzfisch herstellen",
+      "facility_id": "facility.smokehouse",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.dried_fruit",
+      "name": "Dörrobst herstellen",
+      "facility_id": "facility.drying_house",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.jam",
+      "name": "Marmelade einkochen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.pickled_vegetables",
+      "name": "Gemüse einlegen",
+      "facility_id": "facility.food_processing_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.preservation.sweet_syrup",
+      "name": "Fruchtsirup einkochen",
+      "facility_id": "facility.juice_press",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.dairy.cream",
+      "name": "Rahm abtrennen",
+      "facility_id": "facility.dairy",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.dairy.butter",
+      "name": "Butter schlagen",
+      "facility_id": "facility.dairy",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.dairy.fresh_cheese",
+      "name": "Frischkäse herstellen",
+      "facility_id": "facility.dairy",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.dairy.aged_cheese",
+      "name": "Gereiften Käse herstellen",
+      "facility_id": "facility.dairy",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.dairy.hard_cheese",
+      "name": "Hartkäse herstellen",
+      "facility_id": "facility.dairy",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.dairy.yogurt",
+      "name": "Joghurt herstellen",
+      "facility_id": "facility.dairy",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.dairy.sweet_milk",
+      "name": "Honigmilch zubereiten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.dairy.lard",
+      "name": "Schmalz auslassen",
+      "facility_id": "facility.butcher",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.ingredients.nut_flour",
+      "name": "Nussmehl mahlen",
+      "facility_id": "facility.mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.ingredients.roasted_nuts",
+      "name": "Nüsse rösten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.ingredients.roasted_seeds",
+      "name": "Samen rösten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.ingredients.dried_mushrooms",
+      "name": "Pilze trocknen",
+      "facility_id": "facility.drying_house",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.ingredients.deep_mushroom_paste",
+      "name": "Tiefenpilzpaste herstellen",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.juice.apfelsaft",
+      "name": "Apfelsaft pressen",
+      "facility_id": "facility.juice_press",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.juice.beerensaft",
+      "name": "Beerensaft pressen",
+      "facility_id": "facility.juice_press",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.juice.blaubeersaft",
+      "name": "Blaubeersaft pressen",
+      "facility_id": "facility.juice_press",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.juice.tiefenbeerensaft",
+      "name": "Tiefenbeerensaft pressen",
+      "facility_id": "facility.juice_press",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.juice.traubensaft",
+      "name": "Traubensaft pressen",
+      "facility_id": "facility.juice_press",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.generic_fruit_juice",
+      "name": "Fruchtsaft herstellen",
+      "facility_id": "facility.juice_press",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.herbal_tea",
+      "name": "Kräutertee aufgießen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.mint_tea",
+      "name": "Minztee aufgießen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.flower_tea",
+      "name": "Blütentee aufgießen",
+      "facility_id": "facility.kitchen",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.deep_mushroom_tea",
+      "name": "Tiefenpilzaufguss zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.grain_tea",
+      "name": "Getreideaufguss zubereiten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.roasted_root_brew",
+      "name": "Wurzelkaffee zubereiten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.ale",
+      "name": "Einfaches Bier brauen",
+      "facility_id": "facility.brewery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.strong_ale",
+      "name": "Starkbier brauen",
+      "facility_id": "facility.brewery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.honey_mead",
+      "name": "Honigmet vergären",
+      "facility_id": "facility.fermentation_cellar",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.fruit_wine",
+      "name": "Fruchtwein vergären",
+      "facility_id": "facility.fermentation_cellar",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.grape_wine",
+      "name": "Traubenwein vergären",
+      "facility_id": "facility.fermentation_cellar",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.herbal_liqueur",
+      "name": "Kräuterlikör ansetzen",
+      "facility_id": "facility.fermentation_cellar",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.lifebloom_infusion",
+      "name": "Lebensblütenaufguss zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.drinks.ether_infusion",
+      "name": "Ätheraufguss zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.fermentation.yeast_culture",
+      "name": "Backhefe vermehren",
+      "facility_id": "facility.fermentation_cellar",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.fermentation.sourdough",
+      "name": "Sauerteig ansetzen",
+      "facility_id": "facility.fermentation_cellar",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.fermentation.vinegar",
+      "name": "Essig herstellen",
+      "facility_id": "facility.fermentation_cellar",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.meals.simple_soup",
+      "name": "Einfache Gemüsesuppe",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.root_vegetable_stew",
+      "name": "Wurzelgemüseeintopf",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.mushroom_soup",
+      "name": "Pilzsuppe kochen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.deep_mushroom_soup",
+      "name": "Tiefenpilzsuppe kochen",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.meat_stew",
+      "name": "Fleischeintopf kochen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.hearty_stew",
+      "name": "Deftigen Eintopf kochen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.roasted_meat",
+      "name": "Fleisch braten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.roasted_game",
+      "name": "Wildbraten zubereiten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.roasted_poultry",
+      "name": "Geflügel braten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.roasted_fish",
+      "name": "Fisch braten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.fish_stew",
+      "name": "Fischeintopf kochen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.fried_eggs",
+      "name": "Spiegeleier braten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.vegetable_omelette",
+      "name": "Gemüseomelett zubereiten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.meat_pie",
+      "name": "Fleischpastete backen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.vegetable_pie",
+      "name": "Gemüsepastete backen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.fish_pie",
+      "name": "Fischpastete backen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.baked_potatoes",
+      "name": "Ofenkartoffeln zubereiten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.stuffed_mushrooms",
+      "name": "Gefüllte Pilze zubereiten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.cheese_platter",
+      "name": "Käseplatte anrichten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.berry_porridge",
+      "name": "Beerenbrei kochen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.honey_porridge",
+      "name": "Honigbrei kochen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.berry_tart",
+      "name": "Beerenkuchen backen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.honey_cake",
+      "name": "Honigkuchen backen",
+      "facility_id": "facility.bakery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.fruit_salad",
+      "name": "Obstsalat anrichten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.deep_berry_dessert",
+      "name": "Tiefenbeerenspeise zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.trail_ration",
+      "name": "Reiseration zusammenstellen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.adventurer_ration",
+      "name": "Abenteurerration zusammenstellen",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.meals.feast_platter",
+      "name": "Festmahlplatte anrichten",
+      "facility_id": "facility.kitchen",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.food.special.lifebloom_salad",
+      "name": "Lebensblütensalat zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.special.ether_stew",
+      "name": "Äthereintopf zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.special.heart_broth",
+      "name": "Herzbrühe zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.special.underworld_feast",
+      "name": "Unterweltfestmahl zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "review"
+    },
+    {
+      "recipe_id": "recipe.food.special.royal_feast",
+      "name": "Königliches Festmahl zubereiten",
+      "facility_id": "facility.specialized_kitchen",
+      "status": "concept"
+    }
+  ]
+}

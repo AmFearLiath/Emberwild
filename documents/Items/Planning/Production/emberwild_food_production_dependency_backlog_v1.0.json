@@ -1,0 +1,89 @@
+{
+  "document": {
+    "id": "emberwild.food_production_dependency_backlog",
+    "title": "Offene Abhängigkeiten Lebensmittelproduktion",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "source_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Textile-Leather.zip",
+  "items": [
+    {
+      "id": "FOOD-001",
+      "topic": "Malz und Mälzung",
+      "status": "open",
+      "impact": "Bierproduktion",
+      "details": "Malz ist kein kanonisches Item. Mälzung bleibt vorerst Prozessschritt; bei Bedarf später eigenes Zwischenprodukt definieren."
+    },
+    {
+      "id": "FOOD-002",
+      "topic": "Milchgerinnung und Starterkulturen",
+      "status": "open",
+      "impact": "Frischkäse, Joghurt, Hartkäse",
+      "details": "Gerinnungsmittel und Milchkulturen sind nicht als Items definiert. Frischkäse und Joghurt bleiben Review; Kulturquelle und Wiederverwendung festlegen."
+    },
+    {
+      "id": "FOOD-003",
+      "topic": "Essigmutter",
+      "status": "open",
+      "impact": "Essig",
+      "details": "Essigsäurekultur fehlt als Item oder Prozessvoraussetzung."
+    },
+    {
+      "id": "FOOD-004",
+      "topic": "Erstbeschaffung Backhefe",
+      "status": "open",
+      "impact": "Hefeproduktion und Sauerteig",
+      "details": "Hefevermehrung benötigt eine vorhandene Startkultur. Erstquelle über Handel, Wildgärung oder Starteritem festlegen."
+    },
+    {
+      "id": "FOOD-005",
+      "topic": "Unterweltgetreide und Unterwelt-Hefekultur",
+      "status": "open",
+      "impact": "Tiefenbier",
+      "details": "Die im Getränkekatalog genannten Zutaten besitzen noch keine eigenständigen kanonischen Items. Für Tiefenbier und Leuchtpilztrunk wird deshalb kein ausführbares Rezept angelegt."
+    },
+    {
+      "id": "FOOD-006",
+      "topic": "Essbarer Leuchtpilz",
+      "status": "open",
+      "impact": "Leuchtpilztrunk",
+      "details": "C5 nennt einen essbaren Leuchtpilz, C1 definiert jedoch nur Tiefenspeisepilz. Beide dürfen nicht gleichgesetzt werden."
+    },
+    {
+      "id": "FOOD-007",
+      "topic": "Essbarkeit besonderer Pflanzen",
+      "status": "open",
+      "impact": "Blütentee und Lebensblütensalat",
+      "details": "Essbarkeit von Sonnenblüte, Mondblume und Lebensblüte loreseitig bestätigen."
+    },
+    {
+      "id": "FOOD-008",
+      "topic": "Spezielle Unterweltzutaten",
+      "status": "open",
+      "impact": "Unterweltfestmahl und besondere Speisen",
+      "details": "Konkrete essbare Unterweltkräuter, Pilze, Früchte und Tierquellen definieren."
+    },
+    {
+      "id": "FOOD-009",
+      "topic": "Alkoholische Basis für Kräuterlikör",
+      "status": "open",
+      "impact": "Kräuterlikör",
+      "details": "Aktuell wird Wein als vorläufige Basis verwendet. Destillationskette und neutrale Alkoholbasis sind nicht definiert."
+    },
+    {
+      "id": "FOOD-010",
+      "topic": "Wasserquellen und Aufbereitung",
+      "status": "open",
+      "impact": "Sauberes Wasser, Quellwasser, Mineralwasser",
+      "details": "Direkte Quellen, Filterung, Abkochen und Trinkwasserqualität später als Welt-/Versorgungsmechanik definieren."
+    },
+    {
+      "id": "FOOD-011",
+      "topic": "Honigwabe als Erntegegenstand",
+      "status": "open",
+      "impact": "Honigwabe C3",
+      "details": "Es fehlt ein eigenständiger Bienenwaben-Rohstoff bzw. eine präzise Erntemechanik. Kein künstliches Verarbeitungsrezept angelegt."
+    }
+  ]
+}

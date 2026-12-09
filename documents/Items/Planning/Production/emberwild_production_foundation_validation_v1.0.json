@@ -1,0 +1,32 @@
+{
+  "document": {
+    "id": "emberwild.production_foundation_validation",
+    "version": "1.0.0",
+    "status": "validated_structure"
+  },
+  "source_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024.zip",
+  "registry_version": "1.4.0",
+  "checks": {
+    "active_catalogs": 34,
+    "canonical_registry_items": 1000,
+    "loaded_active_item_definitions": 1000,
+    "all_registry_items_have_one_loaded_definition": true,
+    "unique_item_ids": true,
+    "recipe_schema_json_valid": true,
+    "facility_schema_json_valid": true,
+    "source_statements_analyzed": 2309,
+    "use_statements_analyzed": 2959,
+    "exact_source_item_references": 936,
+    "exact_use_item_references": 95,
+    "unresolved_source_statements": 1373,
+    "unresolved_use_statements": 2864,
+    "existing_item_catalogs_modified": false,
+    "existing_item_registry_modified": false
+  },
+  "limitations": [
+    "Die Backlog-Auflösung ist bewusst exakt und konservativ.",
+    "Freitextquellen sind keine bestätigten Rezepte.",
+    "Keine Mengen, Ausbeuten, Dauer, Verluste oder Gebäudezuordnungen wurden erfunden.",
+    "Die Produktionsstättenliste ist ein Konzept, kein aktiver Gebäudekatalog."
+  ]
+}

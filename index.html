@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de" data-theme="veil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaelith – The Fractured Veil · Offizielles Webportal</title>
+<meta name="description" content="Offizielles Portal für Vaelith – The Fractured Veil. Entdecke die Chronik zweier Welten, das weltumspannende Geflecht, das Wissensarchiv (The Archives) und das eingebettete 3D-Bauplan-Studio (The Architect).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230D0C0B'/%3E%3Cpath d='M8 1l5 7-5 7-5-7z' fill='%23D4B879' stroke='%232ed3c6' stroke-width='0.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/ui/styles/emberwildUI.css?v=230">
+<link rel="stylesheet" href="src/ui/styles/workshop.css?v=230">
+<link rel="stylesheet" href="src/portal/vaelithPortal.css?v=230">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="portal-root"></div>
+<script type="module">
+  import { vaelithPortal } from './src/portal/vaelithPortal.js?v=230';
+  document.addEventListener('DOMContentLoaded', () => {
+    vaelithPortal.init();
+  });
+</script>
+</body>
+</html>

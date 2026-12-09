@@ -1,0 +1,38 @@
+{
+  "catalog_id": "A8",
+  "from_version": "0.2",
+  "to_version": "0.3",
+  "issue_ids": [
+    "MAT-019",
+    "MAT-020",
+    "MAT-022",
+    "MAT-023"
+  ],
+  "changes": [
+    {
+      "type": "clarify_material_identity",
+      "ids": [
+        "res.misc.plant_oil",
+        "res.misc.mineral_oil",
+        "res.misc.earth_wax"
+      ],
+      "reason": "Pflanzenöl, Rohöl und Erdwachs als natürliche Rohstoffe abgegrenzt."
+    },
+    {
+      "type": "clarify_lore_resources",
+      "ids": [
+        "res.misc.lifefluid",
+        "res.misc.primordial_essence"
+      ],
+      "reason": "Lebensfluid und Uressenz erhalten eigenständige Beschreibungen."
+    },
+    {
+      "type": "clarify_natural_deposits",
+      "ids": [
+        "res.misc.natural_bitumen",
+        "res.misc.natural_tar"
+      ],
+      "reason": "Geologisches Naturbitumen und organische natürliche Teerablagerung werden unterschieden."
+    }
+  ]
+}

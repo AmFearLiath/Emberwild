@@ -1,0 +1,137 @@
+{
+  "document": "Emberwild E3 – Stein- und Bauwerkzeuge: Migrationsnotizen",
+  "version": "0.2",
+  "status": "applied",
+  "source_file": "Items/Tools/emberwild_items_tools_masonry_v0.1.json",
+  "target_file": "Items/Tools/emberwild_items_tools_masonry_v0.2.json",
+  "changes": [
+    {
+      "type": "version_increment",
+      "scope": "catalog",
+      "from": "0.1",
+      "to": "0.2",
+      "reason": "Überarbeitung und Präzisierung des bestehenden E3-Katalogs."
+    },
+    {
+      "type": "rename",
+      "item_id": "tool.masonry.stone_cutter",
+      "from": "Steinschlägel",
+      "to": "Steinmetzschlägel",
+      "reason": "Eindeutigere fachliche Bezeichnung; Abgrenzung zum Fäustel und zur allgemeinen Steinbearbeitung."
+    },
+    {
+      "type": "rename",
+      "item_id": "tool.masonry.deepstone_hammer",
+      "from": "Tiefensteinhämmer",
+      "to": "Tiefensteinhammer",
+      "reason": "Singularform passend zur einzelnen Itemdefinition und zur singularischen ID."
+    },
+    {
+      "type": "source_name_normalization",
+      "mapping": {
+        "Metallstangen": "Metallstange",
+        "Eisenblech": "Metallblech",
+        "Eisenstange": "Metallstange",
+        "Gerade Holzbalken": "Holzbalken",
+        "Dunkelstahl": "Dunkelstahlbarren"
+      },
+      "reason": "Bezeichnungen auf vorhandene kanonische Itemnamen vereinheitlicht, ohne die source/use-Felder in maschinenlesbare Referenzen umzuwandeln."
+    },
+    {
+      "type": "source_composition_refinement",
+      "item_id": "tool.masonry.stonemason_set",
+      "from": [
+        "Stahlmeißel",
+        "Fäustel",
+        "Steinfeile",
+        "Messwerkzeuge"
+      ],
+      "to": [
+        "Stahlmeißel",
+        "Fäustel",
+        "Steinfeile",
+        "Wasserwaage",
+        "Senklot",
+        "Messlatte",
+        "Richtscheit"
+      ],
+      "reason": "Unbestimmte Sammelbezeichnung durch bereits vorhandene konkrete E3-Werkzeuge ersetzt."
+    },
+    {
+      "type": "retain",
+      "scope": "all_item_ids",
+      "reason": "Alle 27 bestehenden Item-IDs bleiben unverändert; keine Items wurden gelöscht oder neu angelegt."
+    }
+  ],
+  "item_count_before": 27,
+  "item_count_after": 27,
+  "id_changes": [],
+  "deleted_items": [],
+  "new_items": [],
+  "open_dependencies": [
+    {
+      "name": "Holzgriff",
+      "affected_items": [
+        "tool.masonry.stone_cutter",
+        "tool.masonry.stone_file",
+        "tool.masonry.stone_polisher",
+        "tool.masonry.masons_trowel",
+        "tool.masonry.pointing_trowel",
+        "tool.masonry.brick_cutting_tool",
+        "tool.masonry.masons_hammer",
+        "tool.masonry.mortar_mixer",
+        "tool.masonry.tile_cutter"
+      ],
+      "reason": "Kein eigenständiges kanonisches Griff-Item im aktiven Bestand."
+    },
+    {
+      "name": "Metallgriff",
+      "affected_items": [
+        "tool.masonry.stone_file"
+      ],
+      "reason": "Kein eigenständiges kanonisches Griff-Item im aktiven Bestand."
+    },
+    {
+      "name": "Harter Schleifstein",
+      "affected_items": [
+        "tool.masonry.stone_file"
+      ],
+      "reason": "Nicht eindeutig identisch mit dem vorhandenen D5-Schleifstein; keine automatische Zusammenlegung."
+    },
+    {
+      "name": "Poliermaterial",
+      "affected_items": [
+        "tool.masonry.stone_polisher"
+      ],
+      "reason": "Kein eigenständiges kanonisches Poliermaterial im aktiven Bestand."
+    },
+    {
+      "name": "Stahlkante",
+      "affected_items": [
+        "tool.masonry.brick_cutting_tool"
+      ],
+      "reason": "Spezifische Schneidkante noch nicht als kanonisches Item definiert."
+    },
+    {
+      "name": "Glas",
+      "affected_items": [
+        "tool.masonry.level"
+      ],
+      "reason": "Es existieren Glasbehälter und magische Glasmaterialien, aber kein allgemeines kanonisches Glas als Grundmaterial."
+    },
+    {
+      "name": "Metallgewicht",
+      "affected_items": [
+        "tool.masonry.plumb_bob"
+      ],
+      "reason": "Kein eigenständiges kanonisches Gewicht im aktiven Bestand."
+    },
+    {
+      "name": "Dunkelstahlbarren",
+      "affected_items": [
+        "tool.masonry.underworld_masonry_set"
+      ],
+      "reason": "Kanonisches Material vorhanden; die genaue Stücklistenmenge bleibt offen und gehört in die spätere Rezeptdefinition."
+    }
+  ]
+}

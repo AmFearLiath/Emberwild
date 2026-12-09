@@ -1,0 +1,779 @@
+{
+  "catalog": {
+    "id": "emberwild.items.resources.stone",
+    "version": "0.2",
+    "status": "draft",
+    "category": "resources",
+    "subcategory": "stone_and_rock",
+    "title": "Steine und Gesteine",
+    "worlds": [
+      "upper_world",
+      "underworld"
+    ]
+  },
+  "items": [
+    {
+      "id": "res.stone.aether",
+      "name": "Äthergestein",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "exceptional",
+      "description": "Seltenes Gestein aus ätherisch geprägten Höhlen. Seine ungewöhnliche Struktur reagiert auf ätherische Verfahren; es ist von geflechtgebundenem Resonanzstein zu unterscheiden.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "aether_caverns"
+      ],
+      "uses": [
+        "arcane_crafting",
+        "artifact_materials",
+        "aether_processing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.basalt",
+      "name": "Basalt",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Dunkles vulkanisches Gestein mit hoher Festigkeit. Geeignet für Fundamente, Straßen und massive Bauteile.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "volcanic_regions",
+        "underground_lava_fields"
+      ],
+      "uses": [
+        "construction",
+        "road_building",
+        "masonry"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.borax_mineral",
+      "name": "Boraxmineral",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "standard",
+      "description": "Borathaltiges Mineral aus seltenen Verdunstungs- und Salzlagerstätten. Nach Aufbereitung als Hilfsstoff für bestimmte Glasuren, Glas- und Metallarbeiten geeignet.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "borate_deposits",
+        "evaporite_deposits"
+      ],
+      "uses": [
+        "ceramic_glazes",
+        "glass_processing",
+        "metalworking_flux"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.chasm",
+      "name": "Schlundstein",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "high",
+      "description": "Schweres und außergewöhnlich dichtes Gestein aus tiefen Erdspalten und Schluchten.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "deep_chasms"
+      ],
+      "uses": [
+        "fortification",
+        "massive_construction"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.claystone",
+      "name": "Lehmstein",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "simple",
+      "description": "Natürlich verfestigtes, lehmreiches Sedimentgestein. Es wird als einfacher Baustein oder als Ausgangsmaterial für grobe Ziegel genutzt; formbarer Ton bleibt ein separates Erdmaterial in A7.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "clay_deposits"
+      ],
+      "uses": [
+        "rough_brick_production",
+        "construction",
+        "masonry"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.crystal_shard",
+      "name": "Kristallsplitter",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "high",
+      "description": "Abgebrochene Fragmente unterschiedlicher natürlicher Kristallformationen. Die Splitter besitzen für sich keine festgelegte magische Eigenschaft; ihre Eignung richtet sich nach der ursprünglichen Kristallart.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "crystal_caverns"
+      ],
+      "uses": [
+        "crafting_material",
+        "decoration",
+        "crystal_processing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.deep_granite",
+      "name": "Tiefengranit",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "high",
+      "description": "Besonders dichtes Granitgestein aus den tiefsten unterirdischen Gesteinsschichten.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "deep_quarries"
+      ],
+      "uses": [
+        "reinforced_construction",
+        "foundations"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.deep_slate",
+      "name": "Tiefenschiefer",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Dunkles Schichtgestein aus unterirdischen Formationen. Lässt sich in robuste Platten spalten.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "deep_quarries"
+      ],
+      "uses": [
+        "flooring",
+        "roofing",
+        "construction"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.feldspar",
+      "name": "Feldspat",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Häufiges gesteinsbildendes Mineral, das als Rohstoff für keramische Massen und Glasuren dient. Die genaue Zusammensetzung kann je nach Lagerstätte variieren.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "feldspar_deposits",
+        "igneous_rock_quarries"
+      ],
+      "uses": [
+        "ceramic_production",
+        "glazes",
+        "glass_processing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.flint",
+      "name": "Feuerstein",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "standard",
+      "description": "Hartes, sprödes Gestein, das scharfe Kanten bildet und Funken erzeugen kann.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "riverbeds",
+        "flint_deposits"
+      ],
+      "uses": [
+        "primitive_tools",
+        "fire_starting"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.flux_mineral",
+      "name": "Flussmittelmineral",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Mineralischer Rohstoff, der nach geeigneter Aufbereitung als Flussmittel bei der Metallverarbeitung eingesetzt werden kann. Die konkrete Rezeptur hängt vom jeweiligen Erz und Schmelzverfahren ab.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "flux_mineral_deposits",
+        "mountain_deposits"
+      ],
+      "uses": [
+        "ore_smelting",
+        "metal_processing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.forest_jade",
+      "name": "Waldjade",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "high",
+      "description": "Grünlich schimmerndes Gestein aus bestimmten Waldgebirgen. Geschätzt für Schmuck und kunsthandwerkliche Arbeiten.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "forest_mountains"
+      ],
+      "uses": [
+        "jewelry",
+        "decoration",
+        "crafting"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.glowstone",
+      "name": "Glimmstein",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Mineral, das gespeicherte Wärme oder ein schwaches Licht abgeben kann.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "thermal_caverns"
+      ],
+      "uses": [
+        "lighting",
+        "heating",
+        "crafting"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.granite",
+      "name": "Granit",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Hartes und widerstandsfähiges Tiefengestein. Geeignet für massive Bauwerke und tragende Konstruktionen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "mountain_quarry"
+      ],
+      "uses": [
+        "construction",
+        "masonry",
+        "foundations"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.heart",
+      "name": "Herzstein",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "exceptional",
+      "description": "Seltenes Gestein aus der Nähe uralter Knoten des Geflechts. Seine natürliche Struktur kann Energie aufnehmen und über längere Zeit halten; es ist kein gewöhnlicher Resonanzstein.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "ancient_nodes"
+      ],
+      "uses": [
+        "artifact_crafting",
+        "arcane_construction",
+        "heart_material_processing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.limestone",
+      "name": "Kalkstein",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "standard",
+      "description": "Kalkhaltiges Sedimentgestein. Wird als Baustein verwendet und kann in einem Verarbeitungsschritt zu Branntkalk beziehungsweise weiter zu Baukalk verarbeitet werden.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "limestone_quarry"
+      ],
+      "uses": [
+        "construction",
+        "masonry",
+        "lime_production"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.marble",
+      "name": "Marmor",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "high",
+      "description": "Metamorphes Gestein mit feiner Struktur. Geschätzt für hochwertige Bauwerke und kunstvolle Verzierungen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "marble_quarry"
+      ],
+      "uses": [
+        "luxury_construction",
+        "sculpting",
+        "decoration"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.moon_marble",
+      "name": "Mondmarmor",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "high",
+      "description": "Heller Marmor mit silbrig schimmernden Mineraladern. Besonders begehrt für repräsentative Bauwerke.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "moonstone_quarry"
+      ],
+      "uses": [
+        "luxury_construction",
+        "sculpting",
+        "decoration"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.night_crystal",
+      "name": "Nachtkristall",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "high",
+      "description": "Eigenständiges dunkles Kristallmineral aus tiefen Höhlen. Es zeigt eine schwache, charakteristische Resonanz und ist nicht mit beliebigen Kristallbruchstücken gleichzusetzen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "dark_crystal_caverns"
+      ],
+      "uses": [
+        "arcane_crafting",
+        "resonance_research",
+        "decoration"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.obsidian",
+      "name": "Obsidian",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "high",
+      "description": "Natürlich entstandenes vulkanisches Glas, das bei rascher Abkühlung kieselsäurereicher Schmelze entsteht. Es besitzt scharfkantige Bruchflächen und ist kein gewöhnliches industriell hergestelltes Glas.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "volcanic_caverns"
+      ],
+      "uses": [
+        "cutting_tools",
+        "decoration",
+        "crafting"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.primordial",
+      "name": "Urstein",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R6",
+      "quality": "exceptional",
+      "description": "Legendäres Relikt aus der frühesten Entstehungszeit des Geflechts. Seine Herkunft und Eigenschaften sind weitgehend unbekannt.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "primordial_sites"
+      ],
+      "uses": [
+        "unique_artifacts",
+        "major_quests"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.pumice",
+      "name": "Bimsstein",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "simple",
+      "description": "Sehr poröses, leichtes vulkanisches Gestein, das durch das Entweichen von Gasen aus erstarrender Lava entsteht. Geeignet als leichter Zuschlagstoff und als Schleif- beziehungsweise Poliermaterial.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "volcanic_regions",
+        "volcanic_caverns"
+      ],
+      "uses": [
+        "lightweight_masonry",
+        "abrasive_processing",
+        "polishing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.quartz_sand",
+      "name": "Quarzsand",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Natürlich vorkommender, quarzreicher Sand mit hohem Siliziumdioxidanteil. Dient als wichtiger Rohstoff für die Herstellung von Glas; gewöhnlicher Bausand ist davon getrennt.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "quartz_deposits"
+      ],
+      "uses": [
+        "glass_production",
+        "ceramic_glazes"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.resonance",
+      "name": "Resonanzstein",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "exceptional",
+      "description": "Natürliches Gestein, dessen innere Struktur auf das Geflecht reagiert. Es ist ein geologischer Resonanzrohstoff und nicht bereits ein veredeltes Resonanzmaterial.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "resonance_sites"
+      ],
+      "uses": [
+        "arcane_construction",
+        "magical_devices",
+        "resonance_processing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.river_pebble",
+      "name": "Flusskiesel",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "simple",
+      "description": "Durch Wasser rund geschliffene kleine Steine aus Flussbetten.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "riverbeds"
+      ],
+      "uses": [
+        "road_building",
+        "decoration",
+        "construction"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.rubble",
+      "name": "Bruchstein",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "simple",
+      "description": "Unregelmäßig gebrochene Gesteinsstücke aus Steinbrüchen und natürlichen Felsformationen.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "quarry",
+        "rock_formation"
+      ],
+      "uses": [
+        "foundations",
+        "construction",
+        "road_building"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.saltpeter",
+      "name": "Salpeter",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Mineralische Ablagerung, die für bestimmte alchemistische und handwerkliche Rezepturen benötigt wird.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "cave_deposits",
+        "mineral_earth"
+      ],
+      "uses": [
+        "alchemy",
+        "special_crafting"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.sandstone",
+      "name": "Sandstein",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "standard",
+      "description": "Gut bearbeitbares Gestein aus verdichteten Sandschichten. Verwendet für Mauerwerk und Fassaden.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "sandstone_quarry"
+      ],
+      "uses": [
+        "construction",
+        "masonry",
+        "decoration"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.shadow_basalt",
+      "name": "Schattenbasalt",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Dunkles, hitzebeständiges Vulkangestein aus unterirdischen Regionen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "underground_lava_fields"
+      ],
+      "uses": [
+        "construction",
+        "forges",
+        "road_building"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.slate",
+      "name": "Schiefer",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Spaltbares Gestein, das zu dünnen Platten verarbeitet werden kann.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "slate_quarry"
+      ],
+      "uses": [
+        "roofing",
+        "flooring",
+        "construction"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.soda_mineral",
+      "name": "Soda-Mineral",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "standard",
+      "description": "Natürliches, natriumreiches Mineral aus trockenen Salz- und Verdunstungslagerstätten. Kann nach Aufbereitung als Flussmittel bei der Glasherstellung dienen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "evaporite_deposits",
+        "soda_lakes"
+      ],
+      "uses": [
+        "glass_production",
+        "chemical_processing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.sulfur",
+      "name": "Schwefel",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Gelbliches Mineral aus vulkanisch und hydrothermal geprägten Regionen. Ausgangsstoff für spezielle alchemistische Verfahren.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "sulfur_deposits",
+        "volcanic_caverns"
+      ],
+      "uses": [
+        "alchemy",
+        "special_crafting"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.veinstone",
+      "name": "Adergestein",
+      "world": [
+        "underworld",
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "standard",
+      "description": "Gestein mit deutlich sichtbaren Mineraladern. Dient als Ausgangsmaterial für die Gewinnung verschiedener Mineralien.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "mineral_deposits"
+      ],
+      "uses": [
+        "mineral_processing"
+      ],
+      "tradable": true
+    },
+    {
+      "id": "res.stone.graphite",
+      "name": "Graphit",
+      "category": "resources",
+      "subcategory": "stone_and_mineral_resources",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Weiches, dunkelgraues bis schwarzes Mineral aus natürlichem Kohlenstoff. Es hinterlässt eine färbende Spur und eignet sich als Rohstoff für Schreibmaterialien, Schmiermittel und ausgewählte Handwerksprozesse.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Graphithaltige Gesteine",
+        "Metamorphe Lagerstätten",
+        "Mineralische Vorkommen"
+      ],
+      "uses": [
+        "Schreibmaterial nach Aufbereitung",
+        "Schmiermittel nach Aufbereitung",
+        "Handwerk"
+      ],
+      "tradable": true,
+      "notes": "Natürliches Mineral in A2. Aufbereitete Graphitstäbe, Schreibstifte oder technische Schmiermittel sind verarbeitete Produkte."
+    }
+  ]
+}

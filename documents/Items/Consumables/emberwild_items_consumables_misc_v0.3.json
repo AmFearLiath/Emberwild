@@ -1,0 +1,811 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.2",
+  "category_id": "D6",
+  "category": "consumables",
+  "subcategory": "miscellaneous",
+  "version": "0.2",
+  "status": "draft",
+  "items": [
+    {
+      "id": "consumable.misc.torch",
+      "name": "Fackel",
+      "category": "consumables",
+      "subcategory": "light_source",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine einfache, tragbare Lichtquelle aus einem Holzschaft und einem brennbaren Docht.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Stoffreste",
+        "Naturharz",
+        "Tierfett"
+      ],
+      "uses": [
+        "Beleuchtung",
+        "Orientierung",
+        "Entzünden brennbarer Materialien"
+      ],
+      "tradable": true,
+      "notes": [
+        "Brenndauer und Lichtreichweite später festlegen."
+      ]
+    },
+    {
+      "id": "consumable.misc.resin_torch",
+      "name": "Harzfackel",
+      "category": "consumables",
+      "subcategory": "light_source",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine Fackel mit harzgetränktem Brennmaterial für eine längere und zuverlässigere Beleuchtung.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Baumharz",
+        "Stoffreste"
+      ],
+      "uses": [
+        "Beleuchtung",
+        "Orientierung",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Brenndauer und Lichtreichweite später festlegen."
+      ]
+    },
+    {
+      "id": "consumable.misc.underworld_torch",
+      "name": "Tiefenfackel",
+      "category": "consumables",
+      "subcategory": "light_source",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine speziell für die lichtarmen Regionen der Unterwelt gefertigte Fackel mit widerstandsfähigem Brennmaterial.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Tiefenwurzelholz",
+        "Höhlenharz",
+        "Leuchtmoos"
+      ],
+      "uses": [
+        "Beleuchtung",
+        "Unterweltexpeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Mögliche Besonderheit: geringere Beeinträchtigung durch Feuchtigkeit oder unterirdische Luftströmungen."
+      ]
+    },
+    {
+      "id": "consumable.misc.lantern_fuel",
+      "name": "Lampenöl",
+      "category": "consumables",
+      "subcategory": "fuel",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein brennbares Öl zum Betrieb geeigneter Laternen und Öllampen.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Pflanzenöl",
+        "Tierfett"
+      ],
+      "uses": [
+        "Lampenbetrieb",
+        "Beleuchtung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Brennstoffverbrauch und Brenndauer werden durch die verwendete Lampe bestimmt."
+      ]
+    },
+    {
+      "id": "consumable.misc.resin_fuel",
+      "name": "Harzbrennstoff",
+      "category": "consumables",
+      "subcategory": "fuel",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein aufbereitetes Brennmaterial aus Naturharzen für geeignete Beleuchtungs- und Feuergeräte.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Baumharz",
+        "Naturkohle",
+        "Holzfasermasse"
+      ],
+      "uses": [
+        "Beleuchtung",
+        "Brennstoffversorgung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.misc.fire_starter",
+      "name": "Feuerstarter",
+      "category": "consumables",
+      "subcategory": "fire_starting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein kleines Bündel aus leicht entzündlichem Material zum Entfachen eines Feuers.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Reisig",
+        "Trockenmoos",
+        "Baumrinde",
+        "Naturharz"
+      ],
+      "uses": [
+        "Feuer entzünden",
+        "Lagerfeuer",
+        "Kochen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.misc.campfire_fuel_bundle",
+      "name": "Brennholzbündel",
+      "category": "consumables",
+      "subcategory": "fuel",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein Bündel aus vorbereitetem Brennholz für Lagerfeuer und einfache Feuerstellen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Holz",
+        "Äste",
+        "Reisig"
+      ],
+      "uses": [
+        "Lagerfeuer",
+        "Kochen",
+        "Wärme"
+      ],
+      "tradable": true,
+      "notes": [
+        "Holzarten und Brennwert können später unterschiedliche Eigenschaften erhalten."
+      ]
+    },
+    {
+      "id": "consumable.misc.trap_material",
+      "name": "Fallenmaterial",
+      "category": "consumables",
+      "subcategory": "trap_material",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine Sammlung grundlegender Materialien zur Errichtung einfacher Fallen und mechanischer Auslöser.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Seile",
+        "Metallnieten",
+        "Metallfedern"
+      ],
+      "uses": [
+        "Fallenbau",
+        "Jagd",
+        "Gebietssicherung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Fertige Fallen und wiederverwendbare Fallenmechanismen werden gegebenenfalls in einer eigenen Ausrüstungskategorie geführt."
+      ]
+    },
+    {
+      "id": "consumable.misc.bait",
+      "name": "Köder",
+      "category": "consumables",
+      "subcategory": "hunting_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein vorbereiteter Köder zum Anlocken geeigneter Tiere und Kreaturen.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Fleischreste",
+        "Fischreste",
+        "Pflanzenreste"
+      ],
+      "uses": [
+        "Jagd",
+        "Tierfang",
+        "Kreaturenbeobachtung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Köderwirkung ist abhängig von Tierart, Umgebung und Geruchsempfindlichkeit.",
+        "Ein Köder wird bei einem Einsatz ausgelegt und dabei verbraucht. Mehrfachverwendung desselben Köders ist nicht vorgesehen."
+      ]
+    },
+    {
+      "id": "consumable.misc.special_bait",
+      "name": "Spezialköder",
+      "category": "consumables",
+      "subcategory": "hunting_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein speziell abgestimmter Köder, der bestimmte Tierarten oder Kreaturen anlocken kann.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Tierische Duftdrüsen",
+        "Fleisch",
+        "Pflanzenextrakte"
+      ],
+      "uses": [
+        "Gezielte Jagd",
+        "Tierfang",
+        "Kreaturenbeobachtung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Für konkrete Kreaturenarten können eigene Ködervarianten entstehen.",
+        "Ein Köder wird bei einem Einsatz ausgelegt und dabei verbraucht. Mehrfachverwendung desselben Köders ist nicht vorgesehen."
+      ]
+    },
+    {
+      "id": "consumable.misc.tracking_powder",
+      "name": "Spurenpulver",
+      "category": "consumables",
+      "subcategory": "tracking_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein feines Pulver, das auf geeigneten Oberflächen aufgetragen wird, um Bewegungen und Spuren besser sichtbar zu machen.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Kreidepulver",
+        "Mineralstaub",
+        "Pflanzenpigmente"
+      ],
+      "uses": [
+        "Spurensuche",
+        "Untersuchung",
+        "Orientierung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Konkrete Sichtbarkeit und Umwelteinflüsse müssen noch definiert werden."
+      ]
+    },
+    {
+      "id": "consumable.misc.trail_marker",
+      "name": "Wegmarkierung",
+      "category": "consumables",
+      "subcategory": "navigation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine einfache Markierung zur Kennzeichnung von Wegen, Abzweigungen und erkundeten Gebieten.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Stoffreste",
+        "Holzstücke",
+        "Naturpigment"
+      ],
+      "uses": [
+        "Navigation",
+        "Gebietsmarkierung",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als temporäre oder dauerhafte Weltmarkierung umgesetzt werden."
+      ]
+    },
+    {
+      "id": "consumable.misc.signal_flare",
+      "name": "Signallicht",
+      "category": "consumables",
+      "subcategory": "signal_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein tragbares Signallicht, das für kurze Zeit ein weithin sichtbares Leuchtsignal erzeugt.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Metallhülse",
+        "Brennmaterial",
+        "Leuchtpigment"
+      ],
+      "uses": [
+        "Notsignal",
+        "Gruppenkoordination",
+        "Orientierung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Sichtweite, Brenndauer und Signalwirkung später definieren."
+      ]
+    },
+    {
+      "id": "consumable.misc.smoke_signal",
+      "name": "Rauchsignal",
+      "category": "consumables",
+      "subcategory": "signal_equipment",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Gegenstand zur Erzeugung einer deutlich sichtbaren Rauchentwicklung als Orientierungshilfe oder Notsignal.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Brennmaterial",
+        "Naturpigment",
+        "Bindemittel"
+      ],
+      "uses": [
+        "Notsignal",
+        "Orientierung",
+        "Gruppenkoordination"
+      ],
+      "tradable": true,
+      "notes": [
+        "Von Rauchbomben aus D4 unterscheiden: Signalgebung statt taktischer Einsatz."
+      ]
+    },
+    {
+      "id": "consumable.misc.camping_supply",
+      "name": "Lagerbedarf",
+      "category": "consumables",
+      "subcategory": "camping_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein Bündel einfacher Verbrauchsmaterialien für die Einrichtung eines provisorischen Lagers.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Stoffreste",
+        "Holzleisten",
+        "Seile",
+        "Brennholz"
+      ],
+      "uses": [
+        "Lageraufbau",
+        "Expeditionen",
+        "Übernachtung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Zelte, Schlafsäcke und dauerhafte Lagerausrüstung gehören gegebenenfalls in die Ausrüstungskategorie."
+      ]
+    },
+    {
+      "id": "consumable.misc.water_filter",
+      "name": "Filtereinsatz",
+      "category": "consumables",
+      "subcategory": "water_purification",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein austauschbares Filtermedium zur Reinigung von Wasser in einem geeigneten Wasserfiltergerät. Der Filtereinsatz wird durch die Nutzung und aufgenommene Verunreinigungen erschöpft und anschließend ersetzt.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Holzkohle",
+        "Sand",
+        "Stoff",
+        "Keramik"
+      ],
+      "uses": [
+        "Wasseraufbereitung",
+        "Austausch verbrauchter Filtermedien",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Verbrauchbares Filtermedium in D6. Filtergehäuse und wiederverwendbares Gerät werden separat in E8 geführt. Kapazität und Wirksamkeit gegen einzelne Verunreinigungen sind später festzulegen."
+      ]
+    },
+    {
+      "id": "consumable.misc.water_purification_material",
+      "name": "Wasserreinigungsmittel",
+      "category": "consumables",
+      "subcategory": "survival_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein Verbrauchsmittel zur Aufbereitung von Wasser, dessen Qualität durch natürliche oder magische Einflüsse beeinträchtigt wurde.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Mineralsalze",
+        "Pflanzenextrakte",
+        "Reinigungsmaterialien"
+      ],
+      "uses": [
+        "Wasseraufbereitung",
+        "Überlebensbedarf"
+      ],
+      "tradable": true,
+      "notes": [
+        "Nicht mit medizinischen Reinigungstränken aus D1 oder D3 gleichsetzen."
+      ]
+    },
+    {
+      "id": "consumable.misc.insect_repellent",
+      "name": "Insektenschutzmittel",
+      "category": "consumables",
+      "subcategory": "survival_equipment",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein pflanzliches Schutzmittel gegen lästige und stechende Insekten.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Waldminze",
+        "Wilder Knoblauch",
+        "Pflanzenöl"
+      ],
+      "uses": [
+        "Schutz vor Insekten",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wirkdauer und Wirksamkeit gegen unterschiedliche Kreaturen später festlegen."
+      ]
+    },
+    {
+      "id": "consumable.misc.underworld_repellent",
+      "name": "Tiefenschutzmittel",
+      "category": "consumables",
+      "subcategory": "survival_equipment",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein spezielles Schutzmittel gegen bestimmte unterirdische Kleinstlebewesen und unerwünschte Organismen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Schattenfarn",
+        "Tiefenpilz",
+        "Tierische Duftdrüsen"
+      ],
+      "uses": [
+        "Unterweltexpeditionen",
+        "Schutz vor Kleinstlebewesen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Keine universelle Schutzwirkung gegen Unterweltkreaturen."
+      ]
+    },
+    {
+      "id": "consumable.misc.wax_seal",
+      "name": "Siegelwachs",
+      "category": "consumables",
+      "subcategory": "utility",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Aufbereitetes und gegebenenfalls gefärbtes Wachs zum einmaligen Versiegeln von Dokumenten, Behältern und einfachen Verschlüssen. Das Siegelwachs wird beim Aufbringen der Siegelmarke verbraucht.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Bienenwachs",
+        "Erdwachs",
+        "Naturpigment"
+      ],
+      "uses": [
+        "Versiegelung",
+        "Dokumentensicherung",
+        "Handwerk"
+      ],
+      "tradable": true,
+      "notes": [
+        "Verbrauchsprodukt aus Bienenwachs und/oder Erdwachs mit Naturpigment. Die Rohwachse bleiben in A6 beziehungsweise A8; das fertige Siegelwachs gehört nach D6 und wird pro Versiegelung verbraucht."
+      ]
+    },
+    {
+      "id": "consumable.misc.blank_scroll",
+      "name": "Leere Schriftrolle",
+      "category": "consumables",
+      "subcategory": "utility",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein vorbereitetes Schriftstück zur Aufnahme von Nachrichten, Aufzeichnungen oder einfachen magischen Zeichen.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Papier",
+        "Pergament",
+        "Tinte"
+      ],
+      "uses": [
+        "Schriftliche Aufzeichnungen",
+        "Nachrichten",
+        "Magische Inschriften"
+      ],
+      "tradable": true,
+      "notes": [
+        "Magische Schriftrollen mit konkreten Effekten werden später als eigene Gegenstände geführt."
+      ]
+    },
+    {
+      "id": "consumable.misc.map_marker",
+      "name": "Kartenmarkierung",
+      "category": "consumables",
+      "subcategory": "navigation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine vorbereitete Markierung zum Kennzeichnen besonderer Orte und erkundeter Gebiete auf Karten.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Papier",
+        "Naturpigment",
+        "Wachs"
+      ],
+      "uses": [
+        "Kartografie",
+        "Navigation",
+        "Erkundung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Ob Kartenmarkierungen physische Gegenstände oder rein digitale Spielfunktionen sind, bleibt offen."
+      ]
+    },
+    {
+      "id": "consumable.misc.packaging_material",
+      "name": "Verpackungsmaterial",
+      "category": "consumables",
+      "subcategory": "utility",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein Bündel einfacher Materialien zum Verpacken und Schützen transportierter Waren.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Stoffreste",
+        "Papier",
+        "Holzspäne",
+        "Stroh"
+      ],
+      "uses": [
+        "Warenverpackung",
+        "Transport",
+        "Lagerung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.misc.scent_masking_powder",
+      "name": "Geruchsneutralisierendes Pulver",
+      "category": "consumables",
+      "subcategory": "stealth_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein spezielles Pulver, das menschliche und tierische Geruchsspuren vorübergehend abschwächen kann.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Mineralerde",
+        "Schattenfarn",
+        "Pflanzenextrakte"
+      ],
+      "uses": [
+        "Spurenverdeckung",
+        "Jagd",
+        "Schleichbewegung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wirkung hängt von den Wahrnehmungsfähigkeiten der jeweiligen Kreatur ab."
+      ]
+    },
+    {
+      "id": "consumable.misc.resonance_marker",
+      "name": "Resonanzmarkierung",
+      "category": "consumables",
+      "subcategory": "magical_utility",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein kleines magisch präpariertes Zeichen, das eine schwache Resonanz hinterlässt und zur Kennzeichnung besonderer Orte dienen kann.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Resonanzstaub",
+        "Naturpigment",
+        "Bindemittel"
+      ],
+      "uses": [
+        "Magische Ortsmarkierung",
+        "Erkundung",
+        "Orientierung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Reichweite, Dauer und Erkennbarkeit durch magisch begabte Wesen später definieren."
+      ]
+    },
+    {
+      "id": "consumable.misc.ether_light_marker",
+      "name": "Ätherisches Lichtzeichen",
+      "category": "consumables",
+      "subcategory": "magical_utility",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Ein magisch präpariertes Lichtzeichen, das für begrenzte Zeit ein deutlich sichtbares ätherisches Leuchten erzeugt.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Ätherkristall",
+        "Ätherischer Bindestoff",
+        "Leuchtpigment"
+      ],
+      "uses": [
+        "Magische Signale",
+        "Orientierung",
+        "Markierung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Von Ätherleuchtkörpern aus D4 unterscheiden: keine taktische Anwendung als Munition."
+      ]
+    },
+    {
+      "id": "consumable.misc.tinder",
+      "name": "Zunder",
+      "category": "consumables",
+      "subcategory": "fire_starting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Trockenes, leicht entzündliches Material, das Funken aufnimmt und zum Entfachen eines Feuers verwendet wird.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Trockene Pflanzenfasern",
+        "Holzspäne",
+        "Trockene Rinde"
+      ],
+      "uses": [
+        "Feuer entzünden",
+        "Feuersteinset verwenden",
+        "Lagerfeuer vorbereiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wird bei einem erfolgreichen Entzündungsvorgang verbraucht. Das Feuersteinset selbst bleibt erhalten."
+      ]
+    }
+  ]
+}

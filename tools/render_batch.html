@@ -1,0 +1,215 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Thumbnail Generator</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../vendor/three/build/three.module.js",
+      "three/addons/": "../vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body style="background:#111;color:#eee;font-family:sans-serif;padding:20px;">
+  <h2>Emberwild Thumbnail Batch Generator</h2>
+  <div id="status">Initializing...</div>
+  <canvas id="c" width="160" height="160" style="border:1px solid #444;background:#000;margin:10px 0;"></canvas>
+  <div id="progress" style="width:300px;height:12px;background:#333;"><div id="bar" style="width:0;height:100%;background:#e6be65;"></div></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { PART_REGISTRY } from '../src/worldsys/buildingBlueprints.js';
+
+    const statusEl = document.getElementById('status');
+    const barEl = document.getElementById('bar');
+    const canvas = document.getElementById('c');
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      preserveDrawingBuffer: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setSize(160, 160, false);
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+    const amb = new THREE.AmbientLight(0xfff6ea, 2.4);
+    const dir1 = new THREE.DirectionalLight(0xffe2b8, 2.8);
+    dir1.position.set(3, 5, 4);
+    const dir2 = new THREE.DirectionalLight(0x7ea8cc, 1.4);
+    dir2.position.set(-3, 2, -3);
+    scene.add(amb, dir1, dir2);
+
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
+    const loader = new GLTFLoader();
+
+    async function loadGltf(url) {
+      return new Promise((resolve) => {
+        loader.load(url, (gltf) => resolve(gltf), undefined, (err) => {
+          console.warn('Failed to load', url, err);
+          resolve(null);
+        });
+      });
+    }
+
+    async function ensureTextures(node) {
+      const promises = [];
+      node.traverse((obj) => {
+        if (obj.isMesh && obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of mats) {
+            for (const k of ['map', 'normalMap', 'roughnessMap']) {
+              const tex = m[k];
+              if (tex && tex.image && tex.image instanceof HTMLImageElement && !tex.image.complete) {
+                promises.push(new Promise((res) => {
+                  tex.image.addEventListener('load', res, { once: true });
+                  tex.image.addEventListener('error', res, { once: true });
+                  setTimeout(res, 300);
+                }));
+              }
+            }
+          }
+        }
+      });
+      if (promises.length > 0) await Promise.all(promises);
+    }
+
+    function disposeHierarchy(node) {
+      node.traverse((obj) => {
+        if (obj.isMesh) {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            for (const m of mats) {
+              for (const k of ['map', 'normalMap', 'roughnessMap']) {
+                if (m[k]) m[k].dispose();
+              }
+              m.dispose();
+            }
+          }
+        }
+      });
+    }
+
+    async function run() {
+      let results = {};
+      try {
+        const existingResp = await fetch('/assets/thumbnails/thumbnails.json');
+        if (existingResp.ok) {
+          results = await existingResp.json();
+          console.log(`Loaded ${Object.keys(results).length} existing thumbnails from cache.`);
+        }
+      } catch (e) {}
+
+      const remainingParts = PART_REGISTRY.filter(p => !results[p.id]);
+      console.log(`Need to render ${remainingParts.length} uncached parts.`);
+      const total = remainingParts.length;
+      let count = 0;
+
+      for (const part of remainingParts) {
+        count++;
+        statusEl.textContent = `[${count}/${total}] Rendering: ${part.name} (${part.id})...`;
+        barEl.style.width = `${Math.round((count / Math.max(1, total)) * 100)}%`;
+
+        const assetPath = part.path || part.glb;
+        if (!assetPath) continue;
+
+        const gltf = await loadGltf('../' + assetPath);
+        if (!gltf || !gltf.scene) continue;
+
+        let node = null;
+        if (part.node) {
+          node = gltf.scene.getObjectByName(part.node) || gltf.scene.children[0] || gltf.scene;
+        } else {
+          node = gltf.scene.children.length === 1 ? gltf.scene.children[0] : gltf.scene;
+        }
+
+        if (!node) continue;
+        const group = new THREE.Group();
+        const clone = node.clone(true);
+        group.add(clone);
+
+        await ensureTextures(clone);
+
+        const box = new THREE.Box3().setFromObject(group);
+        if (box.isEmpty()) {
+          disposeHierarchy(group);
+          continue;
+        }
+
+        const center = new THREE.Vector3();
+        const size = new THREE.Vector3();
+        box.getCenter(center);
+        box.getSize(size);
+
+        clone.position.sub(center);
+
+        if (size.x < 0.4 && size.z > 0.6) {
+          clone.rotation.y += Math.PI * 0.5;
+          box.setFromObject(group);
+          box.getCenter(center);
+          box.getSize(size);
+          clone.position.sub(center);
+        }
+
+        const isFlatHorizontal = size.y < 0.35 && (size.x > 0.4 || size.z > 0.4);
+        const isFlatVertical = (size.z < 0.35 || size.x < 0.35) && size.y > 0.4;
+        const maxDim = Math.max(size.x, size.y, size.z, 0.5);
+        const dist = maxDim * 1.85;
+
+        if (isFlatHorizontal) {
+          camera.position.set(dist * 0.72, dist * 1.35, dist * 0.85);
+        } else if (isFlatVertical) {
+          camera.position.set(dist * 0.65, dist * 0.35, dist * 1.3);
+        } else {
+          camera.position.set(dist * 0.9, dist * 0.75, dist * 1.15);
+        }
+        camera.lookAt(0, 0, 0);
+
+        scene.add(group);
+        renderer.render(scene, camera);
+        renderer.render(scene, camera);
+        scene.remove(group);
+
+        let dataUrl = canvas.toDataURL('image/webp', 0.85);
+        if (!dataUrl || !dataUrl.startsWith('data:image/webp') || dataUrl.length < 500) {
+          dataUrl = canvas.toDataURL('image/png');
+        }
+
+        if (dataUrl && dataUrl.length > 300) {
+          results[part.id] = dataUrl;
+        }
+
+        disposeHierarchy(group);
+      }
+
+      statusEl.textContent = `Completed ${Object.keys(results).length} thumbnails! Saving...`;
+
+      try {
+        const resp = await fetch('/save-thumbnails', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(results)
+        });
+        const res = await resp.json();
+        statusEl.textContent = `SUCCESS! Saved to assets/thumbnails/thumbnails.json (${Object.keys(results).length} items)`;
+      } catch (e) {
+        statusEl.textContent = 'Error sending to server: ' + e.message;
+        // Also put in a DOM element so headless Edge can scrape it if needed
+        const pre = document.createElement('pre');
+        pre.id = 'final-data';
+        pre.textContent = JSON.stringify(results);
+        document.body.appendChild(pre);
+      }
+    }
+
+    run();
+  </script>
+</body>
+</html>
+

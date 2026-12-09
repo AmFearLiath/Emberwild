@@ -1,0 +1,37 @@
+{
+  "catalog_id": "D6",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-016",
+    "MAT-017",
+    "MAT-018"
+  ],
+  "changes": [
+    {
+      "type": "remove_moved_item",
+      "id": "consumable.misc.fire_flint_kit",
+      "target_catalog": "E8",
+      "reason": "Wiederverwendbares Set ist ein Gebrauchsgegenstand."
+    },
+    {
+      "type": "rename_and_redefine",
+      "id": "consumable.misc.water_filter",
+      "new_name": "Filtereinsatz",
+      "reason": "Die D6-Definition bezeichnet nun ausschließlich das verbrauchbare Filtermedium."
+    },
+    {
+      "type": "add_item",
+      "id": "consumable.misc.tinder",
+      "reason": "Zunder wird als separates Verbrauchsgut vom wiederverwendbaren Feuersteinset getrennt."
+    },
+    {
+      "type": "clarify_consumption",
+      "ids": [
+        "consumable.misc.bait",
+        "consumable.misc.special_bait"
+      ],
+      "reason": "Ein Köder wird pro Einsatz verbraucht."
+    }
+  ]
+}

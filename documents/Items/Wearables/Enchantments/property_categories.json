@@ -1,0 +1,61 @@
+{
+  "categories": [
+    {
+      "category": "attribute",
+      "description": "Flache Attributbeiträge",
+      "examples": [
+        "attribute.strength",
+        "attribute.intelligence"
+      ]
+    },
+    {
+      "category": "resource",
+      "description": "Maximalwerte und Regeneration",
+      "examples": [
+        "resource.health.maximum",
+        "resource.mana.regeneration"
+      ]
+    },
+    {
+      "category": "combat",
+      "description": "Kampfbezogene Modifikatoren",
+      "examples": [
+        "combat.physical_damage",
+        "combat.block_stability"
+      ]
+    },
+    {
+      "category": "magic",
+      "description": "Magische Effizienz und Kanalisierung",
+      "examples": [
+        "magic.elemental.efficiency",
+        "magic.hybrid.efficiency"
+      ]
+    },
+    {
+      "category": "resistance",
+      "description": "Widerstände gegen Schadens- und Einflussarten",
+      "examples": [
+        "resistance.fire",
+        "resistance.soul"
+      ]
+    },
+    {
+      "category": "effect",
+      "description": "Ereignisgebundene Auslöser und Reaktionen",
+      "examples": [
+        "effect.on_hit.burn",
+        "effect.on_block.ward"
+      ]
+    },
+    {
+      "category": "status",
+      "description": "Zentrale Buff-, Debuff- und Zustandsdefinitionen",
+      "examples": [
+        "status.burning",
+        "status.empowered"
+      ]
+    }
+  ],
+  "definition_count": 42
+}

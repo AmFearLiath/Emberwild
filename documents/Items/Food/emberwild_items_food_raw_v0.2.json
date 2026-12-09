@@ -1,0 +1,876 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.2",
+    "category_id": "C1",
+    "category": "food",
+    "subcategory": "raw_ingredients",
+    "version": "0.2",
+    "status": "draft",
+    "items": [
+        {
+            "id": "food.grain.wheat",
+            "name": "Weizen",
+            "category": "food",
+            "subcategory": "grain",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein verbreitetes Getreide, das als Grundlage für Mehl, Brot und zahlreiche weitere Nahrungsmittel dient.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Getreidefeld"
+            ],
+            "uses": [
+                "Weizenmehl",
+                "Brot",
+                "Teigwaren",
+                "Tierfutter"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.grain.barley",
+            "name": "Gerste",
+            "category": "food",
+            "subcategory": "grain",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Robustes Getreide, das auch unter weniger günstigen Bedingungen angebaut werden kann.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Getreidefeld"
+            ],
+            "uses": [
+                "Gerstenmehl",
+                "Brei",
+                "Suppen",
+                "Tierfutter",
+                "Getränkeherstellung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.grain.oats",
+            "name": "Hafer",
+            "category": "food",
+            "subcategory": "grain",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Nahrhaftes Getreide, das besonders für Brei, Backwaren und die Versorgung von Arbeitstieren verwendet wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Getreidefeld"
+            ],
+            "uses": [
+                "Haferbrei",
+                "Backwaren",
+                "Tierfutter"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.grain.rye",
+            "name": "Roggen",
+            "category": "food",
+            "subcategory": "grain",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Anspruchsloses Getreide, das sich gut für dunkle und kräftige Brotsorten eignet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Getreidefeld"
+            ],
+            "uses": [
+                "Roggenmehl",
+                "Brot",
+                "Brei"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.grain.corn",
+            "name": "Mais",
+            "category": "food",
+            "subcategory": "grain",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ertragreiches Getreide mit vielseitigen Verwendungsmöglichkeiten in der Ernährung und Tierhaltung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Maisfeld"
+            ],
+            "uses": [
+                "Maismehl",
+                "Breie",
+                "Suppen",
+                "Tierfutter"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.grain.rice",
+            "name": "Reis",
+            "category": "food",
+            "subcategory": "grain",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Nahrhaftes Getreide, das in feuchten Anbaugebieten gedeiht und als vielseitige Beilage verwendet wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Feuchtgebiete"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Reismehl",
+                "Brei"
+            ],
+            "tradable": true,
+            "notes": [
+                "Anbaugebiete und Verfügbarkeit in Emberwild noch festlegen."
+            ]
+        },
+        {
+            "id": "food.vegetable.carrot",
+            "name": "Möhre",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Essbare Wurzelpflanze mit süßlichem Geschmack, die roh oder gekocht verzehrt werden kann.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wildmöhre",
+                "Landwirtschaft"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Suppen",
+                "Eintöpfe"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wildmöhre aus A4 ist die wilde Variante; diese Bezeichnung steht für das geerntete Lebensmittel."
+            ]
+        },
+        {
+            "id": "food.vegetable.potato",
+            "name": "Kartoffel",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Nahrhafte Knolle, die sich gut lagern lässt und vielseitig zubereitet werden kann.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Ackerbau"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Suppen",
+                "Eintöpfe"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.vegetable.onion",
+            "name": "Zwiebel",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Aromatisches Gemüse, das als Grundlage zahlreicher herzhafter Gerichte dient.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Gartenbau"
+            ],
+            "uses": [
+                "Suppen",
+                "Eintöpfe",
+                "Fleischgerichte"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.vegetable.garlic",
+            "name": "Knoblauch",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Kräftig aromatische Knolle, die Speisen würzt und konservierende Eigenschaften besitzt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wilder Knoblauch",
+                "Landwirtschaft"
+            ],
+            "uses": [
+                "Gewürze",
+                "Fleischgerichte",
+                "Suppen",
+                "Konservierung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.vegetable.cabbage",
+            "name": "Kohl",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Robustes Gemüse, das sich gut lagern und vielseitig verarbeiten lässt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Gemüsegarten"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Eintöpfe",
+                "Eingelegtes Gemüse"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.vegetable.beet",
+            "name": "Rote Bete",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Kräftig gefärbte Wurzelknolle mit erdig-süßlichem Geschmack.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Gartenbau"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Suppen",
+                "Eingelegtes Gemüse"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.vegetable.pumpkin",
+            "name": "Kürbis",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Großfrüchtiges Gemüse mit langer Lagerfähigkeit und vielseitigen Verwendungsmöglichkeiten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Gartenbau"
+            ],
+            "uses": [
+                "Suppen",
+                "Eintöpfe",
+                "Backwaren",
+                "Tierfutter"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.vegetable.mushroom",
+            "name": "Speisepilz",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Essbarer Wildpilz, der in feuchten Wäldern und schattigen Gebieten wächst.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wildsammlung",
+                "Pilzzucht"
+            ],
+            "uses": [
+                "Suppen",
+                "Eintöpfe",
+                "Beilagen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.vegetable.deep_mushroom",
+            "name": "Tiefenspeisepilz",
+            "category": "food",
+            "subcategory": "vegetable",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Essbarer Pilz aus den feuchten Biomen der Unterwelt. Er besitzt einen kräftigen Geschmack und ist eine wichtige Nahrungsquelle unter Tage.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tiefenpilz",
+                "Pilzzucht"
+            ],
+            "uses": [
+                "Suppen",
+                "Eintöpfe",
+                "Mahlzeiten"
+            ],
+            "tradable": true,
+            "notes": [
+                "Nicht jeder Tiefenpilz ist essbar. Die essbare Sorte muss eindeutig identifiziert werden."
+            ]
+        },
+        {
+            "id": "food.fruit.apple",
+            "name": "Apfel",
+            "category": "food",
+            "subcategory": "fruit",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Saftige Baumfrucht, die roh gegessen oder weiterverarbeitet werden kann.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Obstbaum",
+                "Obstgarten"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Backwaren",
+                "Saft",
+                "Dörrobst"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.fruit.pear",
+            "name": "Birne",
+            "category": "food",
+            "subcategory": "fruit",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Süße und saftige Baumfrucht, die frisch oder verarbeitet verzehrt wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Obstbaum",
+                "Obstgarten"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Backwaren",
+                "Saft",
+                "Dörrobst"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.fruit.red_berries",
+            "name": "Rote Beeren",
+            "category": "food",
+            "subcategory": "fruit",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Sammelbare rote Waldbeeren mit süß-säuerlichem Geschmack.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Rotbeerenstrauch",
+                "Wildsammlung"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Marmelade",
+                "Saft",
+                "Backwaren"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.fruit.blueberries",
+            "name": "Blaubeeren",
+            "category": "food",
+            "subcategory": "fruit",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Kleine dunkelblaue Waldbeeren, die frisch oder verarbeitet verzehrt werden können.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Blaubeerstrauch",
+                "Wildsammlung"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Marmelade",
+                "Saft",
+                "Backwaren"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.fruit.wild_grapes",
+            "name": "Wilde Trauben",
+            "category": "food",
+            "subcategory": "fruit",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Süße Früchte wilder Reben, die frisch gegessen oder zu Saft und anderen Erzeugnissen verarbeitet werden können.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wildreben",
+                "Wildsammlung"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Saft",
+                "Trockenfrüchte"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.fruit.deep_berry",
+            "name": "Tiefenbeeren",
+            "category": "food",
+            "subcategory": "fruit",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Essbare Früchte unterirdischer Sträucher, die in schwach beleuchteten Biomen gedeihen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Unterwelt-Sträucher",
+                "Wildsammlung"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Marmelade",
+                "Saft"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Pflanzenart benötigt später einen eigenen Eintrag in A4."
+            ]
+        },
+        {
+            "id": "food.ingredient.flour_wheat",
+            "name": "Weizenmehl",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Fein gemahlenes Mehl aus Weizenkörnern als Grundlage für Brot, Teig und Backwaren.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Weizen"
+            ],
+            "uses": [
+                "Brot",
+                "Teig",
+                "Backwaren"
+            ],
+            "tradable": true,
+            "notes": [
+                "Verarbeiteter Rohstoff; die Mühle gehört in die Produktionsketten-Dokumentation."
+            ]
+        },
+        {
+            "id": "food.ingredient.flour_rye",
+            "name": "Roggenmehl",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gemahlenes Roggenkorn für kräftige Brote und herzhafte Backwaren.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Roggen"
+            ],
+            "uses": [
+                "Roggenbrot",
+                "Backwaren",
+                "Brei"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.ingredient.flour_barley",
+            "name": "Gerstenmehl",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gemahlenes Gerstenkorn, das für Breie, einfache Backwaren und Suppen verwendet wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Gerste"
+            ],
+            "uses": [
+                "Brei",
+                "Backwaren",
+                "Suppen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.ingredient.flour_corn",
+            "name": "Maismehl",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gemahlenes Maiskorn für Breie, Fladen und verschiedene Teiggerichte.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Mais"
+            ],
+            "uses": [
+                "Fladen",
+                "Brei",
+                "Backwaren"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.ingredient.flour_oat",
+            "name": "Hafermehl",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gemahlener Hafer, der für Breie, Teige und einfache Backwaren geeignet ist.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Hafer"
+            ],
+            "uses": [
+                "Haferbrei",
+                "Backwaren",
+                "Teige"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.ingredient.salt",
+            "name": "Speisesalz",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Aufbereitetes Salz für die Zubereitung und Konservierung von Lebensmitteln.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Steinsalz",
+                "Meersalz",
+                "Mineralsalze"
+            ],
+            "uses": [
+                "Kochen",
+                "Konservierung",
+                "Pökeln"
+            ],
+            "tradable": true,
+            "notes": [
+                "Salz ist als Rohstoff in A8 geführt; Speisesalz ist die aufbereitete Lebensmittelvariante."
+            ]
+        },
+        {
+            "id": "food.ingredient.sugar",
+            "name": "Zucker",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Süßungsmittel aus zuckerhaltigen Pflanzen, das für Speisen und Getränke verwendet wird.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Zuckerrohr",
+                "Zuckerrübe"
+            ],
+            "uses": [
+                "Backwaren",
+                "Süßspeisen",
+                "Getränke"
+            ],
+            "tradable": true,
+            "notes": [
+                "Zuckerrohr und Zuckerrübe müssen als Pflanzenressourcen in A4 ergänzt werden."
+            ]
+        },
+        {
+            "id": "food.ingredient.honey",
+            "name": "Honig",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Von Bienen erzeugter und geernteter Honig. Er kann direkt verzehrt oder als natürliches Süßungsmittel und Ausgangsstoff für Getränke und weitere Lebensmittel verwendet werden.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Bienenstöcke",
+                "Imkerei",
+                "Wilde Bienennester"
+            ],
+            "uses": [
+                "Süßspeisen",
+                "Backwaren",
+                "Getränke",
+                "Konservierung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kanonische Lebensmitteldefinition des geernteten Honigs. Honigwaben bleiben als eigener Gegenstand mit Wachsanteil in C3 geführt."
+            ]
+        },
+        {
+            "id": "food.ingredient.egg",
+            "name": "Ei",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein frisches, unbeschädigtes Ei aus Tierhaltung oder Wildsammlung. Es kann direkt verzehrt oder als Zutat für Backwaren und Mahlzeiten verwendet werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Geflügelhaltung",
+                "Vogelnester",
+                "Wildvögel"
+            ],
+            "uses": [
+                "Backwaren",
+                "Mahlzeiten",
+                "Teige"
+            ],
+            "tradable": true,
+            "notes": [
+                "Befruchtete Zuchteier sind bei Einführung einer Brutmechanik als eigener Gegenstand oder Zustand von Speiseeiern zu unterscheiden."
+            ]
+        },
+        {
+            "id": "food.ingredient.milk",
+            "name": "Frische Milch",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Frisch gewonnene, unverarbeitete Milch aus der Haltung milchgebender Tiere. Sie kann direkt getrunken oder als Ausgangsstoff für verschiedene Milchprodukte verwendet werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Kuhhaltung",
+                "Ziegenhaltung",
+                "Andere Milchtiere"
+            ],
+            "uses": [
+                "Käse",
+                "Butter",
+                "Süßspeisen",
+                "Getränke"
+            ],
+            "tradable": true,
+            "notes": [
+                "Unverarbeitete Milch; direkte Verwendung als Getränk und Lebensmittelzutat. Kühlung und Haltbarkeit werden im Wirtschaftssystem festgelegt."
+            ]
+        },
+        {
+            "id": "food.ingredient.oil",
+            "name": "Speiseöl",
+            "category": "food",
+            "subcategory": "basic_ingredient",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gereinigtes Pflanzenöl, das zum Kochen, Braten und zur Lebensmittelverarbeitung verwendet wird.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Pflanzenöl"
+            ],
+            "uses": [
+                "Kochen",
+                "Braten",
+                "Konservierung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Pflanzenöl aus A8 ist die Rohstoffquelle."
+            ]
+        }
+    ]
+}

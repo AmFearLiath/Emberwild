@@ -1,0 +1,88 @@
+{
+  "document": {
+    "id": "emberwild.production_foundation_validation",
+    "title": "Validierungsbericht Produktionsgrundlage",
+    "version": "1.1.0",
+    "status": "validated",
+    "language": "de"
+  },
+  "previous_report": "Items/Planning/Production/emberwild_production_foundation_validation_v1.0.json",
+  "wood_processing_report": "Items/Planning/Production/emberwild_wood_processing_validation_v1.0.json",
+  "previous_foundation_summary": {
+    "document": {
+      "id": "emberwild.production_foundation_validation",
+      "version": "1.0.0",
+      "status": "validated_structure"
+    },
+    "source_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024.zip",
+    "registry_version": "1.4.0",
+    "checks": {
+      "active_catalogs": 34,
+      "canonical_registry_items": 1000,
+      "loaded_active_item_definitions": 1000,
+      "all_registry_items_have_one_loaded_definition": true,
+      "unique_item_ids": true,
+      "recipe_schema_json_valid": true,
+      "facility_schema_json_valid": true,
+      "source_statements_analyzed": 2309,
+      "use_statements_analyzed": 2959,
+      "exact_source_item_references": 936,
+      "exact_use_item_references": 95,
+      "unresolved_source_statements": 1373,
+      "unresolved_use_statements": 2864,
+      "existing_item_catalogs_modified": false,
+      "existing_item_registry_modified": false
+    },
+    "limitations": [
+      "Die Backlog-Auflösung ist bewusst exakt und konservativ.",
+      "Freitextquellen sind keine bestätigten Rezepte.",
+      "Keine Mengen, Ausbeuten, Dauer, Verluste oder Gebäudezuordnungen wurden erfunden.",
+      "Die Produktionsstättenliste ist ein Konzept, kein aktiver Gebäudekatalog."
+    ]
+  },
+  "wood_processing_summary": {
+    "document": {
+      "id": "emberwild.wood_processing_validation",
+      "title": "Validierungsbericht Holzverarbeitung",
+      "version": "1.0.0",
+      "status": "validated",
+      "language": "de"
+    },
+    "source_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Foundation.zip",
+    "source_registry_version": "1.4.0",
+    "checks": {
+      "recipe_schema": "Draft 2020-12 valid",
+      "recipe_count": 16,
+      "recipe_validation_errors": 0,
+      "facility_schema": "Draft 2020-12 valid",
+      "facility_count": 4,
+      "facility_validation_errors": 0,
+      "canonical_item_reference_count": 37,
+      "missing_item_references": 0,
+      "raw_wood_input_references_valid": true,
+      "processed_wood_input_references_valid": true,
+      "all_recipe_quantities_explicitly_pending_balance": true,
+      "catalogs_modified": false,
+      "canonical_item_ids_modified": false
+    },
+    "notes": [
+      "Rezeptmengen und Ausbeuten wurden nicht erfunden.",
+      "Alle Rezepte sind Konzeptdatensätze und bis zum Balancing nicht ausführbar.",
+      "Alternative Gruppen sind als genau-eine-Auswahl pro Batch dokumentiert.",
+      "Holzart wird über Herkunftsdaten erhalten; MAT-006-Metallvarianten werden nicht auf Holz übertragen."
+    ],
+    "deferred_processes": [
+      "wood_pulp",
+      "wood_glue",
+      "treated_timber",
+      "bentwood",
+      "wood_ash",
+      "bark_and_resin_extraction"
+    ]
+  },
+  "overall_notes": [
+    "Die ursprüngliche Produktionsgrundlage bleibt unverändert erhalten.",
+    "Die Holzverarbeitung ergänzt eine erste vollständige Rezept- und Gebäudestruktur als Konzept.",
+    "Kataloge und kanonische Item-Definitionen wurden nicht verändert."
+  ]
+}

@@ -1,0 +1,265 @@
+{
+    "migration": {
+        "catalog_id": "emberwild.items.resources.soil",
+        "source_file": "emberwild_items_resources_soil_v0.1.json",
+        "target_file": "emberwild_items_resources_soil_v0.2.json",
+        "source_version": "0.1.0",
+        "target_version": "0.2.0",
+        "status": "draft",
+        "summary": "A7 wurde als Katalog natürlicher Boden-, Erd- und Sedimentmaterialien präzisiert. Die Abgrenzungen zu A2, A4, A8 und B2 wurden geschärft. Lebendes Torfmoos wurde in A4 konsolidiert."
+    },
+    "counts": {
+        "source_items": 34,
+        "target_items": 33,
+        "added_items": 0,
+        "removed_items": 1,
+        "updated_items": 33
+    },
+    "removed_items": [
+        {
+            "id": "res.soil.peat_moss",
+            "name": "Torfmoos",
+            "destination": "A4 – Pflanzen und Kräuter",
+            "canonical_id": "res.plant.peat_moss",
+            "reason": "Torfmoos ist eine lebende botanische Ressource und existiert bereits als A4-Item. A7 führt das daraus langfristig entstehende Bodenmaterial Torf, nicht die lebende Moospflanze."
+        }
+    ],
+    "updated_items": [
+        {
+            "id": "res.soil.topsoil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.earth",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.fertile_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.humus",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.forest_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.clay",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.fine_clay",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.potter_clay",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.white_clay",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.silt",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.mud",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.sand",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.fine_sand",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.coarse_sand",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.gravel",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.pebbles",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.turf",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.compost_material",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.ash_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.volcanic_ash",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.volcanic_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.salt_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.mineral_earth",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.underworld_earth",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.mushroom_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.root_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.glowing_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.crystal_dust",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.shadow_mud",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.ashen_dust",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.lifebound_soil",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.primordial_humus",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        },
+        {
+            "id": "res.soil.heart_earth",
+            "changes": [
+                "Beschreibung und Abgrenzung zu anderen Boden-, Sediment- oder Verarbeitungsstufen präzisiert."
+            ]
+        }
+    ],
+    "category_boundaries": [
+        "A7 enthält natürliche Böden, Erdgemische und Sedimente. Gesteine und klar definierte mineralische Rohstoffe gehören nach A2.",
+        "Sand, Feinsand, Grobsand und Kies sind Sedimentmaterialien in A7. Quarzsand bleibt wegen seines gezielt hohen Quarzanteils ein spezieller Glasrohstoff in A2.",
+        "Lehm ist ein natürliches Gemisch aus Ton, Sand und Schluff. Töpferton und Weißton sind gezieltere Tonrohstoffe in A7; Lehmstein in A2 ist bereits verfestigtes Sedimentgestein.",
+        "Mineralerde wird in A7 als Erdmaterial geführt. Reine Mineralien und mineralische Rohstoffe bleiben in A2.",
+        "Torf ist abgelagertes organisches Bodenmaterial. Lebendes Torfmoos gehört nach A4.",
+        "Kompostmaterial ist unverarbeitetes organisches Ausgangsmaterial. Gereifter Kompost gehört in eine Verarbeitungskategorie; Humus ist ein natürlicher bzw. gereifter Bodenbestandteil.",
+        "Vulkanasche ist loses mineralisches Auswurfmaterial; Vulkanboden ist ein daraus und aus verwittertem Gestein entwickeltes Bodengemisch. Ascheboden ist ein Gemisch mit Ascherückständen.",
+        "Salzboden ist salzhaltiger Boden und kein Ersatz für Steinsalz oder Mineralsalze aus A8.",
+        "Kristallstaub ist feinkörniges mineralisches Sediment. Kristallsplitter bleiben in A2; Resonanzstaub aus A8 ist ein eigenständiger Rohstoff.",
+        "Flussgeröll bleibt als größere, einzeln sammelbare, abgerundete Steine von losem Kies unterschieden. A2-Flusskiesel überschneidet sich funktional; bei identischer Inventar- und Rezeptlogik sollte langfristig nur eine Ressource verbleiben.",
+        "Torfmoos wurde entfernt, weil A4 v0.2 bereits res.plant.peat_moss enthält. Die IDs werden nicht parallel als identische Inventarware geführt.",
+        "Keine neuen Basiswerte, Gewichte oder magischen Boni wurden festgelegt."
+    ],
+    "a2_consolidation_check": {
+        "status": "checked_against_A2_v0.2",
+        "canonical_A7_materials": [
+            "res.soil.sand",
+            "res.soil.gravel",
+            "res.soil.clay",
+            "res.soil.mineral_earth"
+        ],
+        "notes": "Die entsprechenden Sediment- bzw. Erdmaterialien sind im A2-v0.2-Katalog nicht mehr als eigenständige Items enthalten. A7 behält die bestehenden A7-IDs; es wurden keine zusätzlichen Duplikate angelegt."
+    },
+    "open_follow_up_work": [
+        "A2/A7: Flussgeröll und Flusskiesel bei der späteren Rezept- und Inventarplanung endgültig abgrenzen. Wenn Größe und Nutzung keine eigene Mechanik rechtfertigen, eine der beiden Ressourcen konsolidieren.",
+        "B2 prüfen: Lehmziegel, Keramikgrundmassen, getrocknete Lehmprodukte, Mörtel und andere verarbeitete Erdmaterialien als Verarbeitungsketten definieren.",
+        "B2 prüfen: Kalkstein aus A2 → Branntkalk/Baukalk und Ton-/Feldspat-/Soda-/Borax-Rohstoffe in passende Glas- und Keramikketten überführen.",
+        "A8 prüfen: Aschestaub, Naturpigmente und mineralische Beimengungen klar von A7-Bodenmaterialien trennen.",
+        "Landwirtschaftssystem später: Oberboden, fruchtbare Erde, Humus, Vulkanboden, Salzboden und Geflechtboden nicht pauschal mit festen Ertragsboni versehen; konkrete Bodenwerte und Pflegebedingungen separat balancieren."
+    ],
+    "validation": {
+        "json_parse": "passed",
+        "unique_item_ids": "passed",
+        "required_item_fields": "passed",
+        "base_value_and_weight": "null_preserved",
+        "schema": "Originalschema beibehalten; keine Feldnamen oder Katalogstrukturen geändert."
+    }
+}

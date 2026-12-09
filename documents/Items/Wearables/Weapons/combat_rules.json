@@ -1,0 +1,14 @@
+{
+  "system_id": "weapon_combat.rules.v1",
+  "model": "hybrid_action_combo",
+  "rules": [
+    "Free single attacks and linked combos coexist.",
+    "Position, range, timing, precision, stamina, and weapon proficiency influence combat effectiveness.",
+    "Dodging is generally available; blocking and parrying depend on weapon, shield, and proficiency.",
+    "Weapon attacks, spells, combos, and defense can be fused where supported.",
+    "Pure physical actions consume stamina; pure spells consume mana; combined techniques may consume both.",
+    "Stamina is dynamic and action-dependent. Mana regenerates naturally, including during combat.",
+    "Stamina exhaustion constrains physical actions; mana exhaustion constrains magic.",
+    "Magical overexertion causes additional mana loss only, without random side effects or self-damage."
+  ]
+}

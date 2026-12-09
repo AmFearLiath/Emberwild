@@ -1,0 +1,123 @@
+{
+  "document": {
+    "id": "emberwild.food_production_validation",
+    "title": "Validierungsbericht Lebensmittelproduktion",
+    "version": "1.0.0",
+    "status": "validated",
+    "language": "de"
+  },
+  "source_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Textile-Leather.zip",
+  "target_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Food.zip",
+  "counts": {
+    "active_catalogs": 34,
+    "canonical_items": 1003,
+    "registry_aliases": 14,
+    "food_recipes": 99,
+    "review_recipes": 13,
+    "production_facilities": 12,
+    "C1_items": 32,
+    "C2_items": 23,
+    "C3_items": 36,
+    "C4_items": 28,
+    "C5_items": 27,
+    "C6_items": 16
+  },
+  "coverage": {
+    "C2": {
+      "item_count": 23,
+      "recipe_outputs": 2,
+      "byproduct_outputs": 0,
+      "harvest_or_direct_source": 21,
+      "review_gated_outputs": 0,
+      "blocked_by_dependency": 0,
+      "unclassified_items": []
+    },
+    "C5": {
+      "item_count": 27,
+      "recipe_outputs": 20,
+      "byproduct_outputs": 2,
+      "harvest_or_direct_source": 3,
+      "review_gated_outputs": 4,
+      "blocked_by_dependency": 2,
+      "unclassified_items": []
+    },
+    "C4": {
+      "item_count": 28,
+      "recipe_outputs": 28,
+      "byproduct_outputs": 0,
+      "harvest_or_direct_source": 0,
+      "review_gated_outputs": 0,
+      "blocked_by_dependency": 0,
+      "unclassified_items": []
+    },
+    "C3": {
+      "item_count": 36,
+      "recipe_outputs": 35,
+      "byproduct_outputs": 0,
+      "harvest_or_direct_source": 1,
+      "review_gated_outputs": 4,
+      "blocked_by_dependency": 0,
+      "unclassified_items": []
+    },
+    "C1": {
+      "item_count": 32,
+      "recipe_outputs": 8,
+      "byproduct_outputs": 0,
+      "harvest_or_direct_source": 24,
+      "review_gated_outputs": 1,
+      "blocked_by_dependency": 0,
+      "unclassified_items": []
+    },
+    "C6": {
+      "item_count": 16,
+      "recipe_outputs": 5,
+      "byproduct_outputs": 0,
+      "harvest_or_direct_source": 11,
+      "review_gated_outputs": 4,
+      "blocked_by_dependency": 0,
+      "unclassified_items": []
+    }
+  },
+  "checks": {
+    "recipe_schema_validation": "passed",
+    "facility_schema_validation": "passed",
+    "canonical_item_references": "passed",
+    "facility_references": "passed",
+    "recipe_id_uniqueness": "passed",
+    "registry_item_count_consistency": "passed",
+    "food_catalog_coverage_classification": "passed",
+    "premium_provenance_rules_present": "passed",
+    "no_direct_gold_output": "passed"
+  },
+  "errors": {
+    "recipe_schema_errors": [],
+    "facility_schema_errors": [],
+    "missing_item_references": [],
+    "missing_facility_references": [],
+    "unclassified_food_items": {}
+  },
+  "review_recipes": [
+    "recipe.food.ingredients.edible_salt",
+    "recipe.food.dairy.fresh_cheese",
+    "recipe.food.dairy.yogurt",
+    "recipe.food.drinks.flower_tea",
+    "recipe.food.drinks.herbal_liqueur",
+    "recipe.food.drinks.lifebloom_infusion",
+    "recipe.food.drinks.ether_infusion",
+    "recipe.food.fermentation.yeast_culture",
+    "recipe.food.fermentation.vinegar",
+    "recipe.food.special.lifebloom_salad",
+    "recipe.food.special.ether_stew",
+    "recipe.food.special.heart_broth",
+    "recipe.food.special.underworld_feast"
+  ],
+  "notes": [
+    "Alle Mengen, Ausbeuten, Zeiten, Arbeitswerte und Verluste bleiben pending_balance; es wurden keine Balancingwerte erfunden.",
+    "C1/C2-Rohlebensmittel und C5-Wasserquellen sind direkte Ernte-/Quellengegenstände und benötigen kein Produktionsrezept.",
+    "Honigwabe ist ein Erntegegenstand; mangels eigenständigem Waben-Rohitem wurde kein künstliches Produktionsrezept angelegt.",
+    "Buttermilch und Molke werden als Nebenprodukte der Butter- bzw. Frischkäseherstellung erzeugt.",
+    "Frischkäse, Joghurt, Essig, Hefe-Vermehrung und bestimmte besondere Getränke/Speisen bleiben Review, wo Starterkulturen, Essbarkeit oder Lore-Freigaben fehlen. Tiefenbier und Leuchtpilztrunk bleiben ohne Rezept, bis die fehlenden Unterweltrohstoffe definiert sind.",
+    "Das einzigartige Mahl der Ursprünge und Vaeliths Essenz erhalten keine normale Serienproduktion.",
+    "Es wurden keine bestehenden kanonischen Item-Definitionen oder IDs verändert."
+  ]
+}

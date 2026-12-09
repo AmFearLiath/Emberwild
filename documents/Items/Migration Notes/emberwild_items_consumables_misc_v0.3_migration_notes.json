@@ -1,0 +1,28 @@
+{
+  "catalog_id": "D6",
+  "from_version": "0.2",
+  "to_version": "0.3",
+  "issue_ids": [
+    "MAT-019",
+    "MAT-024"
+  ],
+  "changes": [
+    {
+      "type": "clarify_consumption",
+      "id": "consumable.misc.wax_seal",
+      "reason": "Siegelwachs wird beim Aufbringen der Siegelmarke verbraucht."
+    },
+    {
+      "type": "move_item_out",
+      "id": "consumable.misc.rope",
+      "target_catalog": "E8",
+      "reason": "Wiederverwendbarer Ausrüstungsgegenstand statt Verbrauchsgut."
+    },
+    {
+      "type": "move_item_out",
+      "id": "consumable.misc.grappling_rope",
+      "target_catalog": "E8",
+      "reason": "Wiederverwendbares Expeditionsgerät statt Verbrauchsgut."
+    }
+  ]
+}

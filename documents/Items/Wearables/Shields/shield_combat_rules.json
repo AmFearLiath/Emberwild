@@ -1,0 +1,23 @@
+{
+  "system_id": "shield_combat.rules.v1",
+  "principles": [
+    "Ein Schild belegt grundsätzlich die zweite Hand und ist kein eigener Rüstungs-Slot.",
+    "Ein Schild kann mit geeigneten Einhandwaffen kombiniert werden.",
+    "Zweihandwaffen und Dual-Wield-Konfigurationen sind grundsätzlich nicht gleichzeitig mit einem Schild nutzbar.",
+    "Individuelle Waffendefinitionen können Kompatibilitätsregeln weiter einschränken oder ausdrücklich erweitern.",
+    "Blockwert beschreibt die grundsätzliche Abwehrwirkung; Stabilität beschreibt das Verhalten gegen starke Impulse; Deckung beschreibt den abgedeckten Bereich.",
+    "Beweglichkeit und Parierfenster unterscheiden defensive Schildtypen voneinander.",
+    "Schildaktionen verbrauchen abhängig von Aktion, Trefferstärke und Technik Ausdauer.",
+    "Magische Schildwirkungen verwenden die Kosten und Regeln des jeweiligen Zaubers oder Effekts.",
+    "Schild-Proficiency und Waffen-Proficiency sind getrennte Fortschrittslinien."
+  ],
+  "value_semantics": {
+    "block_value": "Relative Basiseinheit der abgefangenen Angriffswirkung.",
+    "stability": "Widerstand gegen Zurückdrängen, Taumeln und Durchbrechen der Deckung.",
+    "coverage": "Relative Abdeckung; kein pauschaler Schadensreduktionsprozentsatz.",
+    "mobility": "Relative Beweglichkeit beim Führen des Schildes.",
+    "parry_window": "Relatives Zeitfenster für eine erfolgreiche Parade.",
+    "shield_bash_value": "Relative Grundwirkung eines Schildstoßes.",
+    "stamina_cost_multiplier": "Multiplikator für die aktionsabhängigen Ausdauerkosten."
+  }
+}

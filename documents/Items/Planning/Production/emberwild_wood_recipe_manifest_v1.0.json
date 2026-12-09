@@ -1,0 +1,112 @@
+{
+  "document": {
+    "id": "emberwild.recipe_manifest.wood",
+    "title": "Rezeptmanifest Holzverarbeitung",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_recipe_schema_v1.1.json",
+  "recipe_file": "Items/Planning/Production/Recipes/Wood/emberwild_recipes_wood_v1.0.json",
+  "recipe_count": 16,
+  "facility_file": "Items/Planning/Production/Facilities/Wood/emberwild_wood_facilities_v1.0.json",
+  "facility_count": 4,
+  "recipes": [
+    {
+      "recipe_id": "recipe.wood.sawmill.planks",
+      "name": "Holzbretter sägen",
+      "facility_id": "facility.sawmill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.beams",
+      "name": "Holzbalken zuschneiden",
+      "facility_id": "facility.sawmill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.square_timber",
+      "name": "Kantholz zuschneiden",
+      "facility_id": "facility.sawmill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.round_timber",
+      "name": "Rundholz vorbereiten",
+      "facility_id": "facility.sawmill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.fine_boards",
+      "name": "Feinbretter herstellen",
+      "facility_id": "facility.sawmill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.sawmill.veneer",
+      "name": "Holzfurnier herstellen",
+      "facility_id": "facility.sawmill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.carpentry.slats",
+      "name": "Holzleisten herstellen",
+      "facility_id": "facility.carpentry_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.carpentry.dowels",
+      "name": "Holzdübel herstellen",
+      "facility_id": "facility.carpentry_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.carpentry.wooden_sheets",
+      "name": "Holzplatten verleimen",
+      "facility_id": "facility.carpentry_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.charcoal.standard",
+      "name": "Holzkohle brennen",
+      "facility_id": "facility.charcoal_kiln",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.charcoal.hardwood",
+      "name": "Hartholzkohle brennen",
+      "facility_id": "facility.charcoal_kiln",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.underworld.root_boards",
+      "name": "Wurzelplatten herstellen",
+      "facility_id": "facility.sawmill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.underworld.mushroom_lumber",
+      "name": "Pilzholzplatten herstellen",
+      "facility_id": "facility.sawmill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.underworld.crystal_wood",
+      "name": "Kristallholzplatten herstellen",
+      "facility_id": "facility.carpentry_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.magical.lifewood",
+      "name": "Geflechtbretter herstellen",
+      "facility_id": "facility.carpentry_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.wood.primordial.firstwood",
+      "name": "Erstholz bearbeiten",
+      "facility_id": "facility.carpentry_workshop",
+      "status": "concept"
+    }
+  ]
+}

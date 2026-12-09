@@ -1,0 +1,171 @@
+{
+    "migration": {
+        "catalog_id": "emberwild.items.resources.plants",
+        "source_file": "emberwild_items_resources_plants_v0.1.json",
+        "target_file": "emberwild_items_resources_plants_v0.2.json",
+        "source_version": "0.1.0",
+        "target_version": "0.2.0",
+        "status": "draft",
+        "summary": "A4 Pflanzen und Kräuter erweitert und botanisch abgegrenzt. Bestehende IDs bleiben erhalten; neue Nutz-, Samen- und Färberpflanzen wurden ergänzt."
+    },
+    "counts": {
+        "source_items": 26,
+        "target_items": 46,
+        "added_items": 20,
+        "removed_items": 0,
+        "renamed_or_id_changed": 0
+    },
+    "added_items": [
+        {
+            "id": "res.plant.sugar_beet",
+            "name": "Zuckerrübe",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.sugarcane",
+            "name": "Zuckerrohr",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.hops",
+            "name": "Hopfen",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.coffee_root",
+            "name": "Kaffeewurzel",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.bean",
+            "name": "Bohne",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.pea",
+            "name": "Erbse",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.lentil",
+            "name": "Linse",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.soybean",
+            "name": "Sojabohne",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.hazelnut",
+            "name": "Haselnuss",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.walnut",
+            "name": "Walnuss",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.sunflower_seed",
+            "name": "Sonnenblumenkerne",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.pumpkin_seed",
+            "name": "Kürbiskerne",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.sesame",
+            "name": "Sesam",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.poppy_seed",
+            "name": "Mohnsamen",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.cocoa_bean",
+            "name": "Kakaobohne",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.gallnut",
+            "name": "Gallapfel",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.madder",
+            "name": "Färberkrapp",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.woad",
+            "name": "Färberwaid",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.safflower",
+            "name": "Färberdistel",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        },
+        {
+            "id": "res.plant.peat_moss",
+            "name": "Torfmoos",
+            "reason": "Ergänzung des Nutzpflanzen-, Nahrungsrohstoff- oder Färberpflanzenspektrums."
+        }
+    ],
+    "updated_items": [
+        {
+            "id": "res.plant.ember_moss",
+            "name": "Glutmoos",
+            "changes": [
+                "Quellen auf geothermische Lebensräume der Unterwelt präzisiert.",
+                "Eigenschaft als Wärmespeicher klar von lichtgebendem Leuchtmoos abgegrenzt.",
+                "Verweis auf eine vermeintliche A1-Glutmoos-Dublette entfernt."
+            ]
+        },
+        {
+            "id": "res.plant.aether_blossom",
+            "name": "Ätherblüte",
+            "changes": [
+                "A4 als alleinige botanische Kategorie festgelegt.",
+                "Bestehende ID res.plant.aether_blossom beibehalten; Migration aus A1 ohne ID-Wechsel dokumentiert."
+            ]
+        },
+        {
+            "id": "res.plant.red_berry_bush",
+            "name": "Rotbeerenstrauch",
+            "changes": [
+                "Abgrenzung zwischen Strauch als Pflanzenressource und geernteten Beeren als Lebensmittel präzisiert."
+            ]
+        }
+    ],
+    "removed_or_moved_items": [],
+    "category_boundaries": [
+        "A4 enthält botanische Pflanzen und Pilze sowie geerntete pflanzliche Rohstoffe, soweit sie unmittelbar als Pflanzenrohstoff geführt werden.",
+        "Geerntete Beeren, Wurzeln, Hülsenfrüchte, Nüsse und Samen können als Rohzutaten in C1 gespiegelt bzw. dort als Lebensmittel-Items konkretisiert werden; die Pflanzenressource selbst bleibt in A4. Identische Inventar-Items sollen nicht doppelt angelegt werden.",
+        "Zucker, Sirup, Pflanzenöl, Farbstoffe, Tinten, Kakaoerzeugnisse und fertige Getränke sind Verarbeitungserzeugnisse und gehören in die jeweiligen B- oder C-Kategorien.",
+        "Torfmoos bleibt als lebende Pflanze in A4. Abgebauter Torf und aufbereitete Bodenmaterialien gehören nach A7.",
+        "Gerbrinde bleibt in A1. Galläpfel sind eine eigenständige tanninreiche Pflanzen-/Gallenressource und keine Dublette der Gerbrinde.",
+        "Glutmoos aus A4 ist eine wärmespeichernde Unterweltart. A1-Leuchtmoos ist davon getrennt und erzeugt Licht.",
+        "Ätherblüte wird in A4 geführt; die ID bleibt erhalten."
+    ],
+    "open_follow_up_work": [
+        "A5 prüfen: Dornkrautfasern, Torfmoosfasern und andere botanische Faserquellen gegen den Faserrohstoffkatalog abgrenzen.",
+        "A7 prüfen: Torfmoos als Pflanze von Torf als Bodenmaterial unterscheiden.",
+        "C1/C3/C4 prüfen: Bohnen, Erbsen, Linsen, Sojabohnen, Nüsse, Samen, Zucker- und Kakaorohstoffe ohne doppelte Inventar-Items in Lebensmittel- und Verarbeitungsketten integrieren.",
+        "A8 prüfen: Pflanzenöl bleibt dort nur als allgemeine natürliche Ölressource, wenn es nicht bereits als verarbeitetes Öl geführt wird.",
+        "Die Kaffeewurzel ist eine eigenständige Emberwild-Fantasiepflanze und benötigt bei späterer Lore-Ausarbeitung eine passende Anbau- und Verarbeitungskette.",
+        "Die optionale Kakaobohne kann bei Bedarf als seltener Fernhandelsrohstoff ausgestaltet werden."
+    ],
+    "validation": {
+        "json_parse": "passed",
+        "required_item_fields": "passed",
+        "unique_item_ids": "passed",
+        "base_value_and_weight": "null_preserved",
+        "schema": "Originalschema beibehalten; keine Felder entfernt oder umbenannt."
+    }
+}

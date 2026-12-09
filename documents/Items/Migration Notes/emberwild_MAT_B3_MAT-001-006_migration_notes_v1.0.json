@@ -1,0 +1,45 @@
+{
+  "document": {
+    "id": "emberwild.migration.mat001006.b3",
+    "version": "1.0.0",
+    "status": "draft"
+  },
+  "migration": {
+    "file": "emberwild_items_processed_metals_v0.2.json",
+    "from": "0.1.0",
+    "to": "0.2.0",
+    "changes": [
+      {
+        "type": "add",
+        "id": "mat.metal.zinc_ingot",
+        "name": "Zinkbarren",
+        "reason": "Eigenständige Zwischenstufe zwischen Zinkerz und Messingherstellung."
+      },
+      {
+        "type": "clarify_stage",
+        "ids": [
+          "mat.metal.darksteel_ore_alloy",
+          "mat.metal.darksteel_ingot"
+        ],
+        "reason": "Legierung als metallurgisches Zwischenprodukt; Barren als standardisierte Gussform."
+      },
+      {
+        "type": "clarify",
+        "ids": [
+          "mat.metal.resonance_metal_ingot",
+          "mat.metal.heart_metal_ingot",
+          "mat.metal.primordial_metal_ingot"
+        ],
+        "reason": "B3 enthält nur gewonnenes Metall mit natürlichen Grundeigenschaften; gezielte magische Veredelung bleibt B6."
+      },
+      {
+        "type": "migrate_to_variant_model",
+        "legacy_ids": [
+          "mat.metal.darksteel_plate",
+          "mat.metal.resonance_metal_plate"
+        ],
+        "reason": "Spezifische Metallhalbzeug-IDs werden als Migrationsaliase auf Grundform + Materialvariante abgebildet. Herzmetallbeschläge bleiben eigenständig, da sie eine andere Bauteilform/Funktion darstellen."
+      }
+    ]
+  }
+}

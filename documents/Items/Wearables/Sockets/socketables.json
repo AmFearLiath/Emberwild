@@ -1,0 +1,1317 @@
+{
+  "catalog_id": "catalog.socketables",
+  "version": "1.0.0",
+  "count": 24,
+  "socketables": [
+    {
+      "id": "socketable.gemstone/elemental/ruby.9f7063b6",
+      "socketable_key": "ruby",
+      "display_name": "Rubin",
+      "socketable_type": "gemstone",
+      "family": "elemental",
+      "subtype": "ruby",
+      "rarity_band": "uncommon",
+      "description": "Ein roter Edelstein mit stabiler Feuerresonanz.",
+      "socket_type": "gemstone",
+      "modifiers": {
+        "damage.fire": 3,
+        "resistance.fire": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "fire",
+        "offense"
+      ]
+    },
+    {
+      "id": "socketable.gemstone/elemental/sapphire.b67d9227",
+      "socketable_key": "sapphire",
+      "display_name": "Saphir",
+      "socketable_type": "gemstone",
+      "family": "elemental",
+      "subtype": "sapphire",
+      "rarity_band": "uncommon",
+      "description": "Ein blauer Edelstein, der Kälte und Eisresonanz bündelt.",
+      "socket_type": "gemstone",
+      "modifiers": {
+        "damage.ice": 3,
+        "resistance.ice": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "ice",
+        "offense"
+      ]
+    },
+    {
+      "id": "socketable.gemstone/elemental/topaz.75a21985",
+      "socketable_key": "topaz",
+      "display_name": "Topas",
+      "socketable_type": "gemstone",
+      "family": "elemental",
+      "subtype": "topaz",
+      "rarity_band": "uncommon",
+      "description": "Ein goldener Stein mit leitfähiger Blitzresonanz.",
+      "socket_type": "gemstone",
+      "modifiers": {
+        "damage.lightning": 3,
+        "resistance.lightning": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "lightning",
+        "offense"
+      ]
+    },
+    {
+      "id": "socketable.gemstone/elemental/emerald.33543817",
+      "socketable_key": "emerald",
+      "display_name": "Smaragd",
+      "socketable_type": "gemstone",
+      "family": "elemental",
+      "subtype": "emerald",
+      "rarity_band": "uncommon",
+      "description": "Ein grüner Edelstein, der natürliche Widerstandskraft unterstützt.",
+      "socket_type": "gemstone",
+      "modifiers": {
+        "resistance.poison": 4,
+        "attribute.constitution": 1
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "nature",
+        "defense"
+      ]
+    },
+    {
+      "id": "socketable.gemstone/arcane/amethyst.2ea4b47b",
+      "socketable_key": "amethyst",
+      "display_name": "Amethyst",
+      "socketable_type": "gemstone",
+      "family": "arcane",
+      "subtype": "amethyst",
+      "rarity_band": "rare",
+      "description": "Ein violetter Edelstein mit ausgeprägter arkaner Resonanz.",
+      "socket_type": "gemstone",
+      "modifiers": {
+        "resource.mana.maximum": 8,
+        "magic.arcane.efficiency": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "arcane",
+        "mana"
+      ]
+    },
+    {
+      "id": "socketable.gemstone/life/moonstone.0c770941",
+      "socketable_key": "moonstone",
+      "display_name": "Mondstein",
+      "socketable_type": "gemstone",
+      "family": "life",
+      "subtype": "moonstone",
+      "rarity_band": "rare",
+      "description": "Ein milchiger Stein, der lebensbezogene Regeneration begünstigt.",
+      "socket_type": "gemstone",
+      "modifiers": {
+        "resource.health.regeneration": 0.3,
+        "resource.mana.regeneration": 0.2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "life",
+        "recovery"
+      ]
+    },
+    {
+      "id": "socketable.gemstone/mystical/onyx.3eae7ab3",
+      "socketable_key": "onyx",
+      "display_name": "Onyx",
+      "socketable_type": "gemstone",
+      "family": "mystical",
+      "subtype": "onyx",
+      "rarity_band": "rare",
+      "description": "Ein dunkler Edelstein mit schützender Resonanz gegen Schatten- und Todeskräfte.",
+      "socket_type": "gemstone",
+      "modifiers": {
+        "resistance.shadow": 4,
+        "resistance.death": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "shadow",
+        "warding"
+      ]
+    },
+    {
+      "id": "socketable.gemstone/celestial/star_opal.541e3086",
+      "socketable_key": "star_opal",
+      "display_name": "Sternenopal",
+      "socketable_type": "gemstone",
+      "family": "celestial",
+      "subtype": "star_opal",
+      "rarity_band": "epic",
+      "description": "Ein seltenes Mineral mit wechselnder, aber kontrollierbarer magischer Resonanz.",
+      "socket_type": "gemstone",
+      "modifiers": {
+        "attribute.intelligence": 2,
+        "magic.elemental.efficiency": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "celestial",
+        "hybrid"
+      ]
+    },
+    {
+      "id": "socketable.rune/weapon/rune_of_edge.f09f1687",
+      "socketable_key": "rune_of_edge",
+      "display_name": "Rune der Schneide",
+      "socketable_type": "rune",
+      "family": "weapon",
+      "subtype": "rune_of_edge",
+      "rarity_band": "uncommon",
+      "description": "Eine in Metall oder geeignete Werkstoffe eingebettete Rune zur Unterstützung physischer Angriffe.",
+      "socket_type": "rune",
+      "modifiers": {
+        "combat.physical_damage": 2,
+        "combat.precision": 1
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "weapon",
+        "physical"
+      ]
+    },
+    {
+      "id": "socketable.rune/weapon/rune_of_impact.2a3f296f",
+      "socketable_key": "rune_of_impact",
+      "display_name": "Rune des Aufpralls",
+      "socketable_type": "rune",
+      "family": "weapon",
+      "subtype": "rune_of_impact",
+      "rarity_band": "rare",
+      "description": "Eine Rune, die Wucht und kontrollierte Trefferwirkung unterstützt.",
+      "socket_type": "rune",
+      "modifiers": {
+        "combat.impact": 3,
+        "combat.stagger": 1
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "shield"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "impact",
+        "control"
+      ]
+    },
+    {
+      "id": "socketable.rune/defense/rune_of_guard.a51b5262",
+      "socketable_key": "rune_of_guard",
+      "display_name": "Rune der Wacht",
+      "socketable_type": "rune",
+      "family": "defense",
+      "subtype": "rune_of_guard",
+      "rarity_band": "uncommon",
+      "description": "Eine Schutzrune zur Stabilisierung von Abwehr und Blockverhalten.",
+      "socket_type": "rune",
+      "modifiers": {
+        "defense.physical": 2,
+        "combat.block_stability": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "shield",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "defense",
+        "physical"
+      ]
+    },
+    {
+      "id": "socketable.rune/defense/rune_of_resolve.4d344986",
+      "socketable_key": "rune_of_resolve",
+      "display_name": "Rune der Standhaftigkeit",
+      "socketable_type": "rune",
+      "family": "defense",
+      "subtype": "rune_of_resolve",
+      "rarity_band": "rare",
+      "description": "Eine Rune, die Konstitution und physischen Widerstand stärkt.",
+      "socket_type": "rune",
+      "modifiers": {
+        "attribute.constitution": 2,
+        "resistance.physical": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "armor",
+          "shield",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "defense",
+        "vitality"
+      ]
+    },
+    {
+      "id": "socketable.rune/magic/rune_of_flow.716a78d1",
+      "socketable_key": "rune_of_flow",
+      "display_name": "Rune des Flusses",
+      "socketable_type": "rune",
+      "family": "magic",
+      "subtype": "rune_of_flow",
+      "rarity_band": "rare",
+      "description": "Eine Rune zur Unterstützung des magischen Energieflusses.",
+      "socket_type": "rune",
+      "modifiers": {
+        "resource.mana.regeneration": 0.4,
+        "magic.channeling.efficiency": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "mana",
+        "spellcasting"
+      ]
+    },
+    {
+      "id": "socketable.rune/magic/rune_of_confluence.ec2286d6",
+      "socketable_key": "rune_of_confluence",
+      "display_name": "Rune der Konvergenz",
+      "socketable_type": "rune",
+      "family": "magic",
+      "subtype": "rune_of_confluence",
+      "rarity_band": "epic",
+      "description": "Eine anspruchsvolle Rune für die Verbindung körperlicher und magischer Aktionen.",
+      "socket_type": "rune",
+      "modifiers": {
+        "magic.hybrid.efficiency": 3,
+        "resource.mana.maximum": 5
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "hybrid",
+        "advanced"
+      ]
+    },
+    {
+      "id": "socketable.crystal/elemental/fire_crystal.67a703f8",
+      "socketable_key": "fire_crystal",
+      "display_name": "Feuerkristall",
+      "socketable_type": "crystal",
+      "family": "elemental",
+      "subtype": "fire_crystal",
+      "rarity_band": "uncommon",
+      "description": "Ein gespeicherter Feuerimpuls in kristalliner Form.",
+      "socket_type": "crystal",
+      "modifiers": {
+        "damage.fire": 2,
+        "resistance.fire": 3
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "fire",
+        "elemental"
+      ]
+    },
+    {
+      "id": "socketable.crystal/elemental/ice_crystal.f514263a",
+      "socketable_key": "ice_crystal",
+      "display_name": "Eiskristall",
+      "socketable_type": "crystal",
+      "family": "elemental",
+      "subtype": "ice_crystal",
+      "rarity_band": "uncommon",
+      "description": "Ein Kristall, der eine stabile Kälteresonanz hält.",
+      "socket_type": "crystal",
+      "modifiers": {
+        "damage.ice": 2,
+        "resistance.ice": 3
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "ice",
+        "elemental"
+      ]
+    },
+    {
+      "id": "socketable.crystal/elemental/storm_crystal.aeaefff7",
+      "socketable_key": "storm_crystal",
+      "display_name": "Sturmkristall",
+      "socketable_type": "crystal",
+      "family": "elemental",
+      "subtype": "storm_crystal",
+      "rarity_band": "rare",
+      "description": "Ein leitfähiger Kristall für blitzbezogene Magie.",
+      "socket_type": "crystal",
+      "modifiers": {
+        "damage.lightning": 2,
+        "magic.lightning.efficiency": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "lightning",
+        "elemental"
+      ]
+    },
+    {
+      "id": "socketable.crystal/mystical/void_crystal.5983890d",
+      "socketable_key": "void_crystal",
+      "display_name": "Leerenkristall",
+      "socketable_type": "crystal",
+      "family": "mystical",
+      "subtype": "void_crystal",
+      "rarity_band": "epic",
+      "description": "Ein Kristall mit Resonanz zu Leere und arkanen Grenzphänomenen.",
+      "socket_type": "crystal",
+      "modifiers": {
+        "magic.shadow.efficiency": 2,
+        "resistance.arcane": 3
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry",
+          "armor",
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "void",
+        "mystical"
+      ]
+    },
+    {
+      "id": "socketable.fragment/ancient/heartwood_fragment.5d2c01f6",
+      "socketable_key": "heartwood_fragment",
+      "display_name": "Splitter des Kernholzes",
+      "socketable_type": "fragment",
+      "family": "ancient",
+      "subtype": "heartwood_fragment",
+      "rarity_band": "rare",
+      "description": "Ein Splitter uralten Kernholzes, der auf Geflechtmagie reagieren kann.",
+      "socket_type": "fragment",
+      "modifiers": {
+        "attribute.willpower": 2,
+        "magic.weave.efficiency": 1
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "ancient",
+        "weave"
+      ]
+    },
+    {
+      "id": "socketable.fragment/underworld/shadow_fragment.467adf19",
+      "socketable_key": "shadow_fragment",
+      "display_name": "Schattenfragment",
+      "socketable_type": "fragment",
+      "family": "underworld",
+      "subtype": "shadow_fragment",
+      "rarity_band": "rare",
+      "description": "Ein Fragment mit gebundener Unterweltresonanz.",
+      "socket_type": "fragment",
+      "modifiers": {
+        "resistance.shadow": 3,
+        "magic.underworld.efficiency": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "underworld",
+        "shadow"
+      ]
+    },
+    {
+      "id": "socketable.fragment/soul/soul_shard.922f4405",
+      "socketable_key": "soul_shard",
+      "display_name": "Seelensplitter",
+      "socketable_type": "fragment",
+      "family": "soul",
+      "subtype": "soul_shard",
+      "rarity_band": "epic",
+      "description": "Ein sorgfältig stabilisierter Splitter seelischer Energie.",
+      "socket_type": "fragment",
+      "modifiers": {
+        "resource.mana.regeneration": 0.5,
+        "resistance.soul": 3
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry",
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "soul",
+        "mystical"
+      ]
+    },
+    {
+      "id": "socketable.soulstone/life/life_soulstone.6d2e0d20",
+      "socketable_key": "life_soulstone",
+      "display_name": "Lebensseelenstein",
+      "socketable_type": "soulstone",
+      "family": "life",
+      "subtype": "life_soulstone",
+      "rarity_band": "epic",
+      "description": "Ein gebundener Seelenstein, der lebensbezogene Eigenschaften unterstützt.",
+      "socket_type": "soulstone",
+      "modifiers": {
+        "resource.health.maximum": 10,
+        "resource.health.regeneration": 0.4
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "life",
+        "soul",
+        "recovery"
+      ]
+    },
+    {
+      "id": "socketable.soulstone/war/war_soulstone.bcb0fa53",
+      "socketable_key": "war_soulstone",
+      "display_name": "Kriegsseelenstein",
+      "socketable_type": "soulstone",
+      "family": "war",
+      "subtype": "war_soulstone",
+      "rarity_band": "epic",
+      "description": "Ein Seelenstein mit Resonanz zu Kampfeswillen und körperlicher Kraft.",
+      "socket_type": "soulstone",
+      "modifiers": {
+        "attribute.strength": 2,
+        "combat.physical_damage": 2
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "war",
+        "physical",
+        "soul"
+      ]
+    },
+    {
+      "id": "socketable.soulstone/arcane/arcane_soulstone.1e1ca3ff",
+      "socketable_key": "arcane_soulstone",
+      "display_name": "Arkaner Seelenstein",
+      "socketable_type": "soulstone",
+      "family": "arcane",
+      "subtype": "arcane_soulstone",
+      "rarity_band": "legendary",
+      "description": "Ein außergewöhnlich seltener Seelenstein mit starker arkaner Resonanz.",
+      "socket_type": "soulstone",
+      "modifiers": {
+        "attribute.intelligence": 2,
+        "resource.mana.maximum": 12,
+        "magic.arcane.efficiency": 3
+      },
+      "modifier_semantics": {
+        "values_are_baseline_contributions": true,
+        "same_kind_bonuses_stack": "fully_additive",
+        "no_automatic_diminishing_returns": true,
+        "final_resolution": "central_attribute_resource_combat_magic_and_resistance_systems"
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "insertion": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_insertion",
+        "specialist_selection": "determined_by_socket_type_and_host_item",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.socket_removal",
+        "may_require_materials": true,
+        "may_damage_socketable_or_socket": "recipe_and_service_rule_defined",
+        "player_self_service": false
+      },
+      "stacking": {
+        "duplicate_socketable_allowed": "host_item_socket_rules",
+        "duplicate_modifier_behavior": "fully_additive",
+        "unique_instance_required": true
+      },
+      "tags": [
+        "arcane",
+        "soul",
+        "legendary"
+      ]
+    }
+  ]
+}

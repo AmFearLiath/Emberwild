@@ -1,0 +1,46 @@
+{
+  "catalog_id": "catalog.armor_slots",
+  "version": "1.0.0",
+  "slots": [
+    {
+      "slot": "helm",
+      "display_name": "Helm",
+      "integrated_coverage": [
+        "head"
+      ]
+    },
+    {
+      "slot": "chest",
+      "display_name": "Brust",
+      "integrated_coverage": [
+        "torso",
+        "shoulders"
+      ]
+    },
+    {
+      "slot": "gloves",
+      "display_name": "Handschuhe",
+      "integrated_coverage": [
+        "hands",
+        "forearms"
+      ]
+    },
+    {
+      "slot": "pants",
+      "display_name": "Hose",
+      "integrated_coverage": [
+        "hips",
+        "thighs",
+        "knees"
+      ]
+    },
+    {
+      "slot": "shoes",
+      "display_name": "Schuhe",
+      "integrated_coverage": [
+        "feet",
+        "lower_legs_if_definition_allows"
+      ]
+    }
+  ]
+}

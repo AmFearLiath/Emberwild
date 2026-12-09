@@ -1,0 +1,69 @@
+{
+  "catalog_id": "catalog.shield_techniques",
+  "version": "1.0.0",
+  "techniques": [
+    {
+      "id": "technique.shield.basic_block",
+      "display_name": "Grundblock",
+      "tier": "basic",
+      "availability": "all_shields",
+      "description": "Fängt einen eingehenden Angriff abhängig von Blockwert, Stabilität, Deckung und Timing ab."
+    },
+    {
+      "id": "technique.shield.timed_parry",
+      "display_name": "Schildparade",
+      "tier": "basic",
+      "availability": "parry_capable_shields",
+      "description": "Lenkt einen Angriff in einem engen Zeitfenster ab und kann eine Konterchance eröffnen."
+    },
+    {
+      "id": "technique.shield.shield_bash",
+      "display_name": "Schildstoß",
+      "tier": "basic",
+      "availability": "bash_capable_shields",
+      "description": "Ein offensiver Stoß mit dem Schild; Wirkung und Unterbrechung hängen von Schild und Proficiency ab."
+    },
+    {
+      "id": "technique.shield.braced_guard",
+      "display_name": "Verankerter Schutz",
+      "tier": "basic",
+      "availability": "brace_capable_shields",
+      "description": "Stabilisiert die Position und verbessert die Fähigkeit, frontale Impulse abzufangen."
+    },
+    {
+      "id": "technique.shield.projectile_cover",
+      "display_name": "Geschossdeckung",
+      "tier": "basic",
+      "availability": "high_coverage_or_ranged_cover",
+      "description": "Nutzt die Schildfläche zur Deckung gegen geeignete Fernkampfangriffe."
+    },
+    {
+      "id": "technique.shield.parry_counter",
+      "display_name": "Parade-Konter",
+      "tier": "advanced",
+      "availability": "parry_focused_shields",
+      "description": "Verbindet eine erfolgreiche Parade unmittelbar mit einem Gegenangriff."
+    },
+    {
+      "id": "technique.shield.advancing_guard",
+      "display_name": "Vorrückende Deckung",
+      "tier": "advanced",
+      "availability": "high_stability_shields",
+      "description": "Ermöglicht kontrolliertes Vorrücken unter aktiver Schilddeckung."
+    },
+    {
+      "id": "technique.shield.shield_wall",
+      "display_name": "Schildwall",
+      "tier": "advanced",
+      "availability": "large_shields",
+      "description": "Eine defensive Haltung mit maximaler Ausrichtung und Deckung; konkrete Gruppenwirkung wird im Kampfsystem definiert."
+    },
+    {
+      "id": "technique.shield.arcane_ward",
+      "display_name": "Arkane Wehr",
+      "tier": "advanced",
+      "availability": "magic_channel_capable_shields",
+      "description": "Kanalisierung einer passenden magischen Abwehrwirkung über einen Schild; Zaubereffekte werden separat katalogisiert."
+    }
+  ]
+}

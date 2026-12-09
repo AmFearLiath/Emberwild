@@ -1,0 +1,934 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "E7",
+    "category": "Werkzeuge",
+    "subcategory": "Handwerks- und Spezialwerkzeuge",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "tool.crafting.fabric_scissors",
+            "name": "Stoffschere",
+            "category": "tools",
+            "subcategory": "tailoring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Scharfe Schere zum präzisen Zuschneiden von Stoffen, Garnen und textilen Werkstücken.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.tailor_workbench"
+            ],
+            "uses": [
+                "textile_cutting",
+                "tailoring"
+            ],
+            "tradable": true,
+            "notes": "Die Qualität beeinflusst Schnittgenauigkeit und Materialverluste."
+        },
+        {
+            "id": "tool.crafting.sewing_needle",
+            "name": "Nähnadel",
+            "category": "tools",
+            "subcategory": "tailoring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Schlanke Nadel zum Vernähen von Stoffen, Leder und anderen flexiblen Materialien.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "sewing",
+                "textile_repair",
+                "leather_sewing"
+            ],
+            "tradable": true,
+            "notes": "Als einzelnes Werkzeug oder Ersatzteil verwendbar. Verschleiß und Bruch können später abhängig von Material und Qualität definiert werden."
+        },
+        {
+            "id": "tool.crafting.needle_set",
+            "name": "Nadelset",
+            "category": "tools",
+            "subcategory": "tailoring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Zusammenstellung verschiedener Nadeln für feine, grobe und verstärkte Näharbeiten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.tailor_workbench"
+            ],
+            "uses": [
+                "tailoring",
+                "fine_sewing",
+                "leather_sewing"
+            ],
+            "tradable": true,
+            "notes": "Bündelt mehrere Nadeltypen als Inventargegenstand. Kein zusätzlicher Bonus gegenüber den enthaltenen Einzelwerkzeugen."
+        },
+        {
+            "id": "tool.crafting.measuring_tape",
+            "name": "Maßband",
+            "category": "tools",
+            "subcategory": "tailoring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Flexibles Messwerkzeug zum Abnehmen von Maßen und Prüfen von Werkstücken.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.tailor_workbench"
+            ],
+            "uses": [
+                "measurement",
+                "tailoring",
+                "leatherworking"
+            ],
+            "tradable": true,
+            "notes": "Kann auch bei der Herstellung von Rüstungen, Kleidung und Ausrüstung eingesetzt werden."
+        },
+        {
+            "id": "tool.crafting.tailors_chalk",
+            "name": "Schneiderkreide",
+            "category": "tools",
+            "subcategory": "tailoring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Markierkreide zum Anzeichnen von Schnittlinien und Mustern auf Stoffen.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "crafting_station.crafting_bench"
+            ],
+            "uses": [
+                "fabric_marking",
+                "tailoring"
+            ],
+            "tradable": true,
+            "notes": "Kann sich bei der Verwendung abnutzen. Ein Verbrauchsmodell ist noch festzulegen."
+        },
+        {
+            "id": "tool.crafting.weaving_shuttle",
+            "name": "Webschiffchen",
+            "category": "tools",
+            "subcategory": "tailoring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Handwerkzeug zum Führen des Schussfadens durch die Kettfäden beim Weben.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.carpentry_workbench"
+            ],
+            "uses": [
+                "weaving",
+                "textile_production"
+            ],
+            "tradable": true,
+            "notes": "Wird an einem Webstuhl eingesetzt. Der Webstuhl selbst gehört zur Betriebsausstattung."
+        },
+        {
+            "id": "tool.crafting.spinning_spindle",
+            "name": "Handspindel",
+            "category": "tools",
+            "subcategory": "tailoring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Einfaches Spinngerät zum Verdrehen loser Fasern zu Garn.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.carpentry_workbench"
+            ],
+            "uses": [
+                "spinning",
+                "yarn_production"
+            ],
+            "tradable": true,
+            "notes": "Handwerkliche Alternative zum stationären Spinnrad. Produktionsgeschwindigkeit und Garnqualität können später über Skill und Werkzeugqualität beeinflusst werden."
+        },
+        {
+            "id": "tool.crafting.leather_awl",
+            "name": "Lederahle",
+            "category": "tools",
+            "subcategory": "leatherworking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Spitzes Werkzeug zum Vorstechen von Löchern in Leder und festen Häuten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "leather_piercing",
+                "leather_sewing",
+                "saddlery"
+            ],
+            "tradable": true,
+            "notes": "Die Präzision beeinflusst Lochabstände und Materialbeschädigung."
+        },
+        {
+            "id": "tool.crafting.leather_punch",
+            "name": "Lederstanze",
+            "category": "tools",
+            "subcategory": "leatherworking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Stanzwerkzeug zum Herstellen gleichmäßiger Löcher in Leder und Lederplatten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "leather_punching",
+                "belt_production",
+                "leather_assembly"
+            ],
+            "tradable": true,
+            "notes": "Verschiedene Lochdurchmesser können später als austauschbare Werkzeugköpfe umgesetzt werden."
+        },
+        {
+            "id": "tool.crafting.leather_mallet",
+            "name": "Lederhammer",
+            "category": "tools",
+            "subcategory": "leatherworking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Hammer mit geeignetem Schlagkopf zum Formen, Glätten und Bearbeiten von Leder.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.carpentry_workbench"
+            ],
+            "uses": [
+                "leather_shaping",
+                "leather_assembly",
+                "leatherworking"
+            ],
+            "tradable": true,
+            "notes": "Soll Leder bearbeiten, ohne es durch harte Metallschläge unnötig zu beschädigen."
+        },
+        {
+            "id": "tool.crafting.leather_cutting_knife",
+            "name": "Lederschneidmesser",
+            "category": "tools",
+            "subcategory": "leatherworking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Speziell geformtes Messer zum Zuschneiden und Ausdünnen von Leder.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "leather_cutting",
+                "leather_thinning",
+                "leatherworking"
+            ],
+            "tradable": true,
+            "notes": "Von Jagd- und Häutungsmessern getrennt, da es für die präzise Weiterverarbeitung gegerbter Häute ausgelegt ist."
+        },
+        {
+            "id": "tool.crafting.saddlers_toolkit",
+            "name": "Sattlerwerkzeug",
+            "category": "tools",
+            "subcategory": "leatherworking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Zusammenstellung spezialisierter Werkzeuge zur Herstellung und Reparatur von Sätteln, Zaumzeug, Riemen und verstärkten Lederwaren.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.leatherworking_bench"
+            ],
+            "uses": [
+                "saddlery",
+                "harness_production",
+                "leather_repair"
+            ],
+            "tradable": true,
+            "notes": "Bündelt Ahle, Schneidwerkzeug, Stanzen und weitere Sattlerwerkzeuge. Einzelwerkzeuge bleiben separat verwendbar."
+        },
+        {
+            "id": "tool.crafting.pottery_spatula",
+            "name": "Töpferspachtel",
+            "category": "tools",
+            "subcategory": "pottery",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Flaches Werkzeug zum Glätten, Formen und Nacharbeiten von Ton und keramischen Werkstücken.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.carpentry_workbench"
+            ],
+            "uses": [
+                "clay_shaping",
+                "pottery",
+                "ceramic_finishing"
+            ],
+            "tradable": true,
+            "notes": "Kann aus Holz, Knochen oder geeigneten anderen Werkstoffen gefertigt werden."
+        },
+        {
+            "id": "tool.crafting.pottery_modeling_set",
+            "name": "Modellierwerkzeugset",
+            "category": "tools",
+            "subcategory": "pottery",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Set aus unterschiedlich geformten Werkzeugen zum Modellieren, Strukturieren und Verzieren von Tonarbeiten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.carpentry_workbench"
+            ],
+            "uses": [
+                "clay_modeling",
+                "ceramic_decoration",
+                "pottery"
+            ],
+            "tradable": true,
+            "notes": "Die Werkzeuge dienen der Formgebung und Verzierung, nicht dem Brennen keramischer Werkstücke."
+        },
+        {
+            "id": "tool.crafting.clay_knife",
+            "name": "Tonmesser",
+            "category": "tools",
+            "subcategory": "pottery",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Schneidwerkzeug zum Teilen, Trimmen und Nachbearbeiten von Ton und weichen keramischen Werkstoffen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "clay_cutting",
+                "pottery",
+                "ceramic_finishing"
+            ],
+            "tradable": true,
+            "notes": "Kein Ersatz für allgemeine Messer oder Lederschneidwerkzeuge."
+        },
+        {
+            "id": "tool.crafting.pottery_wire",
+            "name": "Töpferdraht",
+            "category": "tools",
+            "subcategory": "pottery",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Dünner, gespannter Draht zum sauberen Abtrennen geformter Tonstücke von einer Arbeitsfläche oder Töpferscheibe.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "clay_separation",
+                "pottery"
+            ],
+            "tradable": true,
+            "notes": "Kann als Drahtwerkzeug mit austauschbaren Griffen gefertigt werden."
+        },
+        {
+            "id": "tool.crafting.glassblowing_pipe",
+            "name": "Glasbläserpfeife",
+            "category": "tools",
+            "subcategory": "glassmaking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Langes Metallrohr zum Aufnehmen und Formen von geschmolzener Glasmasse durch kontrolliertes Blasen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "glass_blowing",
+                "glass_shaping"
+            ],
+            "tradable": true,
+            "notes": "Benötigt eine geeignete Glaswerkstatt und hohe Temperatur. Keine eigenständige Produktionsstation."
+        },
+        {
+            "id": "tool.crafting.glassmakers_tongs",
+            "name": "Glasmacherzange",
+            "category": "tools",
+            "subcategory": "glassmaking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Hitzebeständige Zange zum Greifen, Drehen und Formen heißer Glaswerkstücke.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "hot_glass_handling",
+                "glass_shaping"
+            ],
+            "tradable": true,
+            "notes": "Material und Griffisolierung müssen für hohe Temperaturen geeignet sein."
+        },
+        {
+            "id": "tool.crafting.glassblowing_toolkit",
+            "name": "Glasbläserwerkzeug",
+            "category": "tools",
+            "subcategory": "glassmaking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Zusammenstellung von Werkzeugen zum Formen, Aufweiten und Nacharbeiten heißer Glasmasse.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.glassworks"
+            ],
+            "uses": [
+                "glass_blowing",
+                "glass_shaping",
+                "glass_finishing"
+            ],
+            "tradable": true,
+            "notes": "Die Glaswerkstatt ist eine stationäre Produktionsstätte. Dieses Set enthält ausschließlich transportable Handwerkzeuge."
+        },
+        {
+            "id": "tool.crafting.glass_cutter",
+            "name": "Glasschneider",
+            "category": "tools",
+            "subcategory": "glassmaking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Präzisionswerkzeug zum Anritzen und kontrollierten Brechen abgekühlter Glasplatten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "glass_cutting",
+                "glass_plate_production"
+            ],
+            "tradable": true,
+            "notes": "Nicht für das Schneiden geschmolzener Glasmasse geeignet."
+        },
+        {
+            "id": "tool.crafting.mortar_and_pestle",
+            "name": "Mörser und Stößel",
+            "category": "tools",
+            "subcategory": "alchemy",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Robustes Gefäß mit Stößel zum Zerkleinern, Zerreiben und Vermischen von Kräutern, Mineralien und anderen Rohstoffen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.stoneworking_bench"
+            ],
+            "uses": [
+                "ingredient_grinding",
+                "powder_production",
+                "alchemy"
+            ],
+            "tradable": true,
+            "notes": "Werkstoff und Qualität beeinflussen mögliche Verunreinigungen und die Feinheit des Mahlguts."
+        },
+        {
+            "id": "tool.crafting.alchemical_distillation_set",
+            "name": "Destillierwerkzeugset",
+            "category": "tools",
+            "subcategory": "alchemy",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Zusammenstellung von Verbindungsstücken, Kühlrohren und Hilfswerkzeugen für einfache Destillationsvorgänge.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.alchemy_workbench"
+            ],
+            "uses": [
+                "distillation",
+                "liquid_refining",
+                "alchemy"
+            ],
+            "tradable": true,
+            "notes": "Stationäre Heiz- und Auffangvorrichtungen gehören zur Alchemiewerkstatt und nicht zum Set."
+        },
+        {
+            "id": "tool.crafting.alchemical_retort",
+            "name": "Alchemistische Retorte",
+            "category": "tools",
+            "subcategory": "alchemy",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Hitzebeständiges Gefäß mit Ableitung zur kontrollierten Erhitzung und Trennung von Stoffgemischen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.glassworks"
+            ],
+            "uses": [
+                "distillation",
+                "chemical_processing",
+                "alchemy"
+            ],
+            "tradable": true,
+            "notes": "Wird als wiederverwendbares Arbeitsgefäß geführt. Bruch und Reparatur sind über die Haltbarkeitsmechanik abzubilden."
+        },
+        {
+            "id": "tool.crafting.alchemical_balance",
+            "name": "Alchemistische Waage",
+            "category": "tools",
+            "subcategory": "alchemy",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Präzise Waage zum Abmessen kleiner Mengen von Pulvern, Kräutern und anderen alchemistischen Zutaten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "ingredient_measurement",
+                "alchemy",
+                "fine_crafting"
+            ],
+            "tradable": true,
+            "notes": "Höhere Qualität verbessert die Messgenauigkeit und kann Rezepttoleranzen beeinflussen."
+        },
+        {
+            "id": "tool.crafting.precision_pipette",
+            "name": "Präzisionspipette",
+            "category": "tools",
+            "subcategory": "alchemy",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Feines Dosierwerkzeug zum kontrollierten Abmessen und Übertragen kleiner Flüssigkeitsmengen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.glassworks"
+            ],
+            "uses": [
+                "liquid_measurement",
+                "alchemy",
+                "chemical_processing"
+            ],
+            "tradable": true,
+            "notes": "Wiederverwendbar, sofern sie gereinigt und nicht beschädigt wird."
+        },
+        {
+            "id": "tool.crafting.jewelry_hammer",
+            "name": "Juwelierhammer",
+            "category": "tools",
+            "subcategory": "jewelry",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Kleiner, fein ausbalancierter Hammer für die präzise Formgebung dünner Metallteile und Schmuckkomponenten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "jewelry_metalworking",
+                "fine_shaping",
+                "metal_detailing"
+            ],
+            "tradable": true,
+            "notes": "Nicht mit dem allgemeinen Schmiedehammer gleichzusetzen. Die Präzision steht im Vordergrund."
+        },
+        {
+            "id": "tool.crafting.gemstone_setting_pliers",
+            "name": "Fasszange",
+            "category": "tools",
+            "subcategory": "jewelry",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Feine Zange zum Positionieren und Fixieren von Edelsteinen in Fassungen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "gemstone_setting",
+                "jewelry_crafting"
+            ],
+            "tradable": true,
+            "notes": "Die Qualität beeinflusst die Präzision und das Risiko, empfindliche Steine zu beschädigen."
+        },
+        {
+            "id": "tool.crafting.gemstone_holder",
+            "name": "Edelsteinhalter",
+            "category": "tools",
+            "subcategory": "jewelry",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Kleine Haltevorrichtung zum sicheren Fixieren von Edelsteinen während des Schleifens und Fassens.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.carpentry_workbench"
+            ],
+            "uses": [
+                "gemstone_holding",
+                "gemstone_cutting",
+                "jewelry_crafting"
+            ],
+            "tradable": true,
+            "notes": "Kann verschiedene Größen aufnehmen. Stationäre Schleifmaschinen sind nicht Bestandteil dieses Werkzeugs."
+        },
+        {
+            "id": "tool.crafting.jewelry_polishing_tool",
+            "name": "Juwelier-Polierwerkzeug",
+            "category": "tools",
+            "subcategory": "jewelry",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Feines Handwerkzeug zum Glätten und Polieren kleiner Metall- und Schmuckoberflächen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "jewelry_polishing",
+                "metal_finishing"
+            ],
+            "tradable": true,
+            "notes": "Poliermittel selbst sind Verbrauchs- oder Verarbeitungsgüter und werden separat katalogisiert."
+        },
+        {
+            "id": "tool.crafting.folding_bone",
+            "name": "Falzbein",
+            "category": "tools",
+            "subcategory": "bookbinding",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Glattes, längliches Werkzeug zum Falzen, Glätten und Falten von Papier, Pergament und dünnen Stofflagen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.carpentry_workbench"
+            ],
+            "uses": [
+                "paper_folding",
+                "bookbinding",
+                "parchment_working"
+            ],
+            "tradable": true,
+            "notes": "Kann aus Knochen, Horn oder einem anderen geeigneten glatten Werkstoff gefertigt werden."
+        },
+        {
+            "id": "tool.crafting.bookbinding_awl",
+            "name": "Buchbinderahle",
+            "category": "tools",
+            "subcategory": "bookbinding",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Feine Ahle zum Vorstechen von Bindelöchern in Papierlagen, Pergament und Buchdeckeln.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "bookbinding",
+                "paper_piercing",
+                "document_assembly"
+            ],
+            "tradable": true,
+            "notes": "Von der Lederahle durch ihre feinere Spitze und den Einsatzzweck unterschieden."
+        },
+        {
+            "id": "tool.crafting.bookbinding_brush",
+            "name": "Buchbinderpinsel",
+            "category": "tools",
+            "subcategory": "bookbinding",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Feiner Pinsel zum gleichmäßigen Auftragen von Leim und zum Reinigen empfindlicher Papieroberflächen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.carpentry_workbench"
+            ],
+            "uses": [
+                "glue_application",
+                "bookbinding",
+                "paper_cleaning"
+            ],
+            "tradable": true,
+            "notes": "Kann auch bei anderen präzisen Klebearbeiten eingesetzt werden."
+        },
+        {
+            "id": "tool.crafting.resonance_tuning_tool",
+            "name": "Resonanzstimmwerkzeug",
+            "category": "tools",
+            "subcategory": "specialized",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Hochwertig",
+            "description": "Präzises Spezialwerkzeug zum Erkennen und vorsichtigen Abstimmen feiner Schwingungen in resonanzfähigen Werkstoffen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.arcane_workshop"
+            ],
+            "uses": [
+                "resonance_testing",
+                "resonance_tuning",
+                "enchanted_material_processing"
+            ],
+            "tradable": true,
+            "notes": "Erzeugt keine Magie und verleiht keine Kampfboni. Die Anwendung setzt eine definierte Resonanzmechanik und geeignete Werkstoffe voraus."
+        },
+        {
+            "id": "tool.crafting.essence_dropper",
+            "name": "Essenzdosierer",
+            "category": "tools",
+            "subcategory": "specialized",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Feines Dosierinstrument zur kontrollierten Übertragung kleiner Mengen empfindlicher alchemistischer oder magischer Flüssigkeiten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.arcane_workshop"
+            ],
+            "uses": [
+                "essence_measurement",
+                "alchemical_processing",
+                "enchanted_material_processing"
+            ],
+            "tradable": true,
+            "notes": "Kein eigenständiger magischer Gegenstand. Seine besondere Eignung liegt in der präzisen Dosierung empfindlicher Stoffe."
+        },
+        {
+            "id": "tool.crafting.crystal_grip",
+            "name": "Kristallspannhalter",
+            "category": "tools",
+            "subcategory": "specialized",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Stabile Haltevorrichtung zur Fixierung empfindlicher Kristalle während der Bearbeitung.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.smithy"
+            ],
+            "uses": [
+                "crystal_holding",
+                "crystal_cutting",
+                "resonance_material_processing"
+            ],
+            "tradable": true,
+            "notes": "Schützt empfindliche Kristallstrukturen vor unkontrolliertem Druck. Keine automatische Verstärkung oder Veredelung des Kristalls."
+        },
+        {
+            "id": "tool.crafting.specialized_crafting_kit",
+            "name": "Spezialhandwerksset",
+            "category": "tools",
+            "subcategory": "specialized",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Zusammenstellung ausgewählter kleiner Werkzeuge für vielseitige Fein- und Spezialarbeiten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "crafting_station.crafting_bench"
+            ],
+            "uses": [
+                "fine_crafting",
+                "small_repairs",
+                "specialized_work"
+            ],
+            "tradable": true,
+            "notes": "Allgemeines Set für kleinere Arbeiten. Es ersetzt keine berufsspezifischen Werkzeuge wie Glasbläserpfeife, Fasszange oder Destillierwerkzeugset."
+        }
+    ]
+}

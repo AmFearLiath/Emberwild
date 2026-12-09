@@ -1,0 +1,33 @@
+{
+    "engine":  "legacy",
+    "version":  "2.0.0-dev",
+    "server":  {
+                   "host":  "localhost",
+                   "port":  3307,
+                   "apiPrefix":  "/api"
+               },
+    "database":  {
+                     "enabled":  false,
+                     "host":  "localhost",
+                     "port":  3307,
+                     "name":  "emberwild",
+                     "user":  "root",
+                     "password":  ""
+                 },
+    "admin":  {
+                  "defaultAdminUser":  "Admin",
+                  "allowRegistration":  true
+              },
+    "discord":  {
+                    "enabled":  true,
+                    "clientId":  "1569297037592109079",
+                    "clientSecret":  "",
+                    "redirectUri":  "http://localhost:8000/",
+                    "scope":  "identify email",
+                    "guildId":  ""
+                },
+    "dayNight":  {
+                     "dayMinutes":  30,
+                     "nightMinutes":  12
+                 }
+}

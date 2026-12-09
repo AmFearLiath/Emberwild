@@ -1,0 +1,15 @@
+{
+  "catalog_id": "D3",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-013"
+  ],
+  "changes": [
+    {
+      "type": "retain_canonical",
+      "id": "consumable.poison.basic_antidote",
+      "reason": "Kanonische Definition des einfachen Gegengifts; Beschreibung und Migrationshinweis präzisiert."
+    }
+  ]
+}

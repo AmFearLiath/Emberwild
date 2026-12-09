@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Emberwild Map & Minimap Stylesheet
+   Controls #hud-map, #hud-minimap, markers, compass ring & area plates
+   ========================================================================== */
+
+/* Fullscreen Area Map (Tab) */
+#hud-map {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(ellipse at 50% 50%, rgba(4,4,6,0.42) 0%, rgba(4,4,6,0.62) 60%, rgba(0,0,0,0.8) 100%);
+}
+
+#hud-map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#ui.map-open #ui-banner {
+  visibility: hidden;
+}
+
+#hud-map .mp-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4.5vh;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--parch-bright);
+  text-shadow: 0 0 22px rgba(255,140,60,.35), 0 2px 3px #000;
+  padding-left: .26em;
+}
+
+#hud-map .mp-sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(4.5vh + 40px);
+  text-align: center;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--parch-dim);
+  text-shadow: 0 1px 2px #000;
+}
+
+#hud-map .mp-legend {
+  position: absolute;
+  left: 50%;
+  top: calc(4.5vh + 68px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--parch);
+  text-shadow: 0 1px 2px #000;
+  background: rgba(8,8,10,0.6);
+  border: 1px solid rgba(120,100,80,0.35);
+  padding: 6px 16px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+#hud-map .mp-legend canvas {
+  position: static;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+#hud-map .mp-legend kbd {
+  margin-left: 4px;
+}
+
+/* Circular HUD Minimap (Top-Right) */
+#hud-minimap {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  width: 236px;
+  transform-origin: 100% 0;
+  transform: scale(var(--hud-s, 1));
+  pointer-events: none;
+}
+
+#hud-minimap canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 236px;
+  height: 236px;
+}
+
+#hud-minimap .mm-hit {
+  position: absolute;
+  left: 22px;
+  top: 22px;
+  width: 192px;
+  height: 192px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#hud-minimap .mm-name {
+  position: absolute;
+  left: 50%;
+  top: 222px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  min-width: 150px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--parch-bright);
+  padding: 4px 16px 5px;
+  background: linear-gradient(180deg, #2c2926, #141210);
+  border: 1px solid #5a4e42;
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,230,190,.12);
+  text-shadow: 0 1px 2px #000;
+}
+
+#hud-minimap .mm-name::before,
+#hud-minimap .mm-name::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--ember-deep);
+  transform: translateY(-50%) rotate(45deg);
+  border: 1px solid #000;
+  box-shadow: 0 0 6px var(--ember-glow);
+}
+
+#hud-minimap .mm-name::before { left: 4px; }
+#hud-minimap .mm-name::after { right: 4px; }
+
+/* Ingame Clock Capsule under Minimap */
+#hud-minimap .mm-clock {
+  position: absolute;
+  left: 50%;
+  top: 256px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 12px;
+  background: radial-gradient(ellipse at 50% 20%, rgba(38, 26, 16, 0.96), rgba(16, 11, 8, 0.98));
+  border: 1px solid #7d5a32;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 220, 140, 0.2);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  user-select: none;
+  z-index: 5;
+}
+
+#hud-minimap .mm-clock:hover {
+  border-color: #ffd87a;
+  box-shadow: 0 0 12px rgba(255, 216, 122, 0.45), inset 0 1px 0 rgba(255, 220, 140, 0.3);
+  transform: translateX(-50%) scale(1.05);
+}
+
+.mm-clock-icon {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mm-clock-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mm-clock-icon.night {
+  color: #85c1e9;
+  filter: drop-shadow(0 0 4px rgba(133, 193, 233, 0.6));
+}
+
+.mm-clock-icon.day {
+  color: #ffd87a;
+  filter: drop-shadow(0 0 4px rgba(255, 216, 122, 0.6));
+}
+
+.mm-clock-time {
+  font-family: Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff2d1;
+  letter-spacing: 0.5px;
+}
+
+.mm-clock-divider {
+  color: #8c7355;
+  font-size: 11px;
+}
+
+.mm-clock-day {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 10.5px;
+  color: #ffd87a;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.mm-clock-phase {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 9.5px;
+  color: #baa48a;
+  letter-spacing: 0.2px;
+}
+

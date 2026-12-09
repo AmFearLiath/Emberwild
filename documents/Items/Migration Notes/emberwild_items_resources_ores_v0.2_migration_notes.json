@@ -1,0 +1,76 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.ores.migration_notes",
+        "source_version": "0.1.0",
+        "target_version": "0.2.0",
+        "status": "draft",
+        "title": "Migrations- und Änderungsnotizen – Erze und metallische Rohstoffe"
+    },
+    "summary": {
+        "original_item_count": 17,
+        "target_item_count": 18,
+        "added_items": 1,
+        "removed_items": 0,
+        "preserved_existing_ids": true,
+        "json_validated": true
+    },
+    "added_items": [
+        {
+            "id": "res.ore.zinc",
+            "name": "Zinkerz",
+            "reason": "Zink ist für die Messingherstellung erforderlich, hatte im bisherigen Rohstoffkatalog aber keine eigene natürliche Quelle."
+        }
+    ],
+    "clarifications": [
+        {
+            "id": "res.ore.blood_iron",
+            "decision": "Bluteisen bleibt der Name des Erzes; Bluteisenbarren beziehungsweise gewonnenes Bluteisen sind die nachgelagerte Materialstufe in B. Der frühere Bluteisenstein-Eintrag aus A2 wird nicht zusätzlich geführt."
+        },
+        {
+            "id": "res.ore.darksteel",
+            "decision": "Dunkelstahlerz ist das natürliche Ausgangsmaterial. Dunkelstahl ist das daraus hergestellte Metall beziehungsweise die Legierung in B."
+        },
+        {
+            "id": "res.ore.resonant_metal",
+            "decision": "Resonanzmetallerz ist Rohstoff. Resonanzmetallbarren gehören nach B3; magisch weiterveredelte Werkstoffe nach B6."
+        },
+        {
+            "id": "res.ore.heart_metal",
+            "decision": "Herzmetallerz ist von Herzstein aus A2 zu unterscheiden. Das Erz liefert die metallische Rohstofflinie; Herzstein bleibt ein Gestein."
+        },
+        {
+            "id": "res.ore.primordial_metal",
+            "decision": "Urmetall bleibt als äußerst seltener natürlicher Rohstoff erhalten. Das gewonnene Metall gehört in B3."
+        },
+        {
+            "id": "res.ore.molten_nickel",
+            "decision": "Glutnickelerz bleibt die einzige derzeit vorgesehene Nickelquelle. Ein zusätzliches generisches Nickelerz wird nicht angelegt."
+        },
+        {
+            "id": "res.ore.meteoric_iron",
+            "decision": "Sterneneisen bleibt ein ereignisgebundener Rohstoff aus Meteoriteneinschlägen und wird nicht als normale Minenressource behandelt."
+        }
+    ],
+    "not_added_yet": [
+        {
+            "name": "Chromerz",
+            "reason": "Nur ergänzen, wenn eine konkrete Legierung, Ausrüstung oder Produktionskette Chrom tatsächlich benötigt."
+        },
+        {
+            "name": "Wolframerz",
+            "reason": "Nur ergänzen, wenn eine konkrete Verwendung für Wolfram festgelegt wird."
+        },
+        {
+            "name": "Kohlerohstoff",
+            "reason": "A8 enthält bereits Naturkohle. Diese Quelle und ihre Verarbeitungsstufen sollen bei der A8-Bereinigung geklärt werden, statt hier eine Dublette zu erzeugen."
+        }
+    ],
+    "future_cleanup": [
+        "B3 um Zink als gewonnenes Metall und Messing als Legierung mit Zinkquelle ergänzen beziehungsweise prüfen.",
+        "B3-Rezepte für Stahl auf einen geeigneten Kohlenstoffträger aus A8 beziehungsweise eine definierte verarbeitete Kohlenstoffstufe abstimmen.",
+        "A2-Bluteisenstein-Verweis als erledigt markieren; Bluteisen wird ausschließlich in A3 als Erz geführt.",
+        "B3 und B6 konsequent zwischen gewonnenem Metall, Metallbarren und magisch weiterveredeltem Werkstoff trennen.",
+        "Bei A8 Naturkohle und gegebenenfalls Koks als Rohstoff beziehungsweise verarbeitetes Produkt sauber abgrenzen.",
+        "Bei Dunkelstahlerz später entscheiden, ob es ein einzelnes natürliches Erz mit mehreren Bestandteilen oder eine ungewöhnliche metallreiche Lagerstättenart ist; keine zusätzlichen Erzbestandteile ohne Lore- und Rezeptbedarf anlegen."
+    ]
+}

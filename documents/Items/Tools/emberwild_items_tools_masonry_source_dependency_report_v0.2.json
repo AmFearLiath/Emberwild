@@ -1,0 +1,180 @@
+{
+  "document": "Emberwild E3 – Quellen- und Abhängigkeitsprüfung",
+  "version": "0.2",
+  "catalog_id": "E3",
+  "catalog_file": "Items/Tools/emberwild_items_tools_masonry_v0.2.json",
+  "source_registry": "Items/Planning/emberwild_item_registry_v1.6.json",
+  "rules": [
+    "sources und uses bleiben beschreibende Freitextfelder gemäß MAT-025.",
+    "Ein nicht auflösbarer Quellenname wird nicht durch eine vermutete Item-ID ersetzt.",
+    "Vorhandene kanonische Itemnamen werden exakt verwendet, wenn die Identität eindeutig ist."
+  ],
+  "resolved_source_names": [
+    {
+      "name": "Eisenbarren",
+      "item_id": "mat.metal.iron_ingot"
+    },
+    {
+      "name": "Stahlbarren",
+      "item_id": "mat.metal.steel_ingot"
+    },
+    {
+      "name": "Dunkelstahlbarren",
+      "item_id": "mat.metal.darksteel_ingot"
+    },
+    {
+      "name": "Holzleisten",
+      "item_id": "mat.wood.wooden_slats"
+    },
+    {
+      "name": "Holzbretter",
+      "item_id": "mat.wood.planks"
+    },
+    {
+      "name": "Holzbalken",
+      "item_id": "mat.wood.beams"
+    },
+    {
+      "name": "Metallstange",
+      "item_id": "mat.metal.metal_rod"
+    },
+    {
+      "name": "Metallblech",
+      "item_id": "mat.metal.metal_sheet"
+    },
+    {
+      "name": "Metallbeschläge",
+      "item_id": "mat.metal.metal_fittings"
+    },
+    {
+      "name": "Schleifmittel",
+      "item_id": "consumable.maintenance.grinding_compound"
+    },
+    {
+      "name": "Seil",
+      "item_id": "consumable.misc.rope"
+    },
+    {
+      "name": "Naturpigment",
+      "item_id": "res.misc.natural_pigment"
+    },
+    {
+      "name": "Tiefenwurzelholz",
+      "item_id": "res.wood.deep_root"
+    },
+    {
+      "name": "Resonanzmetall",
+      "item_id": "mat.enchanted.resonance_metal"
+    },
+    {
+      "name": "Kristallsplitter",
+      "item_id": "res.stone.crystal_shard"
+    },
+    {
+      "name": "Tiefengranit",
+      "item_id": "res.stone.deep_granite"
+    }
+  ],
+  "unresolved_or_ambiguous_sources": [
+    {
+      "name": "Holzgriff",
+      "affected_items": [
+        "tool.masonry.stone_cutter",
+        "tool.masonry.stone_file",
+        "tool.masonry.stone_polisher",
+        "tool.masonry.masons_trowel",
+        "tool.masonry.pointing_trowel",
+        "tool.masonry.brick_cutting_tool",
+        "tool.masonry.masons_hammer",
+        "tool.masonry.mortar_mixer",
+        "tool.masonry.tile_cutter"
+      ],
+      "resolution": "missing_canonical_component"
+    },
+    {
+      "name": "Metallgriff",
+      "affected_items": [
+        "tool.masonry.stone_file"
+      ],
+      "resolution": "missing_canonical_component"
+    },
+    {
+      "name": "Harter Schleifstein",
+      "affected_items": [
+        "tool.masonry.stone_file"
+      ],
+      "resolution": "ambiguous_against_D5_Schleifstein"
+    },
+    {
+      "name": "Poliermaterial",
+      "affected_items": [
+        "tool.masonry.stone_polisher"
+      ],
+      "resolution": "missing_canonical_component"
+    },
+    {
+      "name": "Stahlkante",
+      "affected_items": [
+        "tool.masonry.brick_cutting_tool"
+      ],
+      "resolution": "missing_canonical_component"
+    },
+    {
+      "name": "Glas",
+      "affected_items": [
+        "tool.masonry.level"
+      ],
+      "resolution": "no_general_glass_material"
+    },
+    {
+      "name": "Metallgewicht",
+      "affected_items": [
+        "tool.masonry.plumb_bob"
+      ],
+      "resolution": "missing_canonical_component"
+    }
+  ],
+  "catalog_overlaps_review": [
+    {
+      "other_catalog": "E1",
+      "items": [
+        "tool.gathering.mining_hammer",
+        "tool.gathering.geological_hammer",
+        "tool.gathering.mineral_chisel",
+        "tool.gathering.crystal_chisel"
+      ],
+      "decision": "Keine Dublette: E1 dient Abbau, Probenentnahme und vorsichtiger Kristallgewinnung; E3 dient Formgebung, Steinmetz- und Bauarbeiten."
+    },
+    {
+      "other_catalog": "E2",
+      "items": [
+        "tool.woodworking.carpenters_hammer",
+        "tool.woodworking.measuring_square",
+        "tool.woodworking.wood_gauge"
+      ],
+      "decision": "Keine Dublette: E2 ist auf Holzverarbeitung und Zimmermannsarbeiten ausgerichtet; E3-Messwerkzeuge sind für Mauerwerk und Steinmetzarbeiten bestimmt."
+    },
+    {
+      "other_catalog": "E4",
+      "items": [
+        "tool.metalworking.blacksmith_hammer",
+        "tool.metalworking.hand_hammer",
+        "tool.metalworking.sledge_hammer",
+        "tool.metalworking.blacksmith_chisel"
+      ],
+      "decision": "Keine Dublette: E4-Werkzeuge bearbeiten Metall; E3-Werkzeuge bearbeiten Stein und mineralische Bauteile."
+    },
+    {
+      "other_catalog": "E7",
+      "items": [
+        "tool.crafting.jewelry_hammer",
+        "tool.crafting.jewelry_polishing_tool"
+      ],
+      "decision": "Keine Dublette: E7 dient Schmuck- und Spezialhandwerk, E3 der Steinbearbeitung und dem Bau."
+    }
+  ],
+  "item_count": 27,
+  "new_item_ids": [],
+  "removed_item_ids": [],
+  "status": "reviewed_with_open_component_dependencies"
+}

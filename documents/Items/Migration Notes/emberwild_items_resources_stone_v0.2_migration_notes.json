@@ -1,0 +1,135 @@
+{
+  "catalog": {
+    "id": "emberwild.items.resources.stone.migration_notes",
+    "source_version": "0.1",
+    "target_version": "0.2",
+    "status": "draft",
+    "title": "Migrations- und Änderungsnotizen – Steine und Gesteine"
+  },
+  "summary": {
+    "original_item_count": 34,
+    "target_item_count": 33,
+    "removed_from_this_catalog": 6,
+    "new_items": 5,
+    "existing_ids_preserved": true
+  },
+  "removed_or_reassigned": [
+    {
+      "id": "res.stone.gravel",
+      "name": "Kies",
+      "decision": "Aus A2 entfernt; in A7 als loses Boden- und Sedimentmaterial führen.",
+      "reason": "Kies ist für die Inventar- und Materialsystematik ein loses Erd-/Bodenmaterial und überschneidet sich mit A7."
+    },
+    {
+      "id": "res.stone.sand",
+      "name": "Sand",
+      "decision": "Aus A2 entfernt; in A7 führen.",
+      "reason": "Gewöhnlicher Sand ist loses Sediment. Quarzsand bleibt in A2 als gezielt nutzbarer mineralischer Rohstoff für Glas."
+    },
+    {
+      "id": "res.stone.clay",
+      "name": "Ton",
+      "decision": "Aus A2 entfernt; in A7 führen.",
+      "reason": "Formbarer Ton ist ein Erdmaterial. A2 behält Lehmstein als verfestigtes Sedimentgestein."
+    },
+    {
+      "id": "res.stone.mineral_earth",
+      "name": "Mineralerde",
+      "decision": "Aus A2 entfernt; in A7 führen.",
+      "reason": "Mineralreiche Erde gehört in die Boden- und Erdmaterialien und ist dort bereits vorgesehen."
+    },
+    {
+      "id": "res.stone.lime",
+      "name": "Kalk",
+      "decision": "Aus A2 entfernt; als verarbeitetes Material in B2 führen.",
+      "reason": "Der bestehende Datensatz beschreibt Kalk ausdrücklich als durch Verarbeitung von Kalkstein gewonnenes Produkt, nicht als natürliches Gestein."
+    },
+    {
+      "id": "res.stone.mineral_vein",
+      "name": "Mineralader",
+      "decision": "Aus dem Inventarkatalog entfernt; als Lagerstätten-/Weltobjekt definieren.",
+      "reason": "Eine Mineralader ist eine geologische Fundstelle beziehungsweise Abbaustätte und kein transportierbarer Rohstoff."
+    },
+    {
+      "id": "res.stone.pumice",
+      "name": "Bimsstein",
+      "decision": "Aus A8 nach A2 übernommen und als A2-Item ergänzt.",
+      "reason": "Bimsstein ist ein natürliches vulkanisches Gestein und passt fachlich in Steine und Gesteine."
+    }
+  ],
+  "new_items": [
+    {
+      "id": "res.stone.feldspar",
+      "name": "Feldspat",
+      "reason": "Häufiges gesteinsbildendes Mineral, das als Rohstoff für keramische Massen und Glasuren dient. Die genaue Zusammensetzung kann je nach Lagerstätte variieren."
+    },
+    {
+      "id": "res.stone.soda_mineral",
+      "name": "Soda-Mineral",
+      "reason": "Natürliches, natriumreiches Mineral aus trockenen Salz- und Verdunstungslagerstätten. Kann nach Aufbereitung als Flussmittel bei der Glasherstellung dienen."
+    },
+    {
+      "id": "res.stone.flux_mineral",
+      "name": "Flussmittelmineral",
+      "reason": "Mineralischer Rohstoff, der nach geeigneter Aufbereitung als Flussmittel bei der Metallverarbeitung eingesetzt werden kann. Die konkrete Rezeptur hängt vom jeweiligen Erz und Schmelzverfahren ab."
+    },
+    {
+      "id": "res.stone.borax_mineral",
+      "name": "Boraxmineral",
+      "reason": "Borathaltiges Mineral aus seltenen Verdunstungs- und Salzlagerstätten. Nach Aufbereitung als Hilfsstoff für bestimmte Glasuren, Glas- und Metallarbeiten geeignet."
+    },
+    {
+      "id": "res.stone.pumice",
+      "name": "Bimsstein",
+      "reason": "Sehr poröses, leichtes vulkanisches Gestein, das durch das Entweichen von Gasen aus erstarrender Lava entsteht. Geeignet als leichter Zuschlagstoff und als Schleif- beziehungsweise Poliermaterial."
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "res.stone.crystal_shard",
+      "decision": "Generische Kristallfragmente ohne festgelegte Magie; die Herkunftskristallart bestimmt die Eigenschaften."
+    },
+    {
+      "id": "res.stone.night_crystal",
+      "decision": "Eigenständiges dunkles Mineral mit schwacher charakteristischer Resonanz; keine generische Kristallscherbe."
+    },
+    {
+      "id": "res.stone.resonance",
+      "decision": "Natürliches geflechtreaktives Gestein; von bereits veredeltem Resonanzmaterial aus B6 trennen."
+    },
+    {
+      "id": "res.stone.aether",
+      "decision": "Ätherisch geprägtes Gestein; nicht mit geflechtgebundenem Resonanzstein gleichsetzen."
+    },
+    {
+      "id": "res.stone.heart",
+      "decision": "Gestein aus der Nähe uralter Geflechtknoten mit Energiespeicher-Eigenschaft; eigenständige Klasse."
+    },
+    {
+      "id": "res.stone.claystone",
+      "decision": "Lehmstein bleibt als verfestigtes Sedimentgestein; formbarer Ton wird nach A7 verschoben."
+    },
+    {
+      "id": "res.stone.quartz_sand",
+      "decision": "Quarzsand bleibt als gezielt nutzbarer Glasrohstoff; gewöhnlicher Sand wird nach A7 verschoben."
+    }
+  ],
+  "future_cleanup": [
+    "A7 auf die Übernahme von Kies, Sand, Ton und Mineralerde prüfen; vorhandene Dubletten dort konsolidieren und stabile IDs festlegen.",
+    "B2 um Kalk als verarbeitetes Produkt aus Kalkstein ergänzen und die Produktionsstufe definieren.",
+    "A8 um Bimsstein, Schwefel und Salpeter bereinigen, sobald A8 überarbeitet wird; Schwefel und Salpeter bleiben in A2 als mineralische Rohstoffe.",
+    "A2-Lagerstätten wie Mineraladern künftig als Welt-/Abbauknoten modellieren, nicht als Inventar-Items.",
+    "Bei der späteren Rezeptplanung prüfen, ob Soda-Mineral, Feldspat, Boraxmineral und Flussmittelmineral tatsächlich eigene Rezepte benötigen; keine künstliche Ressourcenknappheit erzeugen."
+  ],
+  "additions_from_A8_review": [
+    {
+      "id": "res.stone.graphite",
+      "name": "Graphit",
+      "decision": "Neu in A2 aufgenommen.",
+      "reason": "Aus A8 migriert, da Graphit ein klar bestimmtes natürliches Mineral ist."
+    }
+  ],
+  "validation": {
+    "json_parse": "passed"
+  }
+}

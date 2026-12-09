@@ -1,0 +1,19 @@
+{
+  "system_id": "enchantment_compatibility.v1",
+  "principles": [
+    "An item definition and its recipe determine whether enchantments are permitted and how many enchantment slots exist.",
+    "Enchantment compatibility is evaluated from item type, material, existing properties, available enchantment slots and special item rules.",
+    "Enchantment slot count is not inferred from item rarity, quality or socket count.",
+    "Enchantment application, removal and modification require an appropriately qualified NPC.",
+    "Enchantments, quality, material, classical upgrades and socketables are separate dimensions.",
+    "A central property/effect/status definition is stored once and referenced by IDs.",
+    "Same-kind bonuses stack fully additively; no automatic diminishing returns or global cap is assumed.",
+    "Negative properties are only introduced by explainable material, process, item or effect interactions, never as arbitrary random penalties.",
+    "New definitions are staged and validated before explicit registration; invalid imports must not partially modify the catalog."
+  ],
+  "service_refs": [
+    "npc_service.enchantment_application",
+    "npc_service.enchantment_removal",
+    "npc_service.enchantment_modification"
+  ]
+}

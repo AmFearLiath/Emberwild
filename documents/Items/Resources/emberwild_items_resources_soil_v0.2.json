@@ -1,0 +1,953 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.soil",
+        "name": "Boden- und Erdmaterialien",
+        "category": "resources",
+        "subcategory": "soil_materials",
+        "version": "0.2.0",
+        "status": "draft",
+        "filename": "emberwild_items_resources_soil_v0.2.json",
+        "description": "Natürliche Böden, Erdmaterialien, Sedimente und organische Bodenstoffe aus Oberwelt und Unterwelt. Die Kategorie umfasst lockere Erd- und Sedimentarten, Bodenprofile, Tone, Sande, Kiese, Moor- und Aschematerialien sowie besondere Unterwelt- und Geflechtböden. Gesteine und mineralische Rohstoffe gehören nach A2; lebende Pflanzen wie Torfmoos nach A4; aufbereitete Baustoffe und Bodenprodukte in die jeweiligen Verarbeitungskategorien.",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_scale": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        },
+        "quality_scale": [
+            "Einfach",
+            "Standard",
+            "Hochwertig",
+            "Meisterhaft",
+            "Außergewöhnlich"
+        ],
+        "value_definition": "Basiswerte werden im späteren Wirtschafts- und Balancingprozess festgelegt."
+    },
+    "items": [
+        {
+            "id": "res.soil.topsoil",
+            "name": "Oberboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Die oberste, biologisch aktive Bodenschicht. Sie enthält Humus, mineralische Bestandteile und Bodenorganismen und bildet die natürliche Grundlage vieler Pflanzenstandorte.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Wiesen",
+                "Wälder",
+                "Ackerflächen"
+            ],
+            "uses": [
+                "Landwirtschaft",
+                "Gartenbau",
+                "Bepflanzung",
+                "Landschaftsgestaltung"
+            ],
+            "tradable": true,
+            "notes": "Die Zusammensetzung variiert regional. Oberboden ist eine natürliche Bodenschicht und nicht automatisch gleichbedeutend mit besonders fruchtbarer Ackererde."
+        },
+        {
+            "id": "res.soil.earth",
+            "name": "Erde",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Gewöhnliches, mineralisch geprägtes Erdmaterial ohne besondere Nährstoff- oder Verarbeitungseigenschaften. Es dient vor allem als Füll- und Geländematerial.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Wälder",
+                "Wiesen",
+                "Hügel",
+                "Höhlen"
+            ],
+            "uses": [
+                "Geländegestaltung",
+                "Füllmaterial",
+                "Einfache Bauarbeiten"
+            ],
+            "tradable": true,
+            "notes": "Von Oberboden und fruchtbarer Erde durch den geringen bzw. nicht festgelegten Anteil organischer Bestandteile unterschieden."
+        },
+        {
+            "id": "res.soil.fertile_soil",
+            "name": "Fruchtbare Erde",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Nährstoffreicher Boden mit günstiger Mischung aus mineralischen und organischen Bestandteilen. Er bietet gute Voraussetzungen für den Anbau anspruchsvollerer Nutzpflanzen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Flussauen",
+                "Fruchtbare Täler",
+                "Natürliche Anbaugebiete"
+            ],
+            "uses": [
+                "Landwirtschaft",
+                "Gartenbau",
+                "Pflanzenzucht"
+            ],
+            "tradable": true,
+            "notes": "Die tatsächliche Anbauleistung hängt zusätzlich von Wasser, Klima, Saatgut und Bewirtschaftung ab; kein automatischer Ertragsbonus festgelegt."
+        },
+        {
+            "id": "res.soil.humus",
+            "name": "Humus",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Hochwertig",
+            "description": "Dunkler, stabiler organischer Bodenbestandteil aus weitgehend zersetzten pflanzlichen und tierischen Resten. Er verbessert die Bodenstruktur und speichert Nährstoffe.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Waldböden",
+                "Kompostplätze",
+                "Verrottende Pflanzenreste"
+            ],
+            "uses": [
+                "Düngemittel",
+                "Landwirtschaft",
+                "Gartenbau",
+                "Bodenverbesserung"
+            ],
+            "tradable": true,
+            "notes": "Humus ist ein natürlicher bzw. gereifter Bodenbestandteil. Frisches Kompostmaterial ist das Ausgangsmaterial; fertiger Kompost ist ein aufbereitetes Produkt."
+        },
+        {
+            "id": "res.soil.forest_soil",
+            "name": "Waldboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Natürlich gewachsener Waldboden mit Laub-, Nadel- und anderen organischen Auflagen sowie mineralischem Untergrundmaterial.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Laubwälder",
+                "Nadelwälder",
+                "Mischwälder"
+            ],
+            "uses": [
+                "Bepflanzung",
+                "Gartenbau",
+                "Bodenmischungen"
+            ],
+            "tradable": true,
+            "notes": "Waldboden ist ein regional geprägtes Boden-Gemisch und kein einzelner reiner Stoff. Für Rezepte sollte er nur eingesetzt werden, wenn die Mischung selbst relevant ist."
+        },
+        {
+            "id": "res.soil.clay",
+            "name": "Lehm",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Formbares, feinkörniges Erdmaterial mit einem Gemisch aus Tonmineralen, Sand und Schluff. Es lässt sich verdichten und für einfache Bau- und Formarbeiten nutzen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Flussufer",
+                "Auen",
+                "Lehmgruben",
+                "Unterirdische Ablagerungen"
+            ],
+            "uses": [
+                "Lehmziegel",
+                "Bauwerke",
+                "Putz",
+                "Keramikgrundstoffe"
+            ],
+            "tradable": true,
+            "notes": "Lehm ist ein natürliches Gemisch. Töpferton und Weißton sind gezieltere Tonrohstoffe; Lehmstein in A2 ist bereits verfestigtes Sedimentgestein."
+        },
+        {
+            "id": "res.soil.fine_clay",
+            "name": "Feinlehm",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Besonders gleichmäßiger, feinkörniger Lehm mit geringem Anteil grober Bestandteile. Er lässt sich präziser formen und gleichmäßiger verarbeiten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Geschützte Lehmablagerungen",
+                "Flussauen",
+                "Spezielle Lehmgruben"
+            ],
+            "uses": [
+                "Feinkeramik",
+                "Formarbeiten",
+                "Hochwertige Ziegel"
+            ],
+            "tradable": true,
+            "notes": "Feinlehm bleibt ein natürliches Erdgemisch. Hochwertige gebrannte Ziegel und Keramik sind verarbeitete Produkte."
+        },
+        {
+            "id": "res.soil.potter_clay",
+            "name": "Töpferton",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Plastischer, tonreicher Rohstoff, der sich gut formen lässt und für das Brennen keramischer Erzeugnisse geeignet ist.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tonlagerstätten",
+                "Flussablagerungen",
+                "Sedimentschichten"
+            ],
+            "uses": [
+                "Keramik",
+                "Töpferwaren",
+                "Gefäße",
+                "Ziegel"
+            ],
+            "tradable": true,
+            "notes": "Töpferton ist ein gezielt nutzbarer Tonrohstoff und von allgemeinem Lehm zu unterscheiden. Keramik und Ziegel gehören in B2."
+        },
+        {
+            "id": "res.soil.white_clay",
+            "name": "Weißton",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Heller, vergleichsweise reiner Ton mit feiner Körnung. Er eignet sich als Rohstoff für helle Keramikmassen und ausgewählte Glasuren.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Besondere Tonlagerstätten",
+                "Mineralische Ablagerungen"
+            ],
+            "uses": [
+                "Feinkeramik",
+                "Glasurgrundstoffe",
+                "Dekorative Waren"
+            ],
+            "tradable": true,
+            "notes": "Die Seltenheit ergibt sich aus begrenzten geeigneten Lagerstätten. Glasuren und keramische Massen sind verarbeitete Produkte."
+        },
+        {
+            "id": "res.soil.silt",
+            "name": "Schluff",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Feinkörniges, überwiegend mineralisches Sediment mit einer Korngröße zwischen Sand und Ton. Es lagert sich besonders in ruhigen Gewässern und Überschwemmungsgebieten ab.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Flussbetten",
+                "Seen",
+                "Überschwemmungsgebiete"
+            ],
+            "uses": [
+                "Bodenmischungen",
+                "Landwirtschaft",
+                "Baustoffherstellung"
+            ],
+            "tradable": true,
+            "notes": "Schluff ist eine eigene Sedimentfraktion und nicht mit Lehm gleichzusetzen, der mehrere Korngrößen enthält."
+        },
+        {
+            "id": "res.soil.mud",
+            "name": "Schlamm",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Wasserreiches Gemisch aus feinen Sedimenten und organischen Bestandteilen, das in nassen Senken und Gewässerrändern entsteht.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Sümpfe",
+                "Flussufer",
+                "Höhlengewässer",
+                "Feuchte Senken"
+            ],
+            "uses": [
+                "Lehmverarbeitung",
+                "Baustoffe",
+                "Spezielle Handwerksrezepte"
+            ],
+            "tradable": true,
+            "notes": "Schlamm ist wegen seines hohen Wasseranteils nicht direkt mit trockenem Lehm oder Ton austauschbar. Für viele Rezepte muss er zunächst entwässert oder getrocknet werden."
+        },
+        {
+            "id": "res.soil.sand",
+            "name": "Sand",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Lockeres, körniges Sediment aus mineralischen Partikeln. Es dient als allgemeiner Rohstoff für Bau-, Boden- und Mischprozesse.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Flussufer",
+                "Strände",
+                "Wüsten",
+                "Höhlen"
+            ],
+            "uses": [
+                "Baustoffe",
+                "Mörtel",
+                "Glasherstellung",
+                "Bodenmischungen"
+            ],
+            "tradable": true,
+            "notes": "Gewöhnlicher Sand bleibt in A7. Quarzsand mit gezielt hohem Quarzanteil ist ein spezieller Glasrohstoff in A2 und keine Dublette."
+        },
+        {
+            "id": "res.soil.fine_sand",
+            "name": "Feinsand",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Feinkörniger Sand mit überwiegend kleinen, relativ gleichmäßigen Partikeln. Er eignet sich für feine Mörtel- und Bodenmischungen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Flussablagerungen",
+                "Küsten",
+                "Feine Sedimentschichten"
+            ],
+            "uses": [
+                "Mörtel",
+                "Feine Baustoffe",
+                "Glasherstellung"
+            ],
+            "tradable": true,
+            "notes": "Feinsand ist eine Korngrößenklasse des gewöhnlichen Sandes. Quarzsand in A2 wird dagegen über seine mineralische Zusammensetzung definiert."
+        },
+        {
+            "id": "res.soil.coarse_sand",
+            "name": "Grobsand",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Grobkörniger Sand mit größeren mineralischen Partikeln. Er eignet sich für Drainage, grobe Mörtelmischungen und tragfähige Schüttungen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Flussbetten",
+                "Geröllfelder",
+                "Gesteinsablagerungen"
+            ],
+            "uses": [
+                "Bauarbeiten",
+                "Drainage",
+                "Mörtel"
+            ],
+            "tradable": true,
+            "notes": "Grobsand ist nach Korngröße definiert und bleibt von Kies mit deutlich größeren Gesteinskörnern getrennt."
+        },
+        {
+            "id": "res.soil.gravel",
+            "name": "Kies",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Lockeres Sediment aus überwiegend abgerundeten oder kantengerundeten Gesteinskörnern, die größer als Sandkörner sind. Es wird vor allem als Schütt- und Drainagematerial genutzt.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Flussbetten",
+                "Kiesgruben",
+                "Geröllablagerungen"
+            ],
+            "uses": [
+                "Fundamente",
+                "Wegebau",
+                "Drainage",
+                "Baustoffmischungen"
+            ],
+            "tradable": true,
+            "notes": "Kies ist ein loses Sedimentgemisch in A7. Einzelne ausgewählte Flusskiesel bzw. bearbeitbare Gesteinsstücke bleiben als Gesteinsrohstoff in A2; gewöhnlicher Kies wird nicht zusätzlich dort geführt."
+        },
+        {
+            "id": "res.soil.pebbles",
+            "name": "Flussgeröll",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Größere, durch Wasserbewegung abgerundete Gesteinsstücke aus Fluss- und Bachbetten. Sie sind gröber und individueller als gewöhnlicher Kies und können einzeln gesammelt werden.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Flüsse",
+                "Bäche",
+                "Uferbereiche"
+            ],
+            "uses": [
+                "Wegebau",
+                "Dekoration",
+                "Fundamente",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Von losem Kies in A7 durch die größere Stückgröße und die gezielte Verwendung einzelner Gerölle unterschieden. A2-Flusskiesel bezeichnet kleinere, ausgewählte Einzelsteine; bei identischer Spielmechanik sollte langfristig nur eine Inventarressource verbleiben."
+        },
+        {
+            "id": "res.soil.turf",
+            "name": "Torf",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Organisches, kohlenstoffreiches Material aus teilweise zersetzten Pflanzenresten, das sich unter dauerhaft nassen und sauerstoffarmen Bedingungen bildet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Moore",
+                "Sumpfgebiete",
+                "Feuchtlandschaften"
+            ],
+            "uses": [
+                "Brennstoff",
+                "Bodenverbesserung",
+                "Gartenbau"
+            ],
+            "tradable": true,
+            "notes": "Torf ist ein abgelagertes Bodenmaterial und von lebendem Torfmoos aus A4 zu unterscheiden. Gewinnung kann empfindliche Moorgebiete beeinträchtigen."
+        },
+        {
+            "id": "res.soil.compost_material",
+            "name": "Kompostmaterial",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Gesammelte, noch nicht vollständig zersetzte Pflanzenreste und andere geeignete organische Abfälle als Ausgangsmaterial für die Kompostierung.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Landwirtschaft",
+                "Gartenbau",
+                "Pflanzenreste",
+                "Ernteabfälle"
+            ],
+            "uses": [
+                "Kompostherstellung",
+                "Düngerproduktion"
+            ],
+            "tradable": true,
+            "notes": "Unverarbeitetes Ausgangsmaterial. Gereifter Kompost gehört als verarbeitetes Bodenprodukt in eine passende B-Kategorie; Humus ist ein natürlicher bzw. gereifter Bodenbestandteil."
+        },
+        {
+            "id": "res.soil.ash_soil",
+            "name": "Ascheboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Boden mit einem hohen Anteil an Ascherückständen und verbranntem organischem Material. Seine Eigenschaften hängen von Ausgangsmaterial und Brandbedingungen ab.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Verbrannte Wälder",
+                "Vulkanische Regionen",
+                "Feuerlandschaften"
+            ],
+            "uses": [
+                "Bodenmischungen",
+                "Düngergrundstoffe",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Ascheboden ist ein gewachsenes bzw. abgelagertes Bodengemisch. Reine Pflanzen- oder Holzasche ist ein Verarbeitungsnebenprodukt und gehört nicht als identisches Item hierher."
+        },
+        {
+            "id": "res.soil.volcanic_ash",
+            "name": "Vulkanasche",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Feines mineralisches Auswurfmaterial aus vulkanischen Vorgängen. Es kann sich großflächig ablagern und mit bestehenden Böden vermischen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Vulkanische Gebiete",
+                "Ehemalige Lavafelder",
+                "Geothermale Regionen"
+            ],
+            "uses": [
+                "Bodenverbesserung",
+                "Baustoffe",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Vulkanasche ist mineralisches Lockermaterial und von gewöhnlicher Pflanzenasche sowie bereits entwickeltem Vulkanboden zu unterscheiden."
+        },
+        {
+            "id": "res.soil.volcanic_soil",
+            "name": "Vulkanboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Boden aus verwittertem vulkanischem Gestein und vulkanischen Ablagerungen. Seine mineralische Zusammensetzung kann besondere Wachstumsbedingungen schaffen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Vulkanische Täler",
+                "Alte Lavafelder",
+                "Geothermale Landschaften"
+            ],
+            "uses": [
+                "Landwirtschaft",
+                "Besondere Pflanzenzucht",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Vulkanboden ist ein entwickeltes Bodengemisch; Vulkanasche ist das lose Ausgangsmaterial."
+        },
+        {
+            "id": "res.soil.salt_soil",
+            "name": "Salzboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Boden mit stark erhöhtem Anteil löslicher Salze und mineralischer Ausfällungen. Er entsteht häufig in trockenen oder schlecht entwässerten Gebieten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Salzsteppen",
+                "Trockengebiete",
+                "Unterirdische Salzablagerungen"
+            ],
+            "uses": [
+                "Salzgewinnung",
+                "Alchemie",
+                "Mineralische Verarbeitung"
+            ],
+            "tradable": true,
+            "notes": "Salzboden ist ein Boden-Gemisch, kein Ersatz für Steinsalz oder andere reine Salzrohstoffe aus A8."
+        },
+        {
+            "id": "res.soil.mineral_earth",
+            "name": "Mineralerde",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Erdmaterial mit einem erhöhten Anteil fein verteilter mineralischer Bestandteile. Es kann als mineralische Bodenbeimischung oder alchemistischer Ausgangsstoff dienen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Mineralische Böden",
+                "Gebirgsregionen",
+                "Unterirdische Ablagerungen"
+            ],
+            "uses": [
+                "Alchemie",
+                "Bodenmischungen",
+                "Handwerksrezepte"
+            ],
+            "tradable": true,
+            "notes": "Der frühere gleichartige Eintrag in A2 wurde im A2-v0.2-Katalog konsolidiert. Diese A7-ID bleibt der kanonische Eintrag für das Erdmaterial; konkrete reine Mineralien gehören in A2."
+        },
+        {
+            "id": "res.soil.underworld_earth",
+            "name": "Tiefenerde",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Natürliches, dunkles Erdmaterial aus den tieferen Schichten der Unterwelt. Seine mineralische Zusammensetzung unterscheidet sich regional von gewöhnlichen Oberweltböden.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Unterirdische Ebenen",
+                "Höhlen",
+                "Tiefe Erdschichten"
+            ],
+            "uses": [
+                "Geländegestaltung",
+                "Bodenmischungen",
+                "Bauarbeiten"
+            ],
+            "tradable": true,
+            "notes": "Grundlegendes Unterwelt-Bodenmaterial ohne automatisch magische Eigenschaften."
+        },
+        {
+            "id": "res.soil.mushroom_soil",
+            "name": "Pilzboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Dunkler, organisch angereicherter Boden, der durch ausgedehnte Pilzgeflechte und deren Zersetzungsprozesse geprägt wurde.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Pilzwälder",
+                "Unterirdische Feuchtgebiete",
+                "Pilzkolonien"
+            ],
+            "uses": [
+                "Pilzzucht",
+                "Unterweltpflanzen",
+                "Alchemie",
+                "Bodenverbesserung"
+            ],
+            "tradable": true,
+            "notes": "Pilzboden ist ein natürliches Substratgemisch und nicht mit einzelnen Pilzen oder verarbeiteten Pilzsubstraten gleichzusetzen."
+        },
+        {
+            "id": "res.soil.root_soil",
+            "name": "Wurzelboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Dichtes, von kräftigen Wurzelsystemen durchzogenes Bodenmaterial mit hohem Anteil organischer Wurzelreste und mineralischer Bestandteile.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Riesige Wurzelnetzwerke",
+                "Unterirdische Wälder",
+                "Alte Wurzelkammern"
+            ],
+            "uses": [
+                "Pflanzenzucht",
+                "Bodenverbesserung",
+                "Besondere Naturrezepte"
+            ],
+            "tradable": true,
+            "notes": "Die Wurzeln sind Bestandteil des Bodengefüges. Aufbereitete Wurzelfasern gehören nach A5; Wurzelholz bleibt A1."
+        },
+        {
+            "id": "res.soil.glowing_soil",
+            "name": "Leuchtboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Dunkles Bodenmaterial, das durch natürliche biologische oder mineralische Einlagerungen schwach leuchtet.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Leuchthöhlen",
+                "Pilzwälder",
+                "Biolumineszente Lebensräume"
+            ],
+            "uses": [
+                "Besondere Pflanzenzucht",
+                "Dekoration",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Die Leuchtwirkung ist eine Eigenschaft des Fundmaterials, aber kein Beleg für einen magischen Ursprung und keine unbegrenzte Lichtquelle."
+        },
+        {
+            "id": "res.soil.crystal_dust",
+            "name": "Kristallstaub",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Feine mineralische Partikel aus verwitterten Kristallformationen. Das Material ist deutlich feiner als Kristallsplitter und kann als mineralischer Zusatzstoff dienen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Kristallhöhlen",
+                "Kristalladern",
+                "Verwitterte Kristallformationen"
+            ],
+            "uses": [
+                "Alchemie",
+                "Mineralische Mischungen",
+                "Besondere Handwerksrezepte"
+            ],
+            "tradable": true,
+            "notes": "Kristallstaub ist ein feinkörniges Sediment in A7. Größere Kristallsplitter und eigenständige Kristallminerale bleiben in A2; Resonanzstaub aus A8 ist ein anderer Rohstoff."
+        },
+        {
+            "id": "res.soil.shadow_mud",
+            "name": "Schattenlehm",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Dunkler, dichter und feinkörniger Lehm aus lichtlosen Unterweltregionen. Seine genaue mineralische Zusammensetzung ist noch nicht abschließend bestimmt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Schattenhöhlen",
+                "Tiefe Sedimentschichten",
+                "Unterirdische Feuchtgebiete"
+            ],
+            "uses": [
+                "Besondere Keramik",
+                "Spezielle Baustoffe",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Schattenlehm ist ein natürlicher Rohstoff. Besondere Keramik oder Baustoffe daraus müssen als verarbeitete Produkte in B2 definiert werden."
+        },
+        {
+            "id": "res.soil.ashen_dust",
+            "name": "Aschestaub",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Feiner Staub aus mineralischen und organischen Rückständen verbrannter Unterweltmaterialien. Er lagert sich in heißen, trockenen Höhlenbereichen ab.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Glutkammern",
+                "Verbrannte Höhlen",
+                "Unterirdische Feuerzonen"
+            ],
+            "uses": [
+                "Alchemie",
+                "Bodenmischungen",
+                "Spezielle Handwerksrezepte"
+            ],
+            "tradable": true,
+            "notes": "Aschestaub ist ein natürlich abgelagertes Mischmaterial. Reine Holzasche oder Pflanzenasche aus Herstellungsprozessen ist davon getrennt."
+        },
+        {
+            "id": "res.soil.lifebound_soil",
+            "name": "Geflechtboden",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Außergewöhnlicher Boden, der über lange Zeit von der Lebenskraft des Geflechts geprägt wurde. Er weist eine ungewöhnlich aktive biologische Struktur auf.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Aktive Geflechtknoten",
+                "Geflechtbäume",
+                "Uralte Naturstätten"
+            ],
+            "uses": [
+                "Besondere Pflanzenzucht",
+                "Wiederherstellung natürlicher Lebensräume",
+                "Magische Rezepturen"
+            ],
+            "tradable": true,
+            "notes": "Lore-Ressource R5. Kann mit der Wiederherstellung beschädigter Geflechtknoten wieder verfügbar werden; keine automatische Ertrags- oder Kampfwertsteigerung."
+        },
+        {
+            "id": "res.soil.primordial_humus",
+            "name": "Uralter Humus",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Sehr alter, über lange Zeiträume entstandener Humus aus nahezu unberührten Lebensräumen. Seine Struktur und Zusammensetzung sind außergewöhnlich gut erhalten.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Uralte Wälder",
+                "Vergessene Naturstätten",
+                "Unberührte Unterweltbiome"
+            ],
+            "uses": [
+                "Außergewöhnliche Pflanzenzucht",
+                "Seltene Alchemie",
+                "Besondere Naturrezepte"
+            ],
+            "tradable": true,
+            "notes": "Nicht automatisch magisch. Die Seltenheit ergibt sich aus Alter, Herkunft und begrenzter Verfügbarkeit."
+        },
+        {
+            "id": "res.soil.heart_earth",
+            "name": "Herzerde",
+            "category": "resources",
+            "subcategory": "soil_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Einzigartiges Erdmaterial aus dem unmittelbaren Umfeld eines uralten Lebens- oder Geflechtkerns. Es trägt eine außergewöhnliche natürliche Resonanz.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Uralte Geflechtkerne",
+                "Besondere Welt-Ereignisse",
+                "Einzigartige Naturstätten"
+            ],
+            "uses": [
+                "Einzigartige Artefakte",
+                "Wiederherstellung besonderer Naturstätten",
+                "Lore-Quests"
+            ],
+            "tradable": true,
+            "notes": "Einzigartiger Lore-Rohstoff R6. Herkunft und konkrete Verwendung müssen über die Weltgeschichte definiert werden."
+        }
+    ]
+}

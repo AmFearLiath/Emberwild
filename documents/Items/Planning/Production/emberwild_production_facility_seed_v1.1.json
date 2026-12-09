@@ -1,0 +1,158 @@
+{
+  "document": {
+    "id": "emberwild.production_facility_seed",
+    "title": "Kandidatenliste Produktionsstätten",
+    "version": "1.1.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "note": "Diese Liste ist eine Planungsgrundlage, kein aktiver Gebäudekatalog. IDs sind vorgeschlagene technische Schlüssel; Gebäudeausbau, Stufen und Rezeptfreigaben müssen später bestätigt werden. Die Metallurgie ergänzt spezialisierte Schmelz-, Legierungs-, Walz- und Drahtverarbeitungsanlagen.",
+  "facilities": [
+    [
+      "facility.forestry_camp",
+      "Forstbetrieb",
+      "gathering"
+    ],
+    [
+      "facility.quarry",
+      "Steinbruch",
+      "gathering"
+    ],
+    [
+      "facility.mine",
+      "Bergwerk",
+      "gathering"
+    ],
+    [
+      "facility.farm",
+      "Landwirtschaftsbetrieb",
+      "agriculture"
+    ],
+    [
+      "facility.animal_pen",
+      "Tierhaltungsbetrieb",
+      "animal_husbandry"
+    ],
+    [
+      "facility.fishery",
+      "Fischereibetrieb",
+      "gathering"
+    ],
+    [
+      "facility.sawmill",
+      "Sägewerk",
+      "processing"
+    ],
+    [
+      "facility.charcoal_kiln",
+      "Köhlerei",
+      "processing"
+    ],
+    [
+      "facility.smeltery",
+      "Schmelzhütte",
+      "processing"
+    ],
+    [
+      "facility.tannery",
+      "Gerberei",
+      "processing"
+    ],
+    [
+      "facility.mill",
+      "Mühle",
+      "processing"
+    ],
+    [
+      "facility.weaving_workshop",
+      "Weberei",
+      "processing"
+    ],
+    [
+      "facility.bakery",
+      "Bäckerei",
+      "food_production"
+    ],
+    [
+      "facility.carpentry_workshop",
+      "Schreinerei",
+      "crafting"
+    ],
+    [
+      "facility.pottery_workshop",
+      "Töpferei",
+      "crafting"
+    ],
+    [
+      "facility.tailor_workshop",
+      "Schneiderei",
+      "crafting"
+    ],
+    [
+      "facility.blacksmith",
+      "Schmiede",
+      "crafting"
+    ],
+    [
+      "facility.armorsmith",
+      "Rüstungsschmiede",
+      "crafting"
+    ],
+    [
+      "facility.leather_workshop",
+      "Lederwerkstatt",
+      "crafting"
+    ],
+    [
+      "facility.bowyer_workshop",
+      "Bogenmacherwerkstatt",
+      "crafting"
+    ],
+    [
+      "facility.alchemy_lab",
+      "Alchemielabor",
+      "alchemy"
+    ],
+    [
+      "facility.arcane_workshop",
+      "Arkane Werkstatt",
+      "arcane"
+    ],
+    [
+      "facility.specialized_smeltery",
+      "Spezialisierte Schmelzhütte",
+      "processing"
+    ],
+    [
+      "facility.alloy_furnace",
+      "Legierungsofen",
+      "processing"
+    ],
+    [
+      "facility.steelworks",
+      "Stahlwerk",
+      "processing"
+    ],
+    [
+      "facility.rolling_mill",
+      "Walzwerk",
+      "processing"
+    ],
+    [
+      "facility.wire_drawing_workshop",
+      "Drahtzieherei",
+      "processing"
+    ],
+    [
+      "facility.metal_grinding_workshop",
+      "Metallmahlwerk",
+      "processing"
+    ]
+  ],
+  "governance": [
+    "Keine Produktionsstätte darf allein durch ihre Existenz unbegrenzt Waren oder Gold erzeugen.",
+    "NPC-Produktion benötigt begrenzte Eingänge, Zielbestände, Obergrenzen und Produktionsraten.",
+    "Spielerprioritäten können autonome Produktion steuern oder übersteuern.",
+    "Premium-Herkunft muss durch alle Produktionsstufen erhalten bleiben."
+  ]
+}

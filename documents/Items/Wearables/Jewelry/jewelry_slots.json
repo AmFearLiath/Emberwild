@@ -1,0 +1,26 @@
+{
+  "catalog_id": "catalog.jewelry_slots",
+  "version": "1.0.0",
+  "slots": [
+    {
+      "slot": "necklace",
+      "display_name": "Kette",
+      "slot_count": 1,
+      "rules": [
+        "A necklace definition occupies the single necklace slot.",
+        "Pendants, amulets, relics, and talismans are necklace subtypes, not additional slots."
+      ]
+    },
+    {
+      "slot": "ring",
+      "display_name": "Ring",
+      "slot_count": 2,
+      "rules": [
+        "The character has two independent ring positions.",
+        "Each ring position accepts one ring instance.",
+        "The same item definition may be equipped in both positions unless a future item-specific unique rule forbids it.",
+        "Bonuses from both ring instances stack additively according to the global bonus rules."
+      ]
+    }
+  ]
+}

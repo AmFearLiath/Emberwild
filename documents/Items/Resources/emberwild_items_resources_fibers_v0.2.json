@@ -1,0 +1,574 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.fibers",
+        "name": "Fasern und pflanzliche Rohstoffe",
+        "category": "resources",
+        "subcategory": "fibers_and_plant_materials",
+        "version": "0.2.0",
+        "status": "draft",
+        "filename": "emberwild_items_resources_fibers_v0.2.json",
+        "description": "Unverarbeitete, bereits von ihren Ursprungspflanzen gewonnene oder aus Pflanzenmaterial aufbereitete Fasern und faserige Rohstoffe aus Oberwelt und Unterwelt. Die Kategorie umfasst Faserbündel, Bast, Rindenfasern, Flecht- und Dämmstoffe sowie besondere natürliche Faserressourcen. Lebende Pflanzen und ihre botanischen Ernteorgane werden in A4 geführt; Garn, Gewebe, Seile und andere verarbeitete Erzeugnisse gehören in B5.",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_scale": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        },
+        "quality_scale": [
+            "Einfach",
+            "Standard",
+            "Hochwertig",
+            "Meisterhaft",
+            "Außergewöhnlich"
+        ],
+        "value_definition": "Basiswerte werden im späteren Wirtschafts- und Balancingprozess festgelegt."
+    },
+    "items": [
+        {
+            "id": "res.fiber.flax",
+            "name": "Flachs",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Aufbereitete Faserbündel aus den Stängeln der Flachspflanze. Nach dem Rösten und Brechen lassen sich die langen Fasern zu Garn verspinnen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Flachsfelder",
+                "Aufbereitete Flachsstängel",
+                "Landwirtschaftliche Betriebe"
+            ],
+            "uses": [
+                "Flachsgarn",
+                "Leinenherstellung",
+                "Seile",
+                "Papierherstellung"
+            ],
+            "tradable": true,
+            "notes": "Bezeichnet die gewonnenen Rohfasern, nicht die lebende Flachspflanze. Garn und Leinenstoff gehören nach B5; holzige Rückstände werden als Flachsstroh geführt."
+        },
+        {
+            "id": "res.fiber.hemp",
+            "name": "Hanf",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Aufbereitete, zähe Bastfasern aus den Stängeln der Hanfpflanze. Sie sind belastbar und eignen sich besonders für grobe, widerstandsfähige Faserprodukte.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Hanffelder",
+                "Aufbereitete Hanfstängel",
+                "Landwirtschaftliche Betriebe"
+            ],
+            "uses": [
+                "Hanfgarne",
+                "Seile",
+                "Segeltuch",
+                "Säcke",
+                "Netze"
+            ],
+            "tradable": true,
+            "notes": "Bezeichnet gewonnene Hanffasern, nicht die Pflanze. Hanfgarn, Hanfstoff und fertige Seile gehören in B5."
+        },
+        {
+            "id": "res.fiber.cotton",
+            "name": "Baumwolle",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Faserbüschel, die nach der Ernte von den Samen der Baumwollpflanze getrennt und gereinigt wurden. Die weichen Fasern lassen sich zu feinen Garnen verspinnen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Baumwollfelder",
+                "Geerntete Baumwollkapseln",
+                "Landwirtschaftliche Betriebe"
+            ],
+            "uses": [
+                "Baumwollgarn",
+                "Feine Stoffe",
+                "Kleidung",
+                "Polsterungen",
+                "Bandagen"
+            ],
+            "tradable": true,
+            "notes": "Bezeichnet gereinigte Rohbaumwollfasern. Die Baumwollpflanze und ihre Kapseln sind botanische Ressourcen; Garn und Stoff gehören nach B5."
+        },
+        {
+            "id": "res.fiber.jute",
+            "name": "Jutefaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Grob aufbereitete Bastfasern aus den Stängeln einer schnell wachsenden Nutzpflanze. Die Fasern sind vergleichsweise steif und besonders für robuste Gebrauchsprodukte geeignet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Jutefelder",
+                "Aufbereitete Jutestängel",
+                "Feuchtwarme Anbaugebiete"
+            ],
+            "uses": [
+                "Jutegarn",
+                "Säcke",
+                "Grobe Stoffe",
+                "Seile",
+                "Verpackungsmaterial"
+            ],
+            "tradable": true,
+            "notes": "Bezeichnet gewonnene Jutefasern; die Pflanze selbst ist kein eigener Eintrag in diesem Katalog. Garn, Stoff und Seile gehören nach B5."
+        },
+        {
+            "id": "res.fiber.nettle",
+            "name": "Brennnesselfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Gewonnene Bastfasern aus den Stängeln geeigneter Brennnesselarten. Nach dem Aufschluss entstehen überraschend reißfeste Fasern, die sich zu Garn und Bindematerial verarbeiten lassen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Brennnesselbestände",
+                "Feuchte Wald- und Wiesenränder",
+                "Aufbereitete Pflanzenstängel"
+            ],
+            "uses": [
+                "Garnherstellung",
+                "Textilien",
+                "Seile",
+                "Netze",
+                "Papierherstellung"
+            ],
+            "tradable": true,
+            "notes": "Rohfaser aus der Pflanze; Brennnessel als botanische Art und ihre sonstigen Pflanzenteile werden in A4 behandelt."
+        },
+        {
+            "id": "res.fiber.bast",
+            "name": "Bast",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Abgelöste, längs verlaufende Faserlagen aus dem Bastgewebe zwischen äußerer Rinde und Holz bestimmter Baumarten. Das Material ist vergleichsweise langfaserig und lässt sich gut zu Bändern und Geflechten verarbeiten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Bastreiche Baumarten",
+                "Abgelöste Bastschichten",
+                "Forstwirtschaftliche Nebenprodukte"
+            ],
+            "uses": [
+                "Bindematerial",
+                "Bastbänder",
+                "Seile",
+                "Geflechte",
+                "Einfache Körbe"
+            ],
+            "tradable": true,
+            "notes": "Bast bezeichnet gezielt das faserige Gewebe zwischen Rinde und Holz. Es ist nicht mit äußerer Baumrinde oder den gröberen Rindenfasern gleichzusetzen."
+        },
+        {
+            "id": "res.fiber.tree_bark",
+            "name": "Rindenfasern",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Grob aufbereitete Faserstreifen aus ausgewählten äußeren Rindenschichten. Sie sind meist kürzer und unregelmäßiger als Bastfasern und eignen sich für robuste, wenig fein gearbeitete Produkte.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Faserreiche Baumrinden",
+                "Abgelöste und aufbereitete Rindenstücke",
+                "Forstwirtschaftliche Nebenprodukte"
+            ],
+            "uses": [
+                "Grobe Seile",
+                "Matten",
+                "Flechtwerk",
+                "Einfache Textilien"
+            ],
+            "tradable": true,
+            "notes": "Bezeichnet extrahierte Rindenfasern, nicht rohe Baumrinde oder gerbstoffreiche Gerbrinde aus A1."
+        },
+        {
+            "id": "res.fiber.reed",
+            "name": "Schilf",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Getrocknete und gebündelte, faserige Schilfhalme. Die hohlen Halme und ihre äußeren Faserschichten eignen sich für leichte Flecht- und Bauprodukte.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schilfbestände",
+                "Uferzonen",
+                "Sumpfgebiete"
+            ],
+            "uses": [
+                "Matten",
+                "Dachmaterial",
+                "Körbe",
+                "Leichte Bauteile",
+                "Flechtwerk"
+            ],
+            "tradable": true,
+            "notes": "Geerntetes und getrocknetes Schilfmaterial. Die lebende Pflanze gehört botanisch zu A4; Matten und fertige Bauteile sind verarbeitete Produkte."
+        },
+        {
+            "id": "res.fiber.cattail",
+            "name": "Rohrkolben",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Getrocknete Blätter und faserige Pflanzenteile des Rohrkolbens. Das leichte Material kann zu Füllstoff, Dämmung und einfachen Flechtwaren aufbereitet werden.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Rohrkolbenbestände",
+                "Sumpfgebiete",
+                "Flache Uferzonen"
+            ],
+            "uses": [
+                "Polstermaterial",
+                "Flechtwerk",
+                "Dämmmaterial",
+                "Einfache Textilien"
+            ],
+            "tradable": true,
+            "notes": "Bezeichnet geerntetes Pflanzenmaterial, nicht die lebende Pflanze. Rohrkolben und seine Samenstände sind botanisch in A4 einzuordnen, sofern sie dort als eigene Ressource benötigt werden."
+        },
+        {
+            "id": "res.fiber.flax_straw",
+            "name": "Flachsstroh",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Getrocknete holzige Stängelreste der Flachspflanze, die nach dem Herauslösen der Langfasern zurückbleiben. Das Material ist gröber und weniger für feine Textilien geeignet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Flachsverarbeitung",
+                "Faseraufschluss",
+                "Landwirtschaftliche Betriebe"
+            ],
+            "uses": [
+                "Brennmaterial",
+                "Einstreu",
+                "Einfache Dämmstoffe",
+                "Faserplatten"
+            ],
+            "tradable": true,
+            "notes": "Nebenprodukt der Flachsfasern. Nicht mit den gewonnenen Flachsfasern oder verarbeiteter Holzfasermasse gleichsetzen."
+        },
+        {
+            "id": "res.fiber.root_fiber",
+            "name": "Wurzelfasern",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Sortierte und gereinigte, längere Fasern aus dem Wurzelgewebe verschiedener Pflanzen. Sie sind zäh, unregelmäßig und eignen sich für robuste Bindungen und Flechtarbeiten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Ausgewählte Pflanzenwurzeln",
+                "Wurzelwerk aus Rodungsarbeiten",
+                "Aufbereitete Wurzelreste"
+            ],
+            "uses": [
+                "Seile",
+                "Flechtwerk",
+                "Netze",
+                "Grobe Textilien"
+            ],
+            "tradable": true,
+            "notes": "A5 führt die aufbereiteten, verwendbaren Faserbündel. Der Eintrag Wurzelfasern in A1 beschreibt dagegen das unmittelbar anfallende natürliche Nebenprodukt; beide dürfen nicht als identische Inventarware parallel geführt werden."
+        },
+        {
+            "id": "res.fiber.moss_fiber",
+            "name": "Moosfasern",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Getrocknete und aufgelockerte Faseranteile geeigneter Moosarten. Das leichte Material kann Feuchtigkeit aufnehmen und wird vor allem als Füll- und Dämmstoff verwendet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Faserreiche Moosbestände",
+                "Feuchte Waldgebiete",
+                "Aufbereitetes Moosmaterial"
+            ],
+            "uses": [
+                "Polsterung",
+                "Dämmmaterial",
+                "Füllmaterial",
+                "Einfache Verbände"
+            ],
+            "tradable": true,
+            "notes": "Aufbereitetes Moosmaterial; gewöhnliches Moos und Leuchtmoos bleiben natürliche Ressourcen in A1. Torfmoos als lebende Pflanze wird in A4 geführt."
+        },
+        {
+            "id": "res.fiber.deep_root_fiber",
+            "name": "Tiefenwurzelfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Aufbereitete, besonders feste Fasern aus den tief reichenden Wurzelsystemen der Unterwelt. Ihre dichte Struktur macht sie widerstandsfähig gegen Feuchtigkeit und mechanische Belastung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Unterirdische Wurzelnetzwerke",
+                "Tiefenwurzelbestände",
+                "Aufbereitete Wurzelstränge der Unterwelt"
+            ],
+            "uses": [
+                "Hochwertige Seile",
+                "Robuste Textilien",
+                "Netze",
+                "Verstärkte Werkstoffe"
+            ],
+            "tradable": true,
+            "notes": "Rohfaser der Unterwelt. Tiefenfaserseile und textile Erzeugnisse daraus gehören nach B5; keine automatische Rüstungs- oder Kampfwertsteigerung."
+        },
+        {
+            "id": "res.fiber.shade_fiber",
+            "name": "Schattenfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Dunkle, feine Rohfaser aus Pflanzen der lichtarmen Unterwelt. Sie ist leicht und flexibel und nimmt Farbstoffe besonders gleichmäßig auf.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schattenpflanzen der Unterwelt",
+                "Lichtarme Höhlenwälder",
+                "Aufbereitete Pflanzenstängel und Blätter"
+            ],
+            "uses": [
+                "Schattenfasergarn",
+                "Dunkle Textilien",
+                "Kleidung",
+                "Dekorative Gewebe"
+            ],
+            "tradable": true,
+            "notes": "Bezeichnet die gewonnene Faser. Schattenfasergarn und Schattenstoff gehören nach B5; Tarn- oder Kampfeffekte sind nicht automatisch gegeben."
+        },
+        {
+            "id": "res.fiber.glow_fiber",
+            "name": "Leuchtfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Seltene Pflanzenfaser aus unterirdischen Gewächsen, deren Gewebe nach der Ernte noch eine begrenzte Zeit schwach leuchtet. Die Lichtwirkung nimmt mit Austrocknung und Alterung allmählich ab.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Leuchtende Unterweltpflanzen",
+                "Feuchte Höhlenwälder",
+                "Aufbereitete leuchtende Pflanzenfasern"
+            ],
+            "uses": [
+                "Leuchtfasergarn",
+                "Leuchtgewebe",
+                "Dekoration",
+                "Lichtmarkierungen"
+            ],
+            "tradable": true,
+            "notes": "Die Leuchtwirkung ist eine natürliche Eigenschaft des Rohmaterials, aber zeitlich begrenzt. Garn und Gewebe gehören nach B5; keine unbegrenzte Lichtquelle."
+        },
+        {
+            "id": "res.fiber.crystal_fiber",
+            "name": "Kristallfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Faserartige, flexible Pflanzenstrukturen aus bestimmten kristallbildenden Gewächsen der Unterwelt. Mineralische Einlagerungen verleihen ihnen eine ungewöhnliche Festigkeit, ohne sie zu massivem Kristall werden zu lassen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Kristallpflanzen",
+                "Mineralreiche Unterweltböden",
+                "Höhlen mit kristallinen Wuchsformen"
+            ],
+            "uses": [
+                "Kristallfasergarn",
+                "Hochwertige Gewebe",
+                "Materialverstärkungen",
+                "Spezielle Werkstoffe"
+            ],
+            "tradable": true,
+            "notes": "Botanisch-organische Faser mit mineralischen Einlagerungen; nicht mit Kristallsplittern oder rein mineralischen Kristallrohstoffen aus A2 verwechseln."
+        },
+        {
+            "id": "res.fiber.ancient_bast",
+            "name": "Urbast",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Außergewöhnlich zähe, seltene Faserlagen aus uralten Baum- und Wurzelarten. Selbst dünne, aufbereitete Stränge besitzen eine bemerkenswerte Reißfestigkeit.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Uralte Baumriesen",
+                "Verborgene Wurzelhaine",
+                "Sehr alte Geflechtstätten"
+            ],
+            "uses": [
+                "Außergewöhnliche Bindungen",
+                "Artefaktbindungen",
+                "Besondere Textilien"
+            ],
+            "tradable": true,
+            "notes": "Seltene natürliche Faserressource. Nicht mit gewöhnlichem Bast oder magisch veredelten Bindematerialien aus B6 gleichsetzen."
+        },
+        {
+            "id": "res.fiber.lifethread",
+            "name": "Lebensfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Seltene, beinahe seidige Rohfaser aus Pflanzen, die stark vom Geflecht beeinflusst wurden. Sie besitzt eine ungewöhnliche innere Spannung und reagiert schwach auf ihre lebendige Umgebung.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Stark geflechtgeprägte Pflanzen",
+                "Alte Geflechtstätten",
+                "Wiederhergestellte magische Knoten"
+            ],
+            "uses": [
+                "Lebensfasergarn",
+                "Besondere Textilien",
+                "Artefaktbindungen"
+            ],
+            "tradable": true,
+            "notes": "Natürlicher Rohstoff mit schwacher Geflechtprägung. Veredeltes Lebensfasermaterial und besondere magische Bindestoffe gehören nach B6. Keine automatische Kampfverstärkung."
+        },
+        {
+            "id": "res.fiber.first_fiber",
+            "name": "Urfaser",
+            "category": "resources",
+            "subcategory": "fibers_and_plant_materials",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Eine einzigartige Faser aus einer ursprünglichen Pflanzenform, deren Existenz bis in die Zeit vor der Spaltung der Welten zurückreicht. Ihre Struktur lässt sich mit gewöhnlichen Pflanzenfasern nicht vergleichen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Ursprüngliche Geflechtstätten",
+                "Verborgene Ursprungsorte",
+                "Einzigartige Welt-Ereignisse"
+            ],
+            "uses": [
+                "Einzigartige Artefakte",
+                "Uralte Textilien",
+                "Lore-Quests"
+            ],
+            "tradable": true,
+            "notes": "Einzigartiger Lore-Rohstoff der Seltenheit R6. Keine gewöhnliche Sammel- oder Farmressource; konkrete Verwendung und Herkunft bleiben an die Weltgeschichte gebunden."
+        }
+    ]
+}

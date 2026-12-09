@@ -1,0 +1,45 @@
+{
+  "migration": {
+    "catalog_id": "B5",
+    "from_version": "0.3.0",
+    "to_version": "0.4.0",
+    "issue_ids": [
+      "MAT-015",
+      "MAT-024",
+      "PROD-TL-002"
+    ],
+    "date": null
+  },
+  "counts": {
+    "before": 39,
+    "after": 39,
+    "added": 0,
+    "removed": 0,
+    "renamed": 0
+  },
+  "changes": [
+    {
+      "item_id": "mat.net.fishing",
+      "change": "name_description_sources_uses_clarified",
+      "reason": "Das Item bezeichnet ausdrücklich das textile Geflecht, nicht das vollständige wiederverwendbare Fischereigerät."
+    },
+    {
+      "item_ids": [
+        "mat.rope.hemp",
+        "mat.rope.flax",
+        "mat.rope.jute",
+        "mat.rope.wool_cord",
+        "mat.rope.silk_cord",
+        "mat.rope.deep_silk",
+        "mat.rope.root_fiber",
+        "mat.rope.deep_fiber"
+      ],
+      "change": "notes_added",
+      "reason": "Verarbeitetes Seilmaterial und wiederverwendbare Seilgegenstände werden gemäß MAT-024 getrennt."
+    }
+  ],
+  "validation": {
+    "canonical_ids_preserved": true,
+    "item_count_unchanged": true
+  }
+}

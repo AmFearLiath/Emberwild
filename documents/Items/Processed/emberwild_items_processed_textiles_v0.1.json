@@ -1,0 +1,1021 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "B5",
+    "category": "processed_materials",
+    "subcategory": "yarns_fabrics_textiles",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "mat.yarn.flax",
+            "name": "Flachsgarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gleichmäßiges Garn aus versponnenen Flachsfasern. Vielseitig verwendbar für einfache Textilien und Schnüre.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Flachs"
+            ],
+            "uses": [
+                "Leinenstoff",
+                "Flachsseil",
+                "Textilien",
+                "Kleidung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.hemp",
+            "name": "Hanfgarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Robustes Garn aus Hanffasern. Besonders widerstandsfähig und für belastbare Textilien geeignet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Hanf"
+            ],
+            "uses": [
+                "Hanfstoff",
+                "Hanfseil",
+                "Netze",
+                "Gurte"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.cotton",
+            "name": "Baumwollgarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Weiches, vielseitig verwendbares Garn aus Baumwollfasern.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Baumwolle"
+            ],
+            "uses": [
+                "Baumwollstoff",
+                "Kleidung",
+                "Polsterungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.jute",
+            "name": "Jutegarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Grobes Garn aus Jutefasern. Geeignet für einfache Säcke, Verpackungen und robuste Gebrauchsgegenstände.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Jutefaser"
+            ],
+            "uses": [
+                "Jutestoff",
+                "Juteseil",
+                "Säcke",
+                "Verpackungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.wool",
+            "name": "Wollgarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Wärmendes Garn aus versponnener Schafwolle.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schafwolle"
+            ],
+            "uses": [
+                "Wollstoff",
+                "Kleidung",
+                "Decken",
+                "Polsterungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.fine_wool",
+            "name": "Feinwollgarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Feines, besonders gleichmäßiges Garn aus hochwertiger Wolle. Ermöglicht weiche und hochwertige Textilien.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Feinwolle"
+            ],
+            "uses": [
+                "Feinwollstoff",
+                "Hochwertige Kleidung",
+                "Verzierungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.silk",
+            "name": "Seidengarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Feines und geschmeidiges Garn aus verarbeiteter Tierseide.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Verarbeitete Seide"
+            ],
+            "uses": [
+                "Seidenstoff",
+                "Feine Kleidung",
+                "Dekorationen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.deep_silk",
+            "name": "Tiefenseidengarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Außergewöhnlich widerstandsfähiges und geschmeidiges Garn aus der Seide unterirdischer Kreaturen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tiefenseidengewebe"
+            ],
+            "uses": [
+                "Tiefenseidenstoff",
+                "Hochwertige Ausrüstung",
+                "Besondere Textilien"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.shadow_fiber",
+            "name": "Schattenfasergarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Dunkles, widerstandsfähiges Garn aus Schattenfasern. Das Material wirkt lichtabsorbierend und besitzt eine ungewöhnlich matte Oberfläche.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schattenfaser"
+            ],
+            "uses": [
+                "Schattenstoff",
+                "Unterweltkleidung",
+                "Besondere Textilien"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die lichtabsorbierende Eigenschaft ist ein vorläufiges Lore-Merkmal."
+            ]
+        },
+        {
+            "id": "mat.yarn.glow_fiber",
+            "name": "Leuchtfasergarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Hochwertig",
+            "description": "Feines Garn aus schwach leuchtenden Fasern. Es gibt ein sanftes Licht ab und eignet sich für besondere Gewebe.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Leuchtfaser"
+            ],
+            "uses": [
+                "Leuchtgewebe",
+                "Dekorationen",
+                "Besondere Kleidung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Lichtintensität und Dauerhaftigkeit sind noch festzulegen."
+            ]
+        },
+        {
+            "id": "mat.yarn.crystal_fiber",
+            "name": "Kristallfasergarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Feines, ungewöhnlich festes Garn aus kristallinen Fasern. Es verbindet textile Flexibilität mit mineralischer Widerstandsfähigkeit.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Kristallfaser"
+            ],
+            "uses": [
+                "Kristallgewebe",
+                "Verstärkte Textilien",
+                "Besondere Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.yarn.life_fiber",
+            "name": "Lebensfasergarn",
+            "category": "processed_materials",
+            "subcategory": "yarn",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Seltenes Garn aus Lebensfasern, das eine schwache Resonanz des Geflechts in sich trägt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Lebensfaser"
+            ],
+            "uses": [
+                "Lebensfasergewebe",
+                "Magische Textilien",
+                "Besondere Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Verarbeitung sollte besondere handwerkliche Fähigkeiten erfordern."
+            ]
+        },
+        {
+            "id": "mat.fabric.linen",
+            "name": "Leinenstoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Strapazierfähiger Stoff aus Flachsgarn. Atmungsaktiv und vielseitig verwendbar.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Flachsgarn"
+            ],
+            "uses": [
+                "Kleidung",
+                "Bandagen",
+                "Säcke",
+                "Polsterungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.hemp",
+            "name": "Hanfstoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Robuster Stoff aus Hanfgarn, der hohen Belastungen standhält.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Hanfgarn"
+            ],
+            "uses": [
+                "Arbeitskleidung",
+                "Planen",
+                "Säcke",
+                "Verstärkungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.cotton",
+            "name": "Baumwollstoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Weicher und vielseitiger Stoff aus Baumwollgarn.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Baumwollgarn"
+            ],
+            "uses": [
+                "Kleidung",
+                "Bandagen",
+                "Decken",
+                "Polsterungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.jute",
+            "name": "Jutestoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Grober und widerstandsfähiger Stoff aus Jutegarn. Vor allem für einfache Gebrauchsgegenstände geeignet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Jutegarn"
+            ],
+            "uses": [
+                "Säcke",
+                "Verpackungen",
+                "Einfache Planen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.wool",
+            "name": "Wollstoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Wärmender Stoff aus Wollgarn, geeignet für Kleidung und textile Ausrüstung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wollgarn"
+            ],
+            "uses": [
+                "Kleidung",
+                "Decken",
+                "Umhänge",
+                "Polsterungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.fine_wool",
+            "name": "Feinwollstoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Besonders weicher und dichter Stoff aus Feinwollgarn.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Feinwollgarn"
+            ],
+            "uses": [
+                "Hochwertige Kleidung",
+                "Umhänge",
+                "Dekorationen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.silk",
+            "name": "Seidenstoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Glatter, feiner Stoff aus Seidengarn mit einer leicht glänzenden Oberfläche.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Seidengarn"
+            ],
+            "uses": [
+                "Edle Kleidung",
+                "Verzierungen",
+                "Besondere Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.deep_silk",
+            "name": "Tiefenseidenstoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Außergewöhnlich dichter und dennoch geschmeidiger Stoff aus Tiefenseidengarn.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Tiefenseidengarn"
+            ],
+            "uses": [
+                "Besondere Rüstungen",
+                "Hochwertige Kleidung",
+                "Unterwelt-Ausrüstung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.shadow",
+            "name": "Schattenstoff",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Dunkles Gewebe aus Schattenfasergarn. Es absorbiert einen Teil des einfallenden Lichts und wirkt nahezu matt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schattenfasergarn"
+            ],
+            "uses": [
+                "Unterweltkleidung",
+                "Tarnkleidung",
+                "Besondere Textilien"
+            ],
+            "tradable": true,
+            "notes": [
+                "Keine automatische Unsichtbarkeit oder Kampfvorteile ableiten."
+            ]
+        },
+        {
+            "id": "mat.fabric.glow",
+            "name": "Leuchtgewebe",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Hochwertig",
+            "description": "Schwach leuchtender Stoff aus Leuchtfasergarn. Seine Lichtwirkung macht ihn für Kleidung und Beleuchtungsdekorationen interessant.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Leuchtfasergarn"
+            ],
+            "uses": [
+                "Leuchtende Kleidung",
+                "Dekorationen",
+                "Markierungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.crystal",
+            "name": "Kristallgewebe",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Festes Gewebe aus Kristallfasergarn. Es besitzt eine ungewöhnliche Stabilität und kann in verstärkten Textilien eingesetzt werden.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Kristallfasergarn"
+            ],
+            "uses": [
+                "Verstärkte Ausrüstung",
+                "Besondere Rüstungen",
+                "Magische Textilien"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.fabric.life_fiber",
+            "name": "Lebensfasergewebe",
+            "category": "processed_materials",
+            "subcategory": "fabric",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Seltenes Gewebe aus Lebensfasergarn. Es bewahrt eine schwache Resonanz des Geflechts und wird für außergewöhnliche Gegenstände verwendet.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Lebensfasergarn"
+            ],
+            "uses": [
+                "Magische Kleidung",
+                "Besondere Ausrüstung",
+                "Artefaktverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die genaue Wirkung der Geflechtsresonanz ist noch offen."
+            ]
+        },
+        {
+            "id": "mat.rope.hemp",
+            "name": "Hanfseil",
+            "category": "processed_materials",
+            "subcategory": "rope",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Stabiles Seil aus Hanfgarn. Geeignet für Bauarbeiten, Transport und allgemeine Handwerkszwecke.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Hanfgarn"
+            ],
+            "uses": [
+                "Bauwesen",
+                "Transport",
+                "Netze",
+                "Werkzeuge"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.rope.flax",
+            "name": "Flachsseil",
+            "category": "processed_materials",
+            "subcategory": "rope",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Flexibles Seil aus gedrehtem Flachsgarn.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Flachsgarn"
+            ],
+            "uses": [
+                "Allgemeines Handwerk",
+                "Bauwesen",
+                "Transport"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.rope.jute",
+            "name": "Juteseil",
+            "category": "processed_materials",
+            "subcategory": "rope",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Grobes Seil aus Jutegarn. Für einfache Befestigungen und leichte Lasten geeignet.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Jutegarn"
+            ],
+            "uses": [
+                "Verpackungen",
+                "Einfache Befestigungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.rope.wool_cord",
+            "name": "Wollkordel",
+            "category": "processed_materials",
+            "subcategory": "rope",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Weiche Kordel aus Wollgarn. Für textile Verbindungen und leichte Befestigungen geeignet.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Wollgarn"
+            ],
+            "uses": [
+                "Textilhandwerk",
+                "Kleidung",
+                "Dekorationen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.rope.silk_cord",
+            "name": "Seidenschnur",
+            "category": "processed_materials",
+            "subcategory": "rope",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Feine, belastbare Schnur aus Seidengarn.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Seidengarn"
+            ],
+            "uses": [
+                "Feinmechanik",
+                "Verzierungen",
+                "Besondere Textilien"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.rope.deep_silk",
+            "name": "Tiefenseidenschnur",
+            "category": "processed_materials",
+            "subcategory": "rope",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Besonders belastbare Schnur aus Tiefenseidengarn.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tiefenseidengarn"
+            ],
+            "uses": [
+                "Besondere Ausrüstung",
+                "Feinmechanik",
+                "Unterwelt-Handwerk"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.rope.root_fiber",
+            "name": "Wurzelfaserseil",
+            "category": "processed_materials",
+            "subcategory": "rope",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Robustes Seil aus miteinander verflochtenen Wurzelfasern.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Wurzelfasern"
+            ],
+            "uses": [
+                "Bauwesen",
+                "Transport",
+                "Befestigungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die konkrete Rohfaserquelle muss bei der späteren Rezeptdefinition festgelegt werden."
+            ]
+        },
+        {
+            "id": "mat.rope.deep_fiber",
+            "name": "Tiefenfaserseil",
+            "category": "processed_materials",
+            "subcategory": "rope",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Widerstandsfähiges Seil aus Fasern unterirdischer Pflanzen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tiefenwurzelfaser"
+            ],
+            "uses": [
+                "Unterwelt-Bauwesen",
+                "Transport",
+                "Verstärkte Befestigungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.net.fishing",
+            "name": "Fischernetz",
+            "category": "processed_materials",
+            "subcategory": "net",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Geflochtenes Netz aus robustem Garn für den Fischfang.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Hanfgarn",
+                "Hanfseil"
+            ],
+            "uses": [
+                "Fischerei"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.net.coarse",
+            "name": "Grobes Netz",
+            "category": "processed_materials",
+            "subcategory": "net",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Einfaches Netz aus grobem Garn für leichte Transport- und Sicherungsaufgaben.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Jutegarn",
+                "Juteseil"
+            ],
+            "uses": [
+                "Transport",
+                "Lagerung",
+                "Einfache Fallen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.net.reinforced",
+            "name": "Verstärktes Netz",
+            "category": "processed_materials",
+            "subcategory": "net",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Dichtes Netz mit verstärkten Knoten und belastbaren Randseilen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Hanfseil",
+                "Flachsseil",
+                "Wurzelfaserseil"
+            ],
+            "uses": [
+                "Transport",
+                "Fischerei",
+                "Sicherung",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.textile.padding",
+            "name": "Polsterwatte",
+            "category": "processed_materials",
+            "subcategory": "textile_component",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Weiches Füllmaterial aus aufbereiteten Pflanzenfasern oder Daunen. Wird zur Polsterung von Kleidung und Ausrüstung verwendet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Baumwolle",
+                "Daunen",
+                "Flachsfasern"
+            ],
+            "uses": [
+                "Gepolstertes Leder",
+                "Rüstungen",
+                "Kleidung",
+                "Möbel"
+            ],
+            "tradable": true,
+            "notes": [
+                "Unterschiedliche Rohstoffvarianten können später über Herstellungsrezepte abgebildet werden."
+            ]
+        },
+        {
+            "id": "mat.paper.pulp",
+            "name": "Papiermasse",
+            "category": "processed_materials",
+            "subcategory": "paper_material",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Aufbereitete pflanzliche Fasermasse als Ausgangsmaterial für die Papierherstellung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzfasermasse",
+                "Flachsstroh"
+            ],
+            "uses": [
+                "Papier"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.paper",
+            "name": "Papier",
+            "category": "processed_materials",
+            "subcategory": "paper",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Dünnes, beschreibbares Material aus gepresster und getrockneter Papiermasse.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Papiermasse"
+            ],
+            "uses": [
+                "Bücher",
+                "Karten",
+                "Schriftrollen",
+                "Dokumente"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "mat.paper.parchment",
+            "name": "Pergament",
+            "category": "processed_materials",
+            "subcategory": "parchment",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Dünn verarbeitetes und geglättetes Tiermaterial, das als langlebiger Beschreibstoff dient.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Rohleder"
+            ],
+            "uses": [
+                "Bücher",
+                "Karten",
+                "Schriftrollen",
+                "Dokumente"
+            ],
+            "tradable": true,
+            "notes": [
+                "Pergament ist ein tierischer Werkstoff und könnte bei einer späteren Katalogrevision alternativ B4 zugeordnet werden."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,624 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "C2",
+    "category": "food",
+    "subcategory": "animal_food",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "food.meat.small_game",
+            "name": "Kleintierfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Rohes Fleisch kleiner Wildtiere. Es eignet sich für einfache Mahlzeiten und kann gebraten, gekocht oder getrocknet werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Jagd auf Kleintiere"
+            ],
+            "uses": [
+                "Gebratenes Fleisch",
+                "Eintöpfe",
+                "Trockenfleisch"
+            ],
+            "tradable": true,
+            "notes": [
+                "Beispiele für Tierarten müssen später im Kreaturenkatalog festgelegt werden."
+            ]
+        },
+        {
+            "id": "food.meat.game",
+            "name": "Wildfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Rohes Fleisch mittelgroßer Wildtiere, das eine wichtige Nahrungsquelle für Jäger und Siedlungen darstellt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Jagd auf Wildtiere"
+            ],
+            "uses": [
+                "Gebratenes Fleisch",
+                "Eintöpfe",
+                "Wurst",
+                "Trockenfleisch"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meat.large_game",
+            "name": "Großtierfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Fleisch großer Wildtiere. Es liefert größere Mengen an Nahrung und eignet sich für die Versorgung mehrerer Personen.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Jagd auf Großwild"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Eintöpfe",
+                "Wurst",
+                "Konservierung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meat.poultry",
+            "name": "Geflügelfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Rohes Fleisch domestizierter oder wildlebender Vögel.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Geflügelhaltung",
+                "Vogeljagd"
+            ],
+            "uses": [
+                "Gebratenes Geflügel",
+                "Suppen",
+                "Eintöpfe"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meat.pork",
+            "name": "Schweinefleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Fleisch aus der Schweinehaltung. Es eignet sich für Braten, Würste und haltbare Fleischprodukte.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Schweinehaltung"
+            ],
+            "uses": [
+                "Braten",
+                "Wurst",
+                "Speck",
+                "Eintöpfe"
+            ],
+            "tradable": true,
+            "notes": [
+                "Schweine als domestizierte Tierart müssen im Kreaturen- und Tierhaltungskatalog festgelegt werden."
+            ]
+        },
+        {
+            "id": "food.meat.beef",
+            "name": "Rindfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Kräftiges Fleisch aus der Rinderhaltung. Es eignet sich für Braten, Suppen und hochwertige Fleischgerichte.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Rinderhaltung"
+            ],
+            "uses": [
+                "Braten",
+                "Suppen",
+                "Eintöpfe",
+                "Trockenfleisch"
+            ],
+            "tradable": true,
+            "notes": [
+                "Rinder als domestizierte Tierart müssen im Kreaturen- und Tierhaltungskatalog festgelegt werden."
+            ]
+        },
+        {
+            "id": "food.meat.lamb",
+            "name": "Lammfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Zartes Fleisch junger Schafe, das für Braten und herzhafte Gerichte verwendet wird.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Schafhaltung"
+            ],
+            "uses": [
+                "Braten",
+                "Eintöpfe",
+                "Mahlzeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.meat.predator",
+            "name": "Raubtierfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Einfach",
+            "description": "Fleisch von Raubtieren, das nur nach sorgfältiger Prüfung und fachgerechter Verarbeitung als Nahrung verwendet werden kann.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Jagd auf Raubtiere"
+            ],
+            "uses": [
+                "Spezielle Mahlzeiten",
+                "Eintöpfe"
+            ],
+            "tradable": true,
+            "notes": [
+                "Nicht jede Raubtierart ist essbar. Giftigkeit und Krankheitserreger müssen kreaturenspezifisch geprüft werden."
+            ]
+        },
+        {
+            "id": "food.meat.deep_beast",
+            "name": "Tiefenbestienfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Fleisch unterirdischer Kreaturen. Es ist eine wichtige Nahrungsquelle in den bewohnten Regionen der Unterwelt.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Jagd auf Unterweltkreaturen"
+            ],
+            "uses": [
+                "Mahlzeiten",
+                "Eintöpfe",
+                "Konservierung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Essbarkeit muss für jede Kreaturenart separat definiert werden."
+            ]
+        },
+        {
+            "id": "food.meat.shadow_beast",
+            "name": "Schattenbestienfleisch",
+            "category": "food",
+            "subcategory": "raw_meat",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Seltenes Fleisch einer Schattenbestie. Es ist schwer zu gewinnen und wird vor allem in besonderen Gerichten verarbeitet.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Jagd auf Schattenbestien"
+            ],
+            "uses": [
+                "Besondere Mahlzeiten",
+                "Eintöpfe"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Kreaturenart und mögliche magische Eigenschaften sind noch offen."
+            ]
+        },
+        {
+            "id": "food.meat.fish",
+            "name": "Süßwasserfisch",
+            "category": "food",
+            "subcategory": "raw_fish",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Frisch gefangener Fisch aus Flüssen und Seen. Eine wichtige Nahrungsquelle für Siedlungen an Gewässern.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Flussfischerei",
+                "Seefischerei"
+            ],
+            "uses": [
+                "Gebratener Fisch",
+                "Fischsuppe",
+                "Räucherfisch"
+            ],
+            "tradable": true,
+            "notes": [
+                "Konkrete Fischarten werden später im Kreaturenkatalog definiert."
+            ]
+        },
+        {
+            "id": "food.fish.large",
+            "name": "Großer Süßwasserfisch",
+            "category": "food",
+            "subcategory": "raw_fish",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Großer Fisch aus tiefen Seen und breiten Flüssen. Er liefert eine größere Menge Fleisch als gewöhnliche Fischarten.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Flussfischerei",
+                "Seefischerei"
+            ],
+            "uses": [
+                "Fischgerichte",
+                "Räucherfisch",
+                "Konservierung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.fish.saltwater",
+            "name": "Meeresfisch",
+            "category": "food",
+            "subcategory": "raw_fish",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Frisch gefangener Fisch aus Küsten- und Meeresgebieten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Meeresfischerei"
+            ],
+            "uses": [
+                "Gebratener Fisch",
+                "Fischgerichte",
+                "Räucherfisch"
+            ],
+            "tradable": true,
+            "notes": [
+                "Küstengebiete und Meereszugang der Oberwelt müssen in der Weltkarte festgelegt werden."
+            ]
+        },
+        {
+            "id": "food.fish.deepwater",
+            "name": "Tiefseefisch",
+            "category": "food",
+            "subcategory": "raw_fish",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Seltener Fisch aus besonders tiefen Gewässern. Er ist schwer zu fangen und wird als besondere Zutat geschätzt.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Tiefseefischerei"
+            ],
+            "uses": [
+                "Besondere Fischgerichte",
+                "Hochwertige Mahlzeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.fish.glow",
+            "name": "Leuchtfisch",
+            "category": "food",
+            "subcategory": "raw_fish",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Unterirdischer Fisch mit schwach leuchtenden Organen. Er dient den Bewohnern der Unterwelt als Nahrungsquelle.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Unterweltfischerei"
+            ],
+            "uses": [
+                "Fischgerichte",
+                "Suppen",
+                "Besondere Mahlzeiten"
+            ],
+            "tradable": true,
+            "notes": [
+                "Essbarkeit und Lichtwirkung müssen später genauer definiert werden."
+            ]
+        },
+        {
+            "id": "food.fish.abyssal",
+            "name": "Abgrundfisch",
+            "category": "food",
+            "subcategory": "raw_fish",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Hochwertig",
+            "description": "Seltene Fischart aus den tiefsten Gewässern der Unterwelt. Ihr Fang ist gefährlich und erfordert besondere Ausrüstung.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Abgrundfischerei"
+            ],
+            "uses": [
+                "Besondere Mahlzeiten",
+                "Hochwertige Fischgerichte"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Abgrundregionen müssen als eigenständige Biome definiert werden."
+            ]
+        },
+        {
+            "id": "food.seafood.shellfish",
+            "name": "Schalentiere",
+            "category": "food",
+            "subcategory": "seafood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Essbare Schalentiere aus Küsten- und Flussgebieten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Küstenfischerei",
+                "Sammeln"
+            ],
+            "uses": [
+                "Meeresfrüchtegerichte",
+                "Suppen",
+                "Mahlzeiten"
+            ],
+            "tradable": true,
+            "notes": [
+                "Einzelne Arten und Lebensräume werden später festgelegt."
+            ]
+        },
+        {
+            "id": "food.seafood.crab",
+            "name": "Krabbenfleisch",
+            "category": "food",
+            "subcategory": "seafood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Essbares Fleisch aus Krabben und ähnlichen Krebstieren.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Küstenfischerei"
+            ],
+            "uses": [
+                "Meeresfrüchtegerichte",
+                "Suppen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.seafood.deep_shellfish",
+            "name": "Tiefenschalentiere",
+            "category": "food",
+            "subcategory": "seafood",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Essbare Schalentiere aus unterirdischen Wasserläufen und Höhlenseen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Unterweltfischerei",
+                "Sammeln"
+            ],
+            "uses": [
+                "Besondere Mahlzeiten",
+                "Suppen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die essbaren Arten müssen von gefährlichen oder giftigen Unterweltarten unterschieden werden."
+            ]
+        },
+        {
+            "id": "food.animal.organ_meat",
+            "name": "Innereien",
+            "category": "food",
+            "subcategory": "animal_food",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Essbare Innereien geschlachteter oder erlegter Tiere, die für Suppen und herzhafte Gerichte verwendet werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tierhaltung",
+                "Jagd"
+            ],
+            "uses": [
+                "Suppen",
+                "Eintöpfe",
+                "Wurst"
+            ],
+            "tradable": true,
+            "notes": [
+                "Nicht alle Organe jeder Kreaturenart sind essbar."
+            ]
+        },
+        {
+            "id": "food.animal.bone_marrow",
+            "name": "Knochenmark",
+            "category": "food",
+            "subcategory": "animal_food",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Nahrhaftes Mark aus Tierknochen, das als Zutat für kräftige Speisen und Brühen verwendet wird.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tierknochen"
+            ],
+            "uses": [
+                "Brühen",
+                "Suppen",
+                "Besondere Mahlzeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.animal.broth_stock",
+            "name": "Knochenbrühe",
+            "category": "food",
+            "subcategory": "prepared_ingredient",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ausgekochte Brühe aus Knochen und Fleischresten. Sie dient als Grundlage für Suppen und Eintöpfe.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tierknochen",
+                "Wasser",
+                "Fleischreste"
+            ],
+            "uses": [
+                "Suppen",
+                "Eintöpfe",
+                "Saucen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.animal.fat",
+            "name": "Speisefett",
+            "category": "food",
+            "subcategory": "prepared_ingredient",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Aufbereitetes tierisches Fett, das als Kochzutat und zur Zubereitung haltbarer Lebensmittel verwendet wird.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tierfett"
+            ],
+            "uses": [
+                "Kochen",
+                "Braten",
+                "Konservierung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Tierfett aus A6 ist die Rohstoffquelle. Von technischem Fett für Handwerk und Beleuchtung abgrenzen."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,874 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.3",
+  "category_id": "E5",
+  "category": "tools",
+  "subcategory": "agriculture_and_harvesting",
+  "version": "0.3",
+  "status": "draft",
+  "items": [
+    {
+      "id": "tool.agriculture.wooden_hoe",
+      "name": "Holzhacke",
+      "category": "tools",
+      "subcategory": "soil_preparation",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine einfache Hacke zur Lockerung und Bearbeitung leichter Böden.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Steinklinge"
+      ],
+      "uses": [
+        "Bodenlockerung",
+        "Kleine Anbauflächen",
+        "Gartenarbeit"
+      ],
+      "tradable": true,
+      "notes": [
+        "Einfache Einstiegsvariante für die Landwirtschaft."
+      ]
+    },
+    {
+      "id": "tool.agriculture.iron_hoe",
+      "name": "Eisenhacke",
+      "category": "tools",
+      "subcategory": "soil_preparation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine robuste Hacke zur Bearbeitung und Lockerung gewöhnlicher Acker- und Gartenböden.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Bodenbearbeitung",
+        "Unkrautentfernung",
+        "Feldpflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.steel_hoe",
+      "name": "Stahlhacke",
+      "category": "tools",
+      "subcategory": "soil_preparation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine widerstandsfähige Hacke für schwere und verdichtete Böden.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Schwere Bodenbearbeitung",
+        "Feldpflege",
+        "Bodenlockerung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Höhere Haltbarkeit als die Eisenhacke."
+      ]
+    },
+    {
+      "id": "tool.agriculture.plow",
+      "name": "Pflug",
+      "category": "tools",
+      "subcategory": "soil_preparation",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein landwirtschaftliches Gerät zum Aufbrechen und Wenden größerer Bodenflächen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzbalken",
+        "Eisenbeschläge",
+        "Eisenklinge"
+      ],
+      "uses": [
+        "Ackerbau",
+        "Bodenwendung",
+        "Vorbereitung großer Anbauflächen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Benötigt eine geeignete Zugvorrichtung oder einen entsprechenden Arbeitsmechanismus."
+      ]
+    },
+    {
+      "id": "tool.agriculture.hand_plow",
+      "name": "Handpflug",
+      "category": "tools",
+      "subcategory": "soil_preparation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein kleiner, handgeführter Pflug zur Bearbeitung schmaler Beete und kleiner Anbauflächen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzbalken",
+        "Eisenbeschläge"
+      ],
+      "uses": [
+        "Beetvorbereitung",
+        "Kleiner Ackerbau",
+        "Gartenbau"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.spade",
+      "name": "Spaten",
+      "category": "tools",
+      "subcategory": "soil_preparation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Handwerkzeug zum Umgraben, Ausheben und Bewegen von Erde.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenblech",
+        "Holzstiel"
+      ],
+      "uses": [
+        "Umgraben",
+        "Pflanzlöcher",
+        "Bodenarbeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.rake",
+      "name": "Rechen",
+      "category": "tools",
+      "subcategory": "soil_preparation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein Werkzeug zum Einebnen von Erde, Entfernen von Pflanzenresten und Verteilen lockerer Materialien.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Holzstiel"
+      ],
+      "uses": [
+        "Bodenvorbereitung",
+        "Laubentfernung",
+        "Verteilen von Erde und Kompost"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.iron_rake",
+      "name": "Eisenrechen",
+      "category": "tools",
+      "subcategory": "soil_preparation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein verstärkter Rechen mit Metallzinken zur Bearbeitung schwererer Böden und dichter Pflanzenreste.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzstiel"
+      ],
+      "uses": [
+        "Bodenlockerung",
+        "Feldpflege",
+        "Entfernung von Pflanzenresten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.seed_drill",
+      "name": "Sämaschine",
+      "category": "tools",
+      "subcategory": "planting",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein mechanisches Gerät zur gleichmäßigen Verteilung von Saatgut auf vorbereiteten Feldern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzbretter",
+        "Metallstange",
+        "Zahnräder"
+      ],
+      "uses": [
+        "Aussaat",
+        "Großflächiger Ackerbau",
+        "Gleichmäßige Saatverteilung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Mechanische Ausführung. Eine einfache Handsämaschine kann später als separate Variante ergänzt werden."
+      ]
+    },
+    {
+      "id": "tool.agriculture.seed_scoop",
+      "name": "Saatgutlöffel",
+      "category": "tools",
+      "subcategory": "planting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein kleines Werkzeug zum dosierten Ausbringen von Saatgut und kleineren Pflanzensamen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holz",
+        "Metallblech"
+      ],
+      "uses": [
+        "Aussaat",
+        "Pflanzarbeiten",
+        "Saatgutdosierung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.transplanting_spade",
+      "name": "Pflanzspaten",
+      "category": "tools",
+      "subcategory": "planting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein schmaler Spaten zum vorsichtigen Ausheben und Umsetzen von Jungpflanzen mit ihrem Wurzelballen. Er ist auf das Verpflanzen ausgelegt, nicht auf das allgemeine Ausheben von Erde.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenblech",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Jungpflanzen umsetzen",
+        "Wurzelballen ausheben",
+        "Pflanzenverpflanzung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.garden_trowel",
+      "name": "Gartenkelle",
+      "category": "tools",
+      "subcategory": "planting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine kleine Handschaufel zum Lockern kleiner Beetbereiche, Anlegen von Pflanzlöchern und Einsetzen einzelner Pflanzen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenblech",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Pflanzlöcher anlegen",
+        "Kleine Beetarbeiten",
+        "Gartenpflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.sickle",
+      "name": "Sichel",
+      "category": "tools",
+      "subcategory": "harvesting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein gebogenes Schneidwerkzeug zur Ernte von Getreide, Gräsern und anderen geeigneten Kultur- und Wildpflanzen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Getreideernte",
+        "Grasernte",
+        "Pflanzenernte",
+        "Erntearbeiten in Landwirtschaft und Gartenbau"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kanonische Basissichel. Eine größere oder spezialisierte Erntesichel darf später als funktional eigenständige Variante ergänzt werden."
+      ]
+    },
+    {
+      "id": "tool.agriculture.scythe",
+      "name": "Sense",
+      "category": "tools",
+      "subcategory": "harvesting",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein langstieliges Schneidwerkzeug zur effizienten Ernte größerer Mengen Gras und Getreide.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklinge",
+        "Holzstiel"
+      ],
+      "uses": [
+        "Getreideernte",
+        "Grasernte",
+        "Futtergewinnung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.pruning_shears",
+      "name": "Gartenschere",
+      "category": "tools",
+      "subcategory": "plant_care",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine handliche Schere zum Schneiden dünner Zweige und zum Pflegen von Nutzpflanzen und Sträuchern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklingen",
+        "Metallfeder",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Pflanzenpflege",
+        "Obstbaumpflege",
+        "Strauchschnitt"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.hedge_shears",
+      "name": "Heckenschere",
+      "category": "tools",
+      "subcategory": "plant_care",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein größeres Schneidwerkzeug zur Pflege von Hecken und dicht wachsenden Sträuchern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklingen",
+        "Holzgriffe"
+      ],
+      "uses": [
+        "Strauchschnitt",
+        "Heckenpflege",
+        "Gartenbau"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.fruit_picker",
+      "name": "Obstpflücker",
+      "category": "tools",
+      "subcategory": "harvesting",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Werkzeug mit Auffangkorb zum Ernten von Früchten an höher gelegenen Ästen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzstiel",
+        "Metallrahmen",
+        "Stoffnetz"
+      ],
+      "uses": [
+        "Obsternte",
+        "Schonende Fruchternte"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.watering_can",
+      "name": "Gießkanne",
+      "category": "tools",
+      "subcategory": "irrigation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein tragbarer Behälter mit Brauseaufsatz zur gezielten Bewässerung kleiner Anbauflächen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Metallblech",
+        "Metallgriff"
+      ],
+      "uses": [
+        "Pflanzenbewässerung",
+        "Gartenpflege"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wasser wird separat als Füllmenge verwaltet."
+      ]
+    },
+    {
+      "id": "tool.agriculture.irrigation_hoe",
+      "name": "Bewässerungshacke",
+      "category": "tools",
+      "subcategory": "irrigation",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein Werkzeug zum Anlegen und Pflegen kleiner Bewässerungsrinnen und Wasserläufe auf Feldern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzstiel"
+      ],
+      "uses": [
+        "Bewässerungsrinnen",
+        "Wasserverteilung",
+        "Feldpflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.soil_sieve",
+      "name": "Erdsieb",
+      "category": "tools",
+      "subcategory": "soil_care",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Sieb zur Trennung grober Bestandteile von Erde und zur Vorbereitung feiner Pflanzsubstrate.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzrahmen",
+        "Metallgitter"
+      ],
+      "uses": [
+        "Bodenaufbereitung",
+        "Saatbettvorbereitung",
+        "Substratherstellung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.compost_fork",
+      "name": "Kompostgabel",
+      "category": "tools",
+      "subcategory": "soil_care",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine Gabel zum Wenden, Auflockern und Umsetzen von Kompost und bereits aufgeschichtetem organischem Pflanzenmaterial.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenstangen",
+        "Holzstiel"
+      ],
+      "uses": [
+        "Kompostpflege",
+        "Düngemittelherstellung",
+        "Organische Bodenpflege"
+      ],
+      "tradable": true,
+      "notes": [
+        "Für Komposthaufen und aufbereitetes Pflanzenmaterial; die Mistgabel dient primär Stall- und Düngungsarbeiten."
+      ]
+    },
+    {
+      "id": "tool.agriculture.manure_fork",
+      "name": "Mistgabel",
+      "category": "tools",
+      "subcategory": "soil_care",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein Werkzeug zum Aufnehmen und Verteilen von Stallmist, Einstreu und frischem organischem Material in Tierhaltungs- und Düngebereichen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenstangen",
+        "Holzstiel"
+      ],
+      "uses": [
+        "Tierhaltung",
+        "Düngung",
+        "Stallpflege"
+      ],
+      "tradable": true,
+      "notes": [
+        "Für Stallpflege und das Ausbringen von Mist; die Kompostgabel dient dem Wenden und Umsetzen von Kompost."
+      ]
+    },
+    {
+      "id": "tool.agriculture.grafting_knife",
+      "name": "Veredelungsmesser",
+      "category": "tools",
+      "subcategory": "plant_care",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein besonders scharfes Messer für präzise Schnitt- und Veredelungsarbeiten an Bäumen und Sträuchern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklinge",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Pflanzenveredelung",
+        "Obstbau",
+        "Baumpflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.seed_sorting_sieve",
+      "name": "Saatgutsieb",
+      "category": "tools",
+      "subcategory": "planting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein feines Sieb zur Sortierung und Reinigung von Saatgut und kleineren Pflanzenteilen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzrahmen",
+        "Feines Metallgitter"
+      ],
+      "uses": [
+        "Saatgutreinigung",
+        "Saatgutsortierung",
+        "Vorbereitung der Aussaat"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.root_harvesting_fork",
+      "name": "Wurzelgabel",
+      "category": "tools",
+      "subcategory": "harvesting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine verstärkte Grabgabel zur schonenden Ernte kultivierter Wurzelgemüse und anderer unterirdischer Nutzpflanzen. Sie lockert das Beet um die Kulturpflanze, ohne die Wurzeln unnötig zu beschädigen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlzinken",
+        "Holzstiel"
+      ],
+      "uses": [
+        "Ernte von Wurzelgemüse",
+        "Beetlockerung",
+        "Schonende Ernte kultivierter Wurzelpflanzen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Für angebaute Kulturpflanzen; vom Wurzelstecher E1 zur Entnahme wild wachsender Wurzeln abzugrenzen."
+      ]
+    },
+    {
+      "id": "tool.agriculture.underground_cultivation_hoe",
+      "name": "Tiefenkulturhacke",
+      "category": "tools",
+      "subcategory": "underworld_agriculture",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Eine verstärkte Hacke für die Bearbeitung dichter Unterweltböden und verwurzelter Pilzsubstrate.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Dunkelstahl",
+        "Tiefenwurzelholz"
+      ],
+      "uses": [
+        "Unterweltlandwirtschaft",
+        "Pilzsubstratpflege",
+        "Bodenbearbeitung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.agriculture.mushroom_harvesting_knife",
+      "name": "Pilzernte-Messer",
+      "category": "tools",
+      "subcategory": "underworld_agriculture",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein fein gearbeitetes Messer zur sauberen Ernte gezielt kultivierter Pilze und empfindlicher Unterweltkulturen. Die Klinge trennt Fruchtkörper am Ansatz, ohne das Substrat unnötig aufzureißen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklinge",
+        "Tiefenwurzelholz"
+      ],
+      "uses": [
+        "Ernte kultivierter Pilze",
+        "Pflege von Pilzkulturen",
+        "Schonende Ernte unterirdischer Kulturpflanzen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Für gezielt kultivierte Pilze; vom Sammelmesser und Tiefensammlermesser E1 zur Wildsammlung abzugrenzen."
+      ]
+    },
+    {
+      "id": "tool.agriculture.root_network_pruner",
+      "name": "Wurzelnetzschere",
+      "category": "tools",
+      "subcategory": "underworld_agriculture",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein spezialisiertes Schneidwerkzeug zur kontrollierten Pflege dichter Wurzelnetzwerke und unterirdischer Pflanzensysteme.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Dunkelstahl",
+        "Resonanzmetall",
+        "Tiefenwurzelholz"
+      ],
+      "uses": [
+        "Wurzelnetzpflege",
+        "Unterweltgartenbau",
+        "Kontrollierte Pflanzenentnahme"
+      ],
+      "tradable": true,
+      "notes": [
+        "Soll keine lebenden Geflechtstrukturen ohne entsprechende Spielmechanik beschädigen können."
+      ]
+    },
+    {
+      "id": "tool.agriculture.resonance_plant_cutter",
+      "name": "Resonanz-Pflanzenmesser",
+      "category": "tools",
+      "subcategory": "specialized_harvesting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein fein abgestimmtes Erntewerkzeug für empfindliche Pflanzen mit ausgeprägter magischer Resonanz.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Resonanzmetall",
+        "Holzgriff",
+        "Resonanzkristall"
+      ],
+      "uses": [
+        "Ernte resonanter Pflanzen",
+        "Schonende Gewinnung magischer Pflanzenbestandteile"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Resonanz unterstützt die kontrollierte Ernte, erzeugt aber keine zusätzlichen Ressourcen."
+      ]
+    },
+    {
+      "id": "tool.agriculture.harvesting_tool_set",
+      "name": "Erntewerkzeugset",
+      "category": "tools",
+      "subcategory": "tool_sets",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine Zusammenstellung grundlegender Werkzeuge für Aussaat, Pflanzenpflege und Ernte.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Gartenkelle",
+        "Gartenschere",
+        "Saatgutlöffel",
+        "Flechtkorb"
+      ],
+      "uses": [
+        "Landwirtschaft",
+        "Gartenbau",
+        "Erntearbeiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als gebündelte Inventarvariante oder als Betriebsausstattung umgesetzt werden."
+      ]
+    },
+    {
+      "id": "tool.agriculture.farm_tool_set",
+      "name": "Landwirtschaftswerkzeugset",
+      "category": "tools",
+      "subcategory": "tool_sets",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Eine umfangreiche Ausstattung aus Werkzeugen für Bodenbearbeitung, Aussaat, Bewässerung und Ernte größerer Anbauflächen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenhacke",
+        "Spaten",
+        "Rechen",
+        "Sichel",
+        "Gießkanne",
+        "Bewässerungshacke",
+        "Holzeimer"
+      ],
+      "uses": [
+        "Landwirtschaftsbetriebe",
+        "Großflächiger Ackerbau",
+        "Feldwirtschaft"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als Voraussetzung für bestimmte landwirtschaftliche Betriebsstufen dienen."
+      ]
+    }
+  ]
+}

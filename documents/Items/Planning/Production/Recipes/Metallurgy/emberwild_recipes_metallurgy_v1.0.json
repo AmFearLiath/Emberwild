@@ -1,0 +1,4968 @@
+{
+  "document": {
+    "id": "emberwild.recipes.metallurgy",
+    "title": "Produktionsrezepte – Metallurgie",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_recipe_schema_v1.1.json",
+  "semantics": {
+    "quantity_policy": "Alle Mengen, Ausbeuten, Brennstoffmengen, Dauer und Verluste sind null/pending_balance. Konzeptrezepte sind nicht ausführbar, bis Balancing und Prozessbedingungen festgelegt sind.",
+    "alternative_groups": "Alle Inputs mit derselben alternative_group sind Alternativen; pro Produktionsbatch wird genau eine dieser Eingaben gewählt.",
+    "material_variants": "Die sechs generischen Metallhalbzeugformen übernehmen material_variant_id gemäß MAT-006 v1.1 aus dem ausgewählten Barren oder Halbzeug. Das Rezept gibt die Materialvariante nicht als feste statische Ausgabe vor.",
+    "provenance": "Herkunft, Qualität, Seltenheit und Premiumherkunft werden durch die Produktionskette erhalten. Bei Legierungen werden die Herkunftsdaten aller eingesetzten Metalle zusammengeführt.",
+    "no_magical_upgrade": "Gewinnung und mechanische Metallverarbeitung erzeugen keine magische Veredelung. Resonanz-, Herz-, Ur- und Dunkelstahlveredelungen bleiben separate B6-Prozesse.",
+    "darksteel": "Dunkelstahl bleibt eine zweistufige Kette aus Dunkelstahllegierung und Dunkelstahlbarren. Die Legierungszusammensetzung ist offen; dieses Rezept ist deshalb nicht aktivierbar."
+  },
+  "recipes": [
+    {
+      "recipe_id": "recipe.metallurgy.smelting.iron",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Eisenbarren gewinnen",
+      "description": "Gewinnt aus res.ore.iron das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.copper",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Kupferbarren gewinnen",
+      "description": "Gewinnt aus res.ore.copper das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.copper",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.tin",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Zinnbarren gewinnen",
+      "description": "Gewinnt aus res.ore.tin das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.tin",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.tin_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.lead",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Bleibarren gewinnen",
+      "description": "Gewinnt aus res.ore.lead das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.lead",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.lead_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.silver",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Silberbarren gewinnen",
+      "description": "Gewinnt aus res.ore.silver das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.silver",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.silver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.gold",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Goldbarren gewinnen",
+      "description": "Gewinnt aus res.ore.gold das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.gold",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.gold_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.blood_iron",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Bluteisenbarren herstellen",
+      "description": "Gewinnt aus res.ore.blood_iron das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.blood_iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.blood_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.meteoric_iron",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Sterneneisenbarren herstellen",
+      "description": "Gewinnt aus res.ore.meteoric_iron das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.meteoric_iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.star_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.dark_iron",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Schatteneisenbarren gewinnen",
+      "description": "Gewinnt aus res.ore.dark_iron das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.dark_iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.shadow_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.glow_iron",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Gluteisenbarren gewinnen",
+      "description": "Gewinnt aus res.ore.glow_iron das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.glow_iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.glow_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.deep_copper",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Tiefenkupferbarren gewinnen",
+      "description": "Gewinnt aus res.ore.deep_copper das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.deep_copper",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.deep_copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.voidsilver",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Leersilberbarren gewinnen",
+      "description": "Gewinnt aus res.ore.voidsilver das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.voidsilver",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.voidsilver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.molten_nickel",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Nickelbarren gewinnen",
+      "description": "Gewinnt aus res.ore.molten_nickel das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.molten_nickel",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.nickel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.resonant_metal",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Resonanzmetallbarren gewinnen",
+      "description": "Gewinnt aus res.ore.resonant_metal das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.resonant_metal",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.resonance_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.heart_metal",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Herzmetallbarren gewinnen",
+      "description": "Gewinnt aus res.ore.heart_metal das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.heart_metal",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.heart_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.primordial_metal",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Urmetallbarren gewinnen",
+      "description": "Gewinnt aus res.ore.primordial_metal das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.primordial_metal",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.primordial_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production",
+          "special_ore_process"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.zinc",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Zinkbarren gewinnen",
+      "description": "Gewinnt aus res.ore.zinc das zugehörige Metall und gießt es als kanonischen Barren. Die natürlichen Materialmerkmale bleiben erhalten; eine zusätzliche magische Veredelung findet nicht statt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.zinc",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.zinc_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "ingot_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Erzaufbereitung, Zuschläge, Schlackenbehandlung, Brennstoffbedarf und Ausbeute sind noch nicht festgelegt.",
+        "Der Barren ist die gewonnene Metallstufe; spätere Halbzeuge werden separat hergestellt."
+      ],
+      "source_decisions": [
+        "A3 Rohstoffdefinition und B3 Metallbarrendefinition.",
+        "MAT-003 bis MAT-005: Rohstoff, gewonnenes Metall und magische Veredelung bleiben getrennte Stufen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.darksteel.alloy",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Dunkelstahllegierung erschmelzen",
+      "description": "Erschmilzt die metallischen Bestandteile des Dunkelstahlerzes zu einer homogenen Dunkelstahllegierung. Die genaue Legierungszusammensetzung ist noch nicht festgelegt.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "res.ore.darksteel",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.darksteel_ore_alloy",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ore_smelting",
+          "controlled_alloying",
+          "darksteel",
+          "composition_pending"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Konzeptstufe, nicht zur Aktivierung freigegeben: B3 beschreibt die Dunkelstahllegierung als Zwischenprodukt aus den metallischen Bestandteilen des Erzes und gegebenenfalls weiteren Legierungsmetallen.",
+        "Zusatzmetalle, Zuschläge, Zusammensetzung, Temperaturführung und Verluste müssen durch Lore und Produktionsdesign bestätigt werden."
+      ],
+      "source_decisions": [
+        "MAT-004: Dunkelstahllegierung bleibt Zwischenprodukt vor dem standardisierten Dunkelstahlbarren."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.darksteel.ingot",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Dunkelstahlbarren gießen",
+      "description": "Gießt die erschmolzene Dunkelstahllegierung in eine standardisierte Barrenform. Es erfolgt keine zusätzliche magische Stabilisierung.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.darksteel_ore_alloy",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.darksteel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.specialized_smeltery",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "ingot_casting",
+          "darksteel"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Die Barrenform und Gussparameter bleiben offen.",
+        "Veredelter Dunkelstahl aus B6 ist eine spätere, separate magische Behandlungsstufe."
+      ],
+      "source_decisions": [
+        "MAT-004: Legierung → Barren → magisch veredelter Dunkelstahl."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.alloy.bronze",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Bronze legieren",
+      "description": "Verschmilzt Kupfer und Zinn zu einer Bronzelegierung und gießt sie als Bronzebarren.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.copper_ingot",
+          "quantity": null,
+          "unit": "kg",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        },
+        {
+          "item_id": "mat.metal.tin_ingot",
+          "quantity": null,
+          "unit": "kg",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.bronze_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_all_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.alloy_furnace",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "alloying",
+          "bronze"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Das Kupfer-Zinn-Verhältnis, mögliche Reinheitsanforderungen und Verluste bleiben offen."
+      ],
+      "source_decisions": [
+        "B3 definiert Bronze als Kupfer-Zinn-Legierung."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.alloy.brass",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Messing legieren",
+      "description": "Verschmilzt Kupfer und Zink zu einer Messinglegierung und gießt sie als Messingbarren.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.copper_ingot",
+          "quantity": null,
+          "unit": "kg",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        },
+        {
+          "item_id": "mat.metal.zinc_ingot",
+          "quantity": null,
+          "unit": "kg",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.brass_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_all_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.alloy_furnace",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "alloying",
+          "brass"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Das Kupfer-Zink-Verhältnis, mögliche Reinheitsanforderungen und Verluste bleiben offen. Zink wird ausschließlich als gewonnener Zinkbarren zugeführt, nicht direkt als Erz."
+      ],
+      "source_decisions": [
+        "MAT-003: Zinkerz → Zinkbarren → Messing."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.alloy.steel",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Stahl aus Eisen herstellen",
+      "description": "Verarbeitet Eisen unter kontrollierter Kohlenstoffzugabe zu Stahl. Naturkohle ist im aktuellen Katalog die vorgesehene Kohlenstoffträger-Kandidatin.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.iron_ingot",
+          "quantity": null,
+          "unit": "kg",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        },
+        {
+          "item_id": "res.misc.natural_coal",
+          "quantity": null,
+          "unit": "kg",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Als Kohlenstoffträger vorgesehen; tatsächlicher Kohlenstoffübergang und geeignete Aufbereitung müssen im Prozessdesign bestätigt werden."
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.steel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_all_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.steelworks",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "steelmaking",
+          "carbon_control"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Kohlenstoffanteil, Aufbereitung der Naturkohle, Prozessverluste und mögliche alternative Kohlenstoffträger bleiben offen.",
+        "Holzkohle wird nicht automatisch als gleichwertiger Kohlenstoffträger angenommen."
+      ],
+      "source_decisions": [
+        "A3/B3 sehen Stahl als verarbeitetes Produkt aus Eisen mit gezielter Kohlenstoffzugabe vor.",
+        "A8 führt Naturkohle als natürlichen Kohlenstoffrohstoff."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.refining.wrought_iron",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Schmiedeeisen herstellen",
+      "description": "Bearbeitet Eisen durch wiederholtes Schmieden und Verdichten zu Schmiedeeisen.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.wrought_iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.blacksmith",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "forging",
+          "iron_refining"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Schmiedefolge, mögliche Schlackenabtrennung, Materialverluste und Qualitätswirkung bleiben offen."
+      ],
+      "source_decisions": [
+        "B3 beschreibt Schmiedeeisen als durch wiederholtes Schmieden und Bearbeiten veredeltes Eisen."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_plate",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallplatten walzen",
+      "description": "Walzt oder schmiedet geeignete Metallbarren zu kanonischen Metallplatten. Die Materialvariante des ausgewählten Barrens bleibt erhalten.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "mat.metal.iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.tin_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.lead_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.silver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.gold_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.nickel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.blood_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.star_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.shadow_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.darksteel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.resonance_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.heart_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.primordial_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.bronze_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.brass_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.steel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.wrought_iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.zinc_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.glow_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.deep_copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.voidsilver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Die Laufzeit setzt material_variant_id aus dem ausgewählten Metallbarren gemäß MAT-006 v1.1."
+          ],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.rolling_mill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "plate_rolling",
+          "material_variant_transfer"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Pro Batch wird genau eine Metallvariante aus der gemeinsamen alternative_group gewählt.",
+        "Die Ausgabe erhält dieselbe material_variant_id; unterschiedliche Varianten sind nicht stapelkompatibel.",
+        "Zulässige Varianten entsprechen der Freigabeliste in emberwild_material_variant_model_MAT-006_v1.1.json."
+      ],
+      "source_decisions": [
+        "MAT-006: kanonische Halbzeugform plus Materialvariante statt eigener Item-ID pro Metallart."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.thick_plate",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Starke Metallplatten walzen",
+      "description": "Verdichtet geeignete Metallplatten zu stärkeren Platten für tragende und schützende Anwendungen.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.iron"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.steel"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.wrought_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.blood_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.star_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.shadow_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.darksteel"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.glow_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.resonance_metal"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.heart_metal"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.primordial_metal"
+        },
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten gemäß MAT-006 v1.1."
+          ],
+          "alternative_group": "plate_variant",
+          "material_variant_id": "metal.bronze"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.thick_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Die material_variant_id der Eingangsplatte wird unverändert übertragen."
+          ],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.rolling_mill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "plate_rolling",
+          "thick_plate",
+          "material_variant_transfer"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Nur die im MAT-006-Freigabemodell aufgeführten Werkstoffe sind zugelassen.",
+        "Dicke, Verdichtungsgrad und Ausbeute bleiben offen."
+      ],
+      "source_decisions": [
+        "MAT-006 v1.1: starke Metallplatte besitzt eine eingeschränkte Variantenfreigabe."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_sheet",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallblech walzen",
+      "description": "Walzt geeignete Metallbarren zu dünnem Metallblech. Edelmetallblech bleibt eine eigenständige Spezialform.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "mat.metal.iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.tin_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.lead_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.silver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.gold_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.nickel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.blood_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.star_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.shadow_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.darksteel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.glow_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.deep_copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.voidsilver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.resonance_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.heart_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.primordial_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.bronze_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.brass_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.steel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.zinc_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.wrought_iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_sheet",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Die Laufzeit setzt material_variant_id aus dem ausgewählten Metallbarren gemäß MAT-006 v1.1."
+          ],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.rolling_mill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "sheet_rolling",
+          "material_variant_transfer"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Pro Batch wird genau eine Metallvariante aus der gemeinsamen alternative_group gewählt.",
+        "Die Ausgabe erhält dieselbe material_variant_id; unterschiedliche Varianten sind nicht stapelkompatibel.",
+        "Zulässige Varianten entsprechen der Freigabeliste in emberwild_material_variant_model_MAT-006_v1.1.json."
+      ],
+      "source_decisions": [
+        "MAT-006: kanonische Halbzeugform plus Materialvariante statt eigener Item-ID pro Metallart."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_rod",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallstangen schmieden",
+      "description": "Formt geeignete Metallbarren zu Metallstangen mit noch offenem Querschnitt und Durchmesser.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "mat.metal.iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.tin_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.lead_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.silver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.gold_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.nickel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.blood_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.star_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.shadow_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.darksteel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.resonance_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.heart_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.primordial_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.bronze_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.brass_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.steel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.wrought_iron",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.zinc_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.glow_iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.deep_copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.voidsilver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Die Laufzeit setzt material_variant_id aus dem ausgewählten Metallbarren gemäß MAT-006 v1.1."
+          ],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.blacksmith",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "rod_forging",
+          "material_variant_transfer"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Pro Batch wird genau eine Metallvariante aus der gemeinsamen alternative_group gewählt.",
+        "Die Ausgabe erhält dieselbe material_variant_id; unterschiedliche Varianten sind nicht stapelkompatibel.",
+        "Zulässige Varianten entsprechen der Freigabeliste in emberwild_material_variant_model_MAT-006_v1.1.json."
+      ],
+      "source_decisions": [
+        "MAT-006: kanonische Halbzeugform plus Materialvariante statt eigener Item-ID pro Metallart."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_profile",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallprofile formen",
+      "description": "Formt geeignete Metallstangen zu standardisierten Metallprofilen.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.iron"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.copper"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.nickel"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.blood_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.star_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.shadow_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.darksteel"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.glow_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.deep_copper"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.voidsilver"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.resonance_metal"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.heart_metal"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.primordial_metal"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.bronze"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.brass"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.steel"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.zinc"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus dem Stangen-Item übernommen."
+          ],
+          "alternative_group": "rod_variant",
+          "material_variant_id": "metal.wrought_iron"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_bar",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Die material_variant_id der Metallstange wird unverändert übertragen."
+          ],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.rolling_mill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "profile_rolling",
+          "material_variant_transfer"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Winkel-, U- und T-Profil sind zunächst keine separaten Items; konkrete Querschnitte bleiben Herstellungsparameter.",
+        "Zulässige Materialvarianten sind im MAT-006-Freigabemodell festgelegt."
+      ],
+      "source_decisions": [
+        "MAT-006: Metallprofil wird als generische Halbzeugform mit Materialvariante geführt."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_wire",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metalldraht ziehen",
+      "description": "Zieht geeignete Metallstangen durch Ziehwerkzeuge zu Metalldraht.",
+      "output_mode": "variant_preserving",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.iron"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.copper"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.tin"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.silver"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.gold"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.nickel"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.blood_iron"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.deep_copper"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.bronze"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.brass"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.steel"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Nur freigegebene Materialvarianten für Drahtzug."
+          ],
+          "alternative_group": "wire_rod_variant",
+          "material_variant_id": "metal.zinc"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_wire",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Die material_variant_id der Metallstange wird unverändert übertragen."
+          ],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.wire_drawing_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "wire_drawing",
+          "material_variant_transfer"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Drahtstärke, Ziehstufen, Zwischenweichglühen und Materialverluste bleiben offen.",
+        "Die Variantenfreigabe ist auf duktil verarbeitbare Metalle begrenzt."
+      ],
+      "source_decisions": [
+        "MAT-006: Metalldraht wird als generische Halbzeugform mit Materialvariante geführt."
+      ]
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_nails",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallnägel schmieden",
+      "description": "Schneidet und formt Metallstangen zu kleinen Befestigungsnägeln.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialherkunft der Stange wird in der Ergebnisprovenienz erhalten."
+          ],
+          "alternative_group": "nail_material"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_nails",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.blacksmith",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "forging",
+          "fasteners"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Geeignete Materialarten und Nagelgrößen bleiben offen. Die konkrete Metallart wird über die Input-Provenienz nachvollziehbar gehalten."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_rivets",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallnieten herstellen",
+      "description": "Stanzteilt und formt Metallblech oder geeignete Metallstangen zu Nieten.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_sheet",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird in der Produktionsherkunft erhalten."
+          ],
+          "alternative_group": "rivet_material"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Alternative Ausgangsform; pro Batch wird nur eine alternative_group-Option gewählt."
+          ],
+          "alternative_group": "rivet_material"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_rivets",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.blacksmith",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "fasteners",
+          "metal_forming"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Blech und Stange sind alternative Ausgangsformen, keine gemeinsam benötigten Inputs. Material- und Größenfreigaben bleiben offen."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_fittings",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallbeschläge fertigen",
+      "description": "Schneidet, biegt und bearbeitet Metallplatten zu standardisierten Beschlägen und Verbindungselementen.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_plate",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante und Herkunft der Platte werden über die Produktionsprovenienz erhalten."
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_fittings",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.blacksmith",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "metal_forming",
+          "fittings"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Winkel, Scharniere und Verstärkungen bleiben zunächst unter dem generischen Beschlag-Item zusammengefasst."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.chain_links",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Kettenglieder formen",
+      "description": "Formt Metalldraht oder geeignete Metallstangen zu einzelnen Kettengliedern.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_wire",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [],
+          "alternative_group": "chain_link_material"
+        },
+        {
+          "item_id": "mat.metal.metal_rod",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [],
+          "alternative_group": "chain_link_material"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.chain_links",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.blacksmith",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "chainmaking",
+          "metal_forming"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Draht und Stange sind alternative Ausgangsformen. Materialart und Belastbarkeit werden über die Input-Provenienz erhalten und später spezifiziert."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_chain",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallkette zusammensetzen",
+      "description": "Verbindet einzelne Kettenglieder zu einer zusammenhängenden Metallkette.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.chain_links",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_chain",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.blacksmith",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "chainmaking",
+          "assembly"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Die Materialidentität der Kettenglieder muss innerhalb eines Batches konsistent sein. Unterschiedliche Metallarten dürfen nicht unbemerkt zu einer einheitlichen Kette vermischt werden."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_spring",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallfedern aus Federstahl herstellen",
+      "description": "Wickelt und wärmebehandelt geeigneten Federstahl zu elastischen Metallfedern.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_wire",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Für diese Konzeptstufe ist ausschließlich Stahl als Federdraht freigegeben. Weitere Federwerkstoffe benötigen eine eigene Materialentscheidung."
+          ],
+          "material_variant_id": "metal.steel"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_spring",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.blacksmith",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "spring_winding",
+          "heat_treatment"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Federstahlqualität, Wärmebehandlung, Elastizitätsgrenzen und Lebensdauer sind noch nicht definiert."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_wire_mesh",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallgeflecht herstellen",
+      "description": "Verwebt oder verbindet Metalldrähte zu einem flexiblen oder starren Metallgeflecht.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.metal_wire",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_wire_mesh",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.wire_drawing_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "wire_mesh",
+          "metal_weaving"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Maschenweite, Drahtstärke, Verbindungsart und Materialfreigaben bleiben offen. Metallgeflecht ist nicht mit pflanzlichem oder magischem Geflecht gleichzusetzen."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_powder",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Metallpulver mahlen",
+      "description": "Zerkleinert geeignete Metallbarren zu Metallpulver für spezielle Herstellungsverfahren.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.iron_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.copper_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.tin_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.lead_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.silver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.gold_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.nickel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.zinc_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.bronze_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.brass_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        },
+        {
+          "item_id": "mat.metal.steel_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [
+            "Materialvariante wird aus der ausgewählten kanonischen Metall-Item-ID abgeleitet."
+          ],
+          "alternative_group": "material_choice"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.metal_powder",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Metallart und Reinheit werden über Produktionsprovenienz gespeichert; ein eigenes Materialvariantenmodell für Pulver ist noch nicht beschlossen."
+          ],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.metal_grinding_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "metal_grinding",
+          "powder_production"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world",
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Korngröße, Reinheit, Sicherheitsregeln, Ausbeute und zulässige Metallarten bleiben offen."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.precious_metal_sheet",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Edelmetallblech walzen",
+      "description": "Walzt Silber oder Gold zu dünnem Edelmetallblech. Die genaue Edelmetallart bleibt über die Herkunfts- und Produktionsprovenienz erhalten.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.silver_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [],
+          "alternative_group": "precious_metal_choice"
+        },
+        {
+          "item_id": "mat.metal.gold_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": [],
+          "alternative_group": "precious_metal_choice"
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.precious_metal_sheet",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [
+            "Edelmetallart wird gemäß MAT-006-Sonderregel über Provenienz erhalten; kein generisches Metallblech-Item wird erzeugt."
+          ],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.rolling_mill",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "precious_metal_rolling",
+          "special_sheet"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "upper_world"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "MAT-006 führt Edelmetallblech bewusst als eigenständige Spezialform. Die genaue Zuordnung von Silber und Gold wird über die gewählte Eingangs-ID erhalten."
+      ],
+      "source_decisions": []
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.heart_metal_fittings",
+      "version": "1.0.0",
+      "status": "concept",
+      "name": "Herzmetallbeschläge fertigen",
+      "description": "Formt Herzmetallbarren zu besonderen Verbindungselementen. Die Verarbeitung erhält die natürliche Materialidentität; eine zusätzliche magische Stabilisierung des Metalls ist nicht Bestandteil dieses Rezepts.",
+      "output_mode": "fixed",
+      "inputs": [
+        {
+          "item_id": "mat.metal.heart_metal_ingot",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "consumption": "consumed",
+          "notes": []
+        }
+      ],
+      "outputs": [
+        {
+          "item_id": "mat.metal.heart_metal_fittings",
+          "quantity": null,
+          "unit": "item",
+          "quantity_status": "pending_balance",
+          "provenance_behavior": "inherit_selected_inputs",
+          "notes": [],
+          "material_variant_id": null
+        }
+      ],
+      "byproducts": [],
+      "process": {
+        "facility_id": "facility.arcane_workshop",
+        "facility_tier": null,
+        "profession_id": null,
+        "required_skills": [],
+        "duration_seconds": null,
+        "labor": {
+          "work_units": null,
+          "labor_cost_model": "later_defined"
+        },
+        "fuel_inputs": [],
+        "capacity_per_batch": null,
+        "parallel_slots": null,
+        "process_tags": [
+          "heart_metal_work",
+          "special_fittings"
+        ],
+        "loss_model": {
+          "method": "later_defined",
+          "loss_rate": null,
+          "notes": "Materialausbeute, Ausschuss und Verarbeitungsverluste werden im späteren Balancing festgelegt."
+        }
+      },
+      "availability": {
+        "worlds": [
+          "underworld"
+        ],
+        "unlock_conditions": []
+      },
+      "quality_rules": {
+        "quality_source": "later_defined",
+        "rarity_source": "input_driven",
+        "quality_outcomes": [],
+        "notes": [
+          "Rohstoffqualität, Prozessführung, Fachkenntnis und Gebäudestufe können die Ergebnisqualität beeinflussen; konkrete Regeln sind offen."
+        ]
+      },
+      "economic_rules": {
+        "direct_gold_output": false,
+        "npc_production_allowed": true,
+        "stock_target_controlled": true,
+        "premium_provenance_policy": "premium_if_any_input",
+        "notes": [
+          "NPC-Produktion nur mit Zielbeständen, Eingangsreserven und Produktionsobergrenzen."
+        ]
+      },
+      "provenance_rules": {
+        "inherit_from_inputs": true,
+        "premium_if_any_premium_input": true,
+        "preserve_origin_tags": true,
+        "notes": [
+          "Herkunft, Qualität, Seltenheit und Premiumherkunft werden gemäß dem Provenienzmodell erhalten."
+        ]
+      },
+      "notes": [
+        "Die Arkane Werkstatt dient hier als spezialisierte Fertigungsstätte. Es wird keine B6-Veredelung des Herzmetalls behauptet.",
+        "Die genaue Formgebung und der Zusammenhang mit Lebenskräften bleiben loreseitig zu konkretisieren."
+      ],
+      "source_decisions": [
+        "MAT-005: Herzmetallbarren aus B3 und magisch veredeltes Herzmetall aus B6 bleiben getrennte Stufen."
+      ]
+    }
+  ]
+}

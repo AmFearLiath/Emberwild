@@ -1,0 +1,104 @@
+{
+  "catalog_id": "catalog.weapon_techniques",
+  "version": "1.0.0",
+  "techniques": [
+    {
+      "id": "technique.weapon.basic_attack",
+      "display_name": "Grundangriff",
+      "tier": "basic",
+      "availability": "universal",
+      "description": "Grundlegender Angriff entsprechend Waffentyp und Angriffsmuster."
+    },
+    {
+      "id": "technique.weapon.combo_link",
+      "display_name": "Kombinationsanschluss",
+      "tier": "basic",
+      "availability": "family_dependent",
+      "description": "Verbindet geeignete Angriffe zu fließenden Kombinationsfolgen."
+    },
+    {
+      "id": "technique.weapon.timed_parry",
+      "display_name": "Zeitgerechte Parade",
+      "tier": "basic",
+      "availability": "weapon_and_proficiency_dependent",
+      "description": "Pariert einen Angriff mit geeigneter Waffe oder Schild und kann ein Konterfenster eröffnen."
+    },
+    {
+      "id": "technique.weapon.counterstrike",
+      "display_name": "Konterangriff",
+      "tier": "basic",
+      "availability": "weapon_and_proficiency_dependent",
+      "description": "Nutzt ein erfolgreiches Abwehrfenster für einen Gegenangriff."
+    },
+    {
+      "id": "technique.weapon.precision_thrust",
+      "display_name": "Präzisionsstoß",
+      "tier": "basic",
+      "availability": "thrust_focused_weapons",
+      "description": "Gezielter Stoß mit Fokus auf Präzision und Trefferfenster."
+    },
+    {
+      "id": "technique.weapon.heavy_cleave",
+      "display_name": "Schwerer Hieb",
+      "tier": "basic",
+      "availability": "heavy_blade_or_axe_weapons",
+      "description": "Langsamerer, ausdauerintensiver Angriff mit hohem Einzeltrefferpotenzial."
+    },
+    {
+      "id": "technique.weapon.ranged_aim",
+      "display_name": "Gezielter Schuss",
+      "tier": "basic",
+      "availability": "ranged_weapons",
+      "description": "Kontrollierter Schuss; Präzision hängt von Zielzeit, Waffe und Proficiency ab."
+    },
+    {
+      "id": "technique.weapon.quick_release",
+      "display_name": "Schnellschuss",
+      "tier": "basic",
+      "availability": "bow_weapons",
+      "description": "Schnellerer Schuss mit reduziertem Zielaufbau."
+    },
+    {
+      "id": "technique.weapon.reload_cycle",
+      "display_name": "Nachladezyklus",
+      "tier": "basic",
+      "availability": "crossbow_weapons",
+      "description": "Waffenabhängiger Nachladevorgang."
+    },
+    {
+      "id": "technique.weapon.arcane_channel",
+      "display_name": "Arkane Kanalisierung",
+      "tier": "basic",
+      "availability": "magic_channel_capable_weapons",
+      "description": "Kanalisierung von Magie über eine geeignete Waffe."
+    },
+    {
+      "id": "technique.weapon.dual_wield_sequence",
+      "display_name": "Beidhändige Folge",
+      "tier": "advanced",
+      "availability": "dual_wield_eligible_weapons",
+      "description": "Koordinierte Angriffsfolge mit zwei geeigneten Einhandwaffen."
+    },
+    {
+      "id": "technique.weapon.weapon_spell_weave",
+      "display_name": "Waffe-Zauber-Verflechtung",
+      "tier": "advanced",
+      "availability": "magic_channel_capable_weapons",
+      "description": "Verknüpft Waffenaktion und Zauber zu einer kombinierten Technik."
+    },
+    {
+      "id": "technique.weapon.intercepting_thrust",
+      "display_name": "Abfangstoß",
+      "tier": "advanced",
+      "availability": "reach_weapons",
+      "description": "Kontrolliert einen herannahenden Gegner über Reichweite und Timing."
+    },
+    {
+      "id": "technique.weapon.breaking_blow",
+      "display_name": "Durchbruchsschlag",
+      "tier": "advanced",
+      "availability": "heavy_impact_weapons",
+      "description": "Schwerer Angriff mit Fokus auf Unterbrechung und Durchsetzung."
+    }
+  ]
+}

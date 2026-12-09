@@ -1,0 +1,1042 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.3",
+  "category_id": "E6",
+  "category": "tools",
+  "subcategory": "hunting_fishing_and_animal_husbandry",
+  "version": "0.3",
+  "status": "draft",
+  "items": [
+    {
+      "id": "tool.hunting.hunting_knife",
+      "name": "Jagdmesser",
+      "category": "tools",
+      "subcategory": "hunting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein robustes Messer für allgemeine Jagdarbeiten, das Versorgen erlegter Tiere und die Bearbeitung tierischer Rohstoffe.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzgriff",
+        "Leder"
+      ],
+      "uses": [
+        "Jagd",
+        "Versorgung von Wild",
+        "Bearbeitung tierischer Rohstoffe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Grundwerkzeug für die Jagd und die Gewinnung tierischer Rohstoffe."
+      ]
+    },
+    {
+      "id": "tool.hunting.skinning_knife",
+      "name": "Häutungsmesser",
+      "category": "tools",
+      "subcategory": "hunting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein speziell geformtes Messer zur vorsichtigen Trennung von Fell und Haut beim Häuten erlegter Tiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklinge",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Häuten",
+        "Fellgewinnung",
+        "Gewinnung von Tierhäuten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann bei fachgerechter Anwendung Materialverluste reduzieren."
+      ]
+    },
+    {
+      "id": "tool.hunting.butcher_knife",
+      "name": "Fleischermesser",
+      "category": "tools",
+      "subcategory": "hunting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein kräftiges Messer zum Zerlegen und Portionieren von Fleisch und anderen tierischen Erzeugnissen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklinge",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Zerlegen von Tieren",
+        "Fleischgewinnung",
+        "Fleischverarbeitung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann sowohl bei der Jagd als auch in Schlachtereien eingesetzt werden."
+      ]
+    },
+    {
+      "id": "tool.hunting.bone_saw",
+      "name": "Knochensäge",
+      "category": "tools",
+      "subcategory": "hunting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine robuste Säge zum Trennen größerer Knochen und zum Zerlegen entsprechend großer Tierkörper.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlrahmen",
+        "Sägeblatt",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Knochenbearbeitung",
+        "Tierzerlegung",
+        "Gewinnung von Knochenmaterial"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.hunting.field_dressing_set",
+      "name": "Aufbrechset",
+      "category": "tools",
+      "subcategory": "hunting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine Zusammenstellung spezialisierter Messer und Hilfswerkzeuge zum fachgerechten Aufbrechen und Versorgen erlegter Tiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Jagdmesser",
+        "Aufbrechhaken",
+        "Kleine Schneidwerkzeuge"
+      ],
+      "uses": [
+        "Aufbrechen",
+        "Gewinnung tierischer Rohstoffe",
+        "Jagdversorgung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als gebündeltes Werkzeugset geführt werden."
+      ]
+    },
+    {
+      "id": "tool.hunting.gutting_hook",
+      "name": "Aufbrechhaken",
+      "category": "tools",
+      "subcategory": "hunting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein gebogener Haken zur Unterstützung beim Aufbrechen und Versorgen erlegter Tiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenstange"
+      ],
+      "uses": [
+        "Aufbrechen",
+        "Jagdversorgung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.hunting.tracking_kit",
+      "name": "Fährtenleserset",
+      "category": "tools",
+      "subcategory": "tracking",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine Ausrüstung aus Markiermaterialien und Hilfsmitteln zur Untersuchung und Verfolgung von Tierspuren.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Markierungsmaterial",
+        "Kleine Werkzeuge",
+        "Aufbewahrungstasche"
+      ],
+      "uses": [
+        "Fährtenlesen",
+        "Spurensuche",
+        "Jagdvorbereitung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Spurenpulver aus D6 kann als ergänzendes Verbrauchsmaterial dienen."
+      ]
+    },
+    {
+      "id": "tool.hunting.hunting_trap",
+      "name": "Jagdschlinge",
+      "category": "tools",
+      "subcategory": "trapping",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine einfache Schlingenvorrichtung zum Fangen geeigneter kleiner Tiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Seil",
+        "Holzpflock",
+        "Metallöse"
+      ],
+      "uses": [
+        "Fang kleiner Tiere",
+        "Jagd",
+        "Tierfang"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Fangwirkung hängt von Tierart, Standort und Fallenmechanik ab."
+      ]
+    },
+    {
+      "id": "tool.hunting.foot_trap",
+      "name": "Fußfalle",
+      "category": "tools",
+      "subcategory": "trapping",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine mechanische Falle zum Fangen geeigneter Tiere durch einen auslösenden Verschlussmechanismus.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenplatten",
+        "Metallfedern",
+        "Metallkette"
+      ],
+      "uses": [
+        "Tierfang",
+        "Jagd",
+        "Sicherung von Fanggebieten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wiederverwendbar, sofern die Falle nicht beschädigt wird. Fangregeln und Tierwohlmechaniken später definieren."
+      ]
+    },
+    {
+      "id": "tool.hunting.cage_trap",
+      "name": "Lebendfalle",
+      "category": "tools",
+      "subcategory": "trapping",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein verschließbarer Käfig zum unverletzten Fangen geeigneter kleiner und mittelgroßer Tiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Metallgitter",
+        "Metallstangen",
+        "Verschlussmechanismus"
+      ],
+      "uses": [
+        "Lebendfang",
+        "Tiertransport",
+        "Zucht und Umsiedlung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Benötigt gegebenenfalls Köder aus D6."
+      ]
+    },
+    {
+      "id": "tool.hunting.hunting_net",
+      "name": "Fangnetz",
+      "category": "tools",
+      "subcategory": "trapping",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein verstärktes Netz zum Fangen und kurzfristigen Sichern geeigneter Tiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Hanfseil",
+        "Netzgewebe",
+        "Verstärkte Kanten"
+      ],
+      "uses": [
+        "Tierfang",
+        "Sicherung",
+        "Lebendtransport"
+      ],
+      "tradable": true,
+      "notes": [
+        "Von Fischernetzen durch Materialstärke und Maschenweite zu unterscheiden."
+      ]
+    },
+    {
+      "id": "tool.fishing.fishing_rod",
+      "name": "Angelrute",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine flexible Rute mit Schnur und Haken zum Angeln in geeigneten Gewässern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzstange",
+        "Angelschnur",
+        "Metallhaken"
+      ],
+      "uses": [
+        "Angeln",
+        "Fischgewinnung",
+        "Nahrungsbeschaffung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Angelköder werden separat als Verbrauchsgüter geführt."
+      ]
+    },
+    {
+      "id": "tool.fishing.reinforced_fishing_rod",
+      "name": "Verstärkte Angelrute",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine verstärkte Angelrute für größere Fische und anspruchsvollere Angelbedingungen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Hartholz",
+        "Verstärkte Angelschnur",
+        "Stahlhaken",
+        "Metallbeschläge"
+      ],
+      "uses": [
+        "Angeln großer Fische",
+        "Fischerei in anspruchsvollen Gewässern"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.fishing.fishing_hook_set",
+      "name": "Angelhakenset",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine Auswahl unterschiedlich großer und geformter Angelhaken für verschiedene Fischarten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisen",
+        "Stahl"
+      ],
+      "uses": [
+        "Angeln",
+        "Ausrüstung von Angelruten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Einzelne Haken können bei Verlust oder Beschädigung ersetzt werden."
+      ]
+    },
+    {
+      "id": "tool.fishing.fishing_net",
+      "name": "Fischernetz",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein vollständig montiertes, wiederverwendbares Netz zum Fangen größerer Fischmengen in geeigneten Gewässern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Hanfseil",
+        "Fischernetzgeflecht",
+        "Netzgewichte"
+      ],
+      "uses": [
+        "Fischfang",
+        "Fischerei",
+        "Nahrungsbeschaffung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Fertiges, dauerhaft verwendbares Fischereigerät. Das Fischernetzgeflecht aus B5 ist eine Materialkomponente und kein eigenständiges Fanggerät."
+      ]
+    },
+    {
+      "id": "tool.fishing.cast_net",
+      "name": "Wurfnetz",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein rundes Netz, das über Fischschwärme geworfen wird und diese beim Einholen einfängt.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Feines Netzgewebe",
+        "Netzgewichte",
+        "Fangleine"
+      ],
+      "uses": [
+        "Fischfang",
+        "Küstenfischerei",
+        "Flachwasserfischerei"
+      ],
+      "tradable": true,
+      "notes": [
+        "Erfordert eine geeignete Wurf- und Einholmechanik."
+      ]
+    },
+    {
+      "id": "tool.fishing.fish_trap",
+      "name": "Fischreuse",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine wiederverwendbare Fangvorrichtung, in die Fische hineinschwimmen und aus der sie nur schwer entkommen können.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Weidenruten",
+        "Netzgewebe",
+        "Seil"
+      ],
+      "uses": [
+        "Passiver Fischfang",
+        "Gewässerfischerei"
+      ],
+      "tradable": true,
+      "notes": [
+        "Fangmenge und Fanggeschwindigkeit müssen durch Gewässerbestand und Fischereiregeln begrenzt werden."
+      ]
+    },
+    {
+      "id": "tool.fishing.fishing_spear",
+      "name": "Fischspeer",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein Speer mit geeigneter Spitze zum gezielten Fang von Fischen in flachen oder klaren Gewässern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzstange",
+        "Eisenspitze",
+        "Befestigungsseil"
+      ],
+      "uses": [
+        "Fischfang",
+        "Unterwasserjagd",
+        "Küstenfischerei"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann abhängig von der Spielmechanik auch als Waffe klassifiziert werden."
+      ]
+    },
+    {
+      "id": "tool.fishing.fish_gutting_knife",
+      "name": "Fischmesser",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein schlankes Messer zum Ausnehmen und Säubern gefangener Fische.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklinge",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Fischverarbeitung",
+        "Ausnehmen",
+        "Vorbereitung für Lebensmittelverarbeitung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.fishing.fish_scaler",
+      "name": "Fischschupper",
+      "category": "tools",
+      "subcategory": "fishing",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein Werkzeug zum Entfernen von Fischschuppen vor der weiteren Verarbeitung.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Metallblech",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Fischverarbeitung",
+        "Vorbereitung von Fisch"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.animal_husbandry.feed_trough",
+      "name": "Futtertrog",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein stabiler Behälter zur Bereitstellung von Futter für Nutz- und Zuchttiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzbretter",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Tierhaltung",
+        "Fütterung",
+        "Stallausstattung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als stationäre Ausstattung eines Tierhaltungsgebäudes gelten."
+      ]
+    },
+    {
+      "id": "tool.animal_husbandry.water_trough",
+      "name": "Wassertrog",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein robuster Behälter zur Bereitstellung von Trinkwasser für Nutz- und Zuchttiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzbretter",
+        "Metallbeschläge"
+      ],
+      "uses": [
+        "Tierhaltung",
+        "Wasserversorgung",
+        "Stallausstattung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wasserverbrauch und Nachfüllung werden über die Tierhaltungsmechanik geregelt."
+      ]
+    },
+    {
+      "id": "tool.animal_husbandry.milking_pail",
+      "name": "Melkeimer",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein sauberer Eimer zum Auffangen und Transportieren frisch gewonnener Milch.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holz",
+        "Metallreifen"
+      ],
+      "uses": [
+        "Milchgewinnung",
+        "Tierhaltung",
+        "Transport von Milch"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann alternativ aus geeigneten Metall- oder Keramikmaterialien hergestellt werden."
+      ]
+    },
+    {
+      "id": "tool.animal_husbandry.milking_stool",
+      "name": "Melkschemel",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein niedriger Sitz zur Unterstützung manueller Melkarbeiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzbretter",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Milchgewinnung",
+        "Stallarbeit"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.animal_husbandry.milk_strainer",
+      "name": "Milchsieb",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein feines Sieb zur Reinigung frisch gewonnener Milch von groben Verunreinigungen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Feines Metallgitter",
+        "Holzrahmen"
+      ],
+      "uses": [
+        "Milchverarbeitung",
+        "Reinigung von Rohmilch"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.animal_husbandry.grooming_brush",
+      "name": "Tierpflegebürste",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine Bürste zur Pflege von Fell und Haut sowie zum Entfernen von Schmutz und losen Haaren.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Holzgriff",
+        "Tierborsten",
+        "Leder"
+      ],
+      "uses": [
+        "Tierpflege",
+        "Fellpflege",
+        "Stallpflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.animal_husbandry.shearing_shears",
+      "name": "Wollschere",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine kräftige Schere zum Scheren von Wolle und geeigneten Tierfellen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklingen",
+        "Metallniet"
+      ],
+      "uses": [
+        "Wollgewinnung",
+        "Tierpflege",
+        "Fellgewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Scheren sollte die Tiere nicht verletzen und benötigt geeignete Pflegeintervalle."
+      ]
+    },
+    {
+      "id": "tool.animal_husbandry.hoof_knife",
+      "name": "Klauenmesser",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein speziell geformtes Messer zur Pflege und Bearbeitung von Klauen bei geeigneten Nutztieren.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlklinge",
+        "Holzgriff"
+      ],
+      "uses": [
+        "Klauenpflege",
+        "Tiergesundheit",
+        "Stallhaltung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann an einen spezialisierten Tierpflegeberuf gebunden sein."
+      ]
+    },
+    {
+      "id": "tool.animal_husbandry.animal_lead",
+      "name": "Tierführleine",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine robuste Leine zum Führen und kurzfristigen Sichern geeigneter Nutztiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Hanfseil",
+        "Leder",
+        "Metallring"
+      ],
+      "uses": [
+        "Tierführung",
+        "Tiertransport",
+        "Stallarbeit"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Eignung hängt von Tierart und Größe ab."
+      ]
+    },
+    {
+      "id": "tool.animal_husbandry.animal_halter",
+      "name": "Tierhalfter",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein anpassbares Halfter zur Führung und Kontrolle geeigneter Nutztiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Lederstreifen",
+        "Lederband",
+        "Metallbeschläge"
+      ],
+      "uses": [
+        "Tierführung",
+        "Tierhaltung",
+        "Transport"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.animal_husbandry.egg_collection_basket",
+      "name": "Eiersammelkorb",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein gepolsterter Korb zum vorsichtigen Sammeln und Transportieren von Eiern aus der Tierhaltung.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Weidenruten",
+        "Stoff",
+        "Stroh"
+      ],
+      "uses": [
+        "Eiersammlung",
+        "Geflügelhaltung",
+        "Transport von Eiern"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.animal_husbandry.hive_tool",
+      "name": "Imkerwerkzeug",
+      "category": "tools",
+      "subcategory": "animal_husbandry",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein Werkzeugset zur Pflege von Bienenstöcken und zur vorsichtigen Gewinnung von Honig und Wachs.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Metallwerkzeug",
+        "Holzgriff",
+        "Schutzmaterial"
+      ],
+      "uses": [
+        "Imkerei",
+        "Bienenstockpflege",
+        "Honiggewinnung",
+        "Wachsgewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Bienenstock und dauerhafte Imkereiausstattung werden im Gebäudekatalog behandelt."
+      ]
+    },
+    {
+      "id": "tool.animal_husbandry.underworld_grooming_set",
+      "name": "Tiefentierpflege-Set",
+      "category": "tools",
+      "subcategory": "specialized_animal_husbandry",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein spezialisiertes Set zur Pflege und Versorgung von Tieren mit empfindlicher Haut, ungewöhnlichen Schuppen oder unterwelttypischem Fell.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Dunkelstahl",
+        "Tiefenwurzelholz",
+        "Verarbeitete Tiefenseide"
+      ],
+      "uses": [
+        "Unterwelttierpflege",
+        "Fellpflege",
+        "Versorgung besonderer Nutztiere"
+      ],
+      "tradable": true,
+      "notes": [
+        "Konkrete Tierarten und Pflegeanforderungen müssen mit der Kreaturenliste abgestimmt werden."
+      ]
+    },
+    {
+      "id": "tool.hunting.hunting_tool_set",
+      "name": "Jagdausrüstung",
+      "category": "tools",
+      "subcategory": "tool_sets",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine Grundausstattung aus Jagdmesser, Häutungsmesser und weiteren Hilfsmitteln für die Jagd und Versorgung erlegter Tiere.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Jagdmesser",
+        "Häutungsmesser",
+        "Aufbrechhaken",
+        "Fährtenleserset"
+      ],
+      "uses": [
+        "Jagd",
+        "Fährtenlesen",
+        "Tierverwertung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als gebündeltes Inventarobjekt oder als Betriebsausstattung geführt werden."
+      ]
+    },
+    {
+      "id": "tool.fishing.fishing_tool_set",
+      "name": "Fischereiausrüstung",
+      "category": "tools",
+      "subcategory": "tool_sets",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine Zusammenstellung von Angel- und Fischereigeräten für unterschiedliche Fangmethoden.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Angelrute",
+        "Angelhakenset",
+        "Fischmesser",
+        "Fischernetz"
+      ],
+      "uses": [
+        "Fischerei",
+        "Angeln",
+        "Fischverarbeitung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Ausrüstung referenziert das Fischernetz als Fischereigerät; das Fangnetz ist ein eigenständiges Jagdgerät in E6."
+      ]
+    },
+    {
+      "id": "tool.animal_husbandry.animal_husbandry_set",
+      "name": "Tierhaltungsausrüstung",
+      "category": "tools",
+      "subcategory": "tool_sets",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine Grundausstattung für die Versorgung, Pflege und tägliche Arbeit mit Nutztieren.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Tierpflegebürste",
+        "Futtertrog",
+        "Wassertrog",
+        "Tierführleine"
+      ],
+      "uses": [
+        "Tierhaltung",
+        "Tierpflege",
+        "Stallbetrieb"
+      ],
+      "tradable": true,
+      "notes": [
+        "Stationäre Bestandteile können alternativ als Gebäudeausstattung geführt werden."
+      ]
+    }
+  ]
+}

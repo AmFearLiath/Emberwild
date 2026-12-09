@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Emberwild Skills & Spellbook Panel Stylesheet
+   Controls #skills-panel, action bar slotting, drag-and-drop & detail view
+   ========================================================================== */
+
+#skills-panel {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 960px;
+  transform: translate(-50%, -50%) scale(var(--sp-s, 1));
+  z-index: 22;
+  background: radial-gradient(ellipse at 50% 0%, rgba(120,52,18,.14), rgba(0,0,0,0) 55%), var(--panel-bg);
+}
+
+#skills-panel .panel-title .sp-cls {
+  color: var(--parch-dim);
+  letter-spacing: .14em;
+}
+
+#skills-panel .sp-hint {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--parch-dim);
+  font-style: italic;
+  margin: 8px 0 0;
+}
+
+#skills-panel .sp-hint b {
+  color: var(--parch);
+  font-weight: normal;
+  font-style: normal;
+}
+
+#skills-panel .sp-bar {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 16px 8px;
+}
+
+#skills-panel .sp-bar .sep {
+  width: 1px;
+  height: 52px;
+  margin: 0 6px 18px;
+  background: linear-gradient(180deg, transparent, #6a5a48, transparent);
+}
+
+#skills-panel .sp-slot {
+  width: 66px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+#skills-panel .sp-slot .sp-ico {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+  border: 1px solid #4a4038;
+  border-radius: 3px;
+  background: #0c0d0f;
+  box-shadow: inset 0 0 12px #000, 0 2px 6px rgba(0,0,0,.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color .12s, box-shadow .12s;
+}
+
+#skills-panel .sp-slot .sp-ico img {
+  width: 60px;
+  height: 60px;
+}
+
+#skills-panel .sp-slot .sp-ico .empty {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: #5a5048;
+}
+
+#skills-panel .sp-slot:hover .sp-ico {
+  border-color: #8a6a44;
+}
+
+#skills-panel .sp-slot.sel .sp-ico {
+  border-color: var(--ember);
+  box-shadow: 0 0 14px var(--ember-glow), inset 0 0 8px #000;
+}
+
+#skills-panel .sp-slot.armed .sp-ico {
+  animation: spArm 1s ease-in-out infinite alternate;
+}
+
+#skills-panel .sp-slot.drop .sp-ico {
+  border-color: #ffd890;
+  box-shadow: 0 0 18px rgba(255,190,90,.9), inset 0 0 8px #000;
+  transform: scale(1.06);
+}
+
+#skills-panel .sp-slot.flash .sp-ico {
+  animation: spFlash .45s ease-out;
+}
+
+@keyframes spArm {
+  from { box-shadow: 0 0 6px var(--ember-glow), inset 0 0 8px #000; }
+  to { box-shadow: 0 0 20px rgba(255,138,42,.95), inset 0 0 8px #000; }
+}
+
+@keyframes spFlash {
+  0% { filter: brightness(2.2); }
+  100% { filter: none; }
+}
+
+#skills-panel .sp-slot .sp-key {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--parch-dim);
+  margin-top: 5px;
+}
+
+#skills-panel .sp-body {
+  display: flex;
+  gap: 14px;
+  padding: 6px 16px 16px;
+}
+
+#skills-panel .sp-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 8px;
+  width: 594px;
+}
+
+#skills-panel .sp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 8px 7px;
+  min-height: 120px;
+  box-sizing: border-box;
+  border: 1px solid #3a342e;
+  border-radius: 3px;
+  cursor: grab;
+  background: linear-gradient(180deg, rgba(40,42,46,.62), rgba(16,17,19,.7));
+  transition: border-color .12s, box-shadow .12s;
+}
+
+#skills-panel .sp-card .top {
+  display: flex;
+  gap: 9px;
+}
+
+#skills-panel .sp-card .icw {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+
+#skills-panel .sp-card .icw .kb {
+  position: absolute;
+  left: -4px;
+  bottom: -5px;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  padding: 0 4px;
+  line-height: 14px;
+  border-radius: 2px;
+  color: #1a0e04;
+  background: linear-gradient(180deg, #ffd890, #c8862a);
+  box-shadow: 0 1px 3px #000;
+}
+
+#skills-panel .sp-card .mods {
+  margin-top: auto;
+  border-top: 1px solid rgba(255,200,150,.08);
+  padding-top: 4px;
+}
+
+#skills-panel .sp-card .md {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #6a6258;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#skills-panel .sp-card .md i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: #141210;
+  border: 1px solid #4a4038;
+}
+
+#skills-panel .sp-card .md.on {
+  color: #f1d8a8;
+}
+
+#skills-panel .sp-card .md.t.on i {
+  background: radial-gradient(circle at 40% 35%, #fff2c8, #e0a040 60%, #8a5414);
+  border-color: #ffe0a0;
+  box-shadow: 0 0 5px rgba(255,180,80,.9);
+}
+
+#skills-panel .sp-card .md.l.on i {
+  background: radial-gradient(circle at 40% 35%, #ffe0c0, #ff8a2a 60%, #8a3a08);
+  border-color: #ffc890;
+  box-shadow: 0 0 5px rgba(255,138,42,.95);
+}
+
+#skills-panel .sp-card .md b {
+  font-weight: normal;
+  font-family: var(--font-display);
+  font-size: 8.5px;
+  letter-spacing: .08em;
+  color: #8a7a64;
+  margin-left: auto;
+  padding-left: 4px;
+}
+
+#skills-panel .sp-card:hover {
+  border-color: #8a6a44;
+}
+
+#skills-panel .sp-card.cur {
+  border-color: var(--ember);
+  box-shadow: 0 0 10px rgba(255,138,42,.35);
+}
+
+#skills-panel .sp-card.locked {
+  cursor: default;
+  background: linear-gradient(180deg, rgba(24,24,26,.6), rgba(10,10,12,.7));
+}
+
+#skills-panel .sp-card.locked img {
+  filter: grayscale(1) brightness(.45);
+}
+
+#skills-panel .sp-card.locked .nm,
+#skills-panel .sp-card.locked .ln {
+  color: #6a6258;
+}
+
+#skills-panel .sp-card.dragging {
+  opacity: .45;
+}
+
+#skills-panel .sp-card .icw img {
+  width: 52px;
+  height: 52px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #000, 0 2px 4px rgba(0,0,0,.7);
+}
+
+#skills-panel .sp-card .tx {
+  min-width: 0;
+  flex: 1;
+}
+
+#skills-panel .sp-card .nm {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: .05em;
+  color: var(--parch-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 1px;
+}
+
+#skills-panel .sp-card .ln {
+  font-size: 11.5px;
+  color: var(--parch-dim);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#skills-panel .sp-card .ln .c {
+  color: #e0c8a0;
+}
+
+#skills-panel .sp-card .lock {
+  color: #c8743a;
+}
+
+#skills-panel .sp-detail {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #3a322b;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(10,10,12,.55), rgba(18,17,16,.6));
+  box-shadow: inset 0 0 24px rgba(0,0,0,.55);
+  height: 392px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#skills-panel .sd-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-right: -6px;
+  padding-right: 6px;
+}
+
+#skills-panel .sd-hd {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+
+#skills-panel .sd-hd img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px #6a5236, 0 3px 8px rgba(0,0,0,.8);
+}
+
+#skills-panel .sd-hd .nm {
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: .08em;
+  color: var(--parch-bright);
+}
+
+#skills-panel .sd-hd .ty {
+  font-size: 12px;
+  color: var(--parch-dim);
+}
+
+#skills-panel .sd-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 9px 0 7px;
+}
+
+#skills-panel .sd-stats div {
+  text-align: center;
+  padding: 4px 2px;
+  background: rgba(0,0,0,.35);
+  border: 1px solid #2c2620;
+  border-radius: 2px;
+}
+
+#skills-panel .sd-stats .k {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  color: var(--parch-dim);
+  text-transform: uppercase;
+}
+
+#skills-panel .sd-stats .v {
+  font-size: 13px;
+  color: var(--parch-bright);
+}
+
+#skills-panel .sd-desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--parch);
+  padding: 6px 0 8px;
+  border-top: 1px solid rgba(255,200,150,.1);
+}
+
+#skills-panel .sd-lock {
+  color: #e2833f;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+
+#skills-panel .sd-mods .lab {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--parch-dim);
+  margin: 2px 0 4px;
+}
+
+#skills-panel .sd-mod {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 5px 6px;
+  margin-bottom: 4px;
+  border: 1px solid #2c2620;
+  border-radius: 3px;
+  background: rgba(0,0,0,.28);
+}
+
+#skills-panel .sd-mod.on {
+  border-color: #7a5a2a;
+  background: linear-gradient(90deg, rgba(120,70,20,.22), rgba(0,0,0,.25));
+}
+
+#skills-panel .sd-mod .ic {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+#skills-panel .sd-mod .ic.leg {
+  transform: rotate(45deg) scale(.7);
+  background: linear-gradient(135deg, #ffd8a0, #ff8a2a 55%, #6a2a04);
+  border: 1px solid #ffc890;
+  box-shadow: 0 0 8px rgba(255,138,42,.6);
+}
+
+#skills-panel .sd-mod:not(.on) .ic {
+  filter: grayscale(.8) brightness(.6);
+}
+
+#skills-panel .sd-mod .tt {
+  font-size: 12.5px;
+  color: var(--parch-bright);
+}
+
+#skills-panel .sd-mod .tag {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: .1em;
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-left: 5px;
+  vertical-align: 1px;
+}
+
+#skills-panel .sd-mod .tag.t {
+  color: #1a0e04;
+  background: #d8a24a;
+}
+
+#skills-panel .sd-mod .tag.l {
+  color: #1a0804;
+  background: #ff8a2a;
+}
+
+#skills-panel .sd-mod .st {
+  font-size: 11.5px;
+  color: var(--parch-dim);
+  line-height: 1.35;
+}
+
+#skills-panel .sd-mod .st .ok {
+  color: #86d16a;
+}
+
+#skills-panel .sd-assign {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--parch-dim);
+  white-space: nowrap;
+}
+
+#skills-panel .sd-assign .lb {
+  margin-right: 3px;
+}
+
+#skills-panel .sd-assign button {
+  min-width: 0;
+  flex: 1;
+  padding: 3px 4px;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+#skills-panel .sd-assign button.here {
+  border-color: var(--ember);
+  color: var(--ember-hot);
+}
+
+#skills-ghost {
+  position: fixed;
+  z-index: 60;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  opacity: .92;
+  box-shadow: 0 0 0 1px #000, 0 0 16px rgba(255,150,60,.8), 0 6px 14px rgba(0,0,0,.8);
+}
+

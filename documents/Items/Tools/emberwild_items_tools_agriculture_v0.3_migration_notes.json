@@ -1,0 +1,102 @@
+{
+  "migration_id": "E5-MIG-003",
+  "catalog_id": "E5",
+  "catalog": "tools / agriculture_and_harvesting",
+  "from_version": "0.2",
+  "to_version": "0.3",
+  "status": "draft",
+  "summary": "Katalogweite Abgrenzung landwirtschaftlicher Werkzeuge, Auflösung zweier Überschneidungen mit E8 und Präzisierung einzelner Werkzeugfunktionen.",
+  "identity_policy": {
+    "item_ids_changed": false,
+    "items_added": 0,
+    "items_removed": 2,
+    "items_retained": 31,
+    "canonical_home_catalog_changed": false
+  },
+  "changes": [
+    {
+      "type": "merge_duplicate_identity",
+      "scope": "harvesting_basket",
+      "legacy_id": "tool.agriculture.harvesting_basket",
+      "target_item_id": "goods.general.wicker_basket",
+      "reason": "Der E5-Erntekorb ist ein wiederverwendbarer Flechtkorb für Erntegut. E8 führt bereits den Flechtkorb mit derselben Bauart und demselben Verwendungszweck als kanonisches Item."
+    },
+    {
+      "type": "merge_duplicate_identity",
+      "scope": "water_bucket",
+      "legacy_id": "tool.agriculture.water_bucket",
+      "target_item_id": "goods.general.wooden_bucket",
+      "reason": "Der E5-Wassereimer ist laut Quellen und Funktion ein Holzeimer zum Wassertransport und zur Bewässerung. E8 führt diesen Gegenstand bereits als kanonisches allgemeines Gebrauchsobjekt."
+    },
+    {
+      "type": "edit",
+      "scope": "bundled_item_sources",
+      "description": "Erntewerkzeugset und Landwirtschaftswerkzeugset referenzieren nun die kanonischen Gegenstände Flechtkorb und Holzeimer sowie konkrete Bewässerungswerkzeuge."
+    },
+    {
+      "type": "clarify",
+      "scope": "cultivation_vs_gathering",
+      "description": "Wurzelgabel und Pilzernte-Messer werden ausdrücklich auf kultivierte Nutzpflanzen und Pilzkulturen begrenzt; Wurzelstecher und Sammelmesser aus E1 bleiben für die Wildsammlung zuständig."
+    },
+    {
+      "type": "clarify",
+      "scope": "tool_function_boundaries",
+      "description": "Pflanzspaten und Gartenkelle sowie Kompostgabel und Mistgabel erhalten präzisierte Funktionsabgrenzungen."
+    },
+    {
+      "type": "normalize",
+      "scope": "source_names",
+      "description": "Metallstangen wurde auf den kanonischen Materialnamen Metallstange vereinheitlicht."
+    }
+  ],
+  "removed_or_merged_ids": [
+    {
+      "legacy_id": "tool.agriculture.harvesting_basket",
+      "target_item_id": "goods.general.wicker_basket",
+      "legacy_name": "Erntekorb",
+      "migration_required": true
+    },
+    {
+      "legacy_id": "tool.agriculture.water_bucket",
+      "target_item_id": "goods.general.wooden_bucket",
+      "legacy_name": "Wassereimer",
+      "migration_required": true
+    }
+  ],
+  "added_ids": [],
+  "preserved_ids": [
+    "tool.agriculture.wooden_hoe",
+    "tool.agriculture.iron_hoe",
+    "tool.agriculture.steel_hoe",
+    "tool.agriculture.plow",
+    "tool.agriculture.hand_plow",
+    "tool.agriculture.spade",
+    "tool.agriculture.rake",
+    "tool.agriculture.iron_rake",
+    "tool.agriculture.seed_drill",
+    "tool.agriculture.seed_scoop",
+    "tool.agriculture.transplanting_spade",
+    "tool.agriculture.garden_trowel",
+    "tool.agriculture.sickle",
+    "tool.agriculture.scythe",
+    "tool.agriculture.pruning_shears",
+    "tool.agriculture.hedge_shears",
+    "tool.agriculture.fruit_picker",
+    "tool.agriculture.watering_can",
+    "tool.agriculture.irrigation_hoe",
+    "tool.agriculture.soil_sieve",
+    "tool.agriculture.compost_fork",
+    "tool.agriculture.manure_fork",
+    "tool.agriculture.grafting_knife",
+    "tool.agriculture.seed_sorting_sieve",
+    "tool.agriculture.root_harvesting_fork",
+    "tool.agriculture.underground_cultivation_hoe",
+    "tool.agriculture.mushroom_harvesting_knife",
+    "tool.agriculture.root_network_pruner",
+    "tool.agriculture.resonance_plant_cutter",
+    "tool.agriculture.harvesting_tool_set",
+    "tool.agriculture.farm_tool_set"
+  ],
+  "balance_policy": "base_value und weight bleiben null; keine Mengen, Haltbarkeit, Produktionszeiten oder Herstellkosten festgelegt.",
+  "compatibility": "Alle 31 verbliebenen E5-Item-IDs bleiben unverändert. Die beiden entfernten IDs bleiben über dauerhafte Registry-Aliase auflösbar."
+}

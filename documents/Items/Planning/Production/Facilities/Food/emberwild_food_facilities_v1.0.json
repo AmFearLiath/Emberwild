@@ -1,0 +1,492 @@
+{
+  "document": {
+    "id": "emberwild.facilities.food",
+    "title": "Produktionsstätten Lebensmittel und Getränke",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_production_facility_schema_v1.0.json",
+  "facilities": [
+    {
+      "facility_id": "facility.mill",
+      "name": "Mühle",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "grain_milling",
+        "flour_production",
+        "nut_milling"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Verarbeitet Getreide und geeignete Nüsse zu Mehl. Getreideart und Herkunft bleiben über die kanonische Item-ID erhalten."
+      ]
+    },
+    {
+      "facility_id": "facility.bakery",
+      "name": "Bäckerei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "food_production",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "dough_preparation",
+        "leavening",
+        "baking",
+        "bread_production"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Bereitet Teige, Brot und Backwaren zu. Backtemperatur, Brennstoffverbrauch und Chargengrößen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.kitchen",
+      "name": "Küche",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "food_production",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "cooking",
+        "roasting",
+        "boiling",
+        "soups",
+        "stews",
+        "prepared_meals"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Zentrale Zubereitung von Suppen, Eintöpfen, Braten, Beilagen und Mahlzeiten. Werkzeuge und Kochgeschirr werden als Gebäudeausstattung behandelt, sofern sie nicht als Rezeptinput ausdrücklich benötigt werden."
+      ]
+    },
+    {
+      "facility_id": "facility.butcher",
+      "name": "Fleischerei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "butchering",
+        "meat_preparation",
+        "sausage_making",
+        "fat_rendering"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Bereitet Fleisch, Innereien und tierische Nebenprodukte für die Lebensmittelverarbeitung vor. Rohfleisch-Items bleiben in C2; tierische Rohstoffe bleiben in A6."
+      ]
+    },
+    {
+      "facility_id": "facility.smokehouse",
+      "name": "Räucherei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "smoking",
+        "drying",
+        "salting",
+        "food_preservation"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Konserviert Fleisch, Fisch und geeignete pflanzliche Lebensmittel durch Räuchern, Trocknen und Pökeln. Brennstoff und Konservierungsverluste werden später balanciert."
+      ]
+    },
+    {
+      "facility_id": "facility.dairy",
+      "name": "Molkerei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "food_production",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "milk_processing",
+        "cream_separation",
+        "butter_churning",
+        "cheese_making",
+        "culturing"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Verarbeitet frische Milch zu Rahm, Butter, Frischkäse, gereiftem Käse, Hartkäse, Joghurt und Nebenprodukten. Starterkulturen und Gerinnungsmittel sind noch nicht als eigenständige Items definiert; Rezeptnotizen markieren diese Lücke."
+      ]
+    },
+    {
+      "facility_id": "facility.juice_press",
+      "name": "Saftpresse",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "fruit_pressing",
+        "juice_production",
+        "syrup_reduction"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Presst Früchte zu Säften und reduziert geeignete Fruchtsäfte zu Sirup. Die Herkunftsfrucht bleibt in der Provenienz erhalten."
+      ]
+    },
+    {
+      "facility_id": "facility.brewery",
+      "name": "Brauerei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "food_production",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "brewing",
+        "mashing",
+        "beer_production",
+        "wort_preparation"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Verarbeitet Getreide, Wasser, Hopfen und Hefe zu Bier und geeigneten Gäransätzen. Malz als eigenes Item ist im aktuellen Katalog nicht definiert; die Prozessstufe bleibt deshalb ausdrücklich als offener Prozessschritt dokumentiert."
+      ]
+    },
+    {
+      "facility_id": "facility.fermentation_cellar",
+      "name": "Gärkeller",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "fermentation",
+        "wine_making",
+        "mead_making",
+        "vinegar_fermentation",
+        "culturing"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Kontrolliert Gärung und Reifung von Getränken und Lebensmitteln. Gärdauer, Kulturen und Reifungsverluste bleiben bis zur Ausarbeitung offen."
+      ]
+    },
+    {
+      "facility_id": "facility.drying_house",
+      "name": "Dörrhaus",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "dehydration",
+        "fruit_drying",
+        "mushroom_drying",
+        "food_drying"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Trocknet Früchte, Pilze und andere geeignete Lebensmittel. Energiebedarf, Trocknungsdauer und Restfeuchte sind noch zu balancieren."
+      ]
+    },
+    {
+      "facility_id": "facility.food_processing_workshop",
+      "name": "Lebensmittelwerkstatt",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "sugar_refining",
+        "oil_refining",
+        "pickling",
+        "food_ingredient_processing"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Bereitet Speisesalz, Zucker, Speiseöl und haltbare Grundzutaten auf. Die genaue technische Ausführung der Raffination bleibt offen."
+      ]
+    },
+    {
+      "facility_id": "facility.specialized_kitchen",
+      "name": "Spezialisierte Küche",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "food_production",
+      "worlds": [
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "underworld_cooking",
+        "rare_food_preparation",
+        "resonant_food_preparation"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": false,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Für seltene Unterweltzutaten und besondere Speisen. Freischaltungen und Essbarkeit der Zutaten müssen loreseitig bestätigt sein; diese Einrichtung gewährt selbst keine magischen Wirkungen."
+      ]
+    }
+  ]
+}

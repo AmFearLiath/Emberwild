@@ -1,0 +1,753 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.2",
+    "category_id": "C5",
+    "category": "food",
+    "subcategory": "drinks",
+    "version": "0.2",
+    "status": "draft",
+    "items": [
+        {
+            "id": "food.drink.clean_water",
+            "name": "Sauberes Wasser",
+            "category": "food",
+            "subcategory": "water",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gefiltertes oder abgekochtes Wasser, das für den unmittelbaren Verzehr geeignet ist.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Quellwasser",
+                "Flusswasser",
+                "Wasseraufbereitung"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Kochen",
+                "Herstellung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Trinkwasserqualität sollte von der Wasserquelle und der Aufbereitung abhängen."
+            ]
+        },
+        {
+            "id": "food.drink.spring_water",
+            "name": "Quellwasser",
+            "category": "food",
+            "subcategory": "water",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Hochwertig",
+            "description": "Natürliches Wasser aus einer sauberen Quelle, das ohne aufwendige Aufbereitung getrunken werden kann.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Natürliche Quelle"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Kochen",
+                "Getränkeherstellung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.mineral_water",
+            "name": "Mineralwasser",
+            "category": "food",
+            "subcategory": "water",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Natürliches Wasser mit gelösten Mineralstoffen aus Gesteinsschichten.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Mineralquelle"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Getränkeherstellung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Mineralische Zusammensetzung kann regional variieren."
+            ]
+        },
+        {
+            "id": "food.drink.fruit_juice",
+            "name": "Fruchtsaft",
+            "category": "food",
+            "subcategory": "juice",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Frisch gepresster Saft aus essbaren Früchten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Äpfel",
+                "Birnen",
+                "Rote Beeren",
+                "Blaubeeren",
+                "Wilde Trauben"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Getränkeherstellung",
+                "Fermentation"
+            ],
+            "tradable": true,
+            "notes": [
+                "Fruchtsaft ist verderblich und benötigt geeignete Lagerbedingungen."
+            ]
+        },
+        {
+            "id": "food.drink.apple_juice",
+            "name": "Apfelsaft",
+            "category": "food",
+            "subcategory": "juice",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Süßer Saft aus gepressten Äpfeln.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Äpfel"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Fermentation",
+                "Kochen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.berry_juice",
+            "name": "Beerensaft",
+            "category": "food",
+            "subcategory": "juice",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Fruchtiger Saft aus roten und blauen Waldbeeren.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Rote Beeren",
+                "Blaubeeren"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Fermentation",
+                "Kochen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.deep_berry_juice",
+            "name": "Tiefenbeerensaft",
+            "category": "food",
+            "subcategory": "juice",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Seltener Fruchtsaft aus essbaren Beeren der Unterwelt mit einer ungewöhnlich intensiven Farbe und einem kräftigen Aroma.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Tiefenbeeren"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Spezialgetränke",
+                "Handelsware"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Essbarkeit und Eigenschaften der Tiefenbeeren müssen noch festgelegt werden."
+            ]
+        },
+        {
+            "id": "food.drink.grape_juice",
+            "name": "Traubensaft",
+            "category": "food",
+            "subcategory": "juice",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Süßer Saft aus gepressten wilden Trauben.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Wilde Trauben"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Fermentation"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.herbal_tea",
+            "name": "Kräutertee",
+            "category": "food",
+            "subcategory": "tea",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Warmer Aufguss aus essbaren Kräutern und Pflanzenbestandteilen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Waldminze",
+                "Wiesenkerbel",
+                "Thymian",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Erholung",
+                "Gaststättenbetrieb"
+            ],
+            "tradable": true,
+            "notes": [
+                "Medizinische Wirkungen werden erst in einer späteren Kategorie festgelegt."
+            ]
+        },
+        {
+            "id": "food.drink.mint_tea",
+            "name": "Minztee",
+            "category": "food",
+            "subcategory": "tea",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Erfrischender Kräuteraufguss aus Waldminze.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Waldminze",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Gaststättenbetrieb"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.flower_tea",
+            "name": "Blütentee",
+            "category": "food",
+            "subcategory": "tea",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Duftender Aufguss aus ausgewählten essbaren Blüten.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Sonnenblüte",
+                "Essbare Blüten",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Gaststättenbetrieb",
+                "Festmahle"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die verwendeten Blütenarten müssen auf ihre Essbarkeit geprüft werden."
+            ]
+        },
+        {
+            "id": "food.drink.deep_mushroom_tea",
+            "name": "Tiefenpilzaufguss",
+            "category": "food",
+            "subcategory": "tea",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Warmer Aufguss aus ausgewählten essbaren Pilzen der Unterwelt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Tiefenspeisepilz",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Unterweltversorgung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Keine magische Wirkung ohne gesonderte Lore- und Balancingdefinition."
+            ]
+        },
+        {
+            "id": "food.drink.buttermilk",
+            "name": "Buttermilch",
+            "category": "food",
+            "subcategory": "milk_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Leicht säuerliches Milchgetränk, das bei der Butterherstellung oder durch gezielte Fermentation entsteht.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Rahm",
+                "Milchkulturen"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Kochen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.sweet_milk",
+            "name": "Honigmilch",
+            "category": "food",
+            "subcategory": "milk_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Süßes Milchgetränk mit Honig, das warm oder kalt serviert werden kann.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Frische Milch",
+                "Honig"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Gaststättenbetrieb",
+                "Erholung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.whey",
+            "name": "Molke",
+            "category": "food",
+            "subcategory": "milk_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Flüssiges Nebenprodukt der Käseherstellung, das als Getränk oder weitere Zutat verwendet werden kann.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Käseherstellung"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Tierfütterung",
+                "Lebensmittelverarbeitung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.grain_tea",
+            "name": "Getreideaufguss",
+            "category": "food",
+            "subcategory": "tea",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Warmer Aufguss aus geröstetem Getreide als einfache Alternative zu exotischen Heißgetränken.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Gerste",
+                "Roggen",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Gaststättenbetrieb"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.roasted_root_brew",
+            "name": "Wurzelkaffee",
+            "category": "food",
+            "subcategory": "tea",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Dunkler, kräftiger Aufguss aus gerösteten essbaren Wurzeln. Er erinnert geschmacklich an Kaffee, ohne dass echte Kaffeepflanzen vorausgesetzt werden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Essbare Wurzeln",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Trinkversorgung",
+                "Gaststättenbetrieb"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die konkrete Wurzelart muss im Pflanzenkatalog ergänzt werden."
+            ]
+        },
+        {
+            "id": "food.drink.ale",
+            "name": "Einfaches Bier",
+            "category": "food",
+            "subcategory": "alcoholic_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Einfach gebrautes, leicht alkoholisches Getränk aus Getreide und Wasser.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Gerste",
+                "Wasser",
+                "Hefe"
+            ],
+            "uses": [
+                "Gaststättenbetrieb",
+                "Handel",
+                "Geselligkeit"
+            ],
+            "tradable": true,
+            "notes": [
+                "Alkoholische Getränke sind Genussmittel und keine notwendige Grundversorgung."
+            ]
+        },
+        {
+            "id": "food.drink.strong_ale",
+            "name": "Starkbier",
+            "category": "food",
+            "subcategory": "alcoholic_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Kräftiges, länger gebrautes Bier mit höherem Alkoholgehalt und vollmundigem Geschmack.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Gerste",
+                "Wasser",
+                "Hefe",
+                "Hopfen"
+            ],
+            "uses": [
+                "Gaststättenbetrieb",
+                "Handel",
+                "Festmahle"
+            ],
+            "tradable": true,
+            "notes": [
+                "Hopfen fehlt noch als Rohstoff im Pflanzenkatalog."
+            ]
+        },
+        {
+            "id": "food.drink.honey_mead",
+            "name": "Honigmet",
+            "category": "food",
+            "subcategory": "alcoholic_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Durch Gärung von Honig und Wasser hergestelltes alkoholisches Getränk.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Honig",
+                "Wasser",
+                "Hefe"
+            ],
+            "uses": [
+                "Gaststättenbetrieb",
+                "Handel",
+                "Festmahle"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.fruit_wine",
+            "name": "Fruchtwein",
+            "category": "food",
+            "subcategory": "alcoholic_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Fermentiertes Fruchtgetränk aus süßen Früchten oder Fruchtsaft.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Fruchtsaft",
+                "Hefe"
+            ],
+            "uses": [
+                "Gaststättenbetrieb",
+                "Handel",
+                "Festmahle"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "food.drink.grape_wine",
+            "name": "Traubenwein",
+            "category": "food",
+            "subcategory": "alcoholic_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Aus vergorenem Traubensaft hergestellter Wein, der je nach Herkunft und Reife unterschiedliche Eigenschaften besitzt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Wilde Trauben",
+                "Hefe"
+            ],
+            "uses": [
+                "Gaststättenbetrieb",
+                "Handel",
+                "Festmahle"
+            ],
+            "tradable": true,
+            "notes": [
+                "Ein Weinbau-System könnte später regionale Sorten und Jahrgänge ermöglichen."
+            ]
+        },
+        {
+            "id": "food.drink.herbal_liqueur",
+            "name": "Kräuterlikör",
+            "category": "food",
+            "subcategory": "alcoholic_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Aromatisches alkoholisches Getränk, das durch Ausziehen ausgewählter Kräuter hergestellt wird.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Alkoholische Basis",
+                "Waldminze",
+                "Thymian",
+                "Süßungsmittel"
+            ],
+            "uses": [
+                "Gaststättenbetrieb",
+                "Handel",
+                "Festmahle"
+            ],
+            "tradable": true,
+            "notes": [
+                "Eine eigenständige Alkoholbasis und konkrete Herstellungsverfahren müssen später definiert werden."
+            ]
+        },
+        {
+            "id": "food.drink.deep_ale",
+            "name": "Tiefenbier",
+            "category": "food",
+            "subcategory": "alcoholic_drink",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Dunkles Bier aus unterirdisch angebautem Getreide und besonderen Hefekulturen der Unterwelt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Unterweltgetreide",
+                "Sauberes Wasser",
+                "Unterwelt-Hefekultur"
+            ],
+            "uses": [
+                "Gaststättenbetrieb",
+                "Handel",
+                "Unterweltkultur"
+            ],
+            "tradable": true,
+            "notes": [
+                "Unterweltgetreide und Hefekultur sind noch nicht als eigenständige Ressourcen definiert."
+            ]
+        },
+        {
+            "id": "food.drink.glow_mushroom_brew",
+            "name": "Leuchtpilztrunk",
+            "category": "food",
+            "subcategory": "special_drink",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ungewöhnliches Getränk aus ausgewählten Leuchtpilzen. Es besitzt eine schwache natürliche Leuchtwirkung, deren Ursache noch zu erforschen ist.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Essbarer Leuchtpilz",
+                "Sauberes Wasser"
+            ],
+            "uses": [
+                "Handel",
+                "Unterweltkultur",
+                "Gaststättenbetrieb"
+            ],
+            "tradable": true,
+            "notes": [
+                "Essbarkeit und Leuchtwirkung müssen durch die Unterwelt-Lore bestätigt werden. Keine automatische Charakterverstärkung."
+            ]
+        },
+        {
+            "id": "food.drink.lifebloom_infusion",
+            "name": "Lebensblütenaufguss",
+            "category": "food",
+            "subcategory": "special_drink",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Seltener Aufguss aus ausgewählten Lebensblüten. Das Getränk besitzt eine besondere Verbindung zur natürlichen Lebenskraft.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Lebensblüte",
+                "Reines Quellwasser"
+            ],
+            "uses": [
+                "Besondere Anlässe",
+                "Forschung",
+                "Rituale"
+            ],
+            "tradable": true,
+            "notes": [
+                "Konkrete magische Wirkung ist noch nicht definiert. Die Ressource sollte nicht ohne weiteres für gewöhnliche Getränkeproduktion verbraucht werden."
+            ]
+        },
+        {
+            "id": "food.drink.ether_infusion",
+            "name": "Ätheraufguss",
+            "category": "food",
+            "subcategory": "special_drink",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Außergewöhnliches Getränk aus seltenen ätherischen Pflanzenbestandteilen und gereinigtem Wasser. Es wird vor allem von Forschern und Kundigen gesucht.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Ätherblüte",
+                "Reines Quellwasser"
+            ],
+            "uses": [
+                "Forschung",
+                "Rituale",
+                "Besondere Anlässe"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wirkung, Herstellung und Verfügbarkeit müssen später mit dem Magiesystem abgestimmt werden."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,153 @@
+{
+  "system_id": "weapon_proficiency.system.v1",
+  "progression_model": "use_based_plus_deliberate_training",
+  "hierarchy": "family_plus_subtype",
+  "rules": [
+    "Subtype use increases subtype proficiency.",
+    "Subtype proficiency contributes to family proficiency.",
+    "Family proficiency does not replace subtype proficiency.",
+    "Basic techniques unlock through proficiency.",
+    "Advanced techniques are learned through teachers, training, challenges, or explicit progression sources.",
+    "Proficiency measures weapon handling mastery, not physical or mental attributes."
+  ],
+  "families": [
+    {
+      "family_key": "sword",
+      "display_name": "Schwerter",
+      "subtypes": [
+        "short_sword",
+        "arming_sword",
+        "rapier",
+        "longsword",
+        "greatsword"
+      ],
+      "family_proficiency_id": "proficiency.weapon.sword",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.sword.short_sword",
+        "proficiency.weapon.sword.arming_sword",
+        "proficiency.weapon.sword.rapier",
+        "proficiency.weapon.sword.longsword",
+        "proficiency.weapon.sword.greatsword"
+      ]
+    },
+    {
+      "family_key": "axe",
+      "display_name": "Äxte",
+      "subtypes": [
+        "hand_axe",
+        "battle_axe",
+        "greataxe"
+      ],
+      "family_proficiency_id": "proficiency.weapon.axe",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.axe.hand_axe",
+        "proficiency.weapon.axe.battle_axe",
+        "proficiency.weapon.axe.greataxe"
+      ]
+    },
+    {
+      "family_key": "hammer",
+      "display_name": "Hämmer und Streitkolben",
+      "subtypes": [
+        "mace",
+        "warhammer",
+        "maul"
+      ],
+      "family_proficiency_id": "proficiency.weapon.hammer",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.hammer.mace",
+        "proficiency.weapon.hammer.warhammer",
+        "proficiency.weapon.hammer.maul"
+      ]
+    },
+    {
+      "family_key": "dagger",
+      "display_name": "Dolche",
+      "subtypes": [
+        "dagger"
+      ],
+      "family_proficiency_id": "proficiency.weapon.dagger",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.dagger.dagger"
+      ]
+    },
+    {
+      "family_key": "polearm",
+      "display_name": "Stangenwaffen",
+      "subtypes": [
+        "spear",
+        "halberd",
+        "glaive"
+      ],
+      "family_proficiency_id": "proficiency.weapon.polearm",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.polearm.spear",
+        "proficiency.weapon.polearm.halberd",
+        "proficiency.weapon.polearm.glaive"
+      ]
+    },
+    {
+      "family_key": "bow",
+      "display_name": "Bögen",
+      "subtypes": [
+        "shortbow",
+        "longbow"
+      ],
+      "family_proficiency_id": "proficiency.weapon.bow",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.bow.shortbow",
+        "proficiency.weapon.bow.longbow"
+      ]
+    },
+    {
+      "family_key": "crossbow",
+      "display_name": "Armbrüste",
+      "subtypes": [
+        "light_crossbow",
+        "heavy_crossbow"
+      ],
+      "family_proficiency_id": "proficiency.weapon.crossbow",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.crossbow.light_crossbow",
+        "proficiency.weapon.crossbow.heavy_crossbow"
+      ]
+    },
+    {
+      "family_key": "staff",
+      "display_name": "Stäbe",
+      "subtypes": [
+        "combat_staff",
+        "arcane_staff"
+      ],
+      "family_proficiency_id": "proficiency.weapon.staff",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.staff.combat_staff",
+        "proficiency.weapon.staff.arcane_staff"
+      ]
+    },
+    {
+      "family_key": "wand",
+      "display_name": "Zauberstäbe",
+      "subtypes": [
+        "wand"
+      ],
+      "family_proficiency_id": "proficiency.weapon.wand",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.wand.wand"
+      ]
+    },
+    {
+      "family_key": "throwing",
+      "display_name": "Wurfwaffen",
+      "subtypes": [
+        "throwing_axe",
+        "throwing_knife"
+      ],
+      "family_proficiency_id": "proficiency.weapon.throwing",
+      "subtype_proficiency_ids": [
+        "proficiency.weapon.throwing.throwing_axe",
+        "proficiency.weapon.throwing.throwing_knife"
+      ]
+    }
+  ]
+}

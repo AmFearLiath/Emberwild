@@ -1,0 +1,46 @@
+{
+  "catalog_id": "catalog.socket_types",
+  "version": "1.0.0",
+  "socket_types": [
+    {
+      "socket_type": "gemstone",
+      "display_name": "Edelsteinsockel",
+      "typical_contents": [
+        "gemstone"
+      ],
+      "specialist_service": "npc_service.jeweler_socket_service"
+    },
+    {
+      "socket_type": "rune",
+      "display_name": "Runensockel",
+      "typical_contents": [
+        "rune"
+      ],
+      "specialist_service": "npc_service.enchanter_socket_service"
+    },
+    {
+      "socket_type": "crystal",
+      "display_name": "Kristallsockel",
+      "typical_contents": [
+        "crystal"
+      ],
+      "specialist_service": "npc_service.enchanter_socket_service"
+    },
+    {
+      "socket_type": "fragment",
+      "display_name": "Fragmentsockel",
+      "typical_contents": [
+        "fragment"
+      ],
+      "specialist_service": "npc_service.enchanter_socket_service"
+    },
+    {
+      "socket_type": "soulstone",
+      "display_name": "Seelensteinsockel",
+      "typical_contents": [
+        "soulstone"
+      ],
+      "specialist_service": "npc_service.enchanter_socket_service"
+    }
+  ]
+}

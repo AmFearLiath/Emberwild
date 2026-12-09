@@ -1,0 +1,797 @@
+{
+  "catalog_id": "catalog.shields",
+  "version": "1.0.0",
+  "count": 10,
+  "items": [
+    {
+      "id": "shield.off_hand.buckler.buckler.cd868f57",
+      "item_key": "buckler",
+      "display_name": "Faustschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "buckler",
+      "subtype": "buckler",
+      "description": "Kleiner Armschild für präzise Ablenkungen, schnelle Paraden und unmittelbare Konter.",
+      "base_defense_values": {
+        "block_value": 24,
+        "stability": 0.72,
+        "coverage": 0.28,
+        "mobility": 1.35,
+        "parry_window": 1.35,
+        "shield_bash_value": 12,
+        "stamina_cost_multiplier": 0.72
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": true,
+        "passive_coverage": true,
+        "ranged_cover": false,
+        "brace_capable": false,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.buckler",
+        "subtype_proficiency_id": "proficiency.shield.buckler.buckler",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "parry_focused",
+        "high_mobility",
+        "one_hand"
+      ]
+    },
+    {
+      "id": "shield.off_hand.round_shield.wooden_round_shield.0b8cd898",
+      "item_key": "wooden_round_shield",
+      "display_name": "Rundschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "round_shield",
+      "subtype": "wooden_round_shield",
+      "description": "Klassischer Rundschild mit ausgewogenem Verhältnis aus Deckung, Beweglichkeit und Stabilität.",
+      "base_defense_values": {
+        "block_value": 34,
+        "stability": 0.9,
+        "coverage": 0.55,
+        "mobility": 1.12,
+        "parry_window": 1.1,
+        "shield_bash_value": 18,
+        "stamina_cost_multiplier": 0.92
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": false,
+        "passive_coverage": true,
+        "ranged_cover": false,
+        "brace_capable": false,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.round_shield",
+        "subtype_proficiency_id": "proficiency.shield.round_shield.wooden_round_shield",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "balanced",
+        "one_hand"
+      ]
+    },
+    {
+      "id": "shield.off_hand.round_shield.reinforced_round_shield.f99f1c18",
+      "item_key": "reinforced_round_shield",
+      "display_name": "Verstärkter Rundschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "round_shield",
+      "subtype": "reinforced_round_shield",
+      "description": "Verstärkter Rundschild, der stärkere Treffer abfängt und dennoch flexibel geführt werden kann.",
+      "base_defense_values": {
+        "block_value": 42,
+        "stability": 1.08,
+        "coverage": 0.58,
+        "mobility": 0.96,
+        "parry_window": 1.0,
+        "shield_bash_value": 23,
+        "stamina_cost_multiplier": 1.02
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": true,
+        "passive_coverage": true,
+        "ranged_cover": false,
+        "brace_capable": false,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.round_shield",
+        "subtype_proficiency_id": "proficiency.shield.round_shield.reinforced_round_shield",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "reinforced",
+        "balanced",
+        "one_hand"
+      ]
+    },
+    {
+      "id": "shield.off_hand.heater_shield.heater_shield.7bec8882",
+      "item_key": "heater_shield",
+      "display_name": "Heiterschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "heater_shield",
+      "subtype": "heater_shield",
+      "description": "Kompakter, konturierter Schild mit guter Deckung für den beweglichen Nahkampf.",
+      "base_defense_values": {
+        "block_value": 45,
+        "stability": 1.1,
+        "coverage": 0.66,
+        "mobility": 0.98,
+        "parry_window": 0.98,
+        "shield_bash_value": 24,
+        "stamina_cost_multiplier": 1.0
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": true,
+        "passive_coverage": true,
+        "ranged_cover": false,
+        "brace_capable": false,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.heater_shield",
+        "subtype_proficiency_id": "proficiency.shield.heater_shield.heater_shield",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "balanced_defense",
+        "one_hand"
+      ]
+    },
+    {
+      "id": "shield.off_hand.kite_shield.kite_shield.8bb6bc36",
+      "item_key": "kite_shield",
+      "display_name": "Drachenschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "kite_shield",
+      "subtype": "kite_shield",
+      "description": "Länglicher Schild mit ausgeprägter Körperdeckung, besonders geeignet gegen frontale Angriffe.",
+      "base_defense_values": {
+        "block_value": 51,
+        "stability": 1.18,
+        "coverage": 0.78,
+        "mobility": 0.82,
+        "parry_window": 0.88,
+        "shield_bash_value": 28,
+        "stamina_cost_multiplier": 1.12
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": true,
+        "passive_coverage": true,
+        "ranged_cover": true,
+        "brace_capable": false,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.kite_shield",
+        "subtype_proficiency_id": "proficiency.shield.kite_shield.kite_shield",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "high_coverage",
+        "one_hand"
+      ]
+    },
+    {
+      "id": "shield.off_hand.tower_shield.tower_shield.dc0982be",
+      "item_key": "tower_shield",
+      "display_name": "Turmschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "tower_shield",
+      "subtype": "tower_shield",
+      "description": "Großer Schild für maximale Deckung und standhafte Verteidigung; schnelle Reaktionen sind eingeschränkt.",
+      "base_defense_values": {
+        "block_value": 66,
+        "stability": 1.48,
+        "coverage": 0.96,
+        "mobility": 0.52,
+        "parry_window": 0.62,
+        "shield_bash_value": 34,
+        "stamina_cost_multiplier": 1.42
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": true,
+        "passive_coverage": true,
+        "ranged_cover": true,
+        "brace_capable": true,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.tower_shield",
+        "subtype_proficiency_id": "proficiency.shield.tower_shield.tower_shield",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "maximum_coverage",
+        "low_mobility",
+        "one_hand",
+        "brace_capable"
+      ]
+    },
+    {
+      "id": "shield.off_hand.pavise.field_pavise.44e2028e",
+      "item_key": "field_pavise",
+      "display_name": "Pavese",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "pavise",
+      "subtype": "field_pavise",
+      "description": "Schwere Deckungsschildform, die primär zum Sichern einer Position und zum Schutz gegen Fernangriffe dient.",
+      "base_defense_values": {
+        "block_value": 72,
+        "stability": 1.6,
+        "coverage": 1.0,
+        "mobility": 0.3,
+        "parry_window": 0.45,
+        "shield_bash_value": 10,
+        "stamina_cost_multiplier": 1.55
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": true,
+        "passive_coverage": true,
+        "ranged_cover": true,
+        "brace_capable": false,
+        "deployable": true
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.pavise",
+        "subtype_proficiency_id": "proficiency.shield.pavise.field_pavise",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "deployable",
+        "maximum_coverage",
+        "low_mobility",
+        "ranged_cover"
+      ]
+    },
+    {
+      "id": "shield.off_hand.parrying_shield.dueling_parrying_shield.9d4cec94",
+      "item_key": "dueling_parrying_shield",
+      "display_name": "Parierschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "parrying_shield",
+      "subtype": "dueling_parrying_shield",
+      "description": "Schmaler Schild für Duelle, Ablenkungen und schnelle Gegenangriffe statt großflächiger Deckung.",
+      "base_defense_values": {
+        "block_value": 29,
+        "stability": 0.82,
+        "coverage": 0.38,
+        "mobility": 1.28,
+        "parry_window": 1.42,
+        "shield_bash_value": 15,
+        "stamina_cost_multiplier": 0.78
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": true,
+        "passive_coverage": true,
+        "ranged_cover": false,
+        "brace_capable": false,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.parrying_shield",
+        "subtype_proficiency_id": "proficiency.shield.parrying_shield.dueling_parrying_shield",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "parry_focused",
+        "counter_focused",
+        "high_mobility",
+        "one_hand"
+      ]
+    },
+    {
+      "id": "shield.off_hand.combat_shield.studded_combat_shield.1575c212",
+      "item_key": "studded_combat_shield",
+      "display_name": "Beschlagener Kampfschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "combat_shield",
+      "subtype": "studded_combat_shield",
+      "description": "Robuster Kampfschild, dessen Bauform kontrollierte Schildstöße und aggressive Nahkampfübergänge unterstützt.",
+      "base_defense_values": {
+        "block_value": 48,
+        "stability": 1.2,
+        "coverage": 0.62,
+        "mobility": 0.86,
+        "parry_window": 0.9,
+        "shield_bash_value": 38,
+        "stamina_cost_multiplier": 1.12
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": true,
+        "passive_coverage": true,
+        "ranged_cover": false,
+        "brace_capable": false,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.combat_shield",
+        "subtype_proficiency_id": "proficiency.shield.combat_shield.studded_combat_shield",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "bash_focused",
+        "reinforced",
+        "one_hand"
+      ]
+    },
+    {
+      "id": "shield.off_hand.ward_shield.runic_ward_shield.6b58a3b2",
+      "item_key": "runic_ward_shield",
+      "display_name": "Runenwehrschild",
+      "category": "shield",
+      "hand_usage": "off_hand",
+      "family": "ward_shield",
+      "subtype": "runic_ward_shield",
+      "description": "Ein schildförmiger Fokus mit vorbereiteten Strukturen zur magischen Abwehr; konkrete Zaubereffekte werden separat definiert.",
+      "base_defense_values": {
+        "block_value": 38,
+        "stability": 0.98,
+        "coverage": 0.6,
+        "mobility": 0.92,
+        "parry_window": 0.95,
+        "shield_bash_value": 20,
+        "stamina_cost_multiplier": 1.0
+      },
+      "defense_profile": {
+        "block": true,
+        "parry": false,
+        "passive_coverage": true,
+        "ranged_cover": false,
+        "brace_capable": false,
+        "deployable": false
+      },
+      "hand_configuration": {
+        "occupies_hand": "off_hand",
+        "requires_free_off_hand": true,
+        "compatible_with_one_handed_weapons": true,
+        "compatible_with_two_handed_weapons": false,
+        "compatible_with_dual_wield": false,
+        "compatibility_can_be_overridden_per_definition": true
+      },
+      "resource_profile": {
+        "block_cost": "impact_and_action_dependent_stamina",
+        "parry_cost": "timing_and_action_dependent_stamina",
+        "shield_bash_cost": "action_dependent_stamina",
+        "magical_defense_cost": "defined_by_linked_spell_or_ward_effect",
+        "combined_techniques_may_consume_stamina_and_mana": true
+      },
+      "durability": {
+        "enabled_by_default": true,
+        "can_be_disabled_per_definition": true,
+        "wear_sources": [
+          "blocked_impacts",
+          "shield_bashes",
+          "received_damage",
+          "environment_if_applicable"
+        ]
+      },
+      "proficiency": {
+        "family_proficiency_id": "proficiency.shield.ward_shield",
+        "subtype_proficiency_id": "proficiency.shield.ward_shield.runic_ward_shield",
+        "subtype_use_contributes_to_family": true
+      },
+      "quality_handling": {
+        "quality_system": "equipment_quality.7_tiers",
+        "quality_affects": [
+          "base_defense_values",
+          "eligible_bonuses",
+          "eligible_properties",
+          "socket_capacity_if_recipe_allows"
+        ]
+      },
+      "extension_points": {
+        "enchantments": [],
+        "socket_layout_ref": null,
+        "property_refs": [],
+        "upgrade_profile_ref": null,
+        "crafting_recipe_ref": null,
+        "ward_effect_refs": []
+      },
+      "tags": [
+        "magic_channel_capable",
+        "ward_focused",
+        "one_hand"
+      ]
+    }
+  ]
+}

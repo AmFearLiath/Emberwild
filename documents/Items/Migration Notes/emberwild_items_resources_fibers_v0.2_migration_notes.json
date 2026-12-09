@@ -1,0 +1,167 @@
+{
+    "migration": {
+        "catalog_id": "emberwild.items.resources.fibers",
+        "source_file": "emberwild_items_resources_fibers_v0.1.json",
+        "target_file": "emberwild_items_resources_fibers_v0.2.json",
+        "source_version": "0.1.0",
+        "target_version": "0.2.0",
+        "status": "draft",
+        "summary": "A5 wurde als Katalog gewonnener und aufbereiteter pflanzlicher Faserrohstoffe präzisiert. Ein bereits verarbeitetes Duplikat wurde entfernt und die Abgrenzungen zu A1, A4, B1 und B5 dokumentiert."
+    },
+    "counts": {
+        "source_items": 20,
+        "target_items": 19,
+        "added_items": 0,
+        "removed_items": 1,
+        "updated_items": 19
+    },
+    "removed_items": [
+        {
+            "id": "res.fiber.wood_pulp",
+            "name": "Holzfasermasse",
+            "destination": "B1 – Holzverarbeitung",
+            "reason": "Der Eintrag beschreibt bereits aufgeschlossene, feuchte Holzfasermasse und ist damit ein verarbeitetes Zwischenprodukt. B1 enthält bereits mat.wood.wood_pulp; A5 soll unverarbeitete bzw. lediglich gewonnene Faserrohstoffe enthalten."
+        }
+    ],
+    "updated_items": [
+        {
+            "id": "res.fiber.flax",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.hemp",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.cotton",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.jute",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.nettle",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.bast",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.tree_bark",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.reed",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.cattail",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.flax_straw",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.root_fiber",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.moss_fiber",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.deep_root_fiber",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.shade_fiber",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.glow_fiber",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.crystal_fiber",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.ancient_bast",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.lifethread",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        },
+        {
+            "id": "res.fiber.first_fiber",
+            "changes": [
+                "Beschreibung, Quellen, Verwendungszwecke und/oder Abgrenzung präzisiert."
+            ]
+        }
+    ],
+    "category_boundaries": [
+        "A4 führt lebende Pflanzen und botanische Ressourcen. A5 führt daraus gewonnene und aufbereitete Rohfasern bzw. faserige Pflanzenmaterialien.",
+        "Flachs, Hanf, Baumwolle und Jute in A5 bezeichnen die gewonnenen Rohfasern, nicht die lebenden Pflanzen. Die botanischen Arten können in A4 geführt werden, sofern sie dort als Pflanzenressourcen benötigt werden.",
+        "Bast bezeichnet das faserige Gewebe zwischen äußerer Rinde und Holz. Rindenfasern sind aus äußeren Rindenschichten gewonnene, meist gröbere Fasern. Baumrinde und Gerbrinde bleiben eigenständige Rohstoffe in A1.",
+        "Wurzelfasern in A1 bezeichnen das natürliche Nebenprodukt bzw. unbearbeitete Wurzelmaterial. A5 beschreibt sortierte und gereinigte Faserbündel. Beide Einträge dürfen nicht als identische Inventarware parallel erzeugt werden; falls die Spielmechanik keine getrennten Verarbeitungsstufen benötigt, sollte langfristig nur eine Item-ID verbleiben.",
+        "Holzfasermasse gehört nach B1, sobald das Material durch Aufschluss zu einer formbaren Papier- oder Faserpulpe verarbeitet wurde.",
+        "Garn, Stoff, Seile, Netze und Papier gehören nach B5. A5 liefert die Rohfaser bzw. das Ausgangsmaterial.",
+        "Moosfasern sind aufbereitete Faseranteile. Gewöhnliches Moos und Leuchtmoos bleiben natürliche Ressourcen in A1; Torfmoos als lebende Pflanze gehört nach A4.",
+        "Kristallfasern bleiben organisch-botanische Fasern mit mineralischen Einlagerungen und sind nicht mit mineralischen Kristallrohstoffen aus A2 gleichzusetzen.",
+        "Lebensfaser und Urfaser sind natürliche Sonderrohstoffe. Ihre magische Weiterverarbeitung gehört nach B6; es werden keine automatischen Kampfboni festgelegt."
+    ],
+    "open_follow_up_work": [
+        "A1 prüfen: res.wood.root_fiber und res.fiber.root_fiber auf die gewünschte Inventar- und Produktionsstufe abstimmen. Die aktuelle Trennung ist nur sinnvoll, wenn Rohmaterial und aufbereitete Faser tatsächlich unterschiedliche Items/Rezepte sind.",
+        "A4 prüfen: Flachs, Hanf, Baumwolle, Jute, Brennnessel, Schilf und Rohrkolben bei Bedarf als botanische Pflanzenressourcen ergänzen; A5 bleibt die Kategorie der gewonnenen Faserstoffe.",
+        "B1 prüfen: mat.wood.wood_pulp als alleinigen Eintrag für aufgeschlossene Holzfasermasse beibehalten.",
+        "B5 prüfen: Rohfaser → Garn → Stoff/Seil/Netz als klare Produktionsketten dokumentieren. A5-Items dürfen nicht direkt als fertige Textilien behandelt werden.",
+        "B6 prüfen: Lebensfaser und Urfaser nur dort als veredelte Materialien führen, wenn eine konkrete Verarbeitungsstufe definiert ist."
+    ],
+    "validation": {
+        "json_parse": "passed",
+        "unique_item_ids": "passed",
+        "required_item_fields": "passed",
+        "base_value_and_weight": "null_preserved",
+        "schema": "Originalschema beibehalten; keine Feldnamen oder Katalogstrukturen geändert."
+    }
+}

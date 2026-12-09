@@ -1,0 +1,16 @@
+{
+  "catalog_id": "B5",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-015"
+  ],
+  "changes": [
+    {
+      "type": "rename",
+      "id": "mat.net.fishing",
+      "new_name": "Fischernetzgeflecht",
+      "reason": "Abgrenzung zum vollständigen Fischereigerät in E6."
+    }
+  ]
+}

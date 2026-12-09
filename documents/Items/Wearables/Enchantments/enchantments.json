@@ -1,0 +1,944 @@
+{
+  "catalog_id": "catalog.enchantments",
+  "version": "1.0.0",
+  "count": 18,
+  "enchantments": [
+    {
+      "id": "enchantment.weapon/ember_edge.e726b05c",
+      "enchantment_key": "ember_edge",
+      "display_name": "Glutklinge",
+      "enchantment_family": "weapon",
+      "rarity_band": "uncommon",
+      "description": "Eine Waffenverzauberung, die Treffer mit einer möglichen Brandwirkung versieht.",
+      "property_refs": [
+        "property.effect/on_hit_burn.e7c13fb6"
+      ],
+      "effect_parameters": {
+        "trigger_chance": 12,
+        "duration_seconds": 4,
+        "intensity": 1
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "fire"
+      ]
+    },
+    {
+      "id": "enchantment.weapon/frostbite_edge.20f3ac16",
+      "enchantment_key": "frostbite_edge",
+      "display_name": "Frostbiss",
+      "enchantment_family": "weapon",
+      "rarity_band": "uncommon",
+      "description": "Eine Waffenverzauberung mit möglicher Kältewirkung bei Treffern.",
+      "property_refs": [
+        "property.effect/on_hit_chill.18b9c86c"
+      ],
+      "effect_parameters": {
+        "trigger_chance": 12,
+        "duration_seconds": 3,
+        "intensity": 1
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "ice"
+      ]
+    },
+    {
+      "id": "enchantment.weapon/storm_edge.b99580f3",
+      "enchantment_key": "storm_edge",
+      "display_name": "Sturmschlag",
+      "enchantment_family": "weapon",
+      "rarity_band": "rare",
+      "description": "Eine Waffenverzauberung mit möglicher Schockwirkung bei Treffern.",
+      "property_refs": [
+        "property.effect/on_hit_shock.2d9aba71"
+      ],
+      "effect_parameters": {
+        "trigger_chance": 10,
+        "duration_seconds": 2,
+        "intensity": 1
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "lightning"
+      ]
+    },
+    {
+      "id": "enchantment.weapon/keen_edge.9bc0dae3",
+      "enchantment_key": "keen_edge",
+      "display_name": "Geschärfte Schneide",
+      "enchantment_family": "weapon",
+      "rarity_band": "common",
+      "description": "Verbessert den körperlichen Schadensbeitrag und die Präzision einer geeigneten Waffe.",
+      "property_refs": [
+        "property.combat/physical_damage.bf0962c8",
+        "property.combat/precision.ab6d2dbb"
+      ],
+      "effect_parameters": {
+        "physical_damage": 3,
+        "precision": 1
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "physical"
+      ]
+    },
+    {
+      "id": "enchantment.weapon/impact_force.2a1c9d10",
+      "enchantment_key": "impact_force",
+      "display_name": "Wucht der Gewalt",
+      "enchantment_family": "weapon",
+      "rarity_band": "uncommon",
+      "description": "Verstärkt die Wucht geeigneter Treffer.",
+      "property_refs": [
+        "property.combat/impact.cde5f628"
+      ],
+      "effect_parameters": {
+        "impact": 4
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "physical"
+      ]
+    },
+    {
+      "id": "enchantment.weapon/soul_harvest.c2d1d6b2",
+      "enchantment_key": "soul_harvest",
+      "display_name": "Seelenernte",
+      "enchantment_family": "weapon",
+      "rarity_band": "epic",
+      "description": "Stellt bei einer gültigen Niederstreckung einen kleinen Manabetrag wieder her.",
+      "property_refs": [
+        "property.effect/on_kill_mana.9ab3690d"
+      ],
+      "effect_parameters": {
+        "mana_restore": 4
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "soul",
+        "magic"
+      ]
+    },
+    {
+      "id": "enchantment.armor/warding_shell.63eb5c6a",
+      "enchantment_key": "warding_shell",
+      "display_name": "Schutzpanzer",
+      "enchantment_family": "armor",
+      "rarity_band": "uncommon",
+      "description": "Erhöht physischen und arkanen Widerstand.",
+      "property_refs": [
+        "property.resistance/physical.b27ffdd5",
+        "property.resistance/arcane.2701d416"
+      ],
+      "effect_parameters": {
+        "physical": 3,
+        "arcane": 2
+      },
+      "compatibility": {
+        "item_groups": [
+          "armor",
+          "shield"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "defense"
+      ]
+    },
+    {
+      "id": "enchantment.armor/ember_ward.d691c1ed",
+      "enchantment_key": "ember_ward",
+      "display_name": "Glutabwehr",
+      "enchantment_family": "armor",
+      "rarity_band": "uncommon",
+      "description": "Erhöht den Widerstand gegen Feuereinwirkung.",
+      "property_refs": [
+        "property.resistance/fire.fddc8664"
+      ],
+      "effect_parameters": {
+        "fire": 5
+      },
+      "compatibility": {
+        "item_groups": [
+          "armor",
+          "shield",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "fire"
+      ]
+    },
+    {
+      "id": "enchantment.armor/frost_ward.6cafae66",
+      "enchantment_key": "frost_ward",
+      "display_name": "Frostabwehr",
+      "enchantment_family": "armor",
+      "rarity_band": "uncommon",
+      "description": "Erhöht den Widerstand gegen Kälteeinwirkung.",
+      "property_refs": [
+        "property.resistance/ice.efabad18"
+      ],
+      "effect_parameters": {
+        "ice": 5
+      },
+      "compatibility": {
+        "item_groups": [
+          "armor",
+          "shield",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "ice"
+      ]
+    },
+    {
+      "id": "enchantment.armor/storm_ward.9c751c79",
+      "enchantment_key": "storm_ward",
+      "display_name": "Sturmabwehr",
+      "enchantment_family": "armor",
+      "rarity_band": "uncommon",
+      "description": "Erhöht den Widerstand gegen Blitzeinwirkung.",
+      "property_refs": [
+        "property.resistance/lightning.578cd5df"
+      ],
+      "effect_parameters": {
+        "lightning": 5
+      },
+      "compatibility": {
+        "item_groups": [
+          "armor",
+          "shield",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "lightning"
+      ]
+    },
+    {
+      "id": "enchantment.armor/thorned_guard.b38b78f9",
+      "enchantment_key": "thorned_guard",
+      "display_name": "Dornenwacht",
+      "enchantment_family": "armor",
+      "rarity_band": "rare",
+      "description": "Ermöglicht eine definierte Rückwirkung nach erlittenem Treffer.",
+      "property_refs": [
+        "property.effect/on_damage_taken_thorns.a39fc092"
+      ],
+      "effect_parameters": {
+        "retaliation_value": 2,
+        "trigger_chance": 100
+      },
+      "compatibility": {
+        "item_groups": [
+          "armor",
+          "shield"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "physical"
+      ]
+    },
+    {
+      "id": "enchantment.jewelry/mana_flow.168abc85",
+      "enchantment_key": "mana_flow",
+      "display_name": "Fluss des Manas",
+      "enchantment_family": "jewelry",
+      "rarity_band": "uncommon",
+      "description": "Erhöht die Manaregeneration.",
+      "property_refs": [
+        "property.resource/mana_regeneration.f896a9e6"
+      ],
+      "effect_parameters": {
+        "mana_regeneration": 0.6
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "magic"
+      ]
+    },
+    {
+      "id": "enchantment.jewelry/vital_pulse.113dab58",
+      "enchantment_key": "vital_pulse",
+      "display_name": "Puls des Lebens",
+      "enchantment_family": "jewelry",
+      "rarity_band": "uncommon",
+      "description": "Erhöht die Lebensregeneration.",
+      "property_refs": [
+        "property.resource/health_regeneration.d3b4a677"
+      ],
+      "effect_parameters": {
+        "health_regeneration": 0.5
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "life"
+      ]
+    },
+    {
+      "id": "enchantment.jewelry/arcane_insight.bc07799d",
+      "enchantment_key": "arcane_insight",
+      "display_name": "Arkanes Verständnis",
+      "enchantment_family": "jewelry",
+      "rarity_band": "rare",
+      "description": "Unterstützt Intelligenz und arkane Zauberführung.",
+      "property_refs": [
+        "property.attribute/intelligence.80701807",
+        "property.magic/arcane_efficiency.be6d33e7"
+      ],
+      "effect_parameters": {
+        "intelligence": 2,
+        "arcane_efficiency": 2
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry",
+          "weapon"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "arcane"
+      ]
+    },
+    {
+      "id": "enchantment.jewelry/soul_ward.5dc9dd01",
+      "enchantment_key": "soul_ward",
+      "display_name": "Seelenwacht",
+      "enchantment_family": "jewelry",
+      "rarity_band": "epic",
+      "description": "Schützt gegen seelen- und todesbezogene Einwirkungen.",
+      "property_refs": [
+        "property.resistance/soul.b8d1edd2",
+        "property.resistance/death.715aca9f"
+      ],
+      "effect_parameters": {
+        "soul": 5,
+        "death": 3
+      },
+      "compatibility": {
+        "item_groups": [
+          "jewelry",
+          "armor"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "soul",
+        "death"
+      ]
+    },
+    {
+      "id": "enchantment.shield/steadfast_guard.a1915c75",
+      "enchantment_key": "steadfast_guard",
+      "display_name": "Unerschütterliche Wacht",
+      "enchantment_family": "shield",
+      "rarity_band": "rare",
+      "description": "Stärkt Blocks und erzeugt nach einem gültigen Block kurzzeitigen Schutz.",
+      "property_refs": [
+        "property.combat/block_stability.3680d38d",
+        "property.effect/on_block_ward.6cea9705"
+      ],
+      "effect_parameters": {
+        "block_stability": 4,
+        "ward_value": 3,
+        "duration_seconds": 3
+      },
+      "compatibility": {
+        "item_groups": [
+          "shield"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "defense"
+      ]
+    },
+    {
+      "id": "enchantment.focus/spellweaver.4ea4f849",
+      "enchantment_key": "spellweaver",
+      "display_name": "Zauberweber",
+      "enchantment_family": "focus",
+      "rarity_band": "rare",
+      "description": "Unterstützt Kanalisierung und Manaregeneration geeigneter magischer Foki.",
+      "property_refs": [
+        "property.magic/channeling_efficiency.390227dc",
+        "property.resource/mana_regeneration.f896a9e6"
+      ],
+      "effect_parameters": {
+        "channeling_efficiency": 3,
+        "mana_regeneration": 0.3
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "magic",
+        "weave"
+      ]
+    },
+    {
+      "id": "enchantment.hybrid/confluence.bdf9fa30",
+      "enchantment_key": "confluence",
+      "display_name": "Konvergenz",
+      "enchantment_family": "hybrid",
+      "rarity_band": "epic",
+      "description": "Unterstützt die Verbindung körperlicher und magischer Aktionen.",
+      "property_refs": [
+        "property.magic/hybrid_efficiency.f0f28acc",
+        "property.attribute/willpower.3bed0a0c"
+      ],
+      "effect_parameters": {
+        "hybrid_efficiency": 3,
+        "willpower": 2
+      },
+      "compatibility": {
+        "item_groups": [
+          "weapon",
+          "jewelry"
+        ],
+        "item_type_refs": [],
+        "material_refs": [],
+        "existing_property_requirements": [],
+        "excluded_item_refs": []
+      },
+      "slot_cost": 1,
+      "enchantment_slot_requirement": "host_item_enchantment_slots",
+      "application": {
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_application",
+        "player_self_service": false
+      },
+      "removal": {
+        "possible": true,
+        "requires_qualified_npc": true,
+        "service_type_ref": "npc_service.enchantment_removal",
+        "may_require_materials": true,
+        "may_damage_enchantment_or_item": "service_rule_defined"
+      },
+      "replacement": {
+        "allowed": true,
+        "requires_removal_or_specialist_modification": true,
+        "service_type_ref": "npc_service.enchantment_modification"
+      },
+      "stacking": {
+        "duplicate_enchantment": "host_item_and_enchantment_rules",
+        "same_kind_property_bonuses": "fully_additive",
+        "automatic_diminishing_returns": false
+      },
+      "domain_tags": [
+        "hybrid"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "document": {
+    "id": "emberwild.migration.mat001006.a3",
+    "version": "1.0.0",
+    "status": "draft"
+  },
+  "migration": {
+    "file": "emberwild_items_resources_ores_v0.3.json",
+    "from": "0.2.0",
+    "to": "0.3.0",
+    "changes": [
+      {
+        "type": "rename",
+        "id": "res.ore.primordial_metal",
+        "old_name": "Urmetall",
+        "new_name": "Urmetallerz",
+        "reason": "Die A3-Definition beschreibt den natürlichen Erz-/Rohstoffzustand; Urmetall als gewonnenes Metall ist B3."
+      }
+    ]
+  }
+}

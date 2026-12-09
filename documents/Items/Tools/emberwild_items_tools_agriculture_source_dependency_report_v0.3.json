@@ -1,0 +1,205 @@
+{
+  "report_id": "E5-SOURCE-DEPENDENCIES-003",
+  "catalog_id": "E5",
+  "catalog_version": "0.3",
+  "status": "draft",
+  "scope": "Quellmaterialien und Komponenten für alle landwirtschaftlichen und erntebezogenen Werkzeuge in E5.",
+  "canonical_sources": {
+    "Bewässerungshacke": "tool.agriculture.irrigation_hoe",
+    "Eisenbarren": "mat.metal.iron_ingot",
+    "Eisenhacke": "tool.agriculture.iron_hoe",
+    "Flechtkorb": "goods.general.wicker_basket",
+    "Gartenkelle": "tool.agriculture.garden_trowel",
+    "Gartenschere": "tool.agriculture.pruning_shears",
+    "Gießkanne": "tool.agriculture.watering_can",
+    "Holzbalken": "mat.wood.beams",
+    "Holzbretter": "mat.wood.planks",
+    "Holzeimer": "goods.general.wooden_bucket",
+    "Holzleisten": "mat.wood.wooden_slats",
+    "Metallblech": "mat.metal.metal_sheet",
+    "Metallfeder": "mat.metal.metal_spring",
+    "Metallstange": "mat.metal.metal_rod",
+    "Rechen": "tool.agriculture.rake",
+    "Resonanzkristall": "mat.enchanted.resonance_crystal",
+    "Resonanzmetall": "mat.enchanted.resonance_metal",
+    "Saatgutlöffel": "tool.agriculture.seed_scoop",
+    "Sichel": "tool.agriculture.sickle",
+    "Spaten": "tool.agriculture.spade",
+    "Stahlbarren": "mat.metal.steel_ingot",
+    "Tiefenwurzelholz": "res.wood.deep_root"
+  },
+  "unresolved_dependencies": [
+    {
+      "name": "Dunkelstahl",
+      "affected_items": [
+        "tool.agriculture.root_network_pruner",
+        "tool.agriculture.underground_cultivation_hoe"
+      ],
+      "reason": "Die Quellenangabe benennt weder eine konkrete Materialstufe noch eine eindeutige Materialvariante."
+    },
+    {
+      "name": "Eisenbeschläge",
+      "affected_items": [
+        "tool.agriculture.hand_plow",
+        "tool.agriculture.plow"
+      ],
+      "reason": "Die Materialvariante und die konkrete Beschlagform sind nicht als kanonisches Item definiert."
+    },
+    {
+      "name": "Eisenblech",
+      "affected_items": [
+        "tool.agriculture.garden_trowel",
+        "tool.agriculture.spade",
+        "tool.agriculture.transplanting_spade"
+      ],
+      "reason": "Metallblech ist als Grundform vorhanden, die Eisen-Materialvariante ist in den Katalogdaten jedoch nicht explizit angegeben."
+    },
+    {
+      "name": "Eisenklinge",
+      "affected_items": [
+        "tool.agriculture.plow"
+      ],
+      "reason": "Eine eigenständige Eisenklinge ist nicht als kanonisches Item definiert; eine Materialvariante eines allgemeinen Klingenbauteils ist ebenfalls nicht festgelegt."
+    },
+    {
+      "name": "Eisenstangen",
+      "affected_items": [
+        "tool.agriculture.compost_fork",
+        "tool.agriculture.manure_fork"
+      ],
+      "reason": "Eine eigenständige Eisenstange ist nicht als kanonisches Item definiert; Metallstange ist materialneutral geführt."
+    },
+    {
+      "name": "Feines Metallgitter",
+      "affected_items": [
+        "tool.agriculture.seed_sorting_sieve"
+      ],
+      "reason": "Ein feines Metallgitter als eigenständiges Bauteil ist nicht kanonisch definiert."
+    },
+    {
+      "name": "Holz",
+      "affected_items": [
+        "tool.agriculture.seed_scoop"
+      ],
+      "reason": "Die Quellenangabe ist zu allgemein, um eine konkrete kanonische Holz- oder Halbzeug-ID zuzuordnen."
+    },
+    {
+      "name": "Holzgriff",
+      "affected_items": [
+        "tool.agriculture.garden_trowel",
+        "tool.agriculture.grafting_knife",
+        "tool.agriculture.pruning_shears",
+        "tool.agriculture.resonance_plant_cutter",
+        "tool.agriculture.sickle",
+        "tool.agriculture.transplanting_spade"
+      ],
+      "reason": "Ein Holzgriff als eigenständiges Bauteil ist nicht kanonisch definiert."
+    },
+    {
+      "name": "Holzgriffe",
+      "affected_items": [
+        "tool.agriculture.hedge_shears"
+      ],
+      "reason": "Keine eindeutige kanonische Item-ID anhand des exakten Namens auflösbar."
+    },
+    {
+      "name": "Holzrahmen",
+      "affected_items": [
+        "tool.agriculture.seed_sorting_sieve",
+        "tool.agriculture.soil_sieve"
+      ],
+      "reason": "Ein Holzrahmen als eigenständiges Bauteil ist nicht kanonisch definiert."
+    },
+    {
+      "name": "Holzstiel",
+      "affected_items": [
+        "tool.agriculture.compost_fork",
+        "tool.agriculture.fruit_picker",
+        "tool.agriculture.iron_rake",
+        "tool.agriculture.irrigation_hoe",
+        "tool.agriculture.manure_fork",
+        "tool.agriculture.rake",
+        "tool.agriculture.root_harvesting_fork",
+        "tool.agriculture.scythe",
+        "tool.agriculture.spade"
+      ],
+      "reason": "Ein Holzstiel als eigenständiges Bauteil ist nicht kanonisch definiert."
+    },
+    {
+      "name": "Metallgitter",
+      "affected_items": [
+        "tool.agriculture.soil_sieve"
+      ],
+      "reason": "Ein Metallgitter als eigenständiges Bauteil ist nicht kanonisch definiert."
+    },
+    {
+      "name": "Metallgriff",
+      "affected_items": [
+        "tool.agriculture.watering_can"
+      ],
+      "reason": "Ein Metallgriff als eigenständiges Bauteil ist nicht kanonisch definiert."
+    },
+    {
+      "name": "Metallrahmen",
+      "affected_items": [
+        "tool.agriculture.fruit_picker"
+      ],
+      "reason": "Ein Metallrahmen als eigenständiges Bauteil ist nicht kanonisch definiert."
+    },
+    {
+      "name": "Stahlklinge",
+      "affected_items": [
+        "tool.agriculture.grafting_knife",
+        "tool.agriculture.mushroom_harvesting_knife",
+        "tool.agriculture.scythe"
+      ],
+      "reason": "Eine eigenständige Stahlklinge ist nicht als kanonisches Item definiert."
+    },
+    {
+      "name": "Stahlklingen",
+      "affected_items": [
+        "tool.agriculture.hedge_shears",
+        "tool.agriculture.pruning_shears"
+      ],
+      "reason": "Stahlklingen als Bauteile sind nicht als kanonische Items definiert."
+    },
+    {
+      "name": "Stahlzinken",
+      "affected_items": [
+        "tool.agriculture.root_harvesting_fork"
+      ],
+      "reason": "Stahlzinken als eigenständige Bauteile sind nicht kanonisch definiert."
+    },
+    {
+      "name": "Steinklinge",
+      "affected_items": [
+        "tool.agriculture.wooden_hoe"
+      ],
+      "reason": "Keine kanonische Item-Definition für eine eigenständige Steinklinge gefunden."
+    },
+    {
+      "name": "Stoffnetz",
+      "affected_items": [
+        "tool.agriculture.fruit_picker"
+      ],
+      "reason": "Ein Stoffnetz als eigenständiges Bauteil ist nicht eindeutig einem kanonischen Netz- oder Textilitem zuzuordnen."
+    },
+    {
+      "name": "Zahnräder",
+      "affected_items": [
+        "tool.agriculture.seed_drill"
+      ],
+      "reason": "Mechanische Zahnradkomponenten sind nicht als kanonische Items definiert."
+    }
+  ],
+  "design_decisions": [
+    "Erntekorb wird als Alias auf goods.general.wicker_basket geführt; E8-Flechtkorb ist die kanonische Identität.",
+    "Wassereimer wird als Alias auf goods.general.wooden_bucket geführt; E8-Holzeimer ist die kanonische Identität.",
+    "Die Sichel bleibt in E5 kanonisch; die historische E1-Sichel-ID bleibt als Alias auf tool.agriculture.sickle auflösbar.",
+    "Die allgemeine Schaufel bleibt in E1 kanonisch; die historische E5-Schaufel-ID bleibt als Alias auf tool.gathering.shovel auflösbar.",
+    "Wurzelgabel und Pilzernte-Messer sind für kultivierte Nutzpflanzen und Pilzkulturen bestimmt; E1-Werkzeuge bleiben für Wildsammlung zuständig.",
+    "Pflanzspaten dient dem Umsetzen von Pflanzen mit Wurzelballen; Gartenkelle dient kleineren Pflanz- und Beetarbeiten.",
+    "Kompostgabel dient dem Wenden von Kompost; Mistgabel dient Stallpflege und dem Ausbringen von Mist."
+  ],
+  "balance_policy": "Keine Basiswerte, Gewichte, Haltbarkeit, Verbrauchsmengen, Produktionszeiten oder Herstellkosten festgelegt."
+}

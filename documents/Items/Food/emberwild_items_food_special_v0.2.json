@@ -1,0 +1,469 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.1",
+  "category_id": "C6",
+  "category": "food",
+  "subcategory": "special_food",
+  "version": "0.1",
+  "status": "draft",
+  "items": [
+    {
+      "id": "food.special.luminous_berries",
+      "name": "Leuchtbeeren",
+      "category": "food",
+      "subcategory": "rare_fruit",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Seltene, schwach leuchtende Früchte aus den tieferen Regionen der Unterwelt. Ihr süßliches Fruchtfleisch enthält ungewöhnlich viele natürliche Mineralstoffe.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Leuchtbeerenstrauch"
+      ],
+      "uses": [
+        "Spezialgerichte",
+        "Getränke",
+        "Handel"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die zugehörige Pflanzenart muss im Pflanzenkatalog ergänzt werden."
+      ]
+    },
+    {
+      "id": "food.special.ether_berries",
+      "name": "Ätherbeeren",
+      "category": "food",
+      "subcategory": "magical_fruit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Seltene Früchte, die an Orten mit hoher ätherischer Konzentration wachsen. Ihr Inneres scheint im Licht leicht zu schimmern.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Ätherbeerenstrauch",
+        "Magische Wachstumszonen"
+      ],
+      "uses": [
+        "Magische Speisen",
+        "Forschung",
+        "Alchemie"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Pflanze und ihre Verbindung zur Ätherblüte müssen noch definiert werden."
+      ]
+    },
+    {
+      "id": "food.special.heart_fruit",
+      "name": "Herzfrucht",
+      "category": "food",
+      "subcategory": "magical_fruit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Außergewöhnliche Frucht aus seltenen Wachstumszonen des Geflechts. Sie trägt eine intensive natürliche Resonanz und ist äußerst selten.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Besondere Geflechtwuchsorte"
+      ],
+      "uses": [
+        "Besondere Speisen",
+        "Forschung",
+        "Rituale"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die genaue Herkunft und die Verbindung zu Vaelith sind noch festzulegen."
+      ]
+    },
+    {
+      "id": "food.special.first_fruit",
+      "name": "Erstfrucht",
+      "category": "food",
+      "subcategory": "unique_fruit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Einzigartige Frucht aus einem uralten, ursprünglichen Wachstumsprozess. Sie gilt als außergewöhnliches Zeugnis der ursprünglichen Lebenskraft.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Uralte Geflechtstätten",
+        "Einzigartige Welt-Ereignisse"
+      ],
+      "uses": [
+        "Einzigartige Quests",
+        "Forschung",
+        "Besondere Rituale"
+      ],
+      "tradable": false,
+      "notes": [
+        "Einzigartiger Gegenstand. Keine gewöhnliche Produktion oder reproduzierbare Ernte."
+      ]
+    },
+    {
+      "id": "food.special.lifebloom_honey",
+      "name": "Lebensblütenhonig",
+      "category": "food",
+      "subcategory": "magical_sweetener",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Seltener Honig aus Nektar besonderer Lebensblüten. Er besitzt ein ungewöhnlich intensives Aroma und eine leichte natürliche Resonanz.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Lebensblüte",
+        "Besondere Bienenarten"
+      ],
+      "uses": [
+        "Spezialgerichte",
+        "Besondere Getränke",
+        "Alchemie"
+      ],
+      "tradable": true,
+      "notes": [
+        "Besondere Bienenarten und deren Verbindung zum Geflecht müssen noch definiert werden."
+      ]
+    },
+    {
+      "id": "food.special.glow_honey",
+      "name": "Leuchthonig",
+      "category": "food",
+      "subcategory": "rare_sweetener",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Honig aus unterirdischen Blütenpflanzen. Er besitzt eine schwache Leuchtwirkung und wird wegen seines besonderen Geschmacks geschätzt.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Unterweltblüten",
+        "Unterweltbienen"
+      ],
+      "uses": [
+        "Spezialgerichte",
+        "Getränke",
+        "Handel"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Unterweltbienen und ihre Nahrungspflanzen müssen noch definiert werden."
+      ]
+    },
+    {
+      "id": "food.special.ancient_mushroom",
+      "name": "Uralter Pilz",
+      "category": "food",
+      "subcategory": "rare_ingredient",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Äußerst seltener Pilz aus uralten unterirdischen Ökosystemen. Seine ungewöhnliche Struktur weist eine starke natürliche Resonanz auf.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Uralte Pilzwälder"
+      ],
+      "uses": [
+        "Spezialgerichte",
+        "Forschung",
+        "Alchemie"
+      ],
+      "tradable": true,
+      "notes": [
+        "Essbarkeit und mögliche Nebenwirkungen müssen vor der Einführung festgelegt werden."
+      ]
+    },
+    {
+      "id": "food.special.heart_mushroom",
+      "name": "Herzpilz",
+      "category": "food",
+      "subcategory": "magical_ingredient",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Seltene Pilzart, die in der Nähe besonders starker Geflechtstrukturen wächst. Ihr Fruchtkörper reagiert empfindlich auf Veränderungen der Umgebung.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Geflechtnahe Pilzbiome"
+      ],
+      "uses": [
+        "Spezialgerichte",
+        "Forschung",
+        "Alchemie"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die ökologische Verbindung zum Geflecht muss noch ausgearbeitet werden."
+      ]
+    },
+    {
+      "id": "food.special.ether_mushroom",
+      "name": "Ätherpilz",
+      "category": "food",
+      "subcategory": "magical_ingredient",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Seltene Pilzart, die in Regionen mit ungewöhnlich hoher ätherischer Aktivität gedeiht.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Ätherisch aktive Höhlen"
+      ],
+      "uses": [
+        "Spezialgerichte",
+        "Alchemie",
+        "Forschung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Keine automatische magische Wirkung durch bloßen Verzehr."
+      ]
+    },
+    {
+      "id": "food.special.lifebloom_salad",
+      "name": "Lebensblütensalat",
+      "category": "food",
+      "subcategory": "magical_meal",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Außergewöhnliche Speise aus ausgewählten essbaren Pflanzenbestandteilen und seltenen Lebensblüten. Sie wird nur zu besonderen Anlässen zubereitet.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Lebensblüte",
+        "Essbare Wildpflanzen",
+        "Früchte"
+      ],
+      "uses": [
+        "Festmahle",
+        "Besondere Anlässe",
+        "Rituale"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die Lebensblüte muss als essbarer Bestandteil bestätigt werden."
+      ]
+    },
+    {
+      "id": "food.special.ether_stew",
+      "name": "Äthereintopf",
+      "category": "food",
+      "subcategory": "magical_meal",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Seltene Speise aus ausgewählten Unterweltzutaten, deren natürliche Resonanz während der Zubereitung erhalten bleibt.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Ätherpilz",
+        "Tiefenspeisepilz",
+        "Besondere Kräuter"
+      ],
+      "uses": [
+        "Festmahle",
+        "Forschung",
+        "Besondere Anlässe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die konkrete Wirkung und die verwendeten Kräuter sind noch zu definieren."
+      ]
+    },
+    {
+      "id": "food.special.heart_broth",
+      "name": "Herzbrühe",
+      "category": "food",
+      "subcategory": "magical_meal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Besondere Brühe aus seltenen, resonanztragenden Zutaten. Ihre Herstellung erfordert umfangreiches Wissen über natürliche und magische Prozesse.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Herzpilz",
+        "Herzfrucht",
+        "Reines Quellwasser"
+      ],
+      "uses": [
+        "Forschung",
+        "Rituale",
+        "Besondere Anlässe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Rezept und Wirkung sind noch nicht festgelegt."
+      ]
+    },
+    {
+      "id": "food.special.first_feast",
+      "name": "Mahl der Ursprünge",
+      "category": "food",
+      "subcategory": "unique_meal",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Einzigartiges Festmahl, das aus ursprünglichen Zutaten beider Welten hergestellt wird. Es gilt als Symbol für die Verbindung der gespaltenen Welten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Erstfrucht",
+        "Uralter Pilz",
+        "Lebensblütenhonig",
+        "Einzigartige Zutaten"
+      ],
+      "uses": [
+        "Einzigartige Quests",
+        "Welt-Ereignisse",
+        "Besondere Rituale"
+      ],
+      "tradable": false,
+      "notes": [
+        "Einzigartiges Quest- oder Welt-Ereignis-Item. Nicht als reguläres Rezept verfügbar."
+      ]
+    },
+    {
+      "id": "food.special.vaelith_essence",
+      "name": "Essenz der Lebenskraft",
+      "category": "food",
+      "subcategory": "unique_magical_ingredient",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Einzigartige Erscheinungsform ursprünglicher Lebenskraft mit direktem Bezug zu Vaelith. Sie ist weder gewöhnliches Lebensmittel noch mit dem natürlichen Lebensfluid oder der Uressenz aus A8 gleichzusetzen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Ursprüngliche Geflechtstätten",
+        "Einzigartige Welt-Ereignisse"
+      ],
+      "uses": [
+        "Hauptquests",
+        "Weltentwicklung",
+        "Besondere Rituale"
+      ],
+      "tradable": false,
+      "notes": [
+        "Einzigartige, nicht handelbare Lore-Ressource für Hauptquests, Weltentwicklung und besondere Rituale. Die Beziehung zu Lebensfluid und Uressenz ist keine automatische Stoffgleichheit und muss über die Welt-Lore definiert werden."
+      ]
+    },
+    {
+      "id": "food.special.underworld_feast",
+      "name": "Unterweltfestmahl",
+      "category": "food",
+      "subcategory": "special_meal",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Aufwendige Zusammenstellung regionaler Unterweltspezialitäten, die in den Siedlungen der Tiefe zu besonderen Anlässen serviert wird.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Leuchtbeeren",
+        "Tiefenpilze",
+        "Unterweltfleisch",
+        "Unterweltkräuter"
+      ],
+      "uses": [
+        "Festmahle",
+        "Gaststättenbetrieb",
+        "Unterweltkultur"
+      ],
+      "tradable": true,
+      "notes": [
+        "Konkrete Unterweltzutaten und deren Essbarkeit müssen noch definiert werden."
+      ]
+    },
+    {
+      "id": "food.special.royal_feast",
+      "name": "Königliches Festmahl",
+      "category": "food",
+      "subcategory": "special_meal",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Aufwendig zubereitetes Festmahl aus besonders hochwertigen Zutaten. Es wird zu diplomatischen Empfängen und großen Feierlichkeiten serviert.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Wildbraten",
+        "Hartkäse",
+        "Lebensblütenhonig",
+        "Besondere Früchte"
+      ],
+      "uses": [
+        "Diplomatie",
+        "Festmahle",
+        "Siedlungsveranstaltungen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann später besondere soziale oder diplomatische Spielmechaniken unterstützen."
+      ]
+    }
+  ]
+}

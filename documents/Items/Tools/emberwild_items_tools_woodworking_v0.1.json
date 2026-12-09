@@ -1,0 +1,780 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "E2",
+    "category": "tools",
+    "subcategory": "woodworking",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "tool.woodworking.hand_saw",
+            "name": "Handsäge",
+            "category": "tools",
+            "subcategory": "sawing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Eine einfache Handsäge zur Bearbeitung und zum Zuschneiden von Holz.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Holzzuschnitt",
+                "Herstellung von Brettern",
+                "Holzbearbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Grundwerkzeug für die Holzverarbeitung."
+            ]
+        },
+        {
+            "id": "tool.woodworking.frame_saw",
+            "name": "Gestellsäge",
+            "category": "tools",
+            "subcategory": "sawing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine größere Säge mit gespanntem Sägeblatt für gerade und präzise Schnitte durch stärkere Holzstücke.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten",
+                "Seil"
+            ],
+            "uses": [
+                "Zuschnitt größerer Holzstücke",
+                "Balkenbearbeitung",
+                "Holzverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Besonders für stationäre Werkstätten geeignet."
+            ]
+        },
+        {
+            "id": "tool.woodworking.fine_saw",
+            "name": "Feinsäge",
+            "category": "tools",
+            "subcategory": "sawing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Eine feine Säge für präzise Schnitte und hochwertige Holzverbindungen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Feinholzgriff"
+            ],
+            "uses": [
+                "Feinarbeiten",
+                "Möbelherstellung",
+                "Präzisionszuschnitt"
+            ],
+            "tradable": true,
+            "notes": [
+                "Ermöglicht saubere Schnittkanten und präzisere Werkstücke."
+            ]
+        },
+        {
+            "id": "tool.woodworking.bow_saw",
+            "name": "Bügelsäge",
+            "category": "tools",
+            "subcategory": "sawing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine kompakte Säge mit gebogenem Bügel für vielseitige Holzarbeiten und das Zuschneiden kleinerer Holzstücke.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten",
+                "Metallstange"
+            ],
+            "uses": [
+                "Holzzuschnitt",
+                "Äste entfernen",
+                "Holzbearbeitung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.crosscut_saw",
+            "name": "Zugsäge",
+            "category": "tools",
+            "subcategory": "sawing",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Eine größere Säge zum Trennen von Baumstämmen und massiven Holzstücken quer zur Faserrichtung.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Holzleisten",
+                "Ledergriff"
+            ],
+            "uses": [
+                "Stammzerlegung",
+                "Grober Holzzuschnitt",
+                "Holzverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann von mehreren Personen oder als stationäres Werkzeug eingesetzt werden."
+            ]
+        },
+        {
+            "id": "tool.woodworking.hand_plane",
+            "name": "Handhobel",
+            "category": "tools",
+            "subcategory": "planing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein Werkzeug zum Glätten und Abtragen dünner Holzschichten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Holzglättung",
+                "Bretterbearbeitung",
+                "Holzverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Grundwerkzeug zur Herstellung gleichmäßiger Holzoberflächen."
+            ]
+        },
+        {
+            "id": "tool.woodworking.smoothing_plane",
+            "name": "Schlichthobel",
+            "category": "tools",
+            "subcategory": "planing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein fein eingestellter Hobel zur Herstellung besonders glatter Holzoberflächen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Hartholzgriff"
+            ],
+            "uses": [
+                "Feinbearbeitung",
+                "Möbelherstellung",
+                "Oberflächenveredelung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Geeignet für hochwertige Möbel und präzise Holzarbeiten."
+            ]
+        },
+        {
+            "id": "tool.woodworking.scrub_plane",
+            "name": "Schrupphobel",
+            "category": "tools",
+            "subcategory": "planing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein kräftiger Hobel zum schnellen Abtragen größerer Holzschichten und zum groben Formen von Werkstücken.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Grobbearbeitung",
+                "Formgebung",
+                "Holzverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Nicht für abschließende Feinarbeiten vorgesehen."
+            ]
+        },
+        {
+            "id": "tool.woodworking.chisel",
+            "name": "Stechbeitel",
+            "category": "tools",
+            "subcategory": "chiseling",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein handgeführtes Schneidwerkzeug zum Abtragen und Formen von Holz sowie zur Herstellung präziser Verbindungen.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Holzbearbeitung",
+                "Holzverbindungen",
+                "Formgebung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Unterschiedliche Größen können als Varianten desselben Werkzeugtyps geführt werden."
+            ]
+        },
+        {
+            "id": "tool.woodworking.mortise_chisel",
+            "name": "Lochbeitel",
+            "category": "tools",
+            "subcategory": "chiseling",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein besonders stabiler Stechbeitel zur Herstellung tiefer und präziser Zapfenlöcher in Holzverbindungen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Hartholzgriff"
+            ],
+            "uses": [
+                "Holzverbindungen",
+                "Zimmermannsarbeiten",
+                "Möbelherstellung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.wood_carving_knife",
+            "name": "Schnitzmesser",
+            "category": "tools",
+            "subcategory": "carving",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein kleines, scharfes Messer zur kunstvollen Bearbeitung und Formgebung von Holz.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Holzschnitzerei",
+                "Dekoration",
+                "Herstellung kleiner Holzgegenstände"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.carving_set",
+            "name": "Holzschnitzset",
+            "category": "tools",
+            "subcategory": "carving",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Eine Zusammenstellung verschiedener Schnitzwerkzeuge für anspruchsvolle Holzornamente und detailreiche Holzarbeiten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Hartholzgriffe",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Holzschnitzerei",
+                "Ornamentherstellung",
+                "Dekorative Handwerksarbeiten"
+            ],
+            "tradable": true,
+            "notes": [
+                "Ein Set mit mehreren Werkzeugen; einzelne Bestandteile sind nicht separat im Inventar erforderlich."
+            ]
+        },
+        {
+            "id": "tool.woodworking.wood_drill",
+            "name": "Holzbohrer",
+            "category": "tools",
+            "subcategory": "drilling",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein einfaches Werkzeug zum Bohren von Löchern in Holzwerkstücke.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Holzbohrungen",
+                "Möbelherstellung",
+                "Holzverbindungen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Manuelle Ausführung ohne mechanischen Antrieb."
+            ]
+        },
+        {
+            "id": "tool.woodworking.brace_and_bit",
+            "name": "Brustleier",
+            "category": "tools",
+            "subcategory": "drilling",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein handbetriebenes Bohrwerkzeug mit Kurbelmechanismus zur kontrollierten Herstellung größerer und präziser Bohrungen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Holzleisten",
+                "Metallstange"
+            ],
+            "uses": [
+                "Präzisionsbohrungen",
+                "Möbelbau",
+                "Zimmermannsarbeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.mallet",
+            "name": "Holzschlägel",
+            "category": "tools",
+            "subcategory": "carpentry",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein Schlagwerkzeug aus Holz zur Bearbeitung von Werkstücken mit Meißeln und anderen empfindlichen Werkzeugen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Hartholz"
+            ],
+            "uses": [
+                "Holzbearbeitung",
+                "Verbindungen",
+                "Werkzeugführung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Schont empfindliche Werkzeugköpfe gegenüber einem Metallhammer."
+            ]
+        },
+        {
+            "id": "tool.woodworking.carpenters_hammer",
+            "name": "Zimmermannshammer",
+            "category": "tools",
+            "subcategory": "carpentry",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein robuster Hammer für Zimmermannsarbeiten und die Verbindung von Holzelementen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Holzverbindungen",
+                "Befestigung",
+                "Zimmermannsarbeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.nail_puller",
+            "name": "Nagelzieher",
+            "category": "tools",
+            "subcategory": "carpentry",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein Werkzeug zum Entfernen von Nägeln und anderen Befestigungselementen aus Holz.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren"
+            ],
+            "uses": [
+                "Demontage",
+                "Wiederverwertung von Befestigungsmaterial",
+                "Holzreparatur"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.wood_clamp",
+            "name": "Holzzwinge",
+            "category": "tools",
+            "subcategory": "carpentry",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine Spannvorrichtung zum Fixieren von Holzwerkstücken während der Bearbeitung und beim Verleimen.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Metallstangen",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Werkstückfixierung",
+                "Verleimen",
+                "Möbelherstellung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wiederverwendbares Werkzeug."
+            ]
+        },
+        {
+            "id": "tool.woodworking.wood_gauge",
+            "name": "Streichmaß",
+            "category": "tools",
+            "subcategory": "measuring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein Messwerkzeug zur Übertragung gleichmäßiger Abstände und paralleler Linien auf Holzwerkstücke.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Metallspitze",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Vermessung",
+                "Holzverbindungen",
+                "Präzisionsarbeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.measuring_square",
+            "name": "Zimmermannswinkel",
+            "category": "tools",
+            "subcategory": "measuring",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein Winkelwerkzeug zum Prüfen und Anzeichnen rechter Winkel bei der Holzbearbeitung.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Vermessung",
+                "Anzeichnen",
+                "Holzverbindungen"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.wood_rasp",
+            "name": "Holzraspel",
+            "category": "tools",
+            "subcategory": "finishing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein grobes Feilenwerkzeug zum Formen und Glätten von Holzoberflächen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Holzformgebung",
+                "Oberflächenbearbeitung",
+                "Feinarbeiten"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.wood_file",
+            "name": "Holzfeile",
+            "category": "tools",
+            "subcategory": "finishing",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein Werkzeug zur feineren Bearbeitung und Nachbearbeitung von Holzoberflächen und Kanten.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Holzleisten"
+            ],
+            "uses": [
+                "Feinbearbeitung",
+                "Kantenbearbeitung",
+                "Oberflächenglättung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "tool.woodworking.veneer_knife",
+            "name": "Furniermesser",
+            "category": "tools",
+            "subcategory": "fine_woodworking",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Meisterhaft",
+            "description": "Ein präzises Schneidwerkzeug zur Herstellung dünner Holzlagen und dekorativer Furniere.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Feinholzgriff"
+            ],
+            "uses": [
+                "Furnierherstellung",
+                "Dekorative Holzverarbeitung",
+                "Möbelbau"
+            ],
+            "tradable": true,
+            "notes": [
+                "Benötigt hochwertige Holzwerkstoffe und einen entsprechend ausgebildeten Handwerker."
+            ]
+        },
+        {
+            "id": "tool.woodworking.woodturning_chisel",
+            "name": "Drechselbeitel",
+            "category": "tools",
+            "subcategory": "turning",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Ein spezieller Beitel zur Bearbeitung rotierender Holzwerkstücke auf einer Drechselbank.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Holzgriff"
+            ],
+            "uses": [
+                "Drechselarbeiten",
+                "Herstellung runder Holzgegenstände",
+                "Feinbearbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Benötigt eine Drechselbank als Arbeitsstation."
+            ]
+        },
+        {
+            "id": "tool.woodworking.wood_turning_kit",
+            "name": "Drechselset",
+            "category": "tools",
+            "subcategory": "turning",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine Zusammenstellung verschiedener Drechselwerkzeuge zur Herstellung anspruchsvoller runder und symmetrischer Holzgegenstände.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Stahlbarren",
+                "Holzgriffe",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Drechselarbeiten",
+                "Möbelherstellung",
+                "Spezialisierte Holzverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Benötigt eine geeignete Werkstatt und Drechselbank."
+            ]
+        },
+        {
+            "id": "tool.woodworking.deepwood_saw",
+            "name": "Tiefenholzsäge",
+            "category": "tools",
+            "subcategory": "specialized_woodworking",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine verstärkte Säge für die Bearbeitung besonders dichter und widerstandsfähiger Hölzer aus der Unterwelt.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Dunkelstahlbarren",
+                "Tiefenwurzelholz",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Bearbeitung von Tiefenwurzelholz",
+                "Zuschnitt unterirdischer Hölzer",
+                "Spezialisierte Holzverarbeitung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Für besonders harte und faserreiche Unterwelthölzer ausgelegt."
+            ]
+        },
+        {
+            "id": "tool.woodworking.resonance_carving_set",
+            "name": "Resonanzschnitzset",
+            "category": "tools",
+            "subcategory": "specialized_woodworking",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Ein seltenes Set fein abgestimmter Werkzeuge zur Bearbeitung magisch resonanter Hölzer und empfindlicher Geflechtstrukturen.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Resonanzmetall",
+                "Resonanzkristall",
+                "Hartholzgriffe"
+            ],
+            "uses": [
+                "Bearbeitung magischer Hölzer",
+                "Herstellung resonanter Holzobjekte",
+                "Präzisionsschnitzerei"
+            ],
+            "tradable": true,
+            "notes": [
+                "Ermöglicht die schonende Verarbeitung empfindlicher magischer Holzmaterialien.",
+                "Keine direkte Verbesserung von Kampfwerten."
+            ]
+        }
+    ]
+}

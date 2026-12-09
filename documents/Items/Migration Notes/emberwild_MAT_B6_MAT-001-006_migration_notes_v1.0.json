@@ -1,0 +1,25 @@
+{
+  "document": {
+    "id": "emberwild.migration.mat001006.b6",
+    "version": "1.0.0",
+    "status": "draft"
+  },
+  "migration": {
+    "file": "emberwild_items_processed_enchanted_v0.2.json",
+    "from": "0.1",
+    "to": "0.2",
+    "changes": [
+      {
+        "type": "clarify",
+        "ids": [
+          "mat.enchanted.darksteel",
+          "mat.enchanted.resonance_metal",
+          "mat.enchanted.heart_metal",
+          "mat.enchanted.primordial_metal",
+          "mat.enchanted.primordial_wood"
+        ],
+        "reason": "B6 bezeichnet eine eigenständige gezielte magische Stabilisierung/Abstimmung nach der regulären mechanischen oder metallurgischen Verarbeitung."
+      }
+    ]
+  }
+}

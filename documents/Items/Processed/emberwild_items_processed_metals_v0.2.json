@@ -1,0 +1,1018 @@
+{
+  "catalog": {
+    "id": "emberwild.items.processed.metals",
+    "name": "Metalle und Legierungen",
+    "category": "processed_materials",
+    "subcategory": "metal_products",
+    "version": "0.2.0",
+    "status": "draft",
+    "filename": "emberwild_items_processed_metals_v0.2.json",
+    "description": "Verarbeitete Metalle, Metallhalbzeuge und Legierungen aus den Erzvorkommen von Oberwelt und Unterwelt. Diese Materialien bilden die Grundlage für Werkzeuge, Waffen, Rüstungen, Konstruktionen und technische sowie magische Erzeugnisse.",
+    "worlds": [
+      "upper_world",
+      "underworld"
+    ],
+    "rarity_scale": {
+      "R1": "Gewöhnlich",
+      "R2": "Ungewöhnlich",
+      "R3": "Selten",
+      "R4": "Sehr selten",
+      "R5": "Exotisch",
+      "R6": "Einzigartig"
+    },
+    "quality_scale": [
+      "Einfach",
+      "Standard",
+      "Hochwertig",
+      "Meisterhaft",
+      "Außergewöhnlich"
+    ],
+    "value_definition": "Basiswerte werden nach Festlegung der Produktionsketten, Erzverfügbarkeit und Verarbeitungskosten balanciert."
+  },
+  "items": [
+    {
+      "id": "mat.metal.iron_ingot",
+      "name": "Eisenbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein gegossener oder geschmiedeter Barren aus verarbeitetem Eisen. Er dient als grundlegendes Ausgangsmaterial für zahlreiche Metallprodukte.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Eisenerz"
+      ],
+      "uses": [
+        "Werkzeuge",
+        "Waffen",
+        "Rüstungen",
+        "Beschläge",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Grundlegendes Metallhalbzeug. Reinheit und Qualität werden später über Herstellungsparameter bestimmt."
+    },
+    {
+      "id": "mat.metal.copper_ingot",
+      "name": "Kupferbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Barren aus geschmolzenem und gereinigtem Kupfer.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Kupfererz"
+      ],
+      "uses": [
+        "Beschläge",
+        "Werkzeuge",
+        "Legierungen",
+        "Dekoration",
+        "Leitungen"
+      ],
+      "tradable": true,
+      "notes": "Wichtiger Ausgangsstoff für Bronze und weitere Kupferlegierungen."
+    },
+    {
+      "id": "mat.metal.tin_ingot",
+      "name": "Zinnbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein gereinigter Barren aus geschmolzenem Zinn.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Zinnerz"
+      ],
+      "uses": [
+        "Bronzeherstellung",
+        "Metallveredelung",
+        "Lötmaterial"
+      ],
+      "tradable": true,
+      "notes": "Wird hauptsächlich als Legierungsbestandteil benötigt."
+    },
+    {
+      "id": "mat.metal.lead_ingot",
+      "name": "Bleibarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein gegossener Barren aus aufbereitetem Blei.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Bleierz"
+      ],
+      "uses": [
+        "Gewichte",
+        "Spezielle Werkstoffe",
+        "Abschirmungen",
+        "Metallverarbeitung"
+      ],
+      "tradable": true,
+      "notes": "Kein allgemeines Baumetall. Verwendung sollte aufgrund seiner Materialeigenschaften begrenzt bleiben."
+    },
+    {
+      "id": "mat.metal.silver_ingot",
+      "name": "Silberbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein gereinigter und gegossener Barren aus Silber.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Silbererz"
+      ],
+      "uses": [
+        "Schmuck",
+        "Dekoration",
+        "Handwerk",
+        "Magische Gegenstände"
+      ],
+      "tradable": true,
+      "notes": "Wertvolles Edelmetall. Nicht mit der Silberwährung gleichzusetzen."
+    },
+    {
+      "id": "mat.metal.gold_ingot",
+      "name": "Goldbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R4",
+      "quality": "Hochwertig",
+      "description": "Ein gereinigter Barren aus Gold für hochwertige Handwerksarbeiten und besondere Gegenstände.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Golderz"
+      ],
+      "uses": [
+        "Schmuck",
+        "Dekoration",
+        "Verzierungen",
+        "Magische Gegenstände"
+      ],
+      "tradable": true,
+      "notes": "Rohstoff und reguläre Goldwährung sind getrennte Wirtschaftsgüter."
+    },
+    {
+      "id": "mat.metal.nickel_ingot",
+      "name": "Nickelbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Standard",
+      "description": "Ein gereinigter Barren aus Nickel, gewonnen aus den metallhaltigen Erzen der Unterwelt.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Unterwelt-Schmelzhütte",
+        "Glutnickelerz"
+      ],
+      "uses": [
+        "Legierungen",
+        "Metallveredelung",
+        "Spezialwerkzeuge"
+      ],
+      "tradable": true,
+      "notes": "Wichtiger Legierungsbestandteil für widerstandsfähige Metallprodukte."
+    },
+    {
+      "id": "mat.metal.blood_iron_ingot",
+      "name": "Bluteisenbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein aus Bluteisen gewonnenes Metallprodukt mit charakteristischer dunkler bis rötlicher Färbung.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Spezialisierte Schmelzhütte",
+        "Bluteisen"
+      ],
+      "uses": [
+        "Waffen",
+        "Rüstungen",
+        "Beschläge",
+        "Besondere Werkzeuge"
+      ],
+      "tradable": true,
+      "notes": "Besondere Materialeigenschaften und tatsächliche Vorteile müssen noch festgelegt werden."
+    },
+    {
+      "id": "mat.metal.star_iron_ingot",
+      "name": "Sterneneisenbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Ein außergewöhnlicher Metallbarren aus Sterneneisen, dessen Herkunft mit seltenen Ereignissen am Himmel verbunden ist.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Sterneneisen",
+        "Spezialisierte Schmelzhütte"
+      ],
+      "uses": [
+        "Besondere Waffen",
+        "Rüstungen",
+        "Artefakte",
+        "Einzigartige Handwerksprodukte"
+      ],
+      "tradable": true,
+      "notes": "Die Verfügbarkeit sollte an besondere Welt-Ereignisse gebunden sein."
+    },
+    {
+      "id": "mat.metal.shadow_iron_ingot",
+      "name": "Schatteneisenbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein Barren aus Schateneisen mit dunkler Oberfläche und einer charakteristischen Struktur.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Unterwelt-Schmelzhütte",
+        "Schateneisen"
+      ],
+      "uses": [
+        "Waffen",
+        "Rüstungen",
+        "Werkzeuge",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Die Schreibweise des Rohstoffs folgt vorläufig der A3-ID. Eine spätere Namensprüfung ist vorgesehen."
+    },
+    {
+      "id": "mat.metal.darksteel_ingot",
+      "name": "Dunkelstahlbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein gegossener, standardisierter Barren aus Dunkelstahl. Er entsteht aus der erschmolzenen Dunkelstahllegierung und dient als reguläres Ausgangsmaterial für Halbzeuge und Werkstücke aus Dunkelstahl.",
+      "base_value": null,
+      "stack_size": 30,
+      "weight": null,
+      "sources": [
+        "Dunkelstahllegierung",
+        "Unterwelt-Schmelzhütte"
+      ],
+      "uses": [
+        "Dunkelstahlhalbzeuge",
+        "Waffen und Rüstungen",
+        "Werkzeuge",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Standardisierte Gussform der metallurgisch hergestellten Dunkelstahllegierung. Von der Legierung als Zwischenprodukt und dem magisch stabilisierten B6-Material unterscheiden."
+    },
+    {
+      "id": "mat.metal.darksteel_ore_alloy",
+      "name": "Dunkelstahllegierung",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein erschmolzenes Zwischenprodukt aus den metallischen Bestandteilen des Dunkelstahlerzes und gegebenenfalls weiteren festgelegten Legierungsmetallen. Die Schmelze bildet die metallurgische Grundlage für den anschließenden Guss von Dunkelstahlbarren; sie ist noch kein standardisiertes Halbzeug.",
+      "base_value": null,
+      "stack_size": 30,
+      "weight": null,
+      "sources": [
+        "Dunkelstahlerz",
+        "Unterwelt-Schmelzhütte",
+        "Weitere Legierungsbestandteile (noch festzulegen)"
+      ],
+      "uses": [
+        "Herstellung von Dunkelstahlbarren"
+      ],
+      "tradable": true,
+      "notes": "Metallurgisches Zwischenprodukt vor dem Guss. Die konkrete Zusammensetzung, Zusatzmetalle, Verluste und Prozessbedingungen bleiben bis zur Festlegung der Dunkelstahl-Lore und Produktionskette offen."
+    },
+    {
+      "id": "mat.metal.resonance_metal_ingot",
+      "name": "Resonanzmetallbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Ein gegossener Barren aus gewonnenem Resonanzmetall. Er bewahrt die natürliche Materialstruktur des Erzes und kann deren vorhandene Resonanzeigenschaften in begrenztem Umfang zeigen. Eine gezielte Abstimmung auf das Geflecht oder magische Stabilisierung ist in dieser Stufe nicht erfolgt.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Resonanzmetallerz",
+        "Spezialisierte Schmelzhütte"
+      ],
+      "uses": [
+        "Magische Konstruktionen",
+        "Artefakte",
+        "Arkane Werkzeuge"
+      ],
+      "tradable": true,
+      "notes": "B3 enthält das gewonnene Metall mit seinen natürlichen Grundeigenschaften. Gezielte magische Abstimmung und Stabilisierung gehören ausschließlich nach B6."
+    },
+    {
+      "id": "mat.metal.heart_metal_ingot",
+      "name": "Herzmetallbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Ein gegossener Barren aus gewonnenem Herzmetall. Er bewahrt die natürliche innere Stabilität des Rohstoffs. Eine gezielte Verstärkung oder magische Abstimmung seiner Beziehung zu Lebenskräften ist in dieser Stufe nicht erfolgt.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Herzmetallerz",
+        "Besondere Schmelzverfahren"
+      ],
+      "uses": [
+        "Einzigartige Ausrüstung",
+        "Artefakte",
+        "Magische Mechanismen"
+      ],
+      "tradable": true,
+      "notes": "B3 enthält das gewonnene Metall mit seinen natürlichen Grundeigenschaften. Gezielte magische Abstimmung und Stabilisierung gehören ausschließlich nach B6. Nicht mit Herzstein aus A2 gleichsetzen."
+    },
+    {
+      "id": "mat.metal.primordial_metal_ingot",
+      "name": "Urmetallbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Ein gegossener Barren aus gewonnenem Urmetall. Er bewahrt die außergewöhnliche natürliche Struktur des Rohstoffs, ohne dass damit bereits eine gezielte magische Stabilisierung oder Veränderung verbunden ist.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Urmetall",
+        "Einzigartige Fundstätten",
+        "Besondere Welt-Ereignisse"
+      ],
+      "uses": [
+        "Einzigartige Artefakte",
+        "Uralte Konstruktionen",
+        "Lore-Gegenstände"
+      ],
+      "tradable": true,
+      "notes": "B3 enthält das gewonnene Metall mit seinen natürlichen Grundeigenschaften. Gezielte magische Abstimmung und Stabilisierung gehören ausschließlich nach B6. Herkunft und Gewinnungsverfahren bleiben loreseitig festzulegen."
+    },
+    {
+      "id": "mat.metal.bronze_ingot",
+      "name": "Bronzebarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine Kupfer-Zinn-Legierung, die sich für Werkzeuge, Beschläge und zahlreiche Handwerksprodukte eignet.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Kupferbarren",
+        "Zinnbarren"
+      ],
+      "uses": [
+        "Werkzeuge",
+        "Beschläge",
+        "Dekoration",
+        "Metallprodukte"
+      ],
+      "tradable": true,
+      "notes": "Mischungsverhältnis wird später in der Produktionsdefinition festgelegt."
+    },
+    {
+      "id": "mat.metal.zinc_ingot",
+      "name": "Zinkbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein gereinigter und gegossener Barren aus Zink, gewonnen aus Zinkerz. Er dient als eigenständiges Metallhalbzeug und als Ausgangsmaterial für Zinklegierungen, insbesondere Messing.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Zinkerz"
+      ],
+      "uses": [
+        "Messingherstellung",
+        "Zinklegierungen",
+        "Metallverarbeitung"
+      ],
+      "tradable": true,
+      "notes": "Neu ergänzt. Zinkerz aus A3 wird zunächst zu Zink verarbeitet. Für Messing wird Zink anschließend mit Kupfer legiert; konkrete Mengen und Prozessparameter werden im Produktionssystem festgelegt."
+    },
+    {
+      "id": "mat.metal.brass_ingot",
+      "name": "Messingbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine Kupfer-Zink-Legierung mit goldähnlicher Färbung für dekorative und technische Anwendungen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Kupferbarren",
+        "Zinkhaltige Rohstoffe"
+      ],
+      "uses": [
+        "Beschläge",
+        "Dekoration",
+        "Mechanismen",
+        "Feine Bauteile"
+      ],
+      "tradable": true,
+      "notes": "Zink ist in A3 noch nicht als eigener Erzrohstoff definiert. Ergänzung oder alternative Gewinnung erforderlich."
+    },
+    {
+      "id": "mat.metal.steel_ingot",
+      "name": "Stahlbarren",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein aus Eisen hergestellter und durch gezielte Kohlenstoffzugabe veredelter Metallbarren.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Stahlwerk",
+        "Eisenbarren",
+        "Kohlenstoffträger"
+      ],
+      "uses": [
+        "Waffen",
+        "Rüstungen",
+        "Werkzeuge",
+        "Maschinen",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Kohlenstoffbedarf und Herstellungsverfahren werden später festgelegt."
+    },
+    {
+      "id": "mat.metal.wrought_iron",
+      "name": "Schmiedeeisen",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Durch wiederholtes Schmieden und Bearbeiten veredeltes Eisen mit geeigneten Eigenschaften für formbare Metallprodukte.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmiede",
+        "Eisenbarren"
+      ],
+      "uses": [
+        "Beschläge",
+        "Gitter",
+        "Werkzeuge",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Als eigenständiges verarbeitetes Produkt von gewöhnlichem Eisenbarren unterschieden."
+    },
+    {
+      "id": "mat.metal.metal_plate",
+      "name": "Metallplatte",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine flach ausgewalzte oder ausgeschmiedete Metallplatte für Konstruktionen und Handwerksprodukte.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Walzwerk",
+        "Schmiede"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Gebäude",
+        "Beschläge",
+        "Maschinen"
+      ],
+      "tradable": true,
+      "notes": "Metallart wird über Herkunftsmetadaten gespeichert."
+    },
+    {
+      "id": "mat.metal.thick_plate",
+      "name": "Starke Metallplatte",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine besonders dicke und stabile Metallplatte für tragende und schützende Anwendungen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Walzwerk",
+        "Schmiede"
+      ],
+      "uses": [
+        "Schwere Rüstungen",
+        "Befestigungen",
+        "Maschinen",
+        "Verstärkungen"
+      ],
+      "tradable": true,
+      "notes": "Dicke und Materialstärke werden später als Produktparameter oder Varianten definiert."
+    },
+    {
+      "id": "mat.metal.metal_sheet",
+      "name": "Metallblech",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein dünnes, gleichmäßig ausgewalztes Metallprodukt für Verkleidungen und leichte Konstruktionen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Walzwerk"
+      ],
+      "uses": [
+        "Verkleidungen",
+        "Dächer",
+        "Behälter",
+        "Handwerksprodukte"
+      ],
+      "tradable": true,
+      "notes": "Von einer massiven Metallplatte durch geringere Materialstärke unterschieden."
+    },
+    {
+      "id": "mat.metal.metal_rod",
+      "name": "Metallstange",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein längliches Metallhalbzeug mit rundem oder annähernd rundem Querschnitt.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmiede",
+        "Walzwerk"
+      ],
+      "uses": [
+        "Werkzeuge",
+        "Waffen",
+        "Beschläge",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Metallart und Durchmesser können als Herkunfts- und Größenparameter gespeichert werden."
+    },
+    {
+      "id": "mat.metal.metal_bar",
+      "name": "Metallprofil",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein geformtes Metallhalbzeug mit definiertem Querschnitt für technische und konstruktive Anwendungen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Walzwerk",
+        "Schmiede"
+      ],
+      "uses": [
+        "Konstruktionen",
+        "Maschinen",
+        "Gebäude",
+        "Mechanismen"
+      ],
+      "tradable": true,
+      "notes": "Profile können später über zusätzliche Formen wie Winkel-, U- oder T-Profile spezifiziert werden."
+    },
+    {
+      "id": "mat.metal.metal_wire",
+      "name": "Metalldraht",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein dünnes, gezogenes Metallprodukt für Verbindungen, Befestigungen und technische Anwendungen.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Drahtzieherei"
+      ],
+      "uses": [
+        "Mechanismen",
+        "Befestigungen",
+        "Handwerk",
+        "Spezielle Werkzeuge"
+      ],
+      "tradable": true,
+      "notes": "Metallart und Stärke werden später über Varianten oder Herstellungsparameter definiert."
+    },
+    {
+      "id": "mat.metal.metal_nails",
+      "name": "Metallnägel",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Kleine geschmiedete Metallnägel zur Befestigung von Holz- und anderen Bauteilen.",
+      "base_value": null,
+      "stack_size": 500,
+      "weight": null,
+      "sources": [
+        "Schmiede"
+      ],
+      "uses": [
+        "Holzbau",
+        "Möbel",
+        "Konstruktionen",
+        "Handwerk"
+      ],
+      "tradable": true,
+      "notes": "Materialherkunft kann je nach verwendetem Metall variieren."
+    },
+    {
+      "id": "mat.metal.metal_rivets",
+      "name": "Metallnieten",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Kleine Metallverbindungselemente zur dauerhaften Befestigung von Bauteilen.",
+      "base_value": null,
+      "stack_size": 500,
+      "weight": null,
+      "sources": [
+        "Schmiede"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Metallbau",
+        "Werkzeuge",
+        "Beschläge"
+      ],
+      "tradable": true,
+      "notes": "Von Metallnägeln durch die spezielle Verbindungsfunktion unterschieden."
+    },
+    {
+      "id": "mat.metal.metal_fittings",
+      "name": "Metallbeschläge",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Vorgefertigte Metallteile wie Winkel, Scharniere, Verbindungselemente und Verstärkungen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Schmiede",
+        "Metallwerkstatt"
+      ],
+      "uses": [
+        "Türen",
+        "Möbel",
+        "Gebäude",
+        "Werkzeuge",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Kann später in einzelne Beschlagtypen aufgeteilt werden, wenn eigenständige Rezepte erforderlich sind."
+    },
+    {
+      "id": "mat.metal.chain_links",
+      "name": "Kettenglieder",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Einzelne geformte Metallglieder zur Herstellung belastbarer Ketten.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Schmiede"
+      ],
+      "uses": [
+        "Ketten",
+        "Mechanismen",
+        "Rüstungen",
+        "Werkzeuge"
+      ],
+      "tradable": true,
+      "notes": "Die fertige Metallkette wird als eigenständiges Produkt geführt."
+    },
+    {
+      "id": "mat.metal.metal_chain",
+      "name": "Metallkette",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine zusammengefügte Kette aus ineinandergreifenden Metallgliedern.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Schmiede",
+        "Metallwerkstatt"
+      ],
+      "uses": [
+        "Mechanismen",
+        "Rüstungen",
+        "Hebevorrichtungen",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Belastbarkeit und Materialart werden später festgelegt."
+    },
+    {
+      "id": "mat.metal.metal_spring",
+      "name": "Metallfeder",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein elastisches Metallbauteil, das durch gezielte Formgebung eine mechanische Rückstellkraft erzeugt.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Spezialisierte Schmiede",
+        "Metallwerkstatt"
+      ],
+      "uses": [
+        "Mechanismen",
+        "Fallen",
+        "Werkzeuge",
+        "Technische Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Benötigt geeignetes Federstahlmaterial oder eine entsprechende Legierung."
+    },
+    {
+      "id": "mat.metal.metal_powder",
+      "name": "Metallpulver",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Fein zerkleinertes Metall für spezielle Herstellungsverfahren und technische Anwendungen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Metallverarbeitung",
+        "Spezialisierte Werkstätten"
+      ],
+      "uses": [
+        "Metallveredelung",
+        "Speziallegierungen",
+        "Alchemie",
+        "Spezielle Handwerksverfahren"
+      ],
+      "tradable": true,
+      "notes": "Metallart und Reinheit müssen über Herkunftsmetadaten erhalten bleiben."
+    },
+    {
+      "id": "mat.metal.metal_wire_mesh",
+      "name": "Metallgeflecht",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein flexibles oder starres Geflecht aus miteinander verbundenen Metalldrähten.",
+      "base_value": null,
+      "stack_size": 30,
+      "weight": null,
+      "sources": [
+        "Drahtzieherei",
+        "Metallwerkstatt"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Verstärkungen",
+        "Filter",
+        "Mechanismen"
+      ],
+      "tradable": true,
+      "notes": "Nicht mit pflanzlichem Geflecht oder magischen Geflechtmaterialien verwechseln."
+    },
+    {
+      "id": "mat.metal.precious_metal_sheet",
+      "name": "Edelmetallblech",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein dünnes Blech aus Edelmetall zur Veredelung und Herstellung hochwertiger Gegenstände.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Schmelzhütte",
+        "Walzwerk"
+      ],
+      "uses": [
+        "Schmuck",
+        "Verzierungen",
+        "Luxusgegenstände",
+        "Magische Gegenstände"
+      ],
+      "tradable": true,
+      "notes": "Edelmetallart wird über Herkunftsmetadaten erfasst."
+    },
+    {
+      "id": "mat.metal.heart_metal_fittings",
+      "name": "Herzmetallbeschläge",
+      "category": "processed_materials",
+      "subcategory": "metal_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Besondere Verbindungselemente aus Herzmetall für Konstruktionen mit einer Verbindung zur ursprünglichen Lebenskraft.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Herzmetallbarren",
+        "Arkane Werkstatt"
+      ],
+      "uses": [
+        "Magische Konstruktionen",
+        "Artefakte",
+        "Uralte Mechanismen"
+      ],
+      "tradable": true,
+      "notes": "Die Verfügbarkeit ist an die seltenen Herzmetallvorkommen gebunden."
+    }
+  ]
+}

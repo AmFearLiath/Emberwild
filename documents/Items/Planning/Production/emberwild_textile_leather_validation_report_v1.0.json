@@ -1,0 +1,52 @@
+{
+  "document": {
+    "id": "emberwild.textile_leather.validation_report",
+    "title": "Validierungsbericht Textil- und Lederverarbeitung",
+    "version": "1.0.0",
+    "status": "validated",
+    "language": "de"
+  },
+  "source_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Metallurgy.zip",
+  "target_archive": "Emberwild-Items_complete_A1-A8_MAT-001-024_Production-Textile-Leather.zip",
+  "counts": {
+    "active_catalogs": 34,
+    "canonical_items": 1003,
+    "registry_aliases": 14,
+    "textile_leather_recipes": 66,
+    "production_facilities": 6,
+    "B4_leather_items": 28,
+    "B5_textile_items": 39
+  },
+  "checks": {
+    "catalog_json_and_required_fields": "passed",
+    "recipe_schema_validation": "passed",
+    "facility_schema_validation": "passed",
+    "canonical_item_references": "passed",
+    "facility_references": "passed",
+    "textile_item_recipe_coverage": "passed",
+    "leather_and_animal_material_recipe_coverage": "passed",
+    "recipe_id_uniqueness": "passed",
+    "manifest_consistency": "passed",
+    "canonical_id_collisions": "passed"
+  },
+  "errors": {
+    "catalog_errors": [],
+    "recipe_schema_errors": [],
+    "facility_schema_errors": [],
+    "missing_item_references": [],
+    "missing_facility_references": [],
+    "missing_textile_recipe_outputs": [],
+    "missing_leather_recipe_outputs": [],
+    "duplicate_recipe_ids": false,
+    "manifest_recipe_mismatch": []
+  },
+  "notes": [
+    "Alle Rezepte sind Konzeptrezepte. Mengen, Ausbeuten, Produktionszeiten, Arbeitswerte, Verluste und Gebäudestufen sind pending_balance.",
+    "Faser- und Materialherkunft werden durch alle Verarbeitungsschritte weitergegeben.",
+    "Fischernetzgeflecht bleibt ein B5-Halbzeug; das vollständige wiederverwendbare Fischereigerät bleibt gemäß MAT-015 in E6.",
+    "Allgemeine Seilmaterialien bleiben B5-Halbzeuge; wiederverwendbare Wurf- und Gebrauchsseile bleiben gemäß MAT-024 in E8.",
+    "Ursprungshaut bleibt eine einzigartige, ereignis-/kreaturenbezogene Quelle und erhält bewusst kein normales Serienrezept.",
+    "Knochen-, Horn-, Chitin- und Schuppenprodukte werden über die Werkstatt für tierische Werkstoffe produziert.",
+    "Die Rezepte ergänzen das Produktionssystem, ohne Item-IDs zu ändern oder Basiswerte zu setzen."
+  ]
+}

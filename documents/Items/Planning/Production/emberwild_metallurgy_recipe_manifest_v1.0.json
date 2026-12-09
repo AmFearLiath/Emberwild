@@ -1,0 +1,250 @@
+{
+  "document": {
+    "id": "emberwild.recipe_manifest.metallurgy",
+    "title": "Rezeptmanifest Metallurgie",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_recipe_schema_v1.1.json",
+  "recipe_file": "Items/Planning/Production/Recipes/Metallurgy/emberwild_recipes_metallurgy_v1.0.json",
+  "recipe_count": 39,
+  "facility_file": "Items/Planning/Production/Facilities/Metallurgy/emberwild_metallurgy_facilities_v1.0.json",
+  "facility_count": 9,
+  "recipes": [
+    {
+      "recipe_id": "recipe.metallurgy.smelting.iron",
+      "name": "Eisenbarren gewinnen",
+      "facility_id": "facility.smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.copper",
+      "name": "Kupferbarren gewinnen",
+      "facility_id": "facility.smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.tin",
+      "name": "Zinnbarren gewinnen",
+      "facility_id": "facility.smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.lead",
+      "name": "Bleibarren gewinnen",
+      "facility_id": "facility.smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.silver",
+      "name": "Silberbarren gewinnen",
+      "facility_id": "facility.smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.gold",
+      "name": "Goldbarren gewinnen",
+      "facility_id": "facility.smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.blood_iron",
+      "name": "Bluteisenbarren herstellen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.meteoric_iron",
+      "name": "Sterneneisenbarren herstellen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.dark_iron",
+      "name": "Schatteneisenbarren gewinnen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.glow_iron",
+      "name": "Gluteisenbarren gewinnen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.deep_copper",
+      "name": "Tiefenkupferbarren gewinnen",
+      "facility_id": "facility.smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.voidsilver",
+      "name": "Leersilberbarren gewinnen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.molten_nickel",
+      "name": "Nickelbarren gewinnen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.resonant_metal",
+      "name": "Resonanzmetallbarren gewinnen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.heart_metal",
+      "name": "Herzmetallbarren gewinnen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.primordial_metal",
+      "name": "Urmetallbarren gewinnen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.smelting.zinc",
+      "name": "Zinkbarren gewinnen",
+      "facility_id": "facility.smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.darksteel.alloy",
+      "name": "Dunkelstahllegierung erschmelzen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.darksteel.ingot",
+      "name": "Dunkelstahlbarren gießen",
+      "facility_id": "facility.specialized_smeltery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.alloy.bronze",
+      "name": "Bronze legieren",
+      "facility_id": "facility.alloy_furnace",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.alloy.brass",
+      "name": "Messing legieren",
+      "facility_id": "facility.alloy_furnace",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.alloy.steel",
+      "name": "Stahl aus Eisen herstellen",
+      "facility_id": "facility.steelworks",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.refining.wrought_iron",
+      "name": "Schmiedeeisen herstellen",
+      "facility_id": "facility.blacksmith",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_plate",
+      "name": "Metallplatten walzen",
+      "facility_id": "facility.rolling_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.thick_plate",
+      "name": "Starke Metallplatten walzen",
+      "facility_id": "facility.rolling_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_sheet",
+      "name": "Metallblech walzen",
+      "facility_id": "facility.rolling_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_rod",
+      "name": "Metallstangen schmieden",
+      "facility_id": "facility.blacksmith",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_profile",
+      "name": "Metallprofile formen",
+      "facility_id": "facility.rolling_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.half_finished.metal_wire",
+      "name": "Metalldraht ziehen",
+      "facility_id": "facility.wire_drawing_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_nails",
+      "name": "Metallnägel schmieden",
+      "facility_id": "facility.blacksmith",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_rivets",
+      "name": "Metallnieten herstellen",
+      "facility_id": "facility.blacksmith",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_fittings",
+      "name": "Metallbeschläge fertigen",
+      "facility_id": "facility.blacksmith",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.chain_links",
+      "name": "Kettenglieder formen",
+      "facility_id": "facility.blacksmith",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_chain",
+      "name": "Metallkette zusammensetzen",
+      "facility_id": "facility.blacksmith",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_spring",
+      "name": "Metallfedern aus Federstahl herstellen",
+      "facility_id": "facility.blacksmith",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_wire_mesh",
+      "name": "Metallgeflecht herstellen",
+      "facility_id": "facility.wire_drawing_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.metal_powder",
+      "name": "Metallpulver mahlen",
+      "facility_id": "facility.metal_grinding_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.precious_metal_sheet",
+      "name": "Edelmetallblech walzen",
+      "facility_id": "facility.rolling_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.metallurgy.components.heart_metal_fittings",
+      "name": "Herzmetallbeschläge fertigen",
+      "facility_id": "facility.arcane_workshop",
+      "status": "concept"
+    }
+  ]
+}

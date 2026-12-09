@@ -1,0 +1,34 @@
+{
+  "catalog": "Emberwild Materials",
+  "catalog_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "created": "2026-11-12",
+  "language": "de-DE",
+  "status": "initial_baseline_catalog",
+  "material_count": 35,
+  "files": [
+    "materials.json",
+    "material_groups.json",
+    "material_processing.json",
+    "material_rules.json",
+    "equipment_quality.json",
+    "validation_report.json",
+    "README.md"
+  ],
+  "id_policy": {
+    "format": "material.{canonical_path}.{stable_suffix}",
+    "suffix": "first_8_hex_characters_of_sha1_of_canonical_path",
+    "immutable_after_registration": true,
+    "item_key_separate_from_display_name": true
+  },
+  "shared_references": {
+    "recipes": "recipe.*",
+    "properties": "property.*",
+    "attributes": "attribute.*",
+    "elements": "element.*",
+    "enchantments": "enchantment.*",
+    "socketables": "socketable.*",
+    "quality": "equipment_quality.7_tiers",
+    "npc_services": "npc_service.*"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "system_id": "jewelry_rules.v1",
+  "principles": [
+    "The equipment system provides one necklace slot and two independent ring slots.",
+    "Amulets, pendants, relics, and talismans occupy the necklace slot; they do not create extra slots.",
+    "Each ring occupies one of the two ring positions.",
+    "The same item definition may be used in both ring positions unless a future item-specific rule explicitly prevents duplication.",
+    "Bonuses of the same kind stack fully additively; no automatic diminishing returns or general cap is applied.",
+    "Jewelry bonuses are defined as typed values and resolve through central attribute, resource, combat, resistance, and property systems.",
+    "Jewelry durability is disabled by default; individual definitions may enable it.",
+    "Quality, material, rarity, enchantments, sockets, upgrades, and set bonuses remain separate dimensions.",
+    "Jewelry can support physical, magical, elemental, defensive, and hybrid playstyles without class restrictions."
+  ],
+  "bonus_type_examples": [
+    "attribute.*",
+    "resource.health.maximum",
+    "resource.mana.maximum",
+    "resource.mana.regeneration",
+    "resistance.*",
+    "damage.*",
+    "combat.*",
+    "magic.*.efficiency"
+  ],
+  "value_semantics": {
+    "attribute_bonus": "Flat bonus to the referenced attribute.",
+    "resource_maximum": "Flat increase to the corresponding maximum resource.",
+    "resource_regeneration": "Flat regeneration contribution per global resource tick; tick duration is defined by the resource system.",
+    "resistance": "Typed resistance contribution; final damage resolution belongs to the combat system.",
+    "damage": "Typed damage contribution; final application belongs to the combat system.",
+    "efficiency": "A typed efficiency contribution resolved by the referenced magic or combat subsystem."
+  }
+}

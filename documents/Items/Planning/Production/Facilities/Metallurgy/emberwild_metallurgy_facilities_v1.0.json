@@ -1,0 +1,373 @@
+{
+  "document": {
+    "id": "emberwild.metallurgy_facilities",
+    "title": "Produktionsstätten – Metallurgie",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_production_facility_schema_v1.0.json",
+  "facilities": [
+    {
+      "facility_id": "facility.smeltery",
+      "name": "Schmelzhütte",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "ore_smelting",
+        "metal_refining",
+        "basic_ingot_casting"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Grundlegende Verhüttung und Reinigung gewöhnlicher Erze. Für seltene oder empfindliche Erze kann eine spezialisierte Anlage erforderlich sein.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.specialized_smeltery",
+      "name": "Spezialisierte Schmelzhütte",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "special_ore_smelting",
+        "controlled_refining",
+        "rare_ingot_casting"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Für seltene, ungewöhnliche oder besonders anspruchsvolle Erzrohstoffe. Konkrete Ofentypen, Temperaturen und Brennstoffregeln bleiben offen.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.alloy_furnace",
+      "name": "Legierungsofen",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "alloying",
+        "bronze",
+        "brass",
+        "controlled_melting"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Für die gezielte Herstellung definierter Metalllegierungen aus bereits gewonnenen Metallbarren.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.steelworks",
+      "name": "Stahlwerk",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "steelmaking",
+        "carbon_control",
+        "iron_refining"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Spezialisierte Anlage zur kontrollierten Kohlenstoffzugabe und Stahlherstellung. Kohlenstoffquelle und Rezeptparameter müssen vor Aktivierung balanciert werden.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.blacksmith",
+      "name": "Schmiede",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "crafting",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "forging",
+        "metal_shaping",
+        "fasteners",
+        "metal_components"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Mechanische Umformung und Fertigung von Metallhalbzeugen und Verbindungselementen.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.rolling_mill",
+      "name": "Walzwerk",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "rolling",
+        "plate_production",
+        "sheet_production",
+        "profile_rolling"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Walzen von Barren und Halbzeugen zu Platten, Blechen, Stangen und Profilen.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.wire_drawing_workshop",
+      "name": "Drahtzieherei",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "wire_drawing",
+        "wire_mesh",
+        "chain_components"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Zieht geeignete Metallstangen zu Draht und verarbeitet Draht zu technischen Geflechten.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.metal_grinding_workshop",
+      "name": "Metallmahlwerk",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "processing",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "metal_grinding",
+        "powder_production"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Mechanische Zerkleinerung und Mahlung von Metall. Reinheit, Korngröße und Sicherheitsanforderungen bleiben offen.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    },
+    {
+      "facility_id": "facility.arcane_workshop",
+      "name": "Arkane Werkstatt",
+      "version": "1.0.0",
+      "status": "concept",
+      "facility_type": "arcane",
+      "worlds": [
+        "upper_world",
+        "underworld"
+      ],
+      "tiers": [],
+      "supported_professions": [],
+      "supported_skills": [],
+      "recipe_tags": [
+        "special_material_fittings",
+        "heart_metal_work"
+      ],
+      "input_storage": null,
+      "output_storage": null,
+      "worker_slots": null,
+      "production_policy": {
+        "autonomous_production_allowed": true,
+        "pause_when_target_met": true,
+        "target_stock_controlled": true,
+        "max_batches_per_cycle": null,
+        "cycle_minutes": null,
+        "target_stock_by_item": [],
+        "input_reserve_by_item": [],
+        "player_priority_override": true,
+        "notes": [
+          "Vor Aktivierung müssen Produktionsobergrenzen, Zyklusdauer, Lagerkapazitäten und Zielbestände festgelegt werden.",
+          "Autonome NPC-Produktion darf keine unbegrenzte Waren- oder Goldproduktion erzeugen."
+        ]
+      },
+      "notes": [
+        "Spezialisierte Verarbeitung seltener Werkstoffe. Die Fertigung von Herzmetallbeschlägen ist keine automatische magische Veredelung des Herzmetalls selbst.",
+        "Alle Mengen, Prozesszeiten, Kapazitäten, Brennstoffbedarfe und Gebäudestufen bleiben bis zum Balancing offen."
+      ]
+    }
+  ]
+}

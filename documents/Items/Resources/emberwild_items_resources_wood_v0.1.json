@@ -1,0 +1,879 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.wood",
+        "version": "0.1",
+        "status": "draft",
+        "category": "resources",
+        "subcategory": "wood_and_forest",
+        "title": "Holz und Waldressourcen",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_levels": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        }
+    },
+    "items": [
+        {
+            "id": "res.wood.forest",
+            "name": "Waldholz",
+            "subcategory": "basic_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Allgemeines Holz aus gewöhnlichen Waldgebieten. Grundlage für Bauarbeiten, Möbel, Werkzeuge und Brennmaterial.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "forest_logging"
+            ],
+            "uses": [
+                "construction",
+                "carpentry",
+                "fuel"
+            ],
+            "tradable": true,
+            "notes": "Universelle Holzgrundressource."
+        },
+        {
+            "id": "res.wood.spruce",
+            "name": "Fichtenholz",
+            "subcategory": "basic_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Leichtes, geradlinig gewachsenes Nadelholz. Geeignet für Balken, Bretter und einfache Konstruktionen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "coniferous_forest"
+            ],
+            "uses": [
+                "construction",
+                "carpentry",
+                "fuel"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.oak",
+            "name": "Eichenholz",
+            "subcategory": "basic_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Dichtes, hartes und langlebiges Holz. Besonders geeignet für tragende Konstruktionen, Türen und hochwertige Möbel.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "deciduous_forest",
+                "ancient_forest"
+            ],
+            "uses": [
+                "construction",
+                "carpentry",
+                "tool_handles"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.birch",
+            "name": "Birkenholz",
+            "subcategory": "basic_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Helles und vergleichsweise leichtes Holz mit feiner Struktur. Vielseitig für Möbel, Innenausbau und Handwerk.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "birch_grove",
+                "mixed_forest"
+            ],
+            "uses": [
+                "carpentry",
+                "construction",
+                "crafting"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.beach",
+            "name": "Buchenholz",
+            "subcategory": "basic_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Gleichmäßig gewachsenes, festes Holz. Geschätzt für Möbel, Werkzeuge und feinere Holzarbeiten.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "deciduous_forest"
+            ],
+            "uses": [
+                "carpentry",
+                "tool_handles",
+                "construction"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.ash",
+            "name": "Eschenholz",
+            "subcategory": "basic_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Elastisches und belastbares Holz. Besonders geeignet für Bögen, Werkzeuggriffe und beanspruchte Bauteile.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "mixed_forest",
+                "river_forest"
+            ],
+            "uses": [
+                "bowmaking",
+                "tool_handles",
+                "carpentry"
+            ],
+            "tradable": true,
+            "notes": "Wichtiger Rohstoff für den Bogenbau."
+        },
+        {
+            "id": "res.wood.pine",
+            "name": "Kiefernholz",
+            "subcategory": "basic_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Harzreiches Nadelholz, das sich gut für einfache Konstruktionen, Brennmaterial und Holzverarbeitung eignet.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "coniferous_forest"
+            ],
+            "uses": [
+                "construction",
+                "fuel",
+                "carpentry"
+            ],
+            "tradable": true,
+            "notes": "Nebenprodukt kann Baumharz sein."
+        },
+        {
+            "id": "res.wood.root",
+            "name": "Wurzelholz",
+            "subcategory": "special_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "standard",
+            "description": "Unregelmäßig gewachsenes Holz aus kräftigen Wurzeln und unterirdischen Ausläufern alter Bäume.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "ancient_forest",
+                "root_network"
+            ],
+            "uses": [
+                "carpentry",
+                "crafting",
+                "alchemy"
+            ],
+            "tradable": true,
+            "notes": "Kann besondere Maserungen und Formen aufweisen."
+        },
+        {
+            "id": "res.wood.silvergrove",
+            "name": "Silberhainholz",
+            "subcategory": "special_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "high",
+            "description": "Helles, silbrig schimmerndes Holz aus alten Silberhainen. Seine feine Struktur macht es zu einem begehrten Werkstoff.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "silvergrove"
+            ],
+            "uses": [
+                "fine_carpentry",
+                "furniture",
+                "decoration"
+            ],
+            "tradable": true,
+            "notes": "Eigene Baumart der Emberwild-Lore."
+        },
+        {
+            "id": "res.wood.thornroot",
+            "name": "Dornwurzholz",
+            "subcategory": "special_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "high",
+            "description": "Dichtes, dunkles Holz mit stark verdrehtem Wuchs. Schwer zu bearbeiten, aber außergewöhnlich widerstandsfähig.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "thornwood_grove"
+            ],
+            "uses": [
+                "reinforced_construction",
+                "crafting",
+                "special_furniture"
+            ],
+            "tradable": true,
+            "notes": "Eigene Baumart der Emberwild-Lore."
+        },
+        {
+            "id": "res.wood.amberoak",
+            "name": "Bernsteineichenholz",
+            "subcategory": "special_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "high",
+            "description": "Goldbraunes Holz alter Eichen mit außergewöhnlicher Maserung. Besonders geschätzt für repräsentative Bauwerke und hochwertige Handwerkskunst.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "amberwood_forest"
+            ],
+            "uses": [
+                "fine_carpentry",
+                "luxury_furniture",
+                "decoration"
+            ],
+            "tradable": true,
+            "notes": "Eigene Baumart der Emberwild-Lore."
+        },
+        {
+            "id": "res.wood.weave",
+            "name": "Geflechtholz",
+            "subcategory": "magical_wood",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R4",
+            "quality": "exceptional",
+            "description": "Holz von Bäumen, deren Wurzeln eine starke Verbindung zum Geflecht besitzen. In ihm können schwache Resonanzen der ursprünglichen Lebenskraft erhalten bleiben.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "ancient_weave_groves"
+            ],
+            "uses": [
+                "arcane_crafting",
+                "special_construction",
+                "artifact_crafting"
+            ],
+            "tradable": true,
+            "notes": "Nach der Katastrophe nahezu verschwunden. Kann mit der Wiederherstellung magischer Knoten zurückkehren."
+        },
+        {
+            "id": "res.wood.deep_root",
+            "name": "Tiefenwurzelholz",
+            "subcategory": "underworld_wood",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "standard",
+            "description": "Holzartige Strukturen gewaltiger unterirdischer Wurzelgebilde. Zäh und feuchtigkeitsbeständig.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "deep_root_network"
+            ],
+            "uses": [
+                "construction",
+                "carpentry",
+                "crafting"
+            ],
+            "tradable": true,
+            "notes": "Unterwelt-spezifischer Werkstoff."
+        },
+        {
+            "id": "res.wood.mushroom",
+            "name": "Pilzholz",
+            "subcategory": "underworld_wood",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "standard",
+            "description": "Verdichtetes und ausgehärtetes Gewebe riesiger unterirdischer Pilzgewächse. Leicht und vielseitig verwendbar.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "giant_mushroom_forest"
+            ],
+            "uses": [
+                "light_construction",
+                "furniture",
+                "crafting"
+            ],
+            "tradable": true,
+            "notes": "Kein echtes Holz, wird wirtschaftlich als Holzersatz verwendet."
+        },
+        {
+            "id": "res.wood.crystal_bark",
+            "name": "Kristallrinde",
+            "subcategory": "underworld_wood",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "high",
+            "description": "Mineralisierte Pflanzenrinde aus tiefen Höhlensystemen. Enthält eingelagerte mineralische und magische Strukturen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "crystal_caverns",
+                "mineralized_groves"
+            ],
+            "uses": [
+                "arcane_crafting",
+                "decoration",
+                "special_materials"
+            ],
+            "tradable": true,
+            "notes": "Weitere magische Eigenschaften müssen loreseitig definiert werden."
+        },
+        {
+            "id": "res.wood.branch",
+            "name": "Äste",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "simple",
+            "description": "Abgebrochene oder gesammelte Zweige und Äste. Einfache Ressource für Brennmaterial und primitive Werkzeuge.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "forest_floor",
+                "tree_felling"
+            ],
+            "uses": [
+                "fuel",
+                "basic_crafting"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.kindling",
+            "name": "Reisig",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "simple",
+            "description": "Feine Zweige und trockenes Pflanzenmaterial zum Entfachen und Unterhalten kleiner Feuer.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "forest_floor",
+                "shrubland"
+            ],
+            "uses": [
+                "fuel",
+                "fire_starting"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.bark",
+            "name": "Baumrinde",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "simple",
+            "description": "Äußere Schicht verschiedener Baumarten. Je nach Art für Gerberei, Färberei und einfache Handwerksarbeiten geeignet.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "tree_felling",
+                "bark_harvesting"
+            ],
+            "uses": [
+                "tanning",
+                "dyeing",
+                "crafting"
+            ],
+            "tradable": true,
+            "notes": "Kann nach Baumart weiter differenziert werden."
+        },
+        {
+            "id": "res.wood.resin",
+            "name": "Baumharz",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Zähflüssiges Sekret harzreicher Bäume. Wird als Klebstoff, Dichtmittel und Bestandteil von Fackeln verwendet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "resinous_trees"
+            ],
+            "uses": [
+                "adhesives",
+                "sealing",
+                "fuel",
+                "crafting"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.sap",
+            "name": "Pflanzensaft",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "simple",
+            "description": "Gesammelter Saft verschiedener Bäume und Pflanzen. Kann als Ausgangsstoff für einfache Verarbeitung und Alchemie dienen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "sap_tapping"
+            ],
+            "uses": [
+                "alchemy",
+                "crafting"
+            ],
+            "tradable": true,
+            "notes": "Baumartabhängige Varianten sind möglich."
+        },
+        {
+            "id": "res.wood.root_fiber",
+            "name": "Wurzelfasern",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Faserige Bestandteile von Pflanzenwurzeln. Werden zu Schnüren, Seilen und einfachen Geweben verarbeitet.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "root_harvesting"
+            ],
+            "uses": [
+                "rope_making",
+                "textiles",
+                "crafting"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.chips",
+            "name": "Holzspäne",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "simple",
+            "description": "Kleine Holzreste, die beim Bearbeiten und Zersägen von Holz entstehen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "woodworking"
+            ],
+            "uses": [
+                "fuel",
+                "filler_material"
+            ],
+            "tradable": true,
+            "notes": "Entsteht als Nebenprodukt der Holzverarbeitung."
+        },
+        {
+            "id": "res.wood.moss",
+            "name": "Moos",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "simple",
+            "description": "Weiches Pflanzenmaterial aus feuchten Waldgebieten. Verwendbar für Dämmung, Dekoration und bestimmte Heilmittel.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "moist_forest",
+                "rock_surfaces"
+            ],
+            "uses": [
+                "insulation",
+                "alchemy",
+                "decoration"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.lichen",
+            "name": "Flechten",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "simple",
+            "description": "Symbiotische Organismen auf Baumrinden und Gestein. Einige Arten liefern Farbstoffe oder alchemistische Grundstoffe.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "forest_rocks",
+                "cavern_walls"
+            ],
+            "uses": [
+                "dyeing",
+                "alchemy"
+            ],
+            "tradable": true,
+            "notes": "Kann später in verschiedene Arten unterteilt werden."
+        },
+        {
+            "id": "res.wood.seed",
+            "name": "Baumsamen",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Samen gewöhnlicher und besonderer Baumarten. Grundlage für Aufforstung und gezielten Baumanbau.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "seed_collection",
+                "tree_harvesting"
+            ],
+            "uses": [
+                "forestry",
+                "cultivation"
+            ],
+            "tradable": true,
+            "notes": "Artabhängige Varianten erforderlich."
+        },
+        {
+            "id": "res.wood.cone",
+            "name": "Zapfen",
+            "subcategory": "forest_byproducts",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "simple",
+            "description": "Fruchtstände verschiedener Nadelbäume. Können zur Samengewinnung und als Brennmaterial verwendet werden.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "coniferous_forest"
+            ],
+            "uses": [
+                "forestry",
+                "fuel"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.glowmoss",
+            "name": "Leuchtmoos",
+            "subcategory": "underworld_forest",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "standard",
+            "description": "Biolumineszentes Moos, das in dunklen Höhlen und an feuchten Felswänden wächst. Dient als natürliche Lichtquelle und alchemistischer Grundstoff.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "glowing_caverns",
+                "underground_groves"
+            ],
+            "uses": [
+                "lighting",
+                "alchemy",
+                "decoration"
+            ],
+            "tradable": true,
+            "notes": "Lichtintensität und Haltbarkeit noch festzulegen."
+        },
+        {
+            "id": "res.wood.deep_lichen",
+            "name": "Tiefenflechten",
+            "subcategory": "underworld_forest",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "standard",
+            "description": "Robuste Flechten aus unterirdischen Ökosystemen. Werden für Farbstoffe, alchemistische Mischungen und medizinische Anwendungen gesammelt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "deep_caverns",
+                "underground_groves"
+            ],
+            "uses": [
+                "alchemy",
+                "dyeing",
+                "medicine"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.shadow_mushroom",
+            "name": "Schattenpilze",
+            "subcategory": "underworld_forest",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "standard",
+            "description": "Unterirdische Pilzgewächse, die in lichtarmen Gebieten gedeihen. Je nach Art als Nahrung oder alchemistischer Rohstoff geeignet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "mushroom_forest",
+                "humid_caverns"
+            ],
+            "uses": [
+                "food",
+                "alchemy"
+            ],
+            "tradable": true,
+            "notes": "Essbare und giftige Varianten müssen später unterschieden werden."
+        },
+        {
+            "id": "res.wood.cave_resin",
+            "name": "Höhlenharz",
+            "subcategory": "underworld_forest",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "standard",
+            "description": "Zähes pflanzliches Sekret unterirdischer Gewächse. Besitzt gute haftende und versiegelnde Eigenschaften.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "deep_root_network",
+                "underground_plants"
+            ],
+            "uses": [
+                "adhesives",
+                "sealing",
+                "alchemy"
+            ],
+            "tradable": true,
+            "notes": null
+        },
+        {
+            "id": "res.wood.weave_seed",
+            "name": "Geflechtssamen",
+            "subcategory": "magical_forest",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R4",
+            "quality": "exceptional",
+            "description": "Samen eines Baumes, dessen Existenz eng mit dem Geflecht verbunden ist. Kann unter geeigneten Bedingungen einen neuen Geflechtbaum hervorbringen.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "restored_weave_groves",
+                "ancient_sites"
+            ],
+            "uses": [
+                "special_forestry",
+                "arcane_crafting",
+                "world_restoration"
+            ],
+            "tradable": true,
+            "notes": "Wichtiger Gegenstand für die Wiederherstellung der Oberwelt."
+        },
+        {
+            "id": "res.wood.life_resin",
+            "name": "Lebensharz",
+            "subcategory": "magical_forest",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "high",
+            "description": "Seltenes Pflanzenharz mit Spuren ursprünglicher Lebenskraft. Wird für besondere alchemistische und handwerkliche Anwendungen benötigt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "weave_trees",
+                "ancient_trees"
+            ],
+            "uses": [
+                "alchemy",
+                "arcane_crafting",
+                "special_materials"
+            ],
+            "tradable": true,
+            "notes": "Magische Wirkung muss noch genauer definiert werden."
+        },
+        {
+            "id": "res.wood.aether_blossom",
+            "name": "Ätherblüte",
+            "subcategory": "magical_forest",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "exceptional",
+            "description": "Seltene Blüte mit einer ungewöhnlichen Resonanz zum Geflecht. Ihre Bestandteile werden für anspruchsvolle alchemistische und arkane Verfahren benötigt.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "magical_groves",
+                "resonance_sites"
+            ],
+            "uses": [
+                "alchemy",
+                "arcane_crafting"
+            ],
+            "tradable": true,
+            "notes": "Kein gewöhnlicher Waldrohstoff."
+        },
+        {
+            "id": "res.wood.memory_root",
+            "name": "Wurzel der Erinnerung",
+            "subcategory": "magical_forest",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R5",
+            "quality": "exceptional",
+            "description": "Überrest eines uralten Wurzelgebildes, das Resonanzen vergangener Zeiten im Geflecht bewahrt haben soll.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "ancient_weave_sites",
+                "forgotten_groves"
+            ],
+            "uses": [
+                "artifact_crafting",
+                "special_quests",
+                "arcane_research"
+            ],
+            "tradable": true,
+            "notes": "Lore-relevanter Rohstoff mit begrenzter Verfügbarkeit."
+        },
+        {
+            "id": "res.wood.firstwood",
+            "name": "Erstholz",
+            "subcategory": "magical_forest",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R6",
+            "quality": "exceptional",
+            "description": "Holz eines uralten Baumes aus einer Zeit, in der das Geflecht noch ungebrochen war. Seine Existenz gilt als außergewöhnlich und beinahe legendär.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "legendary_ancient_tree"
+            ],
+            "uses": [
+                "legendary_crafting",
+                "unique_artifacts",
+                "major_quests"
+            ],
+            "tradable": true,
+            "notes": "Einzigartiger Lore-Gegenstand. Verfügbarkeit und Spawnregeln gesondert festlegen."
+        }
+    ]
+}

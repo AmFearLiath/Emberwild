@@ -1,0 +1,25 @@
+{
+  "catalog_id": "E6",
+  "from_version": "0.2",
+  "to_version": "0.3",
+  "issue_ids": [
+    "MAT-028"
+  ],
+  "changes": [
+    {
+      "type": "correct_item_reference",
+      "id": "tool.fishing.fishing_tool_set",
+      "from": "Fangnetz",
+      "to": "Fischernetz",
+      "reason": "Das Set beschreibt Fischereiausrüstung. Fangnetz ist das eigenständige Jagdgerät; Fischernetz ist das passende kanonische Fischereigerät."
+    },
+    {
+      "type": "correct_typographical_error",
+      "id": "tool.fishing.cast_net",
+      "from": "Fischschwärfe",
+      "to": "Fischschwärme",
+      "reason": "Reine sprachliche Korrektur der Beschreibung ohne Änderung der Itemfunktion."
+    }
+  ],
+  "id_policy": "Alle 36 bestehenden Item-IDs bleiben unverändert. Es werden keine Items hinzugefügt, entfernt oder umbenannt."
+}

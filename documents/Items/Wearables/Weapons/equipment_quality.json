@@ -1,0 +1,46 @@
+{
+  "system_id": "equipment_quality.7_tiers",
+  "tiers": [
+    {
+      "key": "simple",
+      "display_name": "Einfach",
+      "color": "#929292"
+    },
+    {
+      "key": "normal",
+      "display_name": "Normal",
+      "color": "#36A66A"
+    },
+    {
+      "key": "good",
+      "display_name": "Gut",
+      "color": "#3985DF"
+    },
+    {
+      "key": "excellent",
+      "display_name": "Hervorragend",
+      "color": "#E6C33D"
+    },
+    {
+      "key": "excellent_plus",
+      "display_name": "Hervorragend+",
+      "color": "#E6C33D",
+      "visual_effect": "shadow_or_special_effect"
+    },
+    {
+      "key": "masterwork",
+      "display_name": "Meisterhaft",
+      "color": "#E58A32"
+    },
+    {
+      "key": "masterwork_plus",
+      "display_name": "Meisterhaft+",
+      "color": "#E58A32",
+      "visual_effect": "shadow_or_special_effect"
+    }
+  ],
+  "quality_is_separate_from_rarity_material_enchantments_sockets_and_upgrades": true,
+  "calculation": "recipe_materials_npc_capabilities_specializations_and_relevant_context; deterministic_for_identical_inputs",
+  "crafting_never_fails": true,
+  "negative_properties": "not_randomly_added_by_crafting"
+}

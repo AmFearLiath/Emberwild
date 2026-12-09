@@ -1,0 +1,142 @@
+{
+  "document": {
+    "id": "emberwild.items.tools.general_goods.source_dependencies",
+    "title": "E8 – Quellabhängigkeitsbericht",
+    "version": "0.3.0",
+    "status": "analysis_draft",
+    "language": "de"
+  },
+  "catalog_id": "E8",
+  "catalog_version": "0.3",
+  "source_file": "Items/Tools/emberwild_items_tools_general_goods_v0.3.json",
+  "summary": {
+    "items_analyzed": 59,
+    "distinct_source_identifiers": 18,
+    "source_references_total": 80,
+    "unresolved_source_identifiers": 18
+  },
+  "source_identifiers": [
+    {
+      "source_id": "Dichtungsmaterial",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Feuerstein",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Flachsseil",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Hanfseil",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Holz- oder Metallfassung",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Juteseil",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Keramikgehäuse",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Lederverstärkung",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Metallhaken",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Stahlstück",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "Verstärktes Hanfseil",
+      "references": 1,
+      "resolution": "unresolved_source_identifier",
+      "reason": "Die Quellenkennung ist im vorliegenden Archiv nicht als verbindliche, kanonische Bezugsquelle aufgelöst."
+    },
+    {
+      "source_id": "crafting_station.carpentry_workbench",
+      "references": 30,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist keine verbindliche, kanonische Produktionsstätten-ID für diese Quellenkennung definiert; der Produktionsstätten-Seed ist eine Planungsliste und kein verbindlicher Stationskatalog."
+    },
+    {
+      "source_id": "crafting_station.crafting_bench",
+      "references": 4,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist keine verbindliche, kanonische Produktionsstätten-ID für diese Quellenkennung definiert; der Produktionsstätten-Seed ist eine Planungsliste und kein verbindlicher Stationskatalog."
+    },
+    {
+      "source_id": "crafting_station.glassworks",
+      "references": 4,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist keine verbindliche, kanonische Produktionsstätten-ID für diese Quellenkennung definiert; der Produktionsstätten-Seed ist eine Planungsliste und kein verbindlicher Stationskatalog."
+    },
+    {
+      "source_id": "crafting_station.leatherworking_bench",
+      "references": 5,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist keine verbindliche, kanonische Produktionsstätten-ID für diese Quellenkennung definiert; der Produktionsstätten-Seed ist eine Planungsliste und kein verbindlicher Stationskatalog."
+    },
+    {
+      "source_id": "crafting_station.pottery_workshop",
+      "references": 9,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist keine verbindliche, kanonische Produktionsstätten-ID für diese Quellenkennung definiert; der Produktionsstätten-Seed ist eine Planungsliste und kein verbindlicher Stationskatalog."
+    },
+    {
+      "source_id": "crafting_station.smithy",
+      "references": 11,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist keine verbindliche, kanonische Produktionsstätten-ID für diese Quellenkennung definiert; der Produktionsstätten-Seed ist eine Planungsliste und kein verbindlicher Stationskatalog."
+    },
+    {
+      "source_id": "crafting_station.tailor_workbench",
+      "references": 6,
+      "resolution": "unresolved_station_identifier",
+      "reason": "Im Archiv ist keine verbindliche, kanonische Produktionsstätten-ID für diese Quellenkennung definiert; der Produktionsstätten-Seed ist eine Planungsliste und kein verbindlicher Stationskatalog."
+    }
+  ],
+  "interpretation": "Quellenkennungen werden nicht eigenmächtig in facility.*-Kennungen umgeschrieben. Der Produktionsstätten-Seed enthält Planungsvorschläge, ist aber kein verbindlicher Stationskatalog. Quellen wie Händler, Fundorte oder andere Bezugswege bleiben ebenfalls ungeklärt, sofern sie nicht separat kanonisch definiert sind.",
+  "non_numeric_dependencies": [
+    "Herstellungsrezepte und konkrete Materialkomponenten",
+    "Fassungsvermögen, Lagerkapazitäten und Belastungsgrenzen",
+    "Inventar- und Traglastwirkungen von Rucksäcken und Transportgegenständen",
+    "Dichtigkeit, Lebensmitteleignung und Haltbarkeit von Behältern",
+    "Funktionsregeln für Wasserfilter und austauschbare Filtereinsätze",
+    "Möbel-, Schlaf-, Licht- und Haushaltsinteraktionen"
+  ],
+  "rules": [
+    "Keine Mengen, Produktionszeiten, Werte oder Gewichte ableiten.",
+    "Keine zusätzlichen Item-IDs ohne eindeutige funktionale Abgrenzung anlegen.",
+    "Quellenkennungen erst nach einer verbindlichen Architekturentscheidung systemweit migrieren."
+  ]
+}

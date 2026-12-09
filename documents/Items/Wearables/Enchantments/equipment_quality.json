@@ -1,0 +1,14 @@
+{
+  "reference_only": true,
+  "system_id": "equipment_quality.7_tiers",
+  "tiers": [
+    "Einfach",
+    "Normal",
+    "Gut",
+    "Hervorragend",
+    "Hervorragend+",
+    "Meisterhaft",
+    "Meisterhaft+"
+  ],
+  "note": "Qualität bleibt eine separate Dimension; Verzauberungen und Eigenschaften definieren keine Qualitätsstufen."
+}

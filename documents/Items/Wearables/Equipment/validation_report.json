@@ -1,0 +1,54 @@
+{
+  "validation_status": "passed",
+  "counts": {
+    "crafting_recipes": 14,
+    "equipment_sets": 3,
+    "set_bonus_thresholds": 9
+  },
+  "checks": [
+    {
+      "check": "unique_recipe_ids",
+      "status": "passed",
+      "count": 14
+    },
+    {
+      "check": "unique_set_ids",
+      "status": "passed",
+      "count": 3
+    },
+    {
+      "check": "recipe_output_references",
+      "status": "passed",
+      "count": 14
+    },
+    {
+      "check": "recipe_material_references",
+      "status": "passed",
+      "count": 50
+    },
+    {
+      "check": "set_piece_references",
+      "status": "passed",
+      "count": 15
+    },
+    {
+      "check": "set_property_references",
+      "status": "passed"
+    },
+    {
+      "check": "deterministic_quality",
+      "status": "passed"
+    },
+    {
+      "check": "crafting_failure_disabled",
+      "status": "passed"
+    }
+  ],
+  "notes": [
+    "All outputs resolve to existing item definitions.",
+    "All material inputs resolve to the existing material catalog.",
+    "Set pieces and property references resolve to existing catalogs.",
+    "NPC service references are integration contracts, not NPC subsystem implementations.",
+    "The recipe list is an initial representative batch, not exhaustive coverage."
+  ]
+}

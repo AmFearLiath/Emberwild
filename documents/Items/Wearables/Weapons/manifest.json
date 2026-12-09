@@ -1,0 +1,36 @@
+{
+  "catalog": "Emberwild Weapons",
+  "catalog_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "created": "2026-11-12",
+  "language": "de-DE",
+  "status": "initial_baseline_catalog",
+  "files": [
+    "weapons.json",
+    "weapon_families.json",
+    "weapon_proficiency.json",
+    "weapon_techniques.json",
+    "combat_rules.json",
+    "equipment_quality.json",
+    "validation_report.json",
+    "README.md"
+  ],
+  "id_policy": {
+    "format": "weapon.{hand_usage}.{family}.{subtype}.{stable_suffix}",
+    "suffix": "first_8_hex_characters_of_sha1_of_canonical_path",
+    "immutable_after_registration": true,
+    "generated_by": "catalog_importer",
+    "item_key_separate_from_display_name": true
+  },
+  "planned_external_catalog_keys": [
+    "ammunition.arrow",
+    "ammunition.bolt",
+    "ammunition.throwing_axe",
+    "ammunition.throwing_knife",
+    "magic.domain",
+    "attribute.strength",
+    "attribute.dexterity",
+    "attribute.intelligence",
+    "attribute.willpower"
+  ]
+}

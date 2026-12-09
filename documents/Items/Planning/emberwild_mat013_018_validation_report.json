@@ -1,0 +1,24 @@
+{
+  "section": "MAT-013-018",
+  "status": "passed",
+  "json_file_count": 96,
+  "catalog_count": 34,
+  "canonical_item_count": 999,
+  "id_collision_count": 0,
+  "alias_count": 14,
+  "resolved_issues": [
+    "MAT-013",
+    "MAT-014",
+    "MAT-015",
+    "MAT-016",
+    "MAT-017",
+    "MAT-018"
+  ],
+  "checks": [
+    "all JSON files parse",
+    "no duplicate canonical IDs",
+    "all alias targets resolve",
+    "all active catalog source files exist",
+    "all registry items map to active catalog files"
+  ]
+}

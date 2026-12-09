@@ -1,0 +1,1347 @@
+/* ==========================================================================
+   Emberwild Building System UI — Architect Sidebar & Fixed Full-Width Header
+   Theme: Ornate Gothic Dark-Fantasy ("Zitadelle & Weiler")
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   HUD SUPPRESSION DURING BUILD MODE
+   -------------------------------------------------------------------------- */
+body.build-mode-active #hud {
+  display: none !important;
+}
+
+body.build-mode-active #crown-hud-bar {
+  display: none !important;
+}
+
+body.build-mode-active #hud-quests {
+  display: none !important;
+}
+
+body.build-mode-active #hud-minimap {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   ROOT CONTAINER
+   -------------------------------------------------------------------------- */
+.ew-build-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  user-select: none;
+  font-family: var(--font-display, Georgia, serif);
+  color: #eedcc0;
+}
+
+.ew-build-hud.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. SLENDER FULL-WIDTH TOP HEADER BAR
+   -------------------------------------------------------------------------- */
+.ew-build-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background:
+    linear-gradient(180deg, rgba(24, 19, 14, 0.98) 0%, rgba(13, 10, 8, 0.99) 100%),
+    url('../../../assets/icons/portraits/characters/backgrounds/Background_15.png') center/cover;
+  border-bottom: 1.5px solid #8e6c38;
+  box-shadow:
+    0 4px 22px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 224, 150, 0.25);
+  pointer-events: auto;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+/* Top Left: Title Badge */
+.ew-build-top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+}
+
+.ew-build-top-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 6px rgba(230, 185, 90, 0.45));
+}
+
+.ew-build-top-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ew-build-top-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: linear-gradient(180deg, #fff3d6 0%, #e2ba6b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Center: Resources Strip */
+.ew-build-res-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ew-build-res-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: rgba(14, 11, 8, 0.75);
+  border: 1px solid rgba(160, 122, 55, 0.35);
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f7ebd7;
+}
+
+.ew-build-res-icon {
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ew-build-res-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ew-build-res-val {
+  font-feature-settings: 'tnum';
+  letter-spacing: 0.02em;
+}
+
+/* Right: Action Buttons */
+.ew-build-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ew-build-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 10px;
+  background: linear-gradient(180deg, #2b2319 0%, #19140e 100%);
+  border: 1px solid #7c5e2d;
+  border-radius: 4px;
+  color: #e8d6b5;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ew-build-tool-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ew-build-tool-btn:hover {
+  background: linear-gradient(180deg, #3c3021 0%, #241c13 100%);
+  border-color: #d6ad5c;
+  color: #fff3d6;
+  transform: translateY(-1px);
+}
+
+.ew-build-tool-btn.active {
+  background: linear-gradient(180deg, #4b3819 0%, #2d200c 100%);
+  border-color: #f3c969;
+  color: #ffe299;
+  box-shadow: 0 0 10px rgba(243, 201, 105, 0.35);
+}
+
+.ew-build-tool-btn.move.active {
+  background: linear-gradient(180deg, #1d3d52 0%, #0d1e2b 100%);
+  border-color: #38bdf8;
+  color: #bae6fd;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.ew-build-tool-btn.path.active {
+  background: linear-gradient(180deg, #2a3a1f 0%, #15220f 100%);
+  border-color: #52c41a;
+  color: #d9f7be;
+  box-shadow: 0 0 12px rgba(82, 196, 26, 0.45);
+}
+
+.ew-build-tool-btn.demolish.active {
+  background: linear-gradient(180deg, #5e1d18 0%, #360f0c 100%);
+  border-color: #ff6252;
+  color: #ffd4cf;
+  box-shadow: 0 0 12px rgba(255, 78, 62, 0.45);
+}
+
+.ew-build-tool-btn.icon-only {
+  width: 28px;
+  height: 27px;
+  padding: 0;
+  justify-content: center;
+}
+
+.ew-build-tool-btn.icon-only svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ew-build-tool-btn.disabled,
+.ew-build-tool-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.8);
+}
+
+.ew-build-tool-divider {
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(180deg, rgba(214, 173, 92, 0.05) 0%, rgba(214, 173, 92, 0.4) 50%, rgba(214, 173, 92, 0.05) 100%);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+.ew-build-tool-btn.save {
+  background: linear-gradient(180deg, #382c16 0%, #1e170a 100%);
+  border-color: #bfa14c;
+  color: #ffdf88;
+}
+
+.ew-build-tool-btn.save:hover {
+  background: linear-gradient(180deg, #4d3d1e 0%, #29200e 100%);
+  border-color: #ffd878;
+  color: #fff6d9;
+  box-shadow: 0 0 12px rgba(255, 216, 120, 0.4);
+}
+
+.ew-build-tool-btn.save.pulse {
+  animation: ew-save-glow 2s infinite ease-in-out;
+  border-color: #ffd269;
+}
+
+@keyframes ew-save-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 210, 105, 0.25);
+    border-color: #c9a349;
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(255, 210, 105, 0.65);
+    border-color: #ffe699;
+  }
+}
+
+.ew-build-tool-btn.cancel {
+  background: linear-gradient(180deg, #361f1c 0%, #1f1110 100%);
+  border-color: #9c4b42;
+  color: #f7b2a9;
+}
+
+.ew-build-tool-btn.cancel:hover {
+  background: linear-gradient(180deg, #4a2723 0%, #2b1412 100%);
+  border-color: #f87171;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.4);
+}
+
+.ew-build-tool-btn.close-btn {
+  background: linear-gradient(180deg, #3a2220 0%, #211210 100%);
+  border-color: #8c4c42;
+  color: #f3c9c2;
+}
+
+.ew-build-tool-btn.close-btn:hover {
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   DARK-FANTASY GOTHIC TOOLTIP
+   -------------------------------------------------------------------------- */
+.ew-build-tooltip {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(24, 18, 14, 0.97) 0%, rgba(13, 10, 8, 0.99) 100%);
+  border: 1px solid #c9a349;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85), 0 0 12px rgba(201, 163, 73, 0.25), inset 0 0 10px rgba(0, 0, 0, 0.6);
+  border-radius: 5px;
+  padding: 8px 12px;
+  max-width: 280px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  font-family: inherit;
+}
+
+.ew-build-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ew-build-tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(201, 163, 73, 0.25);
+}
+
+.ew-build-tooltip-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff2d1;
+  letter-spacing: 0.03em;
+}
+
+.ew-build-tooltip-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffd878;
+  background: rgba(243, 201, 105, 0.15);
+  border: 1px solid rgba(243, 201, 105, 0.4);
+  border-radius: 3px;
+  padding: 1px 5px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.ew-build-tooltip-desc {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #c9bea9;
+}
+
+/* --------------------------------------------------------------------------
+   2. LEFT SIDEBAR: COMPACT VERTICAL CARDS WITH ICON TABS ABOVE
+   -------------------------------------------------------------------------- */
+.ew-build-sidebar {
+  position: fixed;
+  left: 14px;
+  top: 50px;
+  bottom: 14px;
+  width: 295px;
+  max-width: calc(100vw - 28px);
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(22, 18, 14, 0.97) 0%, rgba(13, 11, 9, 0.99) 100%),
+    url('../../../assets/icons/portraits/characters/backgrounds/Background_15.png') center/cover;
+  border: 1.5px solid #8e6c38;
+  border-radius: 8px;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 224, 150, 0.25),
+    inset 0 0 24px rgba(0, 0, 0, 0.7);
+  pointer-events: auto;
+  overflow: hidden;
+  z-index: 92;
+}
+
+/* Category Tabs Strip: Pure Icons Row with Gothic Tooltips */
+.ew-build-cat-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: rgba(10, 8, 6, 0.75);
+  border-bottom: 1px solid rgba(142, 108, 56, 0.4);
+}
+
+.ew-build-cat-tab {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #241d15 0%, #17120d 100%);
+  border: 1px solid #5a4425;
+  border-radius: 4px;
+  color: #cdbc9f;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ew-build-cat-tab svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.ew-build-cat-tab:hover {
+  background: linear-gradient(180deg, #34281b 0%, #201811 100%);
+  border-color: #b08945;
+  color: #fff2d1;
+  transform: translateY(-1px);
+}
+
+.ew-build-cat-tab.active {
+  background: linear-gradient(180deg, #44331b 0%, #2a1f10 100%);
+  border-color: #f3c969;
+  color: #ffe6a3;
+  box-shadow: 0 0 10px rgba(243, 201, 105, 0.35), inset 0 1px 0 rgba(255, 230, 160, 0.3);
+}
+
+/* Category Banner */
+.ew-build-cat-banner {
+  padding: 6px 10px;
+  background: rgba(18, 14, 10, 0.75);
+  border-bottom: 1px solid rgba(120, 90, 45, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ew-build-cat-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f5cd70;
+  letter-spacing: 0.03em;
+}
+
+.ew-build-cat-banner-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+}
+
+.ew-build-cat-banner-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ew-build-cat-banner-sub {
+  font-size: 10.5px;
+  color: #9f8d75;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Search Row */
+.ew-build-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: rgba(12, 10, 8, 0.85);
+  border-bottom: 1px solid rgba(110, 80, 40, 0.35);
+}
+
+.ew-build-search-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.ew-build-search-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ew-build-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 11.5px;
+  color: #eedcc0;
+}
+
+.ew-build-search-input::placeholder {
+  color: #7b6a54;
+  font-style: italic;
+}
+
+/* Cards List Container */
+.ew-build-cards-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Gothic Custom Scrollbar */
+.ew-build-cards-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ew-build-cards-list::-webkit-scrollbar-track {
+  background: rgba(15, 12, 9, 0.6);
+}
+
+.ew-build-cards-list::-webkit-scrollbar-thumb {
+  background: #6e5229;
+  border-radius: 3px;
+}
+
+.ew-build-cards-list::-webkit-scrollbar-thumb:hover {
+  background: #ad8442;
+}
+
+/* Empty State */
+.ew-build-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+  text-align: center;
+  color: #94806a;
+  gap: 6px;
+}
+
+.ew-build-empty-kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #c4a77d;
+}
+
+.ew-build-empty-sub {
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   3. BUILDING SELECTION CARD (Compact Dark-Fantasy Layout)
+   -------------------------------------------------------------------------- */
+.ew-build-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, rgba(30, 24, 18, 0.92) 0%, rgba(18, 14, 11, 0.96) 100%);
+  border: 1px solid #5a4324;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+  position: relative;
+}
+
+.ew-build-card:hover {
+  background: linear-gradient(180deg, rgba(42, 34, 25, 0.95) 0%, rgba(26, 20, 15, 0.98) 100%);
+  border-color: #c49a4e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+
+.ew-build-card.selected {
+  background: linear-gradient(180deg, rgba(54, 42, 22, 0.96) 0%, rgba(32, 24, 13, 0.98) 100%);
+  border-color: #f5cd70;
+  box-shadow:
+    0 0 14px rgba(245, 205, 112, 0.35),
+    inset 0 1px 0 rgba(255, 235, 175, 0.3);
+}
+
+.ew-build-card.unaffordable {
+  opacity: 0.72;
+}
+
+/* Card Left Thumbnail Box */
+.ew-build-card-thumb {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  background: radial-gradient(circle, rgba(45, 36, 24, 0.9) 0%, rgba(16, 12, 9, 0.95) 100%);
+  border: 1px solid #785a2c;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+.ew-build-thumb-frame {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ew-build-thumb-frame svg {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+/* Card Info Column */
+.ew-build-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ew-build-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f4e4cc;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ew-build-card.selected .ew-build-card-title {
+  color: #fff1d4;
+  text-shadow: 0 0 6px rgba(245, 205, 112, 0.4);
+}
+
+.ew-build-card-sub {
+  font-size: 10.5px;
+  color: #a19079;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bonus Badge (emerald/amber pill) */
+.ew-build-card-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 1px 5px;
+  background: rgba(20, 52, 28, 0.7);
+  border: 1px solid rgba(72, 175, 96, 0.4);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #86efac;
+  margin-top: 2px;
+  letter-spacing: 0.01em;
+}
+
+/* Cost Chips Row */
+.ew-build-card-costs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.ew-build-cost-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  background: rgba(14, 11, 8, 0.8);
+  border: 1px solid rgba(150, 115, 52, 0.35);
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e8d7be;
+}
+
+.ew-build-cost-icon {
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ew-build-cost-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ew-build-cost-chip.lacking {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(60, 15, 15, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   4. SIDEBAR FOOTER (Live Village KPIs)
+   -------------------------------------------------------------------------- */
+.ew-build-sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 6px 8px;
+  background: rgba(10, 8, 6, 0.85);
+  border-top: 1px solid rgba(130, 95, 45, 0.4);
+}
+
+.ew-build-footer-pill {
+  font-size: 10.5px;
+  color: #d6c5aa;
+}
+
+.ew-build-footer-pill strong {
+  color: #f5cd70;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   5. MOUSE CURSOR HOVER PILL HUD
+   -------------------------------------------------------------------------- */
+.ew-build-cursor-pill {
+  position: fixed;
+  transform: translate(18px, 18px);
+  padding: 6px 12px;
+  background: rgba(14, 11, 8, 0.93);
+  border: 1.5px solid #8e6c38;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 120;
+  transition: opacity 0.12s ease;
+}
+
+.ew-build-cursor-pill.hidden {
+  display: none !important;
+}
+
+.ew-build-cursor-pill.valid {
+  border-color: #22c55e;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
+}
+
+.ew-build-cursor-pill.invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
+}
+
+.ew-build-cursor-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #fff3d6;
+}
+
+.ew-build-cursor-rot {
+  font-size: 10.5px;
+  color: #d4a754;
+  background: rgba(45, 34, 18, 0.8);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(180, 138, 60, 0.35);
+}
+
+.ew-build-cursor-status {
+  font-size: 11px;
+  color: #d9cab3;
+}
+
+.ew-build-cursor-pill.invalid .ew-build-cursor-status {
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   8. WEGEBAU & PFADE TERRAFORMING PALETTE
+   -------------------------------------------------------------------------- */
+.ew-build-path-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+}
+
+.ew-build-path-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f3c969;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.ew-build-path-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(22, 17, 13, 0.92);
+  border: 1px solid rgba(142, 108, 56, 0.45);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ew-build-path-item:hover {
+  background: rgba(35, 27, 20, 0.96);
+  border-color: #d6ad5c;
+  transform: translateX(2px);
+}
+
+.ew-build-path-item.active {
+  background: linear-gradient(90deg, rgba(55, 42, 27, 0.95) 0%, rgba(30, 23, 16, 0.98) 100%);
+  border-color: #f3c969;
+  box-shadow: 0 0 14px rgba(243, 201, 105, 0.25), inset 0 0 8px rgba(243, 201, 105, 0.1);
+}
+
+.ew-build-path-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  flex-shrink: 0;
+}
+
+.ew-build-path-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ew-build-path-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff2d1;
+}
+
+.ew-build-path-sub {
+  font-size: 10.5px;
+  color: #baa388;
+  line-height: 1.25;
+}
+
+.ew-build-path-sizes {
+  display: flex;
+  gap: 8px;
+}
+
+.ew-build-path-size-btn {
+  flex: 1;
+  height: 32px;
+  background: linear-gradient(180deg, #2b2319 0%, #19140e 100%);
+  border: 1px solid #7c5e2d;
+  border-radius: 4px;
+  color: #e8d6b5;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ew-build-path-size-btn:hover {
+  border-color: #d6ad5c;
+  color: #fff3d6;
+}
+
+.ew-build-path-size-btn.active {
+  background: linear-gradient(180deg, #4b3819 0%, #2d200c 100%);
+  border-color: #f3c969;
+  color: #ffe299;
+  box-shadow: 0 0 10px rgba(243, 201, 105, 0.35);
+}
+
+.ew-build-path-hint {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: rgba(30, 24, 18, 0.7);
+  border-left: 3px solid #f3c969;
+  border-radius: 0 4px 4px 0;
+}
+
+.ew-build-path-hint-title {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  color: #f3c969;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.ew-build-path-hint-text {
+  font-size: 11px;
+  color: #d4c2a5;
+  line-height: 1.35;
+}
+
+/* =========================================================================
+   LOCKED BLUEPRINTS & PROGRESSION BADGES
+   ========================================================================= */
+.ew-build-card.locked {
+  filter: grayscale(0.45);
+  opacity: 0.72;
+  border-color: rgba(120, 90, 60, 0.45);
+  cursor: not-allowed;
+  background: linear-gradient(180deg, rgba(24, 20, 16, 0.94) 0%, rgba(14, 11, 9, 0.98) 100%);
+}
+
+.ew-build-card.locked:hover {
+  filter: grayscale(0.25);
+  opacity: 0.92;
+  border-color: #d97706;
+  transform: none;
+  box-shadow: 0 0 12px rgba(217, 119, 6, 0.35);
+}
+
+.ew-build-card-lock-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1a1410;
+  border: 1.5px solid #d97706;
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.6);
+  z-index: 2;
+}
+
+.ew-build-card-lock-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ew-build-card-unlock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  margin-top: 2px;
+  border-radius: 3px;
+  background: rgba(45, 25, 12, 0.85);
+  border: 1px solid rgba(217, 119, 6, 0.5);
+  color: #fcd34d;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.ew-build-lock-mini-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 10px;
+  height: 10px;
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+.ew-build-lock-mini-icon svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* =========================================================================
+   TINT SELECTOR & FINISH PALETTE BAR
+   ========================================================================= */
+.ew-build-tint-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 10px;
+  margin: 0 8px 6px 8px;
+  background: linear-gradient(180deg, rgba(32, 25, 18, 0.88) 0%, rgba(18, 14, 11, 0.94) 100%);
+  border: 1px solid #5a4324;
+  border-radius: 5px;
+}
+
+.ew-build-tint-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.ew-build-tint-icon {
+  display: inline-flex;
+  width: 13px;
+  height: 13px;
+  color: #f5cd70;
+}
+
+.ew-build-tint-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ew-build-tint-title {
+  color: #a8947e;
+  font-weight: 600;
+}
+
+.ew-build-tint-current {
+  margin-left: auto;
+  color: #f5cd70;
+  font-weight: 700;
+  font-size: 10.5px;
+}
+
+.ew-build-tint-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.ew-build-tint-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #5a4324;
+  background: #14100c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.ew-build-tint-swatch:hover {
+  transform: scale(1.18);
+  border-color: #f5cd70;
+  box-shadow: 0 0 6px rgba(245, 205, 112, 0.5);
+}
+
+.ew-build-tint-swatch.active {
+  border-color: #fff0be;
+  box-shadow: 0 0 8px rgba(245, 205, 112, 0.85);
+  transform: scale(1.22);
+}
+
+.ew-build-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.ew-build-swatch-dot.natural {
+  background: conic-gradient(from 0deg, #8b6743, #d4af37, #942224, #72777d, #8b6743);
+}
+
+/* --------------------------------------------------------------------------
+   BUILDING WORKSHOP INTEGRATION IN BUILD MODE
+   -------------------------------------------------------------------------- */
+.ew-workshop-open-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, rgba(38, 28, 16, 0.96) 0%, rgba(20, 15, 10, 0.96) 100%);
+  border: 1.5px solid #d4af37;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 14px rgba(212, 175, 55, 0.15);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ew-workshop-open-hero-card:hover {
+  transform: translateY(-2px);
+  border-color: #ffd700;
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.3), inset 0 0 20px rgba(212, 175, 55, 0.25);
+}
+
+.ew-workshop-hero-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #ffd700;
+}
+
+.ew-workshop-hero-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ew-workshop-hero-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ew-workshop-hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff0be;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.ew-workshop-hero-desc {
+  font-size: 11px;
+  color: #bfa888;
+  line-height: 1.3;
+}
+
+.ew-workshop-hero-btn {
+  padding: 6px 12px;
+  background: linear-gradient(180deg, #d4af37 0%, #997819 100%);
+  border: 1px solid #ffd700;
+  border-radius: 4px;
+  color: #140d04;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: all 0.15s ease;
+}
+
+.ew-workshop-hero-btn:hover {
+  background: linear-gradient(180deg, #ffe066 0%, #b89222 100%);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.ew-build-custom-card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  cursor: pointer;
+}
+
+.ew-build-custom-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(90, 67, 36, 0.45);
+}
+
+.ew-custom-card-action-btn {
+  padding: 3px 8px;
+  background: rgba(40, 30, 20, 0.85);
+  border: 1px solid #75552b;
+  border-radius: 3px;
+  color: #e2ccaa;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ew-custom-card-action-btn:hover {
+  background: rgba(70, 50, 30, 0.95);
+  border-color: #f5cd70;
+  color: #fff0be;
+}
+
+/* --------------------------------------------------------------------------
+   DRAGGABLE & COLLAPSIBLE SIDEBAR HEADER (UNIFIED AAA CAD STYLE)
+   -------------------------------------------------------------------------- */
+.ew-build-sidebar-drag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: linear-gradient(180deg, rgba(42, 31, 19, 0.96) 0%, rgba(22, 16, 10, 0.98) 100%);
+  border-bottom: 1px solid rgba(212, 163, 89, 0.35);
+}
+
+.ew-build-sidebar-drag-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5cd70;
+}
+
+.ew-build-sidebar-grip {
+  display: inline-flex;
+  align-items: center;
+  color: #ad8442;
+}
+
+.ew-build-sidebar-body-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   GOTHIC BUILD MODE CONTEXT MENU
+   -------------------------------------------------------------------------- */
+.ew-build-context-menu {
+  position: fixed;
+  z-index: 120;
+  width: 275px;
+  background:
+    linear-gradient(180deg, rgba(20, 16, 12, 0.98) 0%, rgba(10, 8, 6, 0.99) 100%),
+    url('../../../assets/icons/portraits/characters/backgrounds/Background_15.png') center/cover;
+  border: 1.5px solid #8e6c38;
+  border-radius: 4px;
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.92),
+    0 0 16px rgba(196, 154, 78, 0.22),
+    inset 0 1px 0 rgba(255, 230, 160, 0.3);
+  padding: 8px 0;
+  pointer-events: auto;
+  font-family: var(--font-display, Georgia, serif);
+  user-select: none;
+  backdrop-filter: blur(8px);
+}
+
+.ew-build-context-menu.hidden {
+  display: none !important;
+}
+
+.ew-bcm-header {
+  padding: 8px 14px 10px;
+  border-bottom: 1px solid rgba(142, 108, 56, 0.45);
+  margin-bottom: 6px;
+  background: linear-gradient(180deg, rgba(230, 185, 90, 0.12) 0%, transparent 100%);
+}
+
+.ew-bcm-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #e6b95a;
+  background: rgba(142, 108, 56, 0.28);
+  border: 1px solid rgba(230, 185, 90, 0.4);
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.ew-bcm-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff2d4;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.ew-bcm-sub {
+  font-size: 11px;
+  color: #bfa57c;
+  margin-top: 2px;
+}
+
+.ew-bcm-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 6px;
+}
+
+.ew-bcm-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  color: #eedcc0;
+  font-size: 12.5px;
+}
+
+.ew-bcm-item:hover {
+  background: linear-gradient(90deg, rgba(230, 185, 90, 0.22) 0%, rgba(142, 108, 56, 0.08) 100%);
+  color: #fff4db;
+  transform: translateX(2px);
+}
+
+.ew-bcm-item.danger:hover {
+  background: linear-gradient(90deg, rgba(220, 60, 60, 0.28) 0%, rgba(140, 20, 20, 0.1) 100%);
+  color: #ff9999;
+}
+
+.ew-bcm-item-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ew-bcm-item-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ew-bcm-item-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ew-bcm-item-key {
+  font-size: 10px;
+  font-family: monospace;
+  color: #c9ab74;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(142, 108, 56, 0.5);
+  padding: 2px 6px;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ew-bcm-divider {
+  height: 1px;
+  background: rgba(142, 108, 56, 0.35);
+  margin: 5px 6px;
+}
+
+

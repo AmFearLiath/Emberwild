@@ -1,0 +1,1567 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.3",
+  "category_id": "E8",
+  "category": "Werkzeuge und Gebrauchsgegenstände",
+  "subcategory": "Allgemeine Gebrauchsgegenstände",
+  "version": "0.3",
+  "status": "draft",
+  "items": [
+    {
+      "id": "goods.general.wooden_crate",
+      "name": "Holzkiste",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfache Kiste aus Holzbrettern zur Aufbewahrung und zum Transport von Gegenständen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "storage",
+        "transport",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Grundlegender Lagergegenstand. Lagerkapazität und Gewichtslimit werden über das Inventarsystem definiert."
+    },
+    {
+      "id": "goods.general.reinforced_crate",
+      "name": "Verstärkte Holzkiste",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Stabile Holzkiste mit Metallbeschlägen und verstärkten Verbindungen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "storage",
+        "transport",
+        "heavy_goods_storage"
+      ],
+      "tradable": true,
+      "notes": "Kann höhere Belastungen aushalten als eine gewöhnliche Holzkiste."
+    },
+    {
+      "id": "goods.general.small_wooden_chest",
+      "name": "Kleine Truhe",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Kompakte Truhe mit Deckel zur sicheren Aufbewahrung persönlicher Gegenstände.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "personal_storage",
+        "household",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Kann später mit Schlössern und individuellen Gestaltungselementen erweitert werden."
+    },
+    {
+      "id": "goods.general.lockable_chest",
+      "name": "Abschließbare Truhe",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Robuste Truhe mit Schloss und verstärktem Verschlussmechanismus.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench",
+        "crafting_station.smithy"
+      ],
+      "uses": [
+        "secure_storage",
+        "personal_storage"
+      ],
+      "tradable": true,
+      "notes": "Die tatsächlichen Zugriffsrechte werden durch das Berechtigungssystem geregelt, nicht allein durch das Schloss."
+    },
+    {
+      "id": "goods.general.wooden_barrel",
+      "name": "Holzfass",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Aus Holzdauben gefertigtes Fass zur Lagerung und zum Transport von Flüssigkeiten oder geeigneten Schüttgütern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "liquid_storage",
+        "bulk_storage",
+        "transport"
+      ],
+      "tradable": true,
+      "notes": "Lebensmitteleignung und Dichtigkeit hängen von Material und Verarbeitung ab."
+    },
+    {
+      "id": "goods.general.small_barrel",
+      "name": "Kleines Fass",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Kleines Holzfass für begrenzte Mengen Flüssigkeiten, Lebensmittel oder Handelswaren.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "liquid_storage",
+        "food_storage",
+        "transport"
+      ],
+      "tradable": true,
+      "notes": "Geeignet für kleinere Haushalte und mobile Händler."
+    },
+    {
+      "id": "goods.general.storage_sack",
+      "name": "Aufbewahrungssack",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfacher Sack aus robustem Gewebe zur Aufbewahrung und zum Transport von Schüttgütern.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.tailor_workbench"
+      ],
+      "uses": [
+        "storage",
+        "bulk_transport",
+        "resource_transport"
+      ],
+      "tradable": true,
+      "notes": "Kann für Getreide, Saatgut, Erde und andere geeignete Materialien verwendet werden."
+    },
+    {
+      "id": "goods.general.large_storage_sack",
+      "name": "Großer Lagersack",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Großer, verstärkter Sack mit hoher Aufnahmekapazität für den Transport umfangreicher Materialmengen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.tailor_workbench"
+      ],
+      "uses": [
+        "bulk_storage",
+        "resource_transport"
+      ],
+      "tradable": true,
+      "notes": "Kapazität und Belastungsgrenze müssen mit dem Inventar- und Transportsystem abgestimmt werden."
+    },
+    {
+      "id": "goods.general.wicker_basket",
+      "name": "Flechtkorb",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Leichter Korb aus geflochtenen Pflanzenfasern oder biegsamen Zweigen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.crafting_bench"
+      ],
+      "uses": [
+        "storage",
+        "harvesting",
+        "food_transport"
+      ],
+      "tradable": true,
+      "notes": "Besonders geeignet für Erntegut und leichte Waren."
+    },
+    {
+      "id": "goods.general.reinforced_basket",
+      "name": "Verstärkter Korb",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Stabiler Flechtkorb mit verstärktem Rahmen und belastbaren Tragegriffen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "harvesting",
+        "transport",
+        "storage"
+      ],
+      "tradable": true,
+      "notes": "Für schwerere Ernte und häufigen Transport ausgelegt."
+    },
+    {
+      "id": "goods.general.clay_jug",
+      "name": "Tonkrug",
+      "category": "general_goods",
+      "subcategory": "containers",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gebrannter Keramikkrug zur Aufbewahrung und zum Ausschank von Flüssigkeiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.pottery_workshop"
+      ],
+      "uses": [
+        "liquid_storage",
+        "serving",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Fassungsvermögen und Flüssigkeitseignung hängen von der Ausführung ab."
+    },
+    {
+      "id": "goods.general.ceramic_bottle",
+      "name": "Keramikflasche",
+      "category": "general_goods",
+      "subcategory": "containers",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Schmale Flasche aus gebranntem Ton zur Aufbewahrung von Flüssigkeiten und Ölen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.pottery_workshop"
+      ],
+      "uses": [
+        "liquid_storage",
+        "oil_storage",
+        "transport"
+      ],
+      "tradable": true,
+      "notes": "Eine wiederverwendbare Flasche. Abfüllbare Getränke und Öle bleiben eigenständige Items."
+    },
+    {
+      "id": "goods.general.glass_bottle",
+      "name": "Glasflasche",
+      "category": "general_goods",
+      "subcategory": "containers",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Wiederverwendbare Flasche aus Glas zur Aufbewahrung von Getränken, Ölen und anderen Flüssigkeiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.glassworks"
+      ],
+      "uses": [
+        "liquid_storage",
+        "bottling",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Nicht mit kleinen Verbrauchsphiolen für Tränke gleichzusetzen."
+    },
+    {
+      "id": "goods.general.glass_jar",
+      "name": "Einmachglas",
+      "category": "general_goods",
+      "subcategory": "containers",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Glasgefäß mit weiter Öffnung zur Aufbewahrung von Lebensmitteln und anderen festen oder pastösen Materialien.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.glassworks"
+      ],
+      "uses": [
+        "food_storage",
+        "preservation",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Verschlüsse und Konservierungsmechaniken werden separat behandelt."
+    },
+    {
+      "id": "goods.general.wooden_bucket",
+      "name": "Holzeimer",
+      "category": "general_goods",
+      "subcategory": "containers",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eimer aus Holzdauben mit Tragegriff zum Transport von Wasser und anderen geeigneten Materialien.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "water_transport",
+        "household",
+        "agriculture"
+      ],
+      "tradable": true,
+      "notes": "Von Melkeimer und Wassertrog aus E6 beziehungsweise Tierhaltungsausstattung abgrenzen."
+    },
+    {
+      "id": "goods.general.metal_bucket",
+      "name": "Metalleimer",
+      "category": "general_goods",
+      "subcategory": "containers",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Robuster Eimer aus Metall für Wasser, Flüssigkeiten und widerstandsfähige Transportaufgaben.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.smithy"
+      ],
+      "uses": [
+        "water_transport",
+        "liquid_transport",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Kann für Flüssigkeiten verwendet werden, für die ein Holzeimer ungeeignet ist."
+    },
+    {
+      "id": "goods.general.wash_basin",
+      "name": "Waschschüssel",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Schüssel aus Holz, Keramik oder Metall zur Körperpflege, Reinigung und für allgemeine Haushaltsarbeiten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.pottery_workshop",
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "washing",
+        "cleaning",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Materialvariante kann als Herstellungsrezept oder Variantenattribut umgesetzt werden."
+    },
+    {
+      "id": "goods.general.wooden_bowl",
+      "name": "Holzschale",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Handgefertigte Schale aus Holz zum Servieren und Aufbewahren von Lebensmitteln.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "serving",
+        "food_storage",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Keine Lebensmittelzutat, sondern wiederverwendbares Geschirr."
+    },
+    {
+      "id": "goods.general.ceramic_plate",
+      "name": "Keramikteller",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gebrannter Teller aus Keramik zum Servieren von Speisen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.pottery_workshop"
+      ],
+      "uses": [
+        "serving",
+        "household",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Kann in unterschiedlichen Formen und Verzierungen hergestellt werden."
+    },
+    {
+      "id": "goods.general.wooden_spoon",
+      "name": "Holzlöffel",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfacher Löffel aus Holz zum Essen und Zubereiten von Speisen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "eating",
+        "cooking",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Kann als Teil eines Geschirrsets angeboten werden."
+    },
+    {
+      "id": "goods.general.cooking_pot",
+      "name": "Kochtopf",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Robuster Topf aus Metall oder geeigneter Keramik zur Zubereitung von Speisen über einer Wärmequelle.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.smithy",
+        "crafting_station.pottery_workshop"
+      ],
+      "uses": [
+        "cooking",
+        "food_preparation",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Die Materialvariante beeinflusst Haltbarkeit, Wärmeverteilung und Eignung."
+    },
+    {
+      "id": "goods.general.frying_pan",
+      "name": "Bratpfanne",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Flache Pfanne aus Metall zum Braten und Rösten von Lebensmitteln.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.smithy"
+      ],
+      "uses": [
+        "cooking",
+        "frying",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Wiederverwendbares Kochgeschirr mit eigener Haltbarkeit."
+    },
+    {
+      "id": "goods.general.wooden_cutting_board",
+      "name": "Schneidebrett",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Flaches Brett zum sicheren Schneiden und Vorbereiten von Lebensmitteln.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "food_preparation",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Die Oberfläche nutzt sich bei häufiger Verwendung ab."
+    },
+    {
+      "id": "goods.general.lantern",
+      "name": "Laterne",
+      "category": "general_goods",
+      "subcategory": "lighting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Tragbare Laterne mit geschützter Lichtquelle zur Beleuchtung von Räumen und Wegen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.smithy"
+      ],
+      "uses": [
+        "lighting",
+        "travel",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Brennstoff wird separat benötigt und ist kein Bestandteil der Laterne."
+    },
+    {
+      "id": "goods.general.hanging_lantern",
+      "name": "Hängelaterne",
+      "category": "general_goods",
+      "subcategory": "lighting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Laterne mit Aufhängung zur Befestigung an Wänden, Decken oder geeigneten Halterungen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.smithy"
+      ],
+      "uses": [
+        "fixed_lighting",
+        "household",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Kann als tragbares oder fest montiertes Lichtobjekt eingesetzt werden."
+    },
+    {
+      "id": "goods.general.oil_lamp",
+      "name": "Öllampe",
+      "category": "general_goods",
+      "subcategory": "lighting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfache Lampe mit Ölbehälter und Docht zur kontinuierlichen Beleuchtung.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.smithy",
+        "crafting_station.pottery_workshop"
+      ],
+      "uses": [
+        "lighting",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Öl und Docht sind separat zu verwaltende Verbrauchs- beziehungsweise Ersatzmaterialien."
+    },
+    {
+      "id": "goods.general.candle_holder",
+      "name": "Kerzenhalter",
+      "category": "general_goods",
+      "subcategory": "lighting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Halter aus Metall, Holz oder Keramik zum sicheren Aufstellen einer Kerze.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.smithy",
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "lighting",
+        "household",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Kerzen selbst sind Verbrauchsgüter und werden separat geführt."
+    },
+    {
+      "id": "goods.general.simple_bedroll",
+      "name": "Einfaches Schlaflager",
+      "category": "general_goods",
+      "subcategory": "travel_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Zusammenrollbare Schlafunterlage aus Stoff und Füllmaterial für Reisen und einfache Lagerplätze.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.tailor_workbench"
+      ],
+      "uses": [
+        "sleeping",
+        "travel",
+        "camping"
+      ],
+      "tradable": true,
+      "notes": "Ob ein Schlaflager Ruheboni, Regeneration oder lediglich eine Schlafmöglichkeit bietet, wird über die Schlafmechanik definiert."
+    },
+    {
+      "id": "goods.general.travel_blanket",
+      "name": "Reisedecke",
+      "category": "general_goods",
+      "subcategory": "travel_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Warme, zusammenlegbare Decke für Reisen, Lagerplätze und einfache Schlafstätten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.tailor_workbench"
+      ],
+      "uses": [
+        "warmth",
+        "sleeping",
+        "travel"
+      ],
+      "tradable": true,
+      "notes": "Wärmeeffekte und Kälteschutz werden über die Ausrüstungs- und Umgebungsmechanik definiert."
+    },
+    {
+      "id": "goods.general.travel_pack",
+      "name": "Reiserucksack",
+      "category": "general_goods",
+      "subcategory": "travel_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Tragbarer Rucksack aus robustem Stoff und Leder zur Organisation und zum Transport von Reiseausrüstung.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.tailor_workbench",
+        "crafting_station.leatherworking_bench"
+      ],
+      "uses": [
+        "inventory_transport",
+        "travel",
+        "storage"
+      ],
+      "tradable": true,
+      "notes": "Inventarerweiterungen und Traglastboni sind noch nicht festgelegt. Ein Rucksack darf keine unbegrenzte Zusatzkapazität erzeugen."
+    },
+    {
+      "id": "goods.general.water_skin",
+      "name": "Wasserschlauch",
+      "category": "general_goods",
+      "subcategory": "travel_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Flexibler Behälter aus behandeltem Leder zur Mitnahme von Trinkwasser auf Reisen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.leatherworking_bench"
+      ],
+      "uses": [
+        "water_transport",
+        "travel",
+        "survival"
+      ],
+      "tradable": true,
+      "notes": "Fassungsvermögen und Dichtigkeit müssen mit dem Flüssigkeitssystem abgestimmt werden."
+    },
+    {
+      "id": "goods.general.travel_case",
+      "name": "Reiseetui",
+      "category": "general_goods",
+      "subcategory": "travel_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Kleines Etui zur geschützten Aufbewahrung von persönlichen Gegenständen, Werkzeugen oder Dokumenten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.leatherworking_bench"
+      ],
+      "uses": [
+        "personal_storage",
+        "travel",
+        "organization"
+      ],
+      "tradable": true,
+      "notes": "Kann unterschiedliche Innenaufteilungen besitzen, ohne automatisch zusätzlichen Inventarplatz zu gewähren."
+    },
+    {
+      "id": "goods.general.writing_kit",
+      "name": "Schreibset",
+      "category": "general_goods",
+      "subcategory": "writing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Zusammenstellung aus Schreibfeder, Schreibgerät, kleiner Tintenaufnahme und einfachem Schreibzubehör.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.crafting_bench"
+      ],
+      "uses": [
+        "writing",
+        "recordkeeping",
+        "document_creation"
+      ],
+      "tradable": true,
+      "notes": "Papier, Pergament und Tinte sind separate Materialien beziehungsweise Verbrauchsgüter."
+    },
+    {
+      "id": "goods.general.inkwell",
+      "name": "Tintenfass",
+      "category": "general_goods",
+      "subcategory": "writing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Kleines Gefäß zur Aufbewahrung von Schreibfarbe und Tinte.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.pottery_workshop",
+        "crafting_station.glassworks"
+      ],
+      "uses": [
+        "writing",
+        "ink_storage"
+      ],
+      "tradable": true,
+      "notes": "Das Gefäß ist wiederverwendbar. Tinte wird separat als Verbrauchsmaterial geführt."
+    },
+    {
+      "id": "goods.general.map_case",
+      "name": "Kartenetui",
+      "category": "general_goods",
+      "subcategory": "writing",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Schützendes Etui zur Aufbewahrung von Karten, Zeichnungen und wichtigen Dokumenten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.leatherworking_bench"
+      ],
+      "uses": [
+        "map_storage",
+        "document_storage",
+        "travel"
+      ],
+      "tradable": true,
+      "notes": "Karten selbst bleiben eigenständige Gegenstände oder Datenobjekte."
+    },
+    {
+      "id": "goods.general.wooden_stool",
+      "name": "Holzhocker",
+      "category": "general_goods",
+      "subcategory": "furniture",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfacher Hocker aus Holz für den täglichen Gebrauch in Häusern und Werkstätten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "seating",
+        "household",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Funktionaler Möbelgegenstand. Sitzkomfort und Dekorationswert können später über Qualität und Gestaltung beeinflusst werden."
+    },
+    {
+      "id": "goods.general.wooden_chair",
+      "name": "Holzstuhl",
+      "category": "general_goods",
+      "subcategory": "furniture",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Stabiler Stuhl aus Holz mit Sitzfläche und Rückenlehne.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "seating",
+        "household",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Verschiedene Holzarten können unterschiedliche optische Varianten ergeben."
+    },
+    {
+      "id": "goods.general.wooden_table",
+      "name": "Holztisch",
+      "category": "general_goods",
+      "subcategory": "furniture",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfacher Tisch aus Holz zur Nutzung als Arbeits-, Ess- oder Ablagefläche.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "household",
+        "work_surface",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Nicht mit spezialisierten Werkbänken gleichzusetzen."
+    },
+    {
+      "id": "goods.general.wooden_shelf",
+      "name": "Holzregal",
+      "category": "general_goods",
+      "subcategory": "furniture",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Regal aus Holz zur geordneten Aufbewahrung und Präsentation von Gegenständen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "storage",
+        "display",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Ob Regale tatsächliche Lagerplätze oder ausschließlich Dekoration bieten, ist noch festzulegen."
+    },
+    {
+      "id": "goods.general.wooden_bed_frame",
+      "name": "Holzbettgestell",
+      "category": "general_goods",
+      "subcategory": "furniture",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfaches Bettgestell aus Holz als Grundlage einer dauerhaften Schlafstätte.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "sleeping",
+        "household",
+        "settlement"
+      ],
+      "tradable": true,
+      "notes": "Matratze, Decke und Bettwäsche werden separat hergestellt oder als Ausstattungsvarianten ergänzt."
+    },
+    {
+      "id": "goods.general.mattress",
+      "name": "Matratze",
+      "category": "general_goods",
+      "subcategory": "furniture",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gepolsterte Schlafunterlage aus Stoff und geeignetem Füllmaterial.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.tailor_workbench"
+      ],
+      "uses": [
+        "sleeping",
+        "comfort",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Füllmaterial und Stoffqualität beeinflussen Komfort und Haltbarkeit."
+    },
+    {
+      "id": "goods.general.clothes_chest",
+      "name": "Kleiderschrank",
+      "category": "general_goods",
+      "subcategory": "furniture",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Geschlossener Schrank zur Aufbewahrung von Kleidung, Stoffen und persönlichen Ausstattungsgegenständen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "clothing_storage",
+        "household",
+        "settlement"
+      ],
+      "tradable": true,
+      "notes": "Lagerkapazität und Zugriff werden über das allgemeine Lager- und Berechtigungssystem gesteuert."
+    },
+    {
+      "id": "goods.general.wash_line",
+      "name": "Wäscheleine",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gespanntes Seil oder Band zum Aufhängen und Trocknen von Kleidung und Stoffen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.crafting_bench"
+      ],
+      "uses": [
+        "clothes_drying",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Befestigungsmaterial und Seil werden bei der Herstellung benötigt."
+    },
+    {
+      "id": "goods.general.hand_mirror",
+      "name": "Handspiegel",
+      "category": "general_goods",
+      "subcategory": "personal_items",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Kleiner Spiegel mit Griff zur persönlichen Körperpflege und Kontrolle des Erscheinungsbildes.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.glassworks",
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "personal_care",
+        "household",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Spiegelglas und Rahmen werden als getrennte Verarbeitungsschritte behandelt."
+    },
+    {
+      "id": "goods.general.comb",
+      "name": "Kamm",
+      "category": "general_goods",
+      "subcategory": "personal_items",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Kamm aus Holz, Horn oder einem anderen geeigneten Werkstoff zur Körperpflege.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "personal_care",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Materialvarianten können über Rezepte und Qualitätsstufen abgebildet werden."
+    },
+    {
+      "id": "goods.general.personal_cup",
+      "name": "Trinkbecher",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Wiederverwendbarer Becher aus Holz, Keramik oder Metall zum Trinken.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench",
+        "crafting_station.pottery_workshop",
+        "crafting_station.smithy"
+      ],
+      "uses": [
+        "drinking",
+        "serving",
+        "household"
+      ],
+      "tradable": true,
+      "notes": "Unterschiedliche Materialvarianten werden nicht als separate Item-IDs benötigt, solange ihre Funktion gleich bleibt."
+    },
+    {
+      "id": "goods.general.hand_cart",
+      "name": "Handkarren",
+      "category": "general_goods",
+      "subcategory": "transport",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Kleiner zweirädriger Karren zum Transport von Materialien und Waren über kurze Strecken.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench",
+        "crafting_station.smithy"
+      ],
+      "uses": [
+        "bulk_transport",
+        "resource_transport",
+        "settlement_logistics"
+      ],
+      "tradable": true,
+      "notes": "Benötigt geeignete Wege und eine definierte Transportmechanik. Traglast und Bewegungskosten sind noch offen."
+    },
+    {
+      "id": "goods.general.wheelbarrow",
+      "name": "Schubkarre",
+      "category": "general_goods",
+      "subcategory": "transport",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Einachsiger Transportwagen zum Bewegen von Erde, Baumaterialien und anderen Lasten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench",
+        "crafting_station.smithy"
+      ],
+      "uses": [
+        "construction_transport",
+        "resource_transport",
+        "agriculture"
+      ],
+      "tradable": true,
+      "notes": "Von Handkarren durch die einachsige Bauweise und die Nutzung für kurze Arbeitswege unterschieden."
+    },
+    {
+      "id": "goods.general.carrying_frame",
+      "name": "Tragegestell",
+      "category": "general_goods",
+      "subcategory": "transport",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfaches Gestell aus Holz und Riemen zur Befestigung und zum Tragen sperriger Lasten auf dem Rücken.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench",
+        "crafting_station.leatherworking_bench"
+      ],
+      "uses": [
+        "bulk_transport",
+        "resource_transport",
+        "travel"
+      ],
+      "tradable": true,
+      "notes": "Eine mögliche Traglastverbesserung muss mit dem Rucksack und dem Inventarsystem abgestimmt werden."
+    },
+    {
+      "id": "goods.general.rope_ladder",
+      "name": "Strickleiter",
+      "category": "general_goods",
+      "subcategory": "transport",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Flexible Leiter aus Seilen und Querstreben zur Überwindung geeigneter Höhenunterschiede.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.crafting_bench"
+      ],
+      "uses": [
+        "climbing",
+        "exploration",
+        "construction"
+      ],
+      "tradable": true,
+      "notes": "Einsatz und Belastbarkeit hängen von Befestigung, Umgebung und Klettermechanik ab."
+    },
+    {
+      "id": "goods.general.wooden_washing_rack",
+      "name": "Waschgestell",
+      "category": "general_goods",
+      "subcategory": "household",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfaches Gestell zum Ablegen, Abtropfen und Trocknen von gereinigten Gegenständen und Haushaltsmaterialien.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "drying",
+        "household",
+        "cleaning"
+      ],
+      "tradable": true,
+      "notes": "Keine eigenständige Produktionsstation. Kann später als Bestandteil von Wasch- und Pflegebereichen dienen."
+    },
+    {
+      "id": "goods.general.tool_rack",
+      "name": "Werkzeughalter",
+      "category": "general_goods",
+      "subcategory": "workshop_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Wand- oder freistehende Halterung zur geordneten Aufbewahrung von Werkzeugen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "tool_storage",
+        "workshop_organization",
+        "decoration"
+      ],
+      "tradable": true,
+      "notes": "Kann als funktionale Lagererweiterung oder rein dekoratives Ausstattungsobjekt umgesetzt werden."
+    },
+    {
+      "id": "goods.general.workshop_container",
+      "name": "Werkstattbehälter",
+      "category": "general_goods",
+      "subcategory": "workshop_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Kompakter Behälter zur Sortierung kleiner Werkstoffe, Bauteile und Handwerksmaterialien.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "component_storage",
+        "workshop_organization"
+      ],
+      "tradable": true,
+      "notes": "Kann in mehreren Größen gefertigt werden. Keine zusätzliche Produktionsfunktion."
+    },
+    {
+      "id": "goods.general.water_cask",
+      "name": "Wasserfass",
+      "category": "general_goods",
+      "subcategory": "containers",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Abgedichtetes Fass zur Lagerung und Bereitstellung größerer Wassermengen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench"
+      ],
+      "uses": [
+        "water_storage",
+        "settlement_supply",
+        "transport"
+      ],
+      "tradable": true,
+      "notes": "Kann später in die Wasserversorgung von Siedlungen eingebunden werden. Fassungsvermögen und Nachfüllregeln sind noch offen."
+    },
+    {
+      "id": "goods.general.food_container",
+      "name": "Vorratsbehälter",
+      "category": "general_goods",
+      "subcategory": "storage",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Geschlossener Behälter zur geschützten Aufbewahrung von Lebensmitteln und Vorräten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "crafting_station.carpentry_workbench",
+        "crafting_station.pottery_workshop"
+      ],
+      "uses": [
+        "food_storage",
+        "household",
+        "settlement_supply"
+      ],
+      "tradable": true,
+      "notes": "Haltbarkeit und Verderb von Lebensmitteln werden über das Lebensmittelsystem geregelt, nicht automatisch durch den Behälter aufgehoben."
+    },
+    {
+      "id": "consumable.misc.fire_flint_kit",
+      "name": "Feuersteinset",
+      "category": "general_goods",
+      "subcategory": "fire_starting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein wiederverwendbares Set aus Feuerstein und Stahl zum Erzeugen von Funken. Zum Entfachen eines Feuers wird zusätzlich geeignetes Zundermaterial benötigt, das bei der Verwendung verbraucht wird.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Feuerstein",
+        "Stahlstück"
+      ],
+      "uses": [
+        "Feuer entzünden",
+        "Expeditionen",
+        "Lagerfeuer vorbereiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Das Set ist ein wiederverwendbares Gebrauchsgerät und wird nicht bei jeder Verwendung verbraucht. Zunder ist ein separates Verbrauchsgut in D6."
+      ]
+    },
+    {
+      "id": "goods.general.water_filter",
+      "name": "Wasserfiltergerät",
+      "category": "general_goods",
+      "subcategory": "water_purification",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein wiederverwendbares Gerät zur Wasseraufbereitung. Es nimmt austauschbare Filtereinsätze auf und kann nach deren Erschöpfung weiterverwendet werden.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Keramikgehäuse",
+        "Holz- oder Metallfassung",
+        "Dichtungsmaterial"
+      ],
+      "uses": [
+        "Wasseraufbereitung",
+        "Expeditionen",
+        "Trinkwasserversorgung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Das Gerät wird nicht bei jeder Filterung verbraucht. Der austauschbare Filtereinsatz ist ein separates Verbrauchsgut in D6. Filterkapazität, Reinigungsleistung und Wartungsbedarf sind später zu definieren."
+      ]
+    },
+    {
+      "id": "consumable.misc.rope",
+      "name": "Seil",
+      "category": "general_goods",
+      "subcategory": "expedition_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein robustes, wiederverwendbares Seil für Kletterhilfen, Befestigungen und Bergungsarbeiten. Nach dem Einsatz kann es aufgenommen und erneut verwendet werden, sofern es nicht beschädigt oder zurückgelassen wurde.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Hanfseil",
+        "Flachsseil",
+        "Juteseil"
+      ],
+      "uses": [
+        "Klettern",
+        "Bergung",
+        "Befestigung",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wiederverwendbarer Ausrüstungsgegenstand, kein Verbrauchsgut. Das Seilmaterial wird aus geeigneten Seilprodukten in B5 hergestellt; Belastungsgrenzen und Haltbarkeit werden über die Ausrüstungsmechanik geregelt. Die historische ID im consumable-Namespace bleibt aus Kompatibilitätsgründen erhalten."
+      ]
+    },
+    {
+      "id": "consumable.misc.grappling_rope",
+      "name": "Wurfseil",
+      "category": "general_goods",
+      "subcategory": "expedition_equipment",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein verstärktes, wiederverwendbares Wurfseil mit Wurf- und Befestigungshilfe zur Überwindung schwieriger Geländeabschnitte. Nach erfolgreicher Bergung kann es erneut verwendet werden.",
+      "base_value": null,
+      "stack_size": 3,
+      "weight": null,
+      "sources": [
+        "Verstärktes Hanfseil",
+        "Metallhaken",
+        "Lederverstärkung"
+      ],
+      "uses": [
+        "Klettern",
+        "Überwinden von Hindernissen",
+        "Bergung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wiederverwendbares Expeditionsgerät, kein Einweg-Verbrauchsgut. Hergestellt aus verstärktem Seilmaterial, Metallhaken und Lederverstärkung. Die historische ID im consumable-Namespace bleibt aus Kompatibilitätsgründen erhalten."
+      ]
+    }
+  ]
+}

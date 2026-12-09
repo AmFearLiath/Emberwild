@@ -1,0 +1,412 @@
+{
+  "document": {
+    "id": "emberwild.recipe_manifest.textile_leather",
+    "title": "Rezeptmanifest Textil- und Lederverarbeitung",
+    "version": "1.0.0",
+    "status": "concept",
+    "language": "de"
+  },
+  "schema": "Items/Planning/Production/emberwild_recipe_schema_v1.1.json",
+  "recipe_file": "Items/Planning/Production/Recipes/Textile_Leather/emberwild_recipes_textile_leather_v1.0.json",
+  "recipe_count": 66,
+  "facility_file": "Items/Planning/Production/Facilities/Textile_Leather/emberwild_textile_leather_facilities_v1.0.json",
+  "facility_count": 6,
+  "recipes": [
+    {
+      "recipe_id": "recipe.textile.tannery.refine_silk",
+      "name": "Seidenfäden aufbereiten",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.tannery.refine_deep_silk",
+      "name": "Tiefenseide aufbereiten",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.flax",
+      "name": "Flachsgarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.hemp",
+      "name": "Hanfgarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.cotton",
+      "name": "Baumwollgarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.jute",
+      "name": "Jutegarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.wool",
+      "name": "Wollgarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.fine_wool",
+      "name": "Feinwollgarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.silk",
+      "name": "Seidengarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.deep_silk",
+      "name": "Tiefenseidengarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.shadow_fiber",
+      "name": "Schattenfasergarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.glow_fiber",
+      "name": "Leuchtfasergarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.crystal_fiber",
+      "name": "Kristallfasergarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.spinning.life_fiber",
+      "name": "Lebensfasergarn spinnen",
+      "facility_id": "facility.spinning_mill",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.linen",
+      "name": "Leinenstoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.hemp",
+      "name": "Hanfstoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.cotton",
+      "name": "Baumwollstoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.jute",
+      "name": "Jutestoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.wool",
+      "name": "Wollstoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.fine_wool",
+      "name": "Feinwollstoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.silk",
+      "name": "Seidenstoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.deep_silk",
+      "name": "Tiefenseidenstoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.shadow",
+      "name": "Schattenstoff weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.glow",
+      "name": "Leuchtgewebe weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.crystal",
+      "name": "Kristallgewebe weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.weaving.life_fiber",
+      "name": "Lebensfasergewebe weben",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.rope.hemp",
+      "name": "Hanfseil fertigen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.rope.flax",
+      "name": "Flachsseil fertigen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.rope.jute",
+      "name": "Juteseil fertigen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.rope.wool_cord",
+      "name": "Wollkordel fertigen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.rope.silk_cord",
+      "name": "Seidenschnur fertigen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.rope.deep_silk",
+      "name": "Tiefenseidenschnur fertigen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.rope.root_fiber",
+      "name": "Wurzelfaserseil fertigen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.rope.deep_fiber",
+      "name": "Tiefenfaserseil fertigen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.net.fishing",
+      "name": "Fischernetzgeflecht herstellen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.net.coarse",
+      "name": "Grobes Netz herstellen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.net.reinforced",
+      "name": "Verstärktes Netz herstellen",
+      "facility_id": "facility.weaving_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.felting.wool",
+      "name": "Filz aus Schafwolle herstellen",
+      "facility_id": "facility.felting_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.felting.fine_wool",
+      "name": "Feinfilz herstellen",
+      "facility_id": "facility.felting_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.padding.plant",
+      "name": "Pflanzliche Polsterwatte herstellen",
+      "facility_id": "facility.felting_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.textile.padding.down",
+      "name": "Daunenpolsterwatte herstellen",
+      "facility_id": "facility.felting_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.raw_leather",
+      "name": "Rohleder vorbereiten",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.basic",
+      "name": "Einfaches Leder gerben",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.fine",
+      "name": "Feinleder herstellen",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.thick",
+      "name": "Starkleder gerben",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.soft",
+      "name": "Weichleder herstellen",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.hardened",
+      "name": "Gehärtetes Leder herstellen",
+      "facility_id": "facility.leather_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.oiled",
+      "name": "Geöltes Leder herstellen",
+      "facility_id": "facility.leather_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.workshop.strips",
+      "name": "Lederstreifen zuschneiden",
+      "facility_id": "facility.leather_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.workshop.cord",
+      "name": "Lederriemen herstellen",
+      "facility_id": "facility.leather_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.workshop.panels",
+      "name": "Lederplatten zuschneiden",
+      "facility_id": "facility.leather_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.workshop.padded",
+      "name": "Gepolstertes Leder herstellen",
+      "facility_id": "facility.leather_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.fur",
+      "name": "Pelzmaterial aufbereiten",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.tannery.fine_fur",
+      "name": "Feinpelz aufbereiten",
+      "facility_id": "facility.tannery",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.leather.workshop.parchment",
+      "name": "Pergament herstellen",
+      "facility_id": "facility.leather_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.bone.powder",
+      "name": "Knochenmehl mahlen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.bone.components",
+      "name": "Knochenwerkstoff herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.bone.plates",
+      "name": "Knochenplatten herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.horn.components",
+      "name": "Hornwerkstoff herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.horn.plates",
+      "name": "Hornplatten herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.chitin.plates",
+      "name": "Chitinplatten herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.chitin.hardened",
+      "name": "Gehärtetes Chitin herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.scale.plates",
+      "name": "Schuppenplatten herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.scale.deep",
+      "name": "Abgrundschuppenplatten herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.adhesive",
+      "name": "Tierischen Leim herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    },
+    {
+      "recipe_id": "recipe.animal_materials.sinew",
+      "name": "Geflechtsehnengewebe herstellen",
+      "facility_id": "facility.animal_materials_workshop",
+      "status": "concept"
+    }
+  ]
+}

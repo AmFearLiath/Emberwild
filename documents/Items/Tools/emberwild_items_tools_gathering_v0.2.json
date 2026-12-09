@@ -1,0 +1,686 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.2",
+  "category_id": "E1",
+  "category": "tools",
+  "subcategory": "gathering_and_extraction",
+  "version": "0.2",
+  "status": "draft",
+  "items": [
+    {
+      "id": "tool.gathering.stone_axe",
+      "name": "Steinaxt",
+      "category": "tools",
+      "subcategory": "woodcutting",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine einfache Axt mit einem geschliffenen Stein als Schneide und einem hölzernen Griff. Sie eignet sich zum Fällen kleiner Bäume und zur Gewinnung einfachen Holzes.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Bruchstein",
+        "Holzleisten",
+        "Tierische Sehnen"
+      ],
+      "uses": [
+        "Holzgewinnung",
+        "Fällen kleiner Bäume",
+        "Zerkleinern von Ästen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Geringe Haltbarkeit und Arbeitseffizienz.",
+        "Für harte Holzarten nur eingeschränkt geeignet."
+      ]
+    },
+    {
+      "id": "tool.gathering.iron_axe",
+      "name": "Eisenaxt",
+      "category": "tools",
+      "subcategory": "woodcutting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine robuste Axt mit geschmiedeter Eisenklinge zur regelmäßigen Holzgewinnung.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten",
+        "Lederstreifen"
+      ],
+      "uses": [
+        "Holzgewinnung",
+        "Fällen mittelgroßer Bäume",
+        "Holzbearbeitung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Standardwerkzeug für die Holzgewinnung."
+      ]
+    },
+    {
+      "id": "tool.gathering.steel_axe",
+      "name": "Stahlaxt",
+      "category": "tools",
+      "subcategory": "woodcutting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine hochwertige Axt mit widerstandsfähiger Stahlklinge. Sie ermöglicht eine effiziente Holzgewinnung auch bei widerstandsfähigen Baumarten.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Holzleisten",
+        "Lederstreifen"
+      ],
+      "uses": [
+        "Holzgewinnung",
+        "Fällen großer Bäume",
+        "Holzbearbeitung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Bessere Haltbarkeit und Arbeitseffizienz als die Eisenaxt."
+      ]
+    },
+    {
+      "id": "tool.gathering.underground_axe",
+      "name": "Tiefenaxt",
+      "category": "tools",
+      "subcategory": "woodcutting",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Eine speziell für die widerstandsfähigen Holzarten der Unterwelt gefertigte Axt mit verstärkter Schneide.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Dunkelstahlbarren",
+        "Tiefenwurzelholz",
+        "Lederstreifen"
+      ],
+      "uses": [
+        "Gewinnung von Tiefenwurzelholz",
+        "Fällen unterirdischer Bäume",
+        "Holzgewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Soll bei bestimmten Unterweltbaumarten Vorteile gegenüber gewöhnlichen Äxten besitzen."
+      ]
+    },
+    {
+      "id": "tool.gathering.pickaxe_stone",
+      "name": "Steinspitzhacke",
+      "category": "tools",
+      "subcategory": "mining",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine einfache Spitzhacke mit steinerner Spitze zum Abbau weicher Gesteine und oberflächennaher Mineralien.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Bruchstein",
+        "Holzleisten",
+        "Tierische Sehnen"
+      ],
+      "uses": [
+        "Steinabbau",
+        "Gewinnung einfacher Mineralien",
+        "Abbau weicher Gesteine"
+      ],
+      "tradable": true,
+      "notes": [
+        "Für harte Gesteinsarten nur eingeschränkt geeignet."
+      ]
+    },
+    {
+      "id": "tool.gathering.pickaxe_iron",
+      "name": "Eisenspitzhacke",
+      "category": "tools",
+      "subcategory": "mining",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine robuste Spitzhacke mit geschmiedeter Eisenspitze für den regulären Bergbau.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten",
+        "Lederstreifen"
+      ],
+      "uses": [
+        "Steinabbau",
+        "Erzabbau",
+        "Mineraliengewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Standardwerkzeug für den Bergbau."
+      ]
+    },
+    {
+      "id": "tool.gathering.pickaxe_steel",
+      "name": "Stahlspitzhacke",
+      "category": "tools",
+      "subcategory": "mining",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine hochwertige Spitzhacke mit gehärteter Stahlspitze für harte Gesteinsformationen und anspruchsvolle Erzvorkommen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Holzleisten",
+        "Lederstreifen"
+      ],
+      "uses": [
+        "Steinabbau",
+        "Erzabbau",
+        "Abbau harter Gesteine"
+      ],
+      "tradable": true,
+      "notes": [
+        "Höhere Haltbarkeit und bessere Abbauleistung als die Eisenspitzhacke."
+      ]
+    },
+    {
+      "id": "tool.gathering.pickaxe_deep",
+      "name": "Tiefenspitzhacke",
+      "category": "tools",
+      "subcategory": "mining",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Eine verstärkte Spitzhacke für besonders harte Gesteine und mineralische Lagerstätten der Unterwelt.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Dunkelstahlbarren",
+        "Tiefengranit",
+        "Lederstreifen"
+      ],
+      "uses": [
+        "Abbau unterirdischer Erze",
+        "Gewinnung harter Mineralien",
+        "Abbau spezieller Gesteine"
+      ],
+      "tradable": true,
+      "notes": [
+        "Für bestimmte unterirdische Lagerstätten erforderlich oder besonders effizient."
+      ]
+    },
+    {
+      "id": "tool.gathering.resonance_pickaxe",
+      "name": "Resonanzspitzhacke",
+      "category": "tools",
+      "subcategory": "specialized_mining",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Eine speziell gefertigte Spitzhacke mit resonanzfähiger Spitze zur vorsichtigen Gewinnung empfindlicher magischer Mineralien und Kristalle.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Resonanzmetall",
+        "Resonanzkristall",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Gewinnung von Resonanzkristallen",
+        "Abbau empfindlicher magischer Lagerstätten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Soll bei empfindlichen Kristallvorkommen Materialverluste reduzieren.",
+        "Verleiht keine direkten Kampfboni."
+      ]
+    },
+    {
+      "id": "tool.gathering.mining_hammer",
+      "name": "Bergmannshammer",
+      "category": "tools",
+      "subcategory": "mining",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein robuster Hammer zur Bearbeitung von Gestein und zum Herauslösen kleiner Mineralstücke.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Gesteinsbearbeitung",
+        "Mineraliengewinnung",
+        "Unterstützung beim Bergbau"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als Hilfswerkzeug neben einer Spitzhacke eingesetzt werden."
+      ]
+    },
+    {
+      "id": "tool.gathering.geological_hammer",
+      "name": "Geologenhammer",
+      "category": "tools",
+      "subcategory": "prospecting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein präziser Hammer zur Untersuchung von Gesteinsproben und zur Identifikation mineralischer Strukturen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Holzleisten",
+        "Ledergriff"
+      ],
+      "uses": [
+        "Gesteinsuntersuchung",
+        "Probenentnahme",
+        "Erkundung von Lagerstätten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Dient der Untersuchung und nicht dem großflächigen Abbau."
+      ]
+    },
+    {
+      "id": "tool.gathering.prospecting_pick",
+      "name": "Suchspitzhacke",
+      "category": "tools",
+      "subcategory": "prospecting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine leichte Spitzhacke zur gezielten Untersuchung möglicher Erz- und Mineralvorkommen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Lagerstättenerkundung",
+        "Probenentnahme",
+        "Erzsuche"
+      ],
+      "tradable": true,
+      "notes": [
+        "Soll gegenüber einer regulären Spitzhacke auf präzise Probenentnahme spezialisiert sein."
+      ]
+    },
+    {
+      "id": "tool.gathering.shovel",
+      "name": "Schaufel",
+      "category": "tools",
+      "subcategory": "earthworks",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein allgemeines Werkzeug zum Ausheben, Aufnehmen und Bewegen von Erde, Sand und anderen lockeren Materialien. Es kann auch für einfache Bodenarbeiten in der Landwirtschaft verwendet werden.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Erdarbeiten",
+        "Sand- und Humusgewinnung",
+        "Bodenbearbeitung",
+        "Aufnehmen und Verteilen lockerer Materialien"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kanonische Schaufel für allgemeine Erdarbeiten und einfache landwirtschaftliche Bodenarbeiten. Keine zweite Basis-Schaufel in E5."
+      ]
+    },
+    {
+      "id": "tool.gathering.underground_shovel",
+      "name": "Tiefenschaufel",
+      "category": "tools",
+      "subcategory": "earthworks",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine verstärkte Schaufel für schwere und verdichtete Bodenformationen der Unterwelt.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Tiefenwurzelholz",
+        "Ledergriff"
+      ],
+      "uses": [
+        "Unterirdische Erdarbeiten",
+        "Gewinnung von Tiefenerde",
+        "Bodenbearbeitung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Besonders für verdichtete und stark durchwurzelte Böden geeignet."
+      ]
+    },
+    {
+      "id": "tool.gathering.herb_knife",
+      "name": "Kräutermesser",
+      "category": "tools",
+      "subcategory": "plant_gathering",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein kleines Messer zum vorsichtigen Schneiden und Sammeln von Kräutern und Pflanzen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Kräutersammlung",
+        "Pflanzenernte",
+        "Gewinnung pflanzlicher Rohstoffe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Ermöglicht eine gezieltere Ernte empfindlicher Pflanzen."
+      ]
+    },
+    {
+      "id": "tool.gathering.pruning_knife",
+      "name": "Schnittmesser",
+      "category": "tools",
+      "subcategory": "plant_gathering",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein präzises Schneidwerkzeug zur Entnahme von Zweigen, Trieben und kleineren Pflanzenteilen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten",
+        "Ledergriff"
+      ],
+      "uses": [
+        "Pflanzenpflege",
+        "Zweigsammlung",
+        "Ernte empfindlicher Pflanzen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "tool.gathering.gathering_knife",
+      "name": "Sammelmesser",
+      "category": "tools",
+      "subcategory": "plant_gathering",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein vielseitiges Messer zur Sammlung kleiner natürlicher Rohstoffe, Pilze und pflanzlicher Bestandteile.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Pilzsammlung",
+        "Pflanzensammlung",
+        "Rohstoffgewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Soll die Ernte empfindlicher Sammelobjekte unterstützen."
+      ]
+    },
+    {
+      "id": "tool.gathering.deep_gathering_knife",
+      "name": "Tiefensammlermesser",
+      "category": "tools",
+      "subcategory": "plant_gathering",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein speziell angepasstes Sammelmesser zur Gewinnung empfindlicher Pflanzen, Pilze und organischer Rohstoffe der Unterwelt.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Dunkelstahlbarren",
+        "Tiefenwurzelholz",
+        "Ledergriff"
+      ],
+      "uses": [
+        "Unterweltpflanzensammlung",
+        "Pilzsammlung",
+        "Gewinnung empfindlicher Rohstoffe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Soll Beschädigungen empfindlicher Unterweltpflanzen bei der Ernte reduzieren."
+      ]
+    },
+    {
+      "id": "tool.gathering.root_digger",
+      "name": "Wurzelstecher",
+      "category": "tools",
+      "subcategory": "plant_gathering",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein schmales, stabiles Werkzeug zum vorsichtigen Freilegen und Entnehmen von Wurzeln und unterirdischen Pflanzenteilen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Eisenbarren",
+        "Holzleisten"
+      ],
+      "uses": [
+        "Wurzelernte",
+        "Gewinnung unterirdischer Pflanzenbestandteile",
+        "Pflanzensammlung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Besonders für seltene Wurzeln geeignet, deren Beschädigung vermieden werden soll."
+      ]
+    },
+    {
+      "id": "tool.gathering.mineral_chisel",
+      "name": "Mineralmeißel",
+      "category": "tools",
+      "subcategory": "specialized_mining",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein schmaler Meißel zur gezielten Entnahme kleiner Mineral- und Gesteinsproben.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Stahlbarren"
+      ],
+      "uses": [
+        "Mineralproben",
+        "Präzisionsabbau",
+        "Kristallgewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann mit dem Bergmannshammer kombiniert werden."
+      ]
+    },
+    {
+      "id": "tool.gathering.crystal_chisel",
+      "name": "Kristallmeißel",
+      "category": "tools",
+      "subcategory": "specialized_mining",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein fein geschliffener Meißel zur vorsichtigen Bearbeitung empfindlicher Kristallformationen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Resonanzmetall",
+        "Kristallsplitter"
+      ],
+      "uses": [
+        "Kristallgewinnung",
+        "Präzisionsabbau",
+        "Entnahme empfindlicher Mineralproben"
+      ],
+      "tradable": true,
+      "notes": [
+        "Soll Kristallverluste bei der Gewinnung reduzieren."
+      ]
+    },
+    {
+      "id": "tool.gathering.prospecting_kit",
+      "name": "Prospektionsset",
+      "category": "tools",
+      "subcategory": "prospecting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine Zusammenstellung einfacher Hilfsmittel zur Untersuchung von Bodenproben und zur Suche nach natürlichen Rohstoffvorkommen.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Geologenhammer",
+        "Probenbehälter",
+        "Untersuchungswerkzeuge"
+      ],
+      "uses": [
+        "Rohstoffsuche",
+        "Bodenuntersuchung",
+        "Lagerstättenerkundung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Einzelne Bestandteile können wiederverwendbar sein. Das Set ist als zusammengehörige Ausrüstung gedacht."
+      ]
+    },
+    {
+      "id": "tool.gathering.resonance_detector",
+      "name": "Resonanzsucher",
+      "category": "tools",
+      "subcategory": "specialized_prospecting",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein spezialisiertes Untersuchungsgerät, das schwache magische Resonanzen in Gesteinen und natürlichen Lagerstätten wahrnehmbar macht.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Resonanzkristall",
+        "Resonanzmetall",
+        "Ätherischer Bindestoff"
+      ],
+      "uses": [
+        "Suche nach magischen Lagerstätten",
+        "Untersuchung von Resonanzvorkommen",
+        "Erkundung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Erkennt keine beliebigen Gegenstände durch Wände.",
+        "Reichweite, Genauigkeit und mögliche Fehlanzeigen später definieren."
+      ]
+    }
+  ]
+}

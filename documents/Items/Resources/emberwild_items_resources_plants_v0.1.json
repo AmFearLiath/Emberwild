@@ -1,0 +1,744 @@
+{
+    "catalog": {
+        "id": "emberwild.items.resources.plants",
+        "name": "Pflanzen und Kräuter",
+        "category": "resources",
+        "subcategory": "plants_and_herbs",
+        "version": "0.1.0",
+        "status": "draft",
+        "filename": "emberwild_items_resources_plants_v0.1.json",
+        "description": "Natürliche, kultivierte und magisch beeinflusste Pflanzen aus Oberwelt und Unterwelt. Die Kategorie umfasst Heilpflanzen, Nahrungspflanzen, Giftpflanzen, Blumen und alchemistische Gewächse.",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_scale": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        },
+        "quality_scale": [
+            "Einfach",
+            "Standard",
+            "Hochwertig",
+            "Meisterhaft",
+            "Außergewöhnlich"
+        ],
+        "value_definition": "Basiswerte werden im späteren Wirtschafts- und Balancingprozess festgelegt."
+    },
+    "items": [
+        {
+            "id": "res.plant.meadow_herb",
+            "name": "Wiesenkerbel",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine weit verbreitete Wiesenpflanze mit aromatischen Blättern. Sie wird als Würzkraut und einfache Zutat für Kräuteraufgüsse verwendet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wiesen",
+                "Waldränder",
+                "Lichte Ebenen"
+            ],
+            "uses": [
+                "Kochzutaten",
+                "Kräuteraufgüsse",
+                "Einfache Heilmittel"
+            ],
+            "tradable": true,
+            "notes": "Gewöhnliche Sammelpflanze für die frühe Spielphase."
+        },
+        {
+            "id": "res.plant.wild_mint",
+            "name": "Waldminze",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein aromatisches Kraut mit kühlendem Duft. Seine Blätter werden für Getränke, Speisen und einfache medizinische Zubereitungen verwendet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Waldlichtungen",
+                "Bachläufe",
+                "Feuchte Wiesen"
+            ],
+            "uses": [
+                "Getränke",
+                "Kochzutaten",
+                "Heilmittel",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Kann kultiviert werden."
+        },
+        {
+            "id": "res.plant.healing_leaf",
+            "name": "Silberblatt",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine silbrig schimmernde Heilpflanze mit kräftigen Blättern. Sie wird traditionell zur Herstellung von Salben und Wundauflagen verwendet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Waldlichtungen",
+                "Gebirgswiesen",
+                "Lichte Waldgebiete"
+            ],
+            "uses": [
+                "Heilsalben",
+                "Wundauflagen",
+                "Alchemistische Heilmittel"
+            ],
+            "tradable": true,
+            "notes": "Eine wichtige frühe Heilpflanze."
+        },
+        {
+            "id": "res.plant.bloodroot",
+            "name": "Blutwurz",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine kräftige Wurzelpflanze, deren aufgeschnittener Wurzelstock einen dunkelroten Saft absondert.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Waldgebiete",
+                "Feuchte Böden",
+                "Schattige Hänge"
+            ],
+            "uses": [
+                "Heilmittel",
+                "Färbemittel",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Kann je nach Verarbeitung unterschiedliche Eigenschaften entfalten."
+        },
+        {
+            "id": "res.plant.sunbloom",
+            "name": "Sonnenblüte",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine goldgelbe Blütenpflanze, die sonnige Standorte bevorzugt. Ihre Blütenblätter werden für Öle, Farbstoffe und Kräuterzubereitungen genutzt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wiesen",
+                "Felder",
+                "Sonnige Hänge"
+            ],
+            "uses": [
+                "Pflanzenöl",
+                "Farbstoffe",
+                "Alchemie",
+                "Dekoration"
+            ],
+            "tradable": true,
+            "notes": "Geeignet für den landwirtschaftlichen Anbau."
+        },
+        {
+            "id": "res.plant.moonflower",
+            "name": "Mondblume",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine blass leuchtende Blume, die sich vor allem in der Dämmerung und bei Nacht öffnet. Ihre Blüten enthalten empfindliche Pflanzenstoffe.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Waldlichtungen",
+                "Alte Gärten",
+                "Kühle Gebirgstäler"
+            ],
+            "uses": [
+                "Alchemie",
+                "Duftstoffe",
+                "Magische Rezepturen"
+            ],
+            "tradable": true,
+            "notes": "Die Blüte könnte an bestimmte Tageszeiten gebunden sein."
+        },
+        {
+            "id": "res.plant.wild_garlic",
+            "name": "Wilder Knoblauch",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine aromatische Wildpflanze mit kräftigem Geruch. Sie wird als Gewürz und Bestandteil einfacher Hausmittel verwendet.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Waldgebiete",
+                "Feuchte Wiesen",
+                "Bachläufe"
+            ],
+            "uses": [
+                "Kochzutaten",
+                "Gewürze",
+                "Hausmittel"
+            ],
+            "tradable": true,
+            "notes": "Eine gewöhnliche saisonale Sammelpflanze."
+        },
+        {
+            "id": "res.plant.wild_carrot",
+            "name": "Wildmöhre",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Eine wild wachsende Wurzelpflanze mit essbarer Wurzel. Sie ist eine einfache Nahrungsquelle und kann kultiviert werden.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wiesen",
+                "Feldränder",
+                "Lichte Wälder"
+            ],
+            "uses": [
+                "Nahrung",
+                "Eintöpfe",
+                "Saatgutgewinnung"
+            ],
+            "tradable": true,
+            "notes": "Die kultivierte Variante kann später als eigenes Lebensmittel geführt werden."
+        },
+        {
+            "id": "res.plant.red_berry_bush",
+            "name": "Rotbeerenstrauch",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein kleiner Strauch, der süße, rote Beeren trägt. Die Früchte sind roh essbar und vielseitig verwendbar.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Waldlichtungen",
+                "Waldränder",
+                "Hügelregionen"
+            ],
+            "uses": [
+                "Nahrung",
+                "Marmelade",
+                "Säfte",
+                "Backwaren"
+            ],
+            "tradable": true,
+            "notes": "Strauch als Ressource; geerntete Beeren werden später als eigenes Item in der Lebensmittelkategorie geführt."
+        },
+        {
+            "id": "res.plant.blue_berry_bush",
+            "name": "Blaubeerstrauch",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein niedriger Strauch, der kleine, dunkelblaue Beeren hervorbringt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Wälder",
+                "Heideflächen",
+                "Feuchte Böden"
+            ],
+            "uses": [
+                "Nahrung",
+                "Backwaren",
+                "Säfte",
+                "Konservierung"
+            ],
+            "tradable": true,
+            "notes": "Die geernteten Beeren werden separat als Lebensmittel geführt."
+        },
+        {
+            "id": "res.plant.thornweed",
+            "name": "Dornkraut",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine widerstandsfähige Pflanze mit harten, spitzen Dornen. Ihre Fasern und Pflanzensäfte werden für verschiedene Handwerks- und Alchemiezwecke genutzt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Trockene Hänge",
+                "Waldgrenzen",
+                "Steinige Böden"
+            ],
+            "uses": [
+                "Pflanzenfasern",
+                "Reizstoffe",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Kann bei der Ernte ohne geeignetes Werkzeug Verletzungen verursachen."
+        },
+        {
+            "id": "res.plant.nightshade",
+            "name": "Nachtschatten",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Standard",
+            "description": "Eine dunkelblättrige Pflanze mit auffälligen Beeren. Sie enthält stark wirksame Pflanzenstoffe und ist ohne fachkundige Verarbeitung gefährlich.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Schattige Wälder",
+                "Verlassene Gärten",
+                "Feuchte Schluchten"
+            ],
+            "uses": [
+                "Giftmittel",
+                "Alchemie",
+                "Spezielle Arzneien"
+            ],
+            "tradable": true,
+            "notes": "Giftpflanze; Rohverarbeitung kann gefährlich sein."
+        },
+        {
+            "id": "res.plant.venom_bloom",
+            "name": "Giftschlinge",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine rankende Pflanze, deren klebriger Pflanzensaft reizende und lähmende Eigenschaften besitzt.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Feuchte Wälder",
+                "Sumpfränder",
+                "Dichte Vegetation"
+            ],
+            "uses": [
+                "Giftmischungen",
+                "Alchemie",
+                "Fallenbestandteile"
+            ],
+            "tradable": true,
+            "notes": "Erfordert bei der Ernte geeignete Schutzmaßnahmen."
+        },
+        {
+            "id": "res.plant.ember_lily",
+            "name": "Glutlilie",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Eine seltene Blume mit tiefroten Blütenblättern und einem warmen Schimmer im Inneren. Sie gedeiht an Orten mit ungewöhnlich hoher Erdwärme.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Warme Gebirgshänge",
+                "Vulkanische Böden",
+                "Heiße Quellen"
+            ],
+            "uses": [
+                "Alchemie",
+                "Wärmeresistente Salben",
+                "Besondere Rezepturen"
+            ],
+            "tradable": true,
+            "notes": "Kann eine Verbindung zu den vulkanischen Regionen der Unterwelt besitzen."
+        },
+        {
+            "id": "res.plant.ghost_orchid",
+            "name": "Geisterorchidee",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Eine beinahe durchsichtige Blume, die bevorzugt an alten, verlassenen Orten wächst. Ihre Blüten verändern ihre Färbung bei schwachem Licht.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Verlassene Ruinen",
+                "Alte Waldstätten",
+                "Vergessene Gärten"
+            ],
+            "uses": [
+                "Alchemie",
+                "Duftstoffe",
+                "Seltene Tränke"
+            ],
+            "tradable": true,
+            "notes": "Mögliche Verbindung zu den Erinnerungen alter Orte."
+        },
+        {
+            "id": "res.plant.deep_mushroom",
+            "name": "Tiefenpilz",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein gewöhnlicher Pilz der Unterwelt, der in feuchten Höhlen und an verrottendem organischem Material wächst.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Höhlen",
+                "Feuchte Felswände",
+                "Verrottendes Wurzelwerk"
+            ],
+            "uses": [
+                "Nahrung",
+                "Alchemie",
+                "Pilzzucht"
+            ],
+            "tradable": true,
+            "notes": "Ein häufiger Bestandteil der unterirdischen Nahrungskette."
+        },
+        {
+            "id": "res.plant.glowcap",
+            "name": "Leuchtkappe",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein leuchtender Pilz mit blassgrüner Kappe. Sein natürliches Licht macht ihn zu einer wichtigen Ressource in den dunklen Regionen der Unterwelt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Höhlenwände",
+                "Unterirdische Wälder",
+                "Feuchte Felsspalten"
+            ],
+            "uses": [
+                "Lichtquellen",
+                "Alchemie",
+                "Dekoration",
+                "Pilzzucht"
+            ],
+            "tradable": true,
+            "notes": "Die Lichtintensität könnte von den Wachstumsbedingungen abhängen."
+        },
+        {
+            "id": "res.plant.shadowfern",
+            "name": "Schattenfarn",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein dunkler Farn, der selbst bei geringer Feuchtigkeit gedeiht. Seine Blätter enthalten besondere Pflanzenstoffe.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schattenhöhlen",
+                "Tiefe Schluchten",
+                "Unterirdische Felswälder"
+            ],
+            "uses": [
+                "Alchemie",
+                "Farbstoffe",
+                "Heilmittel"
+            ],
+            "tradable": true,
+            "notes": "Typische Vegetation der lichtarmen Unterwelt."
+        },
+        {
+            "id": "res.plant.underroot",
+            "name": "Tiefenwurz",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Eine kräftige Wurzelpflanze, die sich tief in das unterirdische Erdreich verzweigt. Sie speichert Wasser und Nährstoffe.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Unterirdische Wälder",
+                "Wurzelnetzwerke",
+                "Feuchte Erdschichten"
+            ],
+            "uses": [
+                "Nahrung",
+                "Heilmittel",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Kann mit den großen Wurzelnetzwerken der Unterwelt verbunden sein."
+        },
+        {
+            "id": "res.plant.void_blossom",
+            "name": "Leerenblüte",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Eine seltene, dunkelviolette Blüte, die in abgeschiedenen Tiefenregionen wächst. Ihre Pflanzenstoffe reagieren ungewöhnlich auf Licht und Magie.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Tiefe Höhlen",
+                "Verborgene Gärten",
+                "Magisch beeinflusste Gebiete"
+            ],
+            "uses": [
+                "Alchemie",
+                "Magische Tränke",
+                "Seltene Rezepturen"
+            ],
+            "tradable": true,
+            "notes": "Ihre genaue Beziehung zur Unterweltmagie ist noch offen."
+        },
+        {
+            "id": "res.plant.crystal_bloom",
+            "name": "Kristallblüte",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Eine ungewöhnliche Pflanze, deren Blätter und Blüten feste, kristallartige Strukturen ausbilden.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Kristallhöhlen",
+                "Mineralreiche Böden",
+                "Resonanzgebiete"
+            ],
+            "uses": [
+                "Alchemie",
+                "Dekoration",
+                "Kristallverarbeitung"
+            ],
+            "tradable": true,
+            "notes": "Die Pflanze könnte Mineralien aus ihrer Umgebung in ihr Gewebe einlagern."
+        },
+        {
+            "id": "res.plant.ember_moss",
+            "name": "Glutmoos",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein rötlich schimmerndes Moos, das auf warmen Gesteinsoberflächen wächst. Es speichert Wärme und gibt sie langsam wieder ab.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Vulkanische Höhlen",
+                "Warme Felswände",
+                "Glutregionen"
+            ],
+            "uses": [
+                "Wärmespeicher",
+                "Alchemie",
+                "Spezielle Baustoffe"
+            ],
+            "tradable": true,
+            "notes": "Abgrenzung zu Glutmoos aus A1 ist erforderlich. Dort wurde es bereits als Waldnebenprodukt geführt; dieser Eintrag sollte künftig als Verweis oder Unterart behandelt werden."
+        },
+        {
+            "id": "res.plant.mindroot",
+            "name": "Gedankenwurzel",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Eine seltene Wurzelpflanze, deren feine Verzweigungen ungewöhnliche Muster bilden. Alte Überlieferungen schreiben ihr eine Verbindung zu Erinnerungen und Wahrnehmung zu.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Uralte Wurzelgärten",
+                "Verborgene Tiefenstätten",
+                "Besondere Geflechtzonen"
+            ],
+            "uses": [
+                "Alchemie",
+                "Gedächtnisrituale",
+                "Besondere magische Rezepturen"
+            ],
+            "tradable": true,
+            "notes": "Lore-Entwurf. Ihre tatsächliche Wirkung und Verbindung zu Vaelith müssen noch festgelegt werden."
+        },
+        {
+            "id": "res.plant.lifebloom",
+            "name": "Lebensblüte",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Eine seltene Blüte, die nur an Orten mit besonders starker Lebenskraft gedeiht. Ihre Blätter besitzen eine ungewöhnlich hohe Widerstandsfähigkeit.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Alte Geflechtstätten",
+                "Besondere Naturheiligtümer",
+                "Wiederhergestellte magische Knoten"
+            ],
+            "uses": [
+                "Außergewöhnliche Heilmittel",
+                "Alchemie",
+                "Geflechtbezogene Rituale"
+            ],
+            "tradable": true,
+            "notes": "Kann nach der Wiederherstellung beschädigter Knoten wieder häufiger auftreten."
+        },
+        {
+            "id": "res.plant.aether_blossom",
+            "name": "Ätherblüte",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Eine seltene Pflanze, deren Blüte auf magische Einflüsse reagiert. Bei starker Resonanz verändert sie ihre Farbe und gibt einen feinen Schimmer ab.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Magische Knoten",
+                "Resonanzgebiete",
+                "Uralte Naturstätten"
+            ],
+            "uses": [
+                "Magische Tränke",
+                "Arkane Rezepturen",
+                "Rituale"
+            ],
+            "tradable": true,
+            "notes": "Möglicherweise eine natürliche Manifestation magischer Resonanz."
+        },
+        {
+            "id": "res.plant.first_bloom",
+            "name": "Erstblüte",
+            "category": "resources",
+            "subcategory": "plants_and_herbs",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Eine einzigartige Pflanze, die als Überrest einer ursprünglichen Vegetation gilt. Ihre Existenz wird mit der Zeit vor der Spaltung der beiden Welten in Verbindung gebracht.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Ursprüngliche Geflechtstätten",
+                "Verborgene Ursprungsorte",
+                "Besondere Welt-Ereignisse"
+            ],
+            "uses": [
+                "Einzigartige Rituale",
+                "Lore-Quests",
+                "Uralte Artefakte"
+            ],
+            "tradable": true,
+            "notes": "Einzigartiger Lore-Gegenstand. Die Pflanze sollte nicht als gewöhnliche Farmressource verfügbar sein."
+        }
+    ]
+}

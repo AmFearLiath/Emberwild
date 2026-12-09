@@ -1,0 +1,810 @@
+{
+  "catalog": {
+    "id": "emberwild.items.processed.stone",
+    "name": "Verarbeitete Steinmaterialien",
+    "category": "processed_materials",
+    "subcategory": "stone_products",
+    "version": "0.2.0",
+    "status": "draft",
+    "filename": "emberwild_items_processed_stone_v0.2.json",
+    "description": "Bearbeitete Gesteine, mineralische Baustoffe und gebrannte Materialien aus den natürlichen Ressourcen von Oberwelt und Unterwelt. Sie werden für Gebäude, Straßen, Befestigungen, Werkstätten und besondere Konstruktionen verwendet.",
+    "worlds": [
+      "upper_world",
+      "underworld"
+    ],
+    "rarity_scale": {
+      "R1": "Gewöhnlich",
+      "R2": "Ungewöhnlich",
+      "R3": "Selten",
+      "R4": "Sehr selten",
+      "R5": "Exotisch",
+      "R6": "Einzigartig"
+    },
+    "quality_scale": [
+      "Einfach",
+      "Standard",
+      "Hochwertig",
+      "Meisterhaft",
+      "Außergewöhnlich"
+    ],
+    "value_definition": "Basiswerte werden nach Festlegung der Produktionsketten und Rohstoffkosten balanciert."
+  },
+  "items": [
+    {
+      "id": "mat.stone.cut_stone",
+      "name": "Behauener Stein",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein grob bearbeiteter Naturstein mit geglätteten Flächen und angepasster Form. Er dient als grundlegender Baustoff.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Steinmetzwerkstatt",
+        "Steinbruch"
+      ],
+      "uses": [
+        "Gebäude",
+        "Mauern",
+        "Fundamente",
+        "Befestigungen"
+      ],
+      "tradable": true,
+      "notes": "Grundlegendes verarbeitetes Steinprodukt. Die ursprüngliche Gesteinsart bleibt als Herkunftsmetadatum erhalten."
+    },
+    {
+      "id": "mat.stone.masonry_block",
+      "name": "Mauerstein",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein zugeschnittener und für Mauerwerk geeigneter Stein mit vergleichbaren Abmessungen.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Mauerwerk",
+        "Gebäude",
+        "Fundamente",
+        "Befestigungen"
+      ],
+      "tradable": true,
+      "notes": "Von unregelmäßig behauenen Steinen durch seine standardisierte Form unterschieden."
+    },
+    {
+      "id": "mat.stone.stone_block",
+      "name": "Steinblock",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein massiver, grob zugeschnittener Gesteinsblock für tragende und großflächige Konstruktionen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Steinbruch",
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Großbauten",
+        "Fundamente",
+        "Stützpfeiler",
+        "Befestigungen"
+      ],
+      "tradable": true,
+      "notes": "Größer und schwerer als gewöhnliche Mauersteine. Gesteinsart wird über die Herkunft dokumentiert."
+    },
+    {
+      "id": "mat.stone.dressed_block",
+      "name": "Quaderstein",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Präzise zugeschnittener Steinblock mit ebenen Flächen und exakt angepassten Kanten.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Repräsentative Gebäude",
+        "Monumente",
+        "Stützpfeiler",
+        "Hochwertiges Mauerwerk"
+      ],
+      "tradable": true,
+      "notes": "Erfordert mehr Bearbeitungsaufwand als ein gewöhnlicher Steinblock."
+    },
+    {
+      "id": "mat.stone.stone_slab",
+      "name": "Steinplatte",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine flach geschnittene Steinplatte mit gleichmäßiger Stärke.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Böden",
+        "Wände",
+        "Treppen",
+        "Dächer",
+        "Möbel"
+      ],
+      "tradable": true,
+      "notes": "Kann aus unterschiedlichen geeigneten Gesteinsarten hergestellt werden."
+    },
+    {
+      "id": "mat.stone.polished_slab",
+      "name": "Polierte Steinplatte",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Eine geschliffene und polierte Steinplatte mit glatter Oberfläche und gleichmäßigem Erscheinungsbild.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Hochwertige Gebäude",
+        "Innenausbau",
+        "Dekoration",
+        "Monumente"
+      ],
+      "tradable": true,
+      "notes": "Die Oberflächenbearbeitung erhöht den Arbeitsaufwand, nicht zwangsläufig die Materialfestigkeit."
+    },
+    {
+      "id": "mat.stone.paving_stone",
+      "name": "Pflasterstein",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein zugeschnittener Stein für die Befestigung von Wegen und Verkehrsflächen.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Straßen",
+        "Wege",
+        "Plätze",
+        "Höfe"
+      ],
+      "tradable": true,
+      "notes": "Kann aus verschiedenen widerstandsfähigen Gesteinsarten hergestellt werden."
+    },
+    {
+      "id": "mat.stone.stone_gravel",
+      "name": "Steinsplitt",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Mechanisch zerkleinertes Gestein mit einer gleichmäßigen Korngröße.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Steinbrecher",
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Straßenbau",
+        "Fundamente",
+        "Mörtel",
+        "Baustoffmischungen"
+      ],
+      "tradable": true,
+      "notes": "Von natürlichem Kies aus Kategorie A7 durch seine gezielte Herstellung unterschieden."
+    },
+    {
+      "id": "mat.stone.stone_powder",
+      "name": "Steinmehl",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Fein zermahlenes Gestein, das als mineralischer Zusatzstoff und Bestandteil von Baustoffen verwendet wird.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Steinbrecher",
+        "Mahlwerk"
+      ],
+      "uses": [
+        "Mörtel",
+        "Baustoffe",
+        "Mineralmischungen"
+      ],
+      "tradable": true,
+      "notes": "Die genaue Gesteinszusammensetzung kann über die Herkunft erfasst werden."
+    },
+    {
+      "id": "mat.stone.lime",
+      "name": "Branntkalk",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Durch Erhitzen kalkhaltiger Gesteine hergestellter mineralischer Grundstoff.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Kalkbrennerei"
+      ],
+      "uses": [
+        "Mörtel",
+        "Putz",
+        "Baustoffe",
+        "Wasseraufbereitung"
+      ],
+      "tradable": true,
+      "notes": "Von natürlichem Kalkstein und Kalk aus Kategorie A2 unterschieden."
+    },
+    {
+      "id": "mat.stone.hydrated_lime",
+      "name": "Löschkalk",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Durch kontrollierte Zugabe von Wasser aus Branntkalk hergestellter Kalkgrundstoff.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Kalkbrennerei",
+        "Baustoffwerkstatt"
+      ],
+      "uses": [
+        "Kalkmörtel",
+        "Putz",
+        "Anstriche",
+        "Baustoffe"
+      ],
+      "tradable": true,
+      "notes": "Reagiert bei der Herstellung und Lagerung mit Wasser und muss entsprechend verarbeitet werden."
+    },
+    {
+      "id": "mat.stone.mortar",
+      "name": "Mörtel",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine verarbeitbare Mischung aus mineralischen Bindemitteln, Sand und Wasser zur Verbindung von Mauersteinen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Baustoffwerkstatt"
+      ],
+      "uses": [
+        "Mauerwerk",
+        "Fundamente",
+        "Gebäudebau"
+      ],
+      "tradable": true,
+      "notes": "Die genaue Rezeptur wird abhängig von verfügbaren Bindemitteln festgelegt."
+    },
+    {
+      "id": "mat.stone.lime_mortar",
+      "name": "Kalkmörtel",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein mineralischer Mörtel auf Kalkbasis für Mauerwerk und Putzarbeiten.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Baustoffwerkstatt"
+      ],
+      "uses": [
+        "Mauerwerk",
+        "Putz",
+        "Restaurierung",
+        "Gebäudebau"
+      ],
+      "tradable": true,
+      "notes": "Von allgemeinem Mörtel durch seine definierte Kalkbasis unterschieden."
+    },
+    {
+      "id": "mat.stone.reinforced_mortar",
+      "name": "Verstärkter Mörtel",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein besonders widerstandsfähiger Mörtel mit mineralischen oder faserigen Zusätzen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Baustoffwerkstatt"
+      ],
+      "uses": [
+        "Befestigungen",
+        "Brücken",
+        "Schwere Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Zusammensetzung und tatsächliche Festigkeit werden später definiert."
+    },
+    {
+      "id": "mat.stone.clay_brick",
+      "name": "Lehmziegel",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein geformter und getrockneter oder gebrannter Ziegel aus geeignetem Lehm.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Ziegelei"
+      ],
+      "uses": [
+        "Gebäude",
+        "Wände",
+        "Öfen",
+        "Trennwände"
+      ],
+      "tradable": true,
+      "notes": "Getrocknete und gebrannte Varianten müssen gegebenenfalls später als unterschiedliche Produkte geführt werden."
+    },
+    {
+      "id": "mat.stone.fired_brick",
+      "name": "Gebrannter Ziegel",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein bei hoher Temperatur gebrannter Ziegel mit erhöhter Festigkeit und Widerstandsfähigkeit.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Ziegelei",
+        "Brennöfen"
+      ],
+      "uses": [
+        "Gebäude",
+        "Öfen",
+        "Schornsteine",
+        "Befestigungen"
+      ],
+      "tradable": true,
+      "notes": "Brennstoffbedarf und Ausschussrate werden in der Produktionskette festgelegt."
+    },
+    {
+      "id": "mat.stone.firebrick",
+      "name": "Feuerfester Ziegel",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein speziell zusammengesetzter und gebrannter Ziegel für Konstruktionen, die hohen Temperaturen standhalten müssen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Spezialisierte Ziegelei"
+      ],
+      "uses": [
+        "Schmelzöfen",
+        "Schmieden",
+        "Brennkammern",
+        "Hochtemperaturwerkstätten"
+      ],
+      "tradable": true,
+      "notes": "Benötigt geeignete feuerfeste Mineralien oder Tone."
+    },
+    {
+      "id": "mat.stone.ceramic_body",
+      "name": "Keramikmasse",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine aufbereitete und formbare Mischung aus Tonmineralien und weiteren geeigneten Bestandteilen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Töpferei",
+        "Keramikwerkstatt"
+      ],
+      "uses": [
+        "Keramik",
+        "Gefäße",
+        "Fliesen",
+        "Dekoration"
+      ],
+      "tradable": true,
+      "notes": "Zwischenprodukt vor dem Formen und Brennen keramischer Gegenstände."
+    },
+    {
+      "id": "mat.stone.roof_tiles",
+      "name": "Dachziegel",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Geformte und gebrannte Tonziegel für wetterbeständige Dachflächen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Ziegelei"
+      ],
+      "uses": [
+        "Dachbau",
+        "Gebäudeschutz"
+      ],
+      "tradable": true,
+      "notes": "Form und Größe können später über Varianten oder Bau-Rezepturen abgebildet werden."
+    },
+    {
+      "id": "mat.stone.stone_tiles",
+      "name": "Steinfliesen",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Gleichmäßig zugeschnittene und bearbeitete Steinfliesen für dekorative und funktionale Boden- und Wandflächen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Böden",
+        "Wände",
+        "Bäder",
+        "Repräsentative Räume"
+      ],
+      "tradable": true,
+      "notes": "Von einfachen Steinplatten durch kleinere Formate und präzise Oberflächenbearbeitung unterschieden."
+    },
+    {
+      "id": "mat.stone.granite_blocks",
+      "name": "Granitblöcke",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Grob oder präzise zugeschnittene Blöcke aus besonders widerstandsfähigem Granit.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Granitsteinbruch",
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Fundamente",
+        "Befestigungen",
+        "Großbauten"
+      ],
+      "tradable": true,
+      "notes": "Spezifische Gesteinsvariante eines Steinblocks. Kann später durch Herkunftsmetadaten vereinheitlicht werden."
+    },
+    {
+      "id": "mat.stone.marble_slabs",
+      "name": "Marmorplatten",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Geschliffene und polierte Platten aus Marmor mit dekorativer Maserung.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Marmorsteinbruch",
+        "Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Luxusbauten",
+        "Monumente",
+        "Möbel",
+        "Innenausbau"
+      ],
+      "tradable": true,
+      "notes": "Mondmarmor kann als gesonderte Herkunft oder besondere Materialvariante geführt werden."
+    },
+    {
+      "id": "mat.stone.obsidian_blocks",
+      "name": "Obsidianblöcke",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Bearbeitete Blöcke aus vulkanischem Glasgestein mit dunkler, glänzender Oberfläche.",
+      "base_value": null,
+      "stack_size": 30,
+      "weight": null,
+      "sources": [
+        "Unterwelt-Steinmetze",
+        "Obsidianvorkommen"
+      ],
+      "uses": [
+        "Dekoration",
+        "Besondere Gebäude",
+        "Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Bruchverhalten und Eignung als tragender Baustoff müssen später festgelegt werden."
+    },
+    {
+      "id": "mat.stone.deep_stone",
+      "name": "Tiefenstein",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein bearbeiteter Baustoff aus den widerstandsfähigen Gesteinsformationen der Unterwelt.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Unterwelt-Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Unterweltgebäude",
+        "Fundamente",
+        "Mauern",
+        "Befestigungen"
+      ],
+      "tradable": true,
+      "notes": "Kann aus Tiefengranit oder Tiefenschiefer hergestellt werden. Genaue Herkunft bleibt erhalten."
+    },
+    {
+      "id": "mat.stone.shadow_basalt_blocks",
+      "name": "Schattenbasaltblöcke",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Massive, bearbeitete Blöcke aus dunklem Schattenbasalt.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Unterwelt-Steinmetzwerkstatt"
+      ],
+      "uses": [
+        "Befestigungen",
+        "Schwere Gebäude",
+        "Monumente"
+      ],
+      "tradable": true,
+      "notes": "Besondere Gesteinsvariante. Ihre Eigenschaften gegenüber gewöhnlichem Basalt sind noch festzulegen."
+    },
+    {
+      "id": "mat.stone.void_crystal_panels",
+      "name": "Nachtkristallplatten",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Präzise bearbeitete Platten aus Nachtkristall mit einer tiefdunklen, lichtabsorbierend wirkenden Oberfläche.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Nachtkristall",
+        "Spezialisierte Unterweltwerkstätten"
+      ],
+      "uses": [
+        "Besondere Architektur",
+        "Dekoration",
+        "Magische Konstruktionen"
+      ],
+      "tradable": true,
+      "notes": "Optische und magische Eigenschaften sind noch zu definieren."
+    },
+    {
+      "id": "mat.stone.resonance_stone",
+      "name": "Bearbeiteter Resonanzstein",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Natürliches Resonanzgestein, das durch fachgerechtes Schneiden, Schleifen und Formen für den Einsatz in Konstruktionen vorbereitet wurde. Die natürliche Geflechtreaktion des Gesteins bleibt erhalten; eine zusätzliche magische Abstimmung oder Veredelung ist damit nicht verbunden.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Resonanzstein",
+        "Spezialisierte Steinmetzwerkstätten"
+      ],
+      "uses": [
+        "Magische Konstruktionen",
+        "Ritualstätten",
+        "Artefaktkomponenten",
+        "Grundmaterial für weiterführende Resonanzbearbeitung"
+      ],
+      "tradable": true,
+      "notes": "Mechanisch bearbeitete Form des natürlichen Resonanzsteins aus A2. Nicht mit dem magisch abgestimmten Resonanzkristall aus B6 gleichsetzen."
+    },
+    {
+      "id": "mat.stone.heartstone_slab",
+      "name": "Herzsteinplatte",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Eine seltene Platte aus Herzstein, deren mineralische Struktur eine starke Verbindung zur ursprünglichen Lebenskraft erkennen lässt.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Herzstein",
+        "Besondere magische Werkstätten"
+      ],
+      "uses": [
+        "Einzigartige Gebäude",
+        "Magische Mechanismen",
+        "Artefakte"
+      ],
+      "tradable": true,
+      "notes": "Verarbeitung sollte an seltene Werkstätten und besondere Voraussetzungen gebunden sein."
+    },
+    {
+      "id": "mat.stone.primordial_stone",
+      "name": "Ursteinquader",
+      "category": "processed_materials",
+      "subcategory": "stone_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Ein einzigartiger, präzise bearbeiteter Quader aus Urstein. Seine Herkunft reicht bis in die frühesten Schichten der beiden Welten zurück.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Urstein",
+        "Einzigartige Naturstätten",
+        "Besondere Welt-Ereignisse"
+      ],
+      "uses": [
+        "Uralte Konstruktionen",
+        "Einzigartige Artefakte",
+        "Lore-Gegenstände"
+      ],
+      "tradable": true,
+      "notes": "Einzigartiges Material. Verfügbarkeit und Verarbeitung müssen später festgelegt werden."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "document": {
+    "id": "emberwild.items.tools.crafting_specialized.migration",
+    "title": "E7 – Handwerks- und Spezialwerkzeuge: Migration Notes",
+    "version": "0.2.0",
+    "status": "draft",
+    "language": "de"
+  },
+  "source_catalog": "Items/Tools/emberwild_items_tools_crafting_specialized_v0.1.json",
+  "target_catalog": "Items/Tools/emberwild_items_tools_crafting_specialized_v0.2.json",
+  "summary": {
+    "items_before": 36,
+    "items_after": 36,
+    "ids_changed": 0,
+    "items_added": 0,
+    "items_removed": 0,
+    "aliases_added": 0
+  },
+  "changes": [
+    {
+      "type": "rename",
+      "item_id": "tool.crafting.saddlers_toolkit",
+      "old_name": "Sattlerwerkzeug",
+      "new_name": "Sattlerwerkzeugset",
+      "reason": "Der Datensatz beschreibt ausdrücklich eine Zusammenstellung mehrerer Werkzeuge. Der Anzeigename wird an die Set-Struktur angepasst.",
+      "id_preserved": true
+    },
+    {
+      "type": "rename",
+      "item_id": "tool.crafting.glassblowing_toolkit",
+      "old_name": "Glasbläserwerkzeug",
+      "new_name": "Glasbläserwerkzeugset",
+      "reason": "Der Datensatz beschreibt ausdrücklich eine Zusammenstellung transportabler Handwerkzeuge. Der Anzeigename wird an die Set-Struktur angepasst.",
+      "id_preserved": true
+    },
+    {
+      "type": "edit_description_and_notes",
+      "item_id": "tool.crafting.saddlers_toolkit",
+      "reason": "Bündelcharakter und Verhältnis zu einzeln verwendbaren Sattlerwerkzeugen explizit gemacht."
+    },
+    {
+      "type": "edit_description_and_notes",
+      "item_id": "tool.crafting.glassblowing_toolkit",
+      "reason": "Transportable Werkzeuge klar von der stationären Glaswerkstatt abgegrenzt."
+    }
+  ],
+  "compatibility": {
+    "item_ids_stable": true,
+    "legacy_ids_resolvable_without_aliases": true,
+    "breaking_id_changes": false,
+    "display_name_changes_require_ui_refresh": true
+  },
+  "unchanged_decisions": [
+    "Nähnadel und Nadelset bleiben getrennt: Einzelwerkzeug gegenüber Bündel.",
+    "Lederahle und Buchbinderahle bleiben getrennt: unterschiedliche Spitze und Einsatzfunktion.",
+    "Töpferspachtel, Tonmesser und Töpferdraht bleiben getrennte Werkzeuge mit unterschiedlichen Arbeitsfunktionen.",
+    "Glasbläserpfeife, Glasmacherzange, Glasbläserwerkzeugset und Glasschneider bleiben getrennt: Heißglasaufnahme, Greifen/Formen, Werkzeugbündel und Bearbeitung abgekühlter Glasplatten.",
+    "Juwelierhammer, Fasszange, Edelsteinhalter und Juwelier-Polierwerkzeug bleiben getrennt.",
+    "Resonanzstimmwerkzeug, Essenzdosierer und Kristallspannhalter bleiben eigenständige Spezialwerkzeuge; keine dieser Definitionen behauptet eine eigenständige magische Wirkung."
+  ],
+  "open_points": [
+    "Die neun crafting_station.*-Quellkennungen sind nicht durch einen verbindlichen Stationskatalog in diesem Archiv aufgelöst. Sie bleiben unverändert und benötigen später eine systemweite Zuordnung.",
+    "Verbrauch, Verschleiß, Bruch, Wartung und Qualitätswirkung der Werkzeuge sind noch nicht balanciert."
+  ]
+}

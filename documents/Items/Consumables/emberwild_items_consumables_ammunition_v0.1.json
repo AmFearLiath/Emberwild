@@ -1,0 +1,833 @@
+{
+    "catalog": "emberwild",
+    "catalog_version": "0.1",
+    "category_id": "D4",
+    "category": "consumables",
+    "subcategory": "ammunition_and_throwables",
+    "version": "0.1",
+    "status": "draft",
+    "items": [
+        {
+            "id": "consumable.ammunition.wooden_arrow",
+            "name": "Holzpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein einfacher Pfeil mit Holzschaft und einer einfachen Spitze für den alltäglichen Fernkampf.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Holzspäne",
+                "Tierische Sehnen",
+                "Feuerstein"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Jagd",
+                "Fernkampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Grundmunition. Herstellungsqualität beeinflusst später Präzision und Haltbarkeit."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.stone_arrow",
+            "name": "Steinpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein einfacher Pfeil mit zugeschliffener Steinspitze.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Feuerstein",
+                "Tierische Sehnen"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Jagd",
+                "Fernkampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Einfach herzustellen und für frühe Spielphasen geeignet."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.flint_arrow",
+            "name": "Feuersteinpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Ein Pfeil mit sorgfältig bearbeiteter Feuersteinspitze.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Feuerstein",
+                "Tierische Sehnen"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Jagd",
+                "Fernkampf"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.iron_arrow",
+            "name": "Eisenpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein robuster Pfeil mit geschmiedeter Eisenspitze für den regulären Kampfeinsatz.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Eisenbarren",
+                "Tierische Sehnen",
+                "Federn"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Fernkampf"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.steel_arrow",
+            "name": "Stahlpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein hochwertiger Pfeil mit präzise gefertigter Stahlspitze.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Stahlbarren",
+                "Tierische Sehnen",
+                "Federn"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Fernkampf"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.heavy_arrow",
+            "name": "Schwerer Pfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein verstärkter Pfeil mit schwerer Spitze für stärkere Bögen.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Verstärkte Holzleisten",
+                "Eisenbarren",
+                "Tierische Sehnen",
+                "Großfedern"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Fernkampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kompatibilität mit unterschiedlichen Bogentypen muss später definiert werden."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.broadhead_arrow",
+            "name": "Breitkopfpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein Jagdpfeil mit breiter Spitze, der für wirkungsvolle Treffer gegen ungeschützte Ziele entwickelt wurde.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Eisenblech",
+                "Tierische Sehnen",
+                "Federn"
+            ],
+            "uses": [
+                "Jagd",
+                "Bogenmunition"
+            ],
+            "tradable": true,
+            "notes": [
+                "Spezialisierte Wirkung gegen bestimmte Zieltypen später festlegen."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.armor_piercing_arrow",
+            "name": "Panzerbrechender Pfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Pfeil mit schmaler, verstärkter Spitze für den Einsatz gegen gepanzerte Ziele.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Stahlbarren",
+                "Metallstangen",
+                "Tierische Sehnen"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Kampf gegen gepanzerte Ziele"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.burning_arrow",
+            "name": "Brandpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein Pfeil mit einem brennbaren Aufsatz, der beim Auftreffen einen Brand verursachen kann.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Metallspitze",
+                "Naturharz",
+                "Naturöl",
+                "Stoffreste"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Brandwirkung",
+                "Belagerung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Brandwirkung und Brenndauer müssen später balanciert werden."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.poison_arrow",
+            "name": "Giftpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein speziell vorbereiteter Pfeil mit einer giftigen Beschichtung.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Eisenpfeilspitze",
+                "Waffengift"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Giftwirkung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Giftwirkung folgt den Regeln aus D3."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.explosive_arrow",
+            "name": "Sprengpfeil",
+            "category": "consumables",
+            "subcategory": "arrow",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Ein Spezialpfeil mit einem explosiven Aufsatz für einen begrenzten Wirkungsbereich.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Metallspitze",
+                "Schwefel",
+                "Salpeter",
+                "Bindemittel"
+            ],
+            "uses": [
+                "Bogenmunition",
+                "Flächenschaden",
+                "Belagerung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Explosionsmechanik und Sicherheitsregeln für den Einsatz müssen festgelegt werden."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.resonance_arrow",
+            "name": "Resonanzpfeil",
+            "category": "consumables",
+            "subcategory": "magical_arrow",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Ein Pfeil mit einer speziell eingearbeiteten Resonanzkomponente zur Unterstützung magischer Effekte beim Auftreffen.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Resonanzkristall",
+                "Resonanzmetall"
+            ],
+            "uses": [
+                "Magische Bogenmunition",
+                "Resonanzeffekte"
+            ],
+            "tradable": true,
+            "notes": [
+                "Keine automatische Erhöhung des Grundschadens. Konkrete Resonanzwirkung später definieren."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.ether_arrow",
+            "name": "Ätherpfeil",
+            "category": "consumables",
+            "subcategory": "magical_arrow",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Ein seltener magischer Pfeil mit einer ätherisch veredelten Spitze.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Ätherkristall",
+                "Äthermetall"
+            ],
+            "uses": [
+                "Magische Bogenmunition",
+                "Besondere Kampfmechaniken"
+            ],
+            "tradable": true,
+            "notes": [
+                "Seltene Zutaten und begrenzte Verfügbarkeit."
+            ]
+        },
+        {
+            "id": "consumable.ammunition.wooden_bolt",
+            "name": "Holzbolzen",
+            "category": "consumables",
+            "subcategory": "crossbow_bolt",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein einfacher Bolzen mit Holzschaft und einfacher Spitze für leichte Armbrüste.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Feuerstein",
+                "Tierische Sehnen"
+            ],
+            "uses": [
+                "Armbrustmunition"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.iron_bolt",
+            "name": "Eisenbolzen",
+            "category": "consumables",
+            "subcategory": "crossbow_bolt",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein robuster Armbrustbolzen mit geschmiedeter Eisenspitze.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Eisenbarren",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Armbrustmunition"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.steel_bolt",
+            "name": "Stahlbolzen",
+            "category": "consumables",
+            "subcategory": "crossbow_bolt",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein präzise gefertigter Armbrustbolzen mit stabiler Stahlspitze.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Stahlbarren",
+                "Metallbeschläge"
+            ],
+            "uses": [
+                "Armbrustmunition"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.armor_piercing_bolt",
+            "name": "Panzerbrechender Bolzen",
+            "category": "consumables",
+            "subcategory": "crossbow_bolt",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein verstärkter Bolzen mit schmaler Spitze für den Einsatz gegen gepanzerte Gegner.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Stahlbarren",
+                "Metallstangen"
+            ],
+            "uses": [
+                "Armbrustmunition",
+                "Kampf gegen gepanzerte Ziele"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.burning_bolt",
+            "name": "Brandbolzen",
+            "category": "consumables",
+            "subcategory": "crossbow_bolt",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein Armbrustbolzen mit einem brennbaren Aufsatz.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Metallspitze",
+                "Naturharz",
+                "Naturöl",
+                "Stoffreste"
+            ],
+            "uses": [
+                "Armbrustmunition",
+                "Brandwirkung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.ammunition.poison_bolt",
+            "name": "Giftbolzen",
+            "category": "consumables",
+            "subcategory": "crossbow_bolt",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Armbrustbolzen mit einer vorbereiteten giftigen Beschichtung.",
+            "base_value": null,
+            "stack_size": 25,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Eisenbolzenspitze",
+                "Waffengift"
+            ],
+            "uses": [
+                "Armbrustmunition",
+                "Giftwirkung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Giftwirkung folgt den Regeln aus D3."
+            ]
+        },
+        {
+            "id": "consumable.throwing.stone",
+            "name": "Wurfstein",
+            "category": "consumables",
+            "subcategory": "throwable",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein handlicher Stein, der als improvisiertes Wurfgeschoss eingesetzt werden kann.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Bruchstein",
+                "Flusskiesel"
+            ],
+            "uses": [
+                "Wurfwaffe",
+                "Ablenkung"
+            ],
+            "tradable": true,
+            "notes": []
+        },
+        {
+            "id": "consumable.throwing.knife",
+            "name": "Wurfmesser",
+            "category": "consumables",
+            "subcategory": "throwable_weapon",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein kleines, ausgewogenes Messer für den gezielten Wurf.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Eisenbarren",
+                "Lederstreifen"
+            ],
+            "uses": [
+                "Wurfwaffe",
+                "Fernkampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann als wiederverwendbare Waffe mit Haltbarkeit statt als Verbrauchsgut umgesetzt werden."
+            ]
+        },
+        {
+            "id": "consumable.throwing.iron_javelin",
+            "name": "Eiserner Wurfspeer",
+            "category": "consumables",
+            "subcategory": "throwable_weapon",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein leichter Speer mit Metallspitze, der zum gezielten Wurf geeignet ist.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Holzleisten",
+                "Eisenbarren",
+                "Lederstreifen"
+            ],
+            "uses": [
+                "Wurfwaffe",
+                "Fernkampf"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wiederverwendbarkeit und Rückgewinnung müssen festgelegt werden."
+            ]
+        },
+        {
+            "id": "consumable.throwing.smoke_bomb",
+            "name": "Rauchbombe",
+            "category": "consumables",
+            "subcategory": "tactical_throwable",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein Wurfkörper, der nach dem Aufprall eine dichte Rauchwolke erzeugt.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Stoffreste",
+                "Naturkohle",
+                "Naturharz",
+                "Bindemittel"
+            ],
+            "uses": [
+                "Sichtbehinderung",
+                "Rückzug",
+                "Taktische Ablenkung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Rauchdauer, Wirkungsbereich und Sichtregeln später definieren."
+            ]
+        },
+        {
+            "id": "consumable.throwing.blinding_bomb",
+            "name": "Blendkörper",
+            "category": "consumables",
+            "subcategory": "tactical_throwable",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein Wurfkörper, der beim Auslösen einen intensiven Lichtblitz erzeugt und die Wahrnehmung nahegelegener Ziele beeinträchtigen kann.",
+            "base_value": null,
+            "stack_size": 5,
+            "weight": null,
+            "sources": [
+                "Kristallsplitter",
+                "Schwefel",
+                "Metallgehäuse"
+            ],
+            "uses": [
+                "Blendwirkung",
+                "Taktische Ablenkung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Wirkungsradius und Dauer müssen begrenzt werden."
+            ]
+        },
+        {
+            "id": "consumable.throwing.fire_pot",
+            "name": "Brandgefäß",
+            "category": "consumables",
+            "subcategory": "tactical_throwable",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein zerbrechliches Gefäß mit einer brennbaren Mischung, das beim Aufprall eine begrenzte Brandfläche erzeugen kann.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Keramikgrundkörper",
+                "Naturöl",
+                "Naturharz",
+                "Stoffreste"
+            ],
+            "uses": [
+                "Flächenschaden",
+                "Gebietsverweigerung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Branddauer, Flächengröße und Interaktion mit der Umgebung später definieren."
+            ]
+        },
+        {
+            "id": "consumable.throwing.resonance_bomb",
+            "name": "Resonanzladung",
+            "category": "consumables",
+            "subcategory": "magical_throwable",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Außergewöhnlich",
+            "description": "Ein magisch abgestimmter Wurfkörper, der beim Auslösen eine kurzzeitige Resonanzwelle freisetzt.",
+            "base_value": null,
+            "stack_size": 3,
+            "weight": null,
+            "sources": [
+                "Resonanzkristall",
+                "Resonanzmetall",
+                "Bindemittel"
+            ],
+            "uses": [
+                "Magische Flächenwirkung",
+                "Unterbrechung bestimmter Mechanismen"
+            ],
+            "tradable": true,
+            "notes": [
+                "Die Resonanzwirkung muss von gewöhnlichem Explosionsschaden getrennt werden."
+            ]
+        },
+        {
+            "id": "consumable.throwing.ether_flare",
+            "name": "Ätherleuchtkörper",
+            "category": "consumables",
+            "subcategory": "utility_throwable",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Ein kleiner Wurfkörper, der nach dem Auslösen für begrenzte Zeit ein starkes ätherisches Licht abgibt.",
+            "base_value": null,
+            "stack_size": 10,
+            "weight": null,
+            "sources": [
+                "Ätherkristall",
+                "Leuchtmoos",
+                "Glasbehälter"
+            ],
+            "uses": [
+                "Beleuchtung",
+                "Erkundung",
+                "Markierung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Leuchtdauer und Sichtbarkeit für Kreaturen müssen definiert werden."
+            ]
+        },
+        {
+            "id": "consumable.throwing.decoy",
+            "name": "Ablenkungskörper",
+            "category": "consumables",
+            "subcategory": "utility_throwable",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Ein einfacher Wurfgegenstand, der beim Aufprall ein deutlich wahrnehmbares Geräusch erzeugt.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Holzreste",
+                "Metallteile",
+                "Naturmaterialien"
+            ],
+            "uses": [
+                "Ablenkung",
+                "Erkundung",
+                "Taktische Täuschung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Reaktionen von Kreaturen hängen von deren Wahrnehmungs- und Verhaltensprofil ab."
+            ]
+        },
+        {
+            "id": "consumable.throwing.underworld_glowstone",
+            "name": "Leuchtstein",
+            "category": "consumables",
+            "subcategory": "utility_throwable",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein natürlicher Leuchtstein, der zur Markierung und Ausleuchtung dunkler Bereiche verwendet werden kann.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Glimmstein",
+                "Leuchtmoos"
+            ],
+            "uses": [
+                "Beleuchtung",
+                "Wegmarkierung",
+                "Erkundung"
+            ],
+            "tradable": true,
+            "notes": [
+                "Kann alternativ als wiederverwendbarer Gegenstand geführt werden."
+            ]
+        }
+    ]
+}

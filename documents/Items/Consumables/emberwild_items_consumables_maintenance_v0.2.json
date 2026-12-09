@@ -1,0 +1,708 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.1",
+  "category_id": "D5",
+  "category": "consumables",
+  "subcategory": "repair_and_maintenance",
+  "version": "0.1",
+  "status": "draft",
+  "items": [
+    {
+      "id": "consumable.maintenance.basic_repair_kit",
+      "name": "Einfaches Reparaturset",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein einfach ausgestattetes Set mit grundlegenden Materialien und Hilfsmitteln für kleinere Reparaturen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Metallnieten",
+        "Lederstreifen",
+        "Werkzeugmaterialien"
+      ],
+      "uses": [
+        "Einfache Reparaturen",
+        "Ausrüstungswartung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Reparaturumfang und mögliche Verwendung außerhalb von Werkstätten später festlegen."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.advanced_repair_kit",
+      "name": "Erweitertes Reparaturset",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein umfangreicheres Reparaturset für die Instandhaltung unterschiedlicher Ausrüstungstypen.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Metallbeschläge",
+        "Lederstreifen",
+        "Metallwerkzeuge",
+        "Leinenstoff"
+      ],
+      "uses": [
+        "Reparatur",
+        "Ausrüstungswartung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.master_repair_kit",
+      "name": "Meisterliches Reparaturset",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Meisterhaft",
+      "description": "Ein hochwertiges Reparaturset mit spezialisierten Werkzeugen und ausgewählten Materialien für anspruchsvolle Reparaturen.",
+      "base_value": null,
+      "stack_size": 3,
+      "weight": null,
+      "sources": [
+        "Stahlbeschläge",
+        "Feinleder",
+        "Metallwerkzeuge",
+        "Hochwertige Befestigungsmaterialien"
+      ],
+      "uses": [
+        "Anspruchsvolle Reparaturen",
+        "Ausrüstungswartung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Nicht für die vollständige Wiederherstellung einzigartiger Ausrüstung vorgesehen."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.weapon_repair_kit",
+      "name": "Waffenreparaturset",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein spezialisiertes Set zur Instandhaltung und Reparatur beschädigter Nah- und Fernkampfwaffen.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Metallbeschläge",
+        "Schleifmittel",
+        "Lederstreifen",
+        "Werkzeugmaterialien"
+      ],
+      "uses": [
+        "Waffenreparatur",
+        "Waffenpflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.armor_repair_kit",
+      "name": "Rüstungsreparaturset",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein Reparaturset zur Instandhaltung beschädigter Rüstungsteile und Schutzkleidung.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Metallnieten",
+        "Lederstreifen",
+        "Leinenstoff",
+        "Metallbeschläge"
+      ],
+      "uses": [
+        "Rüstungsreparatur",
+        "Rüstungspflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.leather_repair_kit",
+      "name": "Lederreparaturset",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein kleines Set zur Reparatur beschädigter Ledergegenstände, Riemen und lederner Ausrüstung.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Lederstreifen",
+        "Lederfaden",
+        "Tierischer Leim",
+        "Lederwerkzeuge"
+      ],
+      "uses": [
+        "Lederreparatur",
+        "Ausrüstungspflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.cloth_repair_kit",
+      "name": "Textilreparaturset",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Set zur Reparatur beschädigter Stoffe, Kleidung und textiler Ausrüstung.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Garne",
+        "Stoffreste",
+        "Nähnadeln",
+        "Leinenstoff"
+      ],
+      "uses": [
+        "Textilreparatur",
+        "Kleidungspflege"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.wood_repair_kit",
+      "name": "Holzreparaturset",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Set zur Reparatur beschädigter Holzgegenstände, Schäfte und einfacher Holzkonstruktionen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Holzleisten",
+        "Holzleim",
+        "Holzspäne",
+        "Holzwerkzeuge"
+      ],
+      "uses": [
+        "Holzreparatur",
+        "Werkzeugwartung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.magic_repair_kit",
+      "name": "Arkanes Reparaturset",
+      "category": "consumables",
+      "subcategory": "magical_repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Ein spezialisiertes Set zur Instandhaltung und Stabilisierung magisch veredelter Ausrüstung.",
+      "base_value": null,
+      "stack_size": 3,
+      "weight": null,
+      "sources": [
+        "Resonanzmetall",
+        "Resonanzkristall",
+        "Ätherischer Bindestoff"
+      ],
+      "uses": [
+        "Reparatur magischer Ausrüstung",
+        "Magische Wartung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Nicht jede magische Ausrüstung benötigt dieses Set. Reparaturregeln müssen von der jeweiligen Ausrüstung abhängen."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.weapon_oil",
+      "name": "Waffenöl",
+      "category": "consumables",
+      "subcategory": "maintenance_oil",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein einfaches Pflegeöl zum Schutz metallischer Waffen vor Feuchtigkeit und Korrosion.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Pflanzenöl",
+        "Naturharz"
+      ],
+      "uses": [
+        "Waffenpflege",
+        "Korrosionsschutz"
+      ],
+      "tradable": true,
+      "notes": [
+        "Fertig formuliertes Wartungs- und Pflegeprodukt. Wird bei der Anwendung verbraucht; Pflanzenöl und Rohöl bleiben Rohstoffe in A8 und werden nicht unmittelbar als Waffenöl verwendet."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.premium_weapon_oil",
+      "name": "Hochwertiges Waffenöl",
+      "category": "consumables",
+      "subcategory": "maintenance_oil",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein sorgfältig aufbereitetes Pflegeöl für hochwertige Waffen und empfindliche Metalloberflächen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Pflanzenöl",
+        "Naturharz",
+        "Mineralöl"
+      ],
+      "uses": [
+        "Waffenpflege",
+        "Korrosionsschutz"
+      ],
+      "tradable": true,
+      "notes": [
+        "Fertig formuliertes Wartungs- und Pflegeprodukt. Wird bei der Anwendung verbraucht; Pflanzenöl und Rohöl bleiben Rohstoffe in A8 und werden nicht unmittelbar als Waffenöl verwendet."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.armor_polish",
+      "name": "Rüstungspolitur",
+      "category": "consumables",
+      "subcategory": "maintenance_material",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein Pflegemittel zur Reinigung und Aufbereitung metallischer Rüstungsoberflächen.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Naturöl",
+        "Feiner Sand",
+        "Stoffreste"
+      ],
+      "uses": [
+        "Rüstungspflege",
+        "Reinigung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Keine automatische Erhöhung der Rüstungswerte."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.leather_conditioner",
+      "name": "Lederpflegemittel",
+      "category": "consumables",
+      "subcategory": "maintenance_material",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein Pflegeprodukt zur Erhaltung der Geschmeidigkeit und Belastbarkeit von Ledergegenständen.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Tierfett",
+        "Bienenwachs",
+        "Pflanzenöl"
+      ],
+      "uses": [
+        "Lederpflege",
+        "Schutz vor Austrocknung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.leather_protectant",
+      "name": "Lederimprägnierung",
+      "category": "consumables",
+      "subcategory": "maintenance_material",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Ein Schutzmittel zur Verbesserung der Widerstandsfähigkeit von Leder gegen Feuchtigkeit und Umwelteinflüsse.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Tierfett",
+        "Bienenwachs",
+        "Naturharz"
+      ],
+      "uses": [
+        "Lederpflege",
+        "Feuchtigkeitsschutz"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.grinding_compound",
+      "name": "Schleifmittel",
+      "category": "consumables",
+      "subcategory": "maintenance_material",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein mineralisches Schleifmittel zur Pflege und Bearbeitung metallischer Werkzeuge und Waffen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Feinsand",
+        "Quarzsand",
+        "Mineralstaub"
+      ],
+      "uses": [
+        "Werkzeugpflege",
+        "Waffenpflege",
+        "Handwerk"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.sharpening_stone",
+      "name": "Schleifstein",
+      "category": "consumables",
+      "subcategory": "maintenance_tool",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein kompakter Stein zum Schärfen und Pflegen von Klingen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Schleifsteinmaterial",
+        "Feinleinenstoff"
+      ],
+      "uses": [
+        "Waffenpflege",
+        "Klingenwartung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Wiederverwendbarkeit und Haltbarkeit müssen noch festgelegt werden."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.replacement_fasteners",
+      "name": "Befestigungssatz",
+      "category": "consumables",
+      "subcategory": "replacement_parts",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Eine Sammlung kleiner Befestigungselemente für Reparaturen und den Austausch beschädigter Verbindungen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Metallnieten",
+        "Metallnägel",
+        "Metallbeschläge"
+      ],
+      "uses": [
+        "Ausrüstungsreparatur",
+        "Handwerk"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.replacement_springs",
+      "name": "Ersatzfedern",
+      "category": "consumables",
+      "subcategory": "replacement_parts",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Gefertigte Metallfedern zum Austausch beschädigter oder verschlissener mechanischer Bauteile.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Metallstangen"
+      ],
+      "uses": [
+        "Mechanische Reparaturen",
+        "Handwerk"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.replacement_gear",
+      "name": "Ersatzgetriebe",
+      "category": "consumables",
+      "subcategory": "replacement_parts",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Ein mechanisches Ersatzbauteil für die Reparatur komplexerer Geräte und Mechanismen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Stahlbarren",
+        "Metallprofile",
+        "Metallbeschläge"
+      ],
+      "uses": [
+        "Mechanische Reparaturen",
+        "Gerätewartung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Komplexe Mechanismen und deren Bauteile werden in einer eigenen Technologiekategorie genauer beschrieben."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.bowstring",
+      "name": "Ersatzbogensehne",
+      "category": "consumables",
+      "subcategory": "replacement_parts",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eine vorbereitete Sehne zum Austausch beschädigter Bogensehnen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Tierische Sehnen",
+        "Geflechtsehne"
+      ],
+      "uses": [
+        "Bogenreparatur",
+        "Waffenwartung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.crossbow_string",
+      "name": "Ersatzarmbrustsehne",
+      "category": "consumables",
+      "subcategory": "replacement_parts",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Eine verstärkte Sehne für den Austausch beschädigter Armbrustsehnen.",
+      "base_value": null,
+      "stack_size": 10,
+      "weight": null,
+      "sources": [
+        "Geflechtsehne",
+        "Seidengarn",
+        "Lederstreifen"
+      ],
+      "uses": [
+        "Armbrustreparatur",
+        "Waffenwartung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "consumable.maintenance.magic_stabilizer",
+      "name": "Magischer Stabilisator",
+      "category": "consumables",
+      "subcategory": "magical_maintenance",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Eine besondere Mischung zur Stabilisierung magisch veredelter Gegenstände und ihrer Resonanzstruktur.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Resonanzstaub",
+        "Ätherischer Bindestoff",
+        "Kristallsplitter"
+      ],
+      "uses": [
+        "Magische Ausrüstungswartung",
+        "Resonanzstabilisierung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Konkrete Anwendungsfälle und Wirkungen müssen für magische Ausrüstung definiert werden."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.ether_polish",
+      "name": "Ätherische Politur",
+      "category": "consumables",
+      "subcategory": "magical_maintenance",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Außergewöhnlich",
+      "description": "Ein seltenes Pflegemittel für empfindliche magische Oberflächen und ätherisch veredelte Werkstoffe.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Ätherdampf",
+        "Ätherglas",
+        "Naturöl"
+      ],
+      "uses": [
+        "Pflege magischer Ausrüstung",
+        "Erhaltung besonderer Werkstoffe"
+      ],
+      "tradable": true,
+      "notes": [
+        "Keine direkte Verbesserung der Kampfwerte."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.field_repair_pack",
+      "name": "Feldreparaturpaket",
+      "category": "consumables",
+      "subcategory": "repair_kit",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Ein kompaktes Reparaturpaket für kleinere Instandhaltungsarbeiten während längerer Expeditionen.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Einfaches Reparaturset",
+        "Befestigungssatz",
+        "Schleifmittel"
+      ],
+      "uses": [
+        "Feldreparaturen",
+        "Expeditionen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als eigenständiges Paket oder als zusammengefasster Materialbedarf umgesetzt werden."
+      ]
+    },
+    {
+      "id": "consumable.maintenance.cleaning_cloth",
+      "name": "Reinigungstuch",
+      "category": "consumables",
+      "subcategory": "maintenance_material",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Ein einfaches Tuch zur Reinigung und Pflege von Waffen, Rüstungen und Werkzeugen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Stoffreste",
+        "Leinenstoff"
+      ],
+      "uses": [
+        "Reinigung",
+        "Ausrüstungspflege"
+      ],
+      "tradable": true,
+      "notes": []
+    }
+  ]
+}

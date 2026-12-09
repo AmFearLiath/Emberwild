@@ -1,0 +1,1059 @@
+#!/usr/bin/env node
+/**
+ * VAELITH – THE FRACTURED VEIL · Portal & API Server
+ * ---------------------------------------------------------------------------
+ * Zero-dependency Node.js (>= 18) server that replaces `python -m http.server`.
+ *
+ *  • Static hosting of the portal (index.html), the game (play.html), the admin
+ *    suite (admin.html) and all assets – with a strict allow-list. Secrets
+ *    (.env, server/, backups/, documents/, *.zip) are NEVER served.
+ *  • Server-side authentication: Discord OAuth2 Authorization-Code flow (client
+ *    secret stays on the server) + optional local accounts (scrypt hashes).
+ *    Internal Vaelith user IDs are independent from Discord IDs.
+ *  • HttpOnly session cookies, same-origin + custom-header CSRF protection.
+ *  • Server-side permission checks for: portal configuration (admin), editorial
+ *    archive notes (editor/admin), blueprint save/delete (designer permission),
+ *    game access policy (play.html).
+ *  • Discord guild-sync and role→permission mapping, configured independently.
+ *  • Bot API (`/api/bot/*`) secured with VAELITH_BOT_API_KEY – the Discord bot
+ *    talks to the Vaelith API, never to the storage layer directly.
+ *
+ * Storage: JSON files in server/data/ (atomic writes). Interface is isolated in
+ * the `store` object so it can later be swapped for MySQL (config.database).
+ *
+ * Start:  node server/vaelith-server.mjs      (or start.bat / start.sh)
+ */
+
+import http from 'node:http';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(__dirname, 'data');
+
+// ============================================================================
+// 1. ENVIRONMENT & CONFIG
+// ============================================================================
+function loadEnvFile(file) {
+  const out = {};
+  try {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const raw of text.split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eq = line.indexOf('=');
+      if (eq <= 0) continue;
+      out[line.slice(0, eq).trim()] = line.slice(eq + 1).trim().replace(/^['"]|['"]$/g, '');
+    }
+  } catch { /* optional */ }
+  return out;
+}
+
+const ENV = { ...loadEnvFile(path.join(ROOT, '.env')), ...process.env };
+let FILE_CONFIG = {};
+try { FILE_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8')); } catch { /* optional */ }
+
+const PORT = Number(ENV.PORTAL_PORT || ENV.WEB_PORT || 8000);
+const HOST = ENV.PORTAL_HOST || '127.0.0.1';
+const PUBLIC_ORIGIN = (ENV.PORTAL_PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
+const COOKIE_SECURE = PUBLIC_ORIGIN.startsWith('https://');
+const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 14; // 14 days
+
+const DISCORD = {
+  clientId: ENV.DISCORD_CLIENT_ID || FILE_CONFIG.discord?.clientId || '',
+  clientSecret: ENV.DISCORD_CLIENT_SECRET || '',
+  botToken: ENV.DISCORD_BOT_TOKEN || '',
+  guildId: ENV.DISCORD_GUILD_ID || FILE_CONFIG.discord?.guildId || '',
+  callbackUri: ENV.DISCORD_OAUTH_CALLBACK_URI || `${PUBLIC_ORIGIN}/api/auth/discord/callback`,
+  legacyRedirectUri: ENV.DISCORD_REDIRECT_URI || FILE_CONFIG.discord?.redirectUri || `${PUBLIC_ORIGIN}/`,
+};
+const BOT_API_KEY = ENV.VAELITH_BOT_API_KEY || '';
+const ADMIN_DISCORD_IDS = String(ENV.VAELITH_ADMIN_DISCORD_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
+
+// ============================================================================
+// 2. ROLES & PERMISSIONS (single source of truth on the server)
+// ============================================================================
+export const ROLES = ['guest', 'player', 'builder', 'editor', 'admin'];
+const ROLE_RANK = Object.fromEntries(ROLES.map((r, i) => [r, i]));
+
+function permissionsFor(role, portalConfig) {
+  const rank = ROLE_RANK[role] ?? 0;
+  const saveRoles = portalConfig?.architect?.saveRoles || ['player', 'builder', 'editor', 'admin'];
+  return {
+    canPlay: true,
+    canUseDesigner: true,                       // demo mode is public
+    canSaveBlueprints: saveRoles.includes(role),
+    canPublishBlueprints: rank >= ROLE_RANK.builder,
+    canEditEditorial: rank >= ROLE_RANK.editor,
+    canAccessAdmin: rank >= ROLE_RANK.admin,
+    canManagePortal: rank >= ROLE_RANK.admin,
+  };
+}
+
+// ============================================================================
+// 3. STORAGE LAYER (JSON files, atomic writes)
+// ============================================================================
+const DEFAULT_PORTAL_CONFIG = {
+  version: 1,
+  defaultTheme: 'veil',
+  themes: { veil: true, archive: true, resonance: true, ancient: true },
+  languages: { default: 'de', enabled: ['de', 'en'] },
+  modules: { awakening: true, world: true, archives: true, architect: true, sanctuary: true },
+  navigation: { order: ['awakening', 'world', 'archives', 'architect', 'sanctuary'], showLaunchButton: true },
+  presentation: { introEnabled: true, resonanceEffects: true, parallax: true, soundModeAvailable: true },
+  gameAccess: { policy: 'public' }, // 'public' | 'registered'
+  architect: { saveRoles: ['player', 'builder', 'editor', 'admin'], maxBlueprintsPerUser: 50, maxBlueprintBytes: 600000 },
+  discord: {
+    guildSync: { enabled: false, guildId: '', requireMembership: false },
+    roleMapping: { enabled: false, guildId: '', mappings: [] }, // [{ discordRoleId, role }]
+    inviteUrl: '',
+  },
+  news: [
+    {
+      id: 'news_2026_11_12_portal',
+      date: '2026-11-12',
+      tag: 'portal',
+      title: { de: 'Das Vaelith-Portal öffnet seine Tore', en: 'The Vaelith Portal opens its gates' },
+      body: {
+        de: 'Emberwild wird zu „Vaelith – The Fractured Veil“. Das neue Portal vereint Welt, Wissensarchiv, Bauplan-Studio und Spielerportal mit Discord-Anmeldung.',
+        en: 'Emberwild becomes "Vaelith – The Fractured Veil". The new portal unites the world, the knowledge archive, the blueprint studio and the player sanctuary with Discord sign-in.',
+      },
+    },
+    {
+      id: 'news_2026_11_12_items',
+      date: '2026-11-12',
+      tag: 'devlog',
+      title: { de: 'Über 1.100 Gegenstände & 234 Rezepte im Katalog', en: '1,100+ items & 234 recipes catalogued' },
+      body: {
+        de: 'Der neue Gegenstandskatalog mit Seltenheitsstufen R1–R6, Herkunftswelten und Rezeptketten ist im Spiel und im Archiv synchronisiert.',
+        en: 'The new item catalogue with rarity grades R1–R6, worlds of origin and recipe chains is synchronized between the game and the archive.',
+      },
+    },
+    {
+      id: 'news_2026_11_11_quests',
+      date: '2026-11-11',
+      tag: 'devlog',
+      title: { de: 'Quest-, NPC- und Item-System verknüpft', en: 'Quest, NPC and item systems linked' },
+      body: {
+        de: 'Alle Quests wurden an die neue Lore der sechs Akte angepasst und fest mit NPCs und Gegenständen verbunden.',
+        en: 'All quests were rewritten for the six-act lore and are now firmly linked with NPCs and items.',
+      },
+    },
+  ],
+};
+
+const store = {
+  files: {
+    users: path.join(DATA_DIR, 'users.json'),
+    sessions: path.join(DATA_DIR, 'sessions.json'),
+    portal: path.join(DATA_DIR, 'portal-config.json'),
+    blueprints: path.join(DATA_DIR, 'blueprints.json'),
+    editorial: path.join(DATA_DIR, 'editorial.json'),
+    savegames: path.join(DATA_DIR, 'savegames.json'),
+    todos: path.join(DATA_DIR, 'todos.json'),
+  },
+  cache: {},
+  _writeQueue: Promise.resolve(),
+
+  read(name, fallback) {
+    if (this.cache[name] !== undefined) return this.cache[name];
+    try {
+      this.cache[name] = JSON.parse(fs.readFileSync(this.files[name], 'utf8'));
+    } catch {
+      this.cache[name] = structuredClone(fallback);
+    }
+    return this.cache[name];
+  },
+
+  write(name) {
+    const file = this.files[name];
+    const data = JSON.stringify(this.cache[name], null, 2);
+    this._writeQueue = this._writeQueue.then(async () => {
+      await fsp.mkdir(DATA_DIR, { recursive: true });
+      const tmp = `${file}.${process.pid}.tmp`;
+      await fsp.writeFile(tmp, data, 'utf8');
+      await fsp.rename(tmp, file);
+    }).catch((e) => console.error('[store] write failed', name, e));
+    return this._writeQueue;
+  },
+};
+
+function deepMerge(base, patch) {
+  if (Array.isArray(patch) || typeof patch !== 'object' || patch === null) return patch;
+  const out = { ...(base || {}) };
+  for (const [k, v] of Object.entries(patch)) {
+    out[k] = (v && typeof v === 'object' && !Array.isArray(v) && base && typeof base[k] === 'object' && !Array.isArray(base[k]))
+      ? deepMerge(base[k], v)
+      : v;
+  }
+  return out;
+}
+
+function getPortalConfig() {
+  const stored = store.read('portal', {});
+  return deepMerge(DEFAULT_PORTAL_CONFIG, stored);
+}
+
+function publicPortalConfig(cfg = getPortalConfig()) {
+  return {
+    defaultTheme: cfg.defaultTheme,
+    themes: cfg.themes,
+    languages: cfg.languages,
+    modules: cfg.modules,
+    navigation: cfg.navigation,
+    presentation: cfg.presentation,
+    gameAccess: { policy: cfg.gameAccess?.policy || 'public' },
+    architect: { saveRoles: cfg.architect?.saveRoles },
+    discord: { inviteUrl: cfg.discord?.inviteUrl || '', loginAvailable: !!(DISCORD.clientId && DISCORD.clientSecret) },
+  };
+}
+
+// ============================================================================
+// 4. USERS & SESSIONS
+// ============================================================================
+const users = () => store.read('users', { users: [] }).users;
+const sessions = () => store.read('sessions', { sessions: {} }).sessions;
+
+function newId(prefix) {
+  return `${prefix}_${Date.now().toString(36)}${crypto.randomBytes(5).toString('hex')}`;
+}
+
+function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
+  const hash = crypto.scryptSync(String(password), salt, 64).toString('hex');
+  return { salt, hash };
+}
+
+function verifyPassword(password, salt, expected) {
+  if (!salt || !expected) return false;
+  const { hash } = hashPassword(password, salt);
+  const a = Buffer.from(hash, 'hex');
+  const b = Buffer.from(expected, 'hex');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function publicUser(u) {
+  if (!u) return null;
+  const cfg = getPortalConfig();
+  return {
+    id: u.id,
+    displayName: u.displayName || u.discord?.globalName || u.username || 'Wanderer',
+    username: u.username || null,
+    role: u.role,
+    permissions: permissionsFor(u.role, cfg),
+    discord: u.discord ? {
+      id: u.discord.id,
+      username: u.discord.username,
+      globalName: u.discord.globalName,
+      avatar: u.discord.avatar,
+      linkedAt: u.discord.linkedAt,
+      guildMember: !!u.discord.guildMember,
+    } : null,
+    hasLocalLogin: !!u.passwordHash,
+    preferences: u.preferences || {},
+    createdAt: u.createdAt,
+    lastLoginAt: u.lastLoginAt,
+  };
+}
+
+function createSession(userId) {
+  const sid = crypto.randomBytes(32).toString('base64url');
+  sessions()[sid] = { userId, createdAt: Date.now(), expiresAt: Date.now() + SESSION_TTL_MS };
+  store.write('sessions');
+  return sid;
+}
+
+function destroySession(sid) {
+  if (sid && sessions()[sid]) {
+    delete sessions()[sid];
+    store.write('sessions');
+  }
+}
+
+function purgeExpiredSessions() {
+  const all = sessions();
+  let changed = false;
+  for (const [sid, s] of Object.entries(all)) {
+    if (!s || s.expiresAt < Date.now()) { delete all[sid]; changed = true; }
+  }
+  if (changed) store.write('sessions');
+}
+
+function ensureBootstrapAdmin() {
+  const name = ENV.VAELITH_ADMIN_USER;
+  const pass = ENV.VAELITH_ADMIN_PASSWORD;
+  if (!name || !pass) return;
+  const list = users();
+  let admin = list.find((u) => u.username && u.username.toLowerCase() === name.toLowerCase());
+  if (!admin) {
+    const { salt, hash } = hashPassword(pass);
+    admin = {
+      id: newId('vu'), username: name, displayName: name, role: 'admin',
+      passwordSalt: salt, passwordHash: hash, discord: null, preferences: {},
+      createdAt: new Date().toISOString(), lastLoginAt: null,
+    };
+    list.push(admin);
+    store.write('users');
+    console.log(`[auth] Bootstrap-Administrator "${name}" angelegt.`);
+  }
+}
+
+// ============================================================================
+// 5. HTTP HELPERS
+// ============================================================================
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif', '.ico': 'image/x-icon',
+  '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream', '.fbx': 'application/octet-stream',
+  '.obj': 'text/plain', '.mtl': 'text/plain', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg',
+  '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8',
+  '.hdr': 'application/octet-stream', '.ktx2': 'image/ktx2', '.exr': 'application/octet-stream',
+};
+
+const PUBLIC_ROOT_FILES = new Set(['index.html', 'play.html', 'admin.html', 'favicon.ico', 'robots.txt', 'sitemap.xml']);
+const PUBLIC_DIRS = ['src', 'assets', 'vendor', 'admin'];
+
+function parseCookies(req) {
+  const out = {};
+  for (const part of String(req.headers.cookie || '').split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return out;
+}
+
+function cookie(name, value, { maxAge, httpOnly = true } = {}) {
+  const parts = [`${name}=${encodeURIComponent(value)}`, 'Path=/', 'SameSite=Lax'];
+  if (httpOnly) parts.push('HttpOnly');
+  if (COOKIE_SECURE) parts.push('Secure');
+  if (maxAge !== undefined) parts.push(`Max-Age=${Math.floor(maxAge / 1000)}`);
+  return parts.join('; ');
+}
+
+function securityHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+}
+
+function sendJson(res, status, payload, headers = {}) {
+  const body = JSON.stringify(payload);
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
+  res.end(body);
+}
+
+function redirect(res, location, headers = {}) {
+  res.writeHead(302, { Location: location, 'Cache-Control': 'no-store', ...headers });
+  res.end();
+}
+
+class HttpError extends Error {
+  constructor(status, code, message) { super(message); this.status = status; this.code = code; }
+}
+
+async function readJsonBody(req, limit = 1_000_000) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > limit) { reject(new HttpError(413, 'payload_too_large', 'Anfrage zu groß.')); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => {
+      if (!chunks.length) return resolve({});
+      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); } catch { reject(new HttpError(400, 'invalid_json', 'Ungültiges JSON.')); }
+    });
+    req.on('error', reject);
+  });
+}
+
+/** CSRF: state-changing requests must be same-origin AND carry the custom header. */
+function assertSameOriginMutation(req) {
+  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return;
+  if (req.headers['x-vaelith-request'] !== '1') throw new HttpError(403, 'csrf', 'Fehlender Sicherheits-Header.');
+  const origin = req.headers.origin;
+  if (origin) {
+    const host = req.headers.host;
+    try {
+      if (new URL(origin).host !== host) throw new HttpError(403, 'csrf', 'Fremder Ursprung abgelehnt.');
+    } catch (e) {
+      if (e instanceof HttpError) throw e;
+      throw new HttpError(403, 'csrf', 'Ungültiger Ursprung.');
+    }
+  }
+}
+
+function currentUser(req) {
+  const sid = parseCookies(req).vaelith_sid;
+  if (!sid) return { sid: null, user: null };
+  const s = sessions()[sid];
+  if (!s || s.expiresAt < Date.now()) return { sid, user: null };
+  const user = users().find((u) => u.id === s.userId) || null;
+  if (user?.status === 'banned') return { sid, user: null };
+  return { sid, user };
+}
+
+function requireUser(req) {
+  const { user } = currentUser(req);
+  if (!user) throw new HttpError(401, 'unauthenticated', 'Anmeldung erforderlich.');
+  return user;
+}
+
+function requirePermission(req, perm) {
+  const user = requireUser(req);
+  if (!permissionsFor(user.role, getPortalConfig())[perm]) throw new HttpError(403, 'forbidden', 'Keine Berechtigung.');
+  return user;
+}
+
+// simple per-IP rate limiting for auth endpoints
+const rateBuckets = new Map();
+function rateLimit(req, key, max = 20, windowMs = 60_000) {
+  const ip = req.socket.remoteAddress || 'unknown';
+  const id = `${key}:${ip}`;
+  const now = Date.now();
+  const b = rateBuckets.get(id) || { n: 0, reset: now + windowMs };
+  if (now > b.reset) { b.n = 0; b.reset = now + windowMs; }
+  b.n += 1;
+  rateBuckets.set(id, b);
+  if (b.n > max) throw new HttpError(429, 'rate_limited', 'Zu viele Anfragen. Bitte kurz warten.');
+}
+
+// ============================================================================
+// 6. DISCORD OAUTH2 (Authorization Code Grant)
+// ============================================================================
+const oauthStates = new Map(); // state -> { createdAt, mode, linkUserId, returnTo }
+
+function discordScopes(cfg) {
+  const scopes = ['identify'];
+  if (cfg.discord?.guildSync?.enabled || cfg.discord?.roleMapping?.enabled) scopes.push('guilds.members.read');
+  return scopes;
+}
+
+async function discordFetch(url, token, tokenType = 'Bearer') {
+  const res = await fetch(url, { headers: { Authorization: `${tokenType} ${token}` } });
+  if (!res.ok) {
+    const err = new Error(`Discord API ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+
+function resolveRoleFromDiscord(user, member, cfg) {
+  let role = user.role || 'player';
+  if (ADMIN_DISCORD_IDS.includes(String(user.discord?.id))) return 'admin';
+  const mapping = cfg.discord?.roleMapping;
+  if (mapping?.enabled && member && Array.isArray(member.roles)) {
+    let best = 'player';
+    for (const m of mapping.mappings || []) {
+      if (member.roles.includes(String(m.discordRoleId)) && (ROLE_RANK[m.role] ?? 0) > (ROLE_RANK[best] ?? 0)) best = m.role;
+    }
+    // Only manage roles up to "editor" via mapping unless explicitly mapped to admin
+    role = best;
+  }
+  return role;
+}
+
+async function handleDiscordCallback(req, res, url) {
+  const code = url.searchParams.get('code');
+  const state = url.searchParams.get('state');
+  const errParam = url.searchParams.get('error');
+  const cookieState = parseCookies(req).vaelith_oauth_state;
+  const meta = state ? oauthStates.get(state) : null;
+  const clearState = cookie('vaelith_oauth_state', '', { maxAge: 0 });
+  const back = (status) => redirect(res, `/#/sanctuary?auth=${encodeURIComponent(status)}`, { 'Set-Cookie': clearState });
+
+  if (errParam) return back('cancelled');
+  if (!code || !state || !meta || state !== cookieState || Date.now() - meta.createdAt > 10 * 60_000) return back('invalid_state');
+  oauthStates.delete(state);
+
+  try {
+    const cfg = getPortalConfig();
+    const tokenRes = await fetch('https://discord.com/api/v10/oauth2/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: DISCORD.clientId,
+        client_secret: DISCORD.clientSecret,
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: DISCORD.callbackUri,
+      }),
+    });
+    if (!tokenRes.ok) throw new Error(`token_exchange_${tokenRes.status}`);
+    const token = await tokenRes.json();
+    const dc = await discordFetch('https://discord.com/api/v10/users/@me', token.access_token);
+
+    // Guild membership (independent features: guildSync / roleMapping)
+    let member = null;
+    const guildId = cfg.discord?.roleMapping?.guildId || cfg.discord?.guildSync?.guildId || DISCORD.guildId;
+    const wantsGuild = (cfg.discord?.guildSync?.enabled || cfg.discord?.roleMapping?.enabled) && guildId;
+    if (wantsGuild) {
+      try {
+        member = await discordFetch(`https://discord.com/api/v10/users/@me/guilds/${guildId}/member`, token.access_token);
+      } catch (e) {
+        member = null; // 404 = not a member
+      }
+      if (cfg.discord?.guildSync?.enabled && cfg.discord.guildSync.requireMembership && !member) return back('guild_required');
+    }
+
+    const discordInfo = {
+      id: String(dc.id),
+      username: dc.username,
+      globalName: dc.global_name || dc.username,
+      avatar: dc.avatar ? `https://cdn.discordapp.com/avatars/${dc.id}/${dc.avatar}.png?size=128` : null,
+      linkedAt: new Date().toISOString(),
+      guildMember: !!member,
+      guildRoles: member?.roles || [],
+    };
+
+    const list = users();
+    let user = null;
+    if (meta.mode === 'link' && meta.linkUserId) {
+      user = list.find((u) => u.id === meta.linkUserId) || null;
+      const holder = list.find((u) => u.discord?.id === discordInfo.id && u.id !== meta.linkUserId);
+      if (holder) return back('discord_already_linked');
+    }
+    if (!user) user = list.find((u) => u.discord?.id === discordInfo.id) || null;
+    if (!user) {
+      user = {
+        id: newId('vu'), // internal ID – independent from the Discord ID
+        username: null,
+        displayName: discordInfo.globalName,
+        role: 'player',
+        discord: null,
+        preferences: {},
+        createdAt: new Date().toISOString(),
+        lastLoginAt: null,
+      };
+      list.push(user);
+    }
+    if (user.status === 'banned') return back('banned');
+    user.discord = { ...(user.discord || {}), ...discordInfo, linkedAt: user.discord?.linkedAt || discordInfo.linkedAt };
+    user.role = user.roleLocked ? user.role : resolveRoleFromDiscord(user, member, cfg);
+    user.lastLoginAt = new Date().toISOString();
+    store.write('users');
+
+    const sid = createSession(user.id);
+    res.writeHead(302, {
+      Location: `${meta.returnTo || '/#/sanctuary'}${(meta.returnTo || '').includes('?') ? '&' : '?'}auth=ok`,
+      'Set-Cookie': [clearState, cookie('vaelith_sid', sid, { maxAge: SESSION_TTL_MS })],
+      'Cache-Control': 'no-store',
+    });
+    res.end();
+  } catch (e) {
+    console.error('[discord] OAuth callback failed:', e.message);
+    return back('discord_error');
+  }
+}
+
+// ============================================================================
+// 7. BLUEPRINT VALIDATION
+// ============================================================================
+function validateSavegameDoc(saveDoc) {
+  if (!saveDoc || typeof saveDoc !== 'object') throw new HttpError(400, 'invalid_savegame', 'Spielstand-Objekt fehlt.');
+  if (saveDoc.version === undefined) saveDoc.version = 1;
+  if (!Array.isArray(saveDoc.characters)) throw new HttpError(400, 'invalid_savegame', 'Ungültige Charakter-Liste.');
+  if (saveDoc.characters.length > 20) throw new HttpError(400, 'invalid_savegame', 'Zu viele Charaktere (max. 20).');
+
+  const VALID_CLASSES = ['ironclad', 'hexweaver', 'gravecaller'];
+  for (const c of saveDoc.characters) {
+    if (!c || typeof c !== 'object') throw new HttpError(400, 'invalid_savegame', 'Ungültiges Charakter-Element.');
+    if (!c.id || typeof c.id !== 'string') throw new HttpError(400, 'invalid_savegame', 'Charakter ohne ID.');
+    if (c.cls && !VALID_CLASSES.includes(c.cls)) throw new HttpError(400, 'invalid_savegame', `Ungültige Charakterklasse: ${c.cls}`);
+    if (typeof c.level === 'number' && (c.level < 1 || c.level > 100)) {
+      throw new HttpError(400, 'invalid_savegame', 'Charakterlevel außerhalb des zulässigen Bereichs (1–100).');
+    }
+    if (typeof c.gold === 'number' && (c.gold < 0 || c.gold > 100_000_000)) {
+      throw new HttpError(400, 'invalid_savegame', 'Goldbestand außerhalb des Sicherheitslimits.');
+    }
+    if (c.potions !== undefined && typeof c.potions === 'number') {
+      c.potions = Math.max(0, Math.min(16, Math.floor(c.potions)));
+    }
+    if (c.manaPotions !== undefined && typeof c.manaPotions === 'number') {
+      c.manaPotions = Math.max(0, Math.min(16, Math.floor(c.manaPotions)));
+    }
+  }
+
+  const rawSize = Buffer.byteLength(JSON.stringify(saveDoc));
+  const MAX_SAVE_BYTES = 5_000_000; // 5 MB
+  if (rawSize > MAX_SAVE_BYTES) {
+    throw new HttpError(413, 'savegame_too_large', `Spielstand überschreitet maximale Größe (${rawSize} > ${MAX_SAVE_BYTES} Bytes).`);
+  }
+  return rawSize;
+}
+
+function validateBlueprintDoc(doc, maxBytes) {
+  if (!doc || typeof doc !== 'object') throw new HttpError(400, 'invalid_blueprint', 'Bauplan fehlt.');
+  if (typeof doc.id !== 'string' || !/^[\w.\-:]{3,120}$/.test(doc.id)) throw new HttpError(400, 'invalid_blueprint', 'Ungültige Bauplan-ID.');
+  if (!doc.blueprint || !Array.isArray(doc.blueprint.components)) throw new HttpError(400, 'invalid_blueprint', 'Bauplan ohne Komponentenliste.');
+  if (doc.blueprint.components.length > 4000) throw new HttpError(400, 'invalid_blueprint', 'Zu viele Komponenten (max. 4000).');
+  const size = Buffer.byteLength(JSON.stringify(doc));
+  if (size > maxBytes) throw new HttpError(413, 'blueprint_too_large', `Bauplan zu groß (${size} > ${maxBytes} Bytes).`);
+  return size;
+}
+
+// ============================================================================
+// 8. API ROUTER
+// ============================================================================
+async function handleApi(req, res, url) {
+  const p = url.pathname;
+  const m = req.method;
+  assertSameOriginMutation(req);
+
+  // ---- health & public config
+  if (p === '/api/health') {
+    return sendJson(res, 200, { ok: true, server: 'vaelith-portal', version: FILE_CONFIG.version || '2.0.0-dev', time: new Date().toISOString() });
+  }
+  if (p === '/api/portal/config' && m === 'GET') return sendJson(res, 200, publicPortalConfig());
+  if (p === '/api/news' && m === 'GET') {
+    const news = [...(getPortalConfig().news || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    return sendJson(res, 200, { news });
+  }
+
+  // ---- session
+  if (p === '/api/session' && m === 'GET') {
+    const { user } = currentUser(req);
+    return sendJson(res, 200, { authenticated: !!user, user: publicUser(user), permissions: permissionsFor(user?.role || 'guest', getPortalConfig()) });
+  }
+
+  // ---- discord oauth
+  if (p === '/api/auth/discord/login' && m === 'GET') {
+    rateLimit(req, 'oauth', 30);
+    if (!DISCORD.clientId || !DISCORD.clientSecret) return redirect(res, '/#/sanctuary?auth=discord_not_configured');
+    const state = crypto.randomBytes(24).toString('base64url');
+    const mode = url.searchParams.get('mode') === 'link' ? 'link' : 'login';
+    const { user } = currentUser(req);
+    const rawReturn = url.searchParams.get('return') || '/#/sanctuary';
+    const returnTo = rawReturn.startsWith('/') && !rawReturn.startsWith('//') ? rawReturn : '/#/sanctuary';
+    oauthStates.set(state, { createdAt: Date.now(), mode, linkUserId: mode === 'link' ? user?.id : null, returnTo });
+    const cfg = getPortalConfig();
+    const authUrl = new URL('https://discord.com/oauth2/authorize');
+    authUrl.searchParams.set('client_id', DISCORD.clientId);
+    authUrl.searchParams.set('response_type', 'code');
+    authUrl.searchParams.set('redirect_uri', DISCORD.callbackUri);
+    authUrl.searchParams.set('scope', discordScopes(cfg).join(' '));
+    authUrl.searchParams.set('state', state);
+    authUrl.searchParams.set('prompt', 'none');
+    return redirect(res, authUrl.toString(), { 'Set-Cookie': cookie('vaelith_oauth_state', state, { maxAge: 10 * 60_000 }) });
+  }
+  if (p === '/api/auth/discord/callback' && m === 'GET') return handleDiscordCallback(req, res, url);
+
+  if (p === '/api/auth/local' && m === 'POST') {
+    rateLimit(req, 'login', 10);
+    const { username, password } = await readJsonBody(req, 10_000);
+    const u = users().find((x) => x.username && x.username.toLowerCase() === String(username || '').trim().toLowerCase());
+    if (!u || !verifyPassword(password, u.passwordSalt, u.passwordHash)) throw new HttpError(401, 'invalid_credentials', 'Benutzername oder Kennwort falsch.');
+    if (u.status === 'banned') throw new HttpError(403, 'banned', 'Dieses Konto ist gesperrt.');
+    u.lastLoginAt = new Date().toISOString();
+    store.write('users');
+    const sid = createSession(u.id);
+    return sendJson(res, 200, { ok: true, user: publicUser(u) }, { 'Set-Cookie': cookie('vaelith_sid', sid, { maxAge: SESSION_TTL_MS }) });
+  }
+
+  if (p === '/api/auth/logout' && m === 'POST') {
+    const { sid } = currentUser(req);
+    destroySession(sid);
+    return sendJson(res, 200, { ok: true }, { 'Set-Cookie': cookie('vaelith_sid', '', { maxAge: 0 }) });
+  }
+
+  // ---- personal
+  if (p === '/api/me/preferences' && m === 'PUT') {
+    const user = requireUser(req);
+    const body = await readJsonBody(req, 10_000);
+    const prefs = { ...(user.preferences || {}) };
+    if (['veil', 'archive', 'resonance', 'ancient'].includes(body.theme)) prefs.theme = body.theme;
+    if (['de', 'en'].includes(body.lang)) prefs.lang = body.lang;
+    if (typeof body.sound === 'boolean') prefs.sound = body.sound;
+    if (typeof body.reducedMotion === 'boolean') prefs.reducedMotion = body.reducedMotion;
+    user.preferences = prefs;
+    store.write('users');
+    return sendJson(res, 200, { ok: true, preferences: prefs });
+  }
+  if (p === '/api/me/discord' && m === 'DELETE') {
+    const user = requireUser(req);
+    if (!user.passwordHash) throw new HttpError(409, 'last_login_method', 'Discord ist dein einziger Anmeldeweg und kann nicht getrennt werden.');
+    user.discord = null;
+    store.write('users');
+    return sendJson(res, 200, { ok: true, user: publicUser(user) });
+  }
+
+  // ---- blueprints (The Architect)
+  if (p === '/api/blueprints' && m === 'GET') {
+    const { user } = currentUser(req);
+    const all = store.read('blueprints', { blueprints: [] }).blueprints;
+    const scope = url.searchParams.get('scope') || 'public';
+    const list = all.filter((b) => (scope === 'mine' ? user && b.ownerId === user.id : b.visibility === 'public'));
+    return sendJson(res, 200, {
+      blueprints: list.map((b) => ({ id: b.id, name: b.name, category: b.category, ownerName: b.ownerName, ownerId: b.ownerId, visibility: b.visibility, updatedAt: b.updatedAt, componentCount: b.componentCount, size: b.size })),
+    });
+  }
+  const bpMatch = p.match(/^\/api\/blueprints\/([\w.\-:]{3,120})$/);
+  if (bpMatch && m === 'GET') {
+    const { user } = currentUser(req);
+    const bp = store.read('blueprints', { blueprints: [] }).blueprints.find((b) => b.id === bpMatch[1]);
+    if (!bp || (bp.visibility !== 'public' && bp.ownerId !== user?.id)) throw new HttpError(404, 'not_found', 'Bauplan nicht gefunden.');
+    return sendJson(res, 200, { blueprint: bp.doc, meta: { ownerName: bp.ownerName, visibility: bp.visibility, updatedAt: bp.updatedAt } });
+  }
+  if (p === '/api/blueprints' && m === 'POST') {
+    const user = requirePermission(req, 'canSaveBlueprints');
+    const cfg = getPortalConfig();
+    const body = await readJsonBody(req, (cfg.architect?.maxBlueprintBytes || 600000) + 20_000);
+    const doc = body.blueprint;
+    const size = validateBlueprintDoc(doc, cfg.architect?.maxBlueprintBytes || 600000);
+    const wantsPublic = body.visibility === 'public';
+    if (wantsPublic && !permissionsFor(user.role, cfg).canPublishBlueprints) throw new HttpError(403, 'forbidden', 'Veröffentlichen erfordert die Rolle „Baumeister“.');
+    const db = store.read('blueprints', { blueprints: [] });
+    const existing = db.blueprints.find((b) => b.id === doc.id);
+    if (existing && existing.ownerId !== user.id && user.role !== 'admin') throw new HttpError(403, 'forbidden', 'Dieser Bauplan gehört einem anderen Spieler.');
+    if (!existing && db.blueprints.filter((b) => b.ownerId === user.id).length >= (cfg.architect?.maxBlueprintsPerUser || 50)) {
+      throw new HttpError(409, 'quota', 'Maximale Anzahl gespeicherter Baupläne erreicht.');
+    }
+    const record = {
+      id: doc.id,
+      name: String(doc.name || 'Bauplan').slice(0, 120),
+      category: String(doc.category || 'housing').slice(0, 40),
+      ownerId: existing?.ownerId || user.id,
+      ownerName: existing?.ownerName || publicUser(user).displayName,
+      visibility: wantsPublic ? 'public' : 'private',
+      componentCount: doc.blueprint.components.length,
+      size,
+      updatedAt: new Date().toISOString(),
+      doc,
+    };
+    if (existing) Object.assign(existing, record); else db.blueprints.push(record);
+    store.write('blueprints');
+    return sendJson(res, 200, { ok: true, id: record.id, visibility: record.visibility });
+  }
+  if (bpMatch && m === 'DELETE') {
+    const user = requireUser(req);
+    const db = store.read('blueprints', { blueprints: [] });
+    const idx = db.blueprints.findIndex((b) => b.id === bpMatch[1]);
+    if (idx < 0) throw new HttpError(404, 'not_found', 'Bauplan nicht gefunden.');
+    if (db.blueprints[idx].ownerId !== user.id && user.role !== 'admin') throw new HttpError(403, 'forbidden', 'Keine Berechtigung.');
+    db.blueprints.splice(idx, 1);
+    store.write('blueprints');
+    return sendJson(res, 200, { ok: true });
+  }
+
+  // ---- editorial layer (The Archives)
+  if (p === '/api/editorial' && m === 'GET') return sendJson(res, 200, { notes: store.read('editorial', { notes: {} }).notes });
+  const edMatch = p.match(/^\/api\/editorial\/([\w.\-:]{3,160})$/);
+  if (edMatch && m === 'PUT') {
+    const user = requirePermission(req, 'canEditEditorial');
+    const body = await readJsonBody(req, 40_000);
+    const lang = ['de', 'en'].includes(body.lang) ? body.lang : 'de';
+    const text = String(body.text || '').slice(0, 8000);
+    const db = store.read('editorial', { notes: {} });
+    db.notes[edMatch[1]] = { ...(db.notes[edMatch[1]] || {}), [lang]: text, updatedBy: publicUser(user).displayName, updatedAt: new Date().toISOString() };
+    store.write('editorial');
+    return sendJson(res, 200, { ok: true, note: db.notes[edMatch[1]] });
+  }
+
+  // ---- administration
+  if (p === '/api/admin/portal/config' && m === 'GET') {
+    requirePermission(req, 'canManagePortal');
+    return sendJson(res, 200, { config: getPortalConfig() });
+  }
+  if (p === '/api/admin/portal/config' && m === 'PUT') {
+    requirePermission(req, 'canManagePortal');
+    const body = await readJsonBody(req, 200_000);
+    const next = deepMerge(getPortalConfig(), body.config || {});
+    if (!['veil', 'archive', 'resonance', 'ancient'].includes(next.defaultTheme)) next.defaultTheme = 'veil';
+    if (!['public', 'registered'].includes(next.gameAccess?.policy)) next.gameAccess = { policy: 'public' };
+    next.discord.roleMapping.mappings = (next.discord.roleMapping.mappings || [])
+      .filter((x) => x && /^\d{5,25}$/.test(String(x.discordRoleId)) && ROLES.includes(x.role) && x.role !== 'guest')
+      .map((x) => ({ discordRoleId: String(x.discordRoleId), role: x.role }));
+    store.cache.portal = next;
+    store.write('portal');
+    return sendJson(res, 200, { ok: true, config: next });
+  }
+  if (p === '/api/admin/integrations' && m === 'GET') {
+    requirePermission(req, 'canAccessAdmin');
+    const cfg = getPortalConfig();
+    return sendJson(res, 200, {
+      discordOAuth: { clientIdConfigured: !!DISCORD.clientId, clientSecretConfigured: !!DISCORD.clientSecret, callbackUri: DISCORD.callbackUri },
+      discordBot: { tokenConfigured: !!DISCORD.botToken, apiKeyConfigured: !!BOT_API_KEY },
+      guildSync: cfg.discord.guildSync,
+      roleMapping: { enabled: cfg.discord.roleMapping.enabled, guildId: cfg.discord.roleMapping.guildId, mappingCount: cfg.discord.roleMapping.mappings.length },
+      storage: { type: 'json-files', database: !!FILE_CONFIG.database?.enabled },
+      users: users().length,
+      sessions: Object.keys(sessions()).length,
+      blueprints: store.read('blueprints', { blueprints: [] }).blueprints.length,
+    });
+  }
+  if (p === '/api/admin/users' && m === 'GET') {
+    requirePermission(req, 'canAccessAdmin');
+    return sendJson(res, 200, { users: users().map(publicUser) });
+  }
+  const roleMatch = p.match(/^\/api\/admin\/users\/([\w]+)\/role$/);
+  if (roleMatch && m === 'PUT') {
+    const admin = requirePermission(req, 'canAccessAdmin');
+    const body = await readJsonBody(req, 5_000);
+    const target = users().find((u) => u.id === roleMatch[1]);
+    if (!target) throw new HttpError(404, 'not_found', 'Benutzer nicht gefunden.');
+    if (!ROLES.includes(body.role) || body.role === 'guest') throw new HttpError(400, 'invalid_role', 'Ungültige Rolle.');
+    if (target.id === admin.id && body.role !== 'admin') throw new HttpError(409, 'self_demote', 'Eigene Admin-Rolle kann nicht entzogen werden.');
+    target.role = body.role;
+    target.roleLocked = !!body.lock;
+    store.write('users');
+    return sendJson(res, 200, { ok: true, user: publicUser(target) });
+  }
+
+  // ---- savegame synchronization (cloud backup & cross-device validation)
+  if (p === '/api/savegame/sync' && m === 'POST') {
+    const user = requireUser(req);
+    const body = await readJsonBody(req, 6_000_000);
+    const saveDoc = body.savegame;
+    validateSavegameDoc(saveDoc);
+
+    const db = store.read('savegames', { savegames: {} });
+    db.savegames[user.id] = {
+      userId: user.id,
+      userDisplayName: publicUser(user).displayName,
+      characterCount: saveDoc.characters.length,
+      characters: saveDoc.characters.map((c) => ({
+        id: c.id,
+        name: c.name,
+        cls: c.cls,
+        level: c.level,
+        updated: c.updated,
+      })),
+      updatedAt: new Date().toISOString(),
+      doc: saveDoc,
+    };
+    store.write('savegames');
+    return sendJson(res, 200, { ok: true, syncedAt: db.savegames[user.id].updatedAt, characters: db.savegames[user.id].characters });
+  }
+
+  if (p === '/api/savegame/load' && m === 'GET') {
+    const user = requireUser(req);
+    const db = store.read('savegames', { savegames: {} });
+    const record = db.savegames[user.id];
+    if (!record) return sendJson(res, 200, { ok: true, exists: false, savegame: null });
+    return sendJson(res, 200, { ok: true, exists: true, updatedAt: record.updatedAt, savegame: record.doc });
+  }
+
+  // Admin savegame inspection
+  if (p === '/api/admin/savegames' && m === 'GET') {
+    requirePermission(req, 'canAccessAdmin');
+    const db = store.read('savegames', { savegames: {} });
+    const list = Object.values(db.savegames).map((s) => ({
+      userId: s.userId,
+      userDisplayName: s.userDisplayName,
+      characterCount: s.characterCount,
+      characters: s.characters,
+      updatedAt: s.updatedAt,
+    }));
+    return sendJson(res, 200, { ok: true, savegames: list });
+  }
+
+  const adminSaveMatch = p.match(/^\/api\/admin\/savegames\/([\w]+)$/);
+  if (adminSaveMatch && m === 'GET') {
+    requirePermission(req, 'canAccessAdmin');
+    const db = store.read('savegames', { savegames: {} });
+    const record = db.savegames[adminSaveMatch[1]];
+    if (!record) throw new HttpError(404, 'not_found', 'Spielstand nicht gefunden.');
+    return sendJson(res, 200, { ok: true, record });
+  }
+
+  // ---- ToDo, Ideen- & Konzept-Board API
+  if (p === '/api/admin/todos' && m === 'GET') {
+    requirePermission(req, 'canAccessAdmin');
+    const db = store.read('todos', { todos: [] });
+    return sendJson(res, 200, { ok: true, todos: db.todos });
+  }
+
+  if (p === '/api/admin/todos' && m === 'POST') {
+    const user = requirePermission(req, 'canAccessAdmin');
+    const body = await readJsonBody(req, 200_000);
+    if (!body.title || typeof body.title !== 'string') throw new HttpError(400, 'invalid_todo', 'Titel fehlt.');
+
+    const db = store.read('todos', { todos: [] });
+    const newTodo = {
+      id: 'todo_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
+      title: String(body.title).trim().slice(0, 200),
+      description: String(body.description || '').slice(0, 10000),
+      category: String(body.category || 'general').slice(0, 50),
+      priority: ['low', 'medium', 'high', 'masterpiece'].includes(body.priority) ? body.priority : 'medium',
+      status: ['idea', 'planned', 'in_progress', 'review', 'done'].includes(body.status) ? body.status : 'idea',
+      tags: Array.isArray(body.tags) ? body.tags.map((t) => String(t).trim()).filter(Boolean).slice(0, 12) : [],
+      assigneeRole: ROLES.includes(body.assigneeRole) ? body.assigneeRole : 'admin',
+      checklist: Array.isArray(body.checklist) ? body.checklist.map((c) => ({
+        id: c.id || ('cl_' + Math.random().toString(36).substring(2, 6)),
+        text: String(c.text || '').slice(0, 200),
+        done: !!c.done,
+      })).slice(0, 30) : [],
+      createdBy: publicUser(user).displayName,
+      createdById: user.id,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    db.todos.unshift(newTodo);
+    store.write('todos');
+    return sendJson(res, 201, { ok: true, todo: newTodo });
+  }
+
+  const todoMatch = p.match(/^\/api\/admin\/todos\/([\w]+)$/);
+  if (todoMatch && m === 'PUT') {
+    requirePermission(req, 'canAccessAdmin');
+    const body = await readJsonBody(req, 200_000);
+    const db = store.read('todos', { todos: [] });
+    const idx = db.todos.findIndex((t) => t.id === todoMatch[1]);
+    if (idx === -1) throw new HttpError(404, 'not_found', 'Eintrag nicht gefunden.');
+
+    const t = db.todos[idx];
+    if (body.title) t.title = String(body.title).trim().slice(0, 200);
+    if (body.description !== undefined) t.description = String(body.description).slice(0, 10000);
+    if (body.category) t.category = String(body.category).slice(0, 50);
+    if (body.priority && ['low', 'medium', 'high', 'masterpiece'].includes(body.priority)) t.priority = body.priority;
+    if (body.status && ['idea', 'planned', 'in_progress', 'review', 'done'].includes(body.status)) t.status = body.status;
+    if (Array.isArray(body.tags)) t.tags = body.tags.map((x) => String(x).trim()).filter(Boolean).slice(0, 12);
+    if (body.assigneeRole && ROLES.includes(body.assigneeRole)) t.assigneeRole = body.assigneeRole;
+    if (Array.isArray(body.checklist)) {
+      t.checklist = body.checklist.map((c) => ({
+        id: c.id || ('cl_' + Math.random().toString(36).substring(2, 6)),
+        text: String(c.text || '').slice(0, 200),
+        done: !!c.done,
+      })).slice(0, 30);
+    }
+    t.updatedAt = new Date().toISOString();
+    store.write('todos');
+    return sendJson(res, 200, { ok: true, todo: t });
+  }
+
+  if (todoMatch && m === 'DELETE') {
+    requirePermission(req, 'canAccessAdmin');
+    const db = store.read('todos', { todos: [] });
+    const idx = db.todos.findIndex((t) => t.id === todoMatch[1]);
+    if (idx === -1) throw new HttpError(404, 'not_found', 'Eintrag nicht gefunden.');
+    db.todos.splice(idx, 1);
+    store.write('todos');
+    return sendJson(res, 200, { ok: true });
+  }
+
+  // ---- Discord bot API (bot -> Vaelith API, never direct storage access)
+  if (p.startsWith('/api/bot/')) {
+    const auth = String(req.headers.authorization || '');
+    if (!BOT_API_KEY || auth !== `Bot-Key ${BOT_API_KEY}`) throw new HttpError(401, 'bot_unauthorized', 'Ungültiger Bot-Schlüssel.');
+    if (p === '/api/bot/status') {
+      return sendJson(res, 200, { ok: true, players: users().length, activeSessions: Object.keys(sessions()).length, news: (getPortalConfig().news || []).slice(0, 3) });
+    }
+    const pm = p.match(/^\/api\/bot\/players\/by-discord\/(\d{5,25})$/);
+    if (pm) {
+      const u = users().find((x) => x.discord?.id === pm[1]);
+      if (!u) throw new HttpError(404, 'not_found', 'Kein verknüpftes Vaelith-Konto.');
+      const pub = publicUser(u);
+      return sendJson(res, 200, { player: { id: pub.id, displayName: pub.displayName, role: pub.role, createdAt: pub.createdAt, lastLoginAt: pub.lastLoginAt } });
+    }
+    throw new HttpError(404, 'not_found', 'Unbekannter Bot-Endpunkt.');
+  }
+
+  throw new HttpError(404, 'not_found', 'Unbekannter API-Endpunkt.');
+}
+
+// ============================================================================
+// 9. STATIC FILES (allow-list) + sanitized legacy config endpoints
+// ============================================================================
+function sanitizedConfigJson() {
+  const c = structuredClone(FILE_CONFIG);
+  if (c.database) { delete c.database.password; delete c.database.user; }
+  if (c.discord) { delete c.discord.clientSecret; c.discord.clientId = DISCORD.clientId; c.discord.redirectUri = DISCORD.legacyRedirectUri; c.discord.guildId = DISCORD.guildId; }
+  c.portal = { server: true, oauthFlow: 'authorization_code' };
+  return c;
+}
+
+async function serveStatic(req, res, url) {
+  let rel = decodeURIComponent(url.pathname);
+  if (rel === '/') rel = '/index.html';
+
+  // Legacy compatibility: the game fetches config.json and .env – serve only public values.
+  if (rel === '/config.json') return sendJson(res, 200, sanitizedConfigJson());
+  if (rel === '/.env') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(`# public values only\nDISCORD_CLIENT_ID=${DISCORD.clientId}\nDISCORD_REDIRECT_URI=${DISCORD.legacyRedirectUri}\nDISCORD_GUILD_ID=${DISCORD.guildId}\n`);
+  }
+
+  // Game access policy (server-side)
+  if (rel === '/play.html') {
+    const policy = getPortalConfig().gameAccess?.policy || 'public';
+    if (policy === 'registered' && !currentUser(req).user) return redirect(res, '/#/sanctuary?auth=login_required_for_game');
+  }
+
+  const segments = rel.split('/').filter(Boolean);
+  if (segments.some((s) => s.startsWith('.') || s === '..')) return sendJson(res, 404, { error: 'not_found' });
+  const top = segments[0];
+  const allowed = segments.length === 1 ? PUBLIC_ROOT_FILES.has(top) : PUBLIC_DIRS.includes(top);
+  if (!allowed) return sendJson(res, 404, { error: 'not_found' });
+
+  const abs = path.resolve(ROOT, ...segments);
+  if (!abs.startsWith(ROOT + path.sep)) return sendJson(res, 404, { error: 'not_found' });
+
+  let stat;
+  try { stat = await fsp.stat(abs); } catch { return sendJson(res, 404, { error: 'not_found' }); }
+  let filePath = abs;
+  if (stat.isDirectory()) {
+    filePath = path.join(abs, 'index.html');
+    try { stat = await fsp.stat(filePath); } catch { return sendJson(res, 404, { error: 'not_found' }); }
+  }
+
+  const ext = path.extname(filePath).toLowerCase();
+  const type = MIME[ext] || 'application/octet-stream';
+  const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag }); return res.end(); }
+  const isCode = ['.html', '.js', '.mjs', '.css', '.json'].includes(ext);
+  res.writeHead(200, {
+    'Content-Type': type,
+    'Content-Length': stat.size,
+    ETag: etag,
+    'Cache-Control': isCode ? 'no-cache' : 'public, max-age=86400',
+  });
+  if (req.method === 'HEAD') return res.end();
+  fs.createReadStream(filePath).pipe(res);
+}
+
+// ============================================================================
+// 10. SERVER
+// ============================================================================
+const server = http.createServer(async (req, res) => {
+  securityHeaders(res);
+  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  try {
+    if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
+    if (!['GET', 'HEAD'].includes(req.method)) throw new HttpError(405, 'method_not_allowed', 'Methode nicht erlaubt.');
+    return await serveStatic(req, res, url);
+  } catch (e) {
+    const status = e instanceof HttpError ? e.status : 500;
+    if (status === 500) console.error('[server]', e);
+    if (!res.headersSent) sendJson(res, status, { error: e.code || 'server_error', message: status === 500 ? 'Interner Serverfehler.' : e.message });
+    else res.end();
+  }
+});
+
+if (process.argv.includes('--check')) {
+  // Self-test hook used by tools/test_portal_server.mjs
+  console.log('ok');
+} else {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  ensureBootstrapAdmin();
+  purgeExpiredSessions();
+  setInterval(purgeExpiredSessions, 60 * 60 * 1000).unref();
+  server.listen(PORT, HOST, () => {
+    console.log(`\n  ✦ VAELITH – The Fractured Veil`);
+    console.log(`  Portal:   ${PUBLIC_ORIGIN}/`);
+    console.log(`  Spiel:    ${PUBLIC_ORIGIN}/play.html`);
+    console.log(`  Admin:    ${PUBLIC_ORIGIN}/admin.html`);
+    console.log(`  Discord OAuth2: ${DISCORD.clientId && DISCORD.clientSecret ? 'konfiguriert' : 'NICHT konfiguriert (DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET)'}`);
+    console.log(`  Callback-URI:   ${DISCORD.callbackUri}\n`);
+  });
+}
+
+export { server, permissionsFor, validateBlueprintDoc, deepMerge, DEFAULT_PORTAL_CONFIG };
+

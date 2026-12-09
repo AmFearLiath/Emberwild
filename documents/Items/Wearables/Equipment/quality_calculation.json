@@ -1,0 +1,55 @@
+{
+  "profile_id": "quality_profile.deterministic_equipment.v1",
+  "calculation_mode": "deterministic",
+  "score_range": {
+    "minimum": 0,
+    "maximum": 100
+  },
+  "formula": "recipe.base_quality_score + material_contribution + npc_profession_contribution + npc_experience_contribution + npc_specialization_contribution + npc_individual_skill_contribution + npc_ability_contribution",
+  "thresholds": [
+    {
+      "tier": "Einfach",
+      "minimum_score": 0
+    },
+    {
+      "tier": "Normal",
+      "minimum_score": 20
+    },
+    {
+      "tier": "Gut",
+      "minimum_score": 35
+    },
+    {
+      "tier": "Hervorragend",
+      "minimum_score": 50
+    },
+    {
+      "tier": "Hervorragend+",
+      "minimum_score": 65
+    },
+    {
+      "tier": "Meisterhaft",
+      "minimum_score": 80
+    },
+    {
+      "tier": "Meisterhaft+",
+      "minimum_score": 92
+    }
+  ],
+  "constraints": [
+    "Recipe maximum_quality_tier is a recipe-specific ceiling.",
+    "Identical recipe, material batches and NPC state always produce identical quality.",
+    "No random quality roll.",
+    "Crafting never fails; no material loss from failed crafting.",
+    "Material contribution is recipe-defined and based on suitability and batch quality.",
+    "NPC contribution comes from the existing NPC development system.",
+    "Scores and thresholds are initial calibration values for balancing."
+  ],
+  "npc_input_contract": {
+    "profession_rank": "existing NPC system",
+    "experience": "existing NPC system",
+    "specialization": "existing NPC system",
+    "individual_skills": "existing NPC system",
+    "abilities": "existing NPC system"
+  }
+}

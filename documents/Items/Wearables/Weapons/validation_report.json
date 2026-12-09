@@ -1,0 +1,31 @@
+{
+  "validation_status": "passed",
+  "checks": [
+    {
+      "check": "unique_weapon_ids",
+      "status": "passed",
+      "count": 24
+    },
+    {
+      "check": "required_fields",
+      "status": "passed"
+    },
+    {
+      "check": "family_and_proficiency_references",
+      "status": "passed"
+    },
+    {
+      "check": "quality_reference",
+      "status": "passed"
+    },
+    {
+      "check": "external_catalog_dependencies",
+      "status": "planned_external_links"
+    }
+  ],
+  "notes": [
+    "Combat values are concrete baseline tuning values, not final balance guarantees.",
+    "Ammo, attribute, and magic catalogs are intentionally separate future packages.",
+    "Recipes, materials, sockets, enchantments, and property definitions are not duplicated here."
+  ]
+}

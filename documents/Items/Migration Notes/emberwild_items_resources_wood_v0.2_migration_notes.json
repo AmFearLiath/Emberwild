@@ -1,0 +1,27 @@
+{
+    "catalog": "emberwild",
+    "source_catalog": "emberwild.items.resources.wood",
+    "source_version": "0.1",
+    "target_version": "0.2",
+    "moved_items": [
+        {
+            "id": "res.wood.aether_blossom",
+            "name": "Ätherblüte",
+            "destination": "A4 – Pflanzen und Kräuter",
+            "reason": "Botanische Ressource, kein Holz- oder Waldnebenprodukt. Der bestehende Eintrag aus A1 soll in A4 übernommen werden; seine ID kann bei der Migration erhalten bleiben."
+        },
+        {
+            "id": "res.wood.chips",
+            "name": "Holzspäne",
+            "destination": "B1 – Holzverarbeitung",
+            "reason": "Laut bestehender Beschreibung entstehen Holzspäne beim Bearbeiten und Zersägen von Holz und sind damit ein Verarbeitungsnebenprodukt."
+        }
+    ],
+    "review_notes": [
+        "Die frühere Annahme einer direkten Dublette zwischen A1-Leuchtmoos und A4-Glutmoos wird durch den vorliegenden A1-Datensatz nicht bestätigt. Beide Namen sind nicht identisch; eine Zusammenführung wird daher nicht vorgenommen.",
+        "Wurzelfasern bleiben in A1 als natürliches Nebenprodukt. Die Überschneidung mit A5 muss bei der Überarbeitung von A5 über Herkunft und Verarbeitungsstufe bereinigt werden.",
+        "Baumharz bleibt in A1 als natürlicher Rohstoff. Der entsprechende Eintrag in A8 ist bei der Überarbeitung von A8 zu entfernen.",
+        "Leuchtmoos bleibt in A1. Eine A4-Referenz darf keinen zweiten eigenständigen Item-Datensatz erzeugen.",
+        "Gerbrinde wird als eigenständige, gerbstoffreiche Rinde ergänzt. Sie ist von allgemeiner Baumrinde abzugrenzen."
+    ]
+}

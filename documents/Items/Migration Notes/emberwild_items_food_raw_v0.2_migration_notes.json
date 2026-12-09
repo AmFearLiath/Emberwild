@@ -1,0 +1,44 @@
+{
+    "document": {
+        "id": "emberwild.migration.mat007012.c1",
+        "version": "1.0.0",
+        "status": "draft"
+    },
+    "migration": {
+        "file": "emberwild_items_food_raw_v0.2.json",
+        "from": "0.1",
+        "to": "0.2",
+        "changes": [
+            {
+                "type": "retain_canonical",
+                "ids": [
+                    "food.ingredient.egg",
+                    "food.ingredient.milk",
+                    "food.ingredient.honey"
+                ],
+                "reason": "Ei, Frische Milch und Honig werden als kanonische Lebensmittelrohstoffe in C1 geführt; A6- und C5-Dubletten werden als Aliase migriert."
+            },
+            {
+                "type": "remove_duplicate",
+                "ids": [
+                    "food.herb.parsley",
+                    "food.herb.thyme",
+                    "food.herb.wild_mint",
+                    "food.herb.wild_chervil",
+                    "food.herb.wild_garlic"
+                ],
+                "reason": "Die geernteten Kräuter werden botanisch in A4 kanonisch geführt; die C1-Dubletten werden auf die A4-IDs migriert."
+            },
+            {
+                "type": "move",
+                "ids": [
+                    "food.ingredient.butter",
+                    "food.ingredient.cheese"
+                ],
+                "from": "C1",
+                "to": "C3",
+                "reason": "Butter und Frischkäse sind bereits verarbeitete Milchprodukte und werden in C3 geführt. IDs bleiben erhalten."
+            }
+        ]
+    }
+}

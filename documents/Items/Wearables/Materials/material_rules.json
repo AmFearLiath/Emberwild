@@ -1,0 +1,34 @@
+{
+  "system_id": "material_rules.v1",
+  "material_dimensions": {
+    "identity": "Stable material definition ID.",
+    "form": "Raw or processed material form.",
+    "rarity_band": "Availability classification, not item quality.",
+    "physical_profile": "Relative physical characteristics interpreted by recipes.",
+    "magical_affinity": "Relative resonance indicator; not itself a spell or bonus.",
+    "quality": "Material quality is an instance/batch property determined by acquisition or processing rules."
+  },
+  "principles": [
+    "Material rarity is not crafting quality.",
+    "A rare material does not automatically produce a high-quality item.",
+    "Crafting quality remains deterministic from recipe, material inputs and NPC capabilities.",
+    "Material profiles are inputs to recipes; they do not directly overwrite crafted item statistics.",
+    "Recipes define allowed materials, quantities, substitutions, processing requirements and output.",
+    "Materials can contribute to item properties only where the recipe explicitly permits it.",
+    "Negative properties may be deliberately introduced or arise from explainable material/process interactions, never as arbitrary unexplained random penalties.",
+    "Material IDs are immutable after registration; display names and classifications may be versioned independently.",
+    "New material definitions must be staged, validated and explicitly approved before registration."
+  ],
+  "rarity_bands": [
+    "common",
+    "uncommon",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "profile_scales": {
+    "physical": "relative 0-100; zero may mean not applicable",
+    "magical_affinity": "relative 0-100; not a percentage chance or direct damage value"
+  },
+  "quality_system_ref": "equipment_quality.7_tiers"
+}

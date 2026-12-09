@@ -1,0 +1,16 @@
+{
+  "catalog_id": "D1",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "issue_ids": [
+    "MAT-013"
+  ],
+  "changes": [
+    {
+      "type": "remove_duplicate_definition",
+      "id": "consumable.medicine.antidote_basic",
+      "target_item_id": "consumable.poison.basic_antidote",
+      "reason": "Gegengifte werden zentral in D3 geführt; die D1-Definition war eine Dublette."
+    }
+  ]
+}

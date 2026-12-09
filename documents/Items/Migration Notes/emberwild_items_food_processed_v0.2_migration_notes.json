@@ -1,0 +1,42 @@
+{
+    "document": {
+        "id": "emberwild.migration.mat007012.c3",
+        "version": "1.0.0",
+        "status": "draft"
+    },
+    "migration": {
+        "file": "emberwild_items_food_processed_v0.2.json",
+        "from": "0.1",
+        "to": "0.2",
+        "changes": [
+            {
+                "type": "remove_non_inventory_definition",
+                "ids": [
+                    "food.processed.flour"
+                ],
+                "reason": "Der generische Eintrag Mehl war ausdrücklich nur eine Sammeldefinition und sollte kein eigenständiges Inventar-Item sein. Die fünf konkreten Mehlsorten bleiben in C1."
+            },
+            {
+                "type": "move_in",
+                "ids": [
+                    "food.ingredient.butter",
+                    "food.ingredient.cheese"
+                ],
+                "from": "C1",
+                "to": "C3",
+                "reason": "Butter und Frischkäse werden als verarbeitete Milchprodukte in C3 geführt; IDs bleiben erhalten."
+            },
+            {
+                "type": "clarify",
+                "ids": [
+                    "food.processed.dough",
+                    "food.processed.cheese",
+                    "food.processed.hard_cheese",
+                    "food.processed.yogurt",
+                    "food.processed.cream"
+                ],
+                "reason": "Produktionsquellen und die Verwendung sortenspezifischer Mehle bzw. kanonischer Frischmilch werden präzisiert."
+            }
+        ]
+    }
+}

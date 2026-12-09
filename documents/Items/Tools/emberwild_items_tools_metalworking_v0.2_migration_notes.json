@@ -1,0 +1,73 @@
+{
+  "migration_id": "E4-MIG-002",
+  "catalog_id": "E4",
+  "catalog": "tools / metalworking",
+  "from_version": "0.1",
+  "to_version": "0.2",
+  "status": "draft",
+  "summary": "Überarbeitung der Metallbearbeitungswerkzeuge mit präzisierten Funktionsbeschreibungen, standardisierten Quellenbezeichnungen und dokumentierten Abhängigkeiten.",
+  "identity_policy": {
+    "item_ids_changed": false,
+    "items_added": 0,
+    "items_removed": 0,
+    "items_retained": 29,
+    "canonical_home_catalog_changed": false
+  },
+  "changes": [
+    {
+      "type": "edit",
+      "scope": "sources",
+      "description": "Quellbezeichnungen an vorhandene kanonische Materialien angepasst, z. B. Stahl zu Stahlbarren sowie Holzgriff zu Holzleisten, wo dies sachlich passend ist."
+    },
+    {
+      "type": "edit",
+      "scope": "descriptions_and_notes",
+      "description": "Funktionsunterschiede zwischen allgemeinen und spezialisierten Hämmern, Zangen, Ambossen, Schneid-, Bohr-, Guss- und Finishwerkzeugen präzisiert."
+    },
+    {
+      "type": "clarify",
+      "scope": "stationary_equipment",
+      "description": "Schmiedeamboss als stationäres Werkstattmittel gekennzeichnet."
+    },
+    {
+      "type": "clarify",
+      "scope": "bundled_items",
+      "description": "Schmiedewerkzeugset als Bündel bereits vorhandener Items beschrieben; keine neue Itemidentität für enthaltene Werkzeuge."
+    }
+  ],
+  "removed_or_merged_ids": [],
+  "added_ids": [],
+  "preserved_ids": [
+    "tool.metalworking.blacksmith_hammer",
+    "tool.metalworking.hand_hammer",
+    "tool.metalworking.sledge_hammer",
+    "tool.metalworking.cross_peen_hammer",
+    "tool.metalworking.rounding_hammer",
+    "tool.metalworking.blacksmith_tongs",
+    "tool.metalworking.flat_jaw_tongs",
+    "tool.metalworking.round_jaw_tongs",
+    "tool.metalworking.anvil",
+    "tool.metalworking.small_anvil",
+    "tool.metalworking.blacksmith_chisel",
+    "tool.metalworking.metal_file",
+    "tool.metalworking.precision_file_set",
+    "tool.metalworking.hacksaw",
+    "tool.metalworking.metal_shears",
+    "tool.metalworking.metal_drill",
+    "tool.metalworking.hand_drill",
+    "tool.metalworking.tap_and_die_set",
+    "tool.metalworking.crucible",
+    "tool.metalworking.casting_mold",
+    "tool.metalworking.ingot_mold",
+    "tool.metalworking.tongs_crucible",
+    "tool.metalworking.metal_scraper",
+    "tool.metalworking.metal_polishing_set",
+    "tool.metalworking.heat_tongs",
+    "tool.metalworking.darksteel_hammer",
+    "tool.metalworking.resonance_forging_set",
+    "tool.metalworking.ether_precision_tools",
+    "tool.metalworking.blacksmith_tool_set"
+  ],
+  "balance_policy": "base_value und weight bleiben null; keine Mengen, Haltbarkeit, Produktionszeiten oder Herstellkosten festgelegt.",
+  "compatibility": "Bestehende Referenzen auf alle 29 Item-IDs bleiben gültig."
+}

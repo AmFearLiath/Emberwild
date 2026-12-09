@@ -1,0 +1,108 @@
+{
+  "catalog_id": "catalog.jewelry_families",
+  "version": "1.0.0",
+  "families": [
+    {
+      "family_key": "chain",
+      "display_name": "Ketten",
+      "subtypes": [
+        "simple_chain"
+      ],
+      "family_proficiency_id": "proficiency.jewelry.chain",
+      "subtype_proficiency_ids": [
+        "proficiency.jewelry.chain.simple_chain"
+      ]
+    },
+    {
+      "family_key": "amulet",
+      "display_name": "Amulette",
+      "subtypes": [
+        "vitality_amulet",
+        "clarity_amulet"
+      ],
+      "family_proficiency_id": "proficiency.jewelry.amulet",
+      "subtype_proficiency_ids": [
+        "proficiency.jewelry.amulet.vitality_amulet",
+        "proficiency.jewelry.amulet.clarity_amulet"
+      ]
+    },
+    {
+      "family_key": "pendant",
+      "display_name": "Anhänger",
+      "subtypes": [
+        "ember_pendant",
+        "frost_pendant",
+        "storm_pendant"
+      ],
+      "family_proficiency_id": "proficiency.jewelry.pendant",
+      "subtype_proficiency_ids": [
+        "proficiency.jewelry.pendant.ember_pendant",
+        "proficiency.jewelry.pendant.frost_pendant",
+        "proficiency.jewelry.pendant.storm_pendant"
+      ]
+    },
+    {
+      "family_key": "relic",
+      "display_name": "Relikte",
+      "subtypes": [
+        "warding_relic",
+        "soul_ward_ring"
+      ],
+      "family_proficiency_id": "proficiency.jewelry.relic",
+      "subtype_proficiency_ids": [
+        "proficiency.jewelry.relic.warding_relic",
+        "proficiency.jewelry.relic.soul_ward_ring"
+      ]
+    },
+    {
+      "family_key": "focus",
+      "display_name": "Fokustalismane",
+      "subtypes": [
+        "spellweaver_talisman",
+        "battle_caster_medallion"
+      ],
+      "family_proficiency_id": "proficiency.jewelry.focus",
+      "subtype_proficiency_ids": [
+        "proficiency.jewelry.focus.spellweaver_talisman",
+        "proficiency.jewelry.focus.battle_caster_medallion"
+      ]
+    },
+    {
+      "family_key": "band",
+      "display_name": "Bandringe",
+      "subtypes": [
+        "iron_band_ring",
+        "agility_band"
+      ],
+      "family_proficiency_id": "proficiency.jewelry.band",
+      "subtype_proficiency_ids": [
+        "proficiency.jewelry.band.iron_band_ring",
+        "proficiency.jewelry.band.agility_band"
+      ]
+    },
+    {
+      "family_key": "signet",
+      "display_name": "Siegelringe",
+      "subtypes": [
+        "signet_of_might"
+      ],
+      "family_proficiency_id": "proficiency.jewelry.signet",
+      "subtype_proficiency_ids": [
+        "proficiency.jewelry.signet.signet_of_might"
+      ]
+    },
+    {
+      "family_key": "gemstone",
+      "display_name": "Edelsteinringe",
+      "subtypes": [
+        "mana_gem_ring",
+        "elemental_resonance_ring"
+      ],
+      "family_proficiency_id": "proficiency.jewelry.gemstone",
+      "subtype_proficiency_ids": [
+        "proficiency.jewelry.gemstone.mana_gem_ring",
+        "proficiency.jewelry.gemstone.elemental_resonance_ring"
+      ]
+    }
+  ]
+}

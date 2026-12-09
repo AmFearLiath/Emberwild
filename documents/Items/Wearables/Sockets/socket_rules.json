@@ -1,0 +1,21 @@
+{
+  "system_id": "socket_system.rules.v1",
+  "principles": [
+    "Socketables are centrally defined and referenced by immutable IDs.",
+    "Host item definitions determine socket count, allowed socket types, total limits, per-type limits, positions and compatibility.",
+    "This catalog defines socketable items and socket types; it does not impose a universal socket count on weapons, armor or jewelry.",
+    "A socketable may only be inserted if the host item's socket layout accepts its socket type and compatibility requirements.",
+    "Insertion and removal require a qualified NPC; players cannot perform these services themselves.",
+    "The appropriate NPC profession/specialization is determined by socket type and host item.",
+    "Removal and exchange may require resources and may have consequences defined by the relevant service recipe.",
+    "Socketables do not replace enchantments, upgrades, item quality, material properties or set bonuses; these remain independent systems.",
+    "Bonuses of the same kind stack fully additively, without automatic diminishing returns or a global cap.",
+    "Socketable rarity is independent of host item quality."
+  ],
+  "host_layout_ref_pattern": "socket_layout.{item_type}.{layout_key}",
+  "socketable_ref_pattern": "socketable.{type}.{family}.{subtype}.{stable_suffix}",
+  "service_refs": [
+    "npc_service.socket_insertion",
+    "npc_service.socket_removal"
+  ]
+}

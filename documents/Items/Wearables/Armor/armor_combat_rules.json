@@ -1,0 +1,24 @@
+{
+  "system_id": "armor_combat.rules.v1",
+  "principles": [
+    "The equipment system has exactly five armor slots: helm, chest, gloves, pants, and shoes.",
+    "Shoulder protection is integrated into chest armor; forearm protection is integrated into gloves.",
+    "No separate shoulder or forearm equipment slots are created.",
+    "Armor profiles are light, medium, and heavy; these are handling and protection profiles, not a separate encumbrance meter.",
+    "Armor protection is split into physical, impact, elemental, and arcane values.",
+    "Coverage expresses relative protected area and does not directly equal damage reduction.",
+    "Mobility and stamina multipliers describe handling effects; they do not create a burden/load resource.",
+    "Attributes influence armor handling but do not hard-lock equipment.",
+    "Durability is enabled by default and can be disabled per armor definition.",
+    "Quality, material, rarity, enchantments, sockets, upgrades, and set bonuses remain separate dimensions."
+  ],
+  "value_semantics": {
+    "physical_protection": "Relative baseline protection against physical weapon and body impacts.",
+    "impact_protection": "Relative baseline protection against blunt force, stagger pressure, and kinetic impact.",
+    "elemental_resistance": "Relative baseline resistance contribution against elemental damage; exact element-specific values may be added through property definitions.",
+    "arcane_resistance": "Relative baseline resistance contribution against arcane or non-elemental magical effects.",
+    "coverage": "Relative proportion of the relevant body zone protected; not a direct damage reduction percentage.",
+    "mobility_multiplier": "Relative movement and action mobility factor; above 1.0 improves handling, below 1.0 reduces it.",
+    "stamina_cost_multiplier": "Relative multiplier for relevant physical action stamina costs."
+  }
+}

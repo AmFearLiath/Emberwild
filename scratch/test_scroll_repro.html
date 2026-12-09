@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Scroll Test</title>
+<style>
+  body {
+    margin: 0;
+    padding: 24px;
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: sans-serif;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .viewport {
+    height: 100%;
+    overflow-y: auto;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 310px 1fr 370px;
+    gap: 18px;
+    align-items: start;
+  }
+  .card {
+    position: sticky;
+    top: 14px;
+    height: calc(100vh - 190px);
+    max-height: calc(100vh - 190px);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+  }
+  .card-header {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    background: #21262d;
+    border-bottom: 1px solid #30363d;
+  }
+  .scroll-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: calc(100% - 50px);
+    max-height: calc(100% - 50px);
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+  .folder-group {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    overflow: visible;
+  }
+  .folder-header {
+    padding: 8px 12px;
+    background: #30363d;
+    font-weight: bold;
+  }
+  .folder-children {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #30363d;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="viewport">
+  <div class="grid">
+    <div class="card" id="card">
+      <div class="card-header">Quest-Katalog Header</div>
+      <div class="scroll-list" id="scroll-list">
+        <!-- 2 categories with many items -->
+        <div class="folder-group">
+          <div class="folder-header">Hauptquests (Chronik)</div>
+          <div class="folder-children" id="cat1"></div>
+        </div>
+        <div class="folder-group">
+          <div class="folder-header">Nebenquests</div>
+          <div class="folder-children" id="cat2"></div>
+        </div>
+      </div>
+    </div>
+    <div style="height: 1200px; background: #161b22; padding: 20px;">Center Content</div>
+    <div style="height: 600px; background: #161b22; padding: 20px;">Right Content</div>
+  </div>
+</div>
+<script>
+  const cat1 = document.getElementById('cat1');
+  for (let i = 1; i <= 20; i++) {
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.textContent = 'Hauptquest #' + i;
+    cat1.appendChild(div);
+  }
+  const cat2 = document.getElementById('cat2');
+  for (let i = 1; i <= 20; i++) {
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.textContent = 'Nebenquest #' + i;
+    cat2.appendChild(div);
+  }
+  const sl = document.getElementById('scroll-list');
+  console.log('scroll-list clientHeight:', sl.clientHeight);
+  console.log('scroll-list scrollHeight:', sl.scrollHeight);
+  console.log('Is scrollable:', sl.scrollHeight > sl.clientHeight);
+</script>
+</body>
+</html>
+

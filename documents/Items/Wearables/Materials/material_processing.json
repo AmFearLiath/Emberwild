@@ -1,0 +1,13 @@
+{
+  "system_id": "material_processing.v1",
+  "principles": [
+    "Rohstoffe und verarbeitete Komponenten sind getrennte Materialdefinitionen.",
+    "Verarbeitung erfolgt über Rezepte und geeignete NPC-Dienstleistungen beziehungsweise Produktionsstationen, soweit das Spielsystem diese vorsieht.",
+    "Dieses Paket definiert Materialidentitäten und Materialprofile, aber keine vollständigen Herstellungsrezepte.",
+    "Verarbeitete Materialien verweisen nicht auf eine neue Identität desselben Rohstoffs; sie sind eigenständige Materialdefinitionen.",
+    "Materialverluste, Ausbeute, Zeit und Kosten werden ausschließlich durch das jeweilige Verarbeitungsrezept bestimmt.",
+    "Materialqualität und Verarbeitungsqualität sind getrennte, rezeptgesteuerte Eingaben."
+  ],
+  "recipe_reference_pattern": "recipe.material_processing.{input_key}.{output_key}",
+  "recipe_refs": []
+}

@@ -1,0 +1,26 @@
+{
+  "document": {
+    "id": "emberwild.migration.mat001006.b2",
+    "version": "1.0.0",
+    "status": "draft"
+  },
+  "migration": {
+    "file": "emberwild_items_processed_stone_v0.2.json",
+    "from": "0.1.0",
+    "to": "0.2.0",
+    "changes": [
+      {
+        "type": "rename",
+        "id": "mat.stone.resonance_stone",
+        "old_name": "Resonanzstein",
+        "new_name": "Bearbeiteter Resonanzstein",
+        "reason": "Abgrenzung zum natürlichen Resonanzstein aus A2."
+      },
+      {
+        "type": "clarify",
+        "id": "mat.stone.resonance_stone",
+        "reason": "Mechanische Bearbeitung wird von zusätzlicher magischer Abstimmung unterschieden."
+      }
+    ]
+  }
+}

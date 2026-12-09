@@ -1,0 +1,411 @@
+/* ==========================================================================
+   Emberwild Animal Interaction & Targeted Hunting Modal Stylesheet
+   Controls #animal-interact-overlay, creature card, actions & hunt confirmation
+   ========================================================================== */
+
+#animal-interact-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(6, 4, 3, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: auto;
+}
+
+#animal-interact-overlay.hidden {
+  display: none !important;
+}
+
+.aim-modal {
+  width: 760px;
+  max-width: 94vw;
+  background: radial-gradient(ellipse at 50% 0%, rgba(65, 42, 20, 0.7), transparent 75%),
+              linear-gradient(180deg, #1c1511 0%, #0d0a08 100%);
+  border: 1px solid #7c582c;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.95), 0 0 20px rgba(255, 216, 122, 0.15), inset 0 0 0 1px rgba(255, 215, 140, 0.15);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  color: #efe0cb;
+  font-family: "Palatino Linotype", Georgia, serif;
+  overflow: hidden;
+  animation: aimPopIn 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.25);
+}
+
+@keyframes aimPopIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Header */
+.aim-header {
+  padding: 14px 22px;
+  background: linear-gradient(90deg, rgba(92, 55, 22, 0.65), rgba(30, 20, 12, 0.5));
+  border-bottom: 1px solid rgba(180, 130, 65, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aim-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aim-header-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+}
+
+.aim-title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.aim-title {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffd87a;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 3px #000;
+}
+
+.aim-subtitle {
+  font-size: 11px;
+  color: #c4a984;
+  letter-spacing: 0.02em;
+}
+
+.aim-close-btn {
+  background: rgba(30, 20, 12, 0.7);
+  border: 1px solid #7c582c;
+  border-radius: 4px;
+  color: #c9ad7f;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aim-close-btn:hover {
+  border-color: #ffd87a;
+  color: #fff;
+  background: rgba(124, 88, 44, 0.5);
+}
+
+/* Body */
+.aim-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Creature Card */
+.aim-creature-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(18, 14, 10, 0.85);
+  border: 1px solid rgba(180, 130, 65, 0.35);
+  border-radius: 6px;
+  padding: 14px 18px;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.7);
+}
+
+.aim-creature-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid #ffd87a;
+  background: radial-gradient(circle at center, rgba(85, 55, 25, 0.8), rgba(20, 15, 10, 0.95));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.8), 0 0 12px rgba(255, 216, 122, 0.25);
+  flex-shrink: 0;
+}
+
+.aim-creature-avatar svg {
+  width: 36px;
+  height: 36px;
+}
+
+.aim-creature-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+
+.aim-creature-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aim-creature-name {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff2c8;
+  letter-spacing: 0.03em;
+}
+
+.aim-status-line {
+  font-size: 11.5px;
+  color: #a89476;
+  font-style: italic;
+}
+
+.aim-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aim-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Meter Bars */
+.aim-meters-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.aim-meter {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 3px;
+}
+
+.aim-meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #c9ad7f;
+}
+
+.aim-meter-bar {
+  height: 6px;
+  background: rgba(10, 8, 6, 0.85);
+  border: 1px solid rgba(124, 88, 44, 0.4);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.aim-meter-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.aim-meter-fill.tameness {
+  background: linear-gradient(90deg, #c98a28 0%, #2ecc71 100%);
+  box-shadow: 0 0 6px rgba(46, 204, 113, 0.4);
+}
+
+.aim-meter-fill.health {
+  background: linear-gradient(90deg, #e74c3c 0%, #27ae60 100%);
+}
+
+/* Action Grid */
+.aim-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.aim-action-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(32, 24, 18, 0.85) 0%, rgba(18, 14, 10, 0.95) 100%);
+  border: 1px solid rgba(124, 88, 44, 0.4);
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.aim-action-card:hover {
+  border-color: #ffd87a;
+  background: linear-gradient(180deg, rgba(50, 36, 25, 0.9) 0%, rgba(28, 20, 14, 0.98) 100%);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.85), 0 0 10px rgba(255, 216, 122, 0.25);
+  transform: translateY(-1px);
+}
+
+.aim-action-card.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+  pointer-events: none;
+}
+
+.aim-action-card.danger-hunt {
+  border-color: rgba(231, 76, 60, 0.4);
+}
+
+.aim-action-card.danger-hunt:hover {
+  border-color: #ff6b6b;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.85), 0 0 12px rgba(255, 107, 107, 0.35);
+}
+
+.aim-action-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(15, 11, 8, 0.8);
+  border: 1px solid rgba(180, 130, 65, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.aim-action-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.aim-action-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.aim-action-title {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffd87a;
+}
+
+.aim-action-desc {
+  font-size: 10.5px;
+  color: #bfa583;
+  line-height: 1.35;
+}
+
+/* Hunt Confirmation View */
+.aim-confirm-view {
+  background: rgba(22, 14, 10, 0.95);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aim-confirm-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aim-confirm-title {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ff7675;
+}
+
+.aim-confirm-desc {
+  font-size: 12px;
+  color: #dfcdb5;
+  line-height: 1.45;
+}
+
+.aim-confirm-yields {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(10, 8, 6, 0.65);
+  border: 1px solid rgba(124, 88, 44, 0.3);
+  border-radius: 4px;
+  padding: 8px 14px;
+}
+
+.aim-yield-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #ffd87a;
+  font-weight: 700;
+}
+
+.aim-yield-item svg {
+  width: 16px;
+  height: 16px;
+}
+
+.aim-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.aim-btn {
+  padding: 7px 16px;
+  border-radius: 4px;
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.aim-btn.cancel {
+  background: rgba(30, 20, 12, 0.8);
+  border-color: #7c582c;
+  color: #c9ad7f;
+}
+
+.aim-btn.cancel:hover {
+  border-color: #ffd87a;
+  color: #fff;
+}
+
+.aim-btn.execute {
+  background: linear-gradient(180deg, #a83232 0%, #681818 100%);
+  border-color: #ff6b6b;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.aim-btn.execute:hover {
+  background: linear-gradient(180deg, #c0392b 0%, #781d14 100%);
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+  transform: translateY(-1px);
+}
+

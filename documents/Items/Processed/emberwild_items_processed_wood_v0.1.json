@@ -1,0 +1,650 @@
+{
+    "catalog": {
+        "id": "emberwild.items.processed.wood",
+        "name": "Verarbeitete Holzmaterialien",
+        "category": "processed_materials",
+        "subcategory": "wood_products",
+        "version": "0.1.0",
+        "status": "draft",
+        "filename": "emberwild_items_processed_wood_v0.1.json",
+        "description": "Verarbeitete Holzprodukte und Holzwerkstoffe aus den natürlichen Waldressourcen von Oberwelt und Unterwelt. Die Materialien dienen als Zwischenprodukte für Bauwesen, Möbelherstellung, Werkzeugproduktion, Schiffsbau und weitere Handwerkszweige.",
+        "worlds": [
+            "upper_world",
+            "underworld"
+        ],
+        "rarity_scale": {
+            "R1": "Gewöhnlich",
+            "R2": "Ungewöhnlich",
+            "R3": "Selten",
+            "R4": "Sehr selten",
+            "R5": "Exotisch",
+            "R6": "Einzigartig"
+        },
+        "quality_scale": [
+            "Einfach",
+            "Standard",
+            "Hochwertig",
+            "Meisterhaft",
+            "Außergewöhnlich"
+        ],
+        "value_definition": "Basiswerte werden nach Festlegung der Produktionsketten und Rohstoffkosten balanciert."
+    },
+    "items": [
+        {
+            "id": "mat.wood.planks",
+            "name": "Holzbretter",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Gleichmäßig zugeschnittene Bretter aus gewöhnlichem Bauholz. Sie bilden eines der wichtigsten Grundmaterialien für Gebäude und Möbel.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Sägewerk"
+            ],
+            "uses": [
+                "Gebäude",
+                "Möbel",
+                "Werkzeuge",
+                "Handwerksprodukte"
+            ],
+            "tradable": true,
+            "notes": "Grundlegendes verarbeitetes Holzprodukt. Die Holzart kann über die Materialherkunft gespeichert werden."
+        },
+        {
+            "id": "mat.wood.boards_fine",
+            "name": "Feinbretter",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Besonders sauber geschnittene und geglättete Holzbretter mit gleichmäßiger Oberfläche.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Sägewerk",
+                "Schreinerei"
+            ],
+            "uses": [
+                "Hochwertige Möbel",
+                "Innenausbau",
+                "Dekoration",
+                "Feine Handwerksarbeiten"
+            ],
+            "tradable": true,
+            "notes": "Erfordert eine sorgfältigere Verarbeitung als gewöhnliche Holzbretter."
+        },
+        {
+            "id": "mat.wood.beams",
+            "name": "Holzbalken",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Massive, zugeschnittene Holzbalken für tragende Konstruktionen und stabile Gebäudestrukturen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Sägewerk"
+            ],
+            "uses": [
+                "Gebäudekonstruktionen",
+                "Dachstühle",
+                "Brücken",
+                "Verstärkungen"
+            ],
+            "tradable": true,
+            "notes": "Ein wichtiges Grundmaterial für größere Bauprojekte."
+        },
+        {
+            "id": "mat.wood.square_timber",
+            "name": "Kantholz",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Vierseitig bearbeitetes Holz mit gleichmäßigem Querschnitt.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Sägewerk"
+            ],
+            "uses": [
+                "Möbel",
+                "Rahmen",
+                "Werkzeugstiele",
+                "Konstruktionen"
+            ],
+            "tradable": true,
+            "notes": "Von massiven tragenden Balken durch die standardisierte Form unterschieden."
+        },
+        {
+            "id": "mat.wood.round_timber",
+            "name": "Rundholz",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Entastete und zugeschnittene Holzstämme mit weitgehend erhaltener natürlicher Rundform.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Holzverarbeitung",
+                "Forstwirtschaft"
+            ],
+            "uses": [
+                "Einfache Konstruktionen",
+                "Zäune",
+                "Palisaden",
+                "Stützen"
+            ],
+            "tradable": true,
+            "notes": "Kann auch ohne vollständiges Aufsägen hergestellt werden."
+        },
+        {
+            "id": "mat.wood.wooden_sheets",
+            "name": "Holzplatten",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Breite, flächige Holzwerkstoffe aus zusammengefügten oder verleimten Holzlagen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schreinerei",
+                "Holzverarbeitung"
+            ],
+            "uses": [
+                "Möbel",
+                "Türen",
+                "Innenausbau",
+                "Wandverkleidungen"
+            ],
+            "tradable": true,
+            "notes": "Herstellung und Materialaufbau werden später festgelegt."
+        },
+        {
+            "id": "mat.wood.veneer",
+            "name": "Holzfurnier",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Sehr dünne Holzblätter aus besonders ausgewählten Stämmen. Sie dienen zur Veredelung von Oberflächen.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Schreinerei",
+                "Spezialisierte Holzverarbeitung"
+            ],
+            "uses": [
+                "Möbelveredelung",
+                "Dekoration",
+                "Luxuswaren"
+            ],
+            "tradable": true,
+            "notes": "Die Holzart kann für unterschiedliche optische Eigenschaften relevant sein."
+        },
+        {
+            "id": "mat.wood.wooden_slats",
+            "name": "Holzleisten",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Schmale, gleichmäßig zugeschnittene Holzstücke für Rahmen, Verkleidungen und kleinere Konstruktionen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Sägewerk",
+                "Schreinerei"
+            ],
+            "uses": [
+                "Möbel",
+                "Rahmen",
+                "Verkleidungen",
+                "Dekoration"
+            ],
+            "tradable": true,
+            "notes": "Kann auch aus geeigneten Holzresten gewonnen werden."
+        },
+        {
+            "id": "mat.wood.wooden_dowels",
+            "name": "Holzdübel",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Kleine zylindrische Holzstücke zur Verbindung von Werkstücken und Bauteilen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Schreinerei"
+            ],
+            "uses": [
+                "Möbelbau",
+                "Holzverbindungen",
+                "Handwerk"
+            ],
+            "tradable": true,
+            "notes": "Kleines Zwischenprodukt für zahlreiche Holzrezepte."
+        },
+        {
+            "id": "mat.wood.sawdust",
+            "name": "Sägemehl",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Feine Holzpartikel, die beim Sägen und Bearbeiten von Holz entstehen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Sägewerk",
+                "Schreinerei"
+            ],
+            "uses": [
+                "Brennstoff",
+                "Füllmaterial",
+                "Leimprodukte",
+                "Bodenmischungen"
+            ],
+            "tradable": true,
+            "notes": "Nebenprodukt der Holzverarbeitung."
+        },
+        {
+            "id": "mat.wood.wood_chips",
+            "name": "Holzspäne",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Kleinere Holzstücke und Späne, die bei der Bearbeitung und Formgebung von Holz anfallen.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Schreinerei",
+                "Sägewerk"
+            ],
+            "uses": [
+                "Brennstoff",
+                "Füllmaterial",
+                "Handwerksrezepte"
+            ],
+            "tradable": true,
+            "notes": "Von feinem Sägemehl durch die größere Partikelstruktur unterschieden."
+        },
+        {
+            "id": "mat.wood.charcoal",
+            "name": "Holzkohle",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Standard",
+            "description": "Durch kontrollierte Verkohlung von Holz hergestellter Brennstoff mit hoher Energiedichte.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Köhlerei"
+            ],
+            "uses": [
+                "Schmelzöfen",
+                "Schmieden",
+                "Brennstoff",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Wichtiger Brennstoff für zahlreiche Produktionsketten."
+        },
+        {
+            "id": "mat.wood.hardwood_charcoal",
+            "name": "Hartholzkohle",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Holzkohle aus ausgewählten Harthölzern mit besonders gleichmäßiger Brennqualität.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Köhlerei"
+            ],
+            "uses": [
+                "Hochwertige Metallverarbeitung",
+                "Spezielle Brennprozesse",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Die tatsächlichen Vorteile gegenüber gewöhnlicher Holzkohle werden im Produktionsbalancing definiert."
+        },
+        {
+            "id": "mat.wood.wood_ash",
+            "name": "Holzasche",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R1",
+            "quality": "Einfach",
+            "description": "Mineralischer Rückstand aus der vollständigen Verbrennung von Holz.",
+            "base_value": null,
+            "stack_size": 200,
+            "weight": null,
+            "sources": [
+                "Feuerstellen",
+                "Öfen",
+                "Köhlereien"
+            ],
+            "uses": [
+                "Seifenherstellung",
+                "Düngemittel",
+                "Alchemie"
+            ],
+            "tradable": true,
+            "notes": "Nebenprodukt der Verbrennung. Von Vulkanasche und Ascheboden zu unterscheiden."
+        },
+        {
+            "id": "mat.wood.wood_pulp",
+            "name": "Holzfasermasse",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Aufgeschlossene pflanzliche Holzfasern in einer feuchten, formbaren Masse.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzverarbeitung",
+                "Spezialisierte Werkstätten"
+            ],
+            "uses": [
+                "Papierherstellung",
+                "Formmaterialien",
+                "Faserprodukte"
+            ],
+            "tradable": true,
+            "notes": "Ausgangsmaterial für eine spätere Papier- und Schreibwarenproduktion."
+        },
+        {
+            "id": "mat.wood.wooden_glue",
+            "name": "Holzleim",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Ein aufbereiteter Klebstoff für die Verbindung von Holzwerkstoffen und anderen Materialien.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Leimherstellung",
+                "Schreinerei"
+            ],
+            "uses": [
+                "Möbelbau",
+                "Holzplatten",
+                "Holzverbindungen"
+            ],
+            "tradable": true,
+            "notes": "Kann auf tierischen oder pflanzlichen Rohstoffen basieren."
+        },
+        {
+            "id": "mat.wood.treated_timber",
+            "name": "Imprägniertes Holz",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Holz, das durch eine Schutzbehandlung widerstandsfähiger gegen Feuchtigkeit, Schädlinge und Verrottung gemacht wurde.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Holzverarbeitung",
+                "Schreinerei"
+            ],
+            "uses": [
+                "Außenbau",
+                "Brücken",
+                "Wassernahe Konstruktionen",
+                "Siedlungsbau"
+            ],
+            "tradable": true,
+            "notes": "Schutzwirkung und Haltbarkeit werden später über Materialeigenschaften definiert."
+        },
+        {
+            "id": "mat.wood.bentwood",
+            "name": "Formholz",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world"
+            ],
+            "rarity": "R2",
+            "quality": "Hochwertig",
+            "description": "Durch kontrollierte Bearbeitung gebogenes Holz, das für geschwungene Konstruktionen und besondere Möbel verwendet wird.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Schreinerei"
+            ],
+            "uses": [
+                "Möbelbau",
+                "Wagenbau",
+                "Dekoration",
+                "Spezielle Konstruktionen"
+            ],
+            "tradable": true,
+            "notes": "Erfordert eine spezialisierte Verarbeitungstechnik."
+        },
+        {
+            "id": "mat.wood.root_boards",
+            "name": "Wurzelplatten",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R2",
+            "quality": "Standard",
+            "description": "Flächige Holzwerkstoffe aus bearbeitetem Wurzelholz. Sie besitzen eine natürliche, oft unregelmäßige Maserung.",
+            "base_value": null,
+            "stack_size": 100,
+            "weight": null,
+            "sources": [
+                "Unterwelt-Sägewerke",
+                "Wurzelverarbeitung"
+            ],
+            "uses": [
+                "Unterweltgebäude",
+                "Möbel",
+                "Dekoration",
+                "Konstruktionen"
+            ],
+            "tradable": true,
+            "notes": "Aus Wurzelholz oder Tiefenwurzelholz herstellbar."
+        },
+        {
+            "id": "mat.wood.mushroom_lumber",
+            "name": "Pilzholzplatten",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R3",
+            "quality": "Hochwertig",
+            "description": "Verarbeitete Platten aus festem Pilzholz mit einer ungewöhnlich leichten und faserigen Struktur.",
+            "base_value": null,
+            "stack_size": 50,
+            "weight": null,
+            "sources": [
+                "Unterwelt-Sägewerke",
+                "Pilzholzverarbeitung"
+            ],
+            "uses": [
+                "Leichte Konstruktionen",
+                "Möbel",
+                "Besondere Handwerkswaren"
+            ],
+            "tradable": true,
+            "notes": "Die tatsächliche Belastbarkeit muss durch die Materialdefinition festgelegt werden."
+        },
+        {
+            "id": "mat.wood.crystal_wood",
+            "name": "Kristallholzplatten",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "underworld"
+            ],
+            "rarity": "R4",
+            "quality": "Meisterhaft",
+            "description": "Besondere Holzplatten aus kristallin durchzogenem Holzmaterial. Sie weisen eine ungewöhnliche Struktur und einen dezenten Schimmer auf.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Kristallrinde",
+                "Besondere Unterweltbäume",
+                "Spezialisierte Holzverarbeitung"
+            ],
+            "uses": [
+                "Besondere Möbel",
+                "Dekoration",
+                "Seltene Konstruktionen"
+            ],
+            "tradable": true,
+            "notes": "Die Materialeigenschaften und genaue Herkunft sind noch festzulegen."
+        },
+        {
+            "id": "mat.wood.lifewood",
+            "name": "Geflechtbretter",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R5",
+            "quality": "Außergewöhnlich",
+            "description": "Bretter aus Geflechtholz, dessen natürliche Struktur Spuren der ursprünglichen Lebenskraft bewahrt.",
+            "base_value": null,
+            "stack_size": 20,
+            "weight": null,
+            "sources": [
+                "Geflechtholz",
+                "Wiederhergestellte Geflechtzonen",
+                "Spezialisierte Holzverarbeitung"
+            ],
+            "uses": [
+                "Besondere Gebäude",
+                "Magische Konstruktionen",
+                "Artefaktkomponenten"
+            ],
+            "tradable": true,
+            "notes": "Die Herstellung sollte an die Wiederherstellung geeigneter Geflechtressourcen gebunden sein."
+        },
+        {
+            "id": "mat.wood.primordial_timber",
+            "name": "Urholz",
+            "category": "processed_materials",
+            "subcategory": "wood_products",
+            "world": [
+                "upper_world",
+                "underworld"
+            ],
+            "rarity": "R6",
+            "quality": "Außergewöhnlich",
+            "description": "Ein einzigartiges verarbeitetes Holzmaterial aus einer uralten und außergewöhnlichen Holzquelle.",
+            "base_value": null,
+            "stack_size": 1,
+            "weight": null,
+            "sources": [
+                "Erstholz",
+                "Einzigartige Naturstätten",
+                "Besondere Welt-Ereignisse"
+            ],
+            "uses": [
+                "Einzigartige Konstruktionen",
+                "Uralte Artefakte",
+                "Lore-Gegenstände"
+            ],
+            "tradable": true,
+            "notes": "Einzigartiges Material. Verfügbarkeit und Verarbeitung müssen später festgelegt werden."
+        }
+    ]
+}

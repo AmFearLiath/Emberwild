@@ -1,0 +1,799 @@
+{
+  "catalog": {
+    "id": "emberwild.items.processed.leather",
+    "name": "Leder und tierische Werkstoffe",
+    "category": "processed_materials",
+    "subcategory": "leather_and_animal_products",
+    "version": "0.2.0",
+    "status": "draft",
+    "filename": "emberwild_items_processed_leather_v0.2.json",
+    "description": "Verarbeitete tierische Rohstoffe und Werkstoffe aus Oberwelt und Unterwelt. Umfasst Leder, Pelz, Filz, Knochen-, Horn-, Chitin- und Schuppenwerkstoffe sowie tierische textile Zwischenprodukte. Rohhäute, Felle, Wolle, Seide, Knochen, Horn, Sehnen, Schuppen und Chitin bleiben in A6; fertige Werkstoffe werden hier kanonisch definiert.",
+    "worlds": [
+      "upper_world",
+      "underworld"
+    ],
+    "rarity_scale": {
+      "R1": "Gewöhnlich",
+      "R2": "Ungewöhnlich",
+      "R3": "Selten",
+      "R4": "Sehr selten",
+      "R5": "Exotisch",
+      "R6": "Einzigartig"
+    },
+    "quality_scale": [
+      "Einfach",
+      "Standard",
+      "Hochwertig",
+      "Meisterhaft",
+      "Außergewöhnlich"
+    ],
+    "value_definition": "Basiswerte werden nach Festlegung der Produktionsketten, Rohstoffkosten und Arbeitsaufwände balanciert."
+  },
+  "items": [
+    {
+      "id": "mat.leather.raw_leather",
+      "name": "Rohleder",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Gereinigte und vorbereitete Tierhaut, die noch nicht vollständig gegerbt oder veredelt wurde.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Kleintierhaut",
+        "Wildtierhaut",
+        "Großtierhaut"
+      ],
+      "uses": [
+        "Lederverarbeitung",
+        "Einfache Ausrüstung",
+        "Zwischenprodukte"
+      ],
+      "tradable": true,
+      "notes": "Zwischenstufe zwischen roher Tierhaut und gegerbtem Leder. Die Herkunftshaut und ihre Materialqualität müssen als Herkunftsmetadaten erhalten bleiben; unterschiedliche Tierarten werden nicht automatisch zu separaten Item-IDs."
+    },
+    {
+      "id": "mat.leather.basic_leather",
+      "name": "Einfaches Leder",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gewöhnliches gegerbtes Leder mit ausreichender Festigkeit und Flexibilität für alltägliche Handwerksarbeiten.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Rohleder"
+      ],
+      "uses": [
+        "Kleidung",
+        "Taschen",
+        "Gürtel",
+        "Einfache Rüstungen",
+        "Werkzeugteile"
+      ],
+      "tradable": true,
+      "notes": "Grundlegendes Lederprodukt für zahlreiche Produktionsketten."
+    },
+    {
+      "id": "mat.leather.hardened_leather",
+      "name": "Gehärtetes Leder",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Durch spezielle Behandlung gehärtetes Leder mit erhöhter Formstabilität und Widerstandsfähigkeit.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Lederwerkstatt"
+      ],
+      "uses": [
+        "Lederrüstungen",
+        "Schutzverstärkungen",
+        "Stabile Ausrüstung"
+      ],
+      "tradable": true,
+      "notes": "Behandlungsverfahren und Schutzwirkung werden später festgelegt."
+    },
+    {
+      "id": "mat.leather.fine_leather",
+      "name": "Feinleder",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Besonders sorgfältig gegerbtes und geglättetes Leder mit gleichmäßiger Oberfläche und feiner Struktur.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Hochwertiges Rohleder"
+      ],
+      "uses": [
+        "Hochwertige Kleidung",
+        "Rüstungen",
+        "Möbel",
+        "Luxuswaren"
+      ],
+      "tradable": true,
+      "notes": "Qualität hängt von Ausgangshaut und Verarbeitung ab."
+    },
+    {
+      "id": "mat.leather.thick_leather",
+      "name": "Starkleder",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Dickes, robustes Leder aus geeigneten Tierhäuten für stark beanspruchte Produkte.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Großtierhaut"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Sättel",
+        "Gurte",
+        "Schwere Ausrüstung"
+      ],
+      "tradable": true,
+      "notes": "Dicke und Festigkeit können später über Materialparameter abgebildet werden."
+    },
+    {
+      "id": "mat.leather.soft_leather",
+      "name": "Weichleder",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Besonders geschmeidiges Leder mit hoher Flexibilität und angenehmer Oberfläche.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Kleintierhaut",
+        "Feinlederverarbeitung"
+      ],
+      "uses": [
+        "Kleidung",
+        "Handschuhe",
+        "Stiefel",
+        "Leichte Rüstungen"
+      ],
+      "tradable": true,
+      "notes": "Für Produkte geeignet, bei denen Beweglichkeit wichtiger ist als maximale Materialstärke."
+    },
+    {
+      "id": "mat.leather.oiled_leather",
+      "name": "Geöltes Leder",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Mit geeigneten Ölen behandeltes Leder, das widerstandsfähiger gegen Feuchtigkeit und Witterungseinflüsse ist.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Lederwerkstatt",
+        "Pflanzenöl"
+      ],
+      "uses": [
+        "Außenbekleidung",
+        "Stiefel",
+        "Gurte",
+        "Ausrüstung"
+      ],
+      "tradable": true,
+      "notes": "Die genaue Schutzwirkung hängt von der späteren Ausrüstungsmechanik ab."
+    },
+    {
+      "id": "mat.leather.leather_strips",
+      "name": "Lederstreifen",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Schmale Streifen aus zugeschnittenem Leder zur Befestigung, Verbindung und Verstärkung von Werkstücken.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Lederwerkstatt"
+      ],
+      "uses": [
+        "Werkzeuge",
+        "Rüstungen",
+        "Griffe",
+        "Gurte",
+        "Handwerk"
+      ],
+      "tradable": true,
+      "notes": "Kann aus geeigneten Lederresten und größeren Lederstücken gewonnen werden."
+    },
+    {
+      "id": "mat.leather.leather_cord",
+      "name": "Lederriemen",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein länglicher, belastbarer Lederstreifen, der für Befestigungen und Zugverbindungen verwendet wird.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Lederwerkstatt"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Taschen",
+        "Gurte",
+        "Werkzeuge",
+        "Ausrüstung"
+      ],
+      "tradable": true,
+      "notes": "Von einfachen Lederstreifen durch seine gezielte Verarbeitung und Verwendung unterschieden."
+    },
+    {
+      "id": "mat.leather.leather_panels",
+      "name": "Lederplatten",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Gleichmäßig zugeschnittene und vorbereitete Lederstücke für größere Werkflächen und Ausrüstungsteile.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Lederwerkstatt"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Taschen",
+        "Möbel",
+        "Schutzverkleidungen"
+      ],
+      "tradable": true,
+      "notes": "Formatierte Zwischenprodukte für die weitere Verarbeitung."
+    },
+    {
+      "id": "mat.leather.padded_leather",
+      "name": "Gepolstertes Leder",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Mehrlagiges Leder mit einer weichen Füllung zur Verbesserung von Komfort und Stoßdämpfung.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Lederwerkstatt",
+        "Textilwerkstatt"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Kleidung",
+        "Sattelzeug",
+        "Schutzpolster"
+      ],
+      "tradable": true,
+      "notes": "Benötigt zusätzliches Polstermaterial aus der Textilproduktion."
+    },
+    {
+      "id": "mat.leather.fur_fabric",
+      "name": "Pelzmaterial",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gereinigtes und vorbereitetes Tierfell, dessen Haar oder Pelz für wärmende und dekorative Produkte erhalten bleibt.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Tierfell"
+      ],
+      "uses": [
+        "Winterkleidung",
+        "Decken",
+        "Polsterungen",
+        "Dekoration"
+      ],
+      "tradable": true,
+      "notes": "Von gegerbtem Leder durch die erhaltene Felloberfläche unterschieden."
+    },
+    {
+      "id": "mat.leather.fine_fur",
+      "name": "Feinpelz",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Besonders dichtes und sorgfältig verarbeitetes Fell mit gleichmäßiger und weicher Oberfläche.",
+      "base_value": null,
+      "stack_size": 30,
+      "weight": null,
+      "sources": [
+        "Gerberei",
+        "Winterfell"
+      ],
+      "uses": [
+        "Hochwertige Kleidung",
+        "Luxuswaren",
+        "Dekoration"
+      ],
+      "tradable": true,
+      "notes": "Die Verfügbarkeit hängt von geeigneten Tierarten und saisonalen Bedingungen ab."
+    },
+    {
+      "id": "mat.leather.felt",
+      "name": "Filz",
+      "category": "processed_materials",
+      "subcategory": "leather_products",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein durch Verdichten und Verfilzen tierischer Fasern hergestelltes textiles Flächenmaterial.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Filzerei",
+        "Schafwolle",
+        "Feinwolle"
+      ],
+      "uses": [
+        "Kleidung",
+        "Polsterungen",
+        "Isolierung",
+        "Handwerk"
+      ],
+      "tradable": true,
+      "notes": "Textiles Flächenmaterial aus verdichteten tierischen Fasern. Die konkrete Wollart und Rohstoffqualität bleiben als Herkunftsmetadaten erhalten."
+    },
+    {
+      "id": "mat.leather.bone_powder",
+      "name": "Knochenmehl",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Fein gemahlene Knochen als mineralischer und organischer Zusatzstoff.",
+      "base_value": null,
+      "stack_size": 200,
+      "weight": null,
+      "sources": [
+        "Knochenverarbeitung",
+        "Knochen"
+      ],
+      "uses": [
+        "Düngemittel",
+        "Alchemie",
+        "Handwerksmischungen"
+      ],
+      "tradable": true,
+      "notes": "Von mineralischem Steinmehl unterschieden."
+    },
+    {
+      "id": "mat.leather.bone_components",
+      "name": "Knochenwerkstoff",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Gereinigtes, zugeschnittenes und geglättetes Knochenmaterial für die Herstellung von Werkzeugen und Ausrüstung.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Knochenverarbeitung",
+        "Knochen",
+        "Große Knochen"
+      ],
+      "uses": [
+        "Werkzeuge",
+        "Griffe",
+        "Schmuck",
+        "Handwerksprodukte"
+      ],
+      "tradable": true,
+      "notes": "Ein allgemeines Halbzeug, das je nach Ausgangsknochen unterschiedliche Eigenschaften besitzen kann."
+    },
+    {
+      "id": "mat.leather.bone_plates",
+      "name": "Knochenplatten",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Flach zugeschnittene und bearbeitete Knochenstücke für Schutz- und Konstruktionsanwendungen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Knochenverarbeitung",
+        "Große Knochen"
+      ],
+      "uses": [
+        "Leichte Rüstungen",
+        "Verstärkungen",
+        "Dekoration"
+      ],
+      "tradable": true,
+      "notes": "Von Knochenwerkstoff durch die standardisierte Plattenform unterschieden."
+    },
+    {
+      "id": "mat.leather.horn_components",
+      "name": "Hornwerkstoff",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Aufbereitetes Hornmaterial, das durch Schneiden, Glätten und Formen für weitere Handwerksarbeiten vorbereitet wurde.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Hornverarbeitung",
+        "Horn",
+        "Geweih"
+      ],
+      "uses": [
+        "Werkzeuge",
+        "Griffe",
+        "Bögen",
+        "Verzierungen"
+      ],
+      "tradable": true,
+      "notes": "Horn und Geweih können unterschiedliche Materialeigenschaften besitzen. Die genaue Trennung bleibt offen."
+    },
+    {
+      "id": "mat.leather.horn_plates",
+      "name": "Hornplatten",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Flächig bearbeitetes Hornmaterial für widerstandsfähige und dekorative Werkstücke.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Hornverarbeitung",
+        "Hornwerkstoff"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Bögen",
+        "Verzierungen",
+        "Besondere Werkzeuge"
+      ],
+      "tradable": true,
+      "notes": "Kann als Bestandteil von Verbundmaterialien verwendet werden."
+    },
+    {
+      "id": "mat.leather.chitin_plates",
+      "name": "Chitinplatten",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Gereinigte und zugeschnittene Platten aus Chitin für leichte Schutz- und Konstruktionsprodukte.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Chitinverarbeitung",
+        "Chitin"
+      ],
+      "uses": [
+        "Leichte Rüstungen",
+        "Schutzplatten",
+        "Werkzeuge",
+        "Verstärkungen"
+      ],
+      "tradable": true,
+      "notes": "Ausgangsmaterial und Qualität beeinflussen die Eigenschaften des fertigen Werkstoffs."
+    },
+    {
+      "id": "mat.leather.hardened_chitin",
+      "name": "Gehärtetes Chitin",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Durch spezielle Behandlung verfestigtes Chitin mit erhöhter Widerstandsfähigkeit.",
+      "base_value": null,
+      "stack_size": 30,
+      "weight": null,
+      "sources": [
+        "Chitinverarbeitung",
+        "Chitin",
+        "Hartchitin"
+      ],
+      "uses": [
+        "Rüstungen",
+        "Schutzverstärkungen",
+        "Besondere Werkzeuge"
+      ],
+      "tradable": true,
+      "notes": "Das konkrete Härtungsverfahren und die resultierenden Eigenschaften werden später festgelegt."
+    },
+    {
+      "id": "mat.leather.scale_plates",
+      "name": "Schuppenplatten",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Gereinigte und angepasste Tier- oder Kreaturenschuppen, die zu einer gleichmäßigen Schutzfläche verarbeitet wurden.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Schuppenverarbeitung",
+        "Schuppen"
+      ],
+      "uses": [
+        "Schuppenrüstungen",
+        "Schutzplatten",
+        "Dekoration"
+      ],
+      "tradable": true,
+      "notes": "Die Tierart und Herkunft bleiben als Materialeigenschaften erhalten."
+    },
+    {
+      "id": "mat.leather.deep_scale_plates",
+      "name": "Abgrundschuppenplatten",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Bearbeitete Platten aus den außergewöhnlich widerstandsfähigen Schuppen von Kreaturen der Unterwelt.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Abgrundschuppe",
+        "Unterwelt-Werkstätten"
+      ],
+      "uses": [
+        "Hochwertige Rüstungen",
+        "Besondere Ausrüstung",
+        "Kreaturenbezogene Handwerksprodukte"
+      ],
+      "tradable": true,
+      "notes": "Materialeigenschaften und Verfügbarkeit müssen später genauer definiert werden."
+    },
+    {
+      "id": "mat.leather.leather_bond",
+      "name": "Tierischer Leim",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Ein durch Aufbereitung tierischer Bindegewebe hergestellter Klebstoff für Holz-, Leder- und Handwerksarbeiten.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Leimherstellung",
+        "Tierischer Leimrohstoff"
+      ],
+      "uses": [
+        "Holzverarbeitung",
+        "Bögen",
+        "Möbel",
+        "Handwerksprodukte"
+      ],
+      "tradable": true,
+      "notes": "Kann später mit pflanzlichen und mineralischen Klebstoffen verglichen werden."
+    },
+    {
+      "id": "mat.leather.refined_sea_silk",
+      "name": "Verarbeitete Seide",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Gereinigte und aufbereitete Seidenfasern tierischen Ursprungs für hochwertige textile Produkte.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Seidenverarbeitung",
+        "Seidenfaden"
+      ],
+      "uses": [
+        "Hochwertige Kleidung",
+        "Textilien",
+        "Dekoration",
+        "Feine Handwerksprodukte"
+      ],
+      "tradable": true,
+      "notes": "Kanonisches gereinigtes Seidenzwischenprodukt aus tierischer Rohseide. Dient als Eingang für Seidengarn; keine eigenständige Seidenstoff- oder Garnidentität."
+    },
+    {
+      "id": "mat.leather.deep_silk",
+      "name": "Tiefenseidengewebe",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R4",
+      "quality": "Meisterhaft",
+      "description": "Ein außergewöhnlich feines und widerstandsfähiges Material aus der Seide von Unterweltkreaturen.",
+      "base_value": null,
+      "stack_size": 30,
+      "weight": null,
+      "sources": [
+        "Tiefenseide",
+        "Unterwelt-Seidenverarbeitung"
+      ],
+      "uses": [
+        "Hochwertige Kleidung",
+        "Besondere Rüstungen",
+        "Magische Textilien"
+      ],
+      "tradable": true,
+      "notes": "Kanonisches aufbereitetes Tiefenseidengewebe aus Tiefenseide. Dient als Eingang für Tiefenseidengarn; die außergewöhnliche Herkunft bleibt erhalten."
+    },
+    {
+      "id": "mat.leather.primordial_hide",
+      "name": "Ursprungshaut",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R6",
+      "quality": "Außergewöhnlich",
+      "description": "Ein einzigartiges tierisches Werkstoffmaterial aus einer außergewöhnlichen uralten Kreaturenquelle.",
+      "base_value": null,
+      "stack_size": 1,
+      "weight": null,
+      "sources": [
+        "Urschalenfragment",
+        "Besondere Kreaturen",
+        "Einzigartige Welt-Ereignisse"
+      ],
+      "uses": [
+        "Einzigartige Ausrüstung",
+        "Artefakte",
+        "Lore-Gegenstände"
+      ],
+      "tradable": true,
+      "notes": "Einzigartiger, welt- oder kreaturenereignisgebundener Werkstoff. Keine normale Gerberei- oder Serienproduktion; Herkunft über Urschalenfragment bzw. definierte einzigartige Kreaturenquelle."
+    },
+    {
+      "id": "mat.leather.lifebound_fiber",
+      "name": "Geflechtsehnengewebe",
+      "category": "processed_materials",
+      "subcategory": "animal_derived_materials",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R5",
+      "quality": "Außergewöhnlich",
+      "description": "Ein seltenes Verbundmaterial aus aufbereiteten Geflechtsehnen, dessen Struktur Spuren der ursprünglichen Lebenskraft bewahrt.",
+      "base_value": null,
+      "stack_size": 5,
+      "weight": null,
+      "sources": [
+        "Geflechtsehne",
+        "Spezialisierte Werkstätten"
+      ],
+      "uses": [
+        "Besondere Bögen",
+        "Magische Konstruktionen",
+        "Artefaktkomponenten"
+      ],
+      "tradable": true,
+      "notes": "Die Verbindung zwischen Geflechtsehne und Geflechtmaterialien sollte später genauer definiert werden."
+    }
+  ]
+}

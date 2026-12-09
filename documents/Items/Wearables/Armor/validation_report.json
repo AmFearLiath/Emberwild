@@ -1,0 +1,33 @@
+{
+  "validation_status": "passed",
+  "checks": [
+    {
+      "check": "unique_armor_ids",
+      "status": "passed",
+      "count": 15
+    },
+    {
+      "check": "five_equipment_slots_only",
+      "status": "passed",
+      "count": 5
+    },
+    {
+      "check": "slot_assignment",
+      "status": "passed"
+    },
+    {
+      "check": "family_and_proficiency_references",
+      "status": "passed"
+    },
+    {
+      "check": "quality_reference",
+      "status": "passed"
+    }
+  ],
+  "notes": [
+    "Armor values are baseline tuning values, not final balance guarantees.",
+    "Coverage is not a direct damage-reduction percentage.",
+    "Shoulder and forearm protection are integrated into chest armor and gloves.",
+    "Set definitions and bonuses are deferred to the equipment-set catalog."
+  ]
+}

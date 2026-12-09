@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emberwild.invalid/schemas/production/facility.schema.v1.0.json",
+  "title": "Emberwild Production Facility",
+  "description": "Gebäude- und Betriebsdefinition. Produktionsrezepte bleiben eigenständige Datensätze und referenzieren die facility_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "facility_id",
+    "name",
+    "version",
+    "status",
+    "facility_type",
+    "worlds",
+    "production_policy"
+  ],
+  "properties": {
+    "facility_id": {
+      "type": "string",
+      "pattern": "^facility\\.[a-z0-9_.-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "concept",
+        "draft",
+        "review",
+        "validated",
+        "active",
+        "deprecated"
+      ]
+    },
+    "facility_type": {
+      "enum": [
+        "gathering",
+        "agriculture",
+        "animal_husbandry",
+        "processing",
+        "crafting",
+        "food_production",
+        "alchemy",
+        "arcane",
+        "storage",
+        "service"
+      ]
+    },
+    "worlds": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "upper_world",
+          "underworld"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tier",
+          "name"
+        ],
+        "properties": {
+          "tier": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "unlocks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "capacity_modifier": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "supported_professions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^profession\\.[a-z0-9_.-]+$"
+      }
+    },
+    "supported_skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^skill\\.[a-z0-9_.-]+$"
+      }
+    },
+    "recipe_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_storage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "accepted_item_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "output_storage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "accepted_item_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "worker_slots": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "production_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "autonomous_production_allowed",
+        "pause_when_target_met",
+        "target_stock_controlled",
+        "max_batches_per_cycle"
+      ],
+      "properties": {
+        "autonomous_production_allowed": {
+          "type": "boolean"
+        },
+        "pause_when_target_met": {
+          "type": "boolean"
+        },
+        "target_stock_controlled": {
+          "type": "boolean"
+        },
+        "max_batches_per_cycle": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "cycle_minutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "target_stock_by_item": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "target_quantity"
+            ],
+            "properties": {
+              "item_id": {
+                "type": "string"
+              },
+              "target_quantity": {
+                "type": "number",
+                "minimum": 0
+              },
+              "max_stock": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "input_reserve_by_item": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "reserve_quantity"
+            ],
+            "properties": {
+              "item_id": {
+                "type": "string"
+              },
+              "reserve_quantity": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "player_priority_override": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

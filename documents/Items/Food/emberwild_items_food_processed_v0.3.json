@@ -1,0 +1,995 @@
+{
+  "catalog": "emberwild",
+  "catalog_version": "0.2",
+  "category_id": "C3",
+  "category": "food",
+  "subcategory": "processed_food",
+  "version": "0.2",
+  "status": "draft",
+  "items": [
+    {
+      "id": "food.processed.dough",
+      "name": "Brotteig",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gekneteter Teig aus Mehl, Wasser und weiteren Zutaten, der als Grundlage für Brot und einfache Backwaren dient.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Weizenmehl oder ein anderes sortenspezifisches Getreidemehl",
+        "Wasser",
+        "Salz"
+      ],
+      "uses": [
+        "Brot",
+        "Fladenbrot",
+        "Backwaren"
+      ],
+      "tradable": true,
+      "notes": [
+        "Die konkrete Mehlsorte wird im jeweiligen Rezept festgelegt. Ein allgemeines, stapelbares Mehl-Item existiert nicht; C1 führt die einzelnen Mehlsorten."
+      ]
+    },
+    {
+      "id": "food.processed.leavened_dough",
+      "name": "Gegärter Brotteig",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gegärter Teig, der durch einen natürlichen Gärprozess gelockert wurde und für lockere Brote verwendet wird.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Brotteig",
+        "Sauerteig"
+      ],
+      "uses": [
+        "Sauerteigbrot",
+        "Bauernbrot"
+      ],
+      "tradable": true,
+      "notes": [
+        "Sauerteig als eigenständige Zutat kann später ergänzt werden."
+      ]
+    },
+    {
+      "id": "food.processed.bread",
+      "name": "Brot",
+      "category": "food",
+      "subcategory": "baked_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gebackenes Grundnahrungsmittel aus Getreidemehl. Es ist leicht zu portionieren und eignet sich für die tägliche Siedlungsversorgung.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Brotteig"
+      ],
+      "uses": [
+        "Nahrungsversorgung",
+        "Mahlzeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.dark_bread",
+      "name": "Dunkles Bauernbrot",
+      "category": "food",
+      "subcategory": "baked_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Kräftiges Brot aus Roggen- oder Gerstenmehl, das sich gut lagern lässt.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Roggenmehl",
+        "Gerstenmehl",
+        "Sauerteig"
+      ],
+      "uses": [
+        "Nahrungsversorgung",
+        "Mahlzeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.flatbread",
+      "name": "Fladenbrot",
+      "category": "food",
+      "subcategory": "baked_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Einfaches, flaches Brot, das ohne aufwendige Backverfahren hergestellt werden kann.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Mehl",
+        "Wasser",
+        "Salz"
+      ],
+      "uses": [
+        "Nahrungsversorgung",
+        "Mahlzeiten",
+        "Proviant"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.hard_bread",
+      "name": "Hartbrot",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Sehr trocken gebackenes Brot mit langer Lagerfähigkeit. Es eignet sich besonders als Reise- und Notproviant.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Brotteig"
+      ],
+      "uses": [
+        "Reiseproviant",
+        "Notversorgung",
+        "Langzeitlagerung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.crackers",
+      "name": "Getreidefladen",
+      "category": "food",
+      "subcategory": "baked_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Einfach",
+      "description": "Dünne, knusprige Fladen aus Getreidemehl, die sich einfach herstellen und lagern lassen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Mehl",
+        "Wasser",
+        "Salz"
+      ],
+      "uses": [
+        "Proviant",
+        "Mahlzeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.dried_meat",
+      "name": "Trockenfleisch",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Durch Trocknung haltbar gemachtes Fleisch, das sich besonders als Reiseproviant eignet.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Kleintierfleisch",
+        "Wildfleisch",
+        "Großtierfleisch",
+        "Speisesalz"
+      ],
+      "uses": [
+        "Reiseproviant",
+        "Notversorgung",
+        "Mahlzeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.smoked_meat",
+      "name": "Räucherfleisch",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Über Rauch haltbar gemachtes Fleisch mit kräftigem Aroma und längerer Lagerfähigkeit.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Wildfleisch",
+        "Großtierfleisch",
+        "Rauchholz"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Reiseproviant",
+        "Handelsware"
+      ],
+      "tradable": true,
+      "notes": [
+        "Rauchholz ist als Produktionsmaterial noch nicht definiert."
+      ]
+    },
+    {
+      "id": "food.processed.salted_meat",
+      "name": "Pökelfleisch",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Durch Salz konserviertes Fleisch, das über längere Zeit gelagert werden kann.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Wildfleisch",
+        "Großtierfleisch",
+        "Speisesalz"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Reiseproviant",
+        "Langzeitlagerung"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.sausage",
+      "name": "Wurst",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Verarbeitetes Fleisch in einer natürlichen Hülle, gewürzt und für den späteren Verzehr vorbereitet.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Fleisch",
+        "Speisefett",
+        "Tierischer Darm"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Konservierung",
+        "Handelsware"
+      ],
+      "tradable": true,
+      "notes": [
+        "Tierischer Darm muss als Nebenprodukt im Tierrohstoffkatalog ergänzt werden."
+      ]
+    },
+    {
+      "id": "food.processed.smoked_sausage",
+      "name": "Räucherwurst",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Gewürzte Wurst, die durch Räucherung haltbar gemacht wird und ein kräftiges Aroma entwickelt.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Wurst",
+        "Rauchholz"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Reiseproviant",
+        "Handelsware"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.bacon",
+      "name": "Speck",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Gesalzenes und gegebenenfalls geräuchertes Schweinefleisch mit hohem Fettanteil.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Schweinefleisch",
+        "Speisesalz",
+        "Rauchholz"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Suppen",
+        "Eintöpfe"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.dried_fish",
+      "name": "Trockenfisch",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Durch Trocknung konservierter Fisch mit langer Lagerfähigkeit.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Süßwasserfisch",
+        "Meeresfisch",
+        "Speisesalz"
+      ],
+      "uses": [
+        "Reiseproviant",
+        "Mahlzeiten",
+        "Suppen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.smoked_fish",
+      "name": "Räucherfisch",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Durch Räucherung haltbar gemachter Fisch mit intensivem Geschmack.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Süßwasserfisch",
+        "Meeresfisch",
+        "Rauchholz"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Reiseproviant",
+        "Handelsware"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.salted_fish",
+      "name": "Salzfisch",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Mit Salz konservierter Fisch, der auch ohne Kühlung über längere Zeit gelagert werden kann.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Süßwasserfisch",
+        "Meeresfisch",
+        "Speisesalz"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Reiseproviant"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.dried_fruit",
+      "name": "Dörrobst",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Getrocknete Früchte, deren Haltbarkeit gegenüber frischem Obst deutlich erhöht wurde.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Äpfel",
+        "Birnen",
+        "Rote Beeren",
+        "Blaubeeren"
+      ],
+      "uses": [
+        "Reiseproviant",
+        "Süßspeisen",
+        "Mahlzeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.jam",
+      "name": "Marmelade",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eingekochte Fruchtmasse, die durch Zucker haltbar gemacht wird.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Rote Beeren",
+        "Blaubeeren",
+        "Zucker"
+      ],
+      "uses": [
+        "Brotbelag",
+        "Backwaren",
+        "Süßspeisen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.pickled_vegetables",
+      "name": "Eingelegtes Gemüse",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Durch Einlegen und Säuerung haltbar gemachtes Gemüse.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Kohl",
+        "Möhre",
+        "Rote Bete",
+        "Speisesalz",
+        "Essig"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Beilagen",
+        "Langzeitlagerung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Essig als eigenständiges Lebensmittel muss noch ergänzt werden."
+      ]
+    },
+    {
+      "id": "food.processed.cheese",
+      "name": "Gereifter Käse",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Hochwertig",
+      "description": "Gereiftes Milchprodukt mit kräftigerem Aroma und längerer Haltbarkeit als Frischkäse.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Frische Milch",
+        "Lab",
+        "Speisesalz"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Brotbelag",
+        "Handelsware"
+      ],
+      "tradable": true,
+      "notes": [
+        "Lab als tierischer Rohstoff oder Herstellungszutat muss noch definiert werden."
+      ]
+    },
+    {
+      "id": "food.processed.hard_cheese",
+      "name": "Hartkäse",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R3",
+      "quality": "Hochwertig",
+      "description": "Lange gereifter und fester Käse mit hoher Lagerfähigkeit und intensivem Geschmack.",
+      "base_value": null,
+      "stack_size": 25,
+      "weight": null,
+      "sources": [
+        "Frische Milch",
+        "Lab",
+        "Speisesalz"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Handelsware",
+        "Proviant"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.yogurt",
+      "name": "Joghurt",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Durch Fermentation gesäuertes Milchprodukt mit cremiger Konsistenz.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Frische Milch",
+        "Milchkulturen"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Süßspeisen",
+        "Saucen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Milchkulturen sind als Produktionsmittel zu definieren."
+      ]
+    },
+    {
+      "id": "food.processed.cream",
+      "name": "Rahm",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Fettreicher Bestandteil der Milch, der für Butter, Sahnespeisen und verschiedene Gerichte verwendet wird.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Frische Milch"
+      ],
+      "uses": [
+        "Butter",
+        "Süßspeisen",
+        "Saucen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.vinegar",
+      "name": "Essig",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Säuerliches Gärprodukt, das zum Würzen und Konservieren von Lebensmitteln verwendet wird.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Fruchtsaft",
+        "Getreideansatz"
+      ],
+      "uses": [
+        "Einlegen",
+        "Konservierung",
+        "Saucen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.yeast",
+      "name": "Backhefe",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Gärkultur für die Herstellung gelockerter Teige und verschiedener fermentierter Lebensmittel.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Hefekultur",
+        "Brauerei"
+      ],
+      "uses": [
+        "Brot",
+        "Backwaren",
+        "Gärprozesse"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.sourdough",
+      "name": "Sauerteig",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Natürliche Gärkultur aus Mehl und Wasser, die zum Lockern und Aromatisieren von Brot verwendet wird.",
+      "base_value": null,
+      "stack_size": 20,
+      "weight": null,
+      "sources": [
+        "Mehl",
+        "Wasser",
+        "Gärung"
+      ],
+      "uses": [
+        "Brot",
+        "Brotteig"
+      ],
+      "tradable": true,
+      "notes": [
+        "Kann als dauerhaft gepflegte Kultur statt als gewöhnliches Verbrauchsitem umgesetzt werden."
+      ]
+    },
+    {
+      "id": "food.processed.nut_flour",
+      "name": "Nussmehl",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Gemahlene essbare Nüsse als Zutat für Backwaren und nahrhafte Speisen.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Essbare Nüsse"
+      ],
+      "uses": [
+        "Backwaren",
+        "Süßspeisen",
+        "Mahlzeiten"
+      ],
+      "tradable": true,
+      "notes": [
+        "Essbare Nüsse müssen als Rohkost in einer späteren Revision ergänzt werden."
+      ]
+    },
+    {
+      "id": "food.processed.roasted_nuts",
+      "name": "Geröstete Nüsse",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Geröstete essbare Nüsse mit intensiviertem Aroma und verbesserter Haltbarkeit.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Essbare Nüsse"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Reiseproviant",
+        "Süßspeisen"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.roasted_seeds",
+      "name": "Geröstete Samen",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Geröstete essbare Pflanzensamen, die als Snack oder Zutat verwendet werden.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Essbare Pflanzensamen"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Backwaren",
+        "Reiseproviant"
+      ],
+      "tradable": true,
+      "notes": [
+        "Konkrete Samenarten müssen später in A4 oder C1 definiert werden."
+      ]
+    },
+    {
+      "id": "food.processed.mushroom_dried",
+      "name": "Getrocknete Pilze",
+      "category": "food",
+      "subcategory": "preserved_food",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Getrocknete essbare Pilze mit langer Lagerfähigkeit und konzentriertem Aroma.",
+      "base_value": null,
+      "stack_size": 100,
+      "weight": null,
+      "sources": [
+        "Speisepilz",
+        "Tiefenspeisepilz"
+      ],
+      "uses": [
+        "Suppen",
+        "Eintöpfe",
+        "Mahlzeiten"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.deep_mushroom_paste",
+      "name": "Tiefenpilzpaste",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "underworld"
+      ],
+      "rarity": "R2",
+      "quality": "Standard",
+      "description": "Würzige Paste aus essbaren Pilzen der Unterwelt, die als Brotaufstrich oder Kochzutat dient.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Tiefenspeisepilz",
+        "Speisesalz",
+        "Pflanzenöl"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Saucen",
+        "Brotbelag"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.processed.honeycomb",
+      "name": "Honigwabe",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Essbare Bienenwabe mit Honig und Wachs, die frisch verzehrt oder weiterverarbeitet werden kann.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Bienenhaltung"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Honiggewinnung"
+      ],
+      "tradable": true,
+      "notes": [
+        "Bienenwachs aus A6 fällt bei der Verarbeitung als Nebenprodukt an."
+      ]
+    },
+    {
+      "id": "food.processed.sweet_syrup",
+      "name": "Fruchtsirup",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Eingekochter Fruchtsaft mit konzentrierter Süße, der als Getränkezutat und Süßungsmittel dient.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Früchte",
+        "Zucker"
+      ],
+      "uses": [
+        "Getränke",
+        "Süßspeisen",
+        "Backwaren"
+      ],
+      "tradable": true,
+      "notes": []
+    },
+    {
+      "id": "food.ingredient.butter",
+      "name": "Butter",
+      "category": "food",
+      "subcategory": "processed_ingredient",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Streichfähiges Milchfett, das durch Schlagen oder Trennen von Rahm gewonnen wird. Es dient als Zutat beim Kochen und Backen.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Rahm"
+      ],
+      "uses": [
+        "Backwaren",
+        "Mahlzeiten",
+        "Süßspeisen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Verarbeitetes Milchprodukt; die Herstellung erfolgt aus Rahm."
+      ]
+    },
+    {
+      "id": "food.ingredient.cheese",
+      "name": "Frischkäse",
+      "category": "food",
+      "subcategory": "processed_food",
+      "world": [
+        "upper_world"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Mildes, frisches Milchprodukt, das durch Gerinnung und anschließende Verarbeitung von Milch hergestellt wird. Es besitzt eine weiche, streichfähige Konsistenz.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Frische Milch"
+      ],
+      "uses": [
+        "Mahlzeiten",
+        "Brotbelag",
+        "Saucen"
+      ],
+      "tradable": true,
+      "notes": [
+        "Verarbeitetes Milchprodukt. Das konkrete Gerinnungsverfahren und ein gegebenenfalls benötigtes Gerinnungsmittel werden in der Produktionsdokumentation festgelegt."
+      ]
+    },
+    {
+      "id": "food.processed.lard",
+      "name": "Schmalz",
+      "category": "food",
+      "subcategory": "processed_fat",
+      "world": [
+        "upper_world",
+        "underworld"
+      ],
+      "rarity": "R1",
+      "quality": "Standard",
+      "description": "Durch Ausschmelzen, Abseihen und gegebenenfalls Klären aus tierischem Rohfett gewonnenes Speisefett. Schmalz ist ein aufbereitetes Lebensmittel und vom grob gereinigten Tierfett aus A6 zu unterscheiden.",
+      "base_value": null,
+      "stack_size": 50,
+      "weight": null,
+      "sources": [
+        "Tierfett"
+      ],
+      "uses": [
+        "Braten",
+        "Backen",
+        "Kochen",
+        "Lebensmittelherstellung",
+        "Konservierung"
+      ],
+      "tradable": true,
+      "notes": "Verarbeitetes Speisefett. Die konkrete Tierart und mögliche Qualitätsunterschiede werden über spätere Rezepte beziehungsweise Produktionsvarianten festgelegt."
+    }
+  ]
+}

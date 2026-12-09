@@ -1,0 +1,25 @@
+{
+  "system_id": "effect_execution_rules.v1",
+  "trigger_contract": {
+    "event_source": "combat_or_gameplay_event",
+    "validation": "trigger_conditions_and_target_eligibility_must_be_checked_before_execution",
+    "chance": "source_defined; deterministic resolution uses the game's configured event-resolution method",
+    "duration": "source_defined",
+    "magnitude": "source_defined",
+    "cooldown": "optional_source_defined",
+    "no_random_side_effects": true
+  },
+  "status_rules": {
+    "statuses_are_central_definitions": true,
+    "application_source_supplies_magnitude_and_duration": true,
+    "refresh_policy": "status_definition_or_source_defined",
+    "stacking_policy": "status_definition_or_source_defined",
+    "buffs_and_debuffs_are_not_item_definitions": true
+  },
+  "resource_rules": {
+    "pure_spell_costs": "mana",
+    "physical_action_costs": "stamina",
+    "combined_action_costs": "may_use_both",
+    "magical_overexertion": "additional_mana_loss_only"
+  }
+}

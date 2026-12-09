@@ -1,0 +1,915 @@
+{
+  "catalog_id": "catalog.crafting_recipes",
+  "version": "1.0.0",
+  "count": 14,
+  "recipes": [
+    {
+      "id": "recipe.crafting/iron_arming_sword.5931577d",
+      "recipe_key": "iron_arming_sword",
+      "display_name": "Einhandschwert schmieden",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.blacksmith",
+      "service_type_ref": "npc_service.crafting.blacksmith",
+      "production_station_ref": "production_station.forge",
+      "description": "Eisernes Einhandschwert mit Eichenholzgriff und Lederwicklung.",
+      "output": {
+        "item_ref": "weapon.one_handed.sword.arming_sword.0b44744c",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.ore/iron/ore.0dfe9d50",
+          "quantity": 3,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/charcoal.74e7aa4c",
+          "quantity": 2,
+          "input_role": "fuel"
+        },
+        {
+          "material_ref": "material.wood/hard/oak_log.9db0be7a",
+          "quantity": 1,
+          "input_role": "handle"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 1,
+          "input_role": "grip"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 42,
+        "base_quality_score": 38,
+        "maximum_quality_tier": "Meisterhaft",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "blacksmith"
+      ]
+    },
+    {
+      "id": "recipe.crafting/iron_greatsword.34749b79",
+      "recipe_key": "iron_greatsword",
+      "display_name": "Großschwert schmieden",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.blacksmith",
+      "service_type_ref": "npc_service.crafting.blacksmith",
+      "production_station_ref": "production_station.forge",
+      "description": "Schweres zweihändiges Schwert mit langem Eschengriff.",
+      "output": {
+        "item_ref": "weapon.two_handed.sword.greatsword.9fdfa249",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.ore/iron/ore.0dfe9d50",
+          "quantity": 7,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/charcoal.74e7aa4c",
+          "quantity": 4,
+          "input_role": "fuel"
+        },
+        {
+          "material_ref": "material.wood/hard/ash_log.93c6c7d8",
+          "quantity": 1,
+          "input_role": "handle"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 2,
+          "input_role": "grip"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 68,
+        "base_quality_score": 30,
+        "maximum_quality_tier": "Hervorragend+",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "blacksmith"
+      ]
+    },
+    {
+      "id": "recipe.crafting/ash_longbow.6f04f881",
+      "recipe_key": "ash_longbow",
+      "display_name": "Langbogen fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.bowyer",
+      "service_type_ref": "npc_service.crafting.bowyer",
+      "production_station_ref": "production_station.woodworking_bench",
+      "description": "Leistungsfähiger Langbogen aus elastischem Eschenholz.",
+      "output": {
+        "item_ref": "weapon.ranged.bow.longbow.437a6260",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.wood/hard/ash_log.93c6c7d8",
+          "quantity": 3,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 1,
+          "input_role": "binding"
+        },
+        {
+          "material_ref": "material.fiber/silk/spool.e87dd1ff",
+          "quantity": 1,
+          "input_role": "bowstring"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 58,
+        "base_quality_score": 35,
+        "maximum_quality_tier": "Meisterhaft",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "bowyer"
+      ]
+    },
+    {
+      "id": "recipe.crafting/iron_warhammer.50acd706",
+      "recipe_key": "iron_warhammer",
+      "display_name": "Kriegshammer schmieden",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.blacksmith",
+      "service_type_ref": "npc_service.crafting.blacksmith",
+      "production_station_ref": "production_station.forge",
+      "description": "Einhändiger Kriegshammer mit verstärktem Metallkopf.",
+      "output": {
+        "item_ref": "weapon.one_handed.hammer.warhammer.3ff223fc",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.ore/iron/ore.0dfe9d50",
+          "quantity": 5,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/charcoal.74e7aa4c",
+          "quantity": 3,
+          "input_role": "fuel"
+        },
+        {
+          "material_ref": "material.wood/hard/oak_log.9db0be7a",
+          "quantity": 1,
+          "input_role": "handle"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 1,
+          "input_role": "grip"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 62,
+        "base_quality_score": 32,
+        "maximum_quality_tier": "Hervorragend+",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "blacksmith"
+      ]
+    },
+    {
+      "id": "recipe.crafting/reinforced_round_shield.18257507",
+      "recipe_key": "reinforced_round_shield",
+      "display_name": "Verstärkten Rundschild fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.shieldwright",
+      "service_type_ref": "npc_service.crafting.shieldwright",
+      "production_station_ref": "production_station.shield_workbench",
+      "description": "Verstärkter Rundschild mit Holzträger und Metallbeschlägen.",
+      "output": {
+        "item_ref": "shield.off_hand.round_shield.reinforced_round_shield.f99f1c18",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.wood/hard/oak_log.9db0be7a",
+          "quantity": 3,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.ore/iron/ore.0dfe9d50",
+          "quantity": 2,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 2,
+          "input_role": "covering"
+        },
+        {
+          "material_ref": "material.component/charcoal.74e7aa4c",
+          "quantity": 1,
+          "input_role": "fuel"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 54,
+        "base_quality_score": 36,
+        "maximum_quality_tier": "Meisterhaft",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "shieldwright"
+      ]
+    },
+    {
+      "id": "recipe.crafting/iron_great_helm.6b2a3893",
+      "recipe_key": "iron_great_helm",
+      "display_name": "Eisernen Großhelm schmieden",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.armorsmith",
+      "service_type_ref": "npc_service.crafting.armorsmith",
+      "production_station_ref": "production_station.forge",
+      "description": "Geschlossener Großhelm mit gepolstertem Innenfutter.",
+      "output": {
+        "item_ref": "armor.helm.heavy.great_helm.iron_great_helm.166b1aef",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.ore/iron/ore.0dfe9d50",
+          "quantity": 5,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/charcoal.74e7aa4c",
+          "quantity": 3,
+          "input_role": "fuel"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 1,
+          "input_role": "lining"
+        },
+        {
+          "material_ref": "material.component/linen_cloth.15a5fe23",
+          "quantity": 1,
+          "input_role": "padding"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 64,
+        "base_quality_score": 32,
+        "maximum_quality_tier": "Hervorragend+",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "armorsmith"
+      ]
+    },
+    {
+      "id": "recipe.crafting/lamellar_cuirass.76e33502",
+      "recipe_key": "lamellar_cuirass",
+      "display_name": "Lamellenbrustpanzer fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.armorsmith",
+      "service_type_ref": "npc_service.crafting.armorsmith",
+      "production_station_ref": "production_station.armor_workbench",
+      "description": "Beweglicher Brustschutz aus Metalllamellen auf Lederbasis.",
+      "output": {
+        "item_ref": "armor.chest.medium.cuirass.lamellar_cuirass.80cbb8db",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.ore/iron/ore.0dfe9d50",
+          "quantity": 4,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 4,
+          "input_role": "base"
+        },
+        {
+          "material_ref": "material.component/linen_cloth.15a5fe23",
+          "quantity": 2,
+          "input_role": "lining"
+        },
+        {
+          "material_ref": "material.component/charcoal.74e7aa4c",
+          "quantity": 2,
+          "input_role": "fuel"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 62,
+        "base_quality_score": 34,
+        "maximum_quality_tier": "Meisterhaft",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "armorsmith"
+      ]
+    },
+    {
+      "id": "recipe.crafting/reinforced_leather_jerkin.e045a3b1",
+      "recipe_key": "reinforced_leather_jerkin",
+      "display_name": "Verstärkte Lederweste fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.leatherworker",
+      "service_type_ref": "npc_service.crafting.leatherworker",
+      "production_station_ref": "production_station.leather_workbench",
+      "description": "Leichte Lederweste mit verstärkten Bereichen.",
+      "output": {
+        "item_ref": "armor.chest.light.jerkin.reinforced_leather_jerkin.b36db34a",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.hide/predator/thick_hide.2ac317b5",
+          "quantity": 3,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 2,
+          "input_role": "reinforcement"
+        },
+        {
+          "material_ref": "material.component/linen_cloth.15a5fe23",
+          "quantity": 2,
+          "input_role": "lining"
+        },
+        {
+          "material_ref": "material.fiber/flax/bundle.899d5afd",
+          "quantity": 1,
+          "input_role": "thread"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 48,
+        "base_quality_score": 40,
+        "maximum_quality_tier": "Meisterhaft",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "leatherworker"
+      ]
+    },
+    {
+      "id": "recipe.crafting/iron_band_ring.ed62b02e",
+      "recipe_key": "iron_band_ring",
+      "display_name": "Eisernen Bandring schmieden",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.jeweler",
+      "service_type_ref": "npc_service.crafting.jeweler",
+      "production_station_ref": "production_station.jewelry_bench",
+      "description": "Schlichter, stabiler Eisenring.",
+      "output": {
+        "item_ref": "jewelry.ring.band.iron_band_ring.1b736ce8",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.ore/iron/ore.0dfe9d50",
+          "quantity": 1,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/charcoal.74e7aa4c",
+          "quantity": 1,
+          "input_role": "fuel"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 28,
+        "base_quality_score": 45,
+        "maximum_quality_tier": "Meisterhaft+",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "jeweler"
+      ]
+    },
+    {
+      "id": "recipe.crafting/mana_gem_ring.50f252d6",
+      "recipe_key": "mana_gem_ring",
+      "display_name": "Edelsteinring des Manas fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.jeweler",
+      "service_type_ref": "npc_service.crafting.jeweler",
+      "production_station_ref": "production_station.jewelry_bench",
+      "description": "Silberring mit magisch gebundenem Fokusstein; Socketable wird als eigene Instanz eingesetzt.",
+      "output": {
+        "item_ref": "jewelry.ring.gemstone.mana_gem_ring.1f94c770",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.ore/silver/ore.559c40ba",
+          "quantity": 2,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.reagent/soul_residue.bfd5eb38",
+          "quantity": 1,
+          "input_role": "magical_catalyst"
+        },
+        {
+          "material_ref": "material.reagent/void_resin.00924f0a",
+          "quantity": 1,
+          "input_role": "binding_agent"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 72,
+        "base_quality_score": 28,
+        "maximum_quality_tier": "Meisterhaft",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "jeweler"
+      ]
+    },
+    {
+      "id": "recipe.crafting/arcane_staff.41e35172",
+      "recipe_key": "arcane_staff",
+      "display_name": "Arkanen Stab fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.arcanist",
+      "service_type_ref": "npc_service.crafting.arcanist",
+      "production_station_ref": "production_station.arcane_workbench",
+      "description": "Magischer Stab aus resonantem Kernholz mit Silberleiter.",
+      "output": {
+        "item_ref": "weapon.two_handed.staff.arcane_staff.a3fed776",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.wood/ancient/heartwood.5e43166b",
+          "quantity": 2,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.ore/silver/ore.559c40ba",
+          "quantity": 1,
+          "input_role": "conductor"
+        },
+        {
+          "material_ref": "material.reagent/void_resin.00924f0a",
+          "quantity": 1,
+          "input_role": "binding_agent"
+        },
+        {
+          "material_ref": "material.fiber/silk/spool.e87dd1ff",
+          "quantity": 2,
+          "input_role": "wrapping"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 76,
+        "base_quality_score": 25,
+        "maximum_quality_tier": "Hervorragend+",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "arcanist"
+      ]
+    },
+    {
+      "id": "recipe.crafting/spellweaver_talisman.09d39a1d",
+      "recipe_key": "spellweaver_talisman",
+      "display_name": "Talisman des Zauberwebers fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.jeweler",
+      "service_type_ref": "npc_service.crafting.jeweler",
+      "production_station_ref": "production_station.jewelry_bench",
+      "description": "Talisman aus Geflechtfaden und seelischem Katalysator.",
+      "output": {
+        "item_ref": "jewelry.necklace.focus.spellweaver_talisman.4ade0068",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.ore/silver/ore.559c40ba",
+          "quantity": 2,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.fiber/moonweave/thread.09d679a3",
+          "quantity": 2,
+          "input_role": "weave_component"
+        },
+        {
+          "material_ref": "material.reagent/soul_residue.bfd5eb38",
+          "quantity": 1,
+          "input_role": "magical_catalyst"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 78,
+        "base_quality_score": 24,
+        "maximum_quality_tier": "Hervorragend+",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "jeweler"
+      ]
+    },
+    {
+      "id": "recipe.crafting/silent_travel_boots.6e986c4a",
+      "recipe_key": "silent_travel_boots",
+      "display_name": "Leise Reisestiefel fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.leatherworker",
+      "service_type_ref": "npc_service.crafting.leatherworker",
+      "production_station_ref": "production_station.leather_workbench",
+      "description": "Leichte Stiefel mit weicher Sohle und flexibler Lederkonstruktion.",
+      "output": {
+        "item_ref": "armor.shoes.light.boots.silent_travel_boots.093538d0",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.hide/beast/raw_hide.570d4d61",
+          "quantity": 2,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.component/leather.5c200130",
+          "quantity": 2,
+          "input_role": "reinforcement"
+        },
+        {
+          "material_ref": "material.fiber/flax/bundle.899d5afd",
+          "quantity": 2,
+          "input_role": "thread"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 34,
+        "base_quality_score": 42,
+        "maximum_quality_tier": "Meisterhaft",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "leatherworker"
+      ]
+    },
+    {
+      "id": "recipe.crafting/runic_ward_shield.d3b25142",
+      "recipe_key": "runic_ward_shield",
+      "display_name": "Runenwehrschild fertigen",
+      "recipe_type": "equipment_crafting",
+      "profession_ref": "npc_profession.shieldwright",
+      "service_type_ref": "npc_service.crafting.shieldwright",
+      "production_station_ref": "production_station.shield_workbench",
+      "description": "Schildkörper mit vorbereiteter Resonanz für spätere Runenarbeiten.",
+      "output": {
+        "item_ref": "shield.off_hand.ward_shield.runic_ward_shield.6b58a3b2",
+        "quantity": 1,
+        "instance_creation": "unique_item_instance"
+      },
+      "ingredients": [
+        {
+          "material_ref": "material.wood/hard/oak_log.9db0be7a",
+          "quantity": 2,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.ore/iron/ore.0dfe9d50",
+          "quantity": 4,
+          "input_role": "primary"
+        },
+        {
+          "material_ref": "material.reagent/void_resin.00924f0a",
+          "quantity": 1,
+          "input_role": "magical_binding"
+        },
+        {
+          "material_ref": "material.reagent/soul_residue.bfd5eb38",
+          "quantity": 1,
+          "input_role": "magical_catalyst"
+        }
+      ],
+      "byproducts": [],
+      "requirements": {
+        "minimum_profession_rank": "trained",
+        "required_specialization_refs": [],
+        "required_knowledge_refs": [],
+        "required_quest_refs": [],
+        "required_tools": []
+      },
+      "crafting_parameters": {
+        "difficulty": 86,
+        "base_quality_score": 22,
+        "maximum_quality_tier": "Hervorragend+",
+        "deterministic": true,
+        "crafting_failure_possible": false,
+        "materials_consumed_on_success": true,
+        "materials_consumed_on_failure": false,
+        "quality_contribution": "recipe_material_and_npc_inputs"
+      },
+      "quality_profile_ref": "quality_profile.deterministic_equipment.v1",
+      "item_modification_rules": {
+        "material_must_be_recipe_compatible": true,
+        "quality_does_not_change_item_definition_id": true,
+        "crafted_instance_stores_recipe_and_input_provenance": true,
+        "extra_properties_only_if_recipe_quality_material_or_npc_allows": true
+      },
+      "tags": [
+        "equipment",
+        "crafting",
+        "shieldwright"
+      ]
+    }
+  ]
+}

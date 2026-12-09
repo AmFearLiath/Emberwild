@@ -1,0 +1,44 @@
+{
+  "system_id": "equipment_service_integration.v1",
+  "existing_npc_system_is_authoritative": true,
+  "service_contracts": [
+    {
+      "service_type_ref": "npc_service.crafting.*",
+      "purpose": "Create item instances from validated recipes."
+    },
+    {
+      "service_type_ref": "npc_service.repair.*",
+      "purpose": "Repair durability where enabled by item definition."
+    },
+    {
+      "service_type_ref": "npc_service.upgrade.*",
+      "purpose": "Apply classical or targeted modular upgrades."
+    },
+    {
+      "service_type_ref": "npc_service.enchantment_application",
+      "purpose": "Apply compatible enchantments."
+    },
+    {
+      "service_type_ref": "npc_service.enchantment_removal",
+      "purpose": "Remove compatible enchantments."
+    },
+    {
+      "service_type_ref": "npc_service.enchantment_modification",
+      "purpose": "Replace or modify enchantments."
+    },
+    {
+      "service_type_ref": "npc_service.socket_insertion",
+      "purpose": "Insert compatible socketables."
+    },
+    {
+      "service_type_ref": "npc_service.socket_removal",
+      "purpose": "Remove or exchange socketables."
+    }
+  ],
+  "rules": [
+    "Existing NPC profession, experience, specialization, skills and abilities determine eligibility and service quality.",
+    "This package references the existing NPC system and does not rebuild it.",
+    "Players commission NPCs; specialist services are not player self-service.",
+    "Availability and costs are defined by existing NPC service and recipe systems."
+  ]
+}

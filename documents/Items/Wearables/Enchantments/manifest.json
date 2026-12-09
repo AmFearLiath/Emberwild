@@ -1,0 +1,39 @@
+{
+  "catalog": "Emberwild Enchantments and Properties",
+  "catalog_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "created": "2026-11-12",
+  "language": "de-DE",
+  "status": "initial_baseline_catalog",
+  "counts": {
+    "properties": 42,
+    "enchantments": 18
+  },
+  "files": [
+    "properties.json",
+    "enchantments.json",
+    "effect_execution_rules.json",
+    "enchantment_compatibility.json",
+    "property_categories.json",
+    "equipment_quality.json",
+    "validation_report.json",
+    "README.md"
+  ],
+  "id_policy": {
+    "property_format": "property.{canonical_path}.{stable_suffix}",
+    "enchantment_format": "enchantment.{canonical_path}.{stable_suffix}",
+    "suffix": "first_8_hex_characters_of_sha1_of_canonical_path",
+    "immutable_after_registration": true,
+    "definition_versioning": "each_change_creates_new_definition_version",
+    "instance_id_separate_from_definition_id": true
+  },
+  "shared_references": {
+    "materials": "material.*",
+    "socketables": "socketable.*",
+    "items": "weapon.*;shield.*;armor.*;jewelry.*",
+    "attributes": "attribute.*",
+    "resources": "resource.*",
+    "npc_services": "npc_service.*",
+    "quality": "equipment_quality.7_tiers"
+  }
+}

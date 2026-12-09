@@ -1,0 +1,380 @@
+{
+    "$schema": "https://emberwild.local/schemas/quest_schema_v2.json",
+    "id": "ew_act1_silent_bell",
+    "version": "2.2.0",
+    "questline": "main_chronicle",
+    "kind": "main",
+    "act": 1,
+    "chapter": 2,
+    "order": 2,
+    "civilization": "oberwelt",
+    "minLevel": 4,
+    "recommendedLevel": 5,
+    "giver": "bram",
+    "turnIn": "aldric",
+    "area": "greyfields",
+    "autoStart": false,
+    "replayAllowed": false,
+    "abandonable": true,
+    "unlockTrigger": {
+        "type": "npc_talk",
+        "target": "bram",
+        "description": "Gespräch mit Bram nach Öffnen des Kapellentors",
+        "conditions": {
+            "all": [
+                {
+                    "type": "quest_completed",
+                    "questId": "ashAtTheGate"
+                },
+                {
+                    "type": "item",
+                    "itemId": "key_belfry_rusty",
+                    "operator": "has"
+                },
+                {
+                    "type": "level",
+                    "operator": ">=",
+                    "value": 4
+                },
+                {
+                    "type": "resonance",
+                    "operator": ">=",
+                    "value": 1
+                }
+            ]
+        }
+    },
+    "requires": [
+        "ashAtTheGate"
+    ],
+    "title": "Die Stumme Glocke",
+    "title_de": "Die Stumme Glocke",
+    "title_en": "The Silent Bell",
+    "summary": "Untersuche das verfluchte Glockengeläut der Büßer-Kapelle.",
+    "summary_de": "Untersuche das verfluchte Glockengeläut der Büßer-Kapelle.",
+    "summary_en": "Investigate the cursed toll of the Penitent Chapel's belfry.",
+    "description": "{npc:bram:name} berichtet von seltsamen Vibrationen im Turm. Die Glocke schlägt, ohne dass ein Mensch den Strick berührt.",
+    "description_de": "{npc:bram:name} berichtet von seltsamen Vibrationen im Turm. Die Glocke schlägt, ohne dass ein Mensch den Strick berührt.",
+    "description_en": "{npc:bram:name} reports strange resonance from the belfry tower. The bell tolls without human hands.",
+    "completeText": "Ah, du hast den Klöppel gereinigt! {npc:aldric:name} kann nun die Esse mit geheiligter Glut anfeuern.",
+    "completeText_de": "Ah, du hast den Klöppel gereinigt! {npc:aldric:name} kann nun die Esse mit geheiligter Glut anfeuern.",
+    "completeText_en": "You purified the clapper! {npc:aldric:name} can now ignite the forge with sacred embers.",
+    "dialogue": {
+        "start": "dialog_silent_bell_start",
+        "progress": "dialog_silent_bell_progress",
+        "decision": "dialog_silent_bell_choice",
+        "complete": "dialog_silent_bell_complete",
+        "failure": "dialog_silent_bell_failure"
+    },
+    "objectiveGroups": [
+        {
+            "id": "investigation",
+            "logic": "ALL",
+            "objectives": [
+                "obj_talk_bram",
+                "obj_investigate_bell"
+            ]
+        },
+        {
+            "id": "confrontation",
+            "logic": "ANY",
+            "dependsOn": [
+                "investigation"
+            ],
+            "objectives": [
+                "obj_kill_gargoyles",
+                "obj_disable_ward"
+            ]
+        },
+        {
+            "id": "recovery",
+            "logic": "ALL",
+            "dependsOn": [
+                "confrontation"
+            ],
+            "objectives": [
+                "obj_collect_relic"
+            ]
+        }
+    ],
+    "objectives": [
+        {
+            "id": "obj_talk_bram",
+            "type": "talk",
+            "target": "bram",
+            "count": 1,
+            "area": "greyfields",
+            "optional": false,
+            "text": "Sprich mit {npc:bram:name}",
+            "text_de": "Sprich mit {npc:bram:name}",
+            "text_en": "Speak with {npc:bram:name}"
+        },
+        {
+            "id": "obj_investigate_bell",
+            "type": "investigate",
+            "target": "cursed_bell",
+            "count": 1,
+            "area": "chapel",
+            "optional": false,
+            "dependsOn": [
+                "obj_talk_bram"
+            ],
+            "text": "Untersuche die verfluchte Glocke",
+            "text_de": "Untersuche die verfluchte Glocke",
+            "text_en": "Investigate the cursed bell"
+        },
+        {
+            "id": "obj_kill_gargoyles",
+            "type": "kill",
+            "target": "gargoyleCursed",
+            "count": 4,
+            "area": "chapel",
+            "optional": false,
+            "groupId": "confrontation",
+            "text": "Besiege 4 verfluchte Wasserspeier",
+            "text_de": "Besiege 4 verfluchte Wasserspeier",
+            "text_en": "Defeat 4 cursed gargoyles"
+        },
+        {
+            "id": "obj_disable_ward",
+            "type": "interact",
+            "target": "belfry_ward_mechanism",
+            "count": 1,
+            "area": "chapel",
+            "optional": false,
+            "groupId": "confrontation",
+            "conditions": {
+                "all": [
+                    {
+                        "type": "knowledge",
+                        "knowledgeId": "bell_ward_structure",
+                        "operator": "known"
+                    }
+                ]
+            },
+            "text": "Deaktiviere den Schutzmechanismus",
+            "text_de": "Deaktiviere den Schutzmechanismus",
+            "text_en": "Disable the protective mechanism"
+        },
+        {
+            "id": "obj_collect_relic",
+            "type": "collect",
+            "target": "item_bell_clapper_pure",
+            "count": 1,
+            "area": "chapel",
+            "optional": false,
+            "text": "Berge den gereinigten Glockenklöppel",
+            "text_de": "Berge den gereinigten Glockenklöppel",
+            "text_en": "Retrieve the purified bell clapper"
+        },
+        {
+            "id": "obj_interact_altar",
+            "type": "interact",
+            "target": "shrine_of_embers",
+            "count": 1,
+            "area": "chapel",
+            "optional": true,
+            "text": "Entzünde die ewige Flamme am Seitenaltar",
+            "text_de": "Entzünde die ewige Flamme am Seitenaltar",
+            "text_en": "Light the eternal flame at the side altar",
+            "rewards": {
+                "xp": 250,
+                "items": [
+                    {
+                        "id": "sacred_ember",
+                        "count": 2
+                    }
+                ]
+            }
+        }
+    ],
+    "decisions": [
+        {
+            "id": "bell_relic_choice",
+            "type": "player_choice",
+            "trigger": "after_objectives_completed",
+            "conditions": {
+                "all": [
+                    {
+                        "type": "objective_group",
+                        "groupId": "recovery",
+                        "operator": "completed"
+                    }
+                ]
+            },
+            "title": "Das Schicksal der Reliquie",
+            "title_de": "Das Schicksal der Reliquie",
+            "title_en": "The Fate of the Relic",
+            "description_de": "Der gereinigte Glockenklöppel besitzt eine ungewöhnliche Resonanz. Wem sollst du ihn anvertrauen?",
+            "description_en": "The purified bell clapper possesses an unusual resonance. Who should receive it?",
+            "options": [
+                {
+                    "id": "give_to_aldric",
+                    "text_de": "Übergib die Reliquie Aldric.",
+                    "text_en": "Give the relic to Aldric.",
+                    "effects": [
+                        {
+                            "type": "world_state",
+                            "key": "bell_relic_owner",
+                            "value": "aldric"
+                        },
+                        {
+                            "type": "npc_relationship",
+                            "npc": "aldric",
+                            "value": 15,
+                            "operation": "add"
+                        },
+                        {
+                            "type": "reputation",
+                            "faction": "crown",
+                            "value": 20,
+                            "operation": "add"
+                        }
+                    ],
+                    "unlocks": [
+                        "quest_aldric_sacred_forge"
+                    ]
+                },
+                {
+                    "id": "keep_relic",
+                    "text_de": "Behalte die Reliquie und untersuche ihre Resonanz.",
+                    "text_en": "Keep the relic and investigate its resonance.",
+                    "effects": [
+                        {
+                            "type": "world_state",
+                            "key": "bell_relic_owner",
+                            "value": "player"
+                        },
+                        {
+                            "type": "knowledge",
+                            "knowledgeId": "shadow_bell_origin",
+                            "operation": "unlock"
+                        },
+                        {
+                            "type": "npc_relationship",
+                            "npc": "aldric",
+                            "value": -10,
+                            "operation": "add"
+                        }
+                    ],
+                    "unlocks": [
+                        "quest_shadow_bell_truth"
+                    ]
+                }
+            ]
+        }
+    ],
+    "rewards": {
+        "xp": 1450,
+        "gold": 250,
+        "items": [
+            {
+                "id": "amulet_iron_resolve",
+                "count": 1,
+                "rarity": "rare",
+                "slot": "amulet"
+            },
+            {
+                "id": "potion_health_greater",
+                "count": 3
+            }
+        ],
+        "materials": {
+            "scrap": 25,
+            "dust": 15,
+            "embers": 8
+        },
+        "vaelithResonance": 1,
+        "buff": "buff_vaelith_resonance_tier1",
+        "lore": [
+            "chronicle_shadow_bell"
+        ],
+        "unlockedBlueprints": [
+            "workshop_forge_sanctuary",
+            "bench_chapel_carved"
+        ],
+        "unlockedAreas": [
+            "catacombs_level_1"
+        ],
+        "conditional": [
+            {
+                "id": "reward_altar",
+                "conditions": {
+                    "all": [
+                        {
+                            "type": "objective",
+                            "objectiveId": "obj_interact_altar",
+                            "operator": "completed"
+                        }
+                    ]
+                },
+                "rewards": {
+                    "xp": 250,
+                    "items": [
+                        {
+                            "id": "sacred_ember",
+                            "count": 2
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "reward_aldric_route",
+                "conditions": {
+                    "all": [
+                        {
+                            "type": "decision",
+                            "decisionId": "bell_relic_choice",
+                            "optionId": "give_to_aldric"
+                        }
+                    ]
+                },
+                "rewards": {
+                    "reputation": {
+                        "crown": 20
+                    }
+                }
+            }
+        ]
+    },
+    "worldChanges": [
+        "chapel_belfry_cleansed",
+        "gate_to_catacombs_unlocked",
+        "greyfields_sanctuary_active",
+        "bell_relic_owner_updated"
+    ],
+    "failureConditions": [
+        {
+            "type": "world_state",
+            "key": "chapel_destroyed",
+            "operator": "==",
+            "value": true
+        }
+    ],
+    "timeLimit": null,
+    "repeatCooldown": null,
+    "visibility": {
+        "type": "discovered",
+        "showBeforeUnlock": false
+    },
+    "priority": 100,
+    "ending": false,
+    "metadata": {
+        "author": "Markus (Herrscher)",
+        "version": "2.2.0",
+        "reviewed": true,
+        "tags": [
+            "chapel",
+            "main_story",
+            "boss_precursor",
+            "vaelith_intro",
+            "decision",
+            "branching",
+            "knowledge"
+        ],
+        "boardPos": {
+            "x": 280,
+            "y": 140
+        }
+    }
+}
