@@ -161,6 +161,20 @@ export const QUESTS = [
     turnIn: 'hesk',
     completeText: 'A lock needs a door. "The chamber where the water first stood" - give me time with my books.',
   },
+  {
+    id: 'firstWater', kind: 'main', order: 9, act: 2, title: 'Where the Water First Stood', giver: 'hesk',
+    requires: ['crossingStreams'], autoStart: true,
+    summary: 'Find the hidden chamber on the first level of the Sunken Archive, where the water first rose.',
+    description: 'Archivist Morvel kept a record of every flood. The first one did not rise at the cistern but on the topmost level, from a spring behind a wall that has cracked since the water sank. Your father wrote of "the chamber where the water first stood".',
+    objectives: [
+      { id: 'spring', type: 'interact', target: 'firstWaterSpring', count: 1, area: 'catacombs', level: 1, text: 'Break through the cracked wall on level 1 of the archive and examine the old spring', marker: { area: 'catacombs', target: 'firstWaterSpring', level: 1 } },
+      { id: 'desk', type: 'interact', target: 'fatherDesk', count: 1, area: 'catacombs', level: 1, text: 'Read what your father left on his desk', marker: { area: 'catacombs', target: 'fatherDesk', level: 1 } },
+      { id: 'report', type: 'talk', target: 'oda', count: 1, area: 'town', text: 'Bring your father\'s letter to Maren', marker: { area: 'town', target: 'oda' } },
+    ],
+    rewards: { xp: 9000, gold: 1200 },
+    turnIn: 'oda',
+    completeText: 'He loved her, child. It is written nowhere in this letter, and yet it is in every line.',
+  },
   // ── side quests ─────────────────────────────────────────────────────────
   {
     id: 'lostInGrey', kind: 'side', order: 7, title: 'Lost in the Meadows', giver: 'tobin',

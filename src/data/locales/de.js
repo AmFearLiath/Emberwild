@@ -652,6 +652,17 @@ export default {
         "report": "Erzähl Gerlach, was du gefunden hast"
       }
     },
+    "firstWater": {
+      "title": "Wo das Wasser zuerst stand",
+      "summary": "Finde die verborgene Kammer auf der ersten Ebene des versunkenen Archivs, in der das Wasser zuerst stieg.",
+      "description": "Archivar Morvel hat über jede Flut Buch geführt. Die erste stieg nicht an der Zisterne, sondern ganz oben, aus einer Quelle hinter einer Wand, die rissig geworden ist, seit das Wasser sank. Dein Vater schrieb von „der Kammer, wo das Wasser zuerst stand“.",
+      "completeText": "Er hat sie geliebt, Kind. Das steht nirgends in diesem Brief, und doch steht es in jeder Zeile.",
+      "objectives": {
+        "spring": "Brich die rissige Wand auf Ebene 1 des Archivs auf und untersuche die alte Quelle",
+        "desk": "Lies, was dein Vater auf seinem Pult hinterlassen hat",
+        "report": "Bring den Brief deines Vaters zu Maren"
+      }
+    },
     "lostInGrey": {
       "title": "Verirrt in den Auen",
       "summary": "Finde Jorins Tochter Ilka im alten Markhof.",

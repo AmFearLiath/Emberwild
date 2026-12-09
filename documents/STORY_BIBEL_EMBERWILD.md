@@ -126,8 +126,14 @@ Akt II („Die vergessene Vergangenheit“) endet mit Vaeliths Befreiung, Akt II
    Kopf“. Der Wanderer erscheint ein drittes Mal und spricht von „ihm“, der zu genau zugehört hat (Vaelith über sich
    selbst, unerkannt). Das Siegel ist das Schloss, nicht die Tür. Gerlach findet in der zweiten Notiz des Vaters den
    Satz „Die Kammer, wo das Wasser zuerst stand.“
-3. *Offen:* Die verborgene Kammer („wo das Wasser zuerst stand“), die Versiegelung selbst, Vaeliths Befreiung als
-   Akt-II-Finale.
+3. **Wo das Wasser zuerst stand** (`firstWater`, umgesetzt). Laut Archivar Morvels Flutbüchern stieg die erste Flut
+   auf Ebene 1 des Archivs, aus einer Quelle hinter einer heute rissigen Wand (die erste verborgene Kammer der Ebene).
+   Darin die alte Quellsenke mit einer leeren Fassung in Splittergröße und das Schreibpult des Vaters mit einem Brief
+   an sein Kind: Der Splitter ist aus dem Kristall dieser Kammer geschliffen und von Aleit in Holz gefasst, Stein und
+   Kristall zugleich. Ein Schlüssel allein genügt nicht: Die drei Ströme müssen gleichzeitig klingen, ihre Knoten
+   liegen im Klangturm, im Archiv und in den Schächten. „Ich hätte gern dein Gesicht gesehen. – U.“ Abgabe bei Maren.
+4. *Offen:* Die drei Knoten zum Klingen bringen (Klangturm, Archiv, Schächte), die Versiegelung im Ahnenhain lösen,
+   Vaeliths Befreiung als Akt-II-Finale.
 
 ## 5. Gegner: Verwerfungen und Wächter
 

@@ -652,6 +652,17 @@ export default {
         "report": "Tell Gerlach what you found"
       }
     },
+    "firstWater": {
+      "title": "Where the Water First Stood",
+      "summary": "Find the hidden chamber on the first level of the Sunken Archive, where the water first rose.",
+      "description": "Archivist Morvel kept a record of every flood. The first one did not rise at the cistern but on the topmost level, from a spring behind a wall that has cracked since the water sank. Your father wrote of \"the chamber where the water first stood\".",
+      "completeText": "He loved her, child. It is written nowhere in this letter, and yet it is in every line.",
+      "objectives": {
+        "spring": "Break through the cracked wall on level 1 of the archive and examine the old spring",
+        "desk": "Read what your father left on his desk",
+        "report": "Bring your father's letter to Maren"
+      }
+    },
     "lostInGrey": {
       "title": "Lost in the Meadows",
       "summary": "Find Jorin's daughter Ilka at the old Markhof farm.",

@@ -444,12 +444,161 @@ export class CrossingStreams {
   }
 }
 
-/** Beide Kapitel von Akt II hinter einer Schnittstelle (worldQuests ruft enter/exit/update/handles/locate). */
+// ================================================================================================================
+// Akt II, Kapitel 3 – „Wo das Wasser zuerst stand“ (Quest firstWater)
+// Gerlach findet in den Flutbüchern des Archivars: Das Wasser stieg zuerst auf der obersten Ebene des Archivs, hinter
+// einer Wand, die heute rissig ist. Dahinter liegt die erste verborgene Kammer der Ebene (dungeon.secrets[0], die
+// rissige Wand bricht man wie gewohnt auf). Darin: die alte Quellsenke (F: lesen) und das Schreibpult des Vaters mit
+// einem Brief an sein Kind. Danach zu Maren.
+// ================================================================================================================
+const WATER_QUEST = 'firstWater';
+const SPRING = 'firstWaterSpring';
+const DESK = 'fatherDesk';
+
+export class FirstWater {
+  constructor(world) {
+    this.w = world;
+    this.q = world.q;
+    this.spot = null;     // { x, z, ix, iz, lx, lz } Mitte der Kammer, Richtung hinein, seitlich
+    this.items = [];      // [{ id, group, light, handle, x, z }]
+    this.glow = null;
+    this._t = 0;
+  }
+
+  get active() { return this.q.state(WATER_QUEST) === 'active'; }
+
+  enter(area, level) {
+    this.exit();
+    if (area !== 'catacombs' || (level || G.world?.current?.level || 1) !== 1 || !this.active) return;
+    try { this._build(); } catch (e) { console.error('[act2] firstWater', e); }
+  }
+
+  exit() {
+    for (const it of this.items) {
+      try { it.handle?.remove?.(); } catch (e) { /* */ }
+      try { it.light?.remove?.(); } catch (e) { /* */ }
+      it.group.parent?.remove(it.group);
+      G.assets?.disposeObject?.(it.group);
+    }
+    this.items = [];
+    this.glow = null;
+    this.spot = null;
+  }
+
+  handles(target) { return target === SPRING || target === DESK; }
+
+  locate(target) {
+    if (!this.active || !this.handles(target) || this.q.flag(`${target}Read`)) return null;
+    const it = this.items.find((i) => i.id === target);
+    if (it) return { x: it.x, z: it.z, r: 2.5, label: target === SPRING ? 'Die alte Quellsenke' : 'Schreibpult deines Vaters' };
+    return null;
+  }
+
+  update(dt) {
+    if (!this.glow) return;
+    this._t += dt;
+    this.glow.material.opacity = 0.45 + 0.25 * Math.sin(this._t * 1.7);
+    this.glow.rotation.z += dt * 0.2;
+  }
+
+  /** Die erste verborgene Kammer der Ebene; ohne Kammer (Generator fand keinen Platz) der zweitfernste Raum. */
+  _place() {
+    const b = G.world?.current?.built || {};
+    const sec = b.dungeon?.secrets?.[0];
+    if (sec) {
+      let ix = sec.x - sec.wall.x, iz = sec.z - sec.wall.z;
+      const l = Math.hypot(ix, iz) || 1; ix /= l; iz /= l;
+      return { x: sec.x, z: sec.z, ix, iz, lx: -iz, lz: ix };
+    }
+    const up = (b.entrances || []).find((e) => e.id === 'up') || { x: 0, z: 0 };
+    const zs = (b.zones || []).filter((z) => z.tags && !z.tags.some((t) => ['secret', 'arena', 'stairs'].includes(t)))
+      .sort((a, c) => Math.hypot(c.x - up.x, c.z - up.z) - Math.hypot(a.x - up.x, a.z - up.z));
+    const z = zs[1] || zs[0] || { x: up.x + 6, z: up.z + 6 };
+    const p = G.nav?.nearestWalkable?.(z.x, z.z, 0.6, 8) || z;
+    return { x: p.x, z: p.z, ix: 0, iz: -1, lx: 1, lz: 0 };
+  }
+
+  _build() {
+    const S = this.spot = this._place();
+    const root = G.world.current.group;
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5a5f5c, roughness: 0.95 });
+
+    // Quellsenke: ein Becken mit Kalkringen, ein Faden kaltes Licht in der Mitte
+    const sp = { x: S.x - S.ix * 0.2, z: S.z - S.iz * 0.2 };
+    const g1 = new THREE.Group();
+    g1.name = 'act2_firstWaterSpring';
+    g1.position.set(sp.x, 0, sp.z);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.14, 8, 28), stoneMat);
+    rim.rotation.x = -Math.PI / 2; rim.position.y = 0.08; rim.receiveShadow = true;
+    g1.add(rim);
+    const water = new THREE.Mesh(new THREE.CircleGeometry(0.8, 28), new THREE.MeshStandardMaterial({ color: 0x1d3a44, roughness: 0.15, metalness: 0.3, transparent: true, opacity: 0.85 }));
+    water.rotation.x = -Math.PI / 2; water.position.y = 0.05;
+    g1.add(water);
+    const glow = this.glow = new THREE.Mesh(new THREE.RingGeometry(0.15, 0.7, 32), new THREE.MeshBasicMaterial({
+      color: 0xbfe4ff, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    }));
+    glow.rotation.x = -Math.PI / 2; glow.position.y = 0.07;
+    g1.add(glow);
+    root.add(g1);
+    this._item(SPRING, g1, sp, 'Die alte Quellsenke', 'act2.read', 1.0);
+
+    // Schreibpult des Vaters an der Seitenwand, Blick in die Kammer
+    const dp = { x: S.x + S.lx * 1.55 + S.ix * 0.5, z: S.z + S.lz * 1.55 + S.iz * 0.5 };
+    const g2 = new THREE.Group();
+    g2.name = 'act2_fatherDesk';
+    g2.position.set(dp.x, 0, dp.z);
+    g2.rotation.y = Math.atan2(-S.lx, -S.lz);
+    const wood = new THREE.MeshStandardMaterial({ color: 0x5a4028, roughness: 0.85 });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.07, 0.6), wood);
+    top.position.y = 0.82; top.rotation.x = -0.18; top.castShadow = true;
+    g2.add(top);
+    for (const [x, z] of [[-0.48, -0.24], [0.48, -0.24], [-0.48, 0.24], [0.48, 0.24]]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.8, 0.07), wood);
+      leg.position.set(x, 0.4, z);
+      g2.add(leg);
+    }
+    const paper = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.01, 0.3), new THREE.MeshStandardMaterial({ color: 0xd8ccae, roughness: 0.9 }));
+    paper.position.set(-0.15, 0.87, 0.02); paper.rotation.x = -0.18;
+    g2.add(paper);
+    const cand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.16, 8), new THREE.MeshStandardMaterial({ color: 0xe8dcc0, emissive: 0xffb060, emissiveIntensity: 0.4 }));
+    cand.position.set(0.38, 0.93, -0.1);
+    g2.add(cand);
+    root.add(g2);
+    this._item(DESK, g2, dp, 'Schreibpult deines Vaters', 'act2.read', 1.1, 0xffc78a);
+  }
+
+  _item(id, group, p, label, sub, y, color = 0xbfe4ff) {
+    const light = G.lights?.add?.({ x: p.x, y: 1.4, z: p.z, color, intensity: 6, distance: 6, flicker: 0.08, priority: 0.6 }) || null;
+    const it = { id, group, light, x: p.x, z: p.z, handle: null };
+    it.handle = this.w._interactable({
+      id: `act2:${id}`, x: p.x, z: p.z, r: 2.0, y: y + 0.6,
+      label, sub: G.t?.(sub) ?? 'Lesen [F]', color: '#bfe4ff', object: group, kind: 'use',
+      onUse: () => this._use(it),
+    });
+    this.items.push(it);
+  }
+
+  _use(it) {
+    G.audio?.play?.(it.id === SPRING ? 'world_shrine_cleansed' : 'ui_dialogue', { x: it.x, z: it.z });
+    if (it.id === SPRING) G.fx?.burst?.('beam_sparkle', it.x, 0.5, it.z, { count: 18, color: '#d8f0ff', light: false });
+    G.dialogue?.open?.(it.id);
+    const flag = `${it.id}Read`;
+    if (!this.q.flag(flag)) { this.q.setFlag(flag, true); G.save?.write?.('act2_firstWater'); }
+    // Ziele der Reihe nach melden (erst die Senke, dann das Pult)
+    for (const id of [SPRING, DESK]) {
+      if (!this.q.flag(`${id}Read`)) break;
+      this.q.notify({ type: 'interact', target: id, area: 'catacombs', level: 1 });
+    }
+  }
+}
+
+/** Die Kapitel von Akt II hinter einer Schnittstelle (worldQuests ruft enter/exit/update/handles/locate). */
 export class Act2 {
   constructor(world) {
     this.builders = new FirstBuilders(world);
     this.crossing = new CrossingStreams(world);
-    this.parts = [this.builders, this.crossing];
+    this.water = new FirstWater(world);
+    this.parts = [this.builders, this.crossing, this.water];
   }
   enter(area, level) { for (const p of this.parts) p.enter(area, level); }
   exit() { for (const p of this.parts) p.exit(); }

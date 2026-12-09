@@ -18,6 +18,8 @@ export const NPCS = {
   peilStone1: { id: 'peilStone1', name: 'Peilstein der Erbauer', title: 'Am Feldweg, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   peilStone2: { id: 'peilStone2', name: 'Peilstein der Erbauer', title: 'Am Westhof, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   peilStone3: { id: 'peilStone3', name: 'Peilstein der Erbauer', title: 'Am Glashaus, Wendelauen', panel: null, idle: 'still', voice: 'none' },
+  firstWaterSpring: { id: 'firstWaterSpring', name: 'Die alte Quellsenke', title: 'Versunkenes Archiv, verborgene Kammer', panel: null, idle: 'still', voice: 'none' },
+  fatherDesk: { id: 'fatherDesk', name: 'Ein Brief an dich', title: 'Schreibpult deines Vaters', panel: null, idle: 'still', voice: 'none' },
   crossingSeal: { id: 'crossingSeal', name: 'Siegel aus Stein und Kristall', title: 'Ahnenhain, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   aleit: { id: 'aleit', name: 'Aleit', title: 'Kräuterkundige, deine Mutter', panel: null, idle: 'resting on the bench', voice: 'soft' },
   bram: { id: 'bram', name: 'Hauptmann Oswin Hagen', title: 'Torhauptmann von Hallstein', panel: null, idle: 'pacing the gate', voice: 'gruff' },
@@ -153,6 +155,25 @@ export const DIALOGUE = {
       'Das Siegel gibt nicht nach. Es wartet. Nicht auf Kraft. Auf etwas anderes.',
     ] },
   ],
+  // Akt II, Kapitel 3: die Kammer, wo das Wasser zuerst stand (quests/act2.js, FirstWater)
+  firstWaterSpring: [
+    { when: 'default', lines: [
+      'Eine runde Senke im Boden, die Ränder voller Kalk, Ring um Ring wie die Jahresringe eines Baumes. Hier stand Wasser, lange bevor das Archiv flutete.',
+      'In der Mitte glimmt noch immer ein Faden kaltes Licht und läuft in den Stein. Dasselbe Licht wie unter den Peilsteinen.',
+      'Der Splitter in deiner Tasche zieht, als wolle er zurück an diesen Ort. In der Wand über der Senke sitzt eine leere Fassung, genau so groß wie er.',
+    ] },
+  ],
+  fatherDesk: [
+    { when: 'default', lines: [
+      'Auf dem Pult liegt ein gefalteter Bogen, beschwert mit einem Stein. Auf der Außenseite steht nur ein Wort, in der Schrift der Erbauer: „Für dich.“',
+      '„Wenn du das liest, hat dich die Station erkannt, und du bist dem Licht der Peilsteine gefolgt. Dann hat deine Mutter recht behalten. Sie hat immer gesagt, du findest deinen Weg allein.“',
+      '„Hier stand das Wasser zuerst. Die Erbauer leiteten die Ströme durch diese Kammer, bevor sie sie unter die Erde legten. Ich habe hier gearbeitet, nah genug am Siegel, um es zu hören, weit genug, damit es mich nicht hört.“',
+      '„Das Siegel im Ahnenhain öffnet nur, wer Stein und Kristall zugleich berührt. Den Splitter habe ich aus dem Kristall dieser Kammer geschliffen. Deine Mutter hat ihn in Holz gefasst. Er ist beides, so wie du.“',
+      '„Ein Schlüssel allein genügt nicht. Die drei Ströme müssen gleichzeitig klingen. Ihre Knoten liegen im Klangturm, hier im Archiv und tief in den Schächten. Ich habe sie nicht mehr alle erreicht.“',
+      '„Der, der dort unten wartet, hat einmal die Welt zerbrochen, um sie zu retten. Ich glaube, er hat daraus gelernt. Sicher bin ich nicht. Wenn du ihn hörst, entscheide du.“',
+      '„Ich hätte gern dein Gesicht gesehen. – U.“',
+    ] },
+  ],
   wandererCrossing: [
     { when: 'default', lines: [
       'Du hast die Linien gelesen. Drei Steine, die jeder für Grenzsteine hielt. Grenzen waren es ja auch, nur nicht zwischen Feldern.',
@@ -180,6 +201,14 @@ export const DIALOGUE = {
     ] },
   ],
   oda: [
+    { when: { firstWater: 'done' }, lines: [
+      'Ich habe den Brief dreimal gelesen. Er hat sie geliebt, Kind. Das steht nirgends darin, und doch steht es in jeder Zeile.',
+      'Drei Knoten, sagt er. Den Klangturm kennst du, das Archiv auch, und die Schächte haben dich schon einmal fast behalten. Geh nicht ohne Vorräte.',
+    ] },
+    { when: { firstWater: 'active' }, lines: [
+      'Gerlach hat in den alten Flutbüchern geblättert, bis ihm die Kerze ausging. Das Wasser stieg zuerst oben im Archiv, sagt er, hinter einer Wand, die heute rissig ist.',
+      'Wenn dein Vater dort etwas hinterlassen hat, dann für dich. Bring es mir, wenn du magst. Ich will die Hand sehen, die Aleit so lange verschwiegen hat.',
+    ] },
     { when: { crossingStreams: 'done' }, lines: [
       'Der Ahnenhain. Deine Mutter ging jedes Frühjahr dorthin, Kräuter schneiden, sagte sie. Ich habe sie nie gefragt, warum gerade dort.',
       'Gerlach redet von einer Kammer. Pass auf dich auf, Kind. Manche Türen sind aus gutem Grund zu.',
@@ -320,6 +349,14 @@ export const DIALOGUE = {
   ],
 
   hesk: [
+    { when: { firstWater: 'done' }, lines: [
+      'Eine Kammer, in der die Erbauer die Ströme führten, und dein Vater saß mittendrin und schrieb Briefe. Ich beneide ihn. Und ich bin froh, dass ich nicht an seiner Stelle war.',
+      'Drei Knoten, die gleichzeitig klingen müssen. Das klingt nach einer Stimmgabel aus Stein und Kristall. Lass mir die Abschrift des Briefes da, ich suche nach dem Wort für „klingen“ in der alten Schrift.',
+    ] },
+    { when: { firstWater: 'active' }, lines: [
+      'Archivar Morvel hat über jede Flut Buch geführt. Die erste stieg nicht unten an der Zisterne, sondern ganz oben, auf der ersten Ebene, aus einer Quelle hinter einer Wand.',
+      'Die Wand gibt es noch. Sie ist rissig geworden, als das Wasser sank. Brich sie auf, vorsichtig, und sieh nach, was dahinter liegt.',
+    ] },
     { when: { crossingStreams: 'done' }, lines: [
       'Im Ahnenhain! Unter den Toten, natürlich. Wer würde dort graben? Die Erbauer haben ihr Schloss an den einen Ort gelegt, den jeder in Ruhe lässt.',
       'Ein Schloss braucht eine Tür. In der zweiten Notiz deines Vaters steht ein Satz, den ich bisher für eine Ortsangabe im Archiv hielt: „Die Kammer, wo das Wasser zuerst stand.“',
