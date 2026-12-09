@@ -28,6 +28,7 @@ export const NPC_RIGS = {
   voran: 'npcSmith', lyra: 'npcHealer', theron: 'npcCaptain', kaelen: 'npcElder',
   gerwin: 'npcVillagerMan', martha: 'npcHealer', veda: 'npcWren',
   varek: 'npcCaptain',
+  aleit: 'npcHealer',
 };
 const EXTRA_NPCS = {
   varek: { name: 'Hauptmann Varek', title: 'Expeditionsleiter & Kommandant' },

@@ -11,6 +11,19 @@ import { SplatPainter, buildGround, buildGrass, buildSky, makeNoise2D, polygonSD
 import { G } from '../../core/G.js';
 
 /** True while the first-minute horde is uncleared and aggro'd enemies are close to the hero (town gate stays shut). */
+/** Wendelhain: Aleits Kräuterhütte (Prolog). */
+export const ALEIT_HUT = { x: 62, z: 100 };
+const BENCH_BACK = 0.12;
+/** Der Prolog ist offen: ein frischer Held, der Aleit noch nicht gesehen hat (alte Spielstände mit gebrochener Horde nie). */
+function prologueOpen() {
+  const c = G.character;
+  if (!c || c.firstHordeCleared) return false;
+  const r = c.quests && c.quests.aleitsHint;
+  if (r && r.state === 'done') return false;
+  const g = c.quests && c.quests.ashAtTheGate;
+  return !(g && g.state === 'done');
+}
+
 function hordeAtGate() {
   const c = G.character, p = G.player, M = G.monsters;
   if (!c || c.firstHordeCleared || !p || !M || !M.list) return false;
@@ -186,6 +199,25 @@ export default {
       kit.place('fence', (x1 + x2) / 2, (z1 + z2) / 2, { length: len, rot: Math.atan2(z2 - z1, x2 - x1) * -1 });
     }
     kit.place('haystack', 92, 30, { size: 0.8 });
+
+    // Wendelhain: Aleits Kräuterhütte am Osthof (Prolog, Story-Bibel §4). Die Tür blickt zur Straße nach Hallstein.
+    let aleitHut = null;
+    {
+      const hx = ALEIT_HUT.x, hz = ALEIT_HUT.z, rot = Math.atan2(28 - hx, 121 - hz);
+      const c = Math.cos(rot), sn = Math.sin(rot);
+      const toW = (lx, lz) => ({ x: hx + lx * c + lz * sn, z: hz - lx * sn + lz * c });
+      if (lib && lib.has('healer_hut')) kit.placePiece(lib.piece('healer_hut'), hx, hz, { rot, kind: 'aleitHut' });
+      else kit.place('houseRuin', hx, hz, { rot, width: 7, depth: 6, piece: 'farmhouse_ruin_b', pieceScale: 1.0 });
+      keepOut.push({ x: hx, z: hz, r: 5 });
+      const bench = toW(2.2, 4.4);
+      // Sitz: die Bank aus dem Stadt-Baukasten, knapp hinter Aleits Füßen (der Sitz-Clip setzt die Hüfte ~0,3 m zurück);
+      // ohne Kollision, sonst schiebt das Navigationsnetz Aleit von ihrer eigenen Bank
+      const seat = toW(2.2, 4.4 - BENCH_BACK);
+      if (lib && lib.has('bench')) kit.placePiece(lib.piece('bench'), seat.x, seat.z, { rot, noCollide: true, kind: 'bench' });
+      kit.place('brazier', toW(-2.6, 4.6).x, toW(-2.6, 4.6).z);
+      const spawn = toW(0.4, 7.4);
+      aleitHut = { x: hx, z: hz, rot, bench: { x: bench.x, z: bench.z, rot }, spawn: { x: spawn.x, z: spawn.z, rot: rot + PI } };
+    }
 
     // west farm (Wren's farmhouse)
     const wrenHouse = kit.place('houseRuin', -66, 44, { rot: -0.25, width: 10, depth: 8, piece: 'farmhouse_ruin_a', pieceScale: 1.3 });
@@ -383,7 +415,9 @@ export default {
     const cryptEntry = cryptRec && cryptRec.tags && cryptRec.tags.entrance;
     return {
       group, nav,
-      spawn: { x: 27, z: 111.5, rot: PI },
+      // neue Helden beginnen an Aleits Hütte (Prolog), alle anderen vor dem Tor von Hallstein
+      get spawn() { return prologueOpen() && aleitHut ? aleitHut.spawn : { x: 27, z: 111.5, rot: PI }; },
+      aleitHut,
       entrances: [
         // journey fix: the gate is 10 m behind a new hero — while the first-minute horde is still on him (aggro'd
         // enemies within 16 m) it stays shut, so backing off mid-fight cannot load Emberwatch (T portal still works)
@@ -403,6 +437,7 @@ export default {
       zones: [
         { id: 'gateHill', x: 44, z: 94, r: 14, tags: ['horde', 'firstMinute'] },
         { id: 'eastFarm', x: 70, z: 62, r: 20, tags: ['farm'] },
+        ...(aleitHut ? [{ id: 'aleitHut', x: aleitHut.bench.x, z: aleitHut.bench.z, r: 3, tags: ['wendelhain', 'prologue'] }] : []),
         { id: 'eastField', x: 78, z: 35, r: 14, tags: ['field', 'miniboss'] },
         { id: 'westFarm', x: -68, z: 44, r: 18, tags: ['farm', 'wren'] },
         { id: 'cryptRuins', x: -44, z: -52, r: 12, tags: ['crypt', 'ruins'] },

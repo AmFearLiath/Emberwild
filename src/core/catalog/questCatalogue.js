@@ -34,57 +34,9 @@ export const STORY_ACTS = [
  */
 export const EMBERWILD_LORE_QUESTS = [
   // ── ACT I: Das Vermächtnis ──────────────────────────────────────────────
-  {
-    id: 'ew_act1_mothers_hint',
-    title: 'Der letzte Hinweis der Mutter',
-    kind: 'main',
-    act: 1,
-    chapter: 1,
-    giver: 'mirela',
-    civilization: 'oberwelt',
-    area: 'town',
-    requires: [],
-    autoStart: true,
-    summary: 'Finde das im Hof der Mutter verborgene Erbstück und das alte Siegel.',
-    description: 'Bevor deine Mutter einschlief, vertraute sie dir an, dass dein Vater nicht von dieser Welt stammte. Unter den Dielen des alten Hauses liegt ein uraltes Amulett und ein Hinweis auf eine verborgene Ruine in den Wendelauen.',
-    objectives: [
-      { id: 'search_cottage', type: 'interact', target: 'mothers_chest', count: 1, area: 'town', text: 'Untersuche die Truhe der Mutter in Hallstein' },
-      { id: 'examine_amulet', type: 'collect', target: 'lore_mothers_amulet', count: 1, area: 'town', text: 'Nimm das uralte Sonnen- und Tiefenstein-Amulett an dich' },
-    ],
-    rewards: {
-      xp: 400,
-      gold: 150,
-      item: { id: 'lore_mothers_amulet', name: 'Amulett der zwei Welten', rarity: 'rare', slot: 'amulet' },
-      lore: 'Hinweis auf die Herkunft des Vaters aus den Tiefen.',
-    },
-    worldChanges: ['mothers_cottage_cleared', 'gate_to_greyfields_unlocked'],
-  },
-  {
-    id: 'ew_act1_fathers_shrine',
-    title: 'Die schlummernde Resonanzstätte',
-    kind: 'main',
-    act: 1,
-    chapter: 2,
-    giver: 'bram',
-    civilization: 'vaelith',
-    area: 'greyfields',
-    requires: ['ew_act1_mothers_hint'],
-    autoStart: true,
-    summary: 'Reise zum Weinenden Schrein und aktiviere den ersten Vaelith-Resonanzknoten.',
-    description: 'Das Amulett deiner Mutter reagiert auf uralte Basaltsteine in den Wendelauen. Dort hinterließ dein Vater eine Vorrichtung, die auf die Berührung seines Blutes wartet.',
-    objectives: [
-      { id: 'reach_shrine', type: 'reach', target: 'weepingShrine', count: 1, area: 'greyfields', text: 'Erreiche den Weinenden Schrein' },
-      { id: 'resonate', type: 'interact', target: 'vaelith_shrine_core', count: 1, area: 'greyfields', text: 'Berühre den Schrein mit dem Amulett' },
-    ],
-    rewards: {
-      xp: 1200,
-      gold: 300,
-      vaelithResonance: 1,
-      buff: 'buff_vaelith_resonance',
-      lore: 'Erste Resonanzfähigkeit freigeschaltet: Vaelith-Puls wahrnehmbar.',
-    },
-    worldChanges: ['weeping_shrine_lit', 'leyline_greyfields_awakened'],
-  },
+  // Akt I läuft über die Basis-Quests (data/text/quests.js): Prolog „Aleits letztes Wort“ → „Sturm auf Hallstein“ →
+  // „Der Turm, der von selbst läutet“ → … → „Die stille Station“. Die früheren Katalog-Quests (Truhe der Mutter, schlummernde
+  // Resonanzstätte) konnten nie fortschreiten und widersprachen der Story-Bibel; sie sind entfallen (Paket P1, S3).
 
   // ── ACT II: Die vergessene Vergangenheit ─────────────────────────────────
   {
@@ -96,7 +48,7 @@ export const EMBERWILD_LORE_QUESTS = [
     giver: 'oda',
     civilization: 'oberwelt',
     area: 'catacombs',
-    requires: ['ew_act1_fathers_shrine'],
+    requires: ['ashKing'],
     autoStart: false,
     summary: 'Finde die 3 verschollenen Fragmente des Tagebuchs deines Vaters im versunkenen Archiv.',
     description: 'Das Archiv unter dem Klangturm waren einst eine Verbindungsstation. Dein Vater hat dort vor Jahrzehnten Aufzeichnungen in der Sprache der Unterwelt hinterlegt.',

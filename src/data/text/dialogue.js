@@ -9,6 +9,7 @@ export const NPCS = {
   aldric: { id: 'aldric', name: 'Hedda Brunnhart', title: 'Schmiedin', panel: 'blacksmith', idle: 'hammering', voice: 'low' },
   mirela: { id: 'mirela', name: 'Tamsin Weel', title: 'Händlerin & Glücksspielerin', panel: 'merchant', idle: 'shuffling cards', voice: 'sly' },
   oda: { id: 'oda', name: 'Maren Lichtweg', title: 'Heilerin, Freundin Aleits', panel: 'healer', idle: 'tending candles', voice: 'soft' },
+  aleit: { id: 'aleit', name: 'Aleit', title: 'Kräuterkundige, deine Mutter', panel: null, idle: 'resting on the bench', voice: 'soft' },
   bram: { id: 'bram', name: 'Hauptmann Oswin Hagen', title: 'Torhauptmann von Hallstein', panel: null, idle: 'pacing the gate', voice: 'gruff' },
   tobin: { id: 'tobin', name: 'Jorin', title: 'Bauer', panel: null, idle: 'wringing his cap', voice: 'worried' },
   hesk: { id: 'hesk', name: 'Gerlach', title: 'Alter Gelehrter', panel: null, idle: 'leaning on a stick', voice: 'old' },
@@ -32,6 +33,20 @@ export const NPCS = {
 };
 
 export const DIALOGUE = {
+  // Prolog (Story-Bibel §3.2, §4; Grundlagen §5.4): Abschied am Sterbebett, das Erbstück, der Hinweis auf den Klangturm
+  aleit: [
+    { when: { aleitsHint: ['available', 'active'] }, lines: [
+      'Da bist du. Setz dich zu mir, nur einen Moment. Die Kräuter helfen nicht mehr, und das ist in Ordnung.',
+      'Ich habe dir nie erzählt, wer dein Vater war. Nicht, weil ich mich geschämt hätte. Weil der Orden der Stille Kinder holt, deren Aura glimmt. Und deine glimmt, seit du laufen kannst.',
+      'Er kam von unten. Aus Uldrun, dem Reich unter dem Stein. Er war kein Ungeheuer, was immer sie in Hallstein erzählen. Er war der freundlichste Mensch, den ich kannte.',
+      'Nimm das. Ein Splitter aus seinem Kristall, in Holz aus unserem Garten gefasst. Er wird warm, wenn du ihn hältst. Bei mir ist er das nie geworden.',
+      'Geh zum Turm, der von selbst läutet. Maren in Hallstein weiß, welchen ich meine. Sie war immer die Klügere von uns beiden.',
+      'Und jetzt lass mich ein wenig schlafen. Die Sonne steht so schön über den Auen.',
+    ] },
+    { when: 'default', lines: [
+      'Aleit schläft. Ihr Atem ist still geworden.',
+    ] },
+  ],
   bram: [
     { when: { ashKing: 'done' }, lines: [
       'Die Station hat dich erkannt, sagt Maren. Ich verstehe davon nichts. Ich sehe nur, dass die Auen wieder grün werden.',

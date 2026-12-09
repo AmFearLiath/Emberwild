@@ -95,8 +95,8 @@ export const TERRITORY_EXPANSION_TIERS = [
     radius: 45.0,
     maxStructures: 24,
     requiredBuilding: 'building_watch_bastion',
-    reqQuest: 'ew_act1_mothers_hint',
-    unlockSummary: 'Errichte 4 Häuser & schließe Akt I (Das Vermächtnis) ab',
+    reqQuest: 'silentBell',
+    unlockSummary: 'Errichte 4 Häuser & bring die Glocke des Klangturms zum Schweigen (Akt I)',
     bonuses: {
       defenseBonus: 20,
       workerCapacity: 8,

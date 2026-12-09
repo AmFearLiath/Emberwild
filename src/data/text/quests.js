@@ -33,10 +33,23 @@
 
 export const QUESTS = [
   {
-    id: 'ashAtTheGate', kind: 'main', order: 1, title: 'Storm on Hallstein', giver: 'bram',
+    // Prolog (Story-Bibel §4 „Ablauf Akt I“ 1–2, Grundlagen §5.4): ein neues Spiel beginnt an Aleits Kräuterhütte in Wendelhain
+    id: 'aleitsHint', kind: 'main', order: 0, title: "Aleit's Last Word", giver: 'aleit',
     requires: [], autoStart: true,
+    summary: 'Sit with your mother at her herb hut in Wendelhain.',
+    description: 'Aleit has not left her bench in front of the herb hut for days. This morning she asked for you. She has kept something from you all your life, and she wants to say it while she still can.',
+    objectives: [
+      { id: 'farewell', type: 'interact', target: 'aleit', count: 1, area: 'greyfields', text: 'Sit with your mother at her herb hut', marker: { area: 'greyfields', target: 'aleitHut' } },
+    ],
+    rewards: { xp: 120 },
+    turnIn: null,
+    completeText: 'Aleit falls asleep in the sun and does not wake. The shard in your hand is warm. Hallstein lies to the south-west, where the road meets the castle gate.',
+  },
+  {
+    id: 'ashAtTheGate', kind: 'main', order: 1, title: 'Storm on Hallstein', giver: 'bram',
+    requires: ['aleitsHint'], autoStart: true,
     summary: 'Break the witherlings outside the gate of Hallstein Castle.',
-    description: 'Witherlings are pouring out of the Wendelauen toward the castle: beasts and people the ember has hollowed out. Captain Hagen has barred the gate behind you. If you want into Hallstein, you go through them.',
+    description: 'On the road to Hallstein you see them: witherlings pouring out of the Wendelauen toward the castle, beasts and people the ember has hollowed out. Captain Hagen has barred the gate. If you want to reach Maren, you go through them.',
     objectives: [
       { id: 'horde', type: 'horde', target: 'firstHorde', count: 36, area: 'greyfields', text: 'Break the witherlings at the gate', marker: { area: 'greyfields', target: 'gateHorde' } },
     ],
@@ -283,6 +296,7 @@ export const NAMED_ELITES = {
 
 /** Quest items (collect objectives). */
 export const QUEST_ITEMS = {
+  aleitShard: { id: 'aleitShard', name: 'Aleits Splitter', text: 'Ein Kristallsplitter, in Holz aus Aleits Garten gefasst. Er wird warm, wenn du ihn hältst.', droppedBy: 'aleit' },
   abbotKey: { id: 'abbotKey', name: 'Morvels Schlüssel', text: 'Kalt, aus Kristall und schwerer, als er sein dürfte. Er öffnet die Tiefentreppe.', droppedBy: 'siltAbbot' },
   pureCinder: { id: 'pureCinder', name: 'Reiner Glutstein', text: 'Ein warm pulsierender Glutkern aus dem alten Ritualaltar.', droppedBy: 'graveKeeper' },
   ancientSeeds: { id: 'ancientSeeds', name: 'Uraltes Saatgut', text: 'Kornreiches Saatgut aus dem Getreidespeicher der Holloway-Farm.', droppedBy: 'ashScavenger' },

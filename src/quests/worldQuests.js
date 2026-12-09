@@ -9,6 +9,9 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { loadNpcFigure } from '../npcs/index.js';
+import { spawnGateHorde } from '../world/spawns.js';
+import { Rng } from '../core/rng.js';
+import { QUEST_ITEMS } from '../data/text/quests.js';
 
 const SHRINE_POS = { x: -61, z: -60 };      // graveyard path crossing (greyfields zone 'graveyard')
 const GATE = { x: 27.5, z: 118.5 };          // Emberwatch gate (greyfields entrance 'town')
@@ -39,6 +42,8 @@ export class WorldQuests {
     this.skullHandle = null;
     this._v = new THREE.Vector3();
     G.ui?.overlay?.add?.((ctx) => this._drawSpeech(ctx), 8);
+    // Prolog: alle Sätze Aleits gelesen → Abschied
+    G.events?.on?.('npc:talk', (p) => { if ((p?.id || p?.npcId) === 'aleit') this._aleitFarewell(); });
     G.events?.on?.('quest:accepted', (p) => {
       if (p?.questId === 'lostLivestock' && this.area === 'greyfields') {
         this._spawnLostCattle();
@@ -87,7 +92,9 @@ export class WorldQuests {
   enter(id) {
     this.exit();
     this.area = id;
+    this._hordeArmed = false;
     if (id !== 'greyfields') return;
+    if (this.q.state('aleitsHint') !== 'done') this._spawnAleit().catch((e) => console.error('[quests] aleit', e));
     try { this._buildShrine(); } catch (e) { console.error('[quests] shrine', e); }
     const st = this.q.state('lostInGrey');
     if (st !== 'done' && !this.q.flag('wrenFound')) this._spawnWren().catch((e) => console.error('[quests] wren', e));
@@ -135,6 +142,7 @@ export class WorldQuests {
   }
 
   exit() {
+    this.aleit = null;
     for (const h of this.handles) { try { h?.remove?.(); } catch (e) { /* worldsys handle */ } }
     this.handles = [];
     if (this.shrine && this.shrine.waveActive) this._failWaves(true);
@@ -287,6 +295,48 @@ export class WorldQuests {
       else if (h.dwell > -999) h.dwell = 0;
       else if (d > (s.r || 2) + 3) h.dwell = 0;     // re-arm after walking away
     }
+  }
+
+  // ---------------------------------------------------------------------------------------------- Prolog: Aleit
+  /** Aleit sitzt auf der Bank vor ihrer Kräuterhütte in Wendelhain (greyfields built.aleitHut). */
+  async _spawnAleit() {
+    const hut = G.world.current?.built?.aleitHut;
+    if (!hut || !G.npcs?.spawn) return;
+    const n = await G.npcs.spawn('aleit', hut.bench.x, hut.bench.z, hut.bench.rot, { mode: 'idle', noAI: true });
+    if (this.area !== 'greyfields') { G.npcs.remove('aleit'); return; }
+    this.aleit = n;
+  }
+
+  /** Alle Sätze gelesen: Quest erfüllt, Erbstück, Aleit schläft ein (die Animation kommt langsam zur Ruhe). */
+  _aleitFarewell() {
+    if (this.q.state('aleitsHint') === 'done') return;
+    const f = this.q.flags;
+    if (!f.aleitShard) {
+      f.aleitShard = true;
+      const it = QUEST_ITEMS.aleitShard;
+      if (it) G.ui?.toast?.(`${it.name}: ${it.text}`, 5);
+      const p = G.player;
+      if (p) G.fx?.burst?.('ember', p.pos.x, 1.1, p.pos.z, { count: 14, scale: 0.6 });
+    }
+    this.q.notify({ type: 'interact', target: 'aleit', area: 'greyfields' });
+    this._aleitFade = 4;
+  }
+
+  _updatePrologue(dt) {
+    if (this.area !== 'greyfields') return;
+    // Aleit schläft ein
+    if (this._aleitFade > 0 && this.aleit?.mixer) {
+      this._aleitFade = Math.max(0, this._aleitFade - dt);
+      this.aleit.mixer.timeScale = this._aleitFade / 4;
+    }
+    // die erste Horde: kommt, sobald der Held nach dem Abschied in die Nähe des Tors kommt
+    if (this._hordeArmed) return;
+    const c = G.character, M = G.monsters, p = G.player;
+    if (!c || c.firstHordeCleared || !M || !p || M.spawnsEnabled === false) return;
+    if (this.q.state('aleitsHint') !== 'done' || M.packs?.has?.('firstHorde')) return;
+    if (Math.hypot(p.pos.x - GATE.x, p.pos.z - GATE.z) > 24) return;   // Aleits Hütte liegt ~32 m vom Tor: erst unterwegs
+    this._hordeArmed = true;
+    spawnGateHorde({ M, rng: new Rng(`gateHorde:${G.world.current?.seed}:${Date.now()}`), level: G.world.current?.level || 1 });
   }
 
   // ---------------------------------------------------------------------------------------------- Wren
@@ -1067,6 +1117,7 @@ export class WorldQuests {
     if (G.state !== 'playing' && G.state !== 'dead') return;
     this._updateFallbacks(dt);
     this._updateWren(dt);
+    this._updatePrologue(dt);
     this._updateRescues(dt);
     this._updateShrine(dt);
     this._updateWolves(dt);

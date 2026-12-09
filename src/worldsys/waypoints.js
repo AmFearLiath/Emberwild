@@ -128,7 +128,7 @@ export class Waypoints {
   _applyLook(h) {
     const on = this.isDiscovered(h.id);
     if (h.ring) h.ring.material.opacity = on ? 0.85 : 0.18;
-    if (h.handle) h.handle.sub = on ? 'Station — travel' : 'Undiscovered station';
+    if (h.handle) h.handle.sub = on ? (G.t?.('stations.sub_on') || 'Station — travel') : (G.t?.('stations.sub_off') || 'Undiscovered station');
     if (on && !h.light && G.lights) h.light = G.lights.add({ x: h.x, y: 1.2, z: h.z, color: 0x7ab8ff, intensity: 10, distance: 7, flicker: 0.03, priority: 0.4 });
     if (on && !h.loop && G.audio && G.audio.loop) { try { h.loop = G.audio.loop('world_waypoint_loop', { x: h.x, z: h.z, vol: 0.5 }); } catch (e) { h.loop = null; } }
   }
@@ -148,7 +148,14 @@ export class Waypoints {
       G.fx?.lightFlash?.(h.x, 2.5, h.z, 0x8ac8ff, 26, 12, 0.7);
       this._applyLook(h);
     }
-    G.ui?.toast?.(`Station discovered: ${def.name}`, 3);
+    G.ui?.toast?.((G.t?.('stations.discovered') || 'Station registered: {name}').replace('{name}', def.name), 3);
+    // die erste Station erklärt, was sie tut (Grundlagen §8: Registrierung, Rekonstruktion nach dem Tod)
+    const f = G.character.flags || (G.character.flags = {});
+    if (!f.stationRegistered) {
+      f.stationRegistered = true;
+      const lore = G.t?.('stations.first_register');
+      setTimeout(() => G.ui?.toast?.(typeof lore === 'string' ? lore : 'The stone hums and something reaches through you. The station has stored your signature. If you fall, the network will rebuild you here.', 9), 1400);
+    }
     this._checkpoint(def, G.player ? G.player.pos.x : def.x, G.player ? G.player.pos.z : def.z);
     G.save?.autosave?.('waypoint');
     return true;

@@ -54,7 +54,11 @@ export class QuestSystem {
     // town dialogue (built in parallel) may announce talks instead of calling talk() — both are idempotent
     for (const ev of ['dialogue:open', 'npc:talk', 'dialogue:talk']) on(ev, (p) => { const id = p.npcId || p.npc?.id || p.id; if (id) this.talk(id); });
     on('player:levelup', () => G.difficulty?.checkUnlocks?.());
-    on('state:changed', ({ to }) => { if (to === 'menu' || to === 'create') { this.world.exit(); this.markers.hide(); } });
+    on('state:changed', ({ to }) => {
+      if (to === 'menu' || to === 'create') { this.world.exit(); this.markers.hide(); }
+      // ein neuer Held betritt das Gebiet, bevor G.character gesetzt ist (area:enter kam zu früh): beim Spielstart nachholen
+      else if (to === 'playing' && G.character && G.world?.id && this.world.area !== G.world.id) this._onAreaEnter(G.world.id, G.world.current?.level || 1);
+    });
     G.save.addWriter((c) => { this._ensure(c); });
     this._installDebug();
   }
@@ -349,7 +353,9 @@ export class QuestSystem {
     const st = this.state('ashAtTheGate');
     if (st === 'active' || st === 'available') {
       if (p.firstHorde) this.notify({ type: 'horde', target: 'firstHorde', area, n: 1, countOnly: true });
-      else if (area === 'greyfields' && (p.type === 'ghoul' || p.family === 'ghouls') && !G.monsters?.packs?.has?.('firstHorde')) this.notify({ type: 'horde', target: 'firstHorde', area, n: 1 });
+      // (nur am Tor: auf dem Weg von Wendelhain zählen Welklinge noch nicht, die Horde kommt erst dort)
+      else if (area === 'greyfields' && (p.type === 'ghoul' || p.family === 'ghouls') && !G.monsters?.packs?.has?.('firstHorde')
+        && G.player && Math.hypot(G.player.pos.x - 27, G.player.pos.z - 111.5) < 30) this.notify({ type: 'horde', target: 'firstHorde', area, n: 1 });
     }
     // the named rare elite of "A Name in Ash"
     const name = p.elite && p.elite.name;
@@ -391,6 +397,13 @@ export class QuestSystem {
     if (!G.character || G.state === 'menu') return;
     const f = this.flags;
     (f.visited ||= {})[`${id}:${level}`] = true;
+    // alte Spielstände (vor dem Prolog): wer „Sturm auf Hallstein“ begonnen oder die Horde gebrochen hat, hat Aleit verabschiedet
+    const ag = this.state('ashAtTheGate');
+    if ((G.character.firstHordeCleared || ag === 'active' || ag === 'done') && this.state('aleitsHint') !== 'done') {
+      const r = this.rec('aleitsHint');
+      if (r) { r.state = 'done'; r.step = 1; r.count = 0; }
+      f.aleitShard = true;
+    }
     this.refresh();
     // the gate horde re-forms whenever the Grey Fields are rebuilt before it was broken: its kill count starts over
     if (id === 'greyfields' && this.state('ashAtTheGate') === 'active') { const r = this.rec('ashAtTheGate'); if (r) r.count = 0; }

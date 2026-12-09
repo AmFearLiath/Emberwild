@@ -20,6 +20,55 @@ const HORDE_HP = 1.4, HORDE_DMG = 0.9, HORDE_CD = 0.75;
 /** Monster level grows from the gate (south) to the chapel (north): base … base + 5. */
 function gfLevel(base, z) { return base + Math.max(0, Math.min(5, Math.round((112 - z) / 42))); }
 
+/**
+ * Die erste Horde am Tor von Hallstein (DESIGN §14, Story: „Sturm auf Hallstein“). Zwei Arme eines Rudels 'firstHorde'.
+ * Aufgerufen beim Laden (Held steht am Tor) oder später, wenn der Held nach dem Prolog zum Tor kommt.
+ * @returns {Array} die Gegner
+ */
+export function spawnGateHorde({ M, rng, level }) {
+  const mix = (...e) => e.map(([type, n]) => ({ type, n }));
+  const add = (arr) => arr || [];
+  // two arms of one pack (one 'firstHorde' pack → horde:cleared fires once): the main body pours down the road from
+  // the north, a second arm comes over the north-west field a moment later, so the hero ends up surrounded
+  // carry (pass 3): the vanguard is a little tougher than a field ghoul (HORDE_HP): a level-1 Sunder used to delete
+  // every ghoul before its first claw landed (12 claw wind-ups, 2 hits in a whole horde), so the first minute never
+  // said "everything wants to kill me"; now most need two swings and the ring around the hero gets to strike
+  const horde = add(M.spawnPack(null, 31, 76, 0, {
+    rng: rng.fork('firstHorde'), mix: mix(['ghoul', 24]), level, spacing: 1.0, packId: 'firstHorde', packTag: 'firstHorde', rot: Math.PI * 0.95, hpMul: HORDE_HP,
+  }));
+  horde.push(...add(M.spawnPack(null, -6, 82, 0, {
+    rng: rng.fork('firstHordeFlank'), mix: mix(['ghoul', 12]), level, spacing: 1.0, packId: 'firstHorde', packTag: 'firstHorde', rot: Math.PI * 0.75, hpMul: HORDE_HP,
+  })));
+  // they come over the rise a moment after the hero arrives — together, as one wave (the AI fans them into a
+  // crescent on the way in; a long start stagger strung them out into a conga line)
+  for (const m of horde) { m.aggroDelay = 0.7 + rng.range(0, 0.3); m.dmg *= HORDE_DMG; m.cdMul = HORDE_CD; }
+  // feel r3: the horde used to enter the top screen edge ~1 s before contact. An alarm bell, the horde's roar, and the
+  // camera leans toward the wave while it pours down the road (released when the first body is close)
+  M.later(0.25, () => G.audio?.ambience?.event?.('bell'));
+  M.later(0.9, () => {
+    G.ui?.toast?.(G.t?.('stations.hagen_call') || 'Captain Hagen: "They\'re at the gate! Hold the road!"', 4);
+    G.audio?.ambience?.event?.('horde');
+  });
+  let watchT = 0;
+  const watch = () => {
+    watchT += 0.1;
+    const pl = G.player;
+    if (!pl || !pl.alive || G.state !== 'playing' || watchT > 9) { G.cam?.attend?.(null); return; }
+    let cx = 0, cz = 0, n = 0, near = 1e9;
+    for (const m of horde) {
+      if (!m.alive || !m.aggro || m.packId !== 'firstHorde') continue;   // pooled actors get reused by later spawns
+      const d = Math.hypot(m.pos.x - pl.pos.x, m.pos.z - pl.pos.z);
+      near = Math.min(near, d);
+      if (d < 30) { cx += m.pos.x; cz += m.pos.z; n++; }
+    }
+    if (near < 5.5) { G.cam?.attend?.(null); return; }
+    if (n) G.cam?.attend?.(cx / n, cz / n, { share: 0.3, max: 3.2, dur: 0.4 });
+    M.later(0.1, watch);
+  };
+  M.later(0.8, watch);
+  return horde;
+}
+
 /** Grey Fields spawn plan. ctx: {M, rng, zones, level}. */
 function populateGreyfields(ctx) {
   const { M, rng, zones, level } = ctx;
@@ -34,45 +83,13 @@ function populateGreyfields(ctx) {
   const p = G.player;
   const nearGate = p && Math.hypot(p.pos.x - GATE_SPAWN.x, p.pos.z - GATE_SPAWN.z) < 25;
   const fresh = G.character && !G.character.firstHordeCleared;
-  if (nearGate && fresh) {
-    // two arms of one pack (one 'firstHorde' pack → horde:cleared fires once): the main body pours down the road from
-    // the north, a second arm comes over the north-west field a moment later, so the hero ends up surrounded
-    // carry (pass 3): the vanguard is a little tougher than a field ghoul (HORDE_HP): a level-1 Sunder used to delete
-    // every ghoul before its first claw landed (12 claw wind-ups, 2 hits in a whole horde), so the first minute never
-    // said "everything wants to kill me"; now most need two swings and the ring around the hero gets to strike
-    const horde = add(M.spawnPack(null, 31, 76, 0, {
-      rng: rng.fork('firstHorde'), mix: mix(['ghoul', 24]), level, spacing: 1.0, packId: 'firstHorde', packTag: 'firstHorde', rot: Math.PI * 0.95, hpMul: HORDE_HP,
-    }));
-    horde.push(...add(M.spawnPack(null, -6, 82, 0, {
-      rng: rng.fork('firstHordeFlank'), mix: mix(['ghoul', 12]), level, spacing: 1.0, packId: 'firstHorde', packTag: 'firstHorde', rot: Math.PI * 0.75, hpMul: HORDE_HP,
-    })));
-    // they come over the rise a moment after the hero arrives — together, as one wave (the AI fans them into a
-    // crescent on the way in; a long start stagger strung them out into a conga line)
-    for (const m of horde) { m.aggroDelay = 0.7 + rng.range(0, 0.3); m.dmg *= HORDE_DMG; m.cdMul = HORDE_CD; }
-    // feel r3: the horde used to enter the top screen edge ~1 s before contact. An alarm bell, the horde's roar, and the
-    // camera leans toward the wave while it pours down the road (released when the first body is close)
-    M.later(0.25, () => G.audio?.ambience?.event?.('bell'));
-    M.later(0.9, () => {
-      G.ui?.toast?.('Captain Hagen: "They\'re at the gate! Hold the road!"', 4);
-      G.audio?.ambience?.event?.('horde');
-    });
-    let watchT = 0;
-    const watch = () => {
-      watchT += 0.1;
-      const pl = G.player;
-      if (!pl || !pl.alive || G.state !== 'playing' || watchT > 9) { G.cam?.attend?.(null); return; }
-      let cx = 0, cz = 0, n = 0, near = 1e9;
-      for (const m of horde) {
-        if (!m.alive || !m.aggro || m.packId !== 'firstHorde') continue;   // pooled actors get reused by later spawns
-        const d = Math.hypot(m.pos.x - pl.pos.x, m.pos.z - pl.pos.z);
-        near = Math.min(near, d);
-        if (d < 30) { cx += m.pos.x; cz += m.pos.z; n++; }
-      }
-      if (near < 5.5) { G.cam?.attend?.(null); return; }
-      if (n) G.cam?.attend?.(cx / n, cz / n, { share: 0.3, max: 3.2, dur: 0.4 });
-      M.later(0.1, watch);
-    };
-    M.later(0.8, watch);
+  // erst nach Aleits Abschied (Prolog); alte Spielstände ohne Prolog-Eintrag zählen als „verabschiedet“
+  const q = (G.character && G.character.quests) || {};
+  const prologueDone = !q.aleitsHint || q.aleitsHint.state === 'done' || (q.ashAtTheGate && q.ashAtTheGate.state !== 'locked');
+  if (nearGate && fresh && prologueDone) {
+    add(spawnGateHorde({ M, rng, level }));
+  } else if (fresh) {
+    // Prolog (Wendelhain): die Horde kommt erst, wenn der Held sich nach Aleits Abschied dem Tor nähert (quests/worldQuests.js)
   } else if (Z('gateHill')) {
     const g = Z('gateHill');
     add(pack(g.x, g.z, mix(['ghoul', 12], ['archer', 2])));

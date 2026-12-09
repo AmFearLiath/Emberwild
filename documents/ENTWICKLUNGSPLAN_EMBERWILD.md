@@ -405,9 +405,30 @@ achtfach gezeichnet (Kamera, Sonnenschatten, 6 Seiten des Laternen-Punktlichts),
   (auch mit verstecktem Canvas); die Bildzeit ist dort das aussagekräftige Maß.
 
 **Story-Einstieg (Story-Bibel §4 „Ablauf Akt I“, Grundlagen §5.4)**
-- [ ] S1 Prolog „Aleits letzter Hinweis“: Ein neues Spiel beginnt in Wendelhain an Aleits Kräuterhütte (Osthof der Wendelauen),
+- [x] S1 Prolog „Aleits letztes Wort“ (`aleitsHint`): Ein neues Spiel beginnt in Wendelhain an Aleits Kräuterhütte (Osthof der Wendelauen),
   nicht vor dem Tor. Abschied am Sterbebett (Dialog), Erbstück „Aleits Splitter“ (Kristallsplitter in Holz), Auftrag: nach Hallstein zu Maren.
-- [ ] S2 Die erste Horde stürmt das Tor, wenn der Held sich ihm nähert (nicht mehr beim Laden). Kampfeinführung auf dem Weg.
-- [ ] S3 Questkatalog bereinigen: Die alte Truhen-Quest (`ew_act1_mothers_hint`, nicht abschließbar) und die doppelte Schrein-Quest
+- [x] S2 Die erste Horde stürmt das Tor, wenn der Held sich ihm nähert (nicht mehr beim Laden). Kampfeinführung auf dem Weg.
+- [x] S3 Questkatalog bereinigen: Die alte Truhen-Quest (`ew_act1_mothers_hint`, nicht abschließbar) und die doppelte Schrein-Quest
   weichen dem Prolog; Siedlungsstufe 2 hängt am Klangturm (`silentBell`).
-- [ ] S4 Erste Station: Bei der ersten Aktivierung erklärt ein kurzer Text Registrierung und Rekonstruktion (Grundlagen §8).
+- [x] S4 Erste Station: Bei der ersten Aktivierung erklärt ein kurzer Text Registrierung und Rekonstruktion (Grundlagen §8).
+
+**Umsetzung Story-Einstieg (Details)**
+- Aleits Kräuterhütte (`healer_hut` aus dem Stadt-Baukasten) steht am Osthof (62, 100), Tür zur Straße nach Hallstein. Aleit
+  (Baukasten-Figur, graue Flechte) sitzt auf einer Bank davor (`Sitting_Idle_Loop`). Neue Helden beginnen vor ihr
+  (`greyfields` `spawn` ist ein Getter: Prolog offen → Hütte, sonst Tor).
+- Dialog (6 Seiten, `data/text/dialogue.js` `aleit`): Orden der Stille, Vater aus Uldrun, der Splitter, „Geh zum Turm, der von
+  selbst läutet. Maren weiß, welchen ich meine.“ Nach der letzten Seite: Quest erfüllt, Flag `aleitShard`, Aleit kommt langsam
+  zur Ruhe (Animation läuft aus). Später steht die Bank leer.
+- „Sturm auf Hallstein“ braucht jetzt den Prolog. Die Torhorde erscheint erst, wenn der Held danach bis auf 24 m ans Tor kommt
+  (`WorldQuests._updatePrologue`, `spawnGateHorde` in `world/spawns.js`).
+- Alte Spielstände: Wer „Sturm auf Hallstein“ begonnen oder die Horde gebrochen hat, bekommt den Prolog still als erledigt.
+- Intro-Text endet jetzt vor dem Abschied (er nimmt ihn nicht mehr vorweg).
+- Neuer Held trat in das Gebiet ein, bevor `G.character` gesetzt war (Quests blieben gesperrt): Quests holen den Gebietseintritt
+  beim Wechsel nach „playing“ nach.
+
+**Offen nach P1**
+- Der Wanderer (Vaelith) als erste Begegnung am Klangturm nach dem Taktgeber (Story-Bibel §4, Schritt 3).
+- Kampfeinführung an den Dorfrändern von Wendelhain (kleine Gruppe vor der Horde), Hinweis-Texte für Ausweichen/Fähigkeiten.
+- Die Akt-II–VI-Katalogquests (`ew_act2_*` …) können wie die alten Akt-I-Einträge nicht fortschreiten (nur Basis-Quests werden
+  ausgewertet): Sie brauchen echte Ziele in der Welt, sobald die Gebiete dafür existieren.
+- Aleits Kopf: die Flechte des Orc-Haarteils wirkt etwas jung; eigenes älteres Gesicht/Haar wäre besser.

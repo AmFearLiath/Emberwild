@@ -552,10 +552,19 @@ export default {
     }
   },
   "quests": {
+    "aleitsHint": {
+      "title": "Aleits letztes Wort",
+      "summary": "Setz dich zu deiner Mutter an ihre Kräuterhütte in Wendelhain.",
+      "description": "Aleit ist seit Tagen nicht mehr von der Bank vor der Kräuterhütte aufgestanden. Heute Morgen hat sie nach dir gefragt. Sie hat dir dein Leben lang etwas verschwiegen, und sie will es sagen, solange sie noch kann.",
+      "completeText": "Aleit schläft in der Sonne ein und wacht nicht mehr auf. Der Splitter in deiner Hand ist warm. Hallstein liegt im Südwesten, wo die Straße auf das Burgtor trifft.",
+      "objectives": {
+        "farewell": "Setz dich zu deiner Mutter an die Kräuterhütte"
+      }
+    },
     "ashAtTheGate": {
       "title": "Sturm auf Hallstein",
       "summary": "Zerschlage die Welklinge vor dem Tor von Burg Hallstein.",
-      "description": "Aus den Wendelauen strömen Welklinge auf die Burg zu, Tiere und Menschen, die die Glut ausgezehrt hat. Hauptmann Hagen hat das Tor hinter dir verriegelt. Wenn du nach Hallstein willst, musst du durch sie hindurch.",
+      "description": "Auf dem Weg nach Hallstein siehst du sie: Welklinge strömen aus den Wendelauen auf die Burg zu, Tiere und Menschen, die die Glut ausgezehrt hat. Hauptmann Hagen hat das Tor verriegelt. Wenn du zu Maren willst, musst du durch sie hindurch.",
       "completeText": "Das Tor hält. Hauptmann Hagen lässt dich ein und fragt nicht, wo du so kämpfen gelernt hast.",
       "objectives": {
         "horde": "Zerschlage die Welklinge am Tor"
@@ -775,6 +784,13 @@ export default {
     "rift": "Eine Wunde in der Welt",
     "town": "Das Feuer von Hallstein"
   },
+  "stations": {
+    "discovered": "Station registriert: {name}",
+    "sub_on": "Station · Reisen",
+    "sub_off": "Unbekannte Station",
+    "hagen_call": "Hauptmann Hagen: „Sie sind am Tor! Haltet die Straße!“",
+    "first_register": "Der Stein summt, und etwas greift durch dich hindurch. Die Station hat deine Signatur gespeichert. Fällst du, baut das alte Netz dich hier wieder auf."
+  },
   "intro": {
     "skip": "Esc / Leertaste / Klick — Überspringen",
     "lines": [
@@ -782,9 +798,9 @@ export default {
       "Vor vierhundert Jahren zerriss es. Man nennt es den Bruch. Städte fielen, und die Völker über und unter dem Stein verschlossen alle Wege zueinander.",
       "Seitdem schlafen die alten Knoten unter Siegeln aus Stein und Kristall. Doch die Siegel bröckeln.",
       "Wo die Glut austritt, verwelkt das Land. Tiere verformen sich, alte Wächter erwachen, und ein Turm in den Auen läutet, ohne dass jemand am Seil zieht.",
-      "In Wendelhain stirbt eine Kräuterkundige namens Aleit. Ihre letzten Worte gelten ihrem Kind: Geh zum Turm, der von selbst läutet.",
-      "Sie hinterlässt einen Kristallsplitter, in Holz gefasst. Er glimmt, sobald du ihn berührst.",
-      "Jemand sieht dir nach, als du nach Hallstein aufbrichst. Er wartet schon sehr lange."
+      "In Wendelhain sitzt eine Kräuterkundige namens Aleit vor ihrer Hütte. Sie weiß, dass ihr nicht mehr viel Zeit bleibt.",
+      "Ein Leben lang hat sie ihrem Kind etwas verschwiegen. Heute will sie es sagen.",
+      "Und irgendwo unter den Auen wartet jemand darauf, dass du zuhörst. Er wartet schon sehr lange."
     ]
   },
   "talents": {

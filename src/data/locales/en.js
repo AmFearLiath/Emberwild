@@ -552,10 +552,19 @@ export default {
     }
   },
   "quests": {
+    "aleitsHint": {
+      "title": "Aleit's Last Word",
+      "summary": "Sit with your mother at her herb hut in Wendelhain.",
+      "description": "Aleit has not left her bench in front of the herb hut for days. This morning she asked for you. She has kept something from you all your life, and she wants to say it while she still can.",
+      "completeText": "Aleit falls asleep in the sun and does not wake. The shard in your hand is warm. Hallstein lies to the south-west, where the road meets the castle gate.",
+      "objectives": {
+        "farewell": "Sit with your mother at her herb hut"
+      }
+    },
     "ashAtTheGate": {
       "title": "Storm on Hallstein",
       "summary": "Break the witherlings outside the gate of Hallstein Castle.",
-      "description": "Witherlings are pouring out of the Wendelauen toward the castle: beasts and people the ember has hollowed out. Captain Hagen has barred the gate behind you. If you want into Hallstein, you go through them.",
+      "description": "On the road to Hallstein you see them: witherlings pouring out of the Wendelauen toward the castle, beasts and people the ember has hollowed out. Captain Hagen has barred the gate. If you want to reach Maren, you go through them.",
       "completeText": "The gate holds. Captain Hagen lets you in and does not ask where you learned to fight like that.",
       "objectives": {
         "horde": "Break the witherlings at the gate"
@@ -775,6 +784,13 @@ export default {
     "rift": "A wound in the world",
     "town": "The Fire of Hallstein"
   },
+  "stations": {
+    "discovered": "Station registered: {name}",
+    "sub_on": "Station · travel",
+    "sub_off": "Undiscovered station",
+    "hagen_call": "Captain Hagen: \"They're at the gate! Hold the road!\"",
+    "first_register": "The stone hums and something reaches through you. The station has stored your signature. If you fall, the old network will rebuild you here."
+  },
   "intro": {
     "skip": "Esc / Space / click — skip",
     "lines": [
@@ -782,9 +798,9 @@ export default {
       "Four hundred years ago it tore. They call it the Breaking. Cities fell, and the peoples above and below the stone sealed every road between them.",
       "Now the old nodes sleep beneath seals of stone and crystal, and the seals are crumbling.",
       "Where the ember leaks, the land withers. Beasts twist, old wardens wake, and a tower in the meadows chimes with no hand on the rope.",
-      "In Wendelhain a herbalist named Aleit dies. Her last words are for her child: go to the tower that rings on its own.",
-      "She leaves a crystal shard set in wood. It glows when you touch it.",
-      "Someone is watching you set out for Hallstein. He has been waiting a very long time."
+      "In Wendelhain a herbalist named Aleit sits in front of her hut. She knows she does not have much time left.",
+      "All her life she has kept something from her child. Today she means to say it.",
+      "And somewhere beneath the meadows, someone is waiting for you to listen. He has been waiting a very long time."
     ]
   },
   "talents": {

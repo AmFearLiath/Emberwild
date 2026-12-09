@@ -20,9 +20,9 @@ export const INTRO_LINES = [
   'Four hundred years ago it tore. They call it the Breaking. Cities fell, and the peoples above and below the stone sealed every road between them.',
   'Now the old nodes sleep beneath seals of stone and crystal, and the seals are crumbling.',
   'Where the ember leaks, the land withers. Beasts twist, old wardens wake, and a tower in the meadows chimes with no hand on the rope.',
-  'In Wendelhain a herbalist named Aleit dies. Her last words are for her child: go to the tower that rings on its own.',
-  'She leaves a crystal shard set in wood. It glows when you touch it.',
-  'Someone is watching you walk toward Hallstein. He has been waiting a very long time.',
+  'In Wendelhain a herbalist named Aleit sits in front of her hut. She knows she does not have much time left.',
+  'All her life she has kept something from her child. Today she means to say it.',
+  'And somewhere beneath the meadows, someone is waiting for you to listen. He has been waiting a very long time.',
 ];
 
 const WARM_KEY = new THREE.Color(0xffbf85), WARM_GND = new THREE.Color(0x6a4630), WARM_FOG = new THREE.Color(0x4e4239), WARM_TINT = new THREE.Color(1.06, 1.0, 0.92);
