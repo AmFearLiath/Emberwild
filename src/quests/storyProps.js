@@ -53,7 +53,8 @@ export class StoryProps {
   enter(area, level) {
     this.exit();
     this.area = area; this.level = level || G.world?.current?.level || 1;
-    for (const p of STORY_PROPS) if (p.area === area) this._sync(p.quest);
+    // gefundene Objekte aller laufenden Story-Quests nachzählen (auch aus anderen Gebieten)
+    for (const qid of new Set(STORY_PROPS.map((p) => p.quest))) this._sync(qid);
     this._refresh(true);
   }
 
@@ -88,6 +89,17 @@ export class StoryProps {
     for (const L of this.live.values()) {
       if (L.anim) L.anim(this._t, dt, L);
     }
+  }
+
+  /** Gebiet des nächsten noch offenen Objekts zu einem Ziel (für Marker über Gebietsgrenzen): {area, level} | null.
+   *  Bevorzugt das aktuelle Gebiet, sonst die Reihenfolge in storyPropsData.js. */
+  areaOf(t) {
+    const open = STORY_PROPS.filter((p) => !p.npc && (p.id === t || target(p) === t) && this.q.state(p.quest) === 'active' && !this.done(p));
+    if (!open.length) return null;
+    const curLv = G.world?.current?.level || 1;
+    const here = open.find((p) => p.area === G.world?.id && (p.level || 1) === curLv);
+    const p = here || open[0];
+    return { area: p.area, level: p.level || 1 };
   }
 
   handles(t) { return STORY_PROPS.some((p) => p.id === t || target(p) === t || p.npc === t); }

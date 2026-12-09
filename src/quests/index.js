@@ -503,6 +503,12 @@ export class QuestSystem {
       let obj = st === 'active' ? this.objective(q.id) : null;
       let marker = obj ? (obj.marker || (obj.target ? { area: obj.area, target: obj.target } : null)) : { area: 'town', target: q.giver };
       if (!marker) continue;
+      // Story-Objekte (z. B. fünf Notizen an fünf Orten): zum nächsten offenen Objekt führen, auch in andere Gebiete.
+      // (Der Katalog trägt bei Zielen ohne Gebiet von selbst eines ein, darauf ist hier kein Verlass.)
+      if (obj && obj.type === 'interact' && this.world?.act2?.story?.handles?.(marker.target)) {
+        const at = this.world?.act2?.story?.areaOf?.(marker.target);
+        if (at) marker = { ...marker, area: at.area, level: at.level };
+      }
       const loc = locate(marker.target, marker.area, marker.level, this);
       if (!loc) continue;
       const title = G.t?.(`quests.${q.id}.title`) || q.title;
