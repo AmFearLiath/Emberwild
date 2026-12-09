@@ -444,14 +444,14 @@ export class AnimalManager {
 
     const spawns = [];
     if (areaId === 'town') {
-      // Emberwatch settlement animals - strictly placed within inner districts
+      // Hallstein: Nutztiere im Hofviertel (SO), Hunde am Wohnviertel und am Tor, der Schimmel am Gestüt
       spawns.push(this.spawn('horse_white', 20, 18, { tameness: 100, isMount: true, tier: 2, rarity: 'rare', name: 'Königs-Schimmel' }));
-      spawns.push(this.spawn('shiba', 5, 6, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
-      spawns.push(this.spawn('husky', -6, -2, { tameness: 100, isTamed: true, tier: 2, rarity: 'magic' }));
-      spawns.push(this.spawnHerd('cow', 3, -22, 18, 4, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
-      spawns.push(this.spawn('donkey', 16, -10, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
-      spawns.push(this.spawn('sheep', -16, 22, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
-      spawns.push(this.spawn('pig', -20, 24, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
+      spawns.push(this.spawn('shiba', -13, 21.5, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
+      spawns.push(this.spawn('husky', 6, -36, { tameness: 100, isTamed: true, tier: 2, rarity: 'magic' }));
+      spawns.push(this.spawnHerd('cow', 3, 33, 24, 3, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
+      spawns.push(this.spawn('donkey', 21.5, 8.5, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
+      spawns.push(this.spawn('sheep', 38, 26, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
+      spawns.push(this.spawn('pig', 6, 38.5, { tameness: 100, isTamed: true, tier: 1, rarity: 'common' }));
     } else if (areaId === 'greyfields') {
       // Extensive, landmark-distributed ecosystem across all of The Grey Fields
 

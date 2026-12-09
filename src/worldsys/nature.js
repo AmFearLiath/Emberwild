@@ -360,9 +360,14 @@ export class NatureManager {
 
   async onAreaEnter(areaId) {
     this.clear();
+    // Gebietswechsel während des Aufbaus (z. B. Titelbild-Hintergrund → Hallstein): der alte Aufbau bricht ab,
+    // sonst landeten Hain-Heiligtümer der Wendelauen in der Stadt
+    const token = (this._areaToken = (this._areaToken || 0) + 1);
+    this._stale = () => token !== this._areaToken || G.world?.id !== areaId;
 
     // Ensure architectural kits (env_props, env_town, env_fields) are loaded for building Grove Monuments
     await Promise.all([loadKit(PROPS_GLB), loadKit(TOWN_GLB), loadKit(FIELDS_GLB)]);
+    if (this._stale()) return;
 
     if (areaId === 'town') {
       await this._populateTownNature();
@@ -380,7 +385,16 @@ export class NatureManager {
   /** Build the 5 Grove Sanctuaries in The Grey Fields. */
   async _populateGreyfieldsGroves() {
     const healedSet = this.getHealedSet();
+    const stale = this._stale || (() => false);
+    const drop = (rec) => {   // veralteter Aufbau: diesen Hain wieder entfernen
+      const i = this.groves.indexOf(rec);
+      if (i >= 0) this.groves.splice(i, 1);
+      try { rec.interactHandle?.remove?.(); } catch (e) { /* */ }
+      try { rec.light?.remove?.(); } catch (e) { /* */ }
+      rec.group.parent?.remove(rec.group);
+    };
     for (const def of GREYFIELDS_GROVES) {
+      if (stale()) return;
       const isHealed = healedSet.has(def.id);
       const groveGroup = new THREE.Group();
       groveGroup.name = def.id;
@@ -406,6 +420,7 @@ export class NatureManager {
 
       // Build the visible 3D Druidic Stone Sanctuary Building at the center of the grove
       await this._buildGroveMonument(rec);
+      if (stale()) { drop(rec); return; }
 
       if (isHealed) {
         this._tintMonument(rec, true);
@@ -414,6 +429,7 @@ export class NatureManager {
         this._tintMonument(rec, false);
         await this._buildCorruptedPerimeter(rec);
       }
+      if (stale()) { drop(rec); return; }
     }
 
     if (this.groves.length > 0 && this.groves.every((g) => g.healed)) {

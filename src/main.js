@@ -51,13 +51,13 @@ import { installTalents } from './game/talents.js';
 import { installInventory } from './inventory/index.js';
 import { installRift } from './rift/index.js'; // G.rift: rift mode (src/rift/, area rift, src/ui/rift.js)
 import { installModes } from './modes/index.js'; // G.demo (F3) + G.companion (B): shared bot brain (src/modes/)
-import { installNpcs } from './npcs/index.js?v=78'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
+import { installNpcs } from './npcs/index.js?v=79'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
 import { installDialogue } from './ui/dialogue.js'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
 import { installProgression } from './quests/install.js'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
 import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes Ziel benutzen / aufheben
-import { installWorldsys } from './worldsys/index.js?v=137'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
+import { installWorldsys } from './worldsys/index.js?v=138'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
 import { catalog } from './core/catalog/index.js';
 
 const VERSION = '1.0.0';
@@ -155,7 +155,7 @@ async function boot() {
   G.world.defaultSeed = params.get('seed') || '1337';
   G.world.register('greyfields', () => import('./world/areas/greyfields.js'), { name: 'The Wendelauen', level: 1 });
   // SYSTEMS: other areas register here (town, belltower, catacombs, hollow, ashthrone, rift)
-  G.world.register('town', () => import('./world/areas/town.js'), { name: 'Hallstein', level: 1 });
+  G.world.register('town', () => import('./world/areas/town.js?v=2'), { name: 'Hallstein', level: 1 });
   G.world.register('rift', () => import('./world/areas/rift.js'), { name: 'The Rift', level: 1 });
   G.world.register('catacombs', () => import('./world/areas/catacombs.js'), { name: 'The Sunken Archive', level: 1 });
   G.world.register('belltower', () => import('./world/areas/belltower.js'), { name: 'The Chiming Tower', level: 1 });

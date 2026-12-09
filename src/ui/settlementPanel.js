@@ -3,7 +3,7 @@
 import { G } from '../core/G.js';
 import { el, loadCSS, injectCSS } from './dom.js';
 import { crownBarFrameURL, leatherURL, flourishURL, slotFrameURL, frameURL } from './inventory/art.js';
-import { BUILDING_DEFS, TOWN_WORKERS, BUILDING_FOCUS_DEFS } from '../worldsys/settlement.js?v=96';
+import { BUILDING_DEFS, TOWN_WORKERS, BUILDING_FOCUS_DEFS } from '../worldsys/settlement.js?v=136';
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 import {
   CROWN_MEDALLION_SVG,

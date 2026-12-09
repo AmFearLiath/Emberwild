@@ -7,7 +7,7 @@ import { G } from '../core/G.js';
 import { t } from '../core/i18n.js';
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB, addCollider, removeCollider } from './common.js';
 import { ringTexture } from './waypoints.js';
-import { TOWN_POIS, VILLAGER_PROFILES } from '../npcs/villagerAI.js?v=79';
+import { TOWN_POIS, VILLAGER_PROFILES } from '../npcs/villagerAI.js?v=80';
 import { TOWN_WORKERS, WORKER_RANKS, PROMOTION_COSTS } from './settlementWorkers.js?v=79';
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 import { SETTLEMENT_INCIDENTS, calculateDefenseScore, pickNextIncident, registerSettlementIncident, getIncidentText, MAJOR_CRISES, pickNextMajorCrisis, registerMajorCrisis, getMajorCrisisText, calculateMasterCrisisChance } from './settlementCrises.js?v=79';
@@ -101,11 +101,11 @@ export const BUILDING_DEFS = [
     icon: '🪵',
     category: 'Rohstoffe & Handwerk',
     categoryGroups: ['craft'],
-    x: -24.0,
-    z: 22.0,
+    x: -28.0,
+    z: -31.0,
     rot: -Math.PI / 4,
     radius: 4.0,
-    workSpot: { x: -20.8, z: 19.8, rot: 2.35 },
+    workSpot: { x: -24.8, z: -33.2, rot: 2.35 },
     desc: 'Verarbeitet Stämme aus dem Umland zu edlem Bauholz und versorgt die Werkstätten von Hallstein.',
     tiers: [
       {
@@ -137,11 +137,11 @@ export const BUILDING_DEFS = [
     icon: '🪨',
     category: 'Rohstoffe & Handwerk',
     categoryGroups: ['craft', 'defense'],
-    x: -26.0,
-    z: -20.0,
+    x: -28.0,
+    z: -14.0,
     rot: Math.PI / 4,
     radius: 4.0,
-    workSpot: { x: -22.5, z: -17.5, rot: -2.35 },
+    workSpot: { x: -24.5, z: -11.5, rot: -2.35 },
     desc: 'Bricht Quadersteine und schmilzt Roheisen für Mauern, Türme und schwere Rüstungen.',
     tiers: [
       {
@@ -215,11 +215,11 @@ export const BUILDING_DEFS = [
     icon: '🐎',
     category: 'Natur & Landwirtschaft',
     categoryGroups: ['nature'],
-    x: 22.0,
-    z: 22.0,
+    x: 25.0,
+    z: 16.0,
     rot: Math.PI,
     radius: 4.8,
-    workSpot: { x: 22.0, z: 18.0, rot: 0 },
+    workSpot: { x: 25.0, z: 12.0, rot: 0 },
     desc: 'Beheimatet gezähmte Reitpferde und treue Begleithunde auf den Südost-Koppeln von Hallstein, mit offenem Zugang zum Dorf.',
     tiers: [
       {
@@ -415,12 +415,12 @@ export const BUILDING_DEFS = [
     icon: '🌾',
     category: 'Natur & Landwirtschaft',
     categoryGroups: ['nature'],
-    x: -26.0,
-    z: 28.0,
+    x: 30.0,
+    z: 33.0,
     rot: 1.874,
     radius: 4.5,
-    workSpot: { x: -23.5, z: 26.5, rot: 0.3 },
-    spawnsNpc: { id: 'gerwin', x: -23.5, z: 26.5, rot: 0.3 },
+    workSpot: { x: 32.5, z: 31.5, rot: 0.3 },
+    spawnsNpc: { id: 'gerwin', x: 32.5, z: 31.5, rot: 0.3 },
     desc: 'Baut lebenswichtiges Ur-Getreide und Feldfrüchte an und beherbergt Farmtiere wie Kühe, Schafe, Schweine und Alpakas in weitläufigen Koppeln.',
     tiers: [
       {

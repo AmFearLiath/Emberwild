@@ -68,22 +68,12 @@ export default {
       return edge > 0 && edge < 7 ? smoothstep(0.45, 0.75, noise(x * 0.11 + 7, z * 0.11, 3)) * smoothstep(7, 2, edge) * 0.85 : 0;
     });
     splat.fill(0, (x, z) => (Math.abs(x) > H + 1 || Math.abs(z) > H + 1 ? smoothstep(0.35, 0.7, noise(x * 0.03, z * 0.03, 3)) : 0));
-    // cobbled road from the gate to the square, the square around the fire, lanes to the districts
+    // Dorfplan (siehe VILLAGE unten): gepflasterte Hauptstraßen vom Marktplatz in alle vier Richtungen, schmalere
+    // Gassen in die Viertel. Kanal 2 = Pflaster, Kanal 1 = festgetretene Erde.
     const C = TOWN.campfire;
-    splat.polyline(2, [{ x: 0, z: -(H + 6) }, { x: 0, z: -H }, { x: 0, z: -18 }, { x: 0, z: C.z }], 4.6, 1.4);
-    splat.circle(2, C.x, C.z, 8.5, 1, 0.45);
-    splat.polyline(2, [{ x: C.x, z: C.z }, { x: TOWN.waypoint.x, z: TOWN.waypoint.z }, { x: 0, z: 26 }], 4.0, 1.2);
-    splat.circle(2, TOWN.waypoint.x, TOWN.waypoint.z, 3.8, 1, 0.5);
-    splat.circle(2, 0, 26, 4.8, 1, 0.5); // Monument Plaza
-    // West craft avenue (to blacksmith, lumber mill, mason guild)
-    splat.polyline(2, [{ x: -4, z: 1 }, { x: -25, z: 0 }], 3.4, 1.2, 0.85);
-    splat.polyline(1, [{ x: -16, z: 0 }, { x: -24, z: 22 }], 3.2, 1.3, 0.85);
-    splat.polyline(1, [{ x: -16, z: 0 }, { x: -26, z: -20 }], 3.2, 1.3, 0.85);
-    // East market & nature avenue (to tavern, stables, druid sanctuary)
-    splat.polyline(2, [{ x: 4, z: 1 }, { x: 16, z: 0 }, { x: 26, z: -4 }], 3.4, 1.2, 0.85);
-    splat.circle(2, 16.5, -4.5, 4.0, 0.9, 0.6); // apron connecting East road to Mirela's stall
-    splat.polyline(1, [{ x: 16, z: 0 }, { x: 26, z: -22 }], 3.2, 1.3, 0.85);
-    splat.polyline(1, [{ x: 16, z: 2 }, { x: 22, z: 22 }], 3.4, 1.3, 0.85);
+    for (const r of VILLAGE.streets) splat.polyline(2, r.pts, r.w, 1.2, r.k ?? 0.95);
+    for (const r of VILLAGE.lanes) splat.polyline(r.paved ? 2 : 1, r.pts, r.w, 1.3, r.k ?? 0.85);
+    for (const c of VILLAGE.plazas) splat.circle(2, c.x, c.z, c.r, c.k ?? 1, c.soft ?? 0.45);
 
     // Apply player's custom painted paths & ground
     G.buildMode?.applySavedGroundPaint?.(splat, 'town');
@@ -139,6 +129,7 @@ export default {
     // ---------------------------------------------------------------- the square: campfire, stash, waypoint
     // All 16 movable town structures (campfire, benches, waypoint, stash, well, stall, healer hut, houses)
     // are spawned dynamically by TownStructuresManager so the player has 100% full building control!
+    migrateTownLayout();
     if (G.townStructures) {
       G.townStructures.spawnAll(group);
     }
@@ -156,11 +147,15 @@ export default {
 
     // ---------------------------------------------------------------- merchant (E) & healer (NE)
     const stallDef = G.townStructures?.getStructureDef('town_stall') || { x: 16.5, z: -8.0, rot: 0 };
-    const merchSpot = { x: stallDef.x - 2.3, z: stallDef.z + 1.3, rot: stallDef.rot + 0.35 };
+    const merchSpot = local(stallDef, -2.3, 1.3, 0.35);
 
     const healDef = G.townStructures?.getStructureDef('town_healer') || { x: 18, z: -20, rot: -0.35 };
     const healSpot = { x: healDef.x - 0.9, z: healDef.z + 3.4, rot: healDef.rot };
     await ctx.progress(0.6, 'Raising the houses…');
+
+    // ---------------------------------------------------------------- Marktplatz, Gassen, Wohnviertel
+    await ctx.progress(0.65, 'Aufbau der Marktstände…');
+    placeVillage(T, rng.fork('village'));
 
     // ---------------------------------------------------------------- village amenities & flora
     // Lanterns, benches, carts, braziers and trees are spawned dynamically by TownStructuresManager!
@@ -217,20 +212,20 @@ export default {
       { id: 'lys', x: 6.5, z: 8.5, rot: -PI / 2, mode: 'wander', wander: [[6.5, 8.5], [9.5, 5.5], [-3.5, -6.5], [-8.6, -7.5], [3.8, 10], [-6.5, 4.5]] },
       { id: 'kael', x: -3.6, z: -1.6, rot: -2.03, mode: 'work' },
       { id: 'garrick', x: 5.8, z: 21.2, rot: 0.32, mode: 'work' },
-      { id: 'senna', x: 9.7, z: 7.5, rot: PI / 2, mode: 'work' },
-      { id: 'boran', x: -22.5, z: -17.5, rot: -2.35, mode: 'work' },
+      { id: 'senna', x: 12.2, z: -17.2, rot: -PI / 2, mode: 'work' },
+      { id: 'boran', x: -24.5, z: -11.5, rot: -2.35, mode: 'work' },
       { id: 'darin', x: -25.2, z: -3.5, rot: 0, mode: 'work' },
       { id: 'elise', x: 21.5, z: -2.5, rot: -PI / 2, mode: 'work' },
       // Questgeber der Nebenquests (Hunger-Rudel, Herbsternte, verlorenes Vieh): fehlten bisher im Dorf,
       // ihre Quests ließen sich deshalb nie abgeben. Tagesablauf: villagerAI (torin / gerwin / martha).
       { id: 'torin', x: -3.4, z: -38.8, rot: PI / 2 - 0.4, mode: 'work' },
-      { id: 'gerwin', x: -23.5, z: 26.5, rot: 0.3, mode: 'work' },
-      { id: 'martha', x: 22.0, z: 22.0, rot: PI, mode: 'work' },
+      { id: 'gerwin', x: 32.5, z: 31.5, rot: 0.3, mode: 'work' },
+      { id: 'martha', x: 21.5, z: 22.5, rot: PI, mode: 'work' },
     ];
     if (wrenHome) npcSpots.push({ id: 'wren', x: -0.8, z: 8.2, rot: PI * 0.9, mode: 'idle', talkEvery: 8 });
-    if (voranHome) npcSpots.push({ id: 'voran', x: -26.0, z: -17.0, rot: 0.8, mode: 'work' });
+    if (voranHome) npcSpots.push({ id: 'voran', x: -26.5, z: -9.5, rot: 0.8, mode: 'work' });
     if (lyraHome) npcSpots.push({ id: 'lyra', x: 23.5, z: -17.5, rot: -1.2, mode: 'work' });
-    if (theronHome) npcSpots.push({ id: 'theron', x: 19.5, z: 18.0, rot: 0.5, mode: 'work' });
+    if (theronHome) npcSpots.push({ id: 'theron', x: 20.5, z: 14.0, rot: 0.5, mode: 'work' });
     if (kaelenHome) npcSpots.push({ id: 'kaelen', x: -22.0, z: -3.0, rot: -1.5, mode: 'work' });
     if (G.npcs) {
       await Promise.all(npcSpots.map((n) => G.npcs.spawn(n.id, n.x, n.z, n.rot, { ...n, parent: group }).catch((e) => console.warn('[town] npc', n.id, e))));
@@ -307,6 +302,142 @@ export default {
     };
   },
 };
+
+// ------------------------------------------------------------------------------------------------ Dorfplan
+// Hallstein als gewachsenes kleines Dorf (Norden = −Z, das Tor liegt im Norden):
+//  * Marktplatz um das Ratsfeuer (Ø 24 m, gepflastert) mit Marens Kontor und drei weiteren Ständen
+//  * vier Hauptstraßen: Torstraße (N), Südstraße zur Station und zum Denkmalplatz, Schmiedegasse (W), Händlergasse (O)
+//  * Handwerkerviertel NW (Schmiede, Steinmetz, Sägewerk), Kräutergasse NO (Heilerin, Druiden), Gasthaus O,
+//    Hofviertel SO (Gestüt, Plantage, Kornhof), Wohnviertel SW an der Wohngasse mit Brunnenplatz und Gärten
+// Die verschiebbaren Objekte (townStructures) und die Bauplätze (settlement) haben dazu passende Standardplätze.
+export const VILLAGE = {
+  streets: [
+    { name: 'Torstraße', w: 4.6, pts: [{ x: 0, z: -50 }, { x: 0, z: -44 }, { x: 0, z: -10 }] },
+    { name: 'Südstraße', w: 4.2, pts: [{ x: 0, z: 13 }, { x: 0, z: 29 }] },
+    { name: 'Schmiedegasse', w: 4.2, pts: [{ x: -11, z: 2 }, { x: -31, z: 2 }] },
+    { name: 'Händlergasse', w: 4.2, pts: [{ x: 11, z: 2 }, { x: 33, z: 2 }] },
+  ],
+  lanes: [
+    { name: 'Handwerkergasse', w: 3, pts: [{ x: -17, z: 0 }, { x: -19, z: -12 }, { x: -22, z: -24 }, { x: -24, z: -29 }] },
+    { name: 'Kräutergasse', w: 3, pts: [{ x: 2, z: -13 }, { x: 12, z: -13.6 }, { x: 27, z: -14.2 }] },
+    { name: 'Hofgasse', w: 3, pts: [{ x: 20, z: 3 }, { x: 18.2, z: 13 }, { x: 18.4, z: 23 }, { x: 27, z: 27.5 }] },
+    { name: 'Wohngasse', w: 3.4, paved: true, k: 0.8, pts: [{ x: -2, z: 24 }, { x: -40, z: 24 }] },
+    { name: 'Gartenweg 1', w: 1.5, k: 0.7, pts: [{ x: -14.5, z: 25 }, { x: -14.5, z: 41 }] },
+    { name: 'Gartenweg 2', w: 1.5, k: 0.7, pts: [{ x: -23.5, z: 25 }, { x: -23.5, z: 41 }] },
+    { name: 'Gartenweg 3', w: 1.5, k: 0.7, pts: [{ x: -32.5, z: 25 }, { x: -32.5, z: 41 }] },
+    { name: 'Zur Heilerin', w: 2.4, k: 0.7, pts: [{ x: 16.5, z: -13.5 }, { x: 16.8, z: -17 }] },
+    { name: 'Zum Wachhaus', w: 2.2, k: 0.7, pts: [{ x: 2, z: -35.5 }, { x: 14, z: -35.5 }] },
+  ],
+  plazas: [
+    { name: 'Marktplatz', x: 0, z: 2, r: 12.2, soft: 0.4 },
+    { name: 'Station', x: 0, z: 13.5, r: 3.8 },
+    { name: 'Denkmalplatz', x: 0, z: 26, r: 5 },
+    { name: 'Brunnenplatz', x: -21, z: 24.5, r: 3.4 },
+    { name: 'Torplatz', x: 0, z: -40, r: 5 },
+  ],
+};
+
+/** Ab dieser Version stehen die verschiebbaren Objekte und Bauplätze im neuen Dorfplan. */
+const TOWN_LAYOUT = 2;
+const MOVED_IN_LAYOUT_2 = [
+  'town_well', 'town_notice_board', 'town_stall', 'town_house_1', 'town_house_2', 'town_house_4', 'town_house_5', 'town_house_6',
+  'town_cart_broken', 'town_lamp_1', 'town_lamp_2', 'town_lamp_7', 'town_lamp_8', 'town_lamp_9',
+  'town_tree_nw', 'town_tree_se', 'town_tree_ne', 'town_tree_sw', 'town_flowerbed_n', 'town_flowerbed_e', 'town_bush_south',
+  'town_nature_birch_1', 'town_nature_maple_2', 'town_nature_flowers_a', 'town_nature_flowers_b',
+  'town_nature_maple_1', 'town_nature_mushroom_gold',
+  'lumber_mill', 'mason_guild', 'royal_stables', 'ember_farm',
+];
+
+/** Alte Spielstände einmalig auf den Dorfplan umstellen (früher verschobene Objekte, die im neuen Plan umgezogen sind). */
+function migrateTownLayout() {
+  const st = G.settlement?.getState?.();
+  if (!st || (st.townLayout || 0) >= TOWN_LAYOUT) return;
+  if (st.buildingPositions) for (const id of MOVED_IN_LAYOUT_2) delete st.buildingPositions[id];
+  st.townLayout = TOWN_LAYOUT;
+  G.save?.autosave?.('town_layout');
+}
+
+/** Punkt im lokalen Raum eines Objekts (lx nach rechts, lz nach vorn) → Welt; dr dreht die Blickrichtung mit. */
+function local(def, lx, lz, dr = 0) {
+  const r = def.rot || 0, c = Math.cos(r), s = Math.sin(r);
+  return { x: def.x + lx * c + lz * s, z: def.z - lx * s + lz * c, rot: r + dr };
+}
+
+/** Feste Dorfausstattung: Marktstände, Wohnhäuser der Südreihe, Laternen, Wegweiser, Gärten, Hof und Werkstätten. */
+function placeVillage(T, rng) {
+  const at = (id, def, lx, lz, dr = 0, o = {}) => { const p = local(def, lx, lz, dr); return T.put(id, p.x, p.z, { rot: p.rot, ...o }); };
+
+  // Marktstände (Front zum Feuer bzw. zur Straße), jeweils mit Waren
+  const stalls = [
+    { x: -8.6, z: -6.6, rot: PI / 4, goods: 'grain' },
+    { x: -8.6, z: 10.6, rot: 3 * PI / 4, goods: 'crates' },
+    { x: 8.6, z: 10.6, rot: -3 * PI / 4, goods: 'barrels' },
+    { x: -13.5, z: -3.4, rot: 0, goods: 'grain' },
+    { x: 12.5, z: 7.6, rot: PI, goods: 'crates' },
+  ];
+  for (const st of stalls) {
+    T.lit('merchant_stall', st.x, st.z, { rot: st.rot }, { intensity: 10, distance: 7 });
+    if (st.goods === 'grain') { at('sacks', st, -2.7, -0.3, 0.3); at('sacks', st, 2.6, -0.5, -0.4); at('hay_bale', st, 0.4, -2.2, 0.1); }
+    else if (st.goods === 'crates') { at('crate', st, -2.5, -0.4, 0.2); at('crate', st, -2.6, -1.5, 0.6); at('barrel', st, 2.5, -0.6); }
+    else { at('barrels_stack', st, 2.9, -1.4, -0.2); at('barrel', st, -2.5, -0.3); at('sacks', st, -2.6, -1.6, 0.8); }
+  }
+
+  // Wohnviertel: Südreihe der Wohngasse (die Nordreihe sind die verschiebbaren Häuser 1, 2 und 4)
+  for (const [id, x] of [['house_b', -19], ['house_a', -28], ['house_a', -37]]) T.lit(id, x, 31, { rot: PI }, { intensity: 10, distance: 7 });
+  // Gärten hinter den Häusern, Holz für den Winter, Bänke an der Gasse
+  for (const x of [-10, -19, -28, -37]) {
+    T.put('woodpile', x + 2.2, 37.2, { rot: rng.range(-0.3, 0.3) });
+    T.put(rng.chance(0.5) ? 'hay_bale' : 'barrel', x - 2.4, 38.6, { rot: rng.range(0, PI) });
+  }
+  for (const x of [-16, -25, -36.5]) T.put('woodpile', x + 3.9, 13.4, { rot: PI / 2 });
+  T.put('bench', -17.6, 26.8, { rot: -PI / 2 });
+  T.put('bench', -24.4, 26.8, { rot: PI / 2 });
+  T.put('fence_town', -40.4, 36.5, { rot: PI / 2 });
+  T.put('fence_town', -5.6, 36.5, { rot: PI / 2 });
+
+  // Laternen entlang der Straßen und Gassen (die verschiebbaren Laternen ergänzen sie)
+  const lamps = [
+    [-3.2, -32, PI / 2], [3.2, -19, -PI / 2],              // Torstraße
+    [-29, 4.8, PI],                                         // Schmiedegasse
+    [27, 4.8, PI], [32, -0.8, 0],                           // Händlergasse
+    [21, -11.6, PI],                                        // Kräutergasse
+    [-20.6, -6, PI / 2], [-18.6, -20, -PI / 2],             // Handwerkergasse
+    [-20.7, 21.6, PI], [-30, 26.4, 0], [-38.5, 21.6, PI],   // Wohngasse
+    [2.9, 22, -PI / 2],                                     // Südstraße
+    [15.8, 17, PI / 2], [23.5, 23.2, 0],                      // Hofgasse
+  ];
+  for (const [x, z, rot] of lamps) T.lit('lamp_post', x, z, { rot }, { intensity: 14, distance: 8 });
+
+  // Wegweiser an den Abzweigungen
+  for (const [x, z, rot] of [[-3.4, -17.5, PI / 2], [-16.6, 4.8, PI], [-3.4, 21.4, PI / 2], [22.8, 5.2, PI]]) T.put('signpost', x, z, { rot });
+
+  // Torplatz: Wachbank, Vorräte
+  T.put('bench', -6.2, -35.5, { rot: PI / 2 });
+  T.put('barrels_stack', -7.6, -39.6, { rot: 0.1 });
+  T.put('crate', 7.8, -40.2, { rot: 0.4 });
+  T.put('crate', 8.7, -39.4, { rot: 1.1 });
+
+  // Handwerkerviertel: Holz am Sägewerk, Steine und Kisten am Steinmetz
+  T.put('woodpile', -19.4, -30.6, { rot: 0.4 });
+  T.put('log_fallen', -17.4, -27, { rot: 1.2, collide: false });
+  T.put('crate', -31.5, -6.8, { rot: 0.3 });
+  T.put('barrel', -32.4, -5.8);
+
+  // Kräutergasse: eingezäuntes Kräuterbeet neben der Heilerhütte (Arbeitsplatz von Senna)
+  T.put('fence_wood', 11.2, -19.4, { rot: 0 });
+  T.put('fence_wood', 13.2, -19.4, { rot: 0 });
+  T.put('fence_wood', 10.2, -18.4, { rot: PI / 2 });
+  T.put('urn_a', 14.3, -18.8, { rot: 0.4 });
+
+  // Gasthaus: Fässer an der Rückseite
+  T.put('barrels_stack', 31.2, -9.8, { rot: PI / 2 });
+
+  // Hofviertel: Heuwagen, Ballen, Heuhaufen
+  T.put('haycart', 13.4, 24.4, { rot: 0.4 });
+  T.put('hay_bale', 31, 24, { rot: 0.3 });
+  T.put('hay_bale', 32.6, 25.6, { rot: 1.4 });
+  T.put('haystack', 38.6, 30.5, { rot: 0.6 });
+}
 
 function makeMinimap(splat, nav) {
   const size = 256;

@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { cloneNode, TOWN_GLB, PROPS_GLB, FIELDS_GLB, addCollider, removeCollider, root, state } from './common.js';
-import { TOWN_POIS } from '../npcs/villagerAI.js';
+import { TOWN_POIS } from '../npcs/villagerAI.js?v=80';
 
 const PI = Math.PI;
 
@@ -103,9 +103,9 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_well',
     name: 'Steinerner Dorfbrunnen',
     category: 'decor',
-    x: -8.5,
-    z: -12.5,
-    rot: 0.4,
+    x: -21,
+    z: 25.4,
+    rot: 0,
     radius: 2.2,
     pieces: [
       { node: 'well', lx: 0, ly: 0, lz: 0, rot: 0 },
@@ -118,9 +118,9 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_notice_board',
     name: 'Schwarzes Brett von Hallstein',
     category: 'citadel',
-    x: 4.6,
-    z: -15.6,
-    rot: -0.25,
+    x: -4.4,
+    z: -10.6,
+    rot: PI / 2,
     radius: 1.8,
     pieces: [
       { node: 'notice_board', lx: 0, ly: 0, lz: 0, rot: 0 },
@@ -133,9 +133,9 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_stall',
     name: 'Mirelas Marktplatz-Kontor',
     category: 'production',
-    x: 16.5,
-    z: -8.0,
-    rot: 0,
+    x: 8.6,
+    z: -6.6,
+    rot: -PI / 4,
     radius: 3.8,
     pieces: [
       { node: 'merchant_stall', lx: 0, ly: 0, lz: 0, rot: 0 },
@@ -181,23 +181,23 @@ export const TOWN_STRUCTURE_DEFS = [
   // 8. DIE 9 WOHNHÄUSER VON EMBERWATCH (CITIZEN HOUSES)
   {
     id: 'town_house_1',
-    name: 'Bürgerhaus des Nordwestens',
+    name: 'Wohnhaus am Obelisk',
     category: 'housing',
     model: 'house_b',
-    x: -32.5,
-    z: -30.5,
-    rot: PI / 4,
+    x: -16,
+    z: 17.5,
+    rot: 0,
     radius: 3.5,
     pieces: [{ node: 'house_b', lx: 0, ly: 0, lz: 0, rot: 0 }],
     lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
   },
   {
     id: 'town_house_2',
-    name: 'Nordhaus am Torwall',
+    name: 'Wohnhaus an der Wohngasse',
     category: 'housing',
     model: 'house_a',
-    x: -16.5,
-    z: -38.2,
+    x: -25,
+    z: 17.5,
     rot: 0,
     radius: 3.2,
     pieces: [{ node: 'house_a', lx: 0, ly: 0, lz: 0, rot: 0 }],
@@ -217,23 +217,23 @@ export const TOWN_STRUCTURE_DEFS = [
   },
   {
     id: 'town_house_4',
-    name: 'Giebelhaus der Handwerker',
+    name: 'Giebelhaus am Westende der Wohngasse',
     category: 'housing',
     model: 'house_c',
     x: -36.5,
-    z: 26,
-    rot: PI / 2,
+    z: 17.5,
+    rot: 0,
     radius: 3.5,
     pieces: [{ node: 'house_c', lx: 0, ly: 0, lz: 0, rot: 0 }],
     lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
   },
   {
     id: 'town_house_5',
-    name: 'Südhaus am Palisadenwall',
+    name: 'Wohnhaus am Denkmalplatz',
     category: 'housing',
     model: 'house_a',
-    x: -7.5,
-    z: 38.8,
+    x: -10,
+    z: 31,
     rot: PI,
     radius: 3.2,
     pieces: [{ node: 'house_a', lx: 0, ly: 0, lz: 0, rot: 0 }],
@@ -241,12 +241,12 @@ export const TOWN_STRUCTURE_DEFS = [
   },
   {
     id: 'town_house_6',
-    name: 'Osthaus am Brunnenhof',
+    name: 'Bauernhaus am Kornhof',
     category: 'housing',
     model: 'house_b',
-    x: 34.2,
-    z: 34.2,
-    rot: -3 * PI / 4,
+    x: 37.5,
+    z: 20,
+    rot: -PI / 2,
     radius: 3.5,
     pieces: [{ node: 'house_b', lx: 0, ly: 0, lz: 0, rot: 0 }],
     lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
@@ -312,8 +312,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_cart_broken',
     name: 'Alter Handwerker-Karren',
     category: 'decor',
-    x: -15,
-    z: 30.5,
+    x: -24,
+    z: 38.5,
     rot: 2.4,
     radius: 1.8,
     pieces: [{ node: 'cart_broken', lx: 0, ly: 0, lz: 0, rot: 0 }],
@@ -358,9 +358,9 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_lamp_1',
     name: 'Straßenlaterne (Südwest)',
     category: 'decor',
-    x: -16.4,
-    z: 23.6,
-    rot: PI / 4,
+    x: -11.5,
+    z: 21.8,
+    rot: PI,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
     lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
@@ -369,9 +369,9 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_lamp_2',
     name: 'Straßenlaterne (Ost)',
     category: 'decor',
-    x: 19.5,
-    z: -10.5,
-    rot: -PI / 2,
+    x: 10,
+    z: -11.3,
+    rot: PI,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
     lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
@@ -425,8 +425,8 @@ export const TOWN_STRUCTURE_DEFS = [
     name: 'Schmiedestraßen-Laterne',
     category: 'decor',
     x: -14.5,
-    z: 7.5,
-    rot: PI / 4,
+    z: 4.8,
+    rot: PI,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
     lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
@@ -435,9 +435,9 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_lamp_8',
     name: 'Tavernenstraßen-Laterne',
     category: 'decor',
-    x: 14.5,
-    z: 6.5,
-    rot: -PI / 2,
+    x: 12.5,
+    z: -1.6,
+    rot: 0,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
     lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
@@ -446,9 +446,9 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_lamp_9',
     name: 'Schmiede-Laterne',
     category: 'decor',
-    x: -19.8,
-    z: 3.2,
-    rot: PI / 2 + 0.6,
+    x: -21,
+    z: -1.4,
+    rot: 0,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
     lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
@@ -459,8 +459,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_tree_nw',
     name: 'Silber-Birke (Nordwest)',
     category: 'decor',
-    x: -28,
-    z: -18,
+    x: -35,
+    z: -22,
     rot: 1.1,
     radius: 2.2,
     pieces: [
@@ -472,8 +472,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_tree_se',
     name: 'Prächtiger Gold-Ahorn (Südost)',
     category: 'decor',
-    x: 26,
-    z: 14,
+    x: 33,
+    z: 8,
     rot: 2.3,
     radius: 2.2,
     pieces: [
@@ -485,8 +485,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_tree_ne',
     name: 'Hochland-Wächterkiefer (Nordost)',
     category: 'decor',
-    x: 26,
-    z: -25,
+    x: 33,
+    z: -18,
     rot: 0.4,
     radius: 2.0,
     pieces: [
@@ -498,8 +498,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_tree_sw',
     name: 'Mächtige Sommer-Eiche (Südwest)',
     category: 'decor',
-    x: -26,
-    z: 22,
+    x: -41,
+    z: 25,
     rot: 1.8,
     radius: 2.2,
     pieces: [
@@ -537,8 +537,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_flowerbed_e',
     name: 'Blaues Wildblumenbeet Ost',
     category: 'decor',
-    x: 15,
-    z: 20,
+    x: 13,
+    z: 19,
     rot: -0.8,
     radius: 1.8,
     pieces: [
@@ -550,7 +550,7 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_flowerbed_n',
     name: 'Blühender Rosenstrauch Nord',
     category: 'decor',
-    x: -2,
+    x: -6,
     z: -28,
     rot: 0.2,
     radius: 1.8,
@@ -587,8 +587,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_bush_south',
     name: 'Dornenhecke am Südwall',
     category: 'decor',
-    x: -8,
-    z: 28,
+    x: -14.5,
+    z: 37,
     rot: -0.4,
     radius: 1.6,
     pieces: [
@@ -601,8 +601,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_nature_maple_1',
     name: 'Gold-Ahorn (Nord-Allee)',
     category: 'decor',
-    x: -11.5,
-    z: 8.5,
+    x: -16,
+    z: 10,
     rot: 0.3,
     radius: 2.0,
     pieces: [
@@ -613,8 +613,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_nature_birch_1',
     name: 'Silber-Birke (Ost-Promenade)',
     category: 'decor',
-    x: 12.5,
-    z: 9.0,
+    x: 9.5,
+    z: 19.5,
     rot: 0.8,
     radius: 2.0,
     pieces: [
@@ -625,8 +625,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_nature_maple_2',
     name: 'Gold-Ahorn (Süd-Tor)',
     category: 'decor',
-    x: -13.0,
-    z: -9.5,
+    x: -9,
+    z: -24,
     rot: 1.5,
     radius: 2.0,
     pieces: [
@@ -649,8 +649,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_nature_flowers_a',
     name: 'Goldene Wildblumen (Zentrum)',
     category: 'decor',
-    x: -9.5,
-    z: 7.2,
+    x: -12,
+    z: 22.6,
     rot: 0.4,
     radius: 1.5,
     pieces: [
@@ -661,8 +661,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_nature_flowers_b',
     name: 'Blaue Glockenblumen (Ost)',
     category: 'decor',
-    x: 10.5,
-    z: 7.5,
+    x: -31,
+    z: 22.4,
     rot: 1.1,
     radius: 1.5,
     pieces: [
@@ -709,8 +709,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_nature_mushroom_gold',
     name: 'Gold-Baumpilze (Alteichenstamm)',
     category: 'decor',
-    x: -11.8,
-    z: 7.8,
+    x: -16.4,
+    z: 9.2,
     rot: 0.7,
     radius: 1.5,
     pieces: [
@@ -1070,12 +1070,16 @@ export class TownStructuresManager {
       TOWN_POIS.notice_board.x = x;
       TOWN_POIS.notice_board.z = z + 1.2;
     } else if (id === 'town_stall') {
-      TOWN_POIS.market_stall.x = x - 2.3;
-      TOWN_POIS.market_stall.z = z + 1.3;
-      TOWN_POIS.market_cart.x = x + 5.2;
-      TOWN_POIS.market_cart.z = z + 2.5;
-      TOWN_POIS.market_crates.x = x - 2.7;
-      TOWN_POIS.market_crates.z = z - 1.5;
+      // lokale Versätze mit der Drehung des Stands (er steht auf dem Marktplatz zum Feuer gewandt)
+      const c = Math.cos(rot), sn = Math.sin(rot);
+      const at = (poi, lx, lz, dr) => {
+        TOWN_POIS[poi].x = x + lx * c + lz * sn;
+        TOWN_POIS[poi].z = z - lx * sn + lz * c;
+        if (dr !== undefined) TOWN_POIS[poi].rot = rot + dr;
+      };
+      at('market_stall', -2.3, 1.3, 0.35);
+      at('market_cart', 5.2, 2.5);
+      at('market_crates', -2.7, -1.5);
     } else if (id === 'town_healer') {
       TOWN_POIS.healer_hut.x = x - 0.9;
       TOWN_POIS.healer_hut.z = z + 3.4;

@@ -30,7 +30,7 @@ import {
 } from './buildingBlueprints.js';
 import { preloadKits } from './common.js';
 import { buildingLibrary } from '../workshop/buildingLibrary.js';
-import { BUILDING_DEFS } from './settlement.js';
+import { BUILDING_DEFS } from './settlement.js?v=136';
 import { getClaimBoundaryRadius, isPointInProtectedZone } from '../data/worldProgression.js';
 
 const TAU = Math.PI * 2;
