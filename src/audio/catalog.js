@@ -1,4 +1,4 @@
-// ASHFALL audio — the sound catalogue. Every id the game may play lives here (see docs/AUDIO.md).
+// Emberwild audio — the sound catalogue. Every id the game may play lives here (see docs/AUDIO.md).
 // Entries come from recipes/*.js as [id, description, recipe, meta]; this module applies category
 // defaults derived from the id prefix and exposes CATALOG (id → entry) and IDS (ordered list).
 import core from './recipes/core.js';

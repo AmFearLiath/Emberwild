@@ -1,9 +1,10 @@
-// Save system: localStorage 'ashfall.v1' & IndexedDB (ARCHITECTURE §16). Multiple characters + shared stash.
+// Save system: localStorage 'emberwild.v1' & IndexedDB (ARCHITECTURE §16). Multiple characters + shared stash.
 // Systems contribute their state through writers: G.save.addWriter((char, data) => { char.foo = ... }).
 import { G } from './G.js';
 import { idbStorage } from './idbStorage.js';
 
-export const SAVE_KEY = 'ashfall.v1';
+import { SAVE_KEY } from './storageKeys.js';
+export { SAVE_KEY };
 export const IDB_SAVE_KEY = 'emberwild_save_v1';
 export const SAVE_VERSION = 1;
 const AUTOSAVE_INTERVAL = 30;

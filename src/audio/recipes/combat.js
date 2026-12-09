@@ -1,4 +1,4 @@
-// ASHFALL audio recipes — hits, deaths, status effects.
+// Emberwild audio recipes — hits, deaths, status effects.
 // Hits are punchy: transient + pitch-dropping thump + noise. Crits add a metallic ring.
 import {
   thump, burst, crack, metal, wood, stone, bone, boneRattle, shatter, clinks, chain, thud, crumble, rumble,

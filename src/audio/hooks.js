@@ -1,4 +1,4 @@
-// ASHFALL audio — event hooks: maps the canonical game events (ARCHITECTURE §4) to sounds, follows the
+// Emberwild audio — event hooks: maps the canonical game events (ARCHITECTURE §4) to sounds, follows the
 // listener (player + camera), keeps the low-health heartbeat, loot beam hums and automatic music intensity.
 // Integration (one line, after G.events / G.player exist):  attachAudioHooks(G, G.audio);
 // Every group can be disabled when a system already plays its own sounds, e.g. {hits: false}.

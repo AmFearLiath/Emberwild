@@ -61,7 +61,7 @@ export function makeWaterMaterial(opts = {}) {
         float caus = (big * 0.7 + fine * 0.35) * mix(0.15, 1.0, patchy) * mix(0.3, 1.0, camFade);
         totalEmissiveRadiance += uSheen * caus * 0.36;`);
   };
-  mat.customProgramCacheKey = () => 'ashfallWater';
+  mat.customProgramCacheKey = () => 'ewWater';
   return mat;
 }
 

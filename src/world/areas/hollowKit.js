@@ -401,7 +401,7 @@ export class FallingChunks {
 }
 
 // ------------------------------------------------------------------------------------------ debug
-/** ASHFALL.debug.hollow — test hooks for the Hollow / Ash Throne / bell tower (acceptance tests, dev). */
+/** EMBERWILD.debug.hollow — test hooks for the Hollow / Ash Throne / bell tower (acceptance tests, dev). */
 export function installHollowDebug() {
   if (!G.debug || G.debug.hollow) return;
   const B = () => (G.world && G.world.current ? G.world.current.built : null);

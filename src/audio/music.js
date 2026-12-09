@@ -1,4 +1,4 @@
-// ASHFALL audio — procedural dark-ambient music engine (Brief #105).
+// Emberwild audio — procedural dark-ambient music engine (Brief #105).
 // Per-area themes built from live WebAudio voices (drone, pads, choir) plus pre-rendered instrument
 // buffers (mus_* in the catalog: taiko, toms, brass, strings, bell). Layers fade in with intensity:
 //   base (drone/pad/choir) → pulse (heartbeat + sub pulse) → percussion (taiko/toms) → aggressive
@@ -13,7 +13,7 @@ const MODES = {
 };
 
 /**
- * The original ASHFALL motif (title & ending share it): [scale degree | null (rest), beats].
+ * The original title motif (title & ending share it): [scale degree | null (rest), beats].
  * Two phrases, 24 beats. Degrees are relative to the theme tonic in the theme's mode.
  */
 export const MOTIF = [

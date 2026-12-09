@@ -12,7 +12,7 @@ export class Engine {
     // Runtime engine identity & verification contract
     this.isEmberKernel = false;
     this.engineId = 'legacy';
-    this.engineName = 'Legacy Engine (Ashfall Core)';
+    this.engineName = 'Emberwild Classic Engine';
     this.engineVersion = 'v1.0';
     this.verifiedCleanRoom = false;
   }

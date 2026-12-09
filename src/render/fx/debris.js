@@ -121,7 +121,7 @@ export function glassify(mat, rim = new THREE.Color(0.32, 0.6, 1.0)) {
        { float fr = 1.0 - abs(dot(normal, normalize(vViewPosition)));
          totalEmissiveRadiance += uRim * (pow(fr, 2.5) * 1.1 + 0.08); }`);
   };
-  mat.customProgramCacheKey = () => 'ashfall-glass';
+  mat.customProgramCacheKey = () => 'ew-glass';
   return mat;
 }
 

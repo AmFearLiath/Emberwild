@@ -1,4 +1,4 @@
-// ASHFALL audio recipes — bosses (DESIGN §7). Rendered lazily (prefetched when the boss area loads).
+// Emberwild audio recipes — bosses (DESIGN §7). Rendered lazily (prefetched when the boss area loads).
 import {
   thump, burst, crack, whoosh, riser, metal, bell, wood, boneRattle, chain, thud, crumble, rumble, crackle, fire,
   splash, bubbles, squelch, gurgle, hiss, explosion, shimmer, swirl, darkSwell, whisper, choir, chord, tone, growl,

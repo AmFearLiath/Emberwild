@@ -1,4 +1,4 @@
-// ASHFALL audio — high-level synthesis instruments built on dsp.js.
+// Emberwild audio — high-level synthesis instruments built on dsp.js.
 // Every function takes a Synth `s` plus options and returns a mono Float32Array
 // (functions suffixed with St return [L, R]). Recipes in recipes/*.js compose these.
 

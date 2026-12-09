@@ -59,7 +59,7 @@ export class DecalSystem {
           .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.a *= vIAlpha;')
           .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance *= vIGlow * vIAlpha;');
     };
-    mat.customProgramCacheKey = () => 'ashfall-decal-atlas';
+    mat.customProgramCacheKey = () => 'ew-decal-atlas';
     const geo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
     this.aCell = new THREE.InstancedBufferAttribute(new Float32Array(CAP * 2), 2);
     this.aAlpha = new THREE.InstancedBufferAttribute(new Float32Array(CAP), 1).setUsage(THREE.DynamicDrawUsage);

@@ -1,4 +1,4 @@
-// ASHFALL audio recipes — monsters (DESIGN §6), elite affixes, telegraph warnings, mini-bosses.
+// Emberwild audio recipes — monsters (DESIGN §6), elite affixes, telegraph warnings, mini-bosses.
 // Naming: mon_<typeId>_<aggro|attack|hurt|death|special>, mini_<name>_<move>.
 import {
   thump, burst, crack, whoosh, riser, metal, wood, bone, boneRattle, chain, thud, crumble, rumble, crackle, fire,

@@ -1,4 +1,4 @@
-// ASHFALL audio — SFX render worker (module worker). Renders catalog recipes off the main thread and
+// Emberwild audio — SFX render worker (module worker). Renders catalog recipes off the main thread and
 // transfers the PCM back. Protocol: in {t:'job', key, id, v, sr} → out {t:'done', key, id, v, sr, ch, peak, lufs, nan, ms}
 // or {t:'err', key, id, v, msg}.
 import { CATALOG } from './catalog.js';

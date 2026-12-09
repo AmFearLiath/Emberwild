@@ -1,5 +1,5 @@
 // FX gallery (dev only, loaded when the URL has ?fxgallery=1): moves the hero to open ground, exposes
-// window.ASHFALL.fxGallery = {list, trigger(name), focus(...), overview(), triggerGrid(), clear(), probeFirstUse(),
+// window.EMBERWILD.fxGallery = {list, trigger(name), focus(...), overview(), triggerGrid(), clear(), probeFirstUse(),
 // stress(opts), ready} used by tools/test/fx-gallery.mjs / .html to trigger and screenshot every effect.
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
@@ -245,8 +245,8 @@ class Gallery {
 
 export function installGallery(fx) {
   const g = new Gallery(fx);
-  window.ASHFALL.fxGallery = g;
+  window.EMBERWILD.fxGallery = g;
   const start = () => { if (G.state === 'playing' && G.player && G.nav) g.setup(); else setTimeout(start, 100); };
-  if (window.ASHFALL.ready) start(); else G.events.on('game:ready', start);
+  if (window.EMBERWILD.ready) start(); else G.events.on('game:ready', start);
   return g;
 }

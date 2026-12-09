@@ -7,6 +7,7 @@
 
 import { UI_ICONS, attachTooltip } from '../../ui/uiKit.js';
 import { G } from '../../core/G.js';
+import { SAVE_KEY } from '../../core/storageKeys.js';
 
 export class AdminBackupModule {
   constructor(dashboard) {
@@ -579,7 +580,7 @@ export class AdminBackupModule {
   _exportCompleteSaveJson() {
     let fullDoc = null;
     try {
-      const raw = localStorage.getItem('ashfall.v1');
+      const raw = localStorage.getItem(SAVE_KEY);
       if (raw) fullDoc = JSON.parse(raw);
     } catch (e) {}
 
@@ -627,8 +628,8 @@ export class AdminBackupModule {
           G.character.customBlueprints = parsed;
           G.ui?.toast?.(`✓ ${parsed.length} Baupläne erfolgreich importiert!`, 3.5);
         } else if (parsed && parsed.version === 1 && (parsed.characters || parsed.stash)) {
-          // Full ashfall.v1 savegame document!
-          localStorage.setItem('ashfall.v1', JSON.stringify(parsed));
+          // Full emberwild.v1 savegame document!
+          localStorage.setItem(SAVE_KEY, JSON.stringify(parsed));
           if (Array.isArray(parsed.characters) && parsed.characters.length > 0) {
             const active = parsed.characters.find(c => c && c.id === parsed.activeId) || parsed.characters[0];
             G.character = active;

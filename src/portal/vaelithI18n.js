@@ -10,7 +10,7 @@
  * Never overwrites original game catalog data. Provides deterministic fallback logic.
  */
 
-const GAME_SETTINGS_KEY = 'ashfall.settings'; // shared with src/core/settings.js (game language stays in sync)
+import { SETTINGS_KEY as GAME_SETTINGS_KEY } from '../core/storageKeys.js'; // shared with src/core/settings.js (game language stays in sync)
 const STORAGE_LANG_KEY = 'vaelith_portal_lang_v1';
 const STORAGE_EDITORIAL_NOTES_KEY = 'vaelith_editorial_annotations_v1';
 

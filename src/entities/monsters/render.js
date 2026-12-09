@@ -97,7 +97,7 @@ varying vec3 vAshMat;`)
 	if ( litHl > 0.55 && vAshMat.z < 1.5 ) { float e = litHl - 0.55; litC *= ( 0.55 + e / ( 1.0 + e * 2.2 ) ) / litHl; }
 	vec3 outgoingLight = litC + totalEmissiveRadiance;`);
   };
-  m.customProgramCacheKey = () => 'ashfall-monster-partrig-v1';
+  m.customProgramCacheKey = () => 'ew-monster-partrig-v1';
   return m;
 }
 

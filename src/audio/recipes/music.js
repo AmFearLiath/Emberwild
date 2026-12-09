@@ -1,4 +1,4 @@
-// ASHFALL audio recipes — pre-rendered music instruments (mus_*) used by the procedural music engine,
+// Emberwild audio recipes — pre-rendered music instruments (mus_*) used by the procedural music engine,
 // and ambience one-shots (amb_*) scheduled by the ambience engine. Pitched mus_* notes are rendered at a
 // reference pitch (noted in the id) and transposed at runtime via playbackRate.
 import {

@@ -100,7 +100,7 @@ export class LootSystem {
     G.player?.addClickHandler((e) => this._onClick(e), 50);   // above ground movement (0), below enemy attack mode (100)
     await this.renderer.init();
     G.events.on('game:ready', () => { this.renderer.warmup(); });
-    if (window.ASHFALL?.ready) this.renderer.warmup();
+    if (window.EMBERWILD?.ready) this.renderer.warmup();
   }
 
   // ------------------------------------------------------------------ kills → drops

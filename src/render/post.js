@@ -10,7 +10,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { G } from '../core/G.js';
 
 const GradingShader = {
-  name: 'AshfallGrading',
+  name: 'EmberwildGrading',
   uniforms: {
     tDiffuse: { value: null },
     exposure: { value: 1.0 },
@@ -65,7 +65,7 @@ const GradingShader = {
 // Replaces NaN/Inf (one bad FX shader pixel would otherwise be smeared over the whole frame by bloom)
 // and clamps extreme HDR values (fireflies).
 const SanitizeShader = {
-  name: 'AshfallSanitize',
+  name: 'EmberwildSanitize',
   uniforms: { tDiffuse: { value: null } },
   vertexShader: /* glsl */`
     varying vec2 vUv;

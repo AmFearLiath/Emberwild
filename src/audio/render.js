@@ -1,4 +1,4 @@
-// ASHFALL audio — renders one catalog entry variation into PCM (pure JS; worker, main thread or Node).
+// Emberwild audio — renders one catalog entry variation into PCM (pure JS; worker, main thread or Node).
 import { Synth, hashStr, loudness, limit } from './dsp.js';
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());

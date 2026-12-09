@@ -117,7 +117,7 @@ float anvNoise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0
 		totalEmissiveRadiance += uHot * (anvUnder * (0.3 + 2.4 * h) + anvVein * (0.1 + 1.6 * h * h) + anvRim * 0.3 * h);
 	}`);
   };
-  m.customProgramCacheKey = () => 'ashfallAnvil2';
+  m.customProgramCacheKey = () => 'ewAnvil2';
   return m;
 }
 

@@ -1,5 +1,5 @@
 // Settings panel (Brief #102): graphics preset, per-bus volumes, gameplay toggles, key rebinding for
-// every action. Values persist in 'ashfall.settings'; audio volumes are pushed to G.audio.setVolume.
+// every action. Values persist in 'emberwild.settings'; audio volumes are pushed to G.audio.setVolume.
 import { G } from '../core/G.js';
 import { ACTIONS, keyLabel } from '../core/settings.js';
 import { el, loadCSS, toggle, segmented, clear } from './dom.js';

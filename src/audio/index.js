@@ -1,4 +1,4 @@
-// ASHFALL audio — the AudioSystem singleton (G.audio). Implements ARCHITECTURE §14:
+// Emberwild audio — the AudioSystem singleton (G.audio). Implements ARCHITECTURE §14:
 //   play(id, {x, z, vol, pitch, pan, delay, bus, prio}) → handle {stop(), setPos(x, z), setVolume(v), playing}
 //   loop(id, opts) → handle (sustained sounds; virtualized beyond the loop cap / out of range)
 //   footstep(surface), setListener(x, z, yaw?), setVolume(bus, v), getVolume(bus)

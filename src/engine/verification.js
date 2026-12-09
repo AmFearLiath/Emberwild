@@ -48,7 +48,7 @@ export function verifyEngineState() {
     footerRight = '60Hz Fixed Kernel · 0ms Jitter';
     isCleanRoom = true;
   } else {
-    engineName = engine.engineName || 'Legacy Engine (Ashfall Core)';
+    engineName = engine.engineName || 'Emberwild Classic Engine';
     engineVersion = engine.engineVersion || 'v1.0';
     footerRight = 'Standard Loop · RAF Decoupled';
     isCleanRoom = false;

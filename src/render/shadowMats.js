@@ -68,7 +68,7 @@ export function partRigShadowMaterials(instU) {
         .replace('#include <batching_pars_vertex>', `#include <batching_pars_vertex>\n${PART_RIG_PARS}`)
         .replace('#include <batching_vertex>', 'mat4 batchingMatrix = ashPartMatrix( gl_DrawID, int( ashPart.x ) );');
     };
-    mat.customProgramCacheKey = () => `ashfall-partrig-${key}-v3`;
+    mat.customProgramCacheKey = () => `ew-partrig-${key}-v3`;
     return mat;
   };
   return { depth: make(new THREE.MeshDepthMaterial(), 'depth'), dist: make(new THREE.MeshDistanceMaterial(), 'dist') };

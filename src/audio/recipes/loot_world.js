@@ -1,4 +1,4 @@
-// ASHFALL audio recipes — loot (brightness rises with rarity; legendary = bell + choir swell + low boom)
+// Emberwild audio recipes — loot (brightness rises with rarity; legendary = bell + choir swell + low boom)
 // and world interactions (chests, breakables, portals, waypoints, shrines, weather, fire).
 import {
   thump, burst, crack, whoosh, riser, metal, bell, wood, stone, bone, boneRattle, shatter, clinks, chain, thud,

@@ -1,4 +1,4 @@
-// ASHFALL audio recipes — class skills (DESIGN §4). Naming: skill_<skillId>[_impact|_loop|_<phase>].
+// Emberwild audio recipes — class skills (DESIGN §4). Naming: skill_<skillId>[_impact|_loop|_<phase>].
 import {
   thump, burst, crack, whoosh, riser, metal, bell, wood, bone, boneRattle, shatter, chain, thud, crumble, rumble,
   crackle, fire, ice, zap, lightning, squelch, explosion, shimmer, swirl, darkSwell, whisper, choir, chord, tone,

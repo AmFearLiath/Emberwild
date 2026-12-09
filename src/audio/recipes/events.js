@@ -1,4 +1,4 @@
-// ASHFALL audio recipes — kill streak tiers, music stingers, rift events.
+// Emberwild audio recipes — kill streak tiers, music stingers, rift events.
 import {
   thump, burst, crack, whoosh, riser, metal, bell, crumble, rumble, shimmer, chime, swirl, darkSwell, whisper,
   choir, chord, tone, roar, boom, taiko, fire, hz,

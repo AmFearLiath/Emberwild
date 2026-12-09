@@ -1,4 +1,4 @@
-// ASHFALL audio — minimal offline DSP toolkit (pure JS, no DOM).
+// Emberwild audio — minimal offline DSP toolkit (pure JS, no DOM).
 // Used by the SFX render worker, the main-thread fallback renderer and Node analysis scripts.
 // Every function works on mono Float32Arrays; filters/envelopes operate IN PLACE and return the array.
 

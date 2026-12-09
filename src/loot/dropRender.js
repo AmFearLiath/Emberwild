@@ -34,7 +34,7 @@ function patchMaterial(src) {
           totalEmissiveRadiance += vLootGlow.rgb * (vLootGlow.a * (0.12 + 1.35 * lootFr * lootFr));
         }`);
   };
-  m.customProgramCacheKey = () => 'ashfallLootDrop1';
+  m.customProgramCacheKey = () => 'ewLootDrop1';
   return m;
 }
 
@@ -166,7 +166,7 @@ export class DropRenderer {
     sm.onBeforeCompile = (sh) => {
       sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n#ifdef USE_INSTANCING_COLOR\n diffuseColor.a *= vColor.r;\n#endif\n diffuseColor.rgb = vec3(0.0);');
     };
-    sm.customProgramCacheKey = () => 'ashfallLootShadow1';
+    sm.customProgramCacheKey = () => 'ewLootShadow1';
     // drawn after the ground glows / beam discs (6) so a drop keeps a dark footprint inside its own bright disc
     this.shadow = mk(sm, 7.5, 'lootShadows');
     this.glowDisc = mk(new THREE.MeshBasicMaterial({ map: dot, color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }), 6, 'lootGlows');

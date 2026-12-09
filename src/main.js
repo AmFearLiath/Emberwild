@@ -1,5 +1,5 @@
-// ASHFALL boot: creates every system in order, registers the frame update order, wires the game flow
-// (title → intro → character creation → play) and exposes window.ASHFALL = {G, debug, ready}.
+// Emberwild boot: creates every system in order, registers the frame update order, wires the game flow
+// (title → intro → character creation → play) and exposes window.EMBERWILD = {G, debug, ready}.
 // SHARED FILE: other contributors add their systems with small additive edits (see "SYSTEMS" marks).
 //
 // Test URL params: ?autostart=1&cls=ironclad&seed=1234&quality=low|medium|high&area=greyfields&nointro=1
@@ -62,7 +62,7 @@ import { catalog } from './core/catalog/index.js';
 const VERSION = '1.0.0';
 window.G = G;
 G.catalog = catalog;
-window.EMBERWILD = window.ASHFALL = { G, debug: G.debug, ready: false, version: VERSION };
+window.EMBERWILD = { G, debug: G.debug, ready: false, version: VERSION };
 
 async function boot() {
   const params = G.params = new URLSearchParams(location.search);
@@ -327,7 +327,7 @@ async function boot() {
     setState('menu');
     title.show();
   }
-  window.ASHFALL.ready = true;
+  window.EMBERWILD.ready = true;
   window.EMBERWILD.ready = true;
   window.EMBERWILD.dayNight = G.dayNight;
   window.EMBERWILD.currentEngine = activeEngineType;
@@ -434,7 +434,7 @@ function installDebug() {
       return { state: G.state, area: G.world.id, quality: G.quality.name, buildMs: cur ? Math.round(cur.buildMs || 0) : 0, props: cur?.built?.stats, lights: G.lights.info(), fx: G.fx.info(), render: G.engine.info(), glb: G.player.model?.source };
     },
   });
-  window.ASHFALL.debug = d;
+  window.EMBERWILD.debug = d;
 }
 
 boot().catch((e) => {

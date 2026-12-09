@@ -44,7 +44,7 @@ export const DEFAULT_SERVER_CONFIG = {
 
   // 4. Engine & Graphics Performance
   engine: {
-    engineType: 'ember', // 'ember' (Clean-Room v2) | 'legacy' (Ashfall Core)
+    engineType: 'ember', // 'ember' (Clean-Room v2) | 'legacy' (Classic Engine)
     physicsSubsteps: 2, // 1 | 2 | 4
     shadowResolution: '2048', // 'off' | '1024' | '2048' | '4096'
     lodDistanceMeters: 160,
@@ -628,7 +628,7 @@ export class AdminServerConfigModule {
             </div>
             <select class="ew-admin-select" id="cfg-engine-type">
               <option value="ember" ${en.engineType === 'ember' ? 'selected' : ''}>Ember Engine (v2.0 High-Performance Clean-Room)</option>
-              <option value="legacy" ${en.engineType === 'legacy' ? 'selected' : ''}>Legacy Engine (Ashfall Core Fallback)</option>
+              <option value="legacy" ${en.engineType === 'legacy' ? 'selected' : ''}>Klassische Engine (Fallback)</option>
             </select>
             <div class="config-field-hint">Clean-Room Engine eliminiert Altlasten und maximiert FPS.</div>
           </div>

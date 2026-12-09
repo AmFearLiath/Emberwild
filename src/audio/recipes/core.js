@@ -1,4 +1,4 @@
-// ASHFALL audio recipes — UI, player, footsteps.
+// Emberwild audio recipes — UI, player, footsteps.
 // Entry format: [id, description, recipe(s) → Float32Array | [L, R], meta?]
 import {
   thump, burst, crack, whoosh, riser, metal, bell, wood, stone, clinks, thud, crackle, fire, splash, bubbles,

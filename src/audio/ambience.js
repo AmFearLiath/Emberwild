@@ -1,4 +1,4 @@
-// ASHFALL audio — ambience beds per area (Brief #108): live, never-repeating noise beds (wind, cave
+// Emberwild audio — ambience beds per area (Brief #108): live, never-repeating noise beds (wind, cave
 // tone, trickling water, lava rumble + hiss, campfire roar, rain) plus randomly scheduled one-shots
 // from the catalog (crows, drips with echo, moans, lava bubbles, steam, embers, distant bells, thunder).
 

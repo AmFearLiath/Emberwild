@@ -40,7 +40,7 @@ export class LootLabels {
   init() {
     G.ui.overlay.add((ctx, w, h) => { try { this.draw(ctx, w, h); } catch (e) { if (!this._err) { this._err = true; console.error('[loot] labels', e); } } }, 4);
     G.ui.overlay.add((ctx, w, h) => this.drawTop(ctx, w, h), 11);
-    try { const c = G.ui.overlay.ctx; c.save(); c.font = FONT; c.measureText('Ashfall'); c.font = FONT_FLOAT; c.measureText('+0'); c.restore(); } catch (e) { /* warm fonts */ }
+    try { const c = G.ui.overlay.ctx; c.save(); c.font = FONT; c.measureText('Emberwild'); c.font = FONT_FLOAT; c.measureText('+0'); c.restore(); } catch (e) { /* warm fonts */ }
   }
 
   forget(rec) { this.cache.delete(rec.id); if (this.hovered === rec) this.hovered = null; }

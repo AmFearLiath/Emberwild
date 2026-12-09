@@ -1,7 +1,7 @@
-// Persisted user settings ('ashfall.settings'), separate from save games (ARCHITECTURE §16).
+// Persisted user settings ('emberwild.settings'), separate from save games (ARCHITECTURE §16).
 import { G } from './G.js';
 
-const KEY = 'ashfall.settings';
+import { SETTINGS_KEY as KEY } from './storageKeys.js';
 
 /**
  * Every rebindable action, in the order shown in the key-binding UI.

@@ -12,8 +12,8 @@ export const G = {
   engine: null,      // Engine (renderer setup, resize hooks, info())
   events: null,      // EventBus
   input: null,       // Input
-  settings: null,    // Settings (persisted in 'ashfall.settings')
-  save: null,        // SaveSystem ('ashfall.v1')
+  settings: null,    // Settings (persisted in 'emberwild.settings')
+  save: null,        // SaveSystem ('emberwild.v1')
   assets: null,      // AssetLibrary
   quality: null,     // Quality manager (current preset + apply)
   cam: null,         // CameraRig
@@ -45,7 +45,7 @@ export const G = {
   playerZone: null,  // Macro Realm Player Zone: { id, name, hub, pole, stateName, dangerLevel }
   params: null,      // parsed URL params (URLSearchParams)
   state: 'boot',     // 'boot'|'menu'|'create'|'loading'|'playing'|'paused'|'dead'|'cinematic'|'photo'
-  debug: {},         // debug API (also window.ASHFALL.debug)
+  debug: {},         // debug API (also window.EMBERWILD.debug)
 };
 
 /** Change G.state and emit 'state:changed' (no-op if unchanged). */

@@ -12,7 +12,7 @@
 // fallback chest that rolls G.items.rollChest → G.loot) and urns waits behind.
 // Arena hooks for the boss system: flood(zones, on) renders deep-water discs (bosses apply the slow / DoT; use
 // hooks.flooded(x, z) to test a point), exits [{id, x, z}], debrisSpots [{x, z}], centre platform {x, z, r}, waterY.
-// Debug: ASHFALL.debug.catacombs.{info(), breakWalls(), openChests(), killAbbot(), toArena(), flood(on), openPassage()}.
+// Debug: EMBERWILD.debug.catacombs.{info(), breakWalls(), openChests(), killAbbot(), toArena(), flood(on), openPassage()}.
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { PropKit, loadEnvLibrary } from '../props.js';
