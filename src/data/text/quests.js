@@ -129,6 +129,22 @@ export const QUESTS = [
     completeText: 'The station has recognised you. From now on it brings you back when you fall.',
     ending: true,
   },
+  // ── Akt II: Die vergessene Vergangenheit (quests/act2.js) ──────────────
+  {
+    id: 'firstBuilders', kind: 'main', order: 7, act: 2, title: 'Inscriptions of the First Builders', giver: 'oda',
+    requires: ['ashKing'], autoStart: true,
+    summary: 'Find the inscriptions of the first builders in the Sunken Archive and bring your copies to Gerlach.',
+    description: 'Since the water in the archive sank, signs have surfaced on the walls on every level. The stranger at the station called them the names of the first builders. Gerlach has spent forty years on this script.',
+    objectives: [
+      { id: 'stone1', type: 'interact', target: 'builderStone1', count: 1, area: 'catacombs', level: 1, text: 'Read the inscription in the Sunken Archive (level 1)', marker: { area: 'catacombs', target: 'builderStone1', level: 1 } },
+      { id: 'stone2', type: 'interact', target: 'builderStone2', count: 1, area: 'catacombs', level: 2, text: 'Read the inscription in the Sunken Archive (level 2)', marker: { area: 'catacombs', target: 'builderStone2', level: 2 } },
+      { id: 'stone3', type: 'interact', target: 'builderStone3', count: 1, area: 'catacombs', level: 3, text: 'Read the inscription by the cistern (level 3)', marker: { area: 'catacombs', target: 'builderStone3', level: 3 } },
+      { id: 'decode', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Bring your copies to Gerlach in Hallstein', marker: { area: 'town', target: 'hesk' } },
+    ],
+    rewards: { xp: 6000, gold: 900 },
+    turnIn: 'hesk',
+    completeText: 'U. and A. Child, these notes were written by your father. And the script he wrote in was his mother tongue.',
+  },
   // ── side quests ─────────────────────────────────────────────────────────
   {
     id: 'lostInGrey', kind: 'side', order: 7, title: 'Lost in the Meadows', giver: 'tobin',

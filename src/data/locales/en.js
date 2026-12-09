@@ -46,6 +46,7 @@ export default {
     "quit_title": "Save & Quit to Title"
   },
   "quests_ui": {
+    "new_quest": "New quest: {title}",
     "complete": "Quest Complete",
     "title": "Quest Log",
     "main_quests": "The Main Saga",
@@ -626,6 +627,18 @@ export default {
         "varkhul": "Defeat Ystra, Keeper of the Threshold"
       }
     },
+    "firstBuilders": {
+      "title": "Inscriptions of the First Builders",
+      "summary": "Finde die Inscriptions of the First Builders im versunkenen Archiv und bring deine Abschriften zu Gerlach.",
+      "description": "Since the water in the archive sank, signs have surfaced on the walls on every level. The stranger at the station called them the names of the first builders. Gerlach has spent forty years on this script.",
+      "completeText": "U. and A. Child, these notes were written by your father. And the script he wrote in was his mother tongue.",
+      "objectives": {
+        "stone1": "Read the inscription in the Sunken Archive (level 1)",
+        "stone2": "Read the inscription in the Sunken Archive (level 2)",
+        "stone3": "Read the inscription by the cistern (level 3)",
+        "decode": "Bring your copies to Gerlach in Hallstein"
+      }
+    },
     "lostInGrey": {
       "title": "Lost in the Meadows",
       "summary": "Find Jorin's daughter Ilka at the old Markhof farm.",
@@ -783,6 +796,9 @@ export default {
     "ashthrone": "Seat of Ystra, Keeper of the Threshold",
     "rift": "A wound in the world",
     "town": "The Fire of Hallstein"
+  },
+  "act2": {
+    "read": "Read [F]"
   },
   "wanderer": {
     "gone": "When you look again, the stranger is gone. The shard in your pocket is still warm."

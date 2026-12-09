@@ -9,6 +9,9 @@ export const NPCS = {
   aldric: { id: 'aldric', name: 'Hedda Brunnhart', title: 'Schmiedin', panel: 'blacksmith', idle: 'hammering', voice: 'low' },
   mirela: { id: 'mirela', name: 'Tamsin Weel', title: 'Händlerin & Glücksspielerin', panel: 'merchant', idle: 'shuffling cards', voice: 'sly' },
   oda: { id: 'oda', name: 'Maren Lichtweg', title: 'Heilerin, Freundin Aleits', panel: 'healer', idle: 'tending candles', voice: 'soft' },
+  builderStone1: { id: 'builderStone1', name: 'Inschrift der Erbauer', title: 'Versunkenes Archiv, Ebene 1', panel: null, idle: 'still', voice: 'none' },
+  builderStone2: { id: 'builderStone2', name: 'Inschrift der Erbauer', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
+  builderStone3: { id: 'builderStone3', name: 'Inschrift der Erbauer', title: 'Versunkenes Archiv, Ebene 3', panel: null, idle: 'still', voice: 'none' },
   wanderer: { id: 'wanderer', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
   wandererStation: { id: 'wandererStation', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
   aleit: { id: 'aleit', name: 'Aleit', title: 'Kräuterkundige, deine Mutter', panel: null, idle: 'resting on the bench', voice: 'soft' },
@@ -92,6 +95,29 @@ export const DIALOGUE = {
 
   // Der Wanderer (Vaelith). Weiß zu viel, hilft nie direkt (Story-Bibel §3.2). Nach dem Gespräch verschwindet er
   // (quests/worldQuests.js, Flags wandererTowerMet / wandererStationMet).
+  // Akt II, Kapitel 1: Inschriften der ersten Erbauer und die Notizen des Vaters (gezeichnet „U.“, „A.“ ist Aleit)
+  builderStone1: [
+    { when: 'default', lines: [
+      'Die Zeichen leuchten auf, als du näher trittst. Du liest sie, ohne nachzudenken: „Wir, die zuerst bauten, legten die Ströme unter die Erde, damit die Welt darüber atmen kann.“',
+      'Am Sockel liegt eine Wachstafel. Die Handschrift kommt dir seltsam vertraut vor.',
+      '„Oben hält man diese Schrift für Zierrat. Ich lese sie wie einen Brief von zu Hause. – U.“',
+    ] },
+  ],
+  builderStone2: [
+    { when: 'default', lines: [
+      '„Die Ströme sangen, und einer hörte zu. Er lernte unsere Worte, dann unsere Namen, dann unsere Furcht.“',
+      'Wieder eine Wachstafel, dieselbe Hand, die Buchstaben enger, als hätte er in Eile geschrieben.',
+      '„A. fragt, warum ich nachts in das Archiv gehe. Ich kann es ihr nicht sagen. Noch nicht. Wenn das Kind kommt, muss alles bereit sein. – U.“',
+    ] },
+  ],
+  builderStone3: [
+    { when: 'default', lines: [
+      '„Wir schlossen ihn ein, wo die Ströme sich kreuzen. Wer ihn befreien will, muss beide Welten in sich tragen.“',
+      'Die letzte Tafel ist zerkratzt, als hätte jemand sie oft in der Hand gedreht.',
+      '„Ich will ihn nicht benutzen. Ich will ihn freilassen, ohne dass die Welt darüber zerbricht. Dafür braucht es mehr als mich. – U.“',
+      'Dein Splitter ist warm. Für einen Augenblick glaubst du, hinter dir atmet jemand. Als du dich umdrehst, ist da nur Wasser.',
+    ] },
+  ],
   wanderer: [
     { when: 'default', lines: [
       'Die Glocke schweigt. Du hast sie nicht zerschlagen, du hast sie zur Ruhe gebracht. Das gelingt nicht vielen.',
@@ -110,6 +136,16 @@ export const DIALOGUE = {
     ] },
   ],
   oda: [
+    { when: { firstBuilders: 'done' }, lines: [
+      'Gerlach war hier. Er hat geweint, sagt er, vor Freude. Ich glaube, es war beides.',
+      'U. und A., die Erbauer, eine Schrift, die du lesen kannst … ich habe deine Mutter dreißig Jahre gekannt und nichts davon gewusst. Sie wollte dich schützen, Kind. Vor genau dem, was jetzt beginnt.',
+      'Wohin der Weg auch führt: Hallstein bleibt dein Zuhause.',
+    ] },
+    { when: { firstBuilders: 'active' }, lines: [
+      'Seit das Wasser im Archiv gesunken ist, sind an den Wänden Zeichen aufgetaucht. Die Fischer aus dem Unterdorf schwören, sie leuchten nachts.',
+      'Ein Fremder mit hellen Augen hat dich an der Station erwartet? Ich habe niemanden gesehen. Und hier sieht man jeden.',
+      'Lies, was die Erbauer hinterlassen haben, auf jeder Ebene. Gerlach wartet schon ungeduldig auf deine Abschriften.',
+    ] },
     { when: { ashKing: 'done' }, lines: [
       'Die Station hat dich beim Namen genannt. Aleit hätte gewusst, was das bedeutet. Ich weiß nur, dass sie stolz wäre.',
       'Ich habe eine Kerze für sie angezündet. Sie brennt ruhig, zum ersten Mal seit Wochen.',
@@ -232,6 +268,15 @@ export const DIALOGUE = {
   ],
 
   hesk: [
+    { when: { firstBuilders: 'done' }, lines: [
+      'Die Erbauer haben jemanden eingeschlossen. Nicht etwas, jemanden. „Er lernte unsere Worte, dann unsere Namen.“',
+      'Wenn ich die dritte Inschrift richtig lese, sitzt er noch immer dort, wo sich die Ströme kreuzen. Ich wüsste gern, wo das ist. Und ich fürchte, du wirst es herausfinden.',
+      'Ich ordne die Abschriften. Komm wieder, wenn du mehr von dieser Schrift findest. Jede Zeile zählt.',
+    ] },
+    { when: { firstBuilders: 'active' }, lines: [
+      'Inschriften im Archiv? Aus der Zeit vor dem Bruch? Bring mir Abschriften, jede einzelne, und lass keine Zeile aus!',
+      'Vierzig Jahre habe ich gebraucht, um drei Wörter dieser Schrift zu lesen. Und du sagst, du verstehst sie einfach?',
+    ] },
     { when: { kindleTheFlame: 'done' }, lines: [
       'Die Flamme brennt! Kaelen hütet die reine Glut jetzt in der Schmiede.',
       'Weißt du, was das ist? Geflecht-Energie, die ruhig fließt. In meinen Büchern steht, so sah es vor dem Bruch überall aus.',

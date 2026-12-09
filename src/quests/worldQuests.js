@@ -12,6 +12,7 @@ import { loadNpcFigure } from '../npcs/index.js';
 import { spawnGateHorde } from '../world/spawns.js';
 import { Rng } from '../core/rng.js';
 import { QUEST_ITEMS } from '../data/text/quests.js';
+import { FirstBuilders } from './act2.js';
 
 const SHRINE_POS = { x: -61, z: -60 };      // graveyard path crossing (greyfields zone 'graveyard')
 const GATE = { x: 27.5, z: 118.5 };          // Emberwatch gate (greyfields entrance 'town')
@@ -41,6 +42,7 @@ export class WorldQuests {
     this.skullGroup = null;
     this.skullHandle = null;
     this._v = new THREE.Vector3();
+    this.act2 = new FirstBuilders(this);   // Akt II: Inschriften der ersten Erbauer (quests/act2.js)
     G.ui?.overlay?.add?.((ctx) => this._drawSpeech(ctx), 8);
     // Prolog: alle Sätze Aleits gelesen → Abschied
     G.events?.on?.('npc:talk', (p) => {
@@ -103,11 +105,12 @@ export class WorldQuests {
 
   _say(text, dur = 4) { if (this.wren) this.wren.say = { text, t: dur, dur }; }
 
-  enter(id) {
+  enter(id, level) {
     this.exit();
     this.area = id;
     this._hordeArmed = false;
     this._spawnWanderer(id).catch((e) => console.error('[quests] wanderer', e));
+    this.act2.enter(id, level);
     if (id !== 'greyfields') return;
     if (this.q.state('aleitsHint') !== 'done') this._spawnAleit().catch((e) => console.error('[quests] aleit', e));
     try { this._buildShrine(); } catch (e) { console.error('[quests] shrine', e); }
@@ -157,6 +160,7 @@ export class WorldQuests {
   }
 
   exit() {
+    this.act2?.exit();
     this.aleit = null;
     this.wanderer = null; this._wandererGone = 0;
     for (const h of this.handles) { try { h?.remove?.(); } catch (e) { /* worldsys handle */ } }
@@ -197,6 +201,7 @@ export class WorldQuests {
   }
 
   handlesTarget(target) {
+    if (this.act2.handles(target)) return true;
     return [
       'weepingShrine', 'pureCinder', 'wren', 'marrowFarm',
       'cryptRuins', 'voran', 'greenhouse', 'lyra', 'theron',
@@ -207,6 +212,7 @@ export class WorldQuests {
 
   /** Position of a quest world object (markers). */
   locate(target) {
+    if (this.act2.handles(target)) return this.act2.locate(target);
     if (target === 'alphaWolfDen' || target === 'alphaAshWolf' || target === 'alphaWolfSkull') {
       if (this.q.state('bounty_wolves_hunger') === 'done') return null;
       if (this.q.flag('alphaWolfSkullCollected')) return null;
@@ -1189,6 +1195,7 @@ export class WorldQuests {
   update(dt, realDt) {
     if (G.state !== 'playing' && G.state !== 'dead') return;
     this._updateWanderer(dt);
+    this.act2.update(dt);
     if (this.area !== 'greyfields') return;
     this._updateFallbacks(dt);
     this._updateWren(dt);

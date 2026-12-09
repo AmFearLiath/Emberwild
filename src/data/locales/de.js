@@ -46,6 +46,7 @@ export default {
     "quit_title": "Speichern & zum Hauptmenü"
   },
   "quests_ui": {
+    "new_quest": "Neue Quest: {title}",
     "complete": "Quest abgeschlossen",
     "title": "Quest-Tagebuch",
     "main_quests": "Die Haupt-Saga",
@@ -626,6 +627,18 @@ export default {
         "varkhul": "Bezwinge Ystra, die Hüterin der Schwelle"
       }
     },
+    "firstBuilders": {
+      "title": "Inschriften der ersten Erbauer",
+      "summary": "Finde die Inschriften der ersten Erbauer im versunkenen Archiv und bring deine Abschriften zu Gerlach.",
+      "description": "Seit das Wasser im Archiv gesunken ist, sind auf jeder Ebene Zeichen an den Wänden aufgetaucht. Der Fremde an der Station nannte sie die Namen der ersten Erbauer. Gerlach sitzt seit vierzig Jahren über dieser Schrift.",
+      "completeText": "U. und A. Kind, diese Notizen hat dein Vater geschrieben. Und die Schrift, in der er schrieb, war seine Muttersprache.",
+      "objectives": {
+        "stone1": "Lies die Inschrift im versunkenen Archiv (Ebene 1)",
+        "stone2": "Lies die Inschrift im versunkenen Archiv (Ebene 2)",
+        "stone3": "Lies die Inschrift an der Zisterne (Ebene 3)",
+        "decode": "Bring deine Abschriften zu Gerlach nach Hallstein"
+      }
+    },
     "lostInGrey": {
       "title": "Verirrt in den Auen",
       "summary": "Finde Jorins Tochter Ilka im alten Markhof.",
@@ -783,6 +796,9 @@ export default {
     "ashthrone": "Sitz Ystras, Hüterin der Schwelle",
     "rift": "Eine Wunde in der Welt",
     "town": "Das Feuer von Hallstein"
+  },
+  "act2": {
+    "read": "Lesen [F]"
   },
   "wanderer": {
     "gone": "Als du wieder hinsiehst, ist der Fremde fort. Der Splitter in deiner Tasche ist noch warm."

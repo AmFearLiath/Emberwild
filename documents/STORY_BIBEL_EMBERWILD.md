@@ -112,6 +112,16 @@ sauber migriert (siehe Entwicklungsplan).
 
 Akt II („Die vergessene Vergangenheit“) endet mit Vaeliths Befreiung, Akt III („Die verborgene Welt“) führt nach Uldrun.
 
+### Ablauf Akt II – „Die vergessene Vergangenheit“ (im Aufbau)
+1. **Inschriften der ersten Erbauer** (`firstBuilders`, umgesetzt). Startet nach der stillen Station; der Wanderer
+   hat am Stationsstein darauf hingewiesen. Auf jeder Ebene des versunkenen Archivs eine Inschrift der Erbauer,
+   daneben eine Notiz des Vaters, gezeichnet „U.“ (in Notiz 2 erwähnt er „A.“, Aleit). Die drei Inschriften erzählen:
+   die Erbauer legten die Ströme unter die Erde; einer lernte ihre Worte, Namen und Furcht; sie schlossen ihn ein,
+   „wo die Ströme sich kreuzen“, und nur wer beide Welten in sich trägt, kann ihn befreien. Gerlach erkennt, dass
+   die Notizen vom Vater stammen und die Schrift seine Muttersprache war. Der Name Ulrek fällt weiterhin nicht.
+2. *Offen:* Wo kreuzen sich die Ströme? Nächste Ziele: Geflechtsicht vertiefen, eine verborgene Kammer, die
+   Versiegelung selbst, Vaeliths Befreiung als Akt-II-Finale.
+
 ## 5. Gegner: Verwerfungen und Wächter
 
 ### 5.1 Normale Gegner

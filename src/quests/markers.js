@@ -76,7 +76,10 @@ function nextHop(from, to) {
 }
 
 const DEPTH = { town: 0, rift: 0, greyfields: 1, belltower: 2, catacombs: 2, hollow: 3, ashthrone: 4 };
-const areaName = (id) => G.world?.registry?.get?.(id)?.name || id;
+const areaName = (id) => {
+  const k = `areas.${id}`, t = G.t?.(k);
+  return (t && t !== k ? t : null) || G.world?.registry?.get?.(id)?.name || id;
+};
 
 function entranceTo(built, to, curId, curLevel, wantLevel) {
   const ents = built.entrances || [];

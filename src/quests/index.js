@@ -156,7 +156,8 @@ export class QuestSystem {
     if (!q || !r || r.state === 'done' || r.state === 'active') return false;
     r.state = 'active'; r.step = 0; r.count = 0;
     if (!opts.silent) {
-      G.ui?.toast?.(`New quest: ${q.title}`, 3.5);
+      const t = G.t?.(`quests.${q.id}.title`) || q.title;
+      G.ui?.toast?.(G.t?.('quests_ui.new_quest', { title: t }) || `New quest: ${t}`, 3.5);
       G.audio?.play?.('ui_quest_accept');
     }
     G.events?.emit?.('quest:accepted', { questId: id });
@@ -222,7 +223,7 @@ export class QuestSystem {
     if (r.step >= q.objectives.length) { this._complete(q); return; }
     const o = q.objectives[r.step];
     G.events.emit('quest:updated', { questId: q.id, step: r.step });
-    if (!this._quiet) G.ui?.toast?.(`${q.title}: ${o.text}`, 3.2);
+    if (!this._quiet) G.ui?.toast?.(`${G.t?.(`quests.${q.id}.title`) || q.title}: ${G.t?.(`quests.${q.id}.objectives.${o.id}`) || o.text}`, 3.2);
     this.markers.dirty = true;
     G.save?.autosave?.('quest');
   }
