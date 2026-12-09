@@ -960,7 +960,7 @@ export class NatureManager {
     const totalCount = this.groves.length;
     G.ui?.banner?.(
       `🌲 Heiligtum Gereinigt: ${rec.name} (${healedCount}/${totalCount})`,
-      'Eine Welle des Lebens verwandelt den gesamten Sektor in einen blühenden Wald!'
+      'Eine Welle des Lebens verwandelt den Sektor in einen blühenden Wald. Hier kehren keine Verwerfungen mehr zurück.'
     );
 
     if (totalCount > 0 && healedCount === totalCount) {

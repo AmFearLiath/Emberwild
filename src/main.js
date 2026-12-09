@@ -44,7 +44,7 @@ import { authManager } from './auth/authManager.js';
 import { authDialog } from './auth/authDialog.js';
 import { installCombat } from './combat/install.js';
 import { MonsterManager } from './entities/monsters/manager.js';
-import { AnimalManager } from './entities/animals/animalManager.js?v=17';
+import { AnimalManager } from './entities/animals/animalManager.js?v=18';
 import { installSkills } from './skills/index.js';
 import { installLoot } from './loot/index.js';
 import { installTalents } from './game/talents.js';

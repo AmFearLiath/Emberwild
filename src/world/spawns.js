@@ -11,6 +11,28 @@
 // URL ?nomonsters=1 (or spawns=0) disables population (test scenes).
 import { G } from '../core/G.js';
 import { Rng } from '../core/rng.js';
+import { GREYFIELDS_GROVES } from '../worldsys/nature.js';
+
+/**
+ * Befreite Gebiete: Jeder Punkt der Wendelauen gehört zum nächstgelegenen der 12 Hain-Heiligtümer. Ist dessen Schrein
+ * geheilt (character.healedGroves), bleibt das Gebiet frei – dort entstehen beim Betreten keine Gegner mehr. Die
+ * Wendelauen werden später bebaubar, ein regelmäßiger Reset ergibt dort keinen Sinn. Gegner kommen dann nur noch über
+ * Ereignisse (Quests, Prüfungen, Kopfgelder), Tiere werden weiter bei jedem Betreten neu verteilt.
+ */
+export function groveAt(x, z) {
+  let best = null, bd = Infinity;
+  for (const g of GREYFIELDS_GROVES) {
+    const d = (g.x - x) ** 2 + (g.z - z) ** 2;
+    if (d < bd) { bd = d; best = g; }
+  }
+  return best;
+}
+export function isLiberated(x, z) {
+  const healed = G.character && G.character.healedGroves;
+  if (!Array.isArray(healed) || !healed.length) return false;
+  const g = groveAt(x, z);
+  return !!g && healed.includes(g.id);
+}
 
 const GATE_SPAWN = { x: 27, z: 111.5 };
 /** The first-minute horde's ghouls (see populateGreyfields): life ×, damage ×, attack cooldown ×. */
@@ -74,7 +96,10 @@ function populateGreyfields(ctx) {
   const { M, rng, zones, level } = ctx;
   const Z = (id) => zones.find((z) => z.id === id);
   const lv = (z) => gfLevel(level, z);
-  const pack = (x, z, mix, opts = {}) => M.spawnPack(null, x, z, 0, { rng: rng.fork(`p${x | 0}_${z | 0}`), mix, level: lv(z), spacing: 1.05, ...opts });
+  const free = (x, z) => isLiberated(x, z);
+  const pack = (x, z, mix, opts = {}) => (free(x, z) ? [] : M.spawnPack(null, x, z, 0, { rng: rng.fork(`p${x | 0}_${z | 0}`), mix, level: lv(z), spacing: 1.05, ...opts }));
+  const elite = (x, z, opts) => (free(x, z) ? [] : M.spawnElitePack(x, z, opts));
+  const one = (type, x, z, opts) => (free(x, z) ? null : M.spawn(type, x, z, opts));
   const mix = (...e) => e.map(([type, n]) => ({ type, n }));
   let total = 0;
   const add = (arr) => { total += arr ? arr.length : 0; return arr; };
@@ -104,12 +129,13 @@ function populateGreyfields(ctx) {
   const ef = Z('eastFarm');
   if (ef) {
     add(pack(ef.x - 4, ef.z + 2, mix(['ghoul', 30], ['archer', 4], ['bloater', 1])));
-    add(M.spawnElitePack(ef.x + 9, ef.z - 8, { rank: 'champion', family: 'ghouls', level: lv(ef.z) + 1, rng: rng.fork('champ1') }));
+    add(elite(ef.x + 9, ef.z - 8, { rank: 'champion', family: 'ghouls', level: lv(ef.z) + 1, rng: rng.fork('champ1') }));
   }
   const wf = Z('westFarm');
   if (wf) {
     add(pack(wf.x + 3, wf.z - 3, mix(['ghoul', 25], ['bloater', 2], ['archer', 3])));
-    add([M.spawn('burrower', wf.x - 8, wf.z + 9, { level: lv(wf.z), packId: 'wfWorm', rot: rng.range(0, 6.28) })]);
+    const w = one('burrower', wf.x - 8, wf.z + 9, { level: lv(wf.z), packId: 'wfWorm', rot: rng.range(0, 6.28) });
+    if (w) add([w]);
   }
 
   // ---------------------------------------------------------------- Harrowgast's field
@@ -127,7 +153,10 @@ function populateGreyfields(ctx) {
   const gy = Z('graveyard');
   if (gy) {
     add(pack(gy.x + 6, gy.z + 6, mix(['ghoul', 18], ['archer', 6], ['knight', 2])));
-    add(M.spawnElitePack(gy.x - 7, gy.z - 6, { rank: 'rare', family: 'knights', name: 'Brakk Erdfresser', level: lv(gy.z) + 1,
+    // Quest-Ziel von „Ein Name in der Erde“: solange die Quest läuft, auch im befreiten Gebiet
+    const nameQuest = G.character?.quests?.nameInAsh?.state;
+    const brakk = (free(gy.x - 7, gy.z - 6) && nameQuest !== 'active') ? null : M.spawnElitePack;
+    if (brakk) add(brakk.call(M, gy.x - 7, gy.z - 6, { rank: 'rare', family: 'knights', name: 'Brakk Erdfresser', level: lv(gy.z) + 1,
       minionType: 'ghoul', minions: 6, rng: rng.fork('rare1') }));
     for (const m of M.list) if (m.elite && m.elite.name === 'Brakk Erdfresser') m.questTarget = 'nameInAsh';
   }
@@ -142,9 +171,9 @@ function populateGreyfields(ctx) {
   groves.forEach((g, i) => {
     if (Math.hypot(g.x - GATE_SPAWN.x, g.z - GATE_SPAWN.z) < 30) return; // keep the gate for the first horde
     const roll = i % 4;
-    if (i === 4) add(M.spawnElitePack(g.x, g.z, { rank: 'champion', family: 'skeletons', level: lv(g.z) + 1, rng: gr.fork('champ2') }));
+    if (i === 4) add(elite(g.x, g.z, { rank: 'champion', family: 'skeletons', level: lv(g.z) + 1, rng: gr.fork('champ2') }));
     if (roll === 0) add(pack(g.x, g.z, mix(['ghoul', gr.int(12, 18)], ['bloater', 1])));
-    else if (roll === 1) { add(pack(g.x, g.z, mix(['ghoul', gr.int(10, 14)], ['archer', 2]))); add([M.spawn('burrower', g.x + 4, g.z - 3, { level: lv(g.z), packId: 'worm' + i })]); }
+    else if (roll === 1) { add(pack(g.x, g.z, mix(['ghoul', gr.int(10, 14)], ['archer', 2]))); const w = one('burrower', g.x + 4, g.z - 3, { level: lv(g.z), packId: 'worm' + i }); if (w) add([w]); }
     else if (roll === 2) add(pack(g.x, g.z, mix(['ghoul', gr.int(14, 20)], ['archer', 3])));
     else add(pack(g.x, g.z, mix(['ghoul', gr.int(8, 12)], ['knight', 1], ['bloater', 1])));
   });

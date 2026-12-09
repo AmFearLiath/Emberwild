@@ -76,7 +76,7 @@ export class Input {
     window.addEventListener('wheel', (e) => this._wheel(e), active);
     window.addEventListener('contextmenu', (e) => { if (!isEditable(e.target)) e.preventDefault(); });
     window.addEventListener('blur', () => this.reset());
-    window.addEventListener('focus', () => this.reset());   // nach Alt-Tab: keine Tasten aus der Zeit davor
+    window.addEventListener('focus', () => { this.reset(); this._lockAsked = 0; });   // nach Alt-Tab: keine Tasten aus der Zeit davor
     // Alt-Tab zurück: das Loslassen von Alt kommt oft nicht an. Alt hängt sonst fest, und „Alt gedrückt“ lässt den
     // Zeiger absichtlich frei (Beute anklicken) – die Maus ließ sich dann nicht mehr einfangen.
     const syncAlt = (e) => {
@@ -235,7 +235,9 @@ export class Input {
 
   /** Maus einfangen; ohne vorherige Nutzeraktion lehnt der Browser ab (dann klappt es beim nächsten Klick). */
   lockPointer() {
-    if (this.locked || this.lockUnavailable || !this.canvas.requestPointerLock || performance.now() < this._lockAsked) {
+    // ohne Fensterfokus (gerade weggetabbt) lehnt der Browser mit WrongDocumentError ab: dann gar nicht erst fragen
+    if (this.locked || this.lockUnavailable || !this.canvas.requestPointerLock || performance.now() < this._lockAsked
+      || (document.hasFocus && !document.hasFocus())) {
       if (!this.canvas.requestPointerLock) this.lockUnavailable = true;
       return;
     }
@@ -250,7 +252,9 @@ export class Input {
     this._lockAsked = performance.now() + 1500;
     const name = err?.name || '';
     this._lockFails++;
-    if (name === 'WrongDocumentError' || name === 'NotSupportedError') this.lockUnavailable = true;
+    // WrongDocumentError kommt auch, wenn das Fenster beim Anfragen keinen Fokus hatte (Alt-Tab) – nur vorübergehend.
+    // Dauerhaft aufgeben nur, wenn der Browser es grundsätzlich nicht kann.
+    if (name === 'NotSupportedError') this.lockUnavailable = true;
   }
 
   unlockPointer() { if (this.locked) document.exitPointerLock?.(); }

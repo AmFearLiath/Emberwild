@@ -64,13 +64,15 @@ export class AnimalManager {
   // ------------------------------------------------------------------ SPAWNING
   async spawn(speciesId, x, z, opts = {}) {
     const areaWhenStarted = G.world?.id;
-    if (!areaWhenStarted || DUNGEON_AREAS.has(areaWhenStarted) || G.isProvinceDungeon) return null;
+    // Wildtiere nie in Dungeons und Gebäuden – das eigene Begleittier folgt dem Helden aber überallhin
+    const indoorOk = !!opts.isPet;
+    if (!areaWhenStarted || (!indoorOk && (DUNGEON_AREAS.has(areaWhenStarted) || G.isProvinceDungeon))) return null;
 
     const animal = new Animal(speciesId, { x, z, ...opts });
     await animal.load();
 
     const currentArea = G.world?.id;
-    if (!currentArea || DUNGEON_AREAS.has(currentArea) || G.isProvinceDungeon || currentArea !== areaWhenStarted) {
+    if (!currentArea || (!indoorOk && (DUNGEON_AREAS.has(currentArea) || G.isProvinceDungeon)) || currentArea !== areaWhenStarted) {
       animal.destroy();
       return null;
     }
@@ -432,12 +434,7 @@ export class AnimalManager {
 
     // Dungeons and indoor environments never spawn wildlife
     if (DUNGEON_AREAS.has(areaId) || G.isProvinceDungeon) {
-      const desPetId = this.getDesignatedPetId();
-      if (desPetId) {
-        setTimeout(() => {
-          if (G.state === 'playing') this.summonDesignatedPet();
-        }, 350);
-      }
+      this._summonPetSoon();
       return;
     }
 
@@ -507,12 +504,7 @@ export class AnimalManager {
     await this.syncPasturesForArea(areaId);
 
     // Always ensure the active companion pet is present beside the player in all areas
-    const desPetId = this.getDesignatedPetId();
-    if (desPetId) {
-      setTimeout(() => {
-        if (G.state === 'playing') this.summonDesignatedPet();
-      }, 250);
-    }
+    this._summonPetSoon();
   }
 
   clearAll() {
@@ -541,12 +533,7 @@ export class AnimalManager {
     }
 
     // Re-summon designated active pet
-    const desPetId = this.getDesignatedPetId();
-    if (desPetId) {
-      setTimeout(() => {
-        if (G.state === 'playing') this.summonDesignatedPet();
-      }, 350);
-    }
+    this._summonPetSoon();
   }
 
   // ------------------------------------------------------------------ PASTURE MANAGEMENT (Tierzucht & Weiden)
@@ -727,7 +714,7 @@ export class AnimalManager {
     return false;
   }
 
-  async selectStabledPet(creatureId) {
+  async selectStabledPet(creatureId, { quiet = false } = {}) {
     const list = this.getStabledAnimals();
     const c = list.find((x) => x.id === creatureId);
     if (!c) return false;
@@ -750,6 +737,7 @@ export class AnimalManager {
       const cObj = G.character || (G.character = {});
       if (!cObj.stables) this.getStabledAnimals();
       cObj.stables.selectedPetId = creatureId;
+      if (quiet) return true;
       G.save?.autosave?.('stables');
       G.audio?.play?.('ui_confirm');
       G.ui?.toast?.(`🐺 ${a.name} kämpft nun treu an deiner Seite!`, 3.5);
@@ -790,7 +778,7 @@ export class AnimalManager {
     G.save?.autosave?.('stables');
     G.events?.emit?.('stables:updated');
     if (creatureId) {
-      await this.summonDesignatedPet();
+      await this.selectStabledPet(creatureId);
     } else {
       if (this.activePet) {
         this.activePet.destroy();
@@ -806,10 +794,27 @@ export class AnimalManager {
     return this.selectStabledMount(mountId);
   }
 
+  /** Nach einem Gebietswechsel: warten, bis das Gebiet spielbereit ist, dann das Begleittier rufen. */
+  _summonPetSoon() {
+    if (!this.getDesignatedPetId()) return;
+    const token = (this._petToken = (this._petToken || 0) + 1);
+    let tries = 0;
+    const tick = () => {
+      if (token !== this._petToken || !G.character) return;
+      if (G.state === 'playing' && G.player && G.world?.id) { this.summonDesignatedPet(); return; }
+      if (++tries < 60) setTimeout(tick, 250);
+    };
+    setTimeout(tick, 350);
+  }
+
+  /** Begleittier nach einem Gebietswechsel wieder neben den Helden holen (still, nur einmal gleichzeitig). */
   async summonDesignatedPet() {
     const petId = this.getDesignatedPetId();
     if (!petId) return false;
-    return this.selectStabledPet(petId);
+    if (this._petSummoning) return this._petSummoning;
+    if (this.activePet && this.activePet.alive !== false && this.animals.includes(this.activePet)) return true;
+    this._petSummoning = this.selectStabledPet(petId, { quiet: true }).finally(() => { this._petSummoning = null; });
+    return this._petSummoning;
   }
 
   // ------------------------------------------------------------------ ECOLOGY & OVERHUNTING SIMULATION
