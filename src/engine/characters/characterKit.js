@@ -44,10 +44,11 @@ const SOCKETS = {
   socket_weapon_R: ['hand_r', [-0.02, 0.075, 0], [Math.PI / 2, 0, 0]],
   // lowerarm_l: Unterarm entlang +Y, Körper bei +X → Schildvorderseite (Ausrüstung +Z) zeigt nach außen (−X)
   socket_offhand_L: ['lowerarm_l', [-0.05, 0.15, 0], [0, -Math.PI / 2, 0]],
-  socket_helm: ['Head', [0, 0.14, 0.02], [0, 0, 0]],
-  socket_chest: ['spine_03', [0, 0.1, 0.08], [0, 0, 0]],
-  socket_shoulder_L: ['upperarm_l', [0, 0.02, 0], [0, 0, 0]],
-  socket_shoulder_R: ['upperarm_r', [0, 0.02, 0], [0, 0, 0]],
+  // Rüstung aus equipment.glb ist für das alte, breitere Heldenmodell gebaut: Passform-Skalierung (4. Wert)
+  socket_helm: ['Head', [0, 0.11, 0.02], [0, 0, 0], 0.82],
+  socket_chest: ['spine_03', [0, 0.0, 0.01], [0, 0, 0], 0.78],
+  socket_shoulder_L: ['upperarm_l', [0, 0.02, 0], [0, 0, 0], 0.85],
+  socket_shoulder_R: ['upperarm_r', [0, 0.02, 0], [0, 0, 0], 0.85],
 };
 
 const clipCache = new Map();   // Clip-Tabelle (JSON) → Promise<{Spielname: Clip}>
@@ -217,13 +218,14 @@ export async function loadCharacter(lookIdOrLook) {
   await attachHead(scene, look);
   tintMaterials(scene, look);
   const sockets = {};
-  for (const [socket, [boneName, pos, rot]] of Object.entries(SOCKETS)) {
+  for (const [socket, [boneName, pos, rot, scale = 1]] of Object.entries(SOCKETS)) {
     const bone = scene.getObjectByName(boneName);
     if (!bone) continue;
     const s = new THREE.Object3D();
     s.name = socket;
     s.position.set(pos[0], pos[1], pos[2]);
     s.rotation.set(rot[0], rot[1], rot[2]);
+    s.scale.setScalar(scale);
     bone.add(s);
     sockets[socket] = s;
   }

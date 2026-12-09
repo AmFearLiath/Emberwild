@@ -229,7 +229,7 @@ export class QuestSystem {
     r.state = 'done'; r.step = q.objectives.length; r.count = 0;
     if (!opts.noReward) this._reward(q);
     if (!this._quiet) {
-      this._banner('Quest Complete', q.title);
+      this._banner(G.t?.('quests_ui.complete') || 'Quest Complete', G.t?.(`quests.${q.id}.title`) || q.title);
       const p = G.player;
       if (p && G.fx?.burst && G.state !== 'cinematic') { G.fx.burst('levelup', p.pos.x, 1.0, p.pos.z, { count: 24, scale: 0.8 }); G.fx.burst('gold', p.pos.x, 1.4, p.pos.z, { count: 14 }); }
       if (q.completeText) G.ui?.toast?.(q.completeText, 5);

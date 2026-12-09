@@ -38,6 +38,9 @@ const CLASS_LOOK = {
   gravecaller: { body: 0x1f2b24, trim: 0xcfc4a4, skin: 0x9a9a8a, metal: 0.15, hood: true, bulk: 0.98 },
 };
 
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _q4 = new THREE.Quaternion();
+
 export class PlayerModel {
   constructor(cls = 'ironclad') {
     this.cls = cls;
@@ -540,6 +543,7 @@ export class PlayerModel {
     }
 
     const b = this._rideBones;
+    if (this.kit) { this._kitMountPose(b); return; }
     // Seated straddle pose: thighs angled forward and spread around the mount's barrel, knees bent into stirrups
     if (b.thighL) b.thighL.rotation.set(-1.12, 0.22, 0.42);
     if (b.thighR) b.thighR.rotation.set(-1.12, -0.22, -0.42);
@@ -560,6 +564,37 @@ export class PlayerModel {
         b.forearmL.rotation.x = -0.65;
       }
     }
+  }
+
+  /**
+   * Reithaltung für das Quaternius-Skelett: Knochen werden auf Richtungen im Modellraum ausgerichtet (Figur blickt
+   * nach +Z, links = +X). Unabhängig von den Ruheachsen der Knochen, läuft nach dem Mixer und überschreibt nur Beine
+   * (und ohne Angriff/Zauber Oberkörper und Zügelhand).
+   */
+  _kitMountPose(b) {
+    const fig = this.root.children.find((c) => c.name?.startsWith('character_')) || this.root;
+    fig.updateMatrixWorld(true);
+    const figQ = fig.getWorldQuaternion(_q1);
+    const aim = (bone, child, x, y, z) => {
+      if (!bone || !child) return;
+      const from = _v2.setFromMatrixPosition(child.matrixWorld).sub(_v1.setFromMatrixPosition(bone.matrixWorld)).normalize();
+      const to = _v3.set(x, y, z).normalize().applyQuaternion(figQ);
+      const delta = _q2.setFromUnitVectors(from, to);
+      const boneWorld = bone.getWorldQuaternion(_q3);
+      const parentWorld = bone.parent.getWorldQuaternion(_q4);
+      bone.quaternion.copy(parentWorld.invert().multiply(delta.multiply(boneWorld)));
+      bone.updateMatrixWorld(true);
+    };
+    const kid = (bone) => bone?.children.find((c) => c.isBone) || null;
+    aim(b.thighL, b.shinL, 0.42, -0.32, 0.85);
+    aim(b.thighR, b.shinR, -0.42, -0.32, 0.85);
+    aim(b.shinL, b.footL, 0.18, -1, -0.12);
+    aim(b.shinR, b.footR, -0.18, -1, -0.12);
+    if (this.current) return;      // Angriff/Zauber: Oberkörper gehört der Animation
+    const moving = (G.player?.speed || 0) > 0.35;
+    if (b.spine) { b.spine.rotateOnWorldAxis(_v3.set(1, 0, 0).applyQuaternion(figQ), moving ? 0.12 : 0.03); b.spine.updateMatrixWorld(true); }
+    aim(b.armL, b.forearmL, 0.12, -0.85, 0.5);
+    aim(b.forearmL, kid(b.forearmL), -0.15, -0.15, 1);
   }
 
   // procedural clips for the fallback hero

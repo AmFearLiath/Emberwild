@@ -55,6 +55,25 @@ const _v = new THREE.Vector3();
 const _npcSlide = { x: 0, z: 0, blocked: false };
 const wrapAngle = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
 
+/**
+ * Figur eines Bewohners laden: Quaternius-Figur aus dem Charakter-Baukasten (E3), sonst das alte Teil-Rig.
+ * → { root, animations, kit, speedRun } – bei kit ist root bereits eine eigene Kopie, sonst die geteilte GLB-Szene
+ * (Aufrufer klonen sie). Auch für Quest-Szenen (quests/worldQuests.js).
+ */
+export async function loadNpcFigure(id, rig = NPC_RIGS[id]) {
+  if (hasNpcLook(id) && G.settings?.get?.('legacyNpcModels') !== true) {
+    try {
+      const f = await loadNpcCharacter(id);
+      return { ...f, kit: true, speedRun: f.root.userData.speed_Run };
+    } catch (e) {
+      console.warn(`[npcs] Baukasten-Figur für ${id} fehlgeschlagen, nutze Teil-Rig`, e);
+    }
+  }
+  const gltf = await G.assets.loadGLB(`assets/models/rigs/${rig}.glb`);
+  const root = gltf.scene.getObjectByName(rig) || gltf.scene.children[0];
+  return { root, scene: gltf.scene, animations: gltf.animations || [], kit: false, speedRun: gltf.scene.userData?.speed_Run };
+}
+
 export class Npc {
   constructor(id, root, gltf, spot) {
     this.id = id;
@@ -538,19 +557,7 @@ export class NpcSystem {
    * Figur eines NPCs: Quaternius-Figur aus dem Charakter-Baukasten (E3), sonst das alte Teil-Rig.
    * → { root, animations, kit } – bei kit ist root bereits eine eigene Kopie.
    */
-  async _loadFigure(id) {
-    if (hasNpcLook(id) && G.settings?.get?.('legacyNpcModels') !== true) {
-      try {
-        const f = await loadNpcCharacter(id);
-        return { ...f, kit: true };
-      } catch (e) {
-        console.warn(`[npcs] Baukasten-Figur für ${id} fehlgeschlagen, nutze Teil-Rig`, e);
-      }
-    }
-    const rig = NPC_RIGS[id];
-    const gltf = await G.assets.loadGLB(`assets/models/rigs/${rig}.glb`);
-    return { root: gltf.scene.getObjectByName(rig) || gltf.scene.children[0], animations: gltf.animations || [], kit: false };
-  }
+  _loadFigure(id) { return loadNpcFigure(id); }
 
   get(id) { return this.list.find((n) => n.id === id) || null; }
   pos(id) { const n = this.get(id); return n ? { x: n.pos.x, z: n.pos.z } : null; }

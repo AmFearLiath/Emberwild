@@ -145,7 +145,7 @@ export class World {
     if (G.character && opts.state !== 'menu') {
       G.character.location = { area: areaId, level, x: G.player.pos.x, z: G.player.pos.z, playerZone: G.playerZone };
       const areaName = G.t?.(`areas.${areaId}`) || def.name;
-      if (areaName && G.ui && G.ui.banner) G.ui.banner(areaName, level > 1 ? `${G.t?.('common.level') || 'Level'} ${level}` : (def.subtitle || ''));
+      if (areaName && G.ui && G.ui.banner) G.ui.banner(areaName, level > 1 ? `${G.t?.('common.level') || 'Level'} ${level}` : (G.t?.(`areas_sub.${areaId}`) || def.subtitle || ''));
     }
     return this.current;
   }

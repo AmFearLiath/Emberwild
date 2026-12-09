@@ -69,7 +69,7 @@ export class Waypoints {
     return out;
   }
 
-  areaName(id) { return (G.world && G.world.registry && G.world.registry.get(id)?.name) || AREA_NAMES[id] || id; }
+  areaName(id) { return G.t?.(`areas.${id}`) || (G.world && G.world.registry && G.world.registry.get(id)?.name) || AREA_NAMES[id] || id; }
 
   /** Emberwatch is always known (the hub; Brief #12) once the town area is registered. */
   _ensureTown() {

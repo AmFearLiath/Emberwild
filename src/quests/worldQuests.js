@@ -8,6 +8,7 @@
 // Interaction through G.interact (worldsys) when present; fallback: walk up to the object (dwell 0.5 s).
 import * as THREE from 'three';
 import { G } from '../core/G.js';
+import { loadNpcFigure } from '../npcs/index.js';
 
 const SHRINE_POS = { x: -61, z: -60 };      // graveyard path crossing (greyfields zone 'graveyard')
 const GATE = { x: 27.5, z: 118.5 };          // Emberwatch gate (greyfields entrance 'town')
@@ -290,22 +291,21 @@ export class WorldQuests {
 
   // ---------------------------------------------------------------------------------------------- Wren
   async _spawnWren() {
-    const path = 'assets/models/rigs/npcWren.glb';
-    if (!G.assets?.has?.(path)) return;
+    if (!G.assets?.has?.('assets/models/rigs/npcWren.glb')) return;
     const z0 = (G.world.current.built.zones || []);
     const zone = z0.find((z) => z.id === 'wrenHouse') || z0.find((z) => z.id === 'westFarm') || { x: -66, z: 44 };
-    const gltf = await G.assets.loadGLB(path);
+    const fig = await loadNpcFigure('wren', 'npcWren');
     if (this.area !== 'greyfields' || !G.world.current) return;
     const spot = G.nav?.nearestWalkable(zone.x, zone.z, 0.3, 6) || { x: zone.x, z: zone.z };
-    const root = G.assets.clone(gltf.scene);
+    const root = fig.kit ? fig.root : G.assets.clone(fig.scene);
     root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
     root.position.set(spot.x, 0, spot.z);
     root.rotation.y = Math.atan2(GATE.x - spot.x, GATE.z - spot.z) + 1.2;
     G.world.current.group.add(root);
     const mixer = new THREE.AnimationMixer(root);
     const clips = {};
-    for (const c of gltf.animations || []) clips[c.name] = c;
-    const w = this.wren = { root, mixer, clips, x: spot.x, z: spot.z, state: 'hiding', t: 0, path: null, pi: 0, action: null, speedRun: 4.3, animRun: gltf.scene.userData?.speed_Run || 3.09 };
+    for (const c of fig.animations) clips[c.name] = c;
+    const w = this.wren = { root, mixer, clips, x: spot.x, z: spot.z, state: 'hiding', t: 0, path: null, pi: 0, action: null, speedRun: 4.3, animRun: fig.speedRun || 3.09 };
     this._wrenPlay(clips.Cower ? 'Cower' : 'Idle');
     const h = this._interactable({
       id: 'wren', x: spot.x, z: spot.z, r: 0.9, y: 1.3, label: 'Ilka', sub: 'Jorin\'s daughter — hiding', object: root, highlight: root, kind: 'npc',
@@ -391,22 +391,21 @@ export class WorldQuests {
 
   // ---------------------------------------------------------------------------------------------- NPC Rescues
   async _spawnRescueNpc(id, rigName, pos, name, lines) {
-    const path = `assets/models/rigs/${rigName}.glb`;
-    if (!G.assets?.has?.(path)) return;
-    const gltf = await G.assets.loadGLB(path);
+    if (!G.assets?.has?.(`assets/models/rigs/${rigName}.glb`)) return;
+    const fig = await loadNpcFigure(id, rigName);
     if (this.area !== 'greyfields' || !G.world.current) return;
     const spot = G.nav?.nearestWalkable(pos.x, pos.z, 0.3, 6) || { x: pos.x, z: pos.z };
-    const root = G.assets.clone(gltf.scene);
+    const root = fig.kit ? fig.root : G.assets.clone(fig.scene);
     root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
     root.position.set(spot.x, 0, spot.z);
     root.rotation.y = Math.atan2(GATE.x - spot.x, GATE.z - spot.z) + 1.2;
     G.world.current.group.add(root);
     const mixer = new THREE.AnimationMixer(root);
     const clips = {};
-    for (const c of gltf.animations || []) clips[c.name] = c;
+    for (const c of fig.animations) clips[c.name] = c;
     const rec = {
       id, name, root, mixer, clips, x: spot.x, z: spot.z, state: 'hiding', t: 0, path: null, pi: 0,
-      action: null, speedRun: 4.2, animRun: gltf.scene.userData?.speed_Run || 3.09, lines,
+      action: null, speedRun: 4.2, animRun: fig.speedRun || 3.09, lines,
     };
     if (clips.Cower) {
       const a = mixer.clipAction(clips.Cower); a.play(); rec.action = a;

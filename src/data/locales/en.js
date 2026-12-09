@@ -46,6 +46,7 @@ export default {
     "quit_title": "Save & Quit to Title"
   },
   "quests_ui": {
+    "complete": "Quest Complete",
     "title": "Quest Log",
     "main_quests": "The Main Saga",
     "side_quests": "Side Quests",
@@ -369,6 +370,36 @@ export default {
     "glory_btn": "Glory & Honor"
   },
   "loading": {
+    "steps": {
+      "Banking the campfire…": "Banking the campfire…",
+      "Binding the shards…": "Binding the shards…",
+      "Calling the townsfolk…": "Calling the townsfolk…",
+      "Climbing the tower…": "Climbing the tower…",
+      "Cooling the obsidian…": "Cooling the obsidian…",
+      "Digging the graveyard…": "Digging the graveyard…",
+      "Draining the stairwell…": "Draining the stairwell…",
+      "Finding the paths…": "Finding the paths…",
+      "Following the lava…": "Following the lava…",
+      "Hanging the bell…": "Hanging the bell…",
+      "Lighting the candle niches…": "Lighting the candle niches…",
+      "Lighting the forge…": "Lighting the forge…",
+      "Listening to the water…": "Listening to the water…",
+      "Merging the ruins…": "Merging the ruins…",
+      "Planting dead trees…": "Planting dead trees…",
+      "Ploughing the meadows…": "Ploughing the meadows…",
+      "Raising the bones of the rift…": "Raising the bones of the rift…",
+      "Raising the chapel…": "Raising the chapel…",
+      "Raising the farms…": "Raising the farms…",
+      "Raising the houses…": "Raising the houses…",
+      "Raising the stalagmites…": "Raising the stalagmites…",
+      "Raising the throne…": "Raising the throne…",
+      "Raising the walls…": "Raising the walls…",
+      "Stirring the lava sea…": "Stirring the lava sea…",
+      "Stoking the forges…": "Stoking the forges…",
+      "Tearing the veil…": "Tearing the veil…",
+      "Unpacking the market…": "Unpacking the market…",
+      "Warming the hands…": "Warming the hands…"
+    },
     "tip_prefix": "Tip",
     "fallback_tips": [
       "Hold the left mouse button to keep walking toward the cursor.",
@@ -734,6 +765,15 @@ export default {
     "belltower": "The Chiming Tower",
     "hollow": "The Ember Shafts",
     "ashthrone": "The Silent Station"
+  },
+  "areas_sub": {
+    "greyfields": "Where the harvest never came",
+    "belltower": "The bell still tolls for no one",
+    "catacombs": "Below the chapel, the water remembers",
+    "hollow": "Where the world still burns",
+    "ashthrone": "Seat of Ystra, Keeper of the Threshold",
+    "rift": "A wound in the world",
+    "town": "The Fire of Hallstein"
   },
   "intro": {
     "skip": "Esc / Space / click — skip",

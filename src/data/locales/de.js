@@ -46,6 +46,7 @@ export default {
     "quit_title": "Speichern & zum Hauptmenü"
   },
   "quests_ui": {
+    "complete": "Quest abgeschlossen",
     "title": "Quest-Tagebuch",
     "main_quests": "Die Haupt-Saga",
     "side_quests": "Neben-Quests",
@@ -369,6 +370,36 @@ export default {
     "glory_btn": "Ruhm & Ehre"
   },
   "loading": {
+    "steps": {
+      "Banking the campfire…": "Das Lagerfeuer wird geschürt…",
+      "Binding the shards…": "Die Splitter werden gebunden…",
+      "Calling the townsfolk…": "Die Bewohner werden gerufen…",
+      "Climbing the tower…": "Der Turm wird erklommen…",
+      "Cooling the obsidian…": "Der Obsidian kühlt ab…",
+      "Digging the graveyard…": "Der Friedhof wird ausgehoben…",
+      "Draining the stairwell…": "Das Treppenhaus wird entwässert…",
+      "Finding the paths…": "Die Wege werden gesucht…",
+      "Following the lava…": "Der Lava wird gefolgt…",
+      "Hanging the bell…": "Die Glocke wird aufgehängt…",
+      "Lighting the candle niches…": "Die Kerzennischen werden entzündet…",
+      "Lighting the forge…": "Die Esse wird entfacht…",
+      "Listening to the water…": "Dem Wasser wird gelauscht…",
+      "Merging the ruins…": "Die Ruinen werden zusammengefügt…",
+      "Planting dead trees…": "Tote Bäume werden gepflanzt…",
+      "Ploughing the meadows…": "Die Wiesen werden gepflügt…",
+      "Raising the bones of the rift…": "Die Knochen des Risses erheben sich…",
+      "Raising the chapel…": "Die Kapelle wird errichtet…",
+      "Raising the farms…": "Die Höfe werden errichtet…",
+      "Raising the houses…": "Die Häuser werden errichtet…",
+      "Raising the stalagmites…": "Die Stalagmiten wachsen…",
+      "Raising the throne…": "Der Thron wird errichtet…",
+      "Raising the walls…": "Die Mauern werden errichtet…",
+      "Stirring the lava sea…": "Das Lavameer wird aufgewühlt…",
+      "Stoking the forges…": "Die Essen werden geschürt…",
+      "Tearing the veil…": "Der Schleier reißt…",
+      "Unpacking the market…": "Der Markt wird ausgepackt…",
+      "Warming the hands…": "Die Hände werden gewärmt…"
+    },
     "tip_prefix": "Tipp",
     "fallback_tips": [
       "Halte die linke Maustaste gedrückt, um dich kontinuierlich zum Zeiger zu bewegen.",
@@ -734,6 +765,15 @@ export default {
     "belltower": "Der Klangturm",
     "hollow": "Die Glutschächte",
     "ashthrone": "Die stille Station"
+  },
+  "areas_sub": {
+    "greyfields": "Wo die Ernte nie kam",
+    "belltower": "Die Glocke läutet für niemanden",
+    "catacombs": "Unter der Kapelle erinnert sich das Wasser",
+    "hollow": "Wo die Welt noch brennt",
+    "ashthrone": "Sitz Ystras, Hüterin der Schwelle",
+    "rift": "Eine Wunde in der Welt",
+    "town": "Das Feuer von Hallstein"
   },
   "intro": {
     "skip": "Esc / Leertaste / Klick — Überspringen",

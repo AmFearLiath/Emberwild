@@ -253,7 +253,7 @@ export class Portal {
     if (cur.id === 'town') {
       const spot = this._townSpot(built);
       const rot = this._faceCamera(spot.x, spot.z);
-      const name = (G.world.registry.get(s.area)?.name || s.area) + (s.level > 1 && s.area !== 'greyfields' ? ` — Level ${s.level}` : '');
+      const name = (G.t?.(`areas.${s.area}`) || G.world.registry.get(s.area)?.name || s.area) + (s.level > 1 && s.area !== 'greyfields' ? ` — ${G.t?.('common.level') || 'Level'} ${s.level}` : '');
       this.back = this._make(spot.x, spot.z, rot, { kind: 'back', label: 'Portal', sub: 'Back to ' + name, colorA: 0x6ab8ff, colorB: 0x0c1a3a, light: 0x7ab8ff });
       if (arr && arr.kind === 'town') {
         const p = G.player;

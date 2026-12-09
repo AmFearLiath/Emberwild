@@ -140,7 +140,11 @@ export class LoadingScreen {
 
   progress(p, label) {
     this.fillEl.style.width = `${Math.round(Math.max(0, Math.min(1, p)) * 100)}%`;
-    if (label !== undefined) this.labelEl.textContent = label;
+    if (label !== undefined) {
+      // Ladeschritte der Gebiete sind englisch im Code; loading.steps übersetzt sie (Schlüssel = englischer Text)
+      const steps = G.t?.('loading.steps');
+      this.labelEl.textContent = (steps && typeof steps === 'object' && steps[label]) || label;
+    }
   }
 
   async hide() {
