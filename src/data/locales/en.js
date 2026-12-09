@@ -124,7 +124,11 @@ export default {
       "damage_numbers": "Damage numbers",
       "damage_numbers_desc": "Floating numbers when hitting or being hit",
       "loot_filter": "Loot filter",
-      "loot_filter_desc": "Hide common items on the ground (toggle in game with Z)"
+      "loot_filter_desc": "Hide common items on the ground (toggle in game with Z)",
+      "camera_view": "Camera view",
+      "camera_view_desc": "Isometric or third person (toggle in game with V). Third person always uses WASD; middle mouse rotates the camera",
+      "camera_iso": "Isometric",
+      "camera_third": "Third person"
     },
     "controls": {
       "hint": "Click a binding, then press a key — or click the glowing box with the mouse button you want. Esc or a click elsewhere cancels. Taking a key another action uses swaps the two.",
@@ -135,6 +139,7 @@ export default {
       "groups": {
         "Combat": "Combat",
         "Movement": "Movement",
+        "Camera": "Camera",
         "Interface": "Interface"
       },
       "actions": {
@@ -151,6 +156,10 @@ export default {
         "moveDown": "Move down (WASD mode)",
         "moveLeft": "Move left (WASD mode)",
         "moveRight": "Move right (WASD mode)",
+        "cycleView": "Cycle camera view",
+        "camRotate": "Rotate camera (hold)",
+        "camLeft": "Rotate camera left",
+        "camRight": "Rotate camera right",
         "portal": "Town portal",
         "inventory": "Inventory",
         "character": "Character",

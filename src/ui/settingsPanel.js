@@ -220,6 +220,18 @@ export class SettingsPanel {
           toggle('', () => S.get('wasd'), (v) => S.set('wasd', v))
         ),
         this.row(
+          G.t?.('settings.gameplay.camera_view') || 'Camera view',
+          G.t?.('settings.gameplay.camera_view_desc') || 'Isometric or third person (V)',
+          segmented(
+            [
+              { value: 'iso', label: G.t?.('settings.gameplay.camera_iso') || 'Isometric' },
+              { value: 'third', label: G.t?.('settings.gameplay.camera_third') || 'Third person' },
+            ],
+            () => G.cam?.view || S.get('cameraView') || 'iso',
+            (v) => { if (G.cam) G.cam.setView(v, { announce: false }); else S.set('cameraView', v); }
+          )
+        ),
+        this.row(
           G.t?.('settings.gameplay.damage_numbers') || 'Damage numbers',
           G.t?.('settings.gameplay.damage_numbers_desc') || 'Floating numbers when hitting or being hit',
           toggle('', () => S.get('damageNumbers'), (v) => S.set('damageNumbers', v))

@@ -354,3 +354,12 @@ Spielstände weiter laden. Sie werden in den Engine-Paketen migriert.
 - Optik (Grau, Ascheregen, tote Bäume, Skelett-Modelle) → Texturen-Phase, E3 und E5.
 - Abspann, Boss-Banner und die meisten NPC-Dialoge gibt es nur auf Deutsch; die englische Fassung folgt mit der Quest-Engine v2 (E7).
 
+
+## 13. Engine-Paket E2: Kamera und Eingabe (09.12.2026, erledigt)
+
+- `src/render/camera.js` und `src/core/input.js` (ASHFALL) sind gelöscht. Neu: `src/engine/camera/viewCamera.js` (`ViewCamera`) und `src/engine/input/inputSystem.js` (`Input`), gleiche Schnittstelle für den Rest des Spiels.
+- Wählbare Ansichten: **Isometrisch** (wie bisher) und **Third-Person** (Schulterkamera, 55° Sichtfeld, Abstand 3,5–12 m per Mausrad). Umschalten mit **V**, in Einstellungen → Spiel oder per `G.cam.setView('iso'|'third')`; die Wahl wird gespeichert (`cameraView`).
+- Kamera drehen: mittlere Maustaste halten und ziehen (beide Ansichten; in Third-Person auch neigen) oder Pfeiltasten links/rechts. Wechsel zurück zur Isometrie stellt den 45°-Winkel wieder her. Der Baumodus erzwingt die Isometrie.
+- Third-Person nutzt immer Tastatur-Bewegung relativ zur Kamera (`keyboardMovement()`), Linksklick greift direkt an. Die Bodenauswahl begrenzt in Third-Person Ziele über dem Horizont auf 28 m in Blickrichtung.
+- Neue belegbare Aktionen (Gruppe Kamera): `cycleView`, `camRotate`, `camLeft`, `camRight`.
+- Offen: E1 (Spielschleife `core/loop.js`, `render/engine.js`) ist noch ASHFALL-Code. Ego-Perspektive folgt nach E6.

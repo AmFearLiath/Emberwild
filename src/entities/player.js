@@ -7,6 +7,7 @@
 //   player.lockMovement(seconds)          e.g. during attack wind-ups
 //   player.stats                          replaced by game/stats.js later
 import * as THREE from 'three';
+import { keyboardMovement } from '../engine/camera/viewCamera.js';
 import { G } from '../core/G.js';
 import { PlayerModel } from './playerModel.js';
 import { createHeroRing } from './heroMarker.js';
@@ -204,7 +205,7 @@ export class Player {
 
     // ------------------------------------------------------------- intent
     let wantX = 0, wantZ = 0, wasdActive = false;
-    const wasdMode = !!G.settings.get('wasd');
+    const wasdMode = keyboardMovement();
     if (playing && !this.rolling) {
       if (wasdMode) {
         let fwd = 0, right = 0;

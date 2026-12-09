@@ -13,6 +13,7 @@
 // the LMB skill while held (re-targets the next enemy under the cursor when the target dies), Shift+LMB = attack in
 // place toward the cursor, RMB and 1–4 = cast at the cursor (hovered enemy = target); holding a key repeats the skill.
 import { G } from '../core/G.js';
+import { keyboardMovement } from '../engine/camera/viewCamera.js';
 import { SKILLS, getClass } from '../data/classes.js';
 import { INPUT, ATTACK, RANK } from '../game/feel.js';
 import { Motion } from './motion.js';
@@ -433,7 +434,7 @@ export class SkillSystem {
 
   _onWorldClick(e) {
     if (e.button !== 0 || G.state !== 'playing') return false;
-    if (G.settings?.get?.('wasd')) return false; // In WASD mode, attacks are direct action casts without pathing pursue
+    if (keyboardMovement()) return false; // In WASD mode, attacks are direct action casts without pathing pursue
     // a hovered loot LABEL wins over the enemy standing on its item (its tooltip says "Click: pick up")
     const lab = G.loot && G.loot.labels;
     if (lab && lab.hoveredLabel && lab.hovered && lab.hovered.kind !== 'gold' && !lab.hovered.removed) return false;
@@ -523,7 +524,7 @@ export class SkillSystem {
     // a channel from another slot (Iron Cyclone on 1) owns the hero while its key is held: the held LMB must not re-swing
     // over it (that recast ended the spin in the frame it started); the LMB attack resumes when the channel ends
     const chanOther = !!(this.chan && def0 && this.chan.def !== def0);
-    const wasdMode = !!G.settings?.get?.('wasd');
+    const wasdMode = keyboardMovement();
     if ((shift || wasdMode) && lmbDown && def0) {
       // In WASD mode (or with forceStand in Point-and-Click):
       // Direct attack toward the cursor / target in place without path pursuit

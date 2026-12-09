@@ -124,7 +124,11 @@ export default {
       "damage_numbers": "Schadenszahlen",
       "damage_numbers_desc": "Schwebende Zahlen bei Treffern und erlittenem Schaden",
       "loot_filter": "Beutefilter",
-      "loot_filter_desc": "Gewöhnliche Gegenstände am Boden ausblenden (im Spiel mit Z)"
+      "loot_filter_desc": "Gewöhnliche Gegenstände am Boden ausblenden (im Spiel mit Z)",
+      "camera_view": "Kameraansicht",
+      "camera_view_desc": "Isometrisch oder Third-Person (im Spiel mit V). Third-Person nutzt immer WASD; mittlere Maustaste dreht die Kamera",
+      "camera_iso": "Isometrisch",
+      "camera_third": "Third-Person"
     },
     "controls": {
       "hint": "Klicke auf eine Belegung und drücke die gewünschte Taste oder Maustaste. Esc bricht ab. Wird eine bereits belegte Taste gewählt, tauschen die Aktionen.",
@@ -135,6 +139,7 @@ export default {
       "groups": {
         "Combat": "Kampf",
         "Movement": "Bewegung",
+        "Camera": "Kamera",
         "Interface": "Oberfläche & Fenster"
       },
       "actions": {
@@ -151,6 +156,10 @@ export default {
         "moveDown": "Rückwärts (WASD)",
         "moveLeft": "Nach links (WASD)",
         "moveRight": "Nach rechts (WASD)",
+        "cycleView": "Kameraansicht wechseln",
+        "camRotate": "Kamera drehen (halten)",
+        "camLeft": "Kamera links drehen",
+        "camRight": "Kamera rechts drehen",
         "portal": "Stadtportal",
         "inventory": "Inventar",
         "character": "Charakter & Ausrüstung",

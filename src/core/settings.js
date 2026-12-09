@@ -22,6 +22,10 @@ export const ACTIONS = [
   { id: 'moveDown', label: 'Move down (WASD mode)', group: 'Movement', keys: ['KeyS'] },
   { id: 'moveLeft', label: 'Move left (WASD mode)', group: 'Movement', keys: ['KeyA'] },
   { id: 'moveRight', label: 'Move right (WASD mode)', group: 'Movement', keys: ['KeyD'] },
+  { id: 'cycleView', label: 'Kameraansicht wechseln', group: 'Camera', keys: ['KeyV'] },
+  { id: 'camRotate', label: 'Kamera drehen (halten)', group: 'Camera', keys: ['Mouse1'] },
+  { id: 'camLeft', label: 'Kamera links drehen', group: 'Camera', keys: ['ArrowLeft'] },
+  { id: 'camRight', label: 'Kamera rechts drehen', group: 'Camera', keys: ['ArrowRight'] },
   { id: 'portal', label: 'Town portal', group: 'Interface', keys: ['KeyT'] },
   { id: 'inventory', label: 'Inventory', group: 'Interface', keys: ['KeyI'] },
   { id: 'character', label: 'Character', group: 'Interface', keys: ['KeyC'] },
@@ -54,6 +58,7 @@ export const DEFAULTS = {
   quality: 'medium',               // low | medium | high
   volume: { master: 0.8, music: 0.6, sfx: 0.85, ambience: 0.7, ui: 0.7 },
   wasd: false,                     // camera-relative WASD movement
+  cameraView: 'iso',               // iso | third (engine/camera/viewCamera.js)
   damageNumbers: true,
   showFps: false,
   screenShake: 1,                  // 0..1 multiplier
