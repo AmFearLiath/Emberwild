@@ -30,7 +30,7 @@ export const RIFT = {
 export const GUARDIANS = [
   { id: 'ninefoldMaw', name: 'The Ninefold Maw', title: 'Rift Guardian', type: 'slagjaw', hpMul: 3.2, scale: 1.25 },
   { id: 'grievingColossus', name: 'Grieving Colossus', title: 'Rift Guardian', type: 'harrowgast', hpMul: 3.6, scale: 1.35 },
-  { id: 'ashenHierophant', name: 'Ashen Hierophant', title: 'Rift Guardian', type: 'siltAbbot', hpMul: 3.4, scale: 1.3 },
+  { id: 'ashenHierophant', name: 'Ember Preacher', title: 'Rift Guardian', type: 'siltAbbot', hpMul: 3.4, scale: 1.3 },
 ];
 
 const SWARM = ['ghoul', 'ghoulDrowned', 'ghoulCharred'];
@@ -355,7 +355,7 @@ export class RiftSystem {
     // clicking the portal walks there and travels (works even when it opened right under the hero's feet)
     const use = () => { if (G.state === 'playing' && G.player.alive) this.goHome(); };
     if (G.interact && typeof G.interact.add === 'function') {
-      try { pt.handle = G.interact.add({ id: 'riftPortal', x: s.x, z: s.z, r: 1.3, y: 2.6, label: 'Portal home', sub: G.world.has('town') ? 'Emberwatch' : '', color: '#cdb8ff', onUse: use, object: pt.group }); } catch (e) { pt.handle = null; }
+      try { pt.handle = G.interact.add({ id: 'riftPortal', x: s.x, z: s.z, r: 1.3, y: 2.6, label: 'Portal home', sub: G.world.has('town') ? 'Hallstein' : '', color: '#cdb8ff', onUse: use, object: pt.group }); } catch (e) { pt.handle = null; }
     }
     if (!pt.handle) {
       pt.unclick = G.player.addClickHandler((e) => {

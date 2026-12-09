@@ -37,9 +37,9 @@ const ghoulBase = {
 export const MONSTER_TYPES = {
   // ------------------------------------------------------------------------------------------- ghouls
   // tint: albedo × — ash-grey with a sickly green cast, a shade below the hero's pale steel so he reads inside a horde
-  ghoul: { ...ghoulBase, id: 'ghoul', name: 'Ash-ghoul', rig: 'ghoul', tint: [0.7, 0.74, 0.64] },
+  ghoul: { ...ghoulBase, id: 'ghoul', name: 'Welkling', rig: 'ghoul', tint: [0.7, 0.74, 0.64] },
   ghoulDrowned: {
-    ...ghoulBase, id: 'ghoulDrowned', name: 'Drowned Ghoul', rig: 'ghoulDrowned', hpMul: 1.3, dmgMul: 0.62, speed: 4.4, xpMul: 1.15,
+    ...ghoulBase, id: 'ghoulDrowned', name: 'Schlickwelkling', rig: 'ghoulDrowned', hpMul: 1.3, dmgMul: 0.62, speed: 4.4, xpMul: 1.15,
     resist: res({ frost: 0.25, fire: 0.1, lightning: -0.2 }), death: { bias: 'corpse', fx: 'water' },
     attacks: [
       ghoulBase.attacks[0],
@@ -48,7 +48,7 @@ export const MONSTER_TYPES = {
     ],
   },
   ghoulCharred: {
-    ...ghoulBase, id: 'ghoulCharred', name: 'Charred Ghoul', rig: 'ghoulCharred', hpMul: 1.1, dmgMul: 0.62, speed: 5.4, xpMul: 1.1,
+    ...ghoulBase, id: 'ghoulCharred', name: 'Glutwelkling', rig: 'ghoulCharred', hpMul: 1.1, dmgMul: 0.62, speed: 5.4, xpMul: 1.1,
     resist: res({ fire: 0.5, frost: -0.25 }), death: { bias: 'ash', fx: 'ember' }, trail: 'embers',
     attacks: [
       { ...ghoulBase.attacks[0], element: 'fire', status: { burn: { dps: 0.25, dur: 2 } } },
@@ -58,7 +58,7 @@ export const MONSTER_TYPES = {
 
   // ------------------------------------------------------------------------------------------- knights
   knight: {
-    id: 'knight', name: 'Hollowsworn Knight', family: 'knights', rig: 'knight', ai: 'brute',
+    id: 'knight', name: 'Wachwerk', family: 'knights', rig: 'knight', ai: 'brute',
     hpMul: 3.2, dmgMul: 1.6, speed: 1.9, wander: 0.9, radius: 0.6, mass: 4, scale: 1, aggroRange: 14, turnRate: 4,   // ~5–6 real Sunder swings
     moveClip: 'Walk', idleClip: 'Idle', xpMul: 4, armorMul: 1, resist: res({ physical: 0.2, lightning: -0.1 }),
     death: { bias: 'corpse', fx: 'metal' },
@@ -70,7 +70,7 @@ export const MONSTER_TYPES = {
     ],
   },
   knightMolten: {
-    id: 'knightMolten', name: 'Molten Hollowsworn', family: 'knights', rig: 'knightMolten', ai: 'brute',
+    id: 'knightMolten', name: 'Glutwachwerk', family: 'knights', rig: 'knightMolten', ai: 'brute',
     hpMul: 3.5, dmgMul: 1.7, speed: 1.9, wander: 0.9, radius: 0.6, mass: 4, scale: 1, aggroRange: 14, turnRate: 4,
     moveClip: 'Walk', idleClip: 'Idle', xpMul: 4.5, armorMul: 1, resist: res({ physical: 0.15, fire: 0.6, frost: -0.25 }),
     death: { bias: 'ash', fx: 'molten' },
@@ -85,7 +85,7 @@ export const MONSTER_TYPES = {
 
   // ------------------------------------------------------------------------------------------- ranged
   archer: {
-    id: 'archer', name: 'Bone Archer', family: 'skeletons', rig: 'archer', ai: 'ranged',
+    id: 'archer', name: 'Splitterschütze', family: 'skeletons', rig: 'archer', ai: 'ranged',
     hpMul: 0.9, dmgMul: 0.8, speed: 3.4, wander: 1.0, radius: 0.4, mass: 1, scale: 1, aggroRange: 20, turnRate: 7,
     keepDist: [8, 12], moveClip: 'Walk', idleClip: 'Idle', xpMul: 1.3, armorMul: 0, resist: res({ physical: 0.1, frost: 0.1, shadow: 0.2 }),
     death: { bias: 'corpse', fx: 'bone' },
@@ -97,7 +97,7 @@ export const MONSTER_TYPES = {
     ],
   },
   imp: {
-    id: 'imp', name: 'Cinder Imp', family: 'imps', rig: 'imp', ai: 'caster', flyer: true,
+    id: 'imp', name: 'Funkenkobold', family: 'imps', rig: 'imp', ai: 'caster', flyer: true,
     hpMul: 0.8, dmgMul: 1.0, speed: 4.6, wander: 1.4, radius: 0.45, mass: 0.8, scale: 1, aggroRange: 20, turnRate: 8,
     keepDist: [6, 10], moveClip: 'Fly', idleClip: 'Idle', xpMul: 1.5, armorMul: 0, resist: res({ fire: 0.75, frost: -0.3 }),
     death: { bias: 'embers', fx: 'ember' }, flee: { dur: 1.3, cooldown: 3.5 },
@@ -109,7 +109,7 @@ export const MONSTER_TYPES = {
 
   // ------------------------------------------------------------------------------------------- wardens
   shieldbearer: {
-    id: 'shieldbearer', name: 'Tomb Warden', family: 'wardens', rig: 'shieldbearer', ai: 'shield',
+    id: 'shieldbearer', name: 'Schildwerk', family: 'wardens', rig: 'shieldbearer', ai: 'shield',
     hpMul: 3, dmgMul: 1.2, speed: 1.55, wander: 0.8, radius: 0.65, mass: 3, scale: 1, aggroRange: 14, turnRate: 2.4,
     moveClip: 'Walk', idleClip: 'Idle', xpMul: 3, armorMul: 0.8, resist: res({ physical: 0.15 }),
     block: { arc: 62 * DEG, reduction: 0.9 }, death: { bias: 'corpse', fx: 'metal' },
@@ -119,7 +119,7 @@ export const MONSTER_TYPES = {
     ],
   },
   shieldbearerObsidian: {
-    id: 'shieldbearerObsidian', name: 'Obsidian Warden', family: 'wardens', rig: 'shieldbearerObsidian', ai: 'shield',
+    id: 'shieldbearerObsidian', name: 'Obsidian-Schildwerk', family: 'wardens', rig: 'shieldbearerObsidian', ai: 'shield',
     hpMul: 3.4, dmgMul: 1.3, speed: 1.55, wander: 0.8, radius: 0.65, mass: 3.2, scale: 1, aggroRange: 14, turnRate: 2.4,
     moveClip: 'Walk', idleClip: 'Idle', xpMul: 3.5, armorMul: 0.9, resist: res({ physical: 0.15, fire: 0.6, frost: -0.2 }),
     block: { arc: 62 * DEG, reduction: 0.9 }, death: { bias: 'corpse', fx: 'molten' },
@@ -131,7 +131,7 @@ export const MONSTER_TYPES = {
 
   // ------------------------------------------------------------------------------------------- bloated
   bloater: {
-    id: 'bloater', name: 'Bloated Corpse', family: 'bloated', rig: 'bloater', ai: 'exploder',
+    id: 'bloater', name: 'Faulquell', family: 'bloated', rig: 'bloater', ai: 'exploder',
     hpMul: 1.6, dmgMul: 2.5, speed: 1.05, wander: 0.5, radius: 0.8, mass: 3, scale: 1, aggroRange: 14, turnRate: 3,
     moveClip: 'Walk', idleClip: 'Idle', xpMul: 2, armorMul: 0, resist: res({ shadow: 0.2, fire: -0.2 }),
     death: { bias: 'explode', fx: 'poison' },
@@ -144,7 +144,7 @@ export const MONSTER_TYPES = {
 
   // ------------------------------------------------------------------------------------------- worms
   burrower: {
-    id: 'burrower', name: 'Ashmaw Burrower', family: 'worms', rig: 'burrower', ai: 'burrower',
+    id: 'burrower', name: 'Wühler', family: 'worms', rig: 'burrower', ai: 'burrower',
     hpMul: 2.2, dmgMul: 1.4, speed: 5.5, wander: 2, radius: 1.1, mass: 6, scale: 1, aggroRange: 18, turnRate: 5,
     moveClip: 'Idle', idleClip: 'Idle', xpMul: 3.5, armorMul: 0.3, resist: res({ physical: 0.1 }), rigOffsetZ: -1.25,
     death: { bias: 'corpse', fx: 'blood' },
@@ -156,7 +156,7 @@ export const MONSTER_TYPES = {
     ],
   },
   burrowerMagma: {
-    id: 'burrowerMagma', name: 'Magma Burrower', family: 'worms', rig: 'burrowerMagma', ai: 'burrower',
+    id: 'burrowerMagma', name: 'Magmawühler', family: 'worms', rig: 'burrowerMagma', ai: 'burrower',
     hpMul: 2.4, dmgMul: 1.5, speed: 5.5, wander: 2, radius: 1.1, mass: 6, scale: 1, aggroRange: 18, turnRate: 5,
     moveClip: 'Idle', idleClip: 'Idle', xpMul: 4, armorMul: 0.4, resist: res({ physical: 0.1, fire: 0.6, frost: -0.2 }), rigOffsetZ: -1.25,
     death: { bias: 'ash', fx: 'molten' },
@@ -170,7 +170,7 @@ export const MONSTER_TYPES = {
 
   // ------------------------------------------------------------------------------------------- allies (Gravecaller)
   skeleton: {
-    id: 'skeleton', name: 'Bonewalker', family: 'minions', rig: 'skeleton', ai: 'minion', faction: 'hero',
+    id: 'skeleton', name: 'Echo', family: 'minions', rig: 'skeleton', ai: 'minion', faction: 'hero',
     hpMul: 1.6, dmgMul: 0.7, speed: 5.6, wander: 1.5, radius: 0.4, mass: 1, scale: 1, aggroRange: 10, turnRate: 10,
     moveClip: 'Run', idleClip: 'Idle', riseClip: 'Rise', xpMul: 0, armorMul: 0.3, resist: res({ shadow: 0.3 }),
     death: { bias: 'corpse', fx: 'bone', noCorpse: true },
@@ -179,7 +179,7 @@ export const MONSTER_TYPES = {
     ],
   },
   golem: {
-    id: 'golem', name: 'Barrow Golem', family: 'minions', rig: 'golem', ai: 'minion', faction: 'hero', taunt: true,
+    id: 'golem', name: 'Echo-Koloss', family: 'minions', rig: 'golem', ai: 'minion', faction: 'hero', taunt: true,
     hpMul: 8, dmgMul: 1.6, speed: 3.4, wander: 1, radius: 1.0, mass: 6, scale: 1, aggroRange: 10, turnRate: 4,
     moveClip: 'Walk', idleClip: 'Idle', riseClip: 'Rise', xpMul: 0, armorMul: 1.5, resist: res({ physical: 0.2, shadow: 0.3 }),
     death: { bias: 'corpse', fx: 'stone', noCorpse: true },
@@ -191,7 +191,7 @@ export const MONSTER_TYPES = {
 
   // ------------------------------------------------------------------------------------------- mini-bosses
   harrowgast: {
-    id: 'harrowgast', name: 'Harrowgast, the Field-Reaper', family: 'ghouls', rig: 'harrowgast', ai: 'miniboss', rank: 'miniboss',
+    id: 'harrowgast', name: 'Dornmahd, der wandernde Weidenbaum', family: 'ghouls', rig: 'harrowgast', ai: 'miniboss', rank: 'miniboss',
     hpMul: 1.3, dmgMul: 1.0, speed: 2.5, wander: 0.8, radius: 1.0, mass: 10, scale: 1, aggroRange: 18, turnRate: 3,
     moveClip: 'Walk', idleClip: 'Idle', xpMul: 1, armorMul: 0.8, resist: res({ fire: -0.15, shadow: 0.3 }), ccImmune: true,
     death: { bias: 'corpse', fx: 'blood' }, sounds: { prefix: 'mini' },
@@ -206,7 +206,7 @@ export const MONSTER_TYPES = {
     ],
   },
   siltAbbot: {
-    id: 'siltAbbot', name: 'The Silt Abbot', family: 'ghouls', rig: 'siltAbbot', ai: 'miniboss', rank: 'miniboss',
+    id: 'siltAbbot', name: 'Archivar Morvel', family: 'ghouls', rig: 'siltAbbot', ai: 'miniboss', rank: 'miniboss',
     hpMul: 1.3, dmgMul: 1.0, speed: 2.1, wander: 0.7, radius: 0.9, mass: 9, scale: 1, aggroRange: 18, turnRate: 3,
     moveClip: 'Walk', idleClip: 'Idle', xpMul: 1, armorMul: 0.6, resist: res({ frost: 0.35, lightning: -0.2 }), ccImmune: true,
     death: { bias: 'corpse', fx: 'water' }, sounds: { prefix: 'mini' },
@@ -220,7 +220,7 @@ export const MONSTER_TYPES = {
     ],
   },
   slagjaw: {
-    id: 'slagjaw', name: 'Slagjaw, the Furnace Brute', family: 'knights', rig: 'slagjaw', ai: 'miniboss', rank: 'miniboss',
+    id: 'slagjaw', name: 'Der Schachtbrecher', family: 'knights', rig: 'slagjaw', ai: 'miniboss', rank: 'miniboss',
     hpMul: 1.45, dmgMul: 1.1, speed: 2.3, wander: 0.7, radius: 1.3, mass: 12, scale: 1, aggroRange: 18, turnRate: 2.6,
     moveClip: 'Walk', idleClip: 'Idle', xpMul: 1, armorMul: 1.2, resist: res({ fire: 0.75, frost: -0.2, physical: 0.1 }), ccImmune: true,
     death: { bias: 'corpse', fx: 'molten' }, sounds: { prefix: 'mini' },

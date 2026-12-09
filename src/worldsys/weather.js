@@ -147,7 +147,7 @@ export class Weather {
     if (mode === 'storm') this.nextStrike = Math.min(this.nextStrike || 3, 3 + Math.random() * 3);
     if (prev !== mode) {
       G.events.emit('weather:changed', { mode });
-      if (G.state === 'playing' && prev === 'ash' && mode !== 'ash') G.ui?.toast?.(mode === 'storm' ? 'A storm rolls in over the fields.' : 'Rain begins to fall on the ash.', 2.5);
+      if (G.state === 'playing' && prev === 'ash' && mode !== 'ash') G.ui?.toast?.(mode === 'storm' ? 'A storm rolls in over the fields.' : 'Rain begins to fall on the meadows.', 2.5);
     }
     return mode;
   }

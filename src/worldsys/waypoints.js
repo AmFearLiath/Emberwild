@@ -11,7 +11,7 @@ import { G } from '../core/G.js';
 import { cloneNode, root, addCollider, removeCollider, TOWN_GLB, kitNode } from './common.js';
 
 const DISCOVER_R = 7;
-const AREA_NAMES = { town: 'Emberwatch', greyfields: 'The Grey Fields', belltower: 'The Bell Tower', catacombs: 'The Drowned Catacombs', hollow: 'The Burning Hollow', ashthrone: 'The Ash Throne', rift: 'Rift' };
+const AREA_NAMES = { town: 'Hallstein', greyfields: 'The Wendelauen', belltower: 'The Chiming Tower', catacombs: 'The Sunken Archive', hollow: 'The Ember Shafts', ashthrone: 'The Silent Station', rift: 'Rift' };
 const AREA_ORDER = ['town', 'greyfields', 'belltower', 'catacombs', 'hollow', 'ashthrone'];
 
 let _ringGeo = null, _ringTex = null;
@@ -74,7 +74,7 @@ export class Waypoints {
   /** Emberwatch is always known (the hub; Brief #12) once the town area is registered. */
   _ensureTown() {
     if (!G.character || !G.world || !G.world.has('town')) return;
-    if (!this.defs.has('town')) this.defs.set('town', { id: 'town', name: 'Emberwatch', area: 'town', level: 1, x: null, z: null });
+    if (!this.defs.has('town')) this.defs.set('town', { id: 'town', name: 'Hallstein', area: 'town', level: 1, x: null, z: null });
     const s = this._saved();
     if (!s.some((w) => w.id === 'town')) s.unshift({ ...this.defs.get('town') });
   }
@@ -117,7 +117,7 @@ export class Waypoints {
     h.ring = ring;
     h.handle = G.interact?.add({
       id: 'w:' + def.id, x: def.x, z: def.z, r: 1.1, y: 3.4, label: def.name, color: '#a8d4ff',
-      sub: 'Waypoint', object: h.obj || null,
+      sub: 'Station', object: h.obj || null,
       onUse: () => { this.discover(def.id); G.ui?.open?.('waypoints', { from: def.id }); },
     });
     this.here.push(h);
@@ -128,7 +128,7 @@ export class Waypoints {
   _applyLook(h) {
     const on = this.isDiscovered(h.id);
     if (h.ring) h.ring.material.opacity = on ? 0.85 : 0.18;
-    if (h.handle) h.handle.sub = on ? 'Waypoint — travel' : 'Undiscovered waypoint';
+    if (h.handle) h.handle.sub = on ? 'Station — travel' : 'Undiscovered station';
     if (on && !h.light && G.lights) h.light = G.lights.add({ x: h.x, y: 1.2, z: h.z, color: 0x7ab8ff, intensity: 10, distance: 7, flicker: 0.03, priority: 0.4 });
     if (on && !h.loop && G.audio && G.audio.loop) { try { h.loop = G.audio.loop('world_waypoint_loop', { x: h.x, z: h.z, vol: 0.5 }); } catch (e) { h.loop = null; } }
   }
@@ -148,7 +148,7 @@ export class Waypoints {
       G.fx?.lightFlash?.(h.x, 2.5, h.z, 0x8ac8ff, 26, 12, 0.7);
       this._applyLook(h);
     }
-    G.ui?.toast?.(`Waypoint discovered: ${def.name}`, 3);
+    G.ui?.toast?.(`Station discovered: ${def.name}`, 3);
     this._checkpoint(def, G.player ? G.player.pos.x : def.x, G.player ? G.player.pos.z : def.z);
     G.save?.autosave?.('waypoint');
     return true;
@@ -158,14 +158,14 @@ export class Waypoints {
   _checkpoint(def, x, z) {
     const ps = G.combat && G.combat.player, cur = G.world && G.world.current;
     if (!ps || !cur || !Number.isFinite(x) || (def.area && def.area !== cur.id)) return;
-    ps.checkpoint = { area: cur.id, level: cur.level, x, z, kind: 'waypoint', name: def.name || 'Waypoint' };
+    ps.checkpoint = { area: cur.id, level: cur.level, x, z, kind: 'waypoint', name: def.name || 'Station' };
   }
 
   /** Travel to a discovered waypoint. */
   async travel(id) {
     const def = this.list().find((w) => w.id === id) || this.defs.get(id);
     if (!def || this.traveling || !G.world) return false;
-    if (!this.isDiscovered(id)) { G.ui?.toast?.('You have not found that waypoint yet.', 2); return false; }
+    if (!this.isDiscovered(id)) { G.ui?.toast?.('You have not found that station yet.', 2); return false; }
     if (!G.world.has(def.area)) { G.ui?.toast?.('That road is closed.', 2); G.audio?.play?.('ui_error'); return false; }
     if (G.chests?.ambush) { G.ui?.toast?.('You cannot travel while the ambush hunts you.', 2.5); G.audio?.play?.('ui_error'); return false; }
     G.ui?.close?.('waypoints');
@@ -210,7 +210,7 @@ export class Waypoints {
     G.cam?.snap?.();
     if (G.character) G.character.location = { area: G.world.id, level: G.world.current?.level || 1, x: spot.x, z: spot.z };
     const near = this.here.find((h) => Math.hypot(h.x - x, h.z - z) < 1) || null;
-    this._checkpoint(near ? near.def : { name: 'Waypoint' }, spot.x, spot.z);
+    this._checkpoint(near ? near.def : { name: 'Station' }, spot.x, spot.z);
     G.fx?.column?.(spot.x, spot.z, { color: 0x8ac8ff, height: 10, dur: 0.9, width: 1.6 });
     G.fx?.burst?.('portal', spot.x, 0.4, spot.z, { count: 20, color: 0x8ac8ff });
   }

@@ -17,8 +17,8 @@ export const ELITE_TAILS = [
 ];
 
 export const ELITE_EPITHETS = [
-  'the Unbroken', 'the Hollow', 'the Gnawing', 'the Ever-Hungry', 'the Pale',
-  'the Blistered', 'the Defiler', 'the Wretched', 'the Ashen', 'the Unburied',
+  'the Unbroken', 'the Ember Shafts', 'the Gnawing', 'the Ever-Hungry', 'the Pale',
+  'the Blistered', 'the Defiler', 'the Wretched', 'the Withered', 'the Unburied',
   'the Bloated', 'the Weeping', 'the Rotten', 'the Restless', 'the Grave-Born',
   'the Cinder-Eyed', 'the Gutted', 'the Faithless', 'the Flayed', 'the Twice-Dead',
   'the Mute', 'the Smouldering', 'the Bellowing', 'the Crooked', 'the Ravenous',

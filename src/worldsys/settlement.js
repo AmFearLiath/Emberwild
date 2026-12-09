@@ -44,10 +44,10 @@ const FIELDS_GLB = 'assets/models/env_fields.glb';
 const TAU = Math.PI * 2;
 
 export const TOWN_TIERS = [
-  { minTotalLevels: 0,  tier: 1, title: 'Asche-Zuflucht',              desc: 'Ein letztes Lagerfeuer hinter alten Mauern.' },
-  { minTotalLevels: 3,  tier: 2, title: 'Wehrhaftes Grenzdorf',        desc: 'Erste Werkstätten und Gärten erwecken Emberwatch.' },
+  { minTotalLevels: 0,  tier: 1, title: 'Auen-Zuflucht',              desc: 'Ein letztes Lagerfeuer hinter alten Mauern.' },
+  { minTotalLevels: 3,  tier: 2, title: 'Wehrhaftes Grenzdorf',        desc: 'Erste Werkstätten und Gärten erwecken Hallstein.' },
   { minTotalLevels: 8,  tier: 3, title: 'Blühende Waldsiedlung',       desc: 'Handwerk, Handel und Natur gedeihen Hand in Hand.' },
-  { minTotalLevels: 15, tier: 4, title: 'Bollwerk des Glut-Ordens',    desc: 'Eine stolze Festungsstadt voller Leben und Magie.' },
+  { minTotalLevels: 15, tier: 4, title: 'Bollwerk des Ordens der Stille',    desc: 'Eine stolze Festungsstadt voller Leben und Magie.' },
   { minTotalLevels: 22, tier: 5, title: 'Krone von Emberwild',         desc: 'Die strahlende Hauptstadt des geheilten Königreichs!' },
 ];
 
@@ -106,7 +106,7 @@ export const BUILDING_DEFS = [
     rot: -Math.PI / 4,
     radius: 4.0,
     workSpot: { x: -20.8, z: 19.8, rot: 2.35 },
-    desc: 'Verarbeitet Stämme aus dem Umland zu edlem Bauholz und versorgt die Werkstätten von Emberwatch.',
+    desc: 'Verarbeitet Stämme aus dem Umland zu edlem Bauholz und versorgt die Werkstätten von Hallstein.',
     tiers: [
       {
         level: 1,
@@ -181,7 +181,7 @@ export const BUILDING_DEFS = [
     rot: -Math.PI / 4,
     radius: 4.0,
     workSpot: { x: 22.8, z: -19.2, rot: 1.15 },
-    desc: 'Ein blühender Hain im Nordosten von Emberwatch, in dem seltene Heilpflanzen und Natur-Essenz kultiviert werden.',
+    desc: 'Ein blühender Hain im Nordosten von Hallstein, in dem seltene Heilpflanzen und Natur-Essenz kultiviert werden.',
     tiers: [
       {
         level: 1,
@@ -201,7 +201,7 @@ export const BUILDING_DEFS = [
       },
       {
         level: 3,
-        name: 'Herzbaum von Emberwatch',
+        name: 'Herzbaum von Hallstein',
         cost: { wood: 110, stone: 85, essence: 50, gold: 260 },
         prod: { essence: 22, gold: 18 },
         buff: { maxHp: 110, hpRegen: 5.0 },
@@ -220,7 +220,7 @@ export const BUILDING_DEFS = [
     rot: Math.PI,
     radius: 4.8,
     workSpot: { x: 22.0, z: 18.0, rot: 0 },
-    desc: 'Beheimatet gezähmte Reitpferde und treue Begleithunde auf den Südost-Koppeln von Emberwatch, mit offenem Zugang zum Dorf.',
+    desc: 'Beheimatet gezähmte Reitpferde und treue Begleithunde auf den Südost-Koppeln von Hallstein, mit offenem Zugang zum Dorf.',
     tiers: [
       {
         level: 1,
@@ -262,7 +262,7 @@ export const BUILDING_DEFS = [
     rot: Math.PI / 2,
     radius: 4.2,
     workSpot: { x: -22.8, z: 0.0, rot: -Math.PI / 2 },
-    desc: 'Die zentrale Schmiede-Werkstatt von Aldric im Westviertel. Schmiedet Waffen und rüstet Rüstungen mit Runenfeuer auf.',
+    desc: 'Die zentrale Schmiede-Werkstatt von Hedda im Westviertel. Schmiedet Waffen und rüstet Rüstungen mit Runenfeuer auf.',
     tiers: [
       {
         level: 1,
@@ -302,7 +302,7 @@ export const BUILDING_DEFS = [
     radius: 3.8,
     workSpot: { x: -11.5, z: -34.0, rot: -1.2 },
     spawnsNpc: { id: 'torin', x: -11.5, z: -34.0, rot: -1.2 },
-    desc: 'Sichert das Nordtor gegen die Aschebrut an der Wehrmauer, rekrutiert Schildwache Torin und schärft den Kampffokus.',
+    desc: 'Sichert das Nordtor gegen die Glutbrut an der Wehrmauer, rekrutiert Schildwache Torin und schärft den Kampffokus.',
     tiers: [
       {
         level: 1,
@@ -372,7 +372,7 @@ export const BUILDING_DEFS = [
   },
   {
     id: 'ember_monument',
-    name: 'Monument des Glut-Ordens',
+    name: 'Monument des Ordens der Stille',
     icon: '✨',
     category: 'Kultur & Gemeinschaft',
     categoryGroups: ['community'],
@@ -381,7 +381,7 @@ export const BUILDING_DEFS = [
     rot: 0,
     radius: 4.2,
     workSpot: { x: 0.0, z: 22.5, rot: Math.PI },
-    desc: 'Das strahlende Wahrzeichen von Emberwatch auf dem südlichen Ordensplatz. Verbindet geheilte Haine mit dem Herzen der Stadt.',
+    desc: 'Das strahlende Wahrzeichen von Hallstein auf dem südlichen Ordensplatz. Verbindet geheilte Haine mit dem Herzen der Stadt.',
     tiers: [
       {
         level: 1,
@@ -405,7 +405,7 @@ export const BUILDING_DEFS = [
         cost: { wood: 180, stone: 200, iron: 110, essence: 80, gold: 500 },
         prod: { essence: 30, gold: 85, wood: 20, stone: 20, iron: 15 },
         buff: { xpPct: 50, allStatsPct: 18 },
-        bonusText: 'Krone von Emberwatch! +50% XP & +18% Alle Helden-Werte',
+        bonusText: 'Krone von Hallstein! +50% XP & +18% Alle Helden-Werte',
       },
     ],
   },
@@ -478,7 +478,7 @@ export const BUILDING_DEFS = [
     radius: 4.5,
     workSpot: { x: 10.0, z: 30.5, rot: 0.7 },
     spawnsNpc: { id: 'veda', x: 10.0, z: 30.5, rot: 0.7 },
-    desc: 'Weitläufige Beete, sonnige Rebspaliere und Beerenhaine. Versorgt Emberwatch mit Nahrung, süßen Früchten und alchemistischen Kräutern.',
+    desc: 'Weitläufige Beete, sonnige Rebspaliere und Beerenhaine. Versorgt Hallstein mit Nahrung, süßen Früchten und alchemistischen Kräutern.',
     tiers: [
       {
         level: 1,
@@ -532,12 +532,12 @@ export const BUILDING_FOCUS_DEFS = {
   ],
   arcane_forge: [
     { id: 'standard', name: 'Waffenstahl & Rüstungen', desc: 'Schmiedet Schwerter, Äxte und feste Panzerplatten.', icon: '⚒️', yieldText: 'Basis-Eisen (+100%) & +8-25% Schaden', prodMul: { iron: 1.0, gold: 1.0 }, buffMod: { damagePct: 10 } },
-    { id: 'ember_steel', name: 'Glutstahl-Veredelung', desc: 'Kühlt glühenden Stahl in flüssiger Ascheglut ab.', icon: '🔥', yieldText: '+18% Waffenschaden & +5% Krit-Chance', prodMul: { iron: 0.8, gold: 1.3 }, buffMod: { damagePct: 18, critPct: 5 } },
+    { id: 'ember_steel', name: 'Glutstahl-Veredelung', desc: 'Kühlt glühenden Stahl in flüssiger Glutglut ab.', icon: '🔥', yieldText: '+18% Waffenschaden & +5% Krit-Chance', prodMul: { iron: 0.8, gold: 1.3 }, buffMod: { damagePct: 18, critPct: 5 } },
     { id: 'coinage', name: 'Münzprägung & Barren', desc: 'Prägt aus Roheisen und Schmelze feine Goldmünzen.', icon: '💰', yieldText: '+120% Goldertrag, -50% Eisen', prodMul: { iron: 0.5, gold: 2.2 } },
   ],
   watch_bastion: [
-    { id: 'standard', name: 'Nordtor-Wacht & Wehrgang', desc: 'Patrouillen und Wachdienst gegen die Aschebrut.', icon: '🛡️', yieldText: '+5-16% Helden-Krit-Chance', prodMul: { iron: 1.0, gold: 1.0 }, buffMod: { critPct: 6 } },
-    { id: 'scouts', name: 'Grenzspäher & Fallensteller', desc: 'Erkundet das Umland in den Grey Fields gegen Krisen.', icon: '🏹', yieldText: '+12% Krit-Chance & +30% Gold', prodMul: { iron: 0.8, essence: 1.2, gold: 1.3 }, buffMod: { critPct: 12 } },
+    { id: 'standard', name: 'Nordtor-Wacht & Wehrgang', desc: 'Patrouillen und Wachdienst gegen die Glutbrut.', icon: '🛡️', yieldText: '+5-16% Helden-Krit-Chance', prodMul: { iron: 1.0, gold: 1.0 }, buffMod: { critPct: 6 } },
+    { id: 'scouts', name: 'Grenzspäher & Fallensteller', desc: 'Erkundet das Umland in den Wendelauen gegen Krisen.', icon: '🏹', yieldText: '+12% Krit-Chance & +30% Gold', prodMul: { iron: 0.8, essence: 1.2, gold: 1.3 }, buffMod: { critPct: 12 } },
     { id: 'fortress', name: 'Massive Wehrmauern', desc: 'Verstärkt die Palisaden und Tore zu einer uneinnehmbaren Burg.', icon: '🏰', yieldText: '+15% Helden-Rüstung & +100 Max-HP', prodMul: { iron: 1.3, gold: 0.8 }, buffMod: { armorPct: 15, maxHp: 100 } },
   ],
   grand_tavern: [
@@ -547,8 +547,8 @@ export const BUILDING_FOCUS_DEFS = {
   ],
   ember_monument: [
     { id: 'standard', name: 'Segen der Ersten Flamme', desc: 'Verbindet geheilte Haine mit dem monumentalen Herz der Stadt.', icon: '✨', yieldText: '+15-50% XP & +5-18% Alle Werte', prodMul: { essence: 1.0, gold: 1.0 }, buffMod: { xpPct: 25, allStatsPct: 8 } },
-    { id: 'renewal', name: 'Hain-Resonanz & Vitalität', desc: 'Strahlt heilende Natur-Wärme über ganz Emberwatch aus.', icon: '🌿', yieldText: '+8.0 HP/s Regen, +150 Max-HP', prodMul: { essence: 1.8, gold: 0.8 }, buffMod: { hpRegen: 8.0, maxHp: 150 } },
-    { id: 'flame_wrath', name: 'Macht des Glut-Ordens', desc: 'Kanalisiert die Wucht des Vulkans in die Angriffe des Helden.', icon: '🔥', yieldText: '+25% Waffenschaden & +10% Krit-Chance', prodMul: { essence: 0.7, gold: 1.5 }, buffMod: { damagePct: 25, critPct: 10 } },
+    { id: 'renewal', name: 'Hain-Resonanz & Vitalität', desc: 'Strahlt heilende Natur-Wärme über ganz Hallstein aus.', icon: '🌿', yieldText: '+8.0 HP/s Regen, +150 Max-HP', prodMul: { essence: 1.8, gold: 0.8 }, buffMod: { hpRegen: 8.0, maxHp: 150 } },
+    { id: 'flame_wrath', name: 'Macht des Ordens der Stille', desc: 'Kanalisiert die Wucht des Vulkans in die Angriffe des Helden.', icon: '🔥', yieldText: '+25% Waffenschaden & +10% Krit-Chance', prodMul: { essence: 0.7, gold: 1.5 }, buffMod: { damagePct: 25, critPct: 10 } },
   ],
   ember_farm: [
     { id: 'standard', name: 'Kornkammer & Weizen', desc: 'Regulärer Anbau von Getreide und Feldfrüchten.', icon: '🌾', yieldText: 'Basis-Nahrung (+100%)', prodMul: { food: 1.0, gold: 1.0 } },
@@ -667,7 +667,7 @@ export class SettlementManager {
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         if (G.state !== 'playing') return;
         if (G.world?.id !== 'town') {
-          G.ui?.toast?.(t('settlement.crown_only_town', 'Siedlungsbau („The Crown“) ist nur in Emberwatch verfügbar!'), 2.5);
+          G.ui?.toast?.(t('settlement.crown_only_town', 'Siedlungsbau („The Crown“) ist nur in Hallstein verfügbar!'), 2.5);
           return;
         }
         e.preventDefault();
@@ -1429,7 +1429,7 @@ export class SettlementManager {
     }
 
     if (hadFoodShortage && G.world?.id === 'town') {
-      G.ui?.toast?.(t('settlement_morale.food_shortage_warning', 'Nahrungsmangel in Emberwatch! Die Siedler hungern und die Moral sinkt rapide!'), 4.0);
+      G.ui?.toast?.(t('settlement_morale.food_shortage_warning', 'Nahrungsmangel in Hallstein! Die Siedler hungern und die Moral sinkt rapide!'), 4.0);
     }
 
     return { foodNeeded, firewoodNeeded, hadFoodShortage };
@@ -1641,7 +1641,7 @@ export class SettlementManager {
         }
       }
 
-      const speakerMeta = TOWN_WORKERS[inc.masterSpeaker] || { name: t('settlement_crises.default_defender', 'Verteidiger von Emberwatch') };
+      const speakerMeta = TOWN_WORKERS[inc.masterSpeaker] || { name: t('settlement_crises.default_defender', 'Verteidiger von Hallstein') };
       const record = {
         incidentId: inc.id,
         incidentName: texts.name,
@@ -1944,7 +1944,7 @@ export class SettlementManager {
 
     const newTownTier = this.getTownTier();
     if (newTownTier.tier > oldTownTier) {
-      G.ui?.toast?.(`Stadt-Aufstieg! Emberwatch ist jetzt Stufe ${newTownTier.tier}: ${newTownTier.title}!`, 4.5);
+      G.ui?.toast?.(`Stadt-Aufstieg! Hallstein ist jetzt Stufe ${newTownTier.tier}: ${newTownTier.title}!`, 4.5);
     } else {
       G.ui?.toast?.(`${nextTier.name} (Stufe ${newLv}) errichtet! (${nextTier.bonusText})`, 3.8);
     }
@@ -2037,7 +2037,7 @@ export class SettlementManager {
         await this._rebuildSinglePlot(this.getPlotDef(def.id), true);
       }
     }
-    G.ui?.toast?.('Alle 8 Bauwerke in Emberwatch auf Meisterstufe (Stufe 3) ausgebaut!', 4.0);
+    G.ui?.toast?.('Alle 8 Bauwerke in Hallstein auf Meisterstufe (Stufe 3) ausgebaut!', 4.0);
     G.events?.emit('settlement:changed', { resources: this.resources });
   }
 
@@ -2049,7 +2049,7 @@ export class SettlementManager {
     if (G.world?.id === 'town') {
       await this.onAreaEnter('town');
     }
-    G.ui?.toast?.('Alle Bauplätze in Emberwatch auf Stufe 0 zurückgesetzt.', 3.0);
+    G.ui?.toast?.('Alle Bauplätze in Hallstein auf Stufe 0 zurückgesetzt.', 3.0);
     G.events?.emit('settlement:changed', { resources: this.resources });
   }
 

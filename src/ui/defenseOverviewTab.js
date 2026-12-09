@@ -227,7 +227,7 @@ function renderKpisRow(sm, totalWehr, sec, eco, d) {
       el('div', { class: 'ca-def-kpi-icon', html: KPI_SHIELD_SVG }),
       el('div', { class: 'ca-def-kpi-val-wrap' },
         el('div', { class: 'ca-def-kpi-val', text: `${sec.pct} %` }),
-        el('div', { class: 'ca-def-kpi-sub', text: t(sec.rankKey) || 'Bollwerk von Emberwatch' })
+        el('div', { class: 'ca-def-kpi-sub', text: t(sec.rankKey) || 'Bollwerk von Hallstein' })
       )
     )
   );
@@ -319,7 +319,7 @@ function renderKpisRow(sm, totalWehr, sec, eco, d) {
         el('div', { class: 'ca-def-meter-icon', html: DEFENSE_SKULL_SVG }),
         el('div', { class: 'ca-def-meter-info' },
           el('div', { class: 'ca-def-meter-title-row' },
-            el('span', { class: 'ca-def-meter-name', text: t('defense.overview.gate_threat_name') || 'Tor-Bedrohung (Aschebrut)' }),
+            el('span', { class: 'ca-def-meter-name', text: t('defense.overview.gate_threat_name') || 'Tor-Bedrohung (Glutbrut)' }),
             el('span', { class: `ca-def-meter-status ${gateClass}`, text: `${gateThreatPct} % · ${gateStatus}` })
           ),
           el('div', { class: 'ca-def-meter-track' },
@@ -386,7 +386,7 @@ function renderCommanderBox(sm, d) {
             el('span', { class: 'ca-def-bonus-badge-val', text: t('defense.overview.leadership_bonus_val') || '+10 % Wehrkraft' })
           )
         ),
-        el('div', { class: 'ca-def-commander-quote', text: t('defense.overview.commander_quote') || '„Wachsamkeit hält Emberwatch am Leben.“' }),
+        el('div', { class: 'ca-def-commander-quote', text: t('defense.overview.commander_quote') || '„Wachsamkeit hält Hallstein am Leben.“' }),
         el('div', { class: 'ca-def-commander-sub', text: t('defense.overview.commander_role') || 'Kommandant der Stadtwache' })
       )
     ),
@@ -685,7 +685,7 @@ function renderPastureDefenseBox(panel, sm, d, eco) {
 
   // 1. Landscape Thumbnail
   const thumb = el('div', { class: 'ca-def-pasture-thumb' },
-    el('img', { src: 'assets/icons/portraits/characters/backgrounds/Background_6.png', alt: 'Weideland Emberwatch' })
+    el('img', { src: 'assets/icons/portraits/characters/backgrounds/Background_6.png', alt: 'Weideland Hallstein' })
   );
   wrap.appendChild(thumb);
 

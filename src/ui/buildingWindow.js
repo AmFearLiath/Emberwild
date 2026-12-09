@@ -396,7 +396,7 @@ export class BuildingWindow {
             name: tierDef ? tierDef.name : `Stufe ${level}`,
             max: Math.max(1, level),
           })
-        : t('building_window.tier_desc_unbuilt', 'Dieses Gebäude wurde noch nicht in Emberwatch errichtet.'),
+        : t('building_window.tier_desc_unbuilt', 'Dieses Gebäude wurde noch nicht in Hallstein errichtet.'),
       sub: level >= 3
         ? t('building_window.tier_max_sub', 'Maximale Ausbaustufe erreicht')
         : t('building_window.tier_next_sub', 'Nächste Stufe schaltet weiteren Handwerker-Platz frei'),
@@ -423,7 +423,7 @@ export class BuildingWindow {
       if (isNativeMaster && masterInfo.masterTrait) {
         masterTitleText = masterInfo.masterTitle || masterInfo.job || t('building_window.master_title_default', 'Werkstattleiter');
         traitDef = masterInfo.masterTrait;
-        quoteText = masterInfo.quotes?.greeting || t('building_window.master_greeting_default', '„Zu Euren Diensten, Herr von Emberwatch.“');
+        quoteText = masterInfo.quotes?.greeting || t('building_window.master_greeting_default', '„Zu Euren Diensten, Herr von Hallstein.“');
         if (level <= 1 && masterInfo.quotes?.lowTier) {
           quoteText = masterInfo.quotes.lowTier;
         } else if (assignedCount === 0 && masterInfo.quotes?.lowWorkers) {
@@ -870,7 +870,7 @@ export class BuildingWindow {
     if (candidates.length === 0) {
       const emptyMsg = this.workerFilter === 'specialists'
         ? t('building_window.no_specialists_hint', 'Keine unbeschäftigten Fachkräfte verfügbar. Schalte auf „Alle Bürger“, um Hilfskräfte einzuteilen.')
-        : t('building_window.no_workers_available', 'Keine weiteren Bürger in Emberwatch verfügbar.');
+        : t('building_window.no_workers_available', 'Keine weiteren Bürger in Hallstein verfügbar.');
       availableBox.appendChild(el('div', { class: 'bw-empty-hint' }, emptyMsg));
     } else {
       for (const [wId, wInfo] of candidates) {
@@ -1057,7 +1057,7 @@ export class BuildingWindow {
           ? t('building_window.build_now', 'Gebäude jetzt errichten')
           : t('building_window.upgrade_to_level', { lvl: level + 1 }),
         desc: canAfford
-          ? t('building_window.upgrade_tooltip_afford', 'Alle benötigten Rohstoffe sind in Emberwatch vorrätig. Klicke, um den Ausbau durchzuführen.')
+          ? t('building_window.upgrade_tooltip_afford', 'Alle benötigten Rohstoffe sind in Hallstein vorrätig. Klicke, um den Ausbau durchzuführen.')
           : t('building_window.upgrade_tooltip_missing', 'Es fehlen noch Rohstoffe für diesen Ausbau in der Siedlung.'),
       }));
 

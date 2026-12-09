@@ -311,7 +311,7 @@ export class WorldMapUI {
   _buildDOM() {
     // Header
     this.titleEl = el('div', { class: 'wm-title' }, 'Aethelgard');
-    this.subTitleEl = el('div', { class: 'wm-subtitle' }, G.t?.('worldmap.subtitle') || 'Die Aschelande & Reiche der Ersten Flamme');
+    this.subTitleEl = el('div', { class: 'wm-subtitle' }, G.t?.('worldmap.subtitle') || 'Die Welklande & Reiche der Ersten Flamme');
     this.statsPillEl = el('div', { class: 'wm-stats-pill' });
     this.closeBtnEl = el('button', { class: 'wm-close-btn', text: '×', onclick: () => this.close() });
 
@@ -594,7 +594,7 @@ export class WorldMapUI {
     const isCurrent = p.id === (G.playerZone?.id || 1);
     const isActive = p.status === 'active';
 
-    let btnText = 'Durch Aschesturm blockiert';
+    let btnText = 'Durch Glutsturm blockiert';
     let btnDisabled = true;
 
     if (isActive) {
@@ -609,7 +609,7 @@ export class WorldMapUI {
         <div class="wmc-meta">
           <span>${p.stateName}</span>
           <span class="${isActive ? (isCurrent ? 'wmc-badge-active' : 'wmc-badge-active') : 'wmc-badge-shrouded'}">
-            ${isCurrent ? '✦ Aktuelle Zone' : (isActive ? 'Spielbare Zone' : 'Verhüllter Aschesturm')}
+            ${isCurrent ? '✦ Aktuelle Zone' : (isActive ? 'Spielbare Zone' : 'Verhüllter Glutsturm')}
           </span>
         </div>
       </div>
@@ -619,7 +619,7 @@ export class WorldMapUI {
         <div class="wmc-shrine-name">${p.shrine?.name || 'Uralter Schrein'}</div>
         <div class="wmc-shrine-bonus">${p.shrine?.bonus || '+10% Macht'}</div>
         <div style="font-size: 11px; color: ${p.shrine?.state === 'cleansed' ? '#92e078' : '#ff8866'}; margin-top: 4px;">
-          Status: ${p.shrine?.state === 'cleansed' ? 'Gereinigt (Schutzschild aktiv)' : 'Von Asche verdorben'}
+          Status: ${p.shrine?.state === 'cleansed' ? 'Gereinigt (Schutzschild aktiv)' : 'Von Glut verdorben'}
         </div>
       </div>
 
@@ -669,10 +669,10 @@ export class WorldMapUI {
 
     // 2. Setup Travel Veil text & rune
     const modeDesc = mode === 'portal'
-      ? 'Die Flammen-Essenz faltet Raum und Asche…'
+      ? 'Die Flammen-Essenz faltet Raum und Glut…'
       : (mode === 'mount' 
         ? `Im schnellen Galopp durch die Ausläufer von ${targetProvince.stateName}…` 
-        : `Der Tross durchquert den Aschedunst nach ${targetProvince.name}…`);
+        : `Der Tross durchquert den Glutdunst nach ${targetProvince.name}…`);
 
     const modeRune = mode === 'portal' ? '✦' : (mode === 'mount' ? '🐎' : '🥾');
     if (this.travelVeilTitleEl) this.travelVeilTitleEl.textContent = `Expedition nach ${targetProvince.name}`;
@@ -827,7 +827,7 @@ export class WorldMapUI {
 
     // 3. Draw Player Position Pin (Current Province Hub)
     const curLoc = G.playerZone?.pole || this.manifest?.meta?.starterCoordinates || [386, 150];
-    const hubName = G.playerZone?.hub || G.playerZone?.name || 'Emberwatch';
+    const hubName = G.playerZone?.hub || G.playerZone?.name || 'Hallstein';
     const [hx, hy] = curLoc;
 
     ctx.beginPath();

@@ -37,7 +37,7 @@ export class TravelModalUI {
     );
 
     // Route Banner
-    this.sourceNameEl = el('div', { class: 'tm-rn-name' }, 'Emberwatch');
+    this.sourceNameEl = el('div', { class: 'tm-rn-name' }, 'Hallstein');
     this.destNameEl = el('div', { class: 'tm-rn-name' }, 'Zielprovinz');
     this.distPillEl = el('div', { class: 'tm-route-dist' }, '34 Legen');
 
@@ -98,7 +98,7 @@ export class TravelModalUI {
     const currentLoc = G.playerZone || {
       id: 1,
       name: 'Bulay Barony',
-      hub: 'Emberwatch',
+      hub: 'Hallstein',
       pole: [386, 150]
     };
 

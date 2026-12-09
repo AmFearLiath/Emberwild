@@ -87,7 +87,7 @@ export class BreedingPanel {
     const head = el('div', { class: 'breeding-header' }, [
       el('div', { class: 'breeding-header-title' }, [
         el('h2', {}, '🧬 Bestiarium & Zucht-Station'),
-        el('span', {}, 'Emberwatch Gestüt · Mendelsche Genetik, Zucht & Ur-Mutationen'),
+        el('span', {}, 'Hallstein Gestüt · Mendelsche Genetik, Zucht & Ur-Mutationen'),
       ]),
       el('div', { class: 'breeding-header-right' }, [
         (this.capPill = el('div', { class: 'breeding-capacity-pill' }, 'Stall: 0 / 16')),
@@ -201,7 +201,7 @@ export class BreedingPanel {
     if (list.length === 0) {
       this.listContainer.appendChild(el('div', {
         style: 'text-align: center; color: #9f886f; padding: 40px 10px; font-style: italic;',
-      }, 'Keine Tiere in dieser Kategorie im Gestüt gefunden. Zähme Wildtiere in den Aschelanden!'));
+      }, 'Keine Tiere in dieser Kategorie im Gestüt gefunden. Zähme Wildtiere in den Welklanden!'));
       return;
     }
 

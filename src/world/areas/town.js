@@ -28,8 +28,8 @@ export const TOWN = {
 
 export default {
   id: 'town',
-  name: 'Emberwatch',
-  subtitle: 'The last fire of the Ember Order',
+  name: 'Hallstein',
+  subtitle: 'Das Feuer von Hallstein',
   music: 'town',
   ambience: 'town',
   footstep: 'dirt',
@@ -258,9 +258,9 @@ export default {
       group, nav,
       spawn: TOWN.spawn,
       entrances: [
-        { id: 'greyfields', to: 'greyfields', x: 0, z: -(H + 4.3), r: 2.2, spawn: TOWN.gateSpawn, hint: 'The road north leads into the Grey Fields.' },
+        { id: 'greyfields', to: 'greyfields', x: 0, z: -(H + 4.3), r: 2.2, spawn: TOWN.gateSpawn, hint: 'The road north leads into the Wendelauen.' },
       ],
-      waypoints: [{ id: 'town', name: 'Emberwatch', x: W_pos.x, z: W_pos.z, rot: W_pos.rot || PI / 4, stone: false }],
+      waypoints: [{ id: 'town', name: 'Hallstein', x: W_pos.x, z: W_pos.z, rot: W_pos.rot || PI / 4, stone: false }],
       portalSpot: { x: P_pos.x, z: P_pos.z },          // dedicated town portal structure location
       riftObelisk: { x: riftDef.x, z: riftDef.z, rot: riftDef.rot },
       zones: [

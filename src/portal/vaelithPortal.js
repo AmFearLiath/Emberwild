@@ -34,8 +34,8 @@ export const HERO_SLIDES = [
   {
     id: 'slide_overworld_call',
     chapter: 'DIE GRAUEN FELDER',
-    title: 'Der Pfad durch die Asche',
-    narrative: 'Draußen vor den Toren von Emberwatch weht der Wind goldenen Blütenstaub und verwehten Sand über die alten Grenzsteine. Die Wächter sprechen von Monstern und verbotenem Boden – doch jeder Schritt, den du setzt, lässt die im Boden verborgenen Leitungen summen. Du bist kein gewöhnlicher Wanderer; dein Blut ruft die schlummernden Resonanzknoten wach.',
+    title: 'Der Pfad durch die Glut',
+    narrative: 'Draußen vor den Toren von Hallstein weht der Wind goldenen Blütenstaub und verwehten Sand über die alten Grenzsteine. Die Wächter sprechen von Monstern und verbotenem Boden – doch jeder Schritt, den du setzt, lässt die im Boden verborgenen Leitungen summen. Du bist kein gewöhnlicher Wanderer; dein Blut ruft die schlummernden Resonanzknoten wach.',
     bgImage: 'assets/portal/overworld.jpg',
     weatherMode: 'sunlit_pollen',
   },
@@ -713,7 +713,7 @@ class VaelithPortalApp {
                 <div class="v-dmc-badge">☀️ HAUPTKATEGORIE: OBERWELT</div>
                 <h3 class="v-dmc-title">Aethelgard · Sonnenglanz & Bollwerk</h3>
                 <p class="v-dmc-desc">
-                  Weite Steppen, der Zufluchtsort Emberwatch und die nebelverhangenen Grauen Felder. Geprägt von Fachwerk, Quaderstein und wärmenden Schmiedefeuern.
+                  Weite Steppen, der Zufluchtsort Hallstein und die nebelverhangenen Wendelauen. Geprägt von Fachwerk, Quaderstein und wärmenden Schmiedefeuern.
                 </p>
                 <div class="v-dmc-footer">
                   <span class="v-dmc-count">🏛️ ${oberweltZones.length} Regionen</span>
@@ -766,7 +766,7 @@ class VaelithPortalApp {
               class="v-world-filter-btn ${this.worldRealmFilter === 'vaelith' ? 'active' : ''}"
               onclick="window.vaelithPortal.setRealmFilter('vaelith')"
             >
-              ✨ Vaelith-Katakomben & Geflecht (2)
+              ✨ Vaelith-Archiv & Geflecht (2)
             </button>
           </div>
 
@@ -838,7 +838,7 @@ class VaelithPortalApp {
       if (descEl) descEl.textContent = 'Prunkvolle Festhalle mit massivem Bruchstein, Eichendielen und 6x6 Ziegeldach.';
       if (imgEl) imgEl.src = 'assets/portal/overworld.jpg';
     } else {
-      if (titleEl) titleEl.textContent = 'Wachturm der Grauen Felder';
+      if (titleEl) titleEl.textContent = 'Wachturm der Wendelauen';
       if (descEl) descEl.textContent = 'Verteidigungsturm mit Zinnen, Quadersteinsockel und 360-Grad Aussichtsplattform.';
       if (imgEl) imgEl.src = 'assets/portal/underworld.jpg';
     }
@@ -1103,7 +1103,7 @@ class VaelithPortalApp {
               <div class="v-sng-icon">⚔️</div>
               <h3 class="v-sng-title">Koop-Expeditionen in die Vaelith-Risse</h3>
               <p class="v-sng-text">
-                Schließe dich mit bis zu 4 Spielern zusammen, um die instanziierten Katakomben und versiegelten Erbauer-Gewölbe von Kaelor zu erkunden und R6-Resonanzsteine zu bergen.
+                Schließe dich mit bis zu 4 Spielern zusammen, um die instanziierten Archiv und versiegelten Erbauer-Gewölbe von Kaelor zu erkunden und R6-Resonanzsteine zu bergen.
               </p>
               <span class="v-sng-badge progress">⚡ In Entwicklung</span>
             </div>

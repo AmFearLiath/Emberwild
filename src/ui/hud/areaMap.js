@@ -7,7 +7,7 @@ import { G } from '../../core/G.js';
 
 const FOG_CELL = 2;          // metres per fog cell
 const REVEAL_R = 22;         // metres revealed around the hero
-const AREA_NAMES = { town: 'Emberwatch', greyfields: 'The Grey Fields', belltower: 'Bell Tower', catacombs: 'Drowned Catacombs', hollow: 'Burning Hollow', ashthrone: 'The Ash Throne', rift: 'Rift' };
+const AREA_NAMES = { town: 'Hallstein', greyfields: 'The Wendelauen', belltower: 'Chiming Tower', catacombs: 'Sunken Archive', hollow: 'Ember Shafts', ashthrone: 'The Silent Station', rift: 'Rift' };
 
 export function areaLabel(id) { return G.world?.registry?.get?.(id)?.name || AREA_NAMES[id] || String(id || '').replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()); }
 

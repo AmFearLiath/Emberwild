@@ -36,7 +36,7 @@ export class PlayerSpawnSystem {
     }
 
     // 3. Lock protected sacred sites or starter fortress
-    if (burg.name === 'Emberwatch' || burg.name === 'Zitadelle') {
+    if (burg.name === 'Hallstein' || burg.name === 'Emberwatch' || burg.name === 'Zitadelle') {
       return false;
     }
 

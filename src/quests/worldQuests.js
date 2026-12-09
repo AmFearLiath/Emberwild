@@ -12,8 +12,8 @@ import { G } from '../core/G.js';
 const SHRINE_POS = { x: -61, z: -60 };      // graveyard path crossing (greyfields zone 'graveyard')
 const GATE = { x: 27.5, z: 118.5 };          // Emberwatch gate (greyfields entrance 'town')
 const WREN_LINES_FOUND = [
-  'Wren: "You\'re not a ghoul... You\'re not a ghoul! Papa sent you, didn\'t he?"',
-  'Wren: "I\'ll run home. I know every fence between here and the gate — they won\'t catch me!"',
+  'Ilka: "You\'re not a witherling... You\'re not a witherling! Papa sent you, didn\'t he?"',
+  'Ilka: "I\'ll run home. I know every fence between here and the gate — they won\'t catch me!"',
 ];
 const WAVES = [
   { mix: [['ghoul', 14]], text: 'The stone weeps blood. The thirsting dead claw out of the graves!' },
@@ -94,24 +94,24 @@ export class WorldQuests {
     const stVoran = this.q.state('trappedInTheCrypt');
     if (stVoran !== 'done' && !this.q.flag('voranFound')) {
       this._spawnRescueNpc('voran', 'npcSmith', { x: -44, z: -52 }, 'Meister Voran', [
-        'Voran: "Die Ghule hatten mich umzingelt! Ich danke dir, Wanderer!"',
-        'Voran: "Ich nehme mein Werkzeug und eile nach Emberwatch zur Steinmetzgilde!"',
+        'Voran: "Die Welklinge hatten mich umzingelt! Ich danke dir, Wanderer!"',
+        'Voran: "Ich nehme mein Werkzeug und eile nach Hallstein zur Steinmetzgilde!"',
       ]).catch(() => {});
     }
 
     const stLyra = this.q.state('theForgottenGreenhouse');
     if (stLyra !== 'done' && !this.q.flag('lyraFound')) {
       this._spawnRescueNpc('lyra', 'npcHealer', { x: 38, z: -46 }, 'Lyra Nachtschatten', [
-        'Lyra: "Meine seltenen Sporen sind gerettet! Du kommst vom Glut-Orden, nicht wahr?"',
-        'Lyra: "Ich eile nach Emberwatch! Ich bringe die Keime direkt in den Druiden-Hain!"',
+        'Lyra: "Meine seltenen Sporen sind gerettet! Du kommst aus Hallstein, nicht wahr?"',
+        'Lyra: "Ich eile nach Hallstein! Ich bringe die Keime direkt in den Druiden-Hain!"',
       ]).catch(() => {});
     }
 
     const stTheron = this.q.state('theIronHound');
     if (stTheron !== 'done' && !this.q.flag('theronFound')) {
       this._spawnRescueNpc('theron', 'npcCaptain', { x: -55, z: -35 }, 'Theron Eisenfaust', [
-        'Theron: "Ha! Ein tapferer Kämpfer! Diese Aschebestien hier draußen sind wild, aber zähmbar!"',
-        'Theron: "Wir sehen uns an den Stallungen in Emberwatch. Wir züchten Reittiere von wahrer Größe!"',
+        'Theron: "Ha! Ein tapferer Kämpfer! Diese Glutbestien hier draußen sind wild, aber zähmbar!"',
+        'Theron: "Wir sehen uns an den Stallungen in Hallstein. Wir züchten Reittiere von wahrer Größe!"',
       ]).catch(() => {});
     }
 
@@ -187,7 +187,7 @@ export class WorldQuests {
       if (this.q.flag('alphaWolfSkullCollected')) return null;
       if (this.skullGroup) return { x: this.skullGroup.position.x, z: this.skullGroup.position.z, r: 4, label: 'Schädel des Alpha-Wolfs' };
       const alpha = this.bountyWolves?.find((w) => w.isAlpha && w.actor?.alive);
-      if (alpha && alpha.animal?.pos) return { x: alpha.animal.pos.x, z: alpha.animal.pos.z, r: 6, label: 'Alpha-Aschewolf' };
+      if (alpha && alpha.animal?.pos) return { x: alpha.animal.pos.x, z: alpha.animal.pos.z, r: 6, label: 'Alpha-Glutwolf' };
       return { x: -68, z: 22, r: 8, label: 'Lager des Alpha-Wolfs' };
     }
     if (target === 'ancientSeeds') {
@@ -196,7 +196,7 @@ export class WorldQuests {
     }
     if (target === 'wren') {
       if (this.q.flag('wrenFound') || this.q.flag('wrenRescued') || this.q.state('lostInGrey') === 'done') return null;
-      if (this.wren && this.wren.state === 'hiding') return { x: this.wren.x, z: this.wren.z, r: 4, label: 'Wren' };
+      if (this.wren && this.wren.state === 'hiding') return { x: this.wren.x, z: this.wren.z, r: 4, label: 'Ilka' };
       return null;
     }
     if (target === 'marrowFarm') {
@@ -204,7 +204,7 @@ export class WorldQuests {
         return { x: 42.0, z: 58.0, r: 4.5, label: 'Holloway-Farm (Saatgut)' };
       }
       if (this.q.state('lostInGrey') !== 'done' && !this.q.flag('wrenFound')) {
-        if (this.wren && this.wren.state === 'hiding') return { x: this.wren.x, z: this.wren.z, r: 4, label: 'Wren' };
+        if (this.wren && this.wren.state === 'hiding') return { x: this.wren.x, z: this.wren.z, r: 4, label: 'Ilka' };
         return { x: 42.0, z: 58.0, r: 4.5, label: 'Marrow-Farm' };
       }
       return null;
@@ -234,7 +234,7 @@ export class WorldQuests {
     }
     if (target === 'pureCinder') {
       if (this.q.flag('pureCinderCollected') || this.q.state('kindleTheFlame') === 'done') return null;
-      return { x: this.shrine ? this.shrine.x : -61, z: (this.shrine ? this.shrine.z : -60) + 0.55, r: 2.5, label: 'Reiner Asche-Glutstein' };
+      return { x: this.shrine ? this.shrine.x : -61, z: (this.shrine ? this.shrine.z : -60) + 0.55, r: 2.5, label: 'Reiner Glutstein' };
     }
     if (target === 'weepingShrine') {
       if (this.shrine) return { x: this.shrine.x, z: this.shrine.z, r: 3, label: 'The Weeping Shrine' };
@@ -308,7 +308,7 @@ export class WorldQuests {
     const w = this.wren = { root, mixer, clips, x: spot.x, z: spot.z, state: 'hiding', t: 0, path: null, pi: 0, action: null, speedRun: 4.3, animRun: gltf.scene.userData?.speed_Run || 3.09 };
     this._wrenPlay(clips.Cower ? 'Cower' : 'Idle');
     const h = this._interactable({
-      id: 'wren', x: spot.x, z: spot.z, r: 0.9, y: 1.3, label: 'Wren', sub: 'Tobin\'s daughter — hiding', object: root, highlight: root, kind: 'npc',
+      id: 'wren', x: spot.x, z: spot.z, r: 0.9, y: 1.3, label: 'Ilka', sub: 'Jorin\'s daughter — hiding', object: root, highlight: root, kind: 'npc',
       onUse: () => this._wrenFound(),
     });
     w.handle = h;
@@ -602,7 +602,7 @@ export class WorldQuests {
       z: spot.z + 0.55,
       r: 2.4,
       y: 1.5,
-      label: 'Reiner Asche-Glutstein',
+      label: 'Reiner Glutstein',
       sub: 'Glutstein bergen [E]',
       color: '#ffa500',
       object: cg,
@@ -627,7 +627,7 @@ export class WorldQuests {
     G.fx?.burst?.('gold', cx, 1.35, cz, { count: 20, scale: 1.0 });
 
     this.q.notify({ type: 'collect', target: 'pureCinder', area: 'greyfields' });
-    G.ui?.toast?.('🔥 Reiner Asche-Glutstein erfolgreich geborgen!', 4.0);
+    G.ui?.toast?.('🔥 Reiner Glutstein erfolgreich geborgen!', 4.0);
 
     if (this.cinderLight) {
       try { this.cinderLight.remove?.(); } catch (e) {}
@@ -831,7 +831,7 @@ export class WorldQuests {
             G.audio?.play?.('ui_confirm');
             G.fx?.burst?.('holy', animal.pos.x, 1.2, animal.pos.z, { count: 25, scale: 1.4 });
             this.q.notify({ type: 'interact', target: 'lostCow', area: 'greyfields' });
-            G.ui?.toast?.(`🐾 ${sp.name} beruhigt! Es trottet dankbar nach Emberwatch zurück.`, 4.0);
+            G.ui?.toast?.(`🐾 ${sp.name} beruhigt! Es trottet dankbar nach Hallstein zurück.`, 4.0);
             animal.destroy?.();
             this.cattleAnimals[i] = null;
             this.q.markers.dirty = true;
@@ -852,9 +852,9 @@ export class WorldQuests {
     if (this.bountyWolves && this.bountyWolves.length) return;
     const den = { x: -68, z: 22 };
     const spawns = [
-      { isAlpha: true, x: den.x, z: den.z, hp: 420, damage: 32, scale: 0.72, name: 'Alpha-Aschewolf', rank: 'boss' },
-      { isAlpha: false, x: den.x - 3.5, z: den.z + 2.5, hp: 160, damage: 20, scale: 0.48, name: 'Aschewolf-Pirscher', rank: 'champion' },
-      { isAlpha: false, x: den.x + 3.0, z: den.z - 2.0, hp: 160, damage: 20, scale: 0.48, name: 'Aschewolf-Hetzer', rank: 'champion' },
+      { isAlpha: true, x: den.x, z: den.z, hp: 420, damage: 32, scale: 0.72, name: 'Alpha-Glutwolf', rank: 'boss' },
+      { isAlpha: false, x: den.x - 3.5, z: den.z + 2.5, hp: 160, damage: 20, scale: 0.48, name: 'Glutwolf-Pirscher', rank: 'champion' },
+      { isAlpha: false, x: den.x + 3.0, z: den.z - 2.0, hp: 160, damage: 20, scale: 0.48, name: 'Glutwolf-Hetzer', rank: 'champion' },
     ];
     this.bountyWolves = [];
     for (const s of spawns) {
@@ -931,7 +931,7 @@ export class WorldQuests {
             this.q.notify({ type: 'kill', target: 'alphaAshWolf', area: 'greyfields' });
             G.audio?.play?.('mon_boss_death', { x: actor.pos.x, z: actor.pos.z });
             G.cam?.shake?.(0.4, 0.7);
-            G.ui?.toast?.('🐺 Der Alpha-Aschewolf ist bezwungen! Nimm den Schädel als Beweis an dich.', 4.5);
+            G.ui?.toast?.('🐺 Der Alpha-Glutwolf ist bezwungen! Nimm den Schädel als Beweis an dich.', 4.5);
             this._buildWolfSkull(actor.pos.x, actor.pos.z);
           }
         }
@@ -976,7 +976,7 @@ export class WorldQuests {
         if (!w.aggro) {
           w.aggro = true;
           G.audio?.play?.('mon_aggro', { x: animal.pos.x, z: animal.pos.z });
-          if (w.isAlpha) G.ui?.banner?.('Alpha-Aschewolf', 'Das Wolfsrudel greift an!', 2.5);
+          if (w.isAlpha) G.ui?.banner?.('Alpha-Glutwolf', 'Das Wolfsrudel greift an!', 2.5);
         }
         animal.targetRot = Math.atan2(dx, dz);
         animal.rot = THREE.MathUtils.lerp(animal.rot || 0, animal.targetRot, dt * 6);

@@ -814,7 +814,7 @@ export class WorkshopUI {
     }
     attachTooltip(roofSelect, {
       title: 'Bauwerk-Dachdeckung',
-      desc: 'Wählt das globale Dachmaterial (Terrakotta-Ziegel, Eichenschindeln, Schiefer, Kupfer, Kiefer, Ascheholz).',
+      desc: 'Wählt das globale Dachmaterial (Terrakotta-Ziegel, Eichenschindeln, Schiefer, Kupfer, Kiefer, Eschenholz).',
     });
 
     const styleBarGroup = el('div', { class: 'ew-workshop-btn-group ew-ws-style-top-group' },

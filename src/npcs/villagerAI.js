@@ -26,7 +26,7 @@ export const TOWN_POIS = {
   south_pasture:{ x: 22.0,   z: 22.0,  rot: Math.PI,                exact: true,  label: 'Süd-Weide & Koppel',       clip: 'Work' },
   woodpile_sq:  { x: -3.6,   z: -1.6,  rot: -2.03,                  exact: true,  label: 'Holzplatz am Feuer',       clip: 'Work' },
   woodpile_sw:  { x: -24.0,  z: 22.0,  rot: -Math.PI / 2,           exact: true,  label: 'Holzfällerlager Südwest',  clip: 'Work' },
-  waypoint:     { x: 1.5,    z: 12.3,  rot: -0.9,                   exact: true,  label: 'Runen-Wegstein',           clip: 'Idle' },
+  waypoint:     { x: 1.5,    z: 12.3,  rot: -0.9,                   exact: true,  label: 'Runen-Station',           clip: 'Idle' },
   campfire_n:   { x: -0.2,   z: -0.4,  rot: 0,                      exact: false, label: 'Lagerfeuer (Nord)',        clip: 'Idle' },
   campfire_w:   { x: -2.5,   z: 2.2,   rot: Math.PI / 2,            exact: false, label: 'Lagerfeuer (West)',        clip: 'Idle' },
   campfire_s:   { x: 0.9,    z: 4.4,   rot: Math.PI + 0.2,          exact: false, label: 'Lagerfeuer (Süd)',         clip: 'Idle' },
@@ -316,7 +316,7 @@ export const BUILDING_WORK_TASKS = {
       dur: [14, 22],
       taskLabel: 'Hält Wachposten an der Nordtor-Bastion',
       barks: [
-        'Blick frei nach Norden – keine Aschebrut in Sicht.',
+        'Blick frei nach Norden – keine Glutbrut in Sicht.',
         'Die Bastion gibt uns Überblick über die gesamte Ebene.',
         'Auf meinem Posten entgeht mir nichts!',
       ],
@@ -359,7 +359,7 @@ export const BUILDING_WORK_TASKS = {
       dur: [14, 22],
       taskLabel: 'Bestellt Furchen & sortiert Getreide an der Farm',
       barks: [
-        'Reifes Korn für frisches Brot in ganz Emberwatch.',
+        'Reifes Korn für frisches Brot in ganz Hallstein.',
         'Der Boden dankt uns die sorgsame Bewirtschaftung.',
         'Die Ernte fällt dieses Mal besonders ergiebig aus!',
       ],
@@ -391,7 +391,7 @@ export const BUILDING_WORK_TASKS = {
       taskLabel: 'Liefert Erntevorräte am Markt ab',
       barks: [
         'Frisches Korn für die Vorratskammern.',
-        'Genug Vorräte für ganz Emberwatch!',
+        'Genug Vorräte für ganz Hallstein!',
       ],
     },
   ],
@@ -433,7 +433,7 @@ export const BUILDING_WORK_TASKS = {
       dur: [6, 10],
       taskLabel: 'Prüft Obstkisten für den Abtransport',
       barks: [
-        'Süße Früchte für ganz Emberwatch.',
+        'Süße Früchte für ganz Hallstein.',
         'Die Kisten sind vollgepackt.',
       ],
     },
@@ -448,7 +448,7 @@ export const VILLAGER_PROFILES = {
     essentialService: true, // stays near forge when player approaches
     workTasks: [
       { poi: 'anvil',        clip: 'Work', dur: [16, 24], taskLabel: 'Schmiedet Klingen am Amboss',        barks: ['Stahl muss glühen, bevor er singt!', 'Noch drei Schläge auf die Schneide…', 'Gutes Eisen aus den alten Minen.'] },
-      { poi: 'weapon_rack',  clip: 'Idle', dur: [6, 9],   taskLabel: 'Prüft gehärtete Waffen am Regal',     barks: ['Jede Klinge scharf genug für die Asche.', 'Die Rüstungen am Regal sitzen perfekt.'] },
+      { poi: 'weapon_rack',  clip: 'Idle', dur: [6, 9],   taskLabel: 'Prüft gehärtete Waffen am Regal',     barks: ['Jede Klinge scharf genug für die Glut.', 'Die Rüstungen am Regal sitzen perfekt.'] },
       { poi: 'anvil',        clip: 'Work', dur: [16, 24], taskLabel: 'Härtet Rüstungsplatten am Amboss',   barks: ['Nichts verlässt meine Esse ungeprüft!', 'Hörst du den Klang des reinen Stahls?'] },
       { poi: 'forge_wood',   clip: 'Idle', dur: [5, 8],   taskLabel: 'Holt Kohle & Brennholz für die Esse', barks: ['Die Esse braucht mehr Glut.', 'Trockenes Holz brennt am heißesten.'] },
     ],
@@ -463,8 +463,8 @@ export const VILLAGER_PROFILES = {
     workTasks: [
       { poi: 'market_stall',  clip: 'Work', dur: [15, 22], taskLabel: 'Sortiert Waren & Elixiere am Stand', barks: ['Tränke! Schriftrollen! Ehrliches Glück!', 'Frische Vorräte aus den Karawanen!'] },
       { poi: 'market_cart',   clip: 'Idle', dur: [6, 10],  taskLabel: 'Kontrolliert die Handelsladung',     barks: ['Hmm, zwei Kisten fehlen noch auf der Liste…', 'Kostbare Stücke für mutige Wanderer.'] },
-      { poi: 'market_stall',  clip: 'Work', dur: [14, 20], taskLabel: 'Präsentiert seltene Artefakte',      barks: ['Schau nur herein, Wanderer!', 'Beste Preise diesseits der Aschefelder!'] },
-      { poi: 'market_crates', clip: 'Idle', dur: [5, 9],   taskLabel: 'Zählt Goldmünzen & Vorräte',         barks: ['Die Wirtschaft in Emberwatch blüht auf!', 'Jede Münze zählt in diesen Zeiten.'] },
+      { poi: 'market_stall',  clip: 'Work', dur: [14, 20], taskLabel: 'Präsentiert seltene Artefakte',      barks: ['Schau nur herein, Wanderer!', 'Beste Preise diesseits der Welkfelder!'] },
+      { poi: 'market_crates', clip: 'Idle', dur: [5, 9],   taskLabel: 'Zählt Goldmünzen & Vorräte',         barks: ['Die Wirtschaft in Hallstein blüht auf!', 'Jede Münze zählt in diesen Zeiten.'] },
     ],
     warmPoi: 'campfire_e',
     socialPoi: 'campfire_e',
@@ -489,9 +489,9 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'north_gate',    clip: 'Idle', dur: [14, 20], taskLabel: 'Bewacht das Nordtor von Emberwatch', barks: ['Tor ist gesichert. Keine Aschebrut in Sicht.', 'Haltet die Augen auf die Straße gerichtet!'] },
+      { poi: 'north_gate',    clip: 'Idle', dur: [14, 20], taskLabel: 'Bewacht das Nordtor von Hallstein', barks: ['Tor ist gesichert. Keine Glutbrut in Sicht.', 'Haltet die Augen auf die Straße gerichtet!'] },
       { poi: 'gate_patrol_w', clip: 'Idle', dur: [7, 11],  taskLabel: 'Inspiziert die westliche Wehrmauer', barks: ['Die Palisaden stehen fest.', 'Ruhige Schicht heute.'] },
-      { poi: 'notice_board',  clip: 'Idle', dur: [6, 9],   taskLabel: 'Prüft Wachberichte am Anschlagbrett', barks: ['Neue Spähberichte aus den Grauen Feldern.', 'Die Straßen werden sicherer.'] },
+      { poi: 'notice_board',  clip: 'Idle', dur: [6, 9],   taskLabel: 'Prüft Wachberichte am Anschlagbrett', barks: ['Neue Spähberichte aus den Wendelauen.', 'Die Straßen werden sicherer.'] },
     ],
     warmPoi: 'campfire_n',
     socialPoi: 'campfire_n',
@@ -504,7 +504,7 @@ export const VILLAGER_PROFILES = {
     workTasks: [
       { poi: 'south_pasture', clip: 'Work', dur: [11, 16], taskLabel: 'Versorgt die Tiere & Heulager',      barks: ['Frisches Heu für die Rinder und Pferde!', 'Unsere Tiere sehen kräftig aus.'] },
       { poi: 'well',          clip: 'Work', dur: [7, 11],  taskLabel: 'Trägt Wasser zu den Höfen',          barks: ['Ein guter Schluck aus dem tiefen Brunnen.', 'Arbeit hält die Knochen warm.'] },
-      { poi: 'market_crates', clip: 'Work', dur: [7, 10],  taskLabel: 'Liefert Erntevorräte am Markt ab',   barks: ['Mirela, hier sind die neuen Säcke!', 'Genug Vorräte für die ganze Woche.'] },
+      { poi: 'market_crates', clip: 'Work', dur: [7, 10],  taskLabel: 'Liefert Erntevorräte am Markt ab',   barks: ['Tamsin, hier sind die neuen Säcke!', 'Genug Vorräte für die ganze Woche.'] },
     ],
     warmPoi: 'campfire_s',
     socialPoi: 'campfire_s',
@@ -515,8 +515,8 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'campfire_w',    clip: 'Idle', dur: [11, 16], taskLabel: 'Hütet die Chronik am Ratsfeuer',     barks: ['Solange das Feuer brennt, steht Emberwatch.', 'Die alten Schriften sprachen von dieser Zeit.'] },
-      { poi: 'waypoint',      clip: 'Idle', dur: [7, 11],  taskLabel: 'Studiert die Runen des Wegsteins',   barks: ['Die alten Wegsteine erwachen wieder zum Leben.', 'Spürst du das Summen im Stein?'] },
+      { poi: 'campfire_w',    clip: 'Idle', dur: [11, 16], taskLabel: 'Hütet die Chronik am Ratsfeuer',     barks: ['Solange das Feuer brennt, steht Hallstein.', 'Die alten Schriften sprachen von dieser Zeit.'] },
+      { poi: 'waypoint',      clip: 'Idle', dur: [7, 11],  taskLabel: 'Studiert die Runen des der Station',   barks: ['Die alten Stationen erwachen wieder zum Leben.', 'Spürst du das Summen im Stein?'] },
       { poi: 'notice_board',  clip: 'Idle', dur: [7, 10],  taskLabel: 'Verfasst Bekanntmachungen für das Dorf', barks: ['Jeder Tag bringt neue Hoffnung ins Tal.'] },
     ],
     warmPoi: 'campfire_w',
@@ -530,7 +530,7 @@ export const VILLAGER_PROFILES = {
     workTasks: [
       { poi: 'herb_garden_w', clip: 'Idle', dur: [7, 11],  taskLabel: 'Spielt bei den Bäumen & Hunden',     barks: ['Schau mal, wie hoch die Birken gewachsen sind!', 'Komm her, kleiner Hund!'] },
       { poi: 'south_pasture', clip: 'Idle', dur: [7, 11],  taskLabel: 'Streichelt die Pferde an der Koppel', barks: ['Das weiße Pferd ist so schnell wie der Wind!', 'Ich will später auch mal ausreiten!'] },
-      { poi: 'north_gate',    clip: 'Idle', dur: [6, 9],   taskLabel: 'Späht neugierig durch das Nordtor',  barks: ['Da draußen glitzert das grüne Licht der Haine!', 'Bram sagt, ich darf bald mit auf Patrouille!'] },
+      { poi: 'north_gate',    clip: 'Idle', dur: [6, 9],   taskLabel: 'Späht neugierig durch das Nordtor',  barks: ['Da draußen glitzert das grüne Licht der Haine!', 'Hagen sagt, ich darf bald mit auf Patrouille!'] },
     ],
     warmPoi: 'campfire_s',
     socialPoi: 'campfire_s',
@@ -541,9 +541,9 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'herb_garden_w', clip: 'Work', dur: [9, 14],  taskLabel: 'Pflegt die jungen Birken & Blumen',  barks: ['Selbst in der Asche schlagen die Wurzeln wieder aus.', 'Diese Blüten leuchten sogar im Mondlicht.'] },
-      { poi: 'healer_herbs',  clip: 'Work', dur: [8, 12],  taskLabel: 'Hilft Oda beim Trocknen der Kräuter', barks: ['Oda hat mir ein neues Heilrezept gezeigt.'] },
-      { poi: 'well',          clip: 'Work', dur: [6, 10],  taskLabel: 'Gießt die Setzlinge am Brunnen',     barks: ['Gut, dass ich wieder sicher in Emberwatch bin!'] },
+      { poi: 'herb_garden_w', clip: 'Work', dur: [9, 14],  taskLabel: 'Pflegt die jungen Birken & Blumen',  barks: ['Selbst in der Glut schlagen die Wurzeln wieder aus.', 'Diese Blüten leuchten sogar im Mondlicht.'] },
+      { poi: 'healer_herbs',  clip: 'Work', dur: [8, 12],  taskLabel: 'Hilft Maren beim Trocknen der Kräuter', barks: ['Maren hat mir ein neues Heilrezept gezeigt.'] },
+      { poi: 'well',          clip: 'Work', dur: [6, 10],  taskLabel: 'Gießt die Setzlinge am Brunnen',     barks: ['Gut, dass ich wieder sicher in Hallstein bin!'] },
     ],
     warmPoi: 'campfire_s',
     socialPoi: 'campfire_s',
@@ -554,9 +554,9 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'woodpile_sw',   clip: 'Work', dur: [11, 16], taskLabel: 'Spaltet Bauholz im Holzfällerlager', barks: ['Kräftige Balken für neue Dächer in Emberwatch!', 'Hau ruck! Noch ein Stamm!'] },
+      { poi: 'woodpile_sw',   clip: 'Work', dur: [11, 16], taskLabel: 'Spaltet Bauholz im Holzfällerlager', barks: ['Kräftige Balken für neue Dächer in Hallstein!', 'Hau ruck! Noch ein Stamm!'] },
       { poi: 'woodpile_sq',   clip: 'Work', dur: [9, 13],  taskLabel: 'Schichtet Feuerholz am Dorfplatz auf', barks: ['Damit uns das Ratsfeuer niemals ausgeht.', 'Gutes Eichenholz hält die ganze Nacht.'] },
-      { poi: 'forge_wood',    clip: 'Work', dur: [6, 10],  taskLabel: 'Liefert Brennholz an Aldrics Schmiede', barks: ['Hier Aldric, frisches Holz für deine Esse!'] },
+      { poi: 'forge_wood',    clip: 'Work', dur: [6, 10],  taskLabel: 'Liefert Brennholz an Heddas Schmiede', barks: ['Hier Hedda, frisches Holz für deine Esse!'] },
     ],
     warmPoi: 'campfire_w',
     socialPoi: 'campfire_s',
@@ -567,7 +567,7 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'south_pasture', clip: 'Work', dur: [12, 18], taskLabel: 'Striegelt & füttert die Reittiere',  barks: ['Ruhig, mein Schimmel… gutes Tier!', 'Die Ställe von Emberwatch sind bereit für den Ausritt.'] },
+      { poi: 'south_pasture', clip: 'Work', dur: [12, 18], taskLabel: 'Striegelt & füttert die Reittiere',  barks: ['Ruhig, mein Schimmel… gutes Tier!', 'Die Ställe von Hallstein sind bereit für den Ausritt.'] },
       { poi: 'well',          clip: 'Work', dur: [7, 10],  taskLabel: 'Holt Tränkwasser für die Koppel',    barks: ['Nach einem Ritt durch die Felder brauchen die Pferde frisches Wasser.'] },
       { poi: 'market_cart',   clip: 'Work', dur: [7, 11],  taskLabel: 'Prüft das Geschirr der Zugtiere',    barks: ['Lederriemen und Sättel sitzen perfekt.'] },
     ],
@@ -593,7 +593,7 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'forge_wood',   clip: 'Work', dur: [12, 18], taskLabel: 'Bedient den Blasebalg der Esse',    barks: ['Meister Aldric zeigt mir das Härten von Glutstahl!', 'Immer schön gleichmäßig Luft zufächeln.'] },
+      { poi: 'forge_wood',   clip: 'Work', dur: [12, 18], taskLabel: 'Bedient den Blasebalg der Esse',    barks: ['Meisterin Hedda zeigt mir das Härten von Glutstahl!', 'Immer schön gleichmäßig Luft zufächeln.'] },
       { poi: 'weapon_rack',  clip: 'Work', dur: [8, 12],  taskLabel: 'Sortiert geschmiedete Rohlinge',    barks: ['Jede Klinge muss perfekt ausbalanciert sein.'] },
       { poi: 'anvil',        clip: 'Idle', dur: [6, 10],  taskLabel: 'Hilft am Amboss bei schweren Schlägen', barks: ['Gemeinsam formen wir die schwersten Panzer!'] },
     ],
@@ -620,7 +620,7 @@ export const VILLAGER_PROFILES = {
     essentialService: false,
     workTasks: [
       { poi: 'mason_yard',   clip: 'Work', dur: [15, 22], taskLabel: 'Plant monumentale Gilden-Bauten',  barks: ['Mit echten Schlusssteinen hält dieses Gewölbe Jahrhunderte!', 'Ich habe neue Baupläne gezeichnet.'] },
-      { poi: 'waypoint',     clip: 'Idle', dur: [7, 11],  taskLabel: 'Analysiert die Statik der Runen',   barks: ['Die Katakomben haben mich fast verschluckt, aber hier baue ich für die Ewigkeit.'] },
+      { poi: 'waypoint',     clip: 'Idle', dur: [7, 11],  taskLabel: 'Analysiert die Statik der Runen',   barks: ['Das Archiv haben mich fast verschluckt, aber hier baue ich für die Ewigkeit.'] },
       { poi: 'notice_board', clip: 'Idle', dur: [6, 9],   taskLabel: 'Prüft Materiallisten am Aushang',   barks: ['Wir brauchen mehr Werkstein für den nächsten Bauabschnitt.'] },
     ],
     warmPoi: 'campfire_w',
@@ -658,9 +658,9 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'anvil',        clip: 'Work', dur: [14, 20], taskLabel: 'Weiht Waffen mit reinem Runenfeuer', barks: ['Die ewige Flamme verbrennt den Aschefluch!', 'Spürst du die Wärme der alten Orden?'] },
+      { poi: 'anvil',        clip: 'Work', dur: [14, 20], taskLabel: 'Weiht Waffen mit reinem Runenfeuer', barks: ['Die ewige Flamme verbrennt den Glutfluch!', 'Spürst du die Wärme der alten Orden?'] },
       { poi: 'campfire_w',   clip: 'Idle', dur: [8, 12],  taskLabel: 'Meditiert am Ratsfeuer',            barks: ['Das Feuer stirbt nie, solange ein Funke Glut bewahrt wird.'] },
-      { poi: 'waypoint',     clip: 'Idle', dur: [6, 10],  taskLabel: 'Erneuert Schutzkerzen am Wegstein', barks: ['Möge das Licht den Rückweg weisen.'] },
+      { poi: 'waypoint',     clip: 'Idle', dur: [6, 10],  taskLabel: 'Erneuert Schutzkerzen am Station', barks: ['Möge das Licht den Rückweg weisen.'] },
     ],
     warmPoi: 'anvil',
     socialPoi: 'campfire_w',
@@ -671,8 +671,8 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'herb_garden_e', clip: 'Work', dur: [10, 15], taskLabel: 'Sammelt Goldpilze & Waldfarn',       barks: ['Seit die Haine geheilt werden, sprießen überall Heilpflanzen!', 'Die Natur kehrt nach Emberwatch zurück.'] },
-      { poi: 'waypoint',      clip: 'Idle', dur: [7, 11],  taskLabel: 'Segnet die Setzlinge am Wegstein',   barks: ['Die Kraft der Wildnis fließt wieder durch das Tal.'] },
+      { poi: 'herb_garden_e', clip: 'Work', dur: [10, 15], taskLabel: 'Sammelt Goldpilze & Waldfarn',       barks: ['Seit die Haine geheilt werden, sprießen überall Heilpflanzen!', 'Die Natur kehrt nach Hallstein zurück.'] },
+      { poi: 'waypoint',      clip: 'Idle', dur: [7, 11],  taskLabel: 'Segnet die Setzlinge am Station',   barks: ['Die Kraft der Wildnis fließt wieder durch das Tal.'] },
       { poi: 'herb_garden_w', clip: 'Work', dur: [8, 12],  taskLabel: 'Pflegt die Gold-Ahornbäume',         barks: ['Sieh dir dieses goldene Laub an!'] },
     ],
     warmPoi: 'campfire_n',
@@ -684,8 +684,8 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'gate_patrol_w', clip: 'Idle', dur: [12, 18], taskLabel: 'Hält Wache an der Nordtor-Bastion', barks: ['Die neue Bastion macht das Nordtor uneinnehmbar!', 'Für Emberwatch und den Glut-Orden!'] },
-      { poi: 'north_gate',    clip: 'Idle', dur: [9, 14],  taskLabel: 'Patrouilliert mit Hauptmann Bram am Tor', barks: ['Alles ruhig vor den Toren.', 'Unsere Wehrmauern stehen felsenfest!'] },
+      { poi: 'gate_patrol_w', clip: 'Idle', dur: [12, 18], taskLabel: 'Hält Wache an der Nordtor-Bastion', barks: ['Die neue Bastion macht das Nordtor uneinnehmbar!', 'Für Hallstein und die Wendelauen!'] },
+      { poi: 'north_gate',    clip: 'Idle', dur: [9, 14],  taskLabel: 'Patrouilliert mit Hauptmann Hagen am Tor', barks: ['Alles ruhig vor den Toren.', 'Unsere Wehrmauern stehen felsenfest!'] },
       { poi: 'notice_board',  clip: 'Idle', dur: [6, 10],  taskLabel: 'Meldet Wachschicht am Schwarzen Brett', barks: ['Wachwechsel eingetragen.'] },
     ],
     warmPoi: 'campfire_n',
@@ -698,7 +698,7 @@ export const VILLAGER_PROFILES = {
     essentialService: false,
     workTasks: [
       { poi: 'market_crates', clip: 'Work', dur: [12, 18], taskLabel: 'Zapft Würzbier & deckt die Festtafel', barks: ['Kommt heran! Warmes Malzbier und frischer Braten!', 'Im „Goldenen Funken“ wird niemand hungrig!'] },
-      { poi: 'campfire_e',    clip: 'Idle', dur: [8, 12],  taskLabel: 'Bringt heißen Eintopf ans Ratsfeuer',  barks: ['Stärkt euch, Freunde! Auf das Wohl von Emberwatch!'] },
+      { poi: 'campfire_e',    clip: 'Idle', dur: [8, 12],  taskLabel: 'Bringt heißen Eintopf ans Ratsfeuer',  barks: ['Stärkt euch, Freunde! Auf das Wohl von Hallstein!'] },
       { poi: 'well',          clip: 'Work', dur: [6, 10],  taskLabel: 'Holt klares Brauwasser am Brunnen',   barks: ['Mit dem klaren Quellwasser gelingt das beste Bier!'] },
     ],
     warmPoi: 'campfire_e',
@@ -710,7 +710,7 @@ export const VILLAGER_PROFILES = {
     icon: '',
     essentialService: false,
     workTasks: [
-      { poi: 'building_ember_farm', clip: 'Work', dur: [14, 22], taskLabel: 'Bestellt Äcker & Furchen am Hof',      barks: ['Der Boden trägt wieder Früchte!', 'Frisches Korn für ganz Emberwatch!'] },
+      { poi: 'building_ember_farm', clip: 'Work', dur: [14, 22], taskLabel: 'Bestellt Äcker & Furchen am Hof',      barks: ['Der Boden trägt wieder Früchte!', 'Frisches Korn für ganz Hallstein!'] },
       { poi: 'south_pasture',       clip: 'Work', dur: [10, 16], taskLabel: 'Kontrolliert Kornspeicher & Heulager', barks: ['Trockenes Getreide für den Winter eingelagert.', 'Die Ernte fällt prächtig aus!'] },
       { poi: 'well',                clip: 'Idle', dur: [5, 8],   taskLabel: 'Prüft Pflugscharen und Ackergeräte',   barks: ['Gutes Werkzeug ist die halbe Ernte.', 'Das Ratsfeuer riecht nach frischem Brot.'] },
     ],
@@ -862,7 +862,7 @@ export class VillageClock {
           const goldEarned = workingCount * 8 + 10;
           G.character.gold = (G.character.gold || 0) + goldEarned;
           this.totalTributeGold += goldEarned;
-          G.ui?.toast?.(`Emberwatch-Ertrag: +${goldEarned} Gold durch ${workingCount} arbeitende Dorfbewohner!`, 3.0);
+          G.ui?.toast?.(`Hallstein-Ertrag: +${goldEarned} Gold durch ${workingCount} arbeitende Dorfbewohner!`, 3.0);
         }
       }
     }
@@ -888,8 +888,8 @@ export class VillageClock {
           const lines = healedCount > 0
             ? [
                 [`Hast du gesehen, ${b.name}? Schon ${healedCount} Haine blühen wieder!`, 'Ja! Die Luft wird jeden Tag wärmer!'],
-                ['Die Birken und Ahornbäume wachsen prächtig.', 'Endlich weicht der Asche-Fluch aus unserem Tal.'],
-                ['Gute Arbeit heute, mein Freund!', 'Gemeinsam bauen wir Emberwatch wieder auf!'],
+                ['Die Birken und Ahornbäume wachsen prächtig.', 'Endlich weicht der Glut-Fluch aus unserem Tal.'],
+                ['Gute Arbeit heute, mein Freund!', 'Gemeinsam bauen wir Hallstein wieder auf!'],
               ]
             : [
                 [`Wie läuft die Schicht, ${b.name}?`, 'Viel zu tun, aber das Feuer hält uns warm.'],
@@ -1195,7 +1195,7 @@ export class VillagerAI {
           const barks = [
             'Dieses Meisterstück verlangt vollkommene Hingabe…',
             'Jeder Arbeitsschritt muss perfekt sitzen!',
-            'Bald ist das Meisterwerk für Emberwatch vollendet!',
+            'Bald ist das Meisterwerk für Hallstein vollendet!',
           ];
           this._goToPoi(mainPoi, taskLabel, 'work', [12, 18], barks, 'Work', mainTask.poi);
           if (G.fx?.burst) {
@@ -1220,7 +1220,7 @@ export class VillagerAI {
       const clip = (this.npc.id === 'aldric' && this.profile.warmPoi === 'anvil') ? 'Work' : 'Idle';
       this._goToPoi(poi, 'Wärmt sich am Feuer auf', 'warmth', [9, 14], [
         'Ah, die Wärme des Feuers tut gut.',
-        'Draußen fällt die Asche, aber hier am Feuer ist es warm.',
+        'Draußen treibt der Glutstaub, aber hier am Feuer ist es warm.',
       ], clip, this.profile.warmPoi);
       return;
     }
@@ -1229,7 +1229,7 @@ export class VillagerAI {
       const poi = TOWN_POIS[this.profile.socialPoi] || TOWN_POIS.campfire_s;
       this._goToPoi(poi, 'Stärkt sich & plaudert am Ratsfeuer', 'social', [10, 15], [
         'Ein warmer Eintopf am Ratsfeuer gibt neue Kraft!',
-        'Schön, dass wir alle in Emberwatch zusammenhalten.',
+        'Schön, dass wir alle in Hallstein zusammenhalten.',
       ], 'Idle', this.profile.socialPoi);
       return;
     }
@@ -1394,7 +1394,7 @@ export class VillagerAI {
     this.hunger = 100;
     this.social = 100;
     this._goToPoi(spot, 'Feiert beim Ratsfeuer-Treffen', 'social', [18, 25], [
-      'Lang lebe Emberwatch!',
+      'Lang lebe Hallstein!',
       'Auf das Licht und die wiedererwachte Wildnis!',
     ], 'Idle');
   }

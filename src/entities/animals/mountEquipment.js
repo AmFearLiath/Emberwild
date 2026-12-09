@@ -30,12 +30,12 @@ export const MOUNT_EQUIPMENT_CATALOG = [
     icon: 'assets/icons/crafting/leather/Crude/crude-0-1.png',
     speedBonusPct: 15,
     staminaBonus: 25,
-    desc: 'Gepolsterter Reitsattel für weite Reisen durch die Aschelande.',
+    desc: 'Gepolsterter Reitsattel für weite Reisen durch die Welklande.',
   },
   {
     id: 'saddle_war',
     slot: 'saddle',
-    name: 'Kriegssattel der Aschewacht',
+    name: 'Kriegssattel der Glutwacht',
     tier: 3,
     rarity: 'rare',
     icon: 'assets/icons/crafting/leather/Rare/rare-0-0.png',
@@ -140,7 +140,7 @@ export const MOUNT_EQUIPMENT_CATALOG = [
     icon: 'assets/icons/armor/boots/Boots_1.png',
     speedBonusPct: 5,
     terrainSafe: false,
-    desc: 'Einfache Eisenbeschläge für steinige Wege rund um Emberwatch.',
+    desc: 'Einfache Eisenbeschläge für steinige Wege rund um Hallstein.',
   },
   {
     id: 'shoes_forged',

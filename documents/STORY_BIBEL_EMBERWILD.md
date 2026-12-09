@@ -1,6 +1,6 @@
 # Emberwild – Story-Bibel
 
-**Stand:** 09.12.2026 · **Version:** 1.0 · **Status:** Festlegung für die Umsetzung
+**Stand:** 09.12.2026 · **Version:** 1.1 · **Status:** Im Spiel umgesetzt (Namens-Durchgang)
 
 Diese Bibel ist die verbindliche Grundlage für alle Namen, Texte, Gegner, Figuren und Klassen im Spiel. Sie führt zwei
 Quellen zusammen:
@@ -59,21 +59,22 @@ erklärt, warum Vaelith ihn bemerkt. Ob er der Richtige ist, entscheiden seine T
 | Figur | Rolle | Festlegung |
 |---|---|---|
 | **Aleit** | Mutter, Kräuterkundige in Wendelhain | Verschwieg die Herkunft, weil der **Orden der Stille** Kinder mit Glut in der Aura „verwahrt“. Gibt am Sterbebett den Hinweis auf den Klangturm und ein Erbstück: einen Kristallsplitter in Holz gefasst. **[Festlegung zu LORE-008]** |
-| **König von Uldrun** | Vater | Name im Spiel: **Kaelvar**. Wird erst in Akt III genannt. Er wollte Vaelith nicht benutzen, sondern ihn kontrolliert befreien und dafür ein Kind beider Welten. Er hinterließ Aufzeichnungen und vorbereitete Anlagen. Ob er noch lebt, bleibt bis Akt III offen. **[Festlegung zu LORE-009]** |
+| **König von Uldrun** | Vater | Name im Spiel: **Ulrek**. Wird erst in Akt III genannt. Er wollte Vaelith nicht benutzen, sondern ihn kontrolliert befreien und dafür ein Kind beider Welten. Er hinterließ Aufzeichnungen und vorbereitete Anlagen. Ob er noch lebt, bleibt bis Akt III offen. **[Festlegung zu LORE-009]** |
 | **Vaelith** | Gefangenes Bewusstsein des Geflechts | Erscheint in Akt I und II als **„der Wanderer“**, ein Fremder mit hellen Augen, der an Knoten auftaucht, zu viel weiß und nie direkt hilft. Nach der Befreiung (Ende Akt II) Begleiter und Mentor mit Meinung, Zweifeln und Erinnerung. Darf widersprechen, entscheidet nie für den Helden. |
 
 ### 3.3 Freunde (Ersatz der ASHFALL-NPCs)
 
 | Modell / alte Figur | Neue Figur | Rolle und Wissensstufe (Grundlagen 9.2) |
 |---|---|---|
-| Captain Bram Holt | **Hauptmann Oswin Kael** | Torhauptmann von Burg Hallstein. Gewöhnlich → später Verbündeter. Gibt die erste Hauptquest in der Burg. |
+| Captain Bram Holt | **Hauptmann Oswin Hagen** | Torhauptmann von Burg Hallstein. Gewöhnlich → später Verbündeter. Gibt die erste Hauptquest in der Burg. |
 | Aldric Venn (Schmied) | **Hedda Brunnhart** | Schmiedin. Skeptikerin: „Runen lesen macht noch keinen Anführer.“ Zerlegen, Reparieren, Umschmieden. |
 | Mirela Sorn (Händlerin) | **Tamsin Weel** | Händlerin und Glücksspiel. Hört alle Gerüchte, kennt Händler aus Uldrun-Legenden. |
 | Sister Oda (Heilerin) | **Maren Lichtweg** | Heilerin, Freundin Aleits. Wissende: erkennt das Erbstück. Gibt Hauptquests 2–6. |
 | Old Hesk (Ältester) | **Gerlach** | Alter Gelehrter. Hielt die Schrift für Legende, bis der Held sie liest. |
-| Tobin (Kind) | **Pim** | Neugieriges Kind, Nebenquest. |
-| Wren (Gerettete) | **Ilka** | Junge Kundschafterin, verirrt sich in den Wendelauen. Wird gerettet und zieht in die Burg. |
-| Lys | **Enna** | Bürgerin der Burg, Tierhaltung und Zucht. |
+| Tobin (Bauer) | **Jorin** | Bauer, Vater von Ilka. Nebenquest „Verirrt in den Auen“. |
+| Wren (Tochter) | **Ilka** | Jorins Tochter, verirrt sich im Markhof und wird gerettet. |
+| Lys (Kind) | **Pim** | Neugieriges Kind in Hallstein. |
+| Kaelen der Glutwächter | **Kaelen** | Glutpfleger, einst Novize des Ordens der Stille. Hütet die reine Glut in der Schmiede. |
 | Dorfbewohner | Bewohner von Wendelhain und Hallstein | Gewöhnliche Wissensstufe, Tagesabläufe. |
 
 ### 3.4 Fraktionen (Akt I–III)
@@ -142,7 +143,7 @@ Akt II („Die vergessene Vergangenheit“) endet mit Vaeliths Befreiung, Akt II
 | Mother of the Drowned (Archiv) | **Nereth, die Flutwächterin** | Wasserknoten-Wächterin, die das Archiv flutet, um es vor Eindringlingen zu schützen. |
 | Slagjaw (Schächte) | **Der Schachtbrecher** | Riesige Grabmaschine Uldruns, die seit dem Bruch blind weiterarbeitet. |
 | Varkhul (Station) | **Ystra, Hüterin der Schwelle** | Letzte Wächterin der stillen Station, dazu bestimmt, den Weg verschlossen zu halten. Erkennt am Ende die Signatur des Helden. |
-| Morrow Grimtallow (Elite) | **Brakk Erdfresser** | Seltener Elite-Welkling, Ziel einer Nebenquest. |
+| Morrow Grimtallow (Elite) | **Brakk Erdfresser** | Einst Totengräber am Ahnenhain, jetzt seltener Elite-Welkling. Ziel der Nebenquest „Ein Name in der Erde“ (Hedda Brunnhart). |
 
 ## 6. Klassen: Resonanz-Pfade
 
@@ -178,3 +179,22 @@ Flüche → Störungen im Geflecht).
 - Wer genau die Versiegelung leitete und welche Namen die Königreiche vor dem Bruch trugen (für Akt II).
 - Ob der König von Uldrun noch lebt (Auflösung Akt III).
 - Die Science-Fantasy-Ausprägung in Uldrun im Detail (Architektur, Technik-Look) für die Asset-Phase.
+
+## 9. Englische Namen (Sprachdatei `en.js`)
+
+| Deutsch | Englisch |
+|---|---|
+| Burg Hallstein | Hallstein Castle |
+| Die Wendelauen | The Wendelauen |
+| Der Klangturm | The Chiming Tower |
+| Das versunkene Archiv | The Sunken Archive |
+| Die Glutschächte | The Ember Shafts |
+| Die stille Station | The Silent Station |
+| Das Geflecht / der Bruch | The Weave / the Breaking |
+| Welkling | Witherling |
+| Der Taktgeber | The Timekeeper |
+| Nereth, die Flutwächterin | Nereth, the Flood Warden |
+| Der Schachtbrecher | The Shaftbreaker |
+| Ystra, Hüterin der Schwelle | Ystra, Keeper of the Threshold |
+| Glutwächter / Fadenweber / Echorufer | Ember Warden / Threadweaver / Echo Caller |
+| Glut / Resonanz / Essenz | Ember / Resonance / Essence |

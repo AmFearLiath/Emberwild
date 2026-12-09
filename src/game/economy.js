@@ -246,7 +246,7 @@ export class Economy {
       if (loc.where !== 'bag') return this._fail('Take it off before selling it');
       item = loc.item;
     }
-    if (item.quest || item.noSell) return this._fail('Mirela will not buy that');
+    if (item.quest || item.noSell) return this._fail('Tamsin will not buy that');
     const price = sellValue(item);
     if (!opts.loose) G.inventory.remove(item.uid);
     G.inventory.addGold(price, 'sell');
@@ -325,7 +325,7 @@ export class Economy {
     let item;
     try { item = gambleItem(opt.id, this.ilvl(), rng, { cls: rng.next() < 0.75 ? G.character.cls : undefined }); } catch (err) {
       console.error('[economy] gamble failed', err);
-      return this._fail('Mirela shakes her head: not today');
+      return this._fail('Tamsin shakes her head: not today');
     }
     if (!G.inventory.hasRoomFor(item)) return this._fail('Not enough room in your inventory');
     if (!this._pay(cost)) return this._fail('Not enough gold');
@@ -346,7 +346,7 @@ export class Economy {
     if (!loc) return this._fail('Nothing to salvage');
     if (loc.where !== 'bag') return this._fail('Take it off before salvaging it');
     const item = loc.item;
-    if (item.quest) return this._fail('Aldric will not break that');
+    if (item.quest) return this._fail('Hedda will not break that');
     const mats = salvageYield(item);
     G.inventory.remove(item.uid);
     this._addMats(mats);
@@ -428,7 +428,7 @@ export class Economy {
   /** Why an item cannot be tempered ('' when it can). */
   rerollBlock(item) {
     if (!item) return 'Choose an item';
-    if (item.rarity === 'unique') return 'Uniques are fixed — Aldric will not touch them';
+    if (item.rarity === 'unique') return 'Uniques are fixed — Hedda will not touch them';
     if (item.rarity === 'common' || !(item.affixes || []).length) return 'Common items have no affixes to reroll';
     if (!rerollCost(item)) return 'This item cannot be tempered';
     return '';
@@ -542,7 +542,7 @@ export class Economy {
   useScroll(opts = {}) {
     if (!G.character) return false;
     if (this.scrolls <= 0) {
-      if (!opts.quiet) this._fail('No town portal scrolls — buy them from Mirela Sorn in Emberwatch');
+      if (!opts.quiet) this._fail('No town portal scrolls — buy them from Tamsin Weel in Hallstein');
       return false;
     }
     this.addScrolls(-1);

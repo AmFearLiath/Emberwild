@@ -14,37 +14,37 @@ export const CLASS_IDS = ['ironclad', 'hexweaver', 'gravecaller'];
  */
 export const SKILLS = {
   ironclad: [
-    { id: 'sunder', name: 'Sunder', unlock: 1, element: 'physical' },
-    { id: 'bulwarkRush', name: 'Bulwark Rush', unlock: 2, element: 'physical' },
-    { id: 'ironCyclone', name: 'Iron Cyclone', unlock: 4, element: 'physical' },
-    { id: 'skyfall', name: 'Skyfall', unlock: 6, element: 'physical' },
-    { id: 'warCry', name: 'Iron Roar', unlock: 8, element: 'physical' },
-    { id: 'earthsplitter', name: 'Earthsplitter', unlock: 11, element: 'physical' },
-    { id: 'chainHook', name: 'Chain Hook', unlock: 14, element: 'physical' },
-    { id: 'anvilDrop', name: 'Anvil Drop', unlock: 17, element: 'physical' },
-    { id: 'wrathOfIron', name: 'Wrath of Iron', unlock: 20, element: 'physical' },
+    { id: 'sunder', name: 'Crystal Cleave', unlock: 1, element: 'physical' },
+    { id: 'bulwarkRush', name: 'Shield Surge', unlock: 2, element: 'physical' },
+    { id: 'ironCyclone', name: 'Ember Whirl', unlock: 4, element: 'physical' },
+    { id: 'skyfall', name: 'Plunging Strike', unlock: 6, element: 'physical' },
+    { id: 'warCry', name: 'Resonant Roar', unlock: 8, element: 'physical' },
+    { id: 'earthsplitter', name: 'Faultline', unlock: 11, element: 'physical' },
+    { id: 'chainHook', name: 'Ember Chain', unlock: 14, element: 'physical' },
+    { id: 'anvilDrop', name: 'Seal Slam', unlock: 17, element: 'physical' },
+    { id: 'wrathOfIron', name: 'Wrath of Uldrun', unlock: 20, element: 'physical' },
   ],
   hexweaver: [
-    { id: 'cinderBolt', name: 'Cinder Bolt', unlock: 1, element: 'fire' },
-    { id: 'rimeBurst', name: 'Rime Burst', unlock: 2, element: 'frost' },
-    { id: 'arcLash', name: 'Arc Lash', unlock: 4, element: 'lightning' },
-    { id: 'veilStep', name: 'Veil Step', unlock: 6, element: 'shadow' },
-    { id: 'pyreLine', name: 'Pyre Line', unlock: 8, element: 'fire' },
+    { id: 'cinderBolt', name: 'Ember Thread', unlock: 1, element: 'fire' },
+    { id: 'rimeBurst', name: 'Frost Weave', unlock: 2, element: 'frost' },
+    { id: 'arcLash', name: 'Spark Lash', unlock: 4, element: 'lightning' },
+    { id: 'veilStep', name: 'Thread Step', unlock: 6, element: 'shadow' },
+    { id: 'pyreLine', name: 'Flame Seam', unlock: 8, element: 'fire' },
     { id: 'emberComet', name: 'Ember Comet', unlock: 11, element: 'fire' },
-    { id: 'shardstorm', name: 'Shardstorm', unlock: 14, element: 'frost' },
-    { id: 'stormcall', name: 'Stormcall', unlock: 17, element: 'lightning' },
-    { id: 'heavensBreak', name: "Heaven's Break", unlock: 20, element: 'fire' },
+    { id: 'shardstorm', name: 'Shard Storm', unlock: 14, element: 'frost' },
+    { id: 'stormcall', name: 'Storm Node', unlock: 17, element: 'lightning' },
+    { id: 'heavensBreak', name: 'Skytear', unlock: 20, element: 'fire' },
   ],
   gravecaller: [
-    { id: 'boneShards', name: 'Bone Shards', unlock: 1, element: 'physical' },
-    { id: 'bonewake', name: 'Bonewake', unlock: 1, element: 'physical' },
-    { id: 'carrionBlast', name: 'Carrion Blast', unlock: 4, element: 'shadow' },
-    { id: 'marrowLance', name: 'Marrow Lance', unlock: 6, element: 'physical' },
-    { id: 'wiltingCurse', name: 'Wilting Curse', unlock: 8, element: 'shadow' },
-    { id: 'ossuaryShell', name: 'Ossuary Shell', unlock: 11, element: 'physical' },
-    { id: 'barrowGolem', name: 'Barrow Golem', unlock: 14, element: 'physical' },
-    { id: 'dreadWail', name: 'Dread Wail', unlock: 17, element: 'shadow' },
-    { id: 'paleLegion', name: 'Pale Legion', unlock: 20, element: 'shadow' },
+    { id: 'boneShards', name: 'Echo Shards', unlock: 1, element: 'physical' },
+    { id: 'bonewake', name: 'Echo Call', unlock: 1, element: 'physical' },
+    { id: 'carrionBlast', name: 'Signature Burst', unlock: 4, element: 'shadow' },
+    { id: 'marrowLance', name: 'Echo Lance', unlock: 6, element: 'physical' },
+    { id: 'wiltingCurse', name: 'Weave Disruption', unlock: 8, element: 'shadow' },
+    { id: 'ossuaryShell', name: 'Resonance Shell', unlock: 11, element: 'physical' },
+    { id: 'barrowGolem', name: 'Echo Colossus', unlock: 14, element: 'physical' },
+    { id: 'dreadWail', name: 'Discord Wail', unlock: 17, element: 'shadow' },
+    { id: 'paleLegion', name: 'Legion of Echoes', unlock: 20, element: 'shadow' },
   ],
 };
 
@@ -71,9 +71,9 @@ for (const s of ALL_SKILLS) {
 export const CLASSES = {
   ironclad: {
     id: 'ironclad',
-    name: 'Ironclad',
-    title: 'The Unbending Wall',
-    blurb: 'An armoured juggernaut who answers every blow with a heavier one. Shield in one hand, ruin in the other.',
+    name: 'Ember Warden',
+    title: 'Heir of Uldrun',
+    blurb: 'Crystal armour, shield and energy strikes from the old halls beneath the stone. Answers every blow with a heavier one.',
     color: '#d0623a',          // class accent (UI frames, creation screen)
     lightColor: '#ffb27a',     // tint for the player light / level-up pillar
     base: {
@@ -82,7 +82,7 @@ export const CLASSES = {
       lifeRegen: 1.5, radius: 0.45,
     },
     resource: {
-      id: 'rage', name: 'Rage', color: '#c42a1e', glow: '#ff6a3a',
+      id: 'rage', name: 'Ember', color: '#c42a1e', glow: '#ff6a3a',
       max: 100, start: 0,
       regen: 0,                 // no passive regeneration
       onHitDealt: 3,            // per enemy hit by a skill/attack (cap 12 per cast)
@@ -99,9 +99,9 @@ export const CLASSES = {
   },
   hexweaver: {
     id: 'hexweaver',
-    name: 'Hexweaver',
-    title: 'Storm-Witch of the Last Fires',
-    blurb: 'A caster who braids fire, frost and lightning into one cruel weave. Fragile, and the last thing many monsters ever see.',
+    name: 'Threadweaver',
+    title: 'Heir of Aethelgard',
+    blurb: 'Pulls threads from the Weave and braids them into fire, frost and lightning. Fragile, and the last thing many a warden ever sees.',
     color: '#5aa2ff',
     lightColor: '#a9c8ff',
     base: {
@@ -110,7 +110,7 @@ export const CLASSES = {
       lifeRegen: 1.2, radius: 0.42,
     },
     resource: {
-      id: 'mana', name: 'Mana', color: '#2f6bff', glow: '#7fb0ff',
+      id: 'mana', name: 'Resonance', color: '#2f6bff', glow: '#7fb0ff',
       max: 100, start: 100,
       regen: 7,                 // per second, always
       onHitDealt: 0, onHitTaken: 0, decayDelay: 0, decayPerSec: 0,
@@ -123,9 +123,9 @@ export const CLASSES = {
   },
   gravecaller: {
     id: 'gravecaller',
-    name: 'Gravecaller',
-    title: 'Shepherd of the Unquiet Dead',
-    blurb: 'A bone-robed summoner who walks with a congregation of the risen and spends the dead like coin.',
+    name: 'Echo Caller',
+    title: 'Heir of Both Worlds',
+    blurb: 'Calls the signatures stored in the old station network back as echoes, and turns the Weave against those who walk it.',
     color: '#9fe0b8',
     lightColor: '#b8ffd8',
     base: {

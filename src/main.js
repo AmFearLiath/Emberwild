@@ -159,14 +159,14 @@ async function boot() {
   // ---------------------------------------------------------------- world + player
   G.world = new World();
   G.world.defaultSeed = params.get('seed') || '1337';
-  G.world.register('greyfields', () => import('./world/areas/greyfields.js'), { name: 'The Grey Fields', level: 1 });
+  G.world.register('greyfields', () => import('./world/areas/greyfields.js'), { name: 'The Wendelauen', level: 1 });
   // SYSTEMS: other areas register here (town, belltower, catacombs, hollow, ashthrone, rift)
-  G.world.register('town', () => import('./world/areas/town.js'), { name: 'Emberwatch', level: 1 });
+  G.world.register('town', () => import('./world/areas/town.js'), { name: 'Hallstein', level: 1 });
   G.world.register('rift', () => import('./world/areas/rift.js'), { name: 'The Rift', level: 1 });
-  G.world.register('catacombs', () => import('./world/areas/catacombs.js'), { name: 'The Drowned Catacombs', level: 1 });
-  G.world.register('belltower', () => import('./world/areas/belltower.js'), { name: 'The Bell Tower', level: 1 });
-  G.world.register('hollow', () => import('./world/areas/hollow.js'), { name: 'The Burning Hollow', level: 1 });
-  G.world.register('ashthrone', () => import('./world/areas/ashthrone.js'), { name: 'The Ash Throne', level: 1 });
+  G.world.register('catacombs', () => import('./world/areas/catacombs.js'), { name: 'The Sunken Archive', level: 1 });
+  G.world.register('belltower', () => import('./world/areas/belltower.js'), { name: 'The Chiming Tower', level: 1 });
+  G.world.register('hollow', () => import('./world/areas/hollow.js'), { name: 'The Ember Shafts', level: 1 });
+  G.world.register('ashthrone', () => import('./world/areas/ashthrone.js'), { name: 'The Silent Station', level: 1 });
   G.world.register('province', () => import('./world/areas/provinceZone.js'), { name: 'Provinz-Zone', level: 1 });
   G.player = new Player();
   G.player.init();

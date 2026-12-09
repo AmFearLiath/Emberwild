@@ -47,7 +47,7 @@ export const TOWN_STRUCTURE_DEFS = [
   // 2. RUNEN-WEGSTEIN (Schnellreise)
   {
     id: 'town_waypoint',
-    name: 'Wegstein-Obelisk (Emberwatch)',
+    name: 'Station-Obelisk (Hallstein)',
     category: 'sanctuary',
     x: 0,
     z: 13.5,
@@ -116,7 +116,7 @@ export const TOWN_STRUCTURE_DEFS = [
   // 5. SCHWARZES BRETT VON EMBERWATCH
   {
     id: 'town_notice_board',
-    name: 'Schwarzes Brett von Emberwatch',
+    name: 'Schwarzes Brett von Hallstein',
     category: 'citadel',
     x: 4.6,
     z: -15.6,
@@ -818,7 +818,7 @@ export class TownStructuresManager {
       interactHandle = G.interact?.add?.({
         id: 'stash',
         label: 'Bundes-Beutetruhe',
-        sub: 'Ember Order chest',
+        sub: 'Gemeinsame Truhe aller Helden',
         x: def.x,
         z: def.z,
         r: 1.5,
@@ -832,8 +832,8 @@ export class TownStructuresManager {
     } else if (def.isWaypoint) {
       interactHandle = G.interact?.add?.({
         id: 'w:town',
-        label: 'Emberwatch',
-        sub: 'Wegstein — Schnellreise',
+        label: 'Hallstein',
+        sub: 'Station — Schnellreise',
         x: def.x,
         z: def.z,
         r: 1.8,
@@ -848,7 +848,7 @@ export class TownStructuresManager {
       if (G.waypoints) {
         G.waypoints.defs.set('town', {
           id: 'town',
-          name: 'Emberwatch',
+          name: 'Hallstein',
           area: 'town',
           level: 1,
           x: def.x,
@@ -890,7 +890,7 @@ export class TownStructuresManager {
       interactHandle = G.interact?.add?.({
         id: 'town_notice_board',
         label: 'Schwarzes Brett',
-        sub: 'Kunde & Gesuche von Emberwatch',
+        sub: 'Kunde & Gesuche von Hallstein',
         x: def.x,
         z: def.z,
         r: 1.6,
@@ -996,7 +996,7 @@ export class TownStructuresManager {
     if (def.isWaypoint && G.waypoints) {
       G.waypoints.defs.set('town', {
         id: 'town',
-        name: 'Emberwatch',
+        name: 'Hallstein',
         area: 'town',
         level: 1,
         x: newX,

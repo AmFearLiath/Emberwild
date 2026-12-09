@@ -157,7 +157,7 @@ export class AdminDashboard {
               <span class="admin-engine-status-pill" id="admin-engine-status-pill" style="font-size:11px;padding:2px 8px;">EmberEngine v2.0</span>
             </span>
             <span>·</span>
-            <span>Welt: <b id="footer-world-name">Emberwatch</b></span>
+            <span>Welt: <b id="footer-world-name">Hallstein</b></span>
             <span>·</span>
             <span>Entitäten: <b id="footer-stat-entities">0</b></span>
             <span>·</span>
@@ -320,7 +320,7 @@ export class AdminDashboard {
     const fEntities = this.container.querySelector('#footer-stat-entities');
 
     if (fWorld) {
-      fWorld.textContent = G.world?.id || G.world?.area?.name || 'Emberwatch';
+      fWorld.textContent = G.world?.id || G.world?.area?.name || 'Hallstein';
     }
     const rInfo = G.renderer?.info;
     if (rInfo) {

@@ -31,7 +31,7 @@ function fireLaunch(s, dur = 0.45) {
 
 export default [
   // ================================================================ IRONCLAD
-  ['skill_sunder', 'Ironclad Sunder: heavy weapon arc swing', (s) => heavySwing(s, 0.45), { vars: 3, lufs: -17 }],
+  ['skill_sunder', 'Glutwächter Sunder: heavy weapon arc swing', (s) => heavySwing(s, 0.45), { vars: 3, lufs: -17 }],
   ['skill_sunder_impact', 'Sunder connects: crushing impact with ground crunch', (s) => {
     const o = s.buf(0.7);
     s.add(o, thump(s, { f0: 160, f1: 40, dur: 0.5, t60: 0.3, click: 0.6, drive: 2 }), 0, 1);

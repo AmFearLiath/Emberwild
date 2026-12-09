@@ -29,7 +29,7 @@ export class ScrollHud {
     this.n = el('b', { text: '0' });
     this.key = el('i', { text: 'T' });
     this.el = el('div', {
-      class: 'eco-scrolls interactive', title: 'Teleportrolle — Öffnet ein Stadtportal zurück nach Emberwatch [Taste T]. Bei Händlerin Mirela kaufen oder als Beute finden.',
+      class: 'eco-scrolls interactive', title: 'Teleportrolle — Öffnet ein Stadtportal zurück nach Hallstein [Taste T]. Bei Händlerin Tamsin kaufen oder als Beute finden.',
       onclick: (e) => { e.stopPropagation(); if (G.state === 'playing' && G.portal && typeof G.portal.open === 'function') G.portal.open(); },
     }, this.img, this.key, this.n);
     this._mounted = false;

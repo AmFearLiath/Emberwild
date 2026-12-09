@@ -30,7 +30,7 @@ const CSS = `
 
 const LINES = [
   'The ember still burns in you. Let me tend the rest.',
-  'Sit, child of the ash. Nothing here asks for more than you can give.',
+  'Sit, child of the meadows. Nothing here asks for more than you can give.',
   'Every wound is a door the dark tries to open. I close them.',
 ];
 
@@ -40,7 +40,7 @@ export class HealerPanel {
     this.host = host;
     this.panel = panel;
     this.root = panel.root;
-    panel.sub.innerHTML = '<b>Sister Oda</b> — last lay sister of the Ember Order';
+    panel.sub.innerHTML = '<b>Maren Lichtweg</b> — Heilerin, Freundin Aleits';
     this.quote = el('div', { class: 'eco-quote' });
     this.ledger = makeLedger(G, false);
     this.heal = this._card('Restore Life', 'Mends every wound and cleanses lingering afflictions.', '#ffd0a0', '#a04a20', 'rgba(255,170,90,.4)', '', 'Be healed', () => this.doHeal());

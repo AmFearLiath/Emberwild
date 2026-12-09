@@ -25,7 +25,7 @@ export class MountPanel {
       onclick: () => this.close(),
     });
     this.headerTitleEl = el('h2', {}, '🐎 Reittier & Satteltaschen');
-    this.headerSubEl = el('span', {}, 'Emberwatch Stallungen · Reitkunst & permanenter Speicher');
+    this.headerSubEl = el('span', {}, 'Hallstein Stallungen · Reitkunst & permanenter Speicher');
 
     const header = el('div', { class: 'mount-header' },
       el('div', { class: 'mount-header-title' },
@@ -255,7 +255,7 @@ export class MountPanel {
     actionsBox.appendChild(el('button', {
       class: 'mount-action-btn',
       onclick: () => {
-        G.ui?.toast?.(`🏠 ${a.name} kehrt in die Ställe von Emberwatch zurück.`, 3.0);
+        G.ui?.toast?.(`🏠 ${a.name} kehrt in die Ställe von Hallstein zurück.`, 3.0);
         if (isCurrentlyMounted) G.animals?.dismount();
         this.close();
       },

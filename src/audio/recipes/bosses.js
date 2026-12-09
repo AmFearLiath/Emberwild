@@ -30,31 +30,31 @@ const DEMON = (s, o) => growl(s, Object.assign({ f0: 55, vowel: ['a', 'o'], roug
 
 export default [
   // ================================================================ The Bell Warden
-  ['boss_bellWarden_roar', 'Bell Warden roar: hollow undead bellow through rusted iron', (s) => {
+  ['boss_bellWarden_roar', 'Timekeeper roar: hollow undead bellow through rusted iron', (s) => {
     const o = roar(s, { dur: 2.2, f0: 62, helmet: 140, vowel: ['o', 'a'] });
     return s.reverb(s.pad(o, 0.6), { room: 0.85, wet: 0.3 });
   }],
-  ['boss_bellWarden_toll', 'Bell Warden TOLL: huge cracked bell; the stun ring expands', (s) => {
+  ['boss_bellWarden_toll', 'Timekeeper TOLL: huge cracked bell; the stun ring expands', (s) => {
     const o = s.buf(4.6);
     s.add(o, crackedBell(s, { f: 98, dur: 4.6 }), 0, 1);
     s.add(o, boom(s, { f0: 70, f1: 40, dur: 2.0, t60: 1.2 }), 0, 0.35);
     s.add(o, whoosh(s, { dur: 1.2, f0: 300, f1: 1500, f2: 300, q: 0.7, at: 0.25 }), 0.05, 0.4);
     return s.reverb(o, { room: 0.9, wet: 0.3 });
   }, { lufs: -11, range: 4 }],
-  ['boss_bellWarden_slam', 'Bell Warden mallet slam (circle)', (s) => {
+  ['boss_bellWarden_slam', 'Timekeeper mallet slam (circle)', (s) => {
     const o = s.buf(1.6);
     s.add(o, thump(s, { f0: 140, f1: 32, dur: 1.0, t60: 0.6, click: 0.7, drive: 2.5 }), 0, 1);
     s.add(o, wood(s, { f: 160, dur: 0.4, t60: 0.15 }), 0, 0.5);
     s.add(o, crumble(s, { dur: 1.5, count: 20, rumbleAmt: 0.7 }), 0.02, 0.7);
     return o;
   }],
-  ['boss_bellWarden_sweep', 'Bell Warden chain sweep: heavy chain whoosh (wide cone)', (s) => {
+  ['boss_bellWarden_sweep', 'Timekeeper chain sweep: heavy chain whoosh (wide cone)', (s) => {
     const o = s.buf(1.2);
     s.add(o, whoosh(s, { dur: 1.0, f0: 150, f1: 1200, q: 1, at: 0.55, color: 'pink' }), 0, 1);
     s.add(o, chain(s, { dur: 1.1, count: 34 }), 0, 0.7);
     return o;
   }],
-  ['boss_bellWarden_summon', 'Bell Warden summons ghouls: rumble and distant shrieks', (s) => {
+  ['boss_bellWarden_summon', 'Timekeeper summons witherlings: rumble and distant shrieks', (s) => {
     const o = s.buf(2.0);
     s.add(o, rumble(s, { dur: 1.9, f: 90, t60: 1.6, att: 0.3 }), 0, 0.8);
     s.add(o, bell(s, { f: 196, dur: 1.8, t60: 1.4, strike: 0.2 }), 0, 0.3);
@@ -84,7 +84,7 @@ export default [
     s.add(o, thump(s, { f0: 140, f1: 50, dur: 0.4, t60: 0.25, click: 0.5 }), 0.4, 0.8);
     return o;
   }, { cap: 4, interval: 0.08, lufs: -15 }],
-  ['boss_bellWarden_step', 'Bell Warden footstep with chain clink', (s) => {
+  ['boss_bellWarden_step', 'Timekeeper footstep with chain clink', (s) => {
     const o = thud(s, { dur: 0.5, f: 42, cloth: 0 });
     return s.add(o, chain(s, { dur: 0.4, count: 6 }), 0.02, 0.4);
   }, { vars: 2, lufs: -20, interval: 0.2 }],
@@ -93,8 +93,8 @@ export default [
     const sc = s.noise(2.3, 'pink'); s.bp(sc, 700, 0.8); s.mul(sc, s.randomWalk(2.3, 6, 0.4, 1, 0.08));
     return s.add(o, sc, 0, 0.5);
   }, { lufs: -24 }],
-  ['boss_bellWarden_hurt', 'Bell Warden hurt groan', (s) => growl(s, { dur: 0.6, f0: 70, f1: 60, vowel: 'o', rough: 0.6, sub: 0.5, shift: 0.75, helmet: 140, drive: 2.5 }), { vars: 2, interval: 0.4 }],
-  ['boss_bellWarden_death', 'Bell Warden dies: dying bellow, final broken toll, tower rubble', (s) => {
+  ['boss_bellWarden_hurt', 'Timekeeper hurt groan', (s) => growl(s, { dur: 0.6, f0: 70, f1: 60, vowel: 'o', rough: 0.6, sub: 0.5, shift: 0.75, helmet: 140, drive: 2.5 }), { vars: 2, interval: 0.4 }],
+  ['boss_bellWarden_death', 'Timekeeper dies: dying bellow, final broken toll, tower rubble', (s) => {
     const o = s.buf(5.0);
     s.add(o, roar(s, { dur: 2.4, f0: 66, helmet: 140 }), 0, 0.8);
     s.add(o, crackedBell(s, { f: 88, dur: 3.6, t60: 2.4, strike: 1 }), 1.3, 0.8);
@@ -104,7 +104,7 @@ export default [
   }, { lufs: -11, range: 5 }],
 
   // ================================================================ Mother of the Drowned
-  ['boss_mother_rise', 'Mother of the Drowned rises from the cistern: surge and gurgling roar', (s) => {
+  ['boss_mother_rise', 'Nereth, the Flood Warden rises from the cistern: surge and gurgling roar', (s) => {
     const o = s.buf(3.6);
     const surge = s.noise(3.2, 'pink'); s.lp(surge, [[0, 300], [1.5, 2500, 'e'], [3.2, 400, 'e']]); s.mul(surge, s.env(3.2, [[0, 0], [1.2, 1], [3.2, 0]]));
     s.add(o, surge, 0, 0.9);
@@ -113,7 +113,7 @@ export default [
     s.add(o, gurgle(s, { dur: 2.0, f: 60 }), 1.3, 0.5);
     return s.reverb(o, { room: 0.9, wet: 0.35 });
   }, { lufs: -12, range: 5 }],
-  ['boss_mother_roar', 'Mother of the Drowned wet bellow', (s) => {
+  ['boss_mother_roar', 'Nereth, the Flood Warden wet bellow', (s) => {
     const o = roar(s, { dur: 2.0, f0: 60, vowel: ['o', 'a'] });
     return s.add(o, gurgle(s, { dur: 2.0, f: 65 }), 0, 0.6);
   }],
@@ -159,7 +159,7 @@ export default [
     const o = screech(s, { dur: 0.6, f0: 300, fpeak: 420, f1: 250, vowel: 'a', shift: 1.0, drive: 2 });
     return s.add(o, gurgle(s, { dur: 0.6, f: 80 }), 0, 0.5);
   }, { vars: 2, interval: 0.4 }],
-  ['boss_mother_death', 'Mother of the Drowned dies: gurgling wail and collapsing splash', (s) => {
+  ['boss_mother_death', 'Nereth, the Flood Warden dies: gurgling wail and collapsing splash', (s) => {
     const o = s.buf(5.0);
     s.add(o, roar(s, { dur: 2.8, f0: 64, vowel: ['a', 'u'] }), 0, 0.8);
     s.add(o, screech(s, { dur: 1.8, f0: 350, fpeak: 450, f1: 150, vowel: 'a', shift: 1.0, drive: 2 }), 0.2, 0.4);
@@ -170,14 +170,14 @@ export default [
   }, { lufs: -11, range: 5 }],
 
   // ================================================================ Varkhul, the Ash King
-  ['boss_varkhul_roar', 'Varkhul roar: deep demonic bellow wreathed in fire', (s) => {
+  ['boss_varkhul_roar', 'Ystra roar: deep demonic bellow wreathed in fire', (s) => {
     const o = s.buf(2.8);
     s.add(o, roar(s, { dur: 2.5, f0: 52, vowel: ['a', 'o'], shift: 0.7 }), 0, 1);
     s.add(o, DEMON(s, { dur: 2.4, f0: 38, fpeak: 46, f1: 34, att: 0.15 }), 0, 0.5);
     s.add(o, fire(s, { dur: 2.4, att: 0.2, t60: 1.8, crack: 0.5 }), 0.1, 0.5);
     return s.reverb(o, { room: 0.88, wet: 0.3 });
   }, { lufs: -11, range: 5 }],
-  ['boss_varkhul_cleave', 'Varkhul great cleaver sweep (cone)', (s) => {
+  ['boss_varkhul_cleave', 'Ystra great cleaver sweep (cone)', (s) => {
     const o = s.buf(1.5);
     s.add(o, whoosh(s, { dur: 0.8, f0: 150, f1: 1400, q: 1.2, at: 0.6 }), 0, 1);
     s.add(o, whoosh(s, { dur: 0.8, f0: 80, f1: 300, q: 0.8, at: 0.6, color: 'brown' }), 0, 0.8);
@@ -185,27 +185,27 @@ export default [
     s.add(o, thump(s, { f0: 140, f1: 34, dur: 0.8, t60: 0.5, click: 0.5, drive: 2.2 }), 0.5, 0.9);
     return o;
   }],
-  ['boss_varkhul_breath_start', 'Varkhul inhales and ignites his fire breath', (s) => {
+  ['boss_varkhul_breath_start', 'Ystra inhales and ignites his fire breath', (s) => {
     const o = s.buf(1.2);
     const inh = s.noise(0.8, 'pink'); s.bp(inh, [[0, 400], [0.8, 1600, 'e']], 1.2); s.mul(inh, s.swell(0.8, 0.95, 2, 0.05));
     s.add(o, inh, 0, 0.7);
     s.add(o, fire(s, { dur: 0.6, att: 0.02, t60: 0.5, crack: 0.5, roar: 0.8 }), 0.75, 1);
     return o;
   }],
-  ['boss_varkhul_breath_loop', 'Varkhul fire breath sustained roar (loop)', (s) => {
+  ['boss_varkhul_breath_loop', 'Ystra fire breath sustained roar (loop)', (s) => {
     const dur = 2.8, o = fire(s, { dur, att: 0.01, t60: 99, crack: 0.6, roar: 1.0, f0: 900, f1: 1100 });
     s.mul(o, s.randomWalk(dur, 5, 0.75, 1, 0.1));
     s.add(o, DEMON(s, { dur, f0: 50, f1: 48, att: 0.01, vowel: 'a' }), 0, 0.25);
     return o;
   }, { lufs: -18 }],
-  ['boss_varkhul_meteor_call', 'Varkhul calls meteors: dark chant and sky rumble', (s) => {
+  ['boss_varkhul_meteor_call', 'Ystra calls meteors: dark chant and sky rumble', (s) => {
     const o = s.buf(2.0);
     s.add(o, DEMON(s, { dur: 1.4, f0: 60, fpeak: 75, f1: 55, vowel: ['o', 'a'] }), 0, 0.6);
     s.add(o, rumble(s, { dur: 2.0, f: 120, t60: 1.8, att: 0.5 }), 0, 0.8);
     s.add(o, riser(s, { dur: 1.6, f0: 150, f1: 900 }), 0.2, 0.3);
     return o;
   }],
-  ['boss_varkhul_meteor_impact', 'Varkhul meteor impact', (s) => explosion(s, { dur: 1.6, size: 1.1, debris: 0.5, fire: 0.6 }), { cap: 4, interval: 0.06, lufs: -12 }],
+  ['boss_varkhul_meteor_impact', 'Ystra meteor impact', (s) => explosion(s, { dur: 1.6, size: 1.1, debris: 0.5, fire: 0.6 }), { cap: 4, interval: 0.06, lufs: -12 }],
   ['boss_varkhul_floor_break', 'Transition 1: floor breaks and falls into lava', (s) => {
     const o = s.buf(4.6);
     for (let i = 0; i < 6; i++) s.add(o, crack(s, { dur: 0.15, hp: 300, bp: s.r(500, 1200), q: 0.7, t60: 0.06 }), i * 0.18, 0.7);
@@ -223,26 +223,26 @@ export default [
     s.add(o, riser(s, { dur: 3.0, f0: 60, f1: 300, tone: 0.5 }), 0.5, 0.3);
     return o;
   }, { lufs: -12, range: 6 }],
-  ['boss_varkhul_flame_wave', 'Varkhul flame wave: expanding ring of fire', (s) => {
+  ['boss_varkhul_flame_wave', 'Ystra flame wave: expanding ring of fire', (s) => {
     const o = s.buf(1.6);
     s.add(o, fire(s, { dur: 1.5, att: 0.05, t60: 1.0, crack: 0.6, roar: 0.9, f1: 2600 }), 0, 1);
     s.add(o, whoosh(s, { dur: 1.2, f0: 200, f1: 1200, f2: 300, q: 0.8, at: 0.2 }), 0, 0.6);
     return o;
   }, { cap: 3, interval: 0.1 }],
-  ['boss_varkhul_leap', 'Varkhul leaps toward the hero', (s) => {
+  ['boss_varkhul_leap', 'Ystra leaps toward the hero', (s) => {
     const o = s.buf(1.1);
     s.add(o, DEMON(s, { dur: 0.6, f0: 65, fpeak: 80, f1: 60 }), 0, 0.6);
     s.add(o, whoosh(s, { dur: 1.0, f0: 120, f1: 1000, q: 1, at: 0.6, color: 'pink' }), 0, 1);
     return o;
   }],
-  ['boss_varkhul_land', 'Varkhul lands: crushing impact', (s) => {
+  ['boss_varkhul_land', 'Ystra lands: crushing impact', (s) => {
     const o = s.buf(1.8);
     s.add(o, thump(s, { f0: 130, f1: 30, dur: 1.2, t60: 0.8, click: 0.8, drive: 2.5 }), 0, 1);
     s.add(o, crumble(s, { dur: 1.7, count: 22, rumbleAmt: 0.8 }), 0, 0.8);
     s.add(o, fire(s, { dur: 1.0, att: 0.02, t60: 0.6, crack: 0.4 }), 0, 0.4);
     return o;
   }, { lufs: -11 }],
-  ['boss_varkhul_summon', 'Varkhul summons cinder imps: fiery portal swirl and screeches', (s) => {
+  ['boss_varkhul_summon', 'Ystra summons cinder imps: fiery portal swirl and screeches', (s) => {
     const o = s.buf(2.0);
     s.add(o, swirl(s, { dur: 1.6, f0: 150, f1: 500, noiseAmt: 0.6, att: 0.4, t60: 0.6 }), 0, 0.6);
     s.add(o, fire(s, { dur: 1.6, att: 0.4, t60: 0.8, crack: 0.5 }), 0, 0.6);
@@ -263,25 +263,25 @@ export default [
     s.add(o, fire(s, { dur: 1.2, att: 0.03, t60: 0.8, crack: 0.6, roar: 0.9, f1: 3000 }), 0, 0.9);
     return o;
   }, { cap: 4, interval: 0.06, lufs: -15 }],
-  ['boss_varkhul_storm_loop', 'Phase 3 ash storm: howling dark wind (loop)', (s) => {
+  ['boss_varkhul_storm_loop', 'Phase 3 ember storm: howling dark wind (loop)', (s) => {
     const dur = 3.3, o = s.noise(dur, 'pink');
     s.bp(o, s.randomWalk(dur, 1.5, 300, 1400, 0.4), 0.9);
     s.mul(o, s.randomWalk(dur, 2, 0.5, 1, 0.3));
     const lo = rumble(s, { dur, f: 90, t60: 99, att: 0.01 });
     return s.add(o, lo, 0, 0.6);
   }, { lufs: -22 }],
-  ['boss_varkhul_step', 'Varkhul footstep: quake and lava hiss', (s) => {
+  ['boss_varkhul_step', 'Ystra footstep: quake and lava hiss', (s) => {
     const o = thud(s, { dur: 0.6, f: 38, cloth: 0 });
     return s.add(o, hiss(s, { dur: 0.5, f: 3000, att: 0.02, t60: 0.3 }), 0.02, 0.25);
   }, { vars: 2, lufs: -19, interval: 0.2 }],
-  ['boss_varkhul_hurt', 'Varkhul hurt snarl', (s) => DEMON(s, { dur: 0.7, f0: 70, fpeak: 85, f1: 60 }), { vars: 2, interval: 0.4 }],
-  ['boss_varkhul_enrage', 'Varkhul enrages (phase 3): roar and flare', (s) => {
+  ['boss_varkhul_hurt', 'Ystra hurt snarl', (s) => DEMON(s, { dur: 0.7, f0: 70, fpeak: 85, f1: 60 }), { vars: 2, interval: 0.4 }],
+  ['boss_varkhul_enrage', 'Ystra enrages (phase 3): roar and flare', (s) => {
     const o = s.buf(2.4);
     s.add(o, roar(s, { dur: 2.0, f0: 56, vowel: ['a', 'a'] }), 0, 1);
     s.add(o, explosion(s, { dur: 1.6, size: 0.8, debris: 0.2, fire: 0.9 }), 0.3, 0.5);
     return o;
   }, { lufs: -11, range: 5 }],
-  ['boss_varkhul_death', 'Varkhul dies: final roar, fiery explosion, the throne collapses', (s) => {
+  ['boss_varkhul_death', 'Ystra dies: final roar, fiery explosion, the throne collapses', (s) => {
     const o = s.buf(6.0);
     s.add(o, roar(s, { dur: 3.0, f0: 54, vowel: ['a', 'u'] }), 0, 0.9);
     s.add(o, DEMON(s, { dur: 3.0, f0: 42, fpeak: 50, f1: 28, att: 0.1 }), 0, 0.5);

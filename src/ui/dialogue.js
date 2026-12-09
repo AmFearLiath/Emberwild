@@ -277,7 +277,7 @@ export class DialoguePanel {
     else if (sid === 'blacksmith') { if (has('blacksmith')) return open('blacksmith'); }
     else if (sid === 'heal') {
       if (has('healer')) return open('healer');
-      if (G.economy && typeof G.economy.heal === 'function') { G.economy.heal(); this.lineEl.textContent = this.full = 'There. The ash has less of you now.'; this.shown = this.full.length; return; }
+      if (G.economy && typeof G.economy.heal === 'function') { G.economy.heal(); this.lineEl.textContent = this.full = 'There. The withering has less of you now.'; this.shown = this.full.length; return; }
       // no healer screen yet: Sister Oda still mends wounds (free), so the service always works
       const p = G.player;
       if (p) {
@@ -286,12 +286,12 @@ export class DialoguePanel {
         G.audio?.play?.('player_heal', { x: p.pos.x, z: p.pos.z });
         G.events.emit('player:healed', { amount: p.maxHp, source: 'healer' });
       }
-      this.lineEl.textContent = this.full = 'There. The ash has less of you now. Go carefully.';
+      this.lineEl.textContent = this.full = 'There. The withering has less of you now. Go carefully.';
       this.shown = this.full.length;
       return;
     }
     // the economy screens are not registered in this build: say so instead of failing silently
-    const msg = { trade: 'Mirela has not laid out her wares yet.', gamble: 'Mirela shuffles the sealed parcels, but keeps them for now.', blacksmith: 'Aldric is still banking the forge.' }[sid];
+    const msg = { trade: 'Tamsin has not laid out her wares yet.', gamble: 'Tamsin shuffles the sealed parcels, but keeps them for now.', blacksmith: 'Hedda is still banking the forge.' }[sid];
     ui.toast?.(msg || 'Not now.', 3);
   }
 

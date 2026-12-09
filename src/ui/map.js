@@ -200,7 +200,7 @@ export class MapSystem {
       return el('span', {}, c, label);
     };
     const tYou = G.t?.('map.you') || 'You';
-    const tWp = G.t?.('map.waypoint') || 'Waypoint';
+    const tWp = G.t?.('map.waypoint') || 'Station';
     const tPass = G.t?.('map.passage') || 'Passage';
     const tQuest = G.t?.('map.quest') || 'Quest';
     const tElite = G.t?.('map.elite') || 'Elite';
@@ -320,7 +320,7 @@ export class MapSystem {
       const x = proj.x(w.x, w.z), y = proj.y(w.x, w.z);
       if (!m.isRevealed(w.x, w.z)) continue;
       drawMarker(ctx, 'waypoint', x, y, 1.4 * S);
-      lab(w.name || 'Waypoint', x, y + 11 * S, '#a8d0ff');
+      lab(w.name || 'Station', x, y + 11 * S, '#a8d0ff');
     }
     for (const mk of this.markers) {
       const x = proj.x(mk.x, mk.z), y = proj.y(mk.x, mk.z);

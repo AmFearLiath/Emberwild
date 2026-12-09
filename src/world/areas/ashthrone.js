@@ -24,8 +24,8 @@ const LAND_Z = 27;           // landing (arrival ledge)
 
 export default {
   id: 'ashthrone',
-  name: 'The Ash Throne',
-  subtitle: 'Seat of Varkhul, the Ash King',
+  name: 'The Silent Station',
+  subtitle: 'Seat of Ystra, Keeper of the Threshold',
   music: 'ashthrone',
   ambience: 'ashthrone',
   footstep: 'stone',

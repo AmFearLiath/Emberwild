@@ -13,7 +13,7 @@ import { npcCatalogue } from '../core/catalog/npcCatalogue.js';
 export const VAELITH_WORLD_ZONES = [
   {
     id: 'emberwatch',
-    name: 'Emberwatch & Die Büßer-Kapelle',
+    name: 'Hallstein & Die Büßer-Kapelle',
     subtitle: 'Das befestigte Herz der Oberwelt & Zuflucht der Heimatsuchenden',
     realm: 'oberwelt',
     realmLabel: '☀️ Oberwelt (Sonnenglanz)',
@@ -24,31 +24,31 @@ export const VAELITH_WORLD_ZONES = [
     questAreaKey: 'town',
     summary: 'Eine wehrhafte mittelalterliche Siedlung rund um eine uralte Kapelle und das Elternhaus des Helden. Hier kreuzen sich die Wege von Handwerkern, Chronisten und Fernhändlern.',
     fullLore: `
-      <p><strong>Emberwatch</strong> bildet die letzte große Bastion vor den nebelverhangenen Weiten der Grauen Felder. Hinter den massiven Bruchsteinmauern und Fachwerkgiebeln schlägt das Herz der traditionellen Oberwelt-Kultur: Die Esse von Meisterschmied Aldric Venn glüht Tag und Nacht, während Schwester Oda im Sanktuarium der Büßer-Kapelle geweihtes Quellwasser und Heilkräuter hütet.</p>
+      <p><strong>Hallstein</strong> bildet die letzte große Bastion vor den nebelverhangenen Weiten der Wendelauen. Hinter den massiven Bruchsteinmauern und Fachwerkgiebeln schlägt das Herz der traditionellen Oberwelt-Kultur: Die Esse von Meisterschmied Hedda Brunnhart glüht Tag und Nacht, während Maren Lichtweg im Sanktuarium der Büßer-Kapelle geweihtes Quellwasser und Heilkräuter hütet.</p>
       <p>Am Rande der Siedlung steht das alte Haus deiner Mutter. Unter seinen Dielen begann deine Reise – mit einem Amulett aus Bernstein und Tiefenbasalt, das beweist, dass die Legenden über ein Reich unter der Erde wahr sind.</p>
     `,
     landmarks: [
       { name: 'Das Haus der Mutter', desc: 'Verbirgt das erste Siegel des Vaters und den Schlüssel zur Resonanz.' },
-      { name: 'Schmiede des Glut-Ordens', desc: 'Aldric Venns Werkstatt, in der erstmals Oberwelt-Stahl mit Vaelith-Splittern verbunden wird.' },
-      { name: 'Der Wegstein-Obelisk', desc: 'Ein ruhender Knotenpunkt des antiken Reisenetzwerks im Zentrum des Marktplatzes.' },
-      { name: 'Glockenturm der Chronistin', desc: 'Wachturm von Elena, deren Glockenschlag den Asche-Nebel zurückdrängt.' },
+      { name: 'Schmiede von Hallstein', desc: 'Hedda Brunnharts Werkstatt, in der erstmals Oberwelt-Stahl mit Vaelith-Splittern verbunden wird.' },
+      { name: 'Der Station-Obelisk', desc: 'Ein ruhender Knotenpunkt des antiken Reisenetzwerks im Zentrum des Marktplatzes.' },
+      { name: 'Klangturm der Chronistin', desc: 'Wachturm von Elena, deren Glockenschlag den Glut-Nebel zurückdrängt.' },
     ],
     resourceFilter: (it) => it.civilization === 'oberwelt' && (it.category === 'resources' || it.category === 'food' || it.category === 'tools'),
   },
   {
     id: 'greyfields',
-    name: 'Die Grauen Felder & Der Weinende Schrein',
+    name: 'Die Wendelauen & Der Weinende Schrein',
     subtitle: 'Nebelverhangene Grenzlande voller vergessener Obelisken',
     realm: 'oberwelt',
     realmLabel: '☀️ Oberwelt · Grenzregion',
     dangerLevel: 'Stufe 5–20 (Umkämpftes Grenzland)',
     weatherMode: 'ash_storm',
-    climate: 'Dichter Asche-Nebel, kühle Dämmerung & erstes Vaelith-Leuchten',
+    climate: 'Dichter Glut-Nebel, kühle Dämmerung & erstes Vaelith-Leuchten',
     heroImage: 'assets/portal/hero_veil.jpg',
     questAreaKey: 'greyfields',
-    summary: 'Einst fruchtbares Ackerland der ersten Siedler, heute von feinem Asche-Nebel überzogen und von den verwitterten Ruinen der Erbauer durchzogen.',
+    summary: 'Einst fruchtbares Ackerland der ersten Siedler, heute von feinem Glut-Nebel überzogen und von den verwitterten Ruinen der Erbauer durchzogen.',
     fullLore: `
-      <p>Sobald man das Haupttor von Hauptmann Bram Holt passiert, öffnen sich <strong>Die Grauen Felder</strong>. Wo vor Jahrhunderten goldene Ähren wogten, ragen heute geborstene Resonanzpfeiler aus dem nebligen Boden. Die Bewohner der Oberwelt meiden diese Steine aus abergläubischer Furcht – doch für jeden, der das Blut beider Welten in sich trägt, summen sie wie ein erwachendes Instrument.</p>
+      <p>Sobald man das Haupttor von Hauptmann Oswin Hagen passiert, öffnen sich <strong>Die Wendelauen</strong>. Wo vor Jahrhunderten goldene Ähren wogten, ragen heute geborstene Resonanzpfeiler aus dem nebligen Boden. Die Bewohner der Oberwelt meiden diese Steine aus abergläubischer Furcht – doch für jeden, der das Blut beider Welten in sich trägt, summen sie wie ein erwachendes Instrument.</p>
       <p>Im Zentrum der Ebene erhebt sich der <strong>Weinende Schrein</strong>, die erste Prüfungsstätte, die dein Vater vor Jahrzehnten kalibrierte, um seinen Nachkommen den Weg in die Tiefe zu weisen.</p>
     `,
     landmarks: [
@@ -60,7 +60,7 @@ export const VAELITH_WORLD_ZONES = [
   },
   {
     id: 'catacombs',
-    name: 'Die Ertrunkenen Katakomben & Der Aufzugsschacht',
+    name: 'Das versunkene Archiv & Der Aufzugsschacht',
     subtitle: 'Das versiegelte Bindeglied zwischen Oberfläche und Unterwelt',
     realm: 'vaelith',
     realmLabel: '✨ Übergangsreich & Vaelith-Schacht',
@@ -71,7 +71,7 @@ export const VAELITH_WORLD_ZONES = [
     questAreaKey: 'catacombs',
     summary: 'Ein labyrinthisches System aus Vorkammern, Schleusen und antiken Inschriften, das zum monumentalen Vaelith-Aufzug hinabführt.',
     fullLore: `
-      <p>Unter den Fundamenten der ältesten Tempelanlagen erstrecken sich <strong>Die Ertrunkenen Katakomben</strong>. Sie sind kein gewöhnliches Grabmal, sondern die obere Verankerung eines gigantischen vertikalen Transportschachts, den die Erbauer vor der Großen Katastrophe errichteten.</p>
+      <p>Unter den Fundamenten der ältesten Tempelanlagen erstrecken sich <strong>Das versunkene Archiv</strong>. Sie sind kein gewöhnliches Grabmal, sondern die obere Verankerung eines gigantischen vertikalen Transportschachts, den die Erbauer vor der Großen Katastrophe errichteten.</p>
       <p>Hier finden sich die ersten unversehrten Wandtafeln in der Schrift der Tiefe sowie das zweite Tagebuch-Fragment deines Vaters, das dokumentiert, wie er die mechanischen Sperren überbrückte, um an das Sonnenlicht zu gelangen.</p>
     `,
     landmarks: [
@@ -106,7 +106,7 @@ export const VAELITH_WORLD_ZONES = [
   },
   {
     id: 'ashthrone',
-    name: 'Der Aschethron & Das Herz des Geflechts',
+    name: 'Der stille Station & Das Herz des Geflechts',
     subtitle: 'Das Epizentrum der Großen Katastrophe & Schauplatz des Neuen Zeitalters',
     realm: 'vaelith',
     realmLabel: '👑 Vaelith-Kern & Finale Konvergenz',
@@ -117,8 +117,8 @@ export const VAELITH_WORLD_ZONES = [
     questAreaKey: 'throne',
     summary: 'Der innerste Knotenpunkt des weltumspannenden Vaelith-Netzwerks, an dem alle Ley-Linien von Ober- und Unterwelt zusammenlaufen.',
     fullLore: `
-      <p>Am tiefsten Punkt zwischen beiden Welten liegt <strong>Das Herz des Geflechts</strong> – von den Chronisten der Oberfläche ehrfürchtig als <em>Der Aschethron</em> bezeichnet. Hier ereignete sich einst die Überladung, die den Schleier zerriss.</p>
-      <p>Im sechsten Akt führt dein Weg gemeinsam mit den Abgesandten aus Emberwatch und Kaelor an diesen Ort, um die <strong>Krone der Wiedervereinigung</strong> zu vollenden und das Vaelith-Netzwerk für ein neues Zeitalter zu stabilisieren.</p>
+      <p>Am tiefsten Punkt zwischen beiden Welten liegt <strong>Das Herz des Geflechts</strong> – von den Chronisten der Oberfläche ehrfürchtig als <em>Der stille Station</em> bezeichnet. Hier ereignete sich einst die Überladung, die den Schleier zerriss.</p>
+      <p>Im sechsten Akt führt dein Weg gemeinsam mit den Abgesandten aus Hallstein und Kaelor an diesen Ort, um die <strong>Krone der Wiedervereinigung</strong> zu vollenden und das Vaelith-Netzwerk für ein neues Zeitalter zu stabilisieren.</p>
     `,
     landmarks: [
       { name: 'Der Primäre Konvergenz-Kern', desc: 'Zentraler Resonator aller sieben Vaelith-Stufen.' },
@@ -314,7 +314,7 @@ export function renderWorldZoneSubpage(zoneId, activeTab = 'all', searchQuery = 
                   <span class="v-znr-avatar">${n.gender === 'female' ? '🧝‍♀️' : '🧙‍♂️'}</span>
                   <div>
                     <strong class="v-znr-name">${n.name}</strong>
-                    <span>${n.jobTitle || n.title} · ${n.workSpot?.label || 'Emberwatch'}</span>
+                    <span>${n.jobTitle || n.title} · ${n.workSpot?.label || 'Hallstein'}</span>
                   </div>
                 </div>
               `).join('')}

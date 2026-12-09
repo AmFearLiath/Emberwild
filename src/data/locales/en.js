@@ -10,7 +10,7 @@ export default {
     "play": "Play",
     "delete": "Delete",
     "delete_confirm": "Sure?",
-    "shared_stash_note": "All heroes share the stash in Emberwatch.",
+    "shared_stash_note": "All heroes share the stash in Hallstein.",
     "choose_hero_title": "Choose Your Hero"
   },
   "create": {
@@ -23,19 +23,19 @@ export default {
     "hint_drag": "Drag to turn the hero",
     "classes": {
       "ironclad": {
-        "name": "Warrior (Ironclad)",
-        "res": "Rage",
-        "desc": "Armored juggernaut with shield and heavy steel. Fury grows with every blow."
+        "name": "Ember Warden",
+        "res": "Ember",
+        "desc": "Heir of Uldrun: crystal armour, shield and energy strikes. The ember grows with every blow."
       },
       "hexweaver": {
-        "name": "Mage (Hexweaver)",
-        "res": "Mana",
-        "desc": "Stormcaster of fire, frost, and lightning. Fragile, but devastating."
+        "name": "Threadweaver",
+        "res": "Resonance",
+        "desc": "Heir of Aethelgard: weaves threads of the Weave into fire, frost and lightning. Fragile, but devastating."
       },
       "gravecaller": {
-        "name": "Necromancer (Gravecaller)",
+        "name": "Echo Caller",
         "res": "Essence",
-        "desc": "Bone-bound summoner who raises the fallen and curses the living."
+        "desc": "Heir of both worlds: calls stored signatures forth as echoes and disrupts the Weave of their foes."
       }
     }
   },
@@ -60,8 +60,8 @@ export default {
     "state_active": "In progress",
     "state_done": "Completed",
     "empty": "No quest selected.",
-    "speak_to": "Speak to {name} in Emberwatch",
-    "speak_or_go": "Speak to {name} in Emberwatch — or simply go and do it",
+    "speak_to": "Speak to {name} in Hallstein",
+    "speak_or_go": "Speak to {name} in Hallstein — or simply go and do it",
     "begin_quest": "Begin the quest"
   },
   "common": {
@@ -174,8 +174,8 @@ export default {
   },
   "hud": {
     "health": "Life",
-    "mana": "Mana",
-    "rage": "Rage",
+    "mana": "Resonance",
+    "rage": "Ember",
     "essence": "Essence",
     "potions": "Health Potion",
     "carried": "carried",
@@ -214,12 +214,12 @@ export default {
     "tier_level": "Tier: Level {lvl} of 3",
     "tier_unbuilt": "Not yet built (Tier 0 of 3)",
     "tier_desc": "Current tier: {name}. Increases workshop output and provides room for up to {max} journeymen.",
-    "tier_desc_unbuilt": "This building has not yet been constructed in Emberwatch.",
+    "tier_desc_unbuilt": "This building has not yet been constructed in Hallstein.",
     "tier_max_sub": "Maximum upgrade level reached",
     "tier_next_sub": "Next tier unlocks an additional artisan slot",
     "master_badge": "MASTER",
     "master_title_default": "Workshop Overseer",
-    "master_greeting_default": "“At your service, Lord of Emberwatch.”",
+    "master_greeting_default": "“At your service, Lord of Hallstein.”",
     "master_trait_label": "Master Trait:",
     "master_trait_tooltip_title": "Master Trait: {name}",
     "master_trait_tooltip_bonus": "Bonus Effect: {bonus}",
@@ -266,7 +266,7 @@ export default {
     "badge_auxiliary_tooltip_title": "General Laborer",
     "badge_auxiliary_tooltip_desc": "General citizen assisting in baseline duties (+20% base output) without trade specialization.",
     "no_specialists_hint": "No idle specialists found for this trade. Switch to “All Citizens” to assign laborers.",
-    "no_workers_available": "No more citizens available in Emberwatch.",
+    "no_workers_available": "No more citizens available in Hallstein.",
     "worker_is_master": "Master",
     "worker_is_master_desc": "Current master of this workshop. Their trait and morale influence all production.",
     "worker_leads_workshop": "{name} leads the workshop",
@@ -290,7 +290,7 @@ export default {
     "locked_btn": "Locked",
     "locked_text": "Locked: Requires Quest “{quest}”",
     "locked_tooltip_title": "Artisan Locked",
-    "locked_tooltip_desc": "Complete the quest “{quest}” to recruit {name} to Emberwatch.",
+    "locked_tooltip_desc": "Complete the quest “{quest}” to recruit {name} to Hallstein.",
     "stables_quick_title": "Horsemanship, Saddlebags & Breeding",
     "stables_quick_sub": "Mount steeds, configure equipment, manage saddlebags and breed animals.",
     "stables_mount_btn": "Mount & Saddle [H]",
@@ -298,7 +298,7 @@ export default {
     "upgrade_req": "Next tier requires: ",
     "build_now": "Construct Building Now",
     "upgrade_to_level": "Upgrade to Level {lvl}",
-    "upgrade_tooltip_afford": "All required materials are available in Emberwatch. Click to upgrade.",
+    "upgrade_tooltip_afford": "All required materials are available in Hallstein. Click to upgrade.",
     "upgrade_tooltip_missing": "Resources required for this upgrade are still missing in the settlement.",
     "security_title": "Workshop Security",
     "security_score": "Defense: {score}",
@@ -352,7 +352,7 @@ export default {
     "enemies_remaining": "Enemies defeated: {cur} / {total} ({alive} remaining)",
     "time_remaining": "Time remaining: {s}s",
     "victory_title": "ATTACK REPELLED!",
-    "victory_desc": "The defenders triumph! The sanctuary of Emberwatch is secure.",
+    "victory_desc": "The defenders triumph! The sanctuary of Hallstein is secure.",
     "glory_btn": "Glory & Honor"
   },
   "loading": {
@@ -368,74 +368,80 @@ export default {
       "Torches and braziers push back the dark — and whatever waits in it."
     ],
     "fallback_lore": [
-      "For three hundred years the Ash King slept in chains beneath the Hollow.",
-      "On a windless night, the last bell of the Ember Order cracked.",
-      "Since that night the ash has never stopped falling.",
-      "The bell tower tolls with a dead man's hand.",
-      "Emberwatch is the last lit village in a dying land.",
-      "Something vast now sleeps in the cistern beneath the chapel.",
-      "Where the stone runs molten, the Ash King gathers a court of cinders."
+      "Four hundred years ago the Weave tore. The old call it the Breaking. The children do not call it anything.",
+      "Ember dust does not settle in Hallstein. The campfire has burned since the tower first rang on its own.",
+      "The Wardworks were built to protect the nodes. They protect them still, even from those who would heal them.",
+      "Before the withering, the Wendelauen were called the Gold Meadows.",
+      "The witherlings of the archive do not float. They walk along the bottom.",
+      "Archivist Morvel kept the archive candles lit for forty years. His echo keeps them lit still.",
+      "Spark imps are born where ember leaks too fast from a rift.",
+      "No one knows who ordered Ystra to keep the threshold. Perhaps she no longer knows either."
     ],
-    "gathering_ash": "Gathering the ash…",
+    "gathering_ash": "Gathering the ember…",
     "clearing_ground": "Clearing the old ground…",
     "building_settlement": "Constructing buildings & settlement…",
     "compiling_shaders": "Compiling shaders & lighting…",
     "ready": "Ready!",
     "area_lore": {
       "town": [
-        "Emberwatch: forty roofs, one gate, and a fire that has outlived three captains.",
-        "Aldric has not let the forge go cold since the bell cracked. He says the day it does, the ash wins.",
-        "Captain Bram counts the people inside the walls every dusk. The number has not grown in years."
+        "Hallstein Castle: forty roofs, one gate, and a fire that has outlived three captains.",
+        "Hedda has not let the forge go cold since the tower began to ring. She says the day it does, the withering wins.",
+        "Captain Hagen counts the people inside the walls every dusk. The number has not grown in years."
       ],
       "greyfields": [
-        "The Grey Fields: farms without farmers, a chapel without bells, and a road that still remembers carts.",
-        "Harrowgast walks the furrows when the crows go quiet. Listen for the silence.",
-        "The chapel on the north rise kept the bell. The crypt beneath it kept everything else."
+        "The Wendelauen: farms without farmers, fields withering at the edges, and a road that still remembers carts.",
+        "Dornmahd walks the furrows when the crows go quiet. Listen for the silence.",
+        "At the north end of the meadows stands the Chiming Tower. Beneath it lies something older than any castle."
       ],
       "belltower": [
-        "The bell tower: one hundred and twelve steps, and a ringer at the top who has not rested in years.",
-        "The Bell Warden was the Order’s last ringer. He rang until his hands were bone, and then he kept ringing."
+        "The Chiming Tower: one hundred and twelve steps, and a bell that has rung for weeks with no hand on the rope.",
+        "The Timekeeper is a construct of bronze. It keeps the beat of the seal, even now that the seal is breaking.",
+        "When the great bell tolls, the floor shakes and the rafters fall. Do not stand beneath them."
       ],
       "catacombs": [
-        "The Drowned Catacombs: the water rose in a single night, and the dead did not drown. They waited.",
-        "Some catacomb walls were bricked up in haste. The cracks are where the haste shows.",
-        "The Silt Abbot guards the deep stair with a key he no longer remembers is his.",
-        "At the bottom lies the cistern, and in the cistern, the Mother. Her tide rises when she is wounded."
+        "The Sunken Archive: the water rose on the night of the Breaking, and it has never gone down.",
+        "Some archive walls were bricked up in haste. The cracks are where the haste shows.",
+        "Archivist Morvel guards the deep stair with a key he no longer remembers is his.",
+        "At the bottom lies the flood chamber, where Nereth keeps watch. Her tide rises when she is wounded."
       ],
       "hollow": [
-        "The Burning Hollow: where the Ember Order chained a king, and where the chains now glow.",
-        "Slagjaw stokes the forge at the gate of the throne. The gate opens for no one while he breathes."
+        "The Ember Shafts: power conduits from Uldrun, torn open since the Breaking. The ember in them still glows.",
+        "The Shaftbreaker digs at the gate of the station. While it works, the gate opens for no one.",
+        "The glowing rivers move like slow animals. The bridges were built by Uldrun engineers before the Breaking."
       ],
       "ashthrone": [
-        "The Ash Throne: a court of cinders, a crown of horns, and a king who has waited long enough.",
-        "Varkhul’s floor is older than his throne. When he grows angry, it remembers it can fall."
+        "The Silent Station: crystal lamps without light, rails without carts, and a keeper who has waited long enough.",
+        "The station floor is older than its keeper. When Ystra grows angry, it remembers it can fall.",
+        "The ember around the platform rises with Ystra’s fury. Stay close to the middle."
       ],
       "rift": [
-        "A Rift: a place that is every place the world forgot, stitched together badly.",
-        "Rift guardians are what is left when a nightmare is given a body and a deadline."
+        "A Weave Rift: a place where the withering gathers, stitched together from everything the ember has touched.",
+        "Rift guardians are what is left when a withering is given a body and a deadline."
       ]
     },
     "area_tips": {
       "town": [
-        "Emberwatch is safe. Sell, repair, stash, and pick your difficulty at the waypoint stone before you head out."
+        "Hallstein is safe. Sell, repair, stash, and pick your difficulty at the station before you head out."
       ],
       "greyfields": [
-        "The bell tower door and the catacomb stairs are in the chapel yard to the north. The stairs stay sealed while the bell still tolls."
+        "The Chiming Tower stands in the tower yard to the north. The stairs into the archive stay sealed while the bell still tolls."
       ],
       "belltower": [
-        "The Bell Warden’s toll rings stun anyone they catch. Roll through the ring as it reaches you."
+        "The Timekeeper’s sound rings stun anyone they catch. Roll through a ring as it reaches you."
       ],
       "catacombs": [
-        "Strike a cracked wall twice to break it open. Hidden rooms hold chests and urns."
+        "Strike a cracked wall twice to break it open. Hidden rooms hold chests and urns.",
+        "Level 2 has a station. Level 3 ends in the flood chamber, where Nereth waits."
       ],
       "hollow": [
-        "Lava burns. The rivers can only be crossed by the old stone bridges, and the dead know where they are."
+        "Ember burns. The rivers can only be crossed by the old stone bridges.",
+        "Defeat the Shaftbreaker on level 2 to open the gate to the Silent Station."
       ],
       "ashthrone": [
-        "Varkhul breaks the floor in his second phase and raises the lava in his third. Keep to solid tiles."
+        "Ystra breaks the floor in her second phase and raises the ember in her third. Keep to solid tiles."
       ],
       "rift": [
-        "Elites fill the rift bar faster than common monsters. The guardian comes at 100 %."
+        "Elites fill the rift bar faster than common foes. The guardian comes at 100 %."
       ]
     }
   },
@@ -451,18 +457,19 @@ export default {
     "more": "Continue"
   },
   "death": {
+    "lines": ["The station holds your signature. It brings you back.", "Not yet. The Weave is not finished with you.", "Somewhere a crystal lamp flickers. You wake to its light.", "The station takes its due, and lets you go.", "Even embers that fall can be gathered back into flame."],
     "fallen": "You have fallen",
-    "rising": "Rising…",
-    "ash_claims_gold": "The ash claims {lost} gold of the {total} you carried.",
-    "no_gold": "You carried no gold for the ash to take.",
+    "rising": "Reconstructing…",
+    "ash_claims_gold": "Reconstruction costs {lost} of the {total} gold you carried.",
+    "no_gold": "You carried no gold for the reconstruction to take.",
     "gear_worn": "Your gear is worn: −{pct}% durability.",
-    "rise_checkpoint": "Rise at checkpoint",
+    "rise_checkpoint": "Reconstruct at station",
     "last_entered": "Where you last entered",
     "return_town": "Return to town"
   },
   "difficulty_ui": {
     "title": "Choose Your Descent",
-    "subtitle": "Harder roads, richer ash. Monsters of the current area rise again when you change.",
+    "subtitle": "Harder roads, richer spoils. Monsters of the current area rise again when you change.",
     "foot": "Item power = the average power of your 11 equipment positions. Gear up to survive deeper tiers.",
     "your_power": "Your item power",
     "item_power": "Item power",
@@ -502,131 +509,131 @@ export default {
   },
   "quests": {
     "ashAtTheGate": {
-      "title": "Ash at the Gate",
-      "summary": "Break the ghoul horde outside Emberwatch.",
-      "description": "Ash-ghouls are pouring over the hill toward the last lit village in Ashfall. Captain Holt has shut the gate behind you. There is only one way in now: through them.",
-      "completeText": "The gate holds. For tonight, Emberwatch owes you its walls.",
+      "title": "Storm on Hallstein",
+      "summary": "Break the witherlings outside the gate of Hallstein Castle.",
+      "description": "Witherlings are pouring out of the Wendelauen toward the castle: beasts and people the ember has hollowed out. Captain Hagen has barred the gate behind you. If you want into Hallstein, you go through them.",
+      "completeText": "The gate holds. Captain Hagen lets you in and does not ask where you learned to fight like that.",
       "objectives": {
-        "horde": "Break the ghoul horde at the gate"
+        "horde": "Break the witherlings at the gate"
       }
     },
     "silentBell": {
-      "title": "The Silent Bell",
-      "summary": "Climb the chapel tower and slay the Bell Warden.",
-      "description": "Every night the chapel bell tolls, and every toll wakes more of the dead. Sister Oda says a dead man rings it: the Bell Warden, last ringer of the Ember Order. Follow the north road across the Grey Fields to the chapel and silence him.",
-      "completeText": "The bell is silent. Below the chapel, a stair that was sealed for a century stands open.",
+      "title": "The Tower That Rings Itself",
+      "summary": "Climb the Chiming Tower and bring the Timekeeper to rest.",
+      "description": "Maren Lichtweg recognises your mother's shard at once. Aleit can only have meant one tower: the Chiming Tower at the north end of the Wendelauen. For weeks its bell has rung with no hand on the rope, and every stroke draws more of the withered. Follow the north road and find out who keeps the beat.",
+      "completeText": "The bell falls silent. In the base of the tower an inscription glows, in a script you never learned and can read all the same.",
       "objectives": {
-        "chapel": "Reach the chapel at the north end of the Grey Fields",
-        "tower": "Climb the bell tower",
-        "warden": "Slay the Bell Warden",
-        "report": "Tell Sister Oda the bell is silent"
+        "chapel": "Reach the Chiming Tower at the north end of the Wendelauen",
+        "tower": "Climb the Chiming Tower",
+        "warden": "Defeat the Timekeeper",
+        "report": "Tell Maren the bell is silent"
       }
     },
     "beneathChapel": {
-      "title": "Beneath the Chapel",
-      "summary": "Descend into the Drowned Catacombs and take the Silt Abbot's key.",
-      "description": "With the bell silenced, the stair beneath the chapel lies open. The catacombs flooded the night the Ash King woke, and their keeper, the Silt Abbot, never left. He carries the key to the deep stair. Take it from him.",
-      "completeText": "The key is cold and wet and heavier than iron should be. Somewhere below, water stirs.",
+      "title": "Beneath the Chiming Tower",
+      "summary": "Descend into the Sunken Archive and take Archivist Morvel's key.",
+      "description": "The inscription in the tower bears your father's mark and points downward: to an archive from before the Breaking that has stood under water for centuries. Its archivist never left. He keeps the key to the deep stair.",
+      "completeText": "The key is crystal, cold, and heavier than it has any right to be. Far below, water stirs.",
       "objectives": {
-        "enter": "Descend into the Drowned Catacombs",
-        "abbot": "Slay the Silt Abbot",
-        "key": "Take the Abbot's key"
+        "enter": "Descend into the Sunken Archive",
+        "abbot": "Defeat Archivist Morvel",
+        "key": "Take Morvel's key"
       }
     },
     "whatSleeps": {
-      "title": "What Sleeps in the Cistern",
-      "summary": "Unlock the deep stair and slay the Mother of the Drowned.",
-      "description": "The Abbot's key opens the deep stair to the old cistern. Something vast sleeps there, and it is waking. The drowned call it Mother. End her before she drags the whole of Ashfall under.",
-      "completeText": "The cistern drains into a crack that glows red from below. The way to the Hollow is open.",
+      "title": "The Flood Warden",
+      "summary": "Open the deep stair and defeat Nereth, the Flood Warden.",
+      "description": "Morvel's key opens the stair to the flood chamber. There Nereth keeps the archive under water so that no one can read what it holds. Behind her lie your father's records.",
+      "completeText": "The water drains into a rift that glows red from below. Between the shelves you find pages in your father's hand: plans of a station deep beneath the Ember Shafts.",
       "objectives": {
-        "stair": "Open the deep stair with the Abbot's key",
-        "cistern": "Find the cistern",
-        "mother": "Slay the Mother of the Drowned",
-        "report": "Return to Sister Oda"
+        "stair": "Open the deep stair with Morvel's key",
+        "cistern": "Find the flood chamber",
+        "mother": "Defeat Nereth, the Flood Warden",
+        "report": "Return to Maren"
       }
     },
     "intoHollow": {
-      "title": "Into the Hollow",
-      "summary": "Cross the Burning Hollow and kill Slagjaw to open the Ash Throne gate.",
-      "description": "Beneath the cistern the stone runs molten. The Burning Hollow is the Ash King’s prison turned palace, and its gate is kept by Slagjaw, the Furnace Brute. Cross the lava caverns, kill him, and force the gate.",
-      "completeText": "The gate groans open on a sea of fire, and on a throne at its heart.",
+      "title": "Into the Ember Shafts",
+      "summary": "Cross the Ember Shafts, defeat the Shaftbreaker and open the gate to the Silent Station.",
+      "description": "Your father's plans show old power conduits from Uldrun that have lain open and glowing since the Breaking. A digging machine still works down there, blind and without orders. Behind it lies the gate of the station.",
+      "completeText": "The gate slides aside. Beyond it a hall of crystal leads down into the deep, and it is utterly silent.",
       "objectives": {
-        "enter": "Enter the Burning Hollow",
-        "slagjaw": "Kill Slagjaw, the Furnace Brute",
-        "gate": "Force the gate of the Ash Throne"
+        "enter": "Enter the Ember Shafts",
+        "slagjaw": "Defeat the Shaftbreaker",
+        "gate": "Open the gate of the Silent Station"
       }
     },
     "ashKing": {
-      "title": "The Ash King",
-      "summary": "Slay Varkhul, the Ash King.",
-      "description": "Varkhul waits on his throne of cinders, crowned in burning horn. Three hundred years of chains have not made him patient. End him, and end the ashfall.",
-      "completeText": "The Ash King is ash.",
+      "title": "The Silent Station",
+      "summary": "Enter the Silent Station and face Ystra, Keeper of the Threshold.",
+      "description": "The first station on the road to Uldrun. Its keeper has held the way shut since the Breaking, as she was ordered. Whether she lets you pass will be settled in battle.",
+      "completeText": "The station has recognised you. From now on it brings you back when you fall.",
       "objectives": {
-        "throne": "Enter the Ash Throne",
-        "varkhul": "Slay Varkhul, the Ash King"
+        "throne": "Enter the Silent Station",
+        "varkhul": "Defeat Ystra, Keeper of the Threshold"
       }
     },
     "lostInGrey": {
-      "title": "Lost in the Grey",
-      "summary": "Find Tobin's daughter Wren in the old Marrow farmhouse.",
-      "description": "Wren slipped out at dusk to fetch her mother’s shawl from the Marrow farm, west of the north road. Then the ghouls came. Her father cannot fight. He can only ask.",
-      "completeText": "Wren is home, red ribbon and all.",
+      "title": "Lost in the Meadows",
+      "summary": "Find Jorin's daughter Ilka at the old Markhof farm.",
+      "description": "Ilka slipped out at dusk to fetch her mother's shawl from the Markhof farm west of the north road. Then the witherlings came. Her father Jorin cannot fight. He can only ask for help.",
+      "completeText": "Ilka is home safe, red ribbon and all.",
       "objectives": {
-        "farm": "Search the Marrow farmhouse",
-        "wren": "Find Wren",
-        "report": "Return to Tobin in Emberwatch"
+        "farm": "Search the Markhof farmhouse",
+        "wren": "Find Ilka",
+        "report": "Return to Jorin in Hallstein"
       }
     },
     "weepingShrine": {
-      "title": "The Weeping Shrine",
-      "summary": "Cleanse the cursed shrine in the graveyard.",
-      "description": "Old Hesk swears the shrine in the Grey Fields graveyard is weeping blood again, and that the dead come to drink. Touch the stone, survive what answers, and let it be dry.",
-      "completeText": "The stone is dry. For the first time in years, nothing in the graveyard is thirsty.",
+      "title": "The Weeping Stone",
+      "summary": "Calm the disturbed resonance site at the Ancestors' Grove.",
+      "description": "Old Gerlach swears the stone at the Ancestors' Grove is weeping ember again, and witherlings come from everywhere to drink from it. Touch the stone, hold your ground and bring it to rest.",
+      "completeText": "The stone is dry. For the first time in years the grove is quiet.",
       "objectives": {
-        "reach": "Find the weeping shrine in the graveyard",
+        "reach": "Find the weeping resonance site at the Ancestors' Grove",
         "touch": "Touch the weeping stone",
-        "waves": "Survive the three waves of the thirsting dead",
-        "report": "Tell Old Hesk the shrine is dry"
+        "waves": "Survive three waves of witherlings",
+        "report": "Tell Gerlach the site is at rest"
       }
     },
     "nameInAsh": {
-      "title": "A Name in Ash",
-      "summary": "Hunt the rare elite Morrow Grimtallow in the Grey Fields graveyard.",
-      "description": "Morrow Grimtallow made candles for the catacombs, and took Aldric’s son down with him to gather tallow. Neither came back. Now Morrow walks the graveyard above the old crypts, crowned in burning wicks, with the dead at his heels. Aldric wants him gone.",
-      "completeText": "The wick-crown is ash. Aldric does not say thank you. He forges something instead.",
+      "title": "A Name in the Earth",
+      "summary": "Hunt the rare elite witherling Brakk Earth-Eater at the Ancestors' Grove.",
+      "description": "Brakk was the gravedigger at the Ancestors' Grove until the ember withered him. Hedda Brunnhart's brother was the last to see him and never came back. Now Brakk eats his way through the soil of the grove. Hedda wants it to stop.",
+      "completeText": "Brakk has fallen. Hedda says not a word of thanks. She forges you something good instead.",
       "objectives": {
-        "hunt": "Hunt down Morrow Grimtallow in the graveyard",
-        "report": "Return to Aldric Venn"
+        "hunt": "Track down Brakk Earth-Eater at the Ancestors' Grove",
+        "report": "Return to Hedda Brunnhart"
       }
     },
     "ew_act1_mothers_hint": {
       "title": "The Mother's Last Hint",
       "summary": "Uncover the heirloom and the ancient seal hidden in the mother's cottage.",
-      "description": "Before passing away, your mother confided that your father originated from another world. Concealed beneath the floorboards rests an ancient amulet and coordinates pointing toward a buried ruin in the Grey Fields.",
+      "description": "Before passing away, your mother confided that your father originated from another world. Concealed beneath the floorboards rests an ancient amulet and coordinates pointing toward a buried ruin in the Wendelauen.",
       "completeText": "The amulet stirs in your hands, revealing the intricate seal of the Underworld.",
       "objectives": {
-        "search_cottage": "Search the mother's chest in Emberwatch",
+        "search_cottage": "Search the mother's chest in Hallstein",
         "examine_amulet": "Claim the ancient Sun-and-Deepstone Amulet"
       }
     },
     "ew_act1_fathers_shrine": {
       "title": "The Slumbering Resonance Shrine",
       "summary": "Travel to the Weeping Shrine and awaken the first Vaelith resonance conduit.",
-      "description": "Your mother's amulet reacts to ancient basalt pillars in the Grey Fields. There your father left a dormant apparatus awaiting the biometric touch of his bloodline.",
+      "description": "Your mother's amulet reacts to ancient basalt pillars in the Wendelauen. There your father left a dormant apparatus awaiting the biometric touch of his bloodline.",
       "completeText": "The conduit pulses in vibrant azure. The resonance network awakens.",
       "objectives": {
-        "reach_shrine": "Reach the Weeping Shrine in the Grey Fields",
+        "reach_shrine": "Reach the Weeping Shrine in the Wendelauen",
         "resonate": "Touch the shrine core with the mother's amulet"
       }
     },
     "ew_act2_ancient_runes": {
       "title": "Inscriptions of the First Builders",
-      "summary": "Recover lost journal fragments left by your father and decipher the catacomb stele.",
-      "description": "Deep within the flooded catacombs lie fragmented logs recorded by your father. They document the threshold station and the descent into subterranean engineering citadels.",
+      "summary": "Recover lost journal fragments left by your father and decipher the archive stele.",
+      "description": "Deep within the Sunken Archive lie fragmented logs recorded by your father. They document the threshold station and the descent into subterranean engineering citadels.",
       "completeText": "The runes are translated: access to the Underworld lies beneath the Threshold Chasm.",
       "objectives": {
         "find_journal_1": "Recover Fragment I of the father's journal",
-        "activate_rune_pillar": "Decipher the ancient resonance stele in the catacombs"
+        "activate_rune_pillar": "Decipher the ancient resonance stele in the Sunken Archive"
       }
     },
     "ew_act3_underworld_gate": {
@@ -653,11 +660,11 @@ export default {
     },
     "ew_act5_trade_council": {
       "title": "Conclave of Two Worlds",
-      "summary": "Establish trade conduits between Emberwatch and the deep cities, sealing the grand treaty.",
+      "summary": "Establish trade conduits between Hallstein and the deep cities, sealing the grand treaty.",
       "description": "Deep-seated mistrust separates the peoples. Provide timber and crops from the surface while channeling deep minerals and arcane power upwards.",
       "completeText": "The trade corridors are open. Caravans travel peacefully through the threshold lift.",
       "objectives": {
-        "convene_council": "Assemble dignitaries from Emberwatch and the Underworld",
+        "convene_council": "Assemble dignitaries from Hallstein and the Underworld",
         "establish_caravan": "Charter the first bilateral trade caravan",
         "sign_treaty": "Ratify the historic Concord of Two Worlds"
       }
@@ -707,24 +714,24 @@ export default {
     }
   },
   "areas": {
-    "greyfields": "The Grey Fields",
-    "town": "Emberwatch",
+    "greyfields": "The Wendelauen",
+    "town": "Hallstein",
     "rift": "The Rift",
-    "catacombs": "The Drowned Catacombs",
-    "belltower": "The Bell Tower",
-    "hollow": "The Burning Hollow",
-    "ashthrone": "The Ash Throne"
+    "catacombs": "The Sunken Archive",
+    "belltower": "The Chiming Tower",
+    "hollow": "The Ember Shafts",
+    "ashthrone": "The Silent Station"
   },
   "intro": {
     "skip": "Esc / Space / click — skip",
     "lines": [
-      "For three hundred years the Ash King slept in chains beneath the Hollow, held there by the bells of the Ember Order.",
-      "Then, on a windless night, the last bell cracked.",
-      "Varkhul rose, and the sky over the kingdom of Ashfall tore open. Since that night the ash has never stopped falling —",
-      "on the empty fields, on the drowned dead beneath the chapel, on the few who still keep a fire lit.",
-      "The Order is gone. Its bell tower tolls with a dead man's hand.",
-      "Emberwatch is the last lit village in a dying land. It waits for someone foolish enough to walk into the grey,",
-      "and carry the fire down."
+      "Beneath the meadows runs a current almost no one sees: the Weave, the living force of the world.",
+      "Four hundred years ago it tore. They call it the Breaking. Cities fell, and the peoples above and below the stone sealed every road between them.",
+      "Now the old nodes sleep beneath seals of stone and crystal, and the seals are crumbling.",
+      "Where the ember leaks, the land withers. Beasts twist, old wardens wake, and a tower in the meadows chimes with no hand on the rope.",
+      "In Wendelhain a herbalist named Aleit dies. Her last words are for her child: go to the tower that rings on its own.",
+      "She leaves a crystal shard set in wood. It glows when you touch it.",
+      "Someone is watching you set out for Hallstein. He has been waiting a very long time."
     ]
   },
   "talents": {
@@ -804,7 +811,7 @@ export default {
       "ic_battleTrance": { "name": "Battle Trance", "desc": "The fight slows down around you." },
       "ic_whirlingGravity": { "name": "Whirling Gravity", "desc": "Iron Cyclone pulls enemies into the storm of steel." },
       "ic_bloodlust": { "name": "Bloodlust", "desc": "You drink from every wound you open." },
-      "ic_juggernaut": { "name": "Juggernaut", "desc": "Nothing in Ashfall stands in your way for long." },
+      "ic_juggernaut": { "name": "Juggernaut", "desc": "Nothing in Aethelgard stands in your way for long." },
       "hw_kindling": { "name": "Kindling", "desc": "Your fire catches faster and burns hotter." },
       "hw_searingFocus": { "name": "Searing Focus", "desc": "You aim for the heart of the flame." },
       "hw_smoulderingMind": { "name": "Smouldering Mind", "desc": "Words of burning come quicker to your tongue." },
@@ -839,33 +846,33 @@ export default {
     "pick_skill": "Pick a skill."
   },
   "skills": {
-    "sunder": { "name": "Sunder" },
-    "bulwarkRush": { "name": "Bulwark Rush" },
-    "ironCyclone": { "name": "Iron Cyclone" },
-    "skyfall": { "name": "Skyfall" },
-    "warCry": { "name": "Iron Roar" },
-    "earthsplitter": { "name": "Earthsplitter" },
-    "chainHook": { "name": "Chain Hook" },
-    "anvilDrop": { "name": "Anvil Drop" },
-    "wrathOfIron": { "name": "Wrath of Iron" },
-    "cinderBolt": { "name": "Cinder Bolt" },
-    "rimeBurst": { "name": "Rime Burst" },
-    "arcLash": { "name": "Arc Lash" },
-    "veilStep": { "name": "Veil Step" },
-    "pyreLine": { "name": "Pyre Line" },
+    "sunder": { "name": "Crystal Cleave" },
+    "bulwarkRush": { "name": "Shield Surge" },
+    "ironCyclone": { "name": "Ember Whirl" },
+    "skyfall": { "name": "Plunging Strike" },
+    "warCry": { "name": "Resonant Roar" },
+    "earthsplitter": { "name": "Faultline" },
+    "chainHook": { "name": "Ember Chain" },
+    "anvilDrop": { "name": "Seal Slam" },
+    "wrathOfIron": { "name": "Wrath of Uldrun" },
+    "cinderBolt": { "name": "Ember Thread" },
+    "rimeBurst": { "name": "Frost Weave" },
+    "arcLash": { "name": "Spark Lash" },
+    "veilStep": { "name": "Thread Step" },
+    "pyreLine": { "name": "Flame Seam" },
     "emberComet": { "name": "Ember Comet" },
-    "shardstorm": { "name": "Shardstorm" },
-    "stormcall": { "name": "Stormcall" },
-    "heavensBreak": { "name": "Heaven's Break" },
-    "boneShards": { "name": "Bone Shards" },
-    "bonewake": { "name": "Bonewake" },
-    "carrionBlast": { "name": "Carrion Blast" },
-    "marrowLance": { "name": "Marrow Lance" },
-    "wiltingCurse": { "name": "Wilting Curse" },
-    "ossuaryShell": { "name": "Ossuary Shell" },
-    "barrowGolem": { "name": "Barrow Golem" },
-    "dreadWail": { "name": "Dread Wail" },
-    "paleLegion": { "name": "Pale Legion" }
+    "shardstorm": { "name": "Shard Storm" },
+    "stormcall": { "name": "Storm Node" },
+    "heavensBreak": { "name": "Skytear" },
+    "boneShards": { "name": "Echo Shards" },
+    "bonewake": { "name": "Echo Call" },
+    "carrionBlast": { "name": "Signature Burst" },
+    "marrowLance": { "name": "Echo Lance" },
+    "wiltingCurse": { "name": "Weave Disruption" },
+    "ossuaryShell": { "name": "Resonance Shell" },
+    "barrowGolem": { "name": "Echo Colossus" },
+    "dreadWail": { "name": "Discord Wail" },
+    "paleLegion": { "name": "Legion of Echoes" }
   },
   "stats": {
     "dmgPct": "Damage",
@@ -914,7 +921,7 @@ export default {
   },
   "map": {
     "you": "You",
-    "waypoint": "Waypoint",
+    "waypoint": "Station",
     "passage": "Passage",
     "quest": "Quest",
     "elite": "Elite",
@@ -965,8 +972,8 @@ export default {
     "worker_ready_for_promotion": "{name} at “{building}” has gathered enough experience and is ready for promotion to {rank}!",
     "worker_promoted": "{name} at “{building}” was promoted to {rank}! ({bonus})",
     "production_yield": "Settlement yield: {parts}",
-    "crown_only_town": "Settlement building (“The Crown”) is only available in Emberwatch!",
-    "grove_blessing": "Grove blessing for Emberwatch: +55 Wood, +45 Stone, +25 Iron, +30 Essence!",
+    "crown_only_town": "Settlement building (“The Crown”) is only available in Hallstein!",
+    "grove_blessing": "Grove blessing for Hallstein: +55 Wood, +45 Stone, +25 Iron, +30 Essence!",
     "wood": "Wood",
     "stone": "Stone",
     "iron": "Iron",
@@ -978,7 +985,7 @@ export default {
   "settlement_crises": {
     "toast_defended": "{speaker}: {quote} (+{xp} XP for workers at “{building}”)",
     "toast_failed": "Threat at “{building}”: {message}{loss}",
-    "default_defender": "Defenders of Emberwatch",
+    "default_defender": "Defenders of Hallstein",
     "dispatch_tag_defended": "Guild Dispatch: Defended",
     "dispatch_tag_breached": "Security Alert: Breached",
     "dispatch_tag_council": "Council Decree: Executed",
@@ -988,20 +995,20 @@ export default {
     "dispatch_loss_generic": "Resource Loss",
     "dispatch_threat_pos": "Threat Zone: {title}",
     "north_scouts": {
-      "name": "Ash Scouts at the North Gate",
-      "desc": "A band of sinister ash scouts prowls around the palisades of Emberwatch.",
-      "resolve_quote": "“Our shields held firm. The ash scouts at the North Gate have been driven back!”",
-      "failure_message": "The North Gate bastion was undermanned. Ash scouts looted supplies."
+      "name": "Ember Scouts at the North Gate",
+      "desc": "A band of sinister ember scouts prowls around the palisades of Hallstein.",
+      "resolve_quote": "“Our shields held firm. The ember scouts at the North Gate have been driven back!”",
+      "failure_message": "The North Gate bastion was undermanned. Ember scouts looted supplies."
     },
     "tunnel_saboteurs": {
       "name": "Tunnel Saboteurs in the Trench",
-      "desc": "Ash burrowers dig for weak points beneath Emberwatch's defensive walls.",
+      "desc": "Ember burrowers dig for weak points beneath Hallstein's defensive walls.",
       "resolve_quote": "“The tunnels were collapsed in time and the saboteurs apprehended!”",
       "failure_message": "Saboteurs damaged the wall fortifications. Emergency repairs cost iron and gold."
     },
     "spark_fire": {
       "name": "Ember Sparks at the Lumber Mill",
-      "desc": "Glowing ash flakes shower down upon the dry timber stacks by the forest edge.",
+      "desc": "Glowing ember flakes shower down upon the dry timber stacks by the forest edge.",
       "resolve_quote": "“Water barrels brought up and embers extinguished! Our lumber piles are saved.”",
       "failure_message": "No one was at the sawmill to douse the embers. A portion of the timber burned."
     },
@@ -1013,7 +1020,7 @@ export default {
     },
     "ash_blight": {
       "name": "Root Rot in the Herbal Beds",
-      "desc": "Black ash fungus threatens rare alchemy herbs in the druid grove.",
+      "desc": "Black ember fungus threatens rare alchemy herbs in the druid grove.",
       "resolve_quote": "“With pure spring water and counter-spores, we purged the blight from the grove.”",
       "failure_message": "Experienced herbalists were missing in the grove. Precious essence was lost."
     },
@@ -1049,7 +1056,7 @@ export default {
     },
     "predator_prowl": {
       "name": "Predator Tracks by the Paddock Fence",
-      "desc": "Hungry ash wolves circle the livestock enclosures of Emberwatch.",
+      "desc": "Hungry ember wolves circle the livestock enclosures of Hallstein.",
       "resolve_quote": "“With torches and herd hounds we drove the pack off. All animals are safe!”",
       "failure_message": "The pastures were unguarded. Wolves slaughtered livestock and decimated food stores."
     },
@@ -1060,13 +1067,13 @@ export default {
       "failure_message": "Broken fences and injured stock caused painful food losses."
     },
     "frost_bloom": {
-      "name": "Ash Frost on the Orchards",
+      "name": "Ember Frost on the Orchards",
       "desc": "Freezing winds from the peaks threaten to frostbite tender grape trellises and buds.",
       "resolve_quote": "“Smudge pots lit between the vines! The harvest is protected from the frost.”",
       "failure_message": "The orchard was unprotected. Frost killed many shoots and fruits."
     },
     "locust_swarm": {
-      "name": "Ash Locust Swarm",
+      "name": "Ember Locust Swarm",
       "desc": "A swarm of locusts descends straight toward the fragrant herb terraces.",
       "resolve_quote": "“With smoke herbs and windboards, we diverted the swarm into the wastes!”",
       "failure_message": "Voracious bugs stripped whole plots bare. Harvest and essence were lost."
@@ -1085,7 +1092,7 @@ export default {
     },
     "cellar_infestation": {
       "name": "Pests in the Cellar Vaults",
-      "desc": "Voracious ash rats burrowed toward the tavern's reserve casks.",
+      "desc": "Voracious ember rats burrowed toward the tavern's reserve casks.",
       "resolve_quote": "“Traps set and barrels elevated! The cellar remains clean and dry.”",
       "failure_message": "The tavern lacked oversight. Pests spoiled valuable food and supplies."
     },
@@ -1095,7 +1102,7 @@ export default {
       "resolve_quote": "“A firm word spoken and round of house ale poured! Tempers cooled down swiftly.”",
       "failure_message": "The brawl escalated; furniture was smashed and coin vanished in the commotion."
     },
-    "modal_title": "Council Dispatch: Emergency over Emberwatch",
+    "modal_title": "Council Dispatch: Emergency over Hallstein",
     "modal_subtitle": "Strategic Situation Briefing in the Council Hall",
     "modal_speaker_label": "Informant:",
     "modal_threat_label": "Situation Report:",
@@ -1111,23 +1118,23 @@ export default {
     "combat_spawns_toast": "Threat spotted! Proceed to the gate and eliminate the invaders!",
     "opt_not_enough_res": "Insufficient resources in town stores!",
     "major_maelstrom": {
-      "name": "The Ash Maelstrom over the Valley",
-      "desc": "A violent vortex of burning ash descends upon Emberwatch. Incandescent storm gusts threaten to ignite the timber mill and orchard groves.",
+      "name": "The Ember Maelstrom over the Valley",
+      "desc": "A violent vortex of burning embers descends upon Hallstein. Incandescent storm gusts threaten to ignite the timber mill and orchard groves.",
       "speaker": "Captain Varek",
       "opt_res_label": "Erect Weatherproof Roofs & Barricades",
       "opt_res_desc": "Artisans deploy stocked materials to mount storm-resistant shelters and shields. Protects the city with 100% certainty.",
-      "opt_res_outcome": "The barricades held! Emberwatch weathers the maelstrom without any damage.",
+      "opt_res_outcome": "The barricades held! Hallstein weathers the maelstrom without any damage.",
       "opt_mas_label": "Entrust Defense to Master Voran & Kael",
       "opt_mas_desc": "Voran and Kael coordinate fire brigades and bracing timbers. High experience rewards for all artisans upon success.",
       "opt_mas_success": "Masterful coordination! The maelstrom was tamed and artisans gain +220 XP.",
       "opt_mas_failure": "The storm gusts were too fierce. The lumber mill suffers temporary downtime.",
       "opt_com_label": "Strike Down the Flame Core at the North Gate",
-      "opt_com_desc": "An ash elemental fuels the maelstrom. Confront it at the North Gate to quell the vortex at its source!",
+      "opt_com_desc": "An ember elemental fuels the maelstrom. Confront it at the North Gate to quell the vortex at its source!",
       "opt_com_outcome": "The Flame Core has manifested at the North Gate! Defeat the elemental in battle.",
       "combat_title": "Flame Core of the Maelstrom"
     },
     "major_warband": {
-      "name": "Warband of the Ash Lords at the North Gate",
+      "name": "Warband of the Ember Lords at the North Gate",
       "desc": "An armed force of the ashborn has assembled in the trench. Siege ladders and battering rams are being readied against the North Gate.",
       "speaker": "Shield Watch Torin",
       "opt_res_label": "Mount Pitch Cauldrons & Heavy Reinforcements",
@@ -1139,8 +1146,8 @@ export default {
       "opt_mas_failure": "The sortie stalled. The bastion requires a cycle to repair fortifications.",
       "opt_com_label": "I Challenge the War Chieftain to Single Combat",
       "opt_com_desc": "Step forth from the North Gate and strike down the enemy warlord before the eyes of his warband.",
-      "opt_com_outcome": "The Ash Warlord awaits at the North Gate! Defeat him to break the siege.",
-      "combat_title": "Ash Warlord of the Besiegers"
+      "opt_com_outcome": "The Ember Warlord awaits at the North Gate! Defeat him to break the siege.",
+      "combat_title": "Ember Warlord of the Besiegers"
     },
     "major_blight": {
       "name": "The Black Spore Mist",
@@ -1173,12 +1180,12 @@ export default {
     },
     "lumber_bow": {
       "name": "Worldwood Composite Bow",
-      "desc": "A consummate longbow crafted from seasoned ash and worldwood heart of Emberwatch.",
+      "desc": "A consummate longbow crafted from seasoned ashwood and worldwood heart of Hallstein.",
       "lore": "“Supple as the forest wind, unbreakable as the ancient oak.” — Master Woodcutter",
       "perk": "+15% Wood Output · +2 Defense"
     },
     "mason_obelisk": {
-      "name": "Rune Obelisk of Emberwatch",
+      "name": "Rune Obelisk of Hallstein",
       "desc": "A monolithic pillar hewn from a single granite block, inscribed with warding runes against ashstorms.",
       "lore": "“Stone remembers. What we carve today defies millennia.” — Master Stonemason",
       "perk": "+15% Stone Output · +2 Defense"
@@ -1198,13 +1205,13 @@ export default {
     "tavern_brew": {
       "name": "Seven-Year Ember Brew",
       "desc": "An amber-hued master draught brewed from a secret ancestral recipe of the Order.",
-      "lore": "“One draught dispels the chill of the ash and awakens heroic courage.” — Master Barkeep",
+      "lore": "“One draught dispels the chill of the withering and awakens heroic courage.” — Master Barkeep",
       "perk": "+15% Gold Output · +2 Defense"
     },
     "bastion_shield": {
       "name": "Invincible Bulwark Shield",
       "desc": "A towering tower shield of multi-folded steel and tempered oak core.",
-      "lore": "“Behind this shield stands not merely a soldier, but the whole of Emberwatch.” — Master at Arms",
+      "lore": "“Behind this shield stands not merely a soldier, but the whole of Hallstein.” — Master at Arms",
       "perk": "+4 Defense"
     },
     "farm_horn": {
@@ -1242,14 +1249,14 @@ export default {
     "pillar_hope_desc": "Tavern cheer, purified groves, and council fire unity",
     "production_bonus": "Production Effect: {val}%",
     "cycle_consumption": "Upkeep per cycle: {food} Food · {wood} Firewood",
-    "food_shortage_warning": "Food shortage in Emberwatch! The settlers are starving and morale is declining rapidly!",
+    "food_shortage_warning": "Food shortage in Hallstein! The settlers are starving and morale is declining rapidly!",
     "food_recovered": "The granaries are restocked — satiety and satisfaction are rising again.",
     "golden_age_announced": "A Golden Age has begun! Settlers are exceptionally inspired (+25% yields)."
   },
   "settlement_hud": {
     "mount_tip": "Open Mount & Saddlebags [Key H]",
     "breeding_tip": "Open Bestiary & Breeding Station [Key U]",
-    "build_tip": "Emberwatch Architect Mode [Key V]",
+    "build_tip": "Hallstein Architect Mode [Key V]",
     "tier_tip": "Settlement Tier {tier}: {title} — {current} of {max} upgrades completed",
     "res_tip": "{name}: {val} in storage"
   },
@@ -1292,12 +1299,12 @@ export default {
     "gate_forts": "Gate Fortifications",
     "safety": "Safety",
     "provinces_title": "Territory & Provinces",
-    "province_name": "Emberwatch",
+    "province_name": "Hallstein",
     "province_control": "Control",
     "resource_bonus": "Resource Bonus",
     "connected_areas": "Connected Areas",
     "active_tasks": "Active Tasks",
-    "task_monument": "Complete the Monument of the Ember Order",
+    "task_monument": "Complete the Monument of Hallstein",
     "task_bastion": "Reinforce North Gate Bastion",
     "task_province": "Secure New Province",
     "task_recruit": "Recruit a Master Artisan",
@@ -1305,7 +1312,7 @@ export default {
     "status_ready": "Ready to Upgrade",
     "orchard_name": "Orchard",
     "herb_garden_name": "Herbal Fields",
-    "orchard_desc": "Sunlit vines, sweet fruits, and berry groves to supply Emberwatch with fresh provisions.",
+    "orchard_desc": "Sunlit vines, sweet fruits, and berry groves to supply Hallstein with fresh provisions.",
     "herb_garden_desc": "Medicinal roots, healing herbs, and aromatic essences for remedies and arcane craft.",
     "buildings_title": "Settlement Buildings & Workshops",
     "buildings_subtitle": "Overview, upgrades, specializations, and artisans for all workshops",
@@ -1329,7 +1336,7 @@ export default {
     "sort_level": "By Level",
     "sort_name": "By Name",
     "sort_category": "By Category",
-    "pop_title": "Population & Citizens of Emberwatch",
+    "pop_title": "Population & Citizens of Hallstein",
     "pop_subtitle": "Assignments, specializations, ranks, and citizen needs",
     "pop_kpi_total": "Total Citizens",
     "pop_kpi_growth": "+{val} / week",
@@ -1468,7 +1475,7 @@ export default {
     "title": "Animal Encounter",
     "subtitle": "Interacting with the fauna of Emberwild",
     "status_wild": "Peacefully grazing wild creature",
-    "status_tamed": "Tamed companion of Emberwatch",
+    "status_tamed": "Tamed companion of Hallstein",
     "status_pet": "Active companion",
     "status_mount": "Active mount",
     "tameness": "Tameness",
@@ -1540,7 +1547,7 @@ export default {
       "kpi_total_wehr": "Total Defense Power",
       "kpi_total_wehr_tip": "Combined defense power of all 12 fortification structures, walls, watchtowers, and barriers.",
       "kpi_integrity": "Fortification Integrity",
-      "kpi_integrity_tip": "Average structural condition of all defense facilities in Emberwatch.",
+      "kpi_integrity_tip": "Average structural condition of all defense facilities in Hallstein.",
       "kpi_wall_hp": "Wall Strength",
       "kpi_wall_hp_tip": "Current hit points of the outer perimeter walls and palisades relative to maximum HP.",
       "kpi_repair": "Repair Needs",
@@ -1556,7 +1563,7 @@ export default {
       "wall_north_name": "North Gate Palisades",
       "wall_north_desc": "Reinforced timber and stone palisade protecting the northern main approach from siege waves.",
       "wall_south_name": "South Gate Barricades",
-      "wall_south_desc": "Heavy oak log barricades with iron brackets against flanking ash attacks.",
+      "wall_south_desc": "Heavy oak log barricades with iron brackets against flanking ember attacks.",
       "wall_west_name": "West Wall",
       "wall_west_desc": "Massive stone wall crafted from dressed ashlar along the western cliff edge.",
       "wall_east_name": "East Wall",
@@ -1568,7 +1575,7 @@ export default {
       "tower_sw_name": "Watchtower Southwest",
       "tower_sw_desc": "Frontier bastion safeguarding the western pastures and logging routes.",
       "tower_se_name": "Watchtower Southeast",
-      "tower_se_desc": "Defense tower equipped with a fortified ballista platform against airborne ash creatures.",
+      "tower_se_desc": "Defense tower equipped with a fortified ballista platform against airborne ember creatures.",
       "gate_north_name": "Main Gate (North)",
       "gate_north_desc": "Dual portcullis crafted from iron and oak planks with murder holes and drawbridge.",
       "gate_south_name": "Flank Gate (South)",
@@ -1576,12 +1583,12 @@ export default {
       "traps_outer_name": "Perimeter Stake Traps & Pitch Jars",
       "traps_outer_desc": "Concealed punji pits, tripwires, and explosive pitch pots in the settlement outskirts.",
       "lighting_ring_name": "Signal Braziers & Lantern Ring",
-      "lighting_ring_desc": "Interconnected signal braziers and ash-ward lanterns along the bastion crown.",
+      "lighting_ring_desc": "Interconnected signal braziers and ember-ward lanterns along the bastion crown.",
       "status_stable": "Stable",
       "status_repair_needed": "Repair Needed",
       "status_critical": "Critical",
       "map_title": "Settlement Map: The Fortress Ring",
-      "map_subtitle": "Defense Perimeter & Watch Sectors of Emberwatch",
+      "map_subtitle": "Defense Perimeter & Watch Sectors of Hallstein",
       "map_tip": "Interactive settlement map. Click on a fortification in the ring to view details and issue orders.",
       "detail_title": "Facility Details",
       "detail_tip": "Detailed specifications, garrison strength, and upgrade actions of the selected fortification.",
@@ -1625,10 +1632,10 @@ export default {
       "vulnerable": "Vulnerable",
       "guarded": "Guarded",
       "fortified": "Fortified Stronghold",
-      "stronghold": "Bulwark of Emberwatch"
+      "stronghold": "Bulwark of Hallstein"
     },
     "log": {
-      "torin_scouts_repelled": "Torin repelled ash scouts at the North Gate. (+40 XP)",
+      "torin_scouts_repelled": "Torin repelled ember scouts at the North Gate. (+40 XP)",
       "dogs_repelled_wolves": "Guard dogs drove off a hungry wolf pack. (+12 Wolf Pelts)",
       "timber_stolen": "Lumber thieves stole 20 wood from the sawmill. (Loss)",
       "scouts_report_bandits": "Scouting party reports bandit encampment to the west. (Threat +24%)",
@@ -1666,7 +1673,7 @@ export default {
       "status_normal": "Normal",
       "commander_group": "Garrison Command",
       "commander_name": "Commander Torin Ironmark",
-      "commander_quote": "“Vigilance is what keeps Emberwatch alive.”",
+      "commander_quote": "“Vigilance is what keeps Hallstein alive.”",
       "commander_role": "Commander of the City Watch",
       "commander_tip": "Supreme commander of the city watch. Grants a passive leadership bonus to the entire garrison.",
       "threat_tip": "Current threat level at city gates and hunger status of wild predators.",
@@ -1804,11 +1811,11 @@ export default {
       "kpi_eco": "Ecological Threat",
       "kpi_eco_tip": "Aggression potential of starving predators and displaced beasts.",
       "kpi_hum": "Humanoid Threat",
-      "kpi_hum_tip": "Activity of bandits, ash scouts, and saboteurs in the outskirts.",
+      "kpi_hum_tip": "Activity of bandits, ember scouts, and saboteurs in the outskirts.",
       "kpi_stability": "Ecosystem Stability",
       "kpi_stability_tip": "Balance between prey animals, predator population, and settlement expansion.",
       "overhunting_banner_title": "Acute overhunting detected in Darkwood!",
-      "overhunting_banner_desc": "Persistent prey shortage drives starving predators and beasts directly towards the pasture fences of Emberwatch.",
+      "overhunting_banner_desc": "Persistent prey shortage drives starving predators and beasts directly towards the pasture fences of Hallstein.",
       "filter_all": "All ({count})",
       "filter_eco": "Ecological ({count})",
       "filter_hum": "Humanoid ({count})",
@@ -1832,7 +1839,7 @@ export default {
       "sensor_prey_density": "Prey Density",
       "sensor_predator_hunger": "Predator Hunger",
       "sensor_overhunting": "Hunting Pressure / Overhunting",
-      "sensor_displacement": "Ash Displacement",
+      "sensor_displacement": "Ember Displacement",
       "timeline_title": "Threat Forecast & Attack Timeline",
       "timeline_tip": "Real-time forecast of threat progression if left unchecked by the garrison.",
       "consequences_title": "Potential Consequences of Breach",
@@ -1851,7 +1858,7 @@ export default {
       "btn_traps": "Arm Perimeter Traps",
       "btn_traps_sub": "Weakens Approaching Packs",
       "btn_braziers": "Light Pitch Braziers",
-      "btn_braziers_sub": "Deters Ash Beasts",
+      "btn_braziers_sub": "Deters Ember Beasts",
       "btn_repel": "Repel Threat (Sortie)",
       "btn_repel_sub": "Neutralizes Threat · +XP for Garrison",
       "logbook_title": "Incident & Battle Logbook",
@@ -1873,17 +1880,17 @@ export default {
       "wolves_t2": "+6h: Pack approaches outer pasture fencing.",
       "wolves_t3": "+12h: First breach attempt under cover of night.",
       "wolves_t4": "+24h: Direct pack assault on livestock if left unchecked.",
-      "ash_scouts_name": "Ash Brood Scouts",
-      "ash_scouts_desc": "Mutated scouts with ash bows probe the gates and weak points of the fortress ring.",
-      "ash_scouts_origin": "Ash Crater / North Valley Gorge",
+      "ash_scouts_name": "Ember Brood Scouts",
+      "ash_scouts_desc": "Mutated scouts with ember bows probe the gates and weak points of the fortress ring.",
+      "ash_scouts_origin": "Ember Crater / North Valley Gorge",
       "ash_scouts_target": "North Gate & Palisades",
-      "ash_scouts_cause": "The ash brood seeks damaged palisade sections in preparation for a coordinated assault.",
+      "ash_scouts_cause": "The ember brood seeks damaged palisade sections in preparation for a coordinated assault.",
       "scouts_t1": "Current: Scouts observing guard rotations at North Gate.",
       "scouts_t2": "+6h: Marking blind spots in defensive firing arcs.",
       "scouts_t3": "+12h: Sabotage attempt against gate hinges and palisades.",
       "scouts_t4": "+24h: Flare signal triggering full-scale vanguard invasion.",
-      "starving_bear_name": "Displaced Ash Bear",
-      "starving_bear_desc": "A massive bear irritated by ash toxins was spotted near the logging trails.",
+      "starving_bear_name": "Displaced Ember Bear",
+      "starving_bear_desc": "A massive bear irritated by ember toxins was spotted near the logging trails.",
       "starving_bear_origin": "Southwood Caves",
       "starving_bear_target": "Sawmill & Timber Routes",
       "starving_bear_cause": "Deforestation and heavy hunting disrupted the bear territory. It now searches storage caches for food.",
@@ -1901,7 +1908,7 @@ export default {
       "bandits_t3": "+12h: Planned ambush against afternoon supply caravan.",
       "bandits_t4": "+24h: Full raid and plunder of valuable settlement cargo.",
       "boar_pack_name": "Startled Wild Boar Sounder",
-      "boar_pack_desc": "Aggressive boars driven from hollows by ash storms churn up outlying farm fields.",
+      "boar_pack_desc": "Aggressive boars driven from hollows by ember storms churn up outlying farm fields.",
       "boar_pack_origin": "Western Brushwood",
       "boar_pack_target": "Ember Farm & Herb Garden",
       "boar_pack_cause": "Searching for roots and acorns, the boars push against the farm boundary fences.",
@@ -1930,12 +1937,12 @@ export default {
       "lore": "Lore Relics & Artifacts"
     },
     "items": {
-      "mat_timber_hardwood": { "name": "Overworld Hardwood", "lore": "Resilient ash wood harvested from the groves of Emberwatch." },
+      "mat_timber_hardwood": { "name": "Overworld Hardwood", "lore": "Resilient ashwood harvested from the groves of Hallstein." },
       "mat_granite_block": { "name": "Granite Ashlar", "lore": "Heavy Overworld masonry stone for keeps and fortress foundations." },
-      "mat_copper_ore": { "name": "Copper Ore", "lore": "Conductive raw ore mined from the upper strata of the Grey Fields." },
-      "mat_herb_cinderblossom": { "name": "Cinderblossom Herb", "lore": "Hardy medicinal flora flourishing directly upon ash-dusted soil." },
-      "mat_wheat_sheaf": { "name": "Golden Wheat Sheaf", "lore": "Staple grain harvested to nourish the citizens of Emberwatch." },
-      "mat_ash_dust": { "name": "Ash Dust", "lore": "Fine, dark mineral dust sifted from the depths of the catacombs." },
+      "mat_copper_ore": { "name": "Copper Ore", "lore": "Conductive raw ore mined from the upper strata of the Wendelauen." },
+      "mat_herb_cinderblossom": { "name": "Cinderblossom Herb", "lore": "Hardy medicinal flora flourishing directly upon ember-dusted soil." },
+      "mat_wheat_sheaf": { "name": "Golden Wheat Sheaf", "lore": "Staple grain harvested to nourish the citizens of Hallstein." },
+      "mat_ash_dust": { "name": "Ember Dust", "lore": "Fine, dark mineral dust sifted from the depths of the Sunken Archive." },
       "mat_cinder_ember": { "name": "Deep Cinder Core", "lore": "Ever-smoldering pyric coal salvaged from the deep Underworld foundries." },
       "mat_darkiron_ore": { "name": "Darkiron Ore", "lore": "High-density Underworld ore forged into hydraulic machinery and heavy shields." },
       "mat_mithril_ingot": { "name": "Mithril Ingot", "lore": "Featherlight, unbreakable techno-magical alloy of legendary strength." },
@@ -1944,14 +1951,14 @@ export default {
       "potion_health_minor": { "name": "Minor Healing Salve", "lore": "Simple tincture brewed from wild meadow herbs and fresh spring water." },
       "potion_health_major": { "name": "Major Health Potion", "lore": "Concentrated vital essence distilled according to ancient Overworld herbal lore." },
       "potion_rejuvenation": { "name": "Elixir of Two Realms", "lore": "A rare fusion of Overworld herbs and Underworld crystal extracts. Fully restores health and mana." },
-      "scroll_town_portal": { "name": "Town Portal Scroll", "lore": "Conjures a glowing azure rift leading back behind the safe ramparts of Emberwatch." },
+      "scroll_town_portal": { "name": "Town Portal Scroll", "lore": "Conjures a glowing azure rift leading back behind the safe ramparts of Hallstein." },
       "scroll_respec_talents": { "name": "Scroll of Purification", "lore": "Resets all talent points and learned abilities of your hero." },
       "curr_gold": { "name": "Gold Sovereigns", "lore": "Universal standard currency across Overworld merchants and town tradesmen." },
       "curr_cinder_shards": { "name": "Cinder Shards", "lore": "Hardened thermal energy fragments prized by Underworld artificers and alchemists." },
       "curr_vaelith_energy": { "name": "Vaelith Resonance Energy", "lore": "Pure network energy released when restoring ancient subterranean nodes." },
       "buff_vaelith_resonance": { "name": "Vaelith Resonance", "lore": "The ancient conduit grid pulses with harmonic vitality through your veins." },
       "buff_blood_both_worlds": { "name": "Blood of Two Worlds", "lore": "The sacred union of Overworld and Underworld bestows extraordinary constitution." },
-      "buff_ironclad_fortitude": { "name": "Overworld Bulwark", "lore": "Unyielding guardian spirit shielding the garrison of Emberwatch." },
+      "buff_ironclad_fortitude": { "name": "Overworld Bulwark", "lore": "Unyielding guardian spirit shielding the garrison of Hallstein." },
       "buff_underworld_machinery": { "name": "Techno-Magical Precision", "lore": "Hydraulic actuators and kinetic sights guide your strikes with pinpoint precision." },
       "lore_mothers_amulet": { "name": "Mother's Amulet", "lore": "An heirloom carved of dark basalt and amber. Unlocks forgotten seals across both realms." },
       "lore_fathers_journal_1": { "name": "Father's Journal – Fragment I", "lore": "Personal schematics documenting the Vaelith elevator and the motives behind uniting with the Overworld." },

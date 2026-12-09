@@ -634,7 +634,7 @@ export const BLD_MONUMENT_SVG = `
     </radialGradient>
   </defs>
   <rect width="160" height="100" rx="4" fill="url(#moSky)"/>
-  <!-- Golden Aura of the Ember Order -->
+  <!-- Golden Aura of the Order of Silence -->
   <circle cx="80" cy="32" r="32" fill="url(#moSun)"/>
   <!-- Stepped Marble Plinth Base -->
   <rect x="42" y="82" width="76" height="6" fill="#4d443b" stroke="#211d18" stroke-width="1.2"/>
@@ -811,7 +811,7 @@ export const TERRITORY_MINIMAP_SVG = `
   <!-- Topographic Contour Lines -->
   <path d="M15 30C35 22 65 24 85 18C105 12 125 22 135 35" stroke="#755228" stroke-width="0.8" opacity="0.6"/>
   <path d="M10 65C30 55 55 60 75 52C100 44 120 58 135 70" stroke="#755228" stroke-width="0.8" opacity="0.6"/>
-  <!-- Emberwatch Territory Boundary (Glowing Gold) -->
+  <!-- Hallstein Territory Boundary (Glowing Gold) -->
   <path d="M25 45L45 28L80 25L110 35L120 60L95 78L55 80L30 68Z" fill="#66441b" fill-opacity="0.35" stroke="#ffd87a" stroke-width="1.8" stroke-dasharray="4 2"/>
   <!-- River Whispers Thread -->
   <path d="M12 25C30 35 48 48 65 52C82 56 105 68 128 85" stroke="url(#riverGrad)" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>

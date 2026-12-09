@@ -85,7 +85,7 @@ export class BlacksmithPanel {
     this.root = panel.root;
     this.sel = null;          // uid of the item on the anvil
     this.affix = 0;           // temper: chosen affix index
-    panel.sub.innerHTML = '<b>Aldric Venn</b> — blacksmith';
+    panel.sub.innerHTML = '<b>Hedda Brunnhart</b> — blacksmith';
     this.ledger = makeLedger(G, true);
     this.quote = el('div', { class: 'eco-quote' });
     this.tabs = makeTabs(['Salvage', 'Repair', 'Temper'], (i) => this._tab(i));

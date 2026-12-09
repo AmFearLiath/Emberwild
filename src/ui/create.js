@@ -33,9 +33,9 @@ const CSS = `
 `;
 
 export const CLASS_INFO = [
-  { id: 'ironclad', name: 'Krieger (Ironclad)', res: 'Rage', desc: 'Gepanzerter Hüne mit Schild und schwerem Stahl. Zorn wächst mit jedem Schlag.', defaultPortrait: 'assets/icons/portraits/classes/warrior/Barbarian_1.png' },
-  { id: 'hexweaver', name: 'Magier (Hexweaver)', res: 'Mana', desc: 'Sturmmagier des Feuers, Frosts und Blitzes. Fragil, aber verheerend.', defaultPortrait: 'assets/icons/portraits/classes/mage/Monk_1.png' },
-  { id: 'gravecaller', name: 'Totenbeschwörer', res: 'Essence', desc: 'Knochengeweihter Beschwörer, der die Gefallenen erweckt und die Lebenden verflucht.', defaultPortrait: 'assets/icons/portraits/classes/necromancer/Necromancer_1.png' },
+  { id: 'ironclad', name: 'Glutwächter', res: 'Glut', desc: 'Erbe Uldruns: Kristallpanzer, Schild und Energieschläge. Die Glut wächst mit jedem Treffer.', defaultPortrait: 'assets/icons/portraits/classes/warrior/Barbarian_1.png' },
+  { id: 'hexweaver', name: 'Fadenweber', res: 'Resonanz', desc: 'Erbe Aethelgards: webt Fäden des Geflechts zu Feuer, Frost und Blitz. Zerbrechlich, aber verheerend.', defaultPortrait: 'assets/icons/portraits/classes/mage/Monk_1.png' },
+  { id: 'gravecaller', name: 'Echorufer', res: 'Essenz', desc: 'Erbe beider Welten: ruft gespeicherte Signaturen als Echos herbei und stört das Geflecht seiner Feinde.', defaultPortrait: 'assets/icons/portraits/classes/necromancer/Necromancer_1.png' },
 ];
 
 const PREVIEW = { x: -20, z: -79.5, cam: [-17.4, 2.3, -73.2], look: [-20.6, 1.15, -79.6] };

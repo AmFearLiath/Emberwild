@@ -21,7 +21,7 @@ import { QuestMarkers, locate } from './markers.js';
 
 /** Boss / mini-boss ids that set a flag on death (contract flags). */
 export const BOSS_IDS = ['bellWarden', 'motherDrowned', 'varkhul', 'siltAbbot', 'slagjaw', 'harrowgast'];
-const MORROW = 'Morrow Grimtallow';
+const MORROW = 'Brakk Erdfresser';
 
 function bossIdOf(p) {
   if (!p) return null;
@@ -358,7 +358,7 @@ export class QuestSystem {
       this.notify({ type: 'kill', target: 'morrowGrimtallow', area });
     }
     // the bounty hunt alpha wolf in "Die Jagd auf das Hunger-Rudel"
-    if (p.type === 'alphaAshWolf' || p.target === 'alphaAshWolf' || (p.monster && (p.monster.type === 'alphaAshWolf' || p.monster.displayName === 'Alpha-Aschewolf'))) {
+    if (p.type === 'alphaAshWolf' || p.target === 'alphaAshWolf' || (p.monster && (p.monster.type === 'alphaAshWolf' || p.monster.displayName === 'Alpha-Glutwolf'))) {
       this.setFlag('alphaAshWolfSlain', true);
       this.notify({ type: 'kill', target: 'alphaAshWolf', area });
     }

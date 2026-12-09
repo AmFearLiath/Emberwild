@@ -48,7 +48,7 @@ export class CrisisModal {
     this.modalBox = el('div', { class: 'cm-modal interactive' });
 
     // Header
-    this.titleEl = el('div', { class: 'cm-title' }, t('settlement_crises.modal_title', 'Rats-Depesche: Notlage über Emberwatch'));
+    this.titleEl = el('div', { class: 'cm-title' }, t('settlement_crises.modal_title', 'Rats-Depesche: Notlage über Hallstein'));
     this.subtitleEl = el('div', { class: 'cm-subtitle' }, t('settlement_crises.modal_subtitle', 'Strategische Lagebesprechung im Ratssaal'));
     const closeBtn = el('button', {
       class: 'cm-close',

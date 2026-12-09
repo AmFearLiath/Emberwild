@@ -6,18 +6,18 @@
 // `panel` = UI panel the NPC opens after talking (merchant / blacksmith / healer), if any.
 
 export const NPCS = {
-  aldric: { id: 'aldric', name: 'Aldric Venn', title: 'Blacksmith', panel: 'blacksmith', idle: 'hammering', voice: 'low' },
-  mirela: { id: 'mirela', name: 'Mirela Sorn', title: 'Merchant & Gambler', panel: 'merchant', idle: 'shuffling cards', voice: 'sly' },
-  oda: { id: 'oda', name: 'Sister Oda', title: 'Healer of the Ember Order', panel: 'healer', idle: 'tending candles', voice: 'soft' },
-  bram: { id: 'bram', name: 'Captain Bram Holt', title: 'Gate Warden', panel: null, idle: 'pacing the gate', voice: 'gruff' },
-  tobin: { id: 'tobin', name: 'Tobin', title: 'Farmer', panel: null, idle: 'wringing his cap', voice: 'worried' },
-  hesk: { id: 'hesk', name: 'Old Hesk', title: 'Village Elder', panel: null, idle: 'leaning on a stick', voice: 'old' },
-  lys: { id: 'lys', name: 'Lys', title: 'Village Child', panel: null, idle: 'playing with stones', voice: 'child' },
-  wren: { id: 'wren', name: 'Wren', title: "Tobin's Daughter", panel: null, idle: 'hugging a shawl', voice: 'child' },
+  aldric: { id: 'aldric', name: 'Hedda Brunnhart', title: 'Schmiedin', panel: 'blacksmith', idle: 'hammering', voice: 'low' },
+  mirela: { id: 'mirela', name: 'Tamsin Weel', title: 'Händlerin & Glücksspielerin', panel: 'merchant', idle: 'shuffling cards', voice: 'sly' },
+  oda: { id: 'oda', name: 'Maren Lichtweg', title: 'Heilerin, Freundin Aleits', panel: 'healer', idle: 'tending candles', voice: 'soft' },
+  bram: { id: 'bram', name: 'Hauptmann Oswin Hagen', title: 'Torhauptmann von Hallstein', panel: null, idle: 'pacing the gate', voice: 'gruff' },
+  tobin: { id: 'tobin', name: 'Jorin', title: 'Bauer', panel: null, idle: 'wringing his cap', voice: 'worried' },
+  hesk: { id: 'hesk', name: 'Gerlach', title: 'Alter Gelehrter', panel: null, idle: 'leaning on a stick', voice: 'old' },
+  lys: { id: 'lys', name: 'Pim', title: 'Kind aus Hallstein', panel: null, idle: 'playing with stones', voice: 'child' },
+  wren: { id: 'wren', name: 'Ilka', title: 'Jorins Tochter', panel: null, idle: 'hugging a shawl', voice: 'child' },
   kael: { id: 'kael', name: 'Kael', title: 'Holzfäller & Zimmermann', panel: null, idle: 'chopping wood', voice: 'gruff' },
   garrick: { id: 'garrick', name: 'Garrick', title: 'Stallmeister & Tierhüter', panel: null, idle: 'brushing horse', voice: 'gruff' },
   senna: { id: 'senna', name: 'Senna', title: 'Hain-Hüterin & Sammlerin', panel: null, idle: 'tending herbs', voice: 'soft' },
-  torin: { id: 'torin', name: 'Torin', title: 'Schildwache der Bastion', panel: null, idle: 'leaning on shield', voice: 'gruff' },
+  torin: { id: 'torin', name: 'Torin', title: 'Schildwache von Hallstein', panel: null, idle: 'leaning on shield', voice: 'gruff' },
   balin: { id: 'balin', name: 'Balin', title: 'Schankwirt & Braumeister', panel: null, idle: 'wiping mug', voice: 'hearty' },
   boran: { id: 'boran', name: 'Boran Felsbrecher', title: 'Steinbrecher & Bergmann', panel: null, idle: 'inspecting stones', voice: 'low' },
   darin: { id: 'darin', name: 'Darin Eisenarm', title: 'Schmiedegeselle', panel: null, idle: 'polishing blade', voice: 'low' },
@@ -25,7 +25,7 @@ export const NPCS = {
   voran: { id: 'voran', name: 'Meister Voran', title: 'Meister-Steinmetz & Architekt', panel: null, idle: 'unrolling blueprints', voice: 'low' },
   lyra: { id: 'lyra', name: 'Lyra Nachtschatten', title: 'Erz-Alchemistin & Botanikerin', panel: null, idle: 'mixing vials', voice: 'mystic' },
   theron: { id: 'theron', name: 'Theron Eisenfaust', title: 'Groß-Bestienmeister', panel: null, idle: 'whistling to birds', voice: 'gruff' },
-  kaelen: { id: 'kaelen', name: 'Kaelen der Glutwächter', title: 'Flammen-Akolyth', panel: null, idle: 'praying to ember', voice: 'soft' },
+  kaelen: { id: 'kaelen', name: 'Kaelen', title: 'Glutpfleger, einst Novize des Ordens der Stille', panel: null, idle: 'praying to ember', voice: 'soft' },
   gerwin: { id: 'gerwin', name: 'Bauer Gerwin', title: 'Gutsverwalter & Kornbauer', panel: null, idle: 'examining wheat', voice: 'low' },
   martha: { id: 'martha', name: 'Bäuerin Martha', title: 'Viehhirtin & Tierpflegerin', panel: null, idle: 'carrying bucket', voice: 'soft' },
   veda: { id: 'veda', name: 'Veda Grünfinger', title: 'Meister-Pflanzerin & Pomologin', panel: null, idle: 'tending plants', voice: 'soft' },
@@ -34,241 +34,246 @@ export const NPCS = {
 export const DIALOGUE = {
   bram: [
     { when: { ashKing: 'done' }, lines: [
-      "You did it. The sky's still grey, but it's only cloud now.",
-      "Twenty years I've stood this gate. First time I've wanted to throw it open.",
-      "Go on. Emberwatch keeps a fire for you as long as there's wood to burn.",
+      'Die Station hat dich erkannt, sagt Maren. Ich verstehe davon nichts. Ich sehe nur, dass die Auen wieder grün werden.',
+      'Zwanzig Jahre stehe ich an diesem Tor. Zum ersten Mal möchte ich es aufmachen.',
+      'Geh nur. Hallstein hält ein Feuer für dich warm, solange es Holz gibt.',
     ] },
     { when: { silentBell: 'done' }, lines: [
-      "The bell's stopped. The ghouls came thinner last night. I counted.",
-      "Whatever you're doing out there, keep doing it.",
-      "Mind the catacombs. My grandfather swore the water down there used to be sweet.",
+      'Die Glocke schweigt. Letzte Nacht kamen weniger Welklinge. Ich habe gezählt.',
+      'Was immer du da draußen tust, hör nicht damit auf.',
+      'Pass im Archiv auf. Mein Großvater schwor, das Wasser da unten sei einmal süß gewesen.',
     ] },
     { when: { trappedInTheCrypt: 'done' }, lines: [
-      "Meister Voran ist zurück! Er hat bereits die Steine am Wall inspiziert.",
-      "Ein fähiger Steinmetz ist in diesen Zeiten mehr wert als zwanzig Schwerter.",
-      "Voran steht dir nun für die Steinmetzgilde zur Seite!",
+      'Meister Voran ist zurück! Er hat schon die Steine am Wall geprüft.',
+      'Ein fähiger Steinmetz ist in diesen Zeiten mehr wert als zwanzig Schwerter.',
+      'Voran steht dir jetzt für die Steinmetzgilde zur Seite.',
     ] },
     { when: { trappedInTheCrypt: 'active' }, lines: [
-      "Meister Voran wird in der Nähe der alten Gruft im Westen der Grauen Felder vermutet.",
-      "Finde ihn, bevor die Ghule seine Zuflucht erstürmen!",
+      'Meister Voran muss bei der alten Gruft im Westen der Wendelauen sein.',
+      'Finde ihn, bevor die Welklinge seine Zuflucht stürmen!',
     ] },
     { when: { trappedInTheCrypt: 'available' }, lines: [
-      "Wanderer, Meister Voran, unser bester Baumeister, ist zu den alten Grüften aufgebrochen.",
-      "Er wollte Quader für unsere Wehrmauern bergen, aber er ist überfällig. Bitte sieh nach ihm!",
+      'Meister Voran, unser bester Baumeister, ist zu den alten Grüften aufgebrochen.',
+      'Er wollte Quader für die Wehrmauern holen, aber er ist überfällig. Sieh bitte nach ihm.',
     ] },
     { when: { ashAtTheGate: 'done' }, lines: [
-      "That was a horde, and you went through it like a scythe through barley. I owe you my gate.",
-      "Sister Oda keeps the healer's hut by the fire. She'll have use for a blade like yours.",
-      "Going north? Keep to the old fences. The ghouls don't like the fences.",
+      'Du bist durch die Meute gegangen wie eine Sense durchs Korn. Ich schulde dir mein Tor.',
+      'Maren Lichtweg hat ihre Heilstube am Feuer. Sie hat nach dir gefragt, bevor du überhaupt hier warst. Seltsam, oder?',
+      'Gehst du nach Norden? Bleib an den alten Zäunen. Die Welklinge meiden die Zäune.',
     ] },
     { when: { ashAtTheGate: 'active' }, lines: [
-      "They're at the gate! Steel up, or burn with the rest of us!",
-      "Twenty, thirty, I stopped counting. Cut them down before they reach the palisade!",
-      "Don't let them circle you. They're fast, but they're stupid.",
+      'Sie sind am Tor! Waffe hoch, oder wir gehen alle zusammen unter!',
+      'Zwanzig, dreißig, ich habe aufgehört zu zählen. Halt sie auf, bevor sie die Palisade erreichen!',
+      'Lass dich nicht einkreisen. Sie sind schnell, aber sie denken nicht.',
     ] },
     { when: 'default', lines: [
-      'Keep your weapon out. The grey never sleeps.',
-      "Gate's barred at dusk. Ash or no ash.",
-      "If you hear the bell, don't count the tolls. Just run.",
+      'Behalt die Waffe in der Hand. Draußen in den Auen schläft nichts mehr richtig.',
+      'Bei Einbruch der Dämmerung wird das Tor verriegelt. Ausnahmen gibt es keine.',
+      'Wenn du die Glocke vom Turm hörst, zähl die Schläge nicht. Lauf einfach.',
     ] },
   ],
 
   oda: [
     { when: { ashKing: 'done' }, lines: [
-      'The bells are silent and the King is ash. I did not think I would live to say either.',
-      'The Order would have rung every bell in Ashfall for you. I have only this candle. Take its light.',
-      'Rest. Then, if you must, walk into the grey again. Something always stirs.',
+      'Die Station hat dich beim Namen genannt. Aleit hätte gewusst, was das bedeutet. Ich weiß nur, dass sie stolz wäre.',
+      'Ich habe eine Kerze für sie angezündet. Sie brennt ruhig, zum ersten Mal seit Wochen.',
+      'Ruh dich aus. Der Weg nach unten läuft dir nicht davon.',
     ] },
     { when: { ashKing: 'active' }, lines: [
-      'Varkhul waits on his throne of cinders. Three hundred years have made him patient, and angry.',
-      'When the floor breaks, keep moving. A king who loses his ground loses his temper.',
-      'Go with fire, wanderer. Come back with it.',
+      'Ystra hütet die Schwelle seit dem Bruch. Sie ist kein Ungeheuer. Sie tut, was man ihr aufgetragen hat.',
+      'Wenn der Boden der Station erwacht, bleib in Bewegung.',
+      'Geh mit der Glut, Kind. Und komm mit ihr zurück.',
     ] },
     { when: { intoHollow: 'active' }, lines: [
-      "The Hollow burns beneath the cistern. Slagjaw keeps the gate of the Ash Throne.",
-      'He tended the furnace of the old court once. Now the furnace tends him.',
-      'Kill him and the gate will open. It will not want to.',
+      'Unter der Flutkammer liegen die Glutschächte. Dein Vater hat sie gekannt, das steht in jeder Zeile seiner Pläne.',
+      'Die Grabmaschine dort unten hat nie aufgehört zu arbeiten. Niemand hat ihr gesagt, dass der Krieg vorbei ist.',
+      'Hinter ihr liegt das Tor zur Station. Es wird sich nicht gern öffnen.',
     ] },
     { when: { whatSleeps: ['available', 'active'] }, lines: [
-      "The Abbot's key opens the deep stair. Below it lies the cistern, and the Mother of the Drowned.",
-      'She pulls the living down to keep her children company. When the water moves toward her, move away.',
-      'Do not let her embrace you. Nothing she embraces comes back up.',
+      'Morvels Schlüssel öffnet die Tiefentreppe. Darunter liegt die Flutkammer, und dort wacht Nereth.',
+      'Sie hält das Archiv unter Wasser, damit niemand liest, was darin steht. Wenn das Wasser zu ihr strömt, geh weg davon.',
+      'Was sie bewacht, gehört deinem Vater. Ich glaube, er wollte, dass du es findest.',
     ] },
     { when: { beneathChapel: ['available', 'active'] }, lines: [
-      'The catacombs run beneath the chapel. The Silt Abbot keeps them still, and keeps the key to the deep stair.',
-      'He was a kind man. Remember that. Then forget it.',
-      'Bring his key up into the light, and we will open the way down.',
+      'Unter dem Klangturm liegt ein Archiv aus der Zeit vor dem Bruch. Es steht seit Jahrhunderten unter Wasser.',
+      'Sein Archivar ist nie gegangen. Er sortiert noch immer, und er verwahrt den Schlüssel zur Tiefentreppe.',
+      'Bring den Schlüssel ans Licht. Dann sehen wir weiter.',
     ] },
     { when: { silentBell: 'active' }, lines: [
-      'The Bell Warden rings a bell that should not ring. Each toll wakes more of the dead.',
-      'He waits at the top of the chapel tower, beyond the Grey Fields. Follow the north road.',
-      'When the bell tolls, roll through the sound. Do not stand in it.',
+      'Die Glocke des Klangturms schlägt ohne Hand. Ein Wächter aus Bronze hält den Takt eines Siegels, das bricht.',
+      'Der Turm steht am Nordende der Wendelauen. Folge der Nordstraße.',
+      'Wenn die Glocke schlägt, roll dich durch den Klang. Bleib nicht darin stehen.',
     ] },
     { when: { ashAtTheGate: 'done' }, lines: [
-      'You held the gate. Bram does not praise easily, but he praised you.',
-      'I am Oda, last lay sister of the Ember Order. The bells were ours to keep, and we failed them.',
-      'The tower bell still tolls with a dead hand on the rope. Silence it, and the dead will thin.',
+      'Zeig mir den Splitter. Ja. Das ist Aleits. Ich habe sie gekannt, seit wir Kinder waren.',
+      'Sie hat dir nie gesagt, wer dein Vater war, nicht wahr? Sie hatte Angst. Der Orden der Stille holt Kinder, deren Aura glimmt.',
+      'Der Turm, der von selbst läutet: der Klangturm im Norden. Dorthin hat sie dich geschickt.',
     ] },
     { when: 'default', lines: [
-      'Sit by the fire a moment. Ash weighs more than it looks.',
-      'I can mend what the grey has torn. Come to me whenever you are hurt.',
-      'The Order kept one flame alight for three hundred years. Now Emberwatch keeps it.',
+      'Setz dich einen Moment ans Feuer. Du trägst mehr, als du zeigst.',
+      'Ich flicke, was die Verwerfungen aufgerissen haben. Komm zu mir, wenn du verletzt bist.',
+      'Aleit hat mir Kräuter gebracht, jeden Herbst. Ich vermisse den Geruch.',
     ] },
   ],
 
   aldric: [
     { when: { nameInAsh: 'done' }, lines: [
-      "Morrow's dead. Truly dead. I thought I'd feel lighter.",
-      "My boy went down with Morrow's tallow-gatherers and never came up. At least nothing walks in his place now.",
-      "Anything you bring to this anvil, I'll forge like it's for him.",
+      'Brakk ist tot. Ganz tot. Ich dachte, ich fühle mich danach leichter.',
+      'Mein Bruder ist mit ihm in den Hain gegangen und nie zurückgekommen. Jetzt geht wenigstens nichts mehr an seiner Stelle dort herum.',
+      'Was du auf diesen Amboss legst, schmiede ich, als wäre es für ihn.',
     ] },
     { when: { nameInAsh: 'active' }, lines: [
-      'Morrow Grimtallow made candles for the catacombs. Made them from what he found down there, too.',
-      'The ash took him and gave him back wrong. He walks the first halls with a crown of burning wicks.',
-      "Kill him. Bring nothing back. I only want to know he's gone.",
+      'Brakk war Totengräber am Ahnenhain. Die Glut hat ihn ausgezehrt und falsch zurückgegeben.',
+      'Er frisst sich durch den Boden. Erde, Stein, alles.',
+      'Mach ihm ein Ende. Bring nichts mit. Ich will nur wissen, dass er weg ist.',
     ] },
     { when: { nameInAsh: 'available' }, lines: [
-      'You climbed the tower and came back down. Then you can go lower.',
-      'There is a name I need you to hunt. Morrow Grimtallow. He took my son into the catacombs.',
-      "Do it, and I'll owe you more than iron.",
+      'Du warst auf dem Turm und bist wieder runtergekommen. Dann kannst du auch tiefer.',
+      'Es gibt einen Namen, den ich gejagt haben will. Brakk Erdfresser. Er hat meinen Bruder geholt.',
+      'Tu das, und ich schulde dir mehr als Eisen.',
     ] },
     { when: { ashAtTheGate: 'active' }, lines: [
-      'Not now! Get to the gate!',
-      "My hammer's here if anything gets over the wall.",
-      'Go!',
+      'Nicht jetzt! Zum Tor!',
+      'Mein Hammer ist hier, falls etwas über die Mauer kommt.',
+      'Los!',
     ] },
     { when: 'default', lines: [
-      "Salvage what you don't need. Scrap and dust buy more than gold in this town.",
-      "I'll mend anything you haven't lost, and coax a stubborn enchantment into something better, for a price.",
-      "Lost my son to the ash. Don't make me bury your gear as well.",
+      'Zerleg, was du nicht brauchst. Schrott und Staub sind hier mehr wert als Gold.',
+      'Ich repariere alles, was du nicht verloren hast, und mache aus einer störrischen Verzauberung etwas Besseres. Gegen Bezahlung.',
+      'Runen lesen macht noch keinen Anführer. Aber ein gutes Schwert hilft dabei.',
     ] },
   ],
 
   mirela: [
     { when: { ashKing: 'done' }, lines: [
-      'Varkhul dead and you walk in here with a straight face. The cards said you would. I said they were drunk.',
-      "For you, a discount. A small one. I'm superstitious, not sentimental.",
-      'Gamble something. Luck like yours should be spent before it spoils.',
+      'Die stille Station spricht deinen Namen, und du kommst hier rein, als wäre nichts. Die Karten haben das vorhergesagt. Ich dachte, sie wären betrunken.',
+      'Für dich gibt es Rabatt. Einen kleinen. Ich bin abergläubisch, nicht sentimental.',
+      'Versuch dein Glück. So eine Glückssträhne muss man ausgeben, bevor sie verdirbt.',
     ] },
     { when: { whatSleeps: 'done' }, lines: [
-      'You came back from the cistern smelling of salt and fear. Mostly salt.',
-      'The drowned kept odd things. Sell me whatever you dragged up.',
-      "Never whistle near water. That isn't superstition. That's advice.",
+      'Du riechst nach Archiv und nach Angst. Hauptsächlich nach Archiv.',
+      'Die alten Gelehrten haben seltsame Dinge aufbewahrt. Verkauf mir, was du mitgebracht hast.',
+      'Händler aus Uldrun? Die gab es wirklich, sagt meine Großmutter. Mit Kristall statt Münzen.',
     ] },
     { when: { silentBell: 'done' }, lines: [
-      "The bell's quiet. I slept a whole night. Do you know what that's worth? I do. To the copper.",
-      'Buy a potion. Buy three. The dead are stubborn.',
-      'Try your luck? A sealed parcel, revealed on purchase. No refunds. No curses. Probably.',
+      'Die Glocke ist still. Ich habe eine ganze Nacht durchgeschlafen. Weißt du, was das wert ist? Ich schon. Auf den Kupferling genau.',
+      'Kauf einen Trank. Kauf drei. Welklinge sind hartnäckig.',
+      'Glück versuchen? Ein versiegeltes Päckchen, beim Kauf geöffnet. Kein Umtausch. Kein Fluch. Wahrscheinlich.',
     ] },
     { when: { ashAtTheGate: 'active' }, lines: [
-      "Ghouls at the gate and you're shopping? I like you.",
-      'Go kill something. Come back and sell me what it dropped.',
-      'Spit over your left shoulder first. For luck.',
+      'Welklinge am Tor, und du gehst einkaufen? Du gefällst mir.',
+      'Geh und erledige etwas. Dann komm zurück und verkauf mir, was es fallen lassen hat.',
+      'Spuck vorher über die linke Schulter. Bringt Glück.',
     ] },
     { when: 'default', lines: [
-      "Potions, scrolls, and things whose last owners won't miss them.",
-      "Sell me what you can't carry. I pay fair. Fairly fair.",
-      'Fancy a gamble? A sealed parcel, an honest price and a dishonest smile.',
+      'Tränke, Schriftrollen und Dinge, deren Vorbesitzer sie nicht vermissen.',
+      'Verkauf mir, was du nicht tragen kannst. Ich zahle fair. Ziemlich fair.',
+      'Lust auf ein Spiel? Ein versiegeltes Päckchen, ein ehrlicher Preis und ein unehrliches Lächeln.',
     ] },
   ],
 
   tobin: [
     { when: { lostInGrey: 'done' }, lines: [
-      "Wren's home. She hasn't stopped talking about you. Neither have I.",
-      "I don't have much. What I have is yours. Take it before I cry on it.",
-      'If you pass that farmhouse again, burn it for me.',
+      'Ilka ist zu Hause. Sie redet von nichts anderem als von dir. Ich auch nicht.',
+      'Ich habe nicht viel. Was ich habe, gehört dir. Nimm es, bevor ich darauf weine.',
+      'Wenn du noch mal am Markhof vorbeikommst, zünd ihn für mich an.',
     ] },
     { when: { lostInGrey: 'active' }, lines: [
-      "She went to the old Marrow farm for her mother's shawl. The farmhouse west of the north road. Please.",
-      "She's small, and she goes quiet when she's scared. Look in the corners.",
-      "Once she sees you she'll run home. She knows the way. She just won't walk it alone.",
+      'Sie ist zum alten Markhof gegangen, wegen des Tuchs ihrer Mutter. Das Gehöft westlich der Nordstraße. Bitte.',
+      'Sie ist klein, und wenn sie Angst hat, wird sie ganz still. Schau in die Ecken.',
+      'Sobald sie dich sieht, läuft sie heim. Sie kennt den Weg. Nur allein geht sie ihn nicht.',
     ] },
     { when: { lostInGrey: 'available' }, lines: [
-      "You're the one who held the gate? Then please. My daughter, Wren. She's out there.",
-      'She slipped out at dusk. The ghouls came after.',
-      "I can't fight. I can only ask.",
+      'Du hast das Tor gehalten? Dann bitte. Meine Tochter Ilka. Sie ist da draußen.',
+      'Sie hat sich in der Dämmerung rausgeschlichen. Danach kamen die Welklinge.',
+      'Ich kann nicht kämpfen. Ich kann nur bitten.',
     ] },
     { when: 'default', lines: [
-      'Wren? Wren!',
-      'Has anyone seen my girl?',
-      'She was right here. She was right here a moment ago.',
+      'Ilka? Ilka!',
+      'Hat jemand mein Mädchen gesehen?',
+      'Sie war gerade noch hier. Gerade eben noch.',
     ] },
   ],
 
   hesk: [
     { when: { kindleTheFlame: 'done' }, lines: [
-      "Die Flamme ist geweiht! Kaelen hütet die ewige Glut in der Schmiede.",
-      "Solange dieses Feuer brennt, hat die Dunkelheit keine Macht über Emberwatch.",
-      "Möge der Glut-Orden wiederauferstehen!",
+      'Die Flamme brennt! Kaelen hütet die reine Glut jetzt in der Schmiede.',
+      'Weißt du, was das ist? Geflecht-Energie, die ruhig fließt. In meinen Büchern steht, so sah es vor dem Bruch überall aus.',
+      'Ich habe vierzig Jahre geglaubt, das seien Legenden. Ich war ein Narr. Ein gut belesener Narr.',
     ] },
     { when: { kindleTheFlame: 'active' }, lines: [
-      "Der reine Asche-Glutstein liegt auf dem alten Ritualaltar beim Weeping Shrine.",
-      "Bringe ihn mir, damit Kaelen das Weiheritual vollenden kann!",
+      'Der reine Glutstein liegt auf dem alten Altar an der Resonanzstätte am Ahnenhain.',
+      'Bring ihn mir, damit Kaelen die Flamme entzünden kann.',
     ] },
     { when: { kindleTheFlame: 'available' }, lines: [
-      "Die Runenschmiede braucht die unvergängliche Glut. Akolyth Kaelen wartet darauf, gerufen zu werden.",
-      "Berge den reinen Asche-Glutstein aus den Grauen Feldern!",
+      'Die Runenschmiede braucht reine Glut, keine verwilderte. Kaelen weiß, wie man sie hütet.',
+      'Hol mir den reinen Glutstein aus den Wendelauen!',
     ] },
     { when: { weepingShrine: 'done' }, lines: [
-      "The shrine's dry. Dry! Haven't seen it dry since I had teeth.",
-      'My mother prayed at that stone. Her mother too. Might be I pray there myself, now it has stopped crying.',
-      "Here, take this. Found it in a boot. Not my boot. Don't ask.",
+      'Die Stätte ist trocken. Trocken! So habe ich sie nicht mehr gesehen, seit ich Zähne hatte.',
+      'Meine Mutter hat an diesem Stein gebetet. Ihre Mutter auch. Vielleicht tue ich es jetzt selbst, wo er aufgehört hat zu weinen.',
+      'Hier, nimm das. Hab ich in einem Stiefel gefunden. Nicht in meinem. Frag nicht.',
     ] },
     { when: { weepingShrine: 'active' }, lines: [
-      "The weeping shrine, in the graveyard. Touch the stone and it'll weep blood, and the dead will come to drink.",
-      "Hold your ground through three waves of them. Then it'll stop. Or you will.",
-      'Bring it peace. Or bring back what is left of its peace. Either will do.',
+      'Die weinende Resonanzstätte, am Ahnenhain. Berühr den Stein, dann weint er Glut, und die Welklinge kommen, um davon zu trinken.',
+      'Halte drei Wellen durch. Dann hört es auf. Oder du.',
+      'Bring ihm Ruhe. Das ist alles, was ein Stein braucht. Und ein alter Mann.',
     ] },
     { when: { weepingShrine: 'available' }, lines: [
-      'You! Yes, you, with the sword and the face. The shrine in the graveyard is weeping again.',
-      'Weeping blood, mind. Not water. Water I could live with.',
-      'Someone has to cleanse it, and my knees have opinions.',
+      'Du! Ja, du, mit dem Schwert und dem Gesicht. Der Stein am Ahnenhain weint wieder.',
+      'Er weint Glut, wohlgemerkt. Kein Wasser. Mit Wasser könnte ich leben.',
+      'Jemand muss ihn beruhigen, und meine Knie haben dazu eine Meinung.',
+    ] },
+    { when: { silentBell: 'done' }, lines: [
+      'Du hast die Inschrift im Turm gelesen? Einfach so? Diese Schrift ist seit vierhundert Jahren tot.',
+      'Ich habe mein ganzes Leben versucht, drei Zeichen davon zu entziffern. Drei.',
+      'Komm wieder, wenn du mehr findest. Bitte. Ich bin zu alt, um vor Neid zu sterben.',
     ] },
     { when: 'default', lines: [
-      'Did I ever tell you about the year the bells rang backwards? No? Neither did I.',
-      'Ash in the soup again. Adds flavour. Adds ash.',
-      'When I was young the fields were gold. Then grey. Next they will be something worse, mark me.',
+      'Habe ich dir schon von dem Jahr erzählt, in dem die Glocke rückwärts geschlagen hat? Nein? Ich mir auch nicht.',
+      'Vor dem Bruch, sagen die alten Bücher, konnte man das Geflecht singen hören. Ich höre nur meinen Magen.',
+      'Als ich jung war, waren die Auen golden. Jetzt welken sie an den Rändern. Merk dir meine Worte.',
     ] },
   ],
 
   lys: [
     { when: { ashKing: 'done' }, lines: [
-      "Is it over? Is it really over? Mama says the sky might go blue!",
-      "I drew you. You're the tall one with the fire. The ugly one is the Ash King.",
-      "When I grow up I'm going to fight monsters too. Smaller ones.",
+      'Ist es vorbei? Wirklich? Mama sagt, die Auen werden wieder ganz grün!',
+      'Ich hab dich gemalt. Du bist die große Gestalt mit dem Leuchten. Die Hässliche ist die Wächterin.',
+      'Wenn ich groß bin, kämpfe ich auch gegen Verwerfungen. Gegen kleinere.',
     ] },
     { when: { lostInGrey: 'done' }, lines: [
-      "Wren's back! She says you're taller than the gate.",
-      "We're playing Ash King and Hero. I'm the hero. Wren's the ash.",
-      'Did you really see a ghoul up close? Did it smell?',
+      'Ilka ist wieder da! Sie sagt, du bist größer als das Tor.',
+      'Wir spielen Held und Welkling. Ich bin der Held. Ilka ist der Welkling.',
+      'Hast du wirklich einen Welkling aus der Nähe gesehen? Hat er gestunken?',
     ] },
     { when: { lostInGrey: 'active' }, lines: [
-      "You're going to find Wren? She hides in cupboards when she's scared.",
-      "She has a red ribbon. You'll see it. Everything else out there is grey.",
-      'Bring her back. She owes me a button.',
+      'Du suchst Ilka? Wenn sie Angst hat, versteckt sie sich in Schränken.',
+      'Sie hat ein rotes Band. Das siehst du sofort.',
+      'Bring sie zurück. Sie schuldet mir noch einen Knopf.',
     ] },
     { when: 'default', lines: [
-      'Are you a hero? You look like a hero. A dirty one.',
-      "Old Hesk says if you catch ash on your tongue you'll dream of the Hollow.",
-      "Captain Bram let me hold his helmet once. It's heavy. Is yours heavy?",
+      'Bist du ein Held? Du siehst aus wie ein Held. Wie ein dreckiger.',
+      'Der alte Gerlach sagt, wenn man Glutstaub auf der Zunge fängt, träumt man von Uldrun.',
+      'Hauptmann Hagen hat mich mal seinen Helm halten lassen. Der ist schwer. Ist deiner auch schwer?',
     ] },
   ],
 
   wren: [
     { when: { lostInGrey: 'done' }, lines: [
-      "Thank you for finding me. I'm never going near the Marrow farm again.",
-      "Papa says I'm not allowed past the campfire until I'm forty.",
-      'Lys says you smell like smoke. I said heroes are supposed to.',
+      'Danke, dass du mich gefunden hast. Ich gehe nie wieder zum Markhof.',
+      'Papa sagt, ich darf erst wieder übers Lagerfeuer hinaus, wenn ich vierzig bin.',
+      'Pim sagt, du riechst nach Rauch. Ich hab gesagt, Helden müssen so riechen.',
     ] },
     { when: { lostInGrey: 'active' }, lines: [
-      'You came for me? Papa sent you? I knew he would.',
-      "I'm not scared. I'm just... I'll run home now. I know the way.",
-      "Don't follow me! The ghouls will follow you!",
+      'Du bist meinetwegen gekommen? Hat Papa dich geschickt? Ich wusste es.',
+      'Ich hab keine Angst. Ich bin nur ... ich lauf jetzt heim. Ich kenne den Weg.',
+      'Lauf mir nicht nach! Sonst laufen die Welklinge dir nach!',
     ] },
     { when: 'default', lines: [
-      'Hello.',
-      "Papa says not to talk to strangers. You're not strange. Are you?",
-      'Mama used to sing by the fire. I hum it sometimes, so the fire remembers.',
+      'Hallo.',
+      'Papa sagt, ich soll nicht mit Fremden reden. Du bist nicht fremd. Oder?',
+      'Mama hat immer am Feuer gesungen. Ich summe es manchmal, damit das Feuer sich erinnert.',
     ] },
   ],
 
@@ -276,11 +281,11 @@ export const DIALOGUE = {
     { when: { theForgottenGreenhouse: 'done' }, lines: [
       "Lyra ist wohlbehalten zurück! Sie hat bereits seltene Sporen im Druiden-Hain ausgesät.",
       "Mit ihrer Alchemie wird unser Heilgarten in voller Pracht erblühen!",
-      "Danke, dass du sie vor den Klauen der Ghule gerettet hast.",
+      "Danke, dass du sie vor den Klauen der Welklinge gerettet hast.",
     ] },
     { when: { theForgottenGreenhouse: 'active' }, lines: [
-      "Das Konservatorium liegt im Norden der Grauen Felder.",
-      "Die Aschebrut schleicht um das alte Glas. Bitte beeile dich!",
+      "Das Konservatorium liegt im Norden der Wendelauen.",
+      "Die Glutbrut schleicht um das alte Glas. Bitte beeile dich!",
     ] },
     { when: { theForgottenGreenhouse: 'available' }, lines: [
       "Wanderer! Lyra hat sich im alten Gewächshaus verschanzt, um heilige Keime zu bewahren.",
@@ -288,7 +293,7 @@ export const DIALOGUE = {
     ] },
     { when: 'default', lines: [
       "Die Erde atmet wieder auf, seit du die Haine reinigst.",
-      "Jede Knospe, die blüht, schwächt den Aschefluch ein kleines Stückchen mehr.",
+      "Jede Knospe, die blüht, schwächt den Glutfluch ein kleines Stückchen mehr.",
     ] },
   ],
 
@@ -298,11 +303,11 @@ export const DIALOGUE = {
       "Mit seiner Hilfe werden unsere Zuchterfolge im Bestiarium legendär!",
     ] },
     { when: { theIronHound: 'active' }, lines: [
-      "Theron folgt den Fährten einer wilden Aschebestie nahe dem Weeping Shrine.",
+      "Theron folgt den Fährten einer wilden Glutbestie nahe dem Weeping Shrine.",
       "Er ist ein meisterhafter Tierhüter, aber die Übermacht ist groß!",
     ] },
     { when: { theIronHound: 'available' }, lines: [
-      "Groß-Bestienmeister Theron ist in die Grauen Felder gezogen.",
+      "Groß-Bestienmeister Theron ist in die Wendelauen gezogen.",
       "Er sucht nach seltenen Bestien-Genen für unsere Stallungen. Stehe ihm bei!",
     ] },
     { when: 'default', lines: [
@@ -313,7 +318,7 @@ export const DIALOGUE = {
 
   kael: [
     { when: 'default', lines: [
-      "Gutes Eichen- und Kiefernholz für neue Dächer in Emberwatch!",
+      "Gutes Eichen- und Kiefernholz für neue Dächer in Hallstein!",
       "Das Sägewerk läuft auf Hochtouren, solange wir frische Stämme haben.",
       "Wenn du Bauholz brauchst, sprich mich jederzeit an!",
     ] },
@@ -323,32 +328,32 @@ export const DIALOGUE = {
     {
       when: { bounty_wolves_hunger: 'done' },
       lines: [
-        "Der Schädel des Alpha-Wolfs schmückt nun die Bastionsmauer. Das Aschewolf-Rudel ist zerstreut!",
-        "Dank dir sind die Westweiden und das Vieh von Emberwatch vorerst sicher, Wanderer.",
+        "Der Schädel des Alpha-Wolfs schmückt nun die Bastionsmauer. Das Glutwolf-Rudel ist zerstreut!",
+        "Dank dir sind die Westweiden und das Vieh von Hallstein vorerst sicher, Wanderer.",
         "Die Garnison ehrt deinen Mut. Halte deine Klinge stets scharf!",
       ],
     },
     {
       when: { bounty_wolves_hunger: 'active' },
       lines: [
-        "Hast du das Rudel im Nordwesten der Grauen Felder aufgespürt? Sei auf der Hut – der Alpha-Wolf ist riesig und von der Asche verseucht.",
+        "Hast du das Rudel im Nordwesten der Wendelauen aufgespürt? Sei auf der Hut – der Alpha-Wolf ist riesig und von der Glut verseucht.",
         "Bringe mir seinen Schädel, sobald er gefallen ist. Erst dann können unsere Hirten wieder ruhig schlafen!",
       ],
     },
     {
       when: { bounty_wolves_hunger: 'available' },
       lines: [
-        "Sei gegrüßt, Wanderer! Die Späher schlagen Alarm: Ein hungriges Aschewolf-Rudel rückt auf die Westweiden vor.",
+        "Sei gegrüßt, Wanderer! Die Späher schlagen Alarm: Ein hungriges Glutwolf-Rudel rückt auf die Westweiden vor.",
         "Ihre Zähne reißen bereits unser Jungvieh. Wenn wir den Alpha-Wolf nicht zur Strecke bringen, durchbrechen sie die Vorposten!",
-        "Reite in den Nordwesten der Grauen Felder, bezwinge das Biest und bringe mir seinen Schädel!",
+        "Reite in den Nordwesten der Wendelauen, bezwinge das Biest und bringe mir seinen Schädel!",
       ],
     },
     {
       when: 'default',
       lines: [
-        "Die Nordtor-Bastion steht felsenfest. Keine Aschebrut dringt unbemerkt vor.",
-        "Für Emberwatch und den Glut-Orden!",
-        "Halt die Augen offen da draußen in den Grauen Feldern.",
+        "Die Nordtor-Bastion steht felsenfest. Keine Glutbrut dringt unbemerkt vor.",
+        "Für Hallstein und die Wendelauen!",
+        "Halt die Augen offen da draußen in den Wendelauen.",
       ],
     },
   ],
@@ -357,7 +362,7 @@ export const DIALOGUE = {
     { when: 'default', lines: [
       "Tritt ein in den „Goldenen Funken“! Ein warmer Humpen vertreibt jede Kälte.",
       "Die Karawanen bringen Geschichten und Gold aus allen sicheren Winkeln.",
-      "Auf dein Wohl, Held von Emberwatch!",
+      "Auf dein Wohl, Held von Hallstein!",
     ] },
   ],
 
@@ -371,7 +376,7 @@ export const DIALOGUE = {
 
   darin: [
     { when: 'default', lines: [
-      "Meister Aldric hat mir gezeigt, wie man Glutstahl richtig kühlt.",
+      "Meisterin Hedda hat mir gezeigt, wie man Glutstahl richtig kühlt.",
       "Ich halte den Schmelzofen heiß, damit jede Klinge rasiermesserscharf wird.",
       "Immer das Eisen schlagen, solange es rot glüht!",
     ] },
@@ -380,15 +385,15 @@ export const DIALOGUE = {
   elise: [
     { when: 'default', lines: [
       "Willkommen an unserer Festtafel! Probier den heißen Kräutersud.",
-      "Nach einem harten Tag im Ascheland tut ein gutes Essen der Seele gut.",
+      "Nach einem harten Tag im Welkland tut ein gutes Essen der Seele gut.",
       "Das Lachen der Dorfbewohner kehrt langsam wieder zurück.",
     ] },
   ],
 
   voran: [
     { when: 'default', lines: [
-      "Dank dir bin ich den Klauen der Ghule entkommen!",
-      "Meine Pläne für monumentale Bauten sind fertig. Emberwatch wird unbezwingbar!",
+      "Dank dir bin ich den Klauen der Welklinge entkommen!",
+      "Meine Pläne für monumentale Bauten sind fertig. Hallstein wird unbezwingbar!",
       "Solider Stein ist das Rückgrat jeder Festung.",
     ] },
   ],
@@ -397,7 +402,7 @@ export const DIALOGUE = {
     { when: 'default', lines: [
       "Die Sporenproben sind unversehrt! Die Keimkraft ist überwältigend.",
       "Im Druiden-Gewächshaus destilliere ich wertvolle Mutagene für deine Tierzucht.",
-      "Gemeinsam lassen wir die Natur über die Asche triumphieren!",
+      "Gemeinsam lassen wir die Natur über die Glut triumphieren!",
     ] },
   ],
 
@@ -420,21 +425,21 @@ export const DIALOGUE = {
   gerwin: [
     { when: { theAshHarvest: 'done' }, lines: [
       "Dank deines Mutes haben wir das uralte Saatgut aus den Ruinen der Holloway-Farm gerettet!",
-      "Unsere Felder schlagen wieder Wurzeln. Bald duftet ganz Emberwatch nach frisch gebackenem Brot.",
+      "Unsere Felder schlagen wieder Wurzeln. Bald duftet ganz Hallstein nach frisch gebackenem Brot.",
       "Solange die Farm steht, wird niemand in dieser Zuflucht Hunger leiden müssen.",
     ] },
     { when: { theAshHarvest: 'active' }, lines: [
-      "Die Ascheplünderer halten das Silo auf der Holloway-Farm im Osten besetzt.",
+      "Die Glutplünderer halten das Silo auf der Holloway-Farm im Osten besetzt.",
       "Hol das Ur-Saatgut zurück, Wanderer! Ohne neues Korn geht uns bald der Vorrat aus.",
     ] },
     { when: { theAshHarvest: 'available' }, lines: [
       "Sei gegrüßt, Wanderer! Unsere Vorräte schwinden, doch in den Ruinen der alten Holloway-Farm lagert noch keimfähiges Saatgut.",
-      "Kannst du die Ascheplünderer vertreiben und das Saatgut bergen? Ich belohne dich reich!",
+      "Kannst du die Glutplünderer vertreiben und das Saatgut bergen? Ich belohne dich reich!",
     ] },
     { when: 'default', lines: [
       "Gute, fruchtbare Erde und reines Quellwasser... daraus wächst das Überleben unserer Stadt.",
       "Die Farmtiere fühlen sich wohl, und das Getreide wiegt sich im Wind.",
-      "Wer sät, der wird auch ernten – selbst im Schatten der Asche.",
+      "Wer sät, der wird auch ernten – selbst im Schatten der Glut.",
     ] },
   ],
 
@@ -445,11 +450,11 @@ export const DIALOGUE = {
       "Die Tiere spüren, dass du ein Freund der Natur bist.",
     ] },
     { when: { lostLivestock: 'active' }, lines: [
-      "Drei unserer Weidetiere irren durch die Ascheebenen der Grey Fields umher.",
+      "Drei unserer Weidetiere irren durch die Welkebenen der Wendelauen umher.",
       "Bitte finde sie und bringe sie unversehrt zu unserer Koppel zurück!",
     ] },
     { when: { lostLivestock: 'available' }, lines: [
-      "Oh weh, Wanderer! Asche-Wölfe haben den Koppelzaun durchbrochen und unsere Tiere verjagt.",
+      "Oh weh, Wanderer! Glut-Wölfe haben den Koppelzaun durchbrochen und unsere Tiere verjagt.",
       "Kannst du nach ihnen suchen, bevor ihnen etwas Schreckliches zustößt?",
     ] },
     { when: 'default', lines: [
@@ -461,7 +466,7 @@ export const DIALOGUE = {
 
   veda: [
     { when: 'default', lines: [
-      "Willkommen auf den Ember-Plantagen! Die Knospen treiben trotz der Aschekruste wieder aus.",
+      "Willkommen auf den Ember-Plantagen! Die Knospen treiben trotz der Glutkruste wieder aus.",
       "Frisches Obst, süße Beeren und heilsame Wurzeln stärken den Körper für weite Reisen.",
       "Wenn du Arbeiter auf die Plantage schickst, können wir doppelt so viele Früchte ernten!",
     ] },
@@ -474,13 +479,13 @@ export const BARKS = {
     "They're at the gate!",
     'Hold the road! Hold it!',
     "Here they come, over the hill! Don't let them reach the wall!",
-    'Burn them back into the grey!',
+    'Treibt sie zurück in die Verwerfung!',
   ],
   bramHordeCleared: ['That was the last of them! Get inside, before the next wave smells you!'],
   villagers: [
     'Did you hear the bell last night?',
     'Wood for the fire. Always wood for the fire.',
-    'Mind the ash on the steps.',
+    'Mind the ember dust on the steps.',
     'They say the dead are thinner on the north road now.',
   ],
 };

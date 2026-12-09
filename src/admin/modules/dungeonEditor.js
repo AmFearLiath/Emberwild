@@ -40,7 +40,7 @@ import { DungeonPlaytestController } from './dungeonPlaytestEngine.js';
 export const DUNGEON_SETTINGS = {
   catacombs: {
     id: 'catacombs',
-    name: '💀 Die Versunkenen Katakomben (Gruft & Krypta)',
+    name: '💀 Das versunkene Archiv (Gruft & Krypta)',
     subtitle: 'Feuchter Schieferstein, türkis-grüner Nebel, Kerzenschein und dunkle Wasserbecken.',
     fogColor: '#081514',
     fogDensity: 0.022,
@@ -56,8 +56,8 @@ export const DUNGEON_SETTINGS = {
   },
   hellmaw: {
     id: 'hellmaw',
-    name: '🔥 Höllenschlund & Unterwelt (Abyssal Netherworld)',
-    subtitle: 'Schwarzer Basalt, glühende Magma-Adern, brodelnde Lava-Gräben und Aschestürme.',
+    name: '🔥 Glutschacht & Unterwelt (Abyssal Netherworld)',
+    subtitle: 'Schwarzer Basalt, glühende Magma-Adern, brodelnde Lava-Gräben und Glutstürme.',
     fogColor: '#1a0505',
     fogDensity: 0.026,
     ambientColor: '#d94826',
@@ -110,7 +110,7 @@ export const DUNGEON_SETTINGS = {
 export const DUNGEON_TEXTURES = [
   {
     id: 'tex_catacombs_flagstone',
-    name: 'Katakomben-Schieferplatten',
+    name: 'Archiv-Schieferplatten',
     category: 'stone',
     baseHex: '#354442',
     accentHex: '#1d2826',
@@ -136,7 +136,7 @@ export const DUNGEON_TEXTURES = [
   },
   {
     id: 'tex_hellmaw_basalt',
-    name: 'Höllenschlund-Basalt (Magma-Adern)',
+    name: 'Glutschacht-Basalt (Magma-Adern)',
     category: 'hell',
     baseHex: '#241818',
     accentHex: '#120a0a',
@@ -209,7 +209,7 @@ export const DUNGEON_PALETTE = {
   floors: [
     { id: 'floor_stone', category: 'floors', name: 'Steinplatten-Boden', icon: '⬛', footprint: '2×2m', color: '#3b4d4b', desc: 'Solider, begehbarer Dungeon-Boden.' },
     { id: 'floor_grate', category: 'floors', name: 'Eisengitter-Boden', icon: '🪟', footprint: '2×2m', color: '#4a433d', desc: 'Metallrost über den Tiefen.' },
-    { id: 'floor_liquid', category: 'floors', name: 'Wasser- / Lava-Graben', icon: '🌊', footprint: '2×2m', color: '#1d688a', desc: 'Flüssigkeitsbecken (Wasser in Katakomben, Lava im Höllenschlund).' },
+    { id: 'floor_liquid', category: 'floors', name: 'Wasser- / Lava-Graben', icon: '🌊', footprint: '2×2m', color: '#1d688a', desc: 'Flüssigkeitsbecken (Wasser in Archiv, Lava im Glutschacht).' },
     { id: 'floor_ritual', category: 'floors', name: 'Ritual- & Runenplattform', icon: '۞', footprint: '2×2m', color: '#6b4c8c', desc: 'Verzierte Plattform für Altäre, Bosse oder Rätsel.' },
   ],
   walls: [
@@ -256,13 +256,13 @@ export const DUNGEON_PALETTE = {
 };
 
 export const DUNGEON_CREATURES = [
-  { id: 'ghoulDrowned', name: 'Ertrunkener Ghul (Nahkampf-Schar)', role: 'monster', defaultCount: 6, defaultHpMult: 1.0, defaultDmgMult: 1.0 },
+  { id: 'ghoulDrowned', name: 'Ertrunkener Welkling (Nahkampf-Schar)', role: 'monster', defaultCount: 6, defaultHpMult: 1.0, defaultDmgMult: 1.0 },
   { id: 'skeletonWarrior', name: 'Skelett-Krieger (Kryptawache)', role: 'monster', defaultCount: 4, defaultHpMult: 1.2, defaultDmgMult: 1.1 },
   { id: 'archer', name: 'Knochen-Bogenschütze (Fernkampf)', role: 'monster', defaultCount: 3, defaultHpMult: 0.85, defaultDmgMult: 1.25 },
   { id: 'knight', name: 'Verfluchter Dunkelritter (Schwer)', role: 'monster', defaultCount: 2, defaultHpMult: 2.0, defaultDmgMult: 1.5 },
   { id: 'shieldbearer', name: 'Gruft-Schildträger (Bollwerk)', role: 'monster', defaultCount: 2, defaultHpMult: 2.5, defaultDmgMult: 1.0 },
-  { id: 'hellhound', name: 'Höllenschlund-Bluthund (Schnell)', role: 'monster', defaultCount: 5, defaultHpMult: 1.1, defaultDmgMult: 1.35 },
-  { id: 'ashDemon', name: 'Asche-Dämon der Unterwelt', role: 'monster', defaultCount: 3, defaultHpMult: 1.8, defaultDmgMult: 1.6 },
+  { id: 'hellhound', name: 'Glutschacht-Bluthund (Schnell)', role: 'monster', defaultCount: 5, defaultHpMult: 1.1, defaultDmgMult: 1.35 },
+  { id: 'ashDemon', name: 'Glut-Dämon der Unterwelt', role: 'monster', defaultCount: 3, defaultHpMult: 1.8, defaultDmgMult: 1.6 },
   { id: 'siltAbbot', name: '👹 Der Schlamm-Abt (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 5.0, defaultDmgMult: 2.2 },
   { id: 'hellWardenMalakor', name: '👹 Höllenwächter Malakor (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 6.5, defaultDmgMult: 2.5 },
   { id: 'cryptExecutioner', name: '👹 Krypta-Scharfrichter Vorn (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 5.5, defaultDmgMult: 2.4 },
@@ -497,7 +497,7 @@ export class AdminDungeonEditorModule {
     const floor2 = this._createStarterFloor(2, 'Ebene 2: Versunkenes Sanktuarium', 'catacombs');
     return {
       id: 'dng_drowned_catacombs_custom',
-      name: 'Die Versunkenen Katakomben',
+      name: 'Das versunkene Archiv',
       setting: 'catacombs',
       recommendedLevel: 8,
       textureConfig: {
@@ -514,10 +514,10 @@ export class AdminDungeonEditorModule {
   }
 
   _createDefaultHellmawDungeon() {
-    const floor1 = this._createStarterFloor(1, 'Ebene 1: Schlund der Asche', 'hellmaw');
+    const floor1 = this._createStarterFloor(1, 'Ebene 1: Schlund der Glut', 'hellmaw');
     return {
       id: 'dng_hellmaw_citadel',
-      name: 'Höllenschlund von Kaelor',
+      name: 'Glutschacht von Kaelor',
       setting: 'hellmaw',
       recommendedLevel: 22,
       textureConfig: {
@@ -634,7 +634,7 @@ export class AdminDungeonEditorModule {
       rot: 0,
       portalConfig: {
         targetDestination: 'greyfields_chapel',
-        targetLabel: 'Oberfläche: Kapelle der Grauen Felder',
+        targetLabel: 'Oberfläche: Kapelle der Wendelauen',
         spawnCondition: 'immediate',
         conditionTargetId: '',
       },

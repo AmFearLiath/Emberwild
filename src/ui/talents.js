@@ -106,7 +106,7 @@ export class TalentPanel {
     const tree = T.tree(cls);
     clear(this.branchesEl);
     this.nodeEls.clear(); this.lineEls.length = 0; this.branchEls.clear();
-    const clsName = G.t?.(`create.classes.${cls}.name`) || ({ ironclad: 'Ironclad', hexweaver: 'Hexweaver', gravecaller: 'Gravecaller' }[cls] || cls);
+    const clsName = G.t?.(`create.classes.${cls}.name`) || ({ ironclad: 'Glutwächter', hexweaver: 'Fadenweber', gravecaller: 'Echorufer' }[cls] || cls);
     this.titleCls.textContent = `— ${clsName}`;
     const ptsWord = G.t?.('talents.points') || 'POINTS';
     for (const b of tree.branches) {
@@ -414,5 +414,5 @@ function respecCostText() {
   const E = G.economy;
   if (!E || typeof E.respecCost !== 'function') return 'Respeccing is free.';
   const c = E.respecCost();
-  return c > 0 ? `It costs ${c.toLocaleString('en-US')} gold (Sister Oda asks the same).` : 'Your first respec is free; later ones cost gold.';
+  return c > 0 ? `It costs ${c.toLocaleString('en-US')} gold (Maren Lichtweg asks the same).` : 'Your first respec is free; later ones cost gold.';
 }

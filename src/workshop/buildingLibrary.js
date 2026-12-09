@@ -24,7 +24,7 @@ export const OFFICIAL_PRESET_BUILDINGS = [
     originalId: 'town_campfire',
     name: 'Zentrales Ratsfeuer der Flamme',
     category: 'citadel',
-    description: 'Monumentales Ratsfeuer im Herzen von Emberwatch mit vier Versammlungsbänken und Holzvorrat.',
+    description: 'Monumentales Ratsfeuer im Herzen von Hallstein mit vier Versammlungsbänken und Holzvorrat.',
     components: [
       { id: 'c1', assetId: 'part_prop_campfire', position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
       { id: 'c2', assetId: 'part_prop_bench', position: { x: -0.2, y: 0, z: -3.6 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
@@ -108,9 +108,9 @@ export const OFFICIAL_PRESET_BUILDINGS = [
   {
     id: 'official_town_waypoint',
     originalId: 'town_waypoint',
-    name: 'Wegstein-Obelisk von Emberwatch',
+    name: 'Station-Obelisk von Hallstein',
     category: 'sanctuary',
-    description: 'Uralter Wegstein mit arkaner Schwingung für Schnellreise und Teleportation.',
+    description: 'Uralter Station mit arkaner Schwingung für Schnellreise und Teleportation.',
     components: [
       { id: 'w1', assetId: 'part_prop_waypoint', position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.1, y: 1.1, z: 1.1 }, tint: null },
     ],
@@ -184,7 +184,7 @@ function createStarterBlueprints() {
     name: 'Gelehrten-Pavillon der Zitadelle',
     description: 'Überdachter Skriptorium-Pavillon mit Buchwand und Wandlaternen.',
     category: 'citadel',
-    authorName: 'Orden der Aschewacht',
+    authorName: 'Orden der Glutwacht',
   });
   pavilion.id = 'starter_scholars_pavilion';
   pavilion.metadata.visibility = 'public';

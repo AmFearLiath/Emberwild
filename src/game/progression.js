@@ -138,7 +138,7 @@ export class Progression {
     fx.burst('gold', x, 2.7, z, { count: 5, light: false });
     G.cam?.shake(0.16, 0.4);
     // the HUD shows the level-up banner (it listens to player:levelup); fall back to the generic banner without it
-    if (!document.getElementById('hud-levelup')) G.ui?.banner?.(`Level ${level}`, level >= MAX_LEVEL ? 'The ash bows to you' : 'You grow stronger', 2.6);
+    if (!document.getElementById('hud-levelup')) G.ui?.banner?.(`Level ${level}`, level >= MAX_LEVEL ? 'The Weave bows to you' : 'You grow stronger', 2.6);
   }
 
   update(dt, realDt) {

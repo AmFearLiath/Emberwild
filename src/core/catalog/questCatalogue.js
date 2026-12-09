@@ -46,9 +46,9 @@ export const EMBERWILD_LORE_QUESTS = [
     requires: [],
     autoStart: true,
     summary: 'Finde das im Hof der Mutter verborgene Erbstück und das alte Siegel.',
-    description: 'Bevor deine Mutter einschlief, vertraute sie dir an, dass dein Vater nicht von dieser Welt stammte. Unter den Dielen des alten Hauses liegt ein uraltes Amulett und ein Hinweis auf eine verborgene Ruine in den Grauen Feldern.',
+    description: 'Bevor deine Mutter einschlief, vertraute sie dir an, dass dein Vater nicht von dieser Welt stammte. Unter den Dielen des alten Hauses liegt ein uraltes Amulett und ein Hinweis auf eine verborgene Ruine in den Wendelauen.',
     objectives: [
-      { id: 'search_cottage', type: 'interact', target: 'mothers_chest', count: 1, area: 'town', text: 'Untersuche die Truhe der Mutter in Emberwatch' },
+      { id: 'search_cottage', type: 'interact', target: 'mothers_chest', count: 1, area: 'town', text: 'Untersuche die Truhe der Mutter in Hallstein' },
       { id: 'examine_amulet', type: 'collect', target: 'lore_mothers_amulet', count: 1, area: 'town', text: 'Nimm das uralte Sonnen- und Tiefenstein-Amulett an dich' },
     ],
     rewards: {
@@ -71,7 +71,7 @@ export const EMBERWILD_LORE_QUESTS = [
     requires: ['ew_act1_mothers_hint'],
     autoStart: true,
     summary: 'Reise zum Weinenden Schrein und aktiviere den ersten Vaelith-Resonanzknoten.',
-    description: 'Das Amulett deiner Mutter reagiert auf uralte Basaltsteine in den Grauen Feldern. Dort hinterließ dein Vater eine Vorrichtung, die auf die Berührung seines Blutes wartet.',
+    description: 'Das Amulett deiner Mutter reagiert auf uralte Basaltsteine in den Wendelauen. Dort hinterließ dein Vater eine Vorrichtung, die auf die Berührung seines Blutes wartet.',
     objectives: [
       { id: 'reach_shrine', type: 'reach', target: 'weepingShrine', count: 1, area: 'greyfields', text: 'Erreiche den Weinenden Schrein' },
       { id: 'resonate', type: 'interact', target: 'vaelith_shrine_core', count: 1, area: 'greyfields', text: 'Berühre den Schrein mit dem Amulett' },
@@ -98,12 +98,12 @@ export const EMBERWILD_LORE_QUESTS = [
     area: 'catacombs',
     requires: ['ew_act1_fathers_shrine'],
     autoStart: false,
-    summary: 'Finde die 3 verschollenen Fragmente des Tagebuchs deines Vaters in den Katakomben.',
-    description: 'Die Katakomben unter der Kapelle waren einst eine Verbindungsstation. Dein Vater hat dort vor Jahrzehnten Aufzeichnungen in der Sprache der Unterwelt hinterlegt.',
+    summary: 'Finde die 3 verschollenen Fragmente des Tagebuchs deines Vaters im versunkenen Archiv.',
+    description: 'Das Archiv unter dem Klangturm waren einst eine Verbindungsstation. Dein Vater hat dort vor Jahrzehnten Aufzeichnungen in der Sprache der Unterwelt hinterlegt.',
     objectives: [
       { id: 'find_journal_1', type: 'collect', target: 'lore_fathers_journal_1', count: 1, area: 'catacombs', level: 1, text: 'Finde Tagebuch-Fragment I' },
       { id: 'find_journal_2', type: 'collect', target: 'lore_fathers_journal_2', count: 1, area: 'catacombs', level: 2, text: 'Finde Tagebuch-Fragment II' },
-      { id: 'decode', type: 'talk', target: 'aldric', count: 1, area: 'town', text: 'Bringe die Fragmente zu Archivar Aldric' },
+      { id: 'decode', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Bringe die Fragmente zu Gerlach, dem Gelehrten' },
     ],
     rewards: {
       xp: 4500,
@@ -182,9 +182,9 @@ export const EMBERWILD_LORE_QUESTS = [
     requires: ['ew_act4_restore_nexus'],
     autoStart: false,
     summary: 'Führe die Händler der Oberwelt und die Kristallschmiede der Unterwelt zusammen.',
-    description: 'Emberwatch mangelt es an Tiefenkristallen zur Energieversorgung; den Siedlungen der Unterwelt fehlt Holz und Saatgut der Oberwelt. Baue die erste gesicherte Karawanenroute.',
+    description: 'Hallstein mangelt es an Tiefenkristallen zur Energieversorgung; den Siedlungen der Unterwelt fehlt Holz und Saatgut der Oberwelt. Baue die erste gesicherte Karawanenroute.',
     objectives: [
-      { id: 'diplomacy_town', type: 'talk', target: 'mirela', count: 1, area: 'town', text: 'Überzeuge die Kaufmannsgilde von Emberwatch' },
+      { id: 'diplomacy_town', type: 'talk', target: 'mirela', count: 1, area: 'town', text: 'Überzeuge die Kaufmannsgilde von Hallstein' },
       { id: 'diplomacy_underworld', type: 'talk', target: 'kaelor_elder', count: 1, area: 'underworld', text: 'Erlange das Einverständnis des Ältestenrats von Kaelor' },
       { id: 'escort_trade', type: 'reach', target: 'midway_waypoint', count: 1, area: 'hollow', text: 'Sichere die Versorgungsroute' },
     ],
@@ -210,7 +210,7 @@ export const EMBERWILD_LORE_QUESTS = [
     requires: ['ew_act5_trade_council'],
     autoStart: false,
     summary: 'Aktiviere den Welten-Katalysator und besiege das Echo der Urkatastrophe.',
-    description: 'Auf dem Thron der Asche treffen die Energielinien der Ober- und Unterwelt zusammen. Hier vollendet sich der Plan deines Vaters: Das Netz wird dauerhaft stabilisiert.',
+    description: 'Auf dem Schwelle der Tiefe treffen die Energielinien der Ober- und Unterwelt zusammen. Hier vollendet sich der Plan deines Vaters: Das Netz wird dauerhaft stabilisiert.',
     objectives: [
       { id: 'reach_catalyst', type: 'reach', target: 'world_catalyst', count: 1, area: 'ashthrone', text: 'Erreiche den Welten-Katalysator' },
       { id: 'defeat_calamity', type: 'killBoss', target: 'calamity_echo', count: 1, area: 'ashthrone', text: 'Bannt das Echo der Katastrophe' },
@@ -249,7 +249,7 @@ export class QuestCatalogue {
         act: q.act || defaultAct,
         minLevel: q.minLevel || defaultLvl,
         recommendedLevel: q.recommendedLevel || defaultLvl + 1,
-        questline: q.questline || (q.kind === 'main' ? 'Hauptchronik von Emberwild' : 'Graue Felder & Grenzland'),
+        questline: q.questline || (q.kind === 'main' ? 'Hauptchronik von Emberwild' : 'Wendelauen & Grenzland'),
         civilization: q.civilization || 'oberwelt',
       });
     }

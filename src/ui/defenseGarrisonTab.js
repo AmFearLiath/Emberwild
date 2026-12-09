@@ -105,7 +105,7 @@ function renderCommanderBanner(d) {
           ),
           el('div', { class: 'ca-gar-tier-badge', text: (t('defense.garrison_tab.commander_level') || 'Stufe {lv}').replace('{lv}', d.commanderLevel || 3) })
         ),
-        el('div', { class: 'ca-def-commander-quote', text: t('defense.overview.commander_quote') || '„Wachsamkeit hält Emberwatch am Leben.“' }),
+        el('div', { class: 'ca-def-commander-quote', text: t('defense.overview.commander_quote') || '„Wachsamkeit hält Hallstein am Leben.“' }),
         el('div', { class: 'ca-def-commander-sub', text: t('defense.overview.commander_role') || 'Kommandant der Stadtwache' }),
         el('div', { class: 'ca-gar-leadership-pill', text: t('defense.garrison_tab.leadership_bonus') || 'Führungsbonus: +10 % Wehrkraft | +5 % Moral' })
       )

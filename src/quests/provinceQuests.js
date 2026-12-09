@@ -482,7 +482,7 @@ export class ProvinceQuestManager {
 
     const greetingText = allTurnedIn
       ? '„Hervorragende Arbeit, Wanderer! Dank Eures heroischen Einsatzes ist dieser Vorposten sicher und unsere Pioniere können ungestört Ressourcen abbauen. Solltet Ihr weitere Herausforderungen suchen, erkundet den verfallenen Minenstollen im Osten oder brecht zu einer Grenzland-Patrouille auf!“'
-      : '„Seid gegrüßt, Wanderer der Asche. Unsere Pioniere versuchen diese Provinz für das Reich und unsere Siedlung urbar zu machen, doch das Umland wimmelt von Bestien und alten Schrecken. Helft uns, diese Lande zu sichern!“';
+      : '„Seid gegrüßt, Wanderer der Auen. Unsere Pioniere versuchen diese Provinz für das Reich und unsere Siedlung urbar zu machen, doch das Umland wimmelt von Bestien und alten Schrecken. Helft uns, diese Lande zu sichern!“';
 
     const victoryBannerHtml = allTurnedIn ? `
       <div class="pq-victory-banner">

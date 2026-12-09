@@ -288,12 +288,12 @@ class VaelithI18nService {
     return {
       // Pre-seeded non-destructive editorial annotations for flagship records
       'quest:ew_act1_mothers_hint': {
-        de: 'Archiv-Kommentar: Diese Quest bildet den narrativen Ankerpunkt von Akt I. Die Kette der Mutter dient im späteren Verlauf als Resonanz-Schlüssel für die erste Inschrift in den Grauen Feldern.',
-        en: 'Curator Note: This quest forms the narrative anchor of Act I. The Mother’s pendant later acts as a resonance key for the first inscription in the Grey Fields.'
+        de: 'Archiv-Kommentar: Diese Quest bildet den narrativen Ankerpunkt von Akt I. Die Kette der Mutter dient im späteren Verlauf als Resonanz-Schlüssel für die erste Inschrift in den Wendelauen.',
+        en: 'Curator Note: This quest forms the narrative anchor of Act I. The Mother’s pendant later acts as a resonance key for the first inscription in the Wendelauen.'
       },
       'npc:bram': {
-        de: 'Archiv-Kommentar: Hüter Bram gehört zur Kategorie der „Wissenden“ — er ahnt die Bedeutung der alten Grenzsteine, bewahrt jedoch Stillschweigen gegenüber Fremden.',
-        en: 'Curator Note: Keeper Bram belongs to the "Knowing" NPC tier—he senses the meaning of the old border stones but keeps his counsel before strangers.'
+        de: 'Archiv-Kommentar: Hüter Hagen gehört zur Kategorie der „Wissenden“ — er ahnt die Bedeutung der alten Grenzsteine, bewahrt jedoch Stillschweigen gegenüber Fremden.',
+        en: 'Curator Note: Keeper Hagen belongs to the "Knowing" NPC tier—he senses the meaning of the old border stones but keeps his counsel before strangers.'
       }
     };
   }

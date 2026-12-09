@@ -6,7 +6,10 @@
 import { G, setState } from '../core/G.js';
 import { ORDER } from '../core/loop.js';
 import { el, injectCSS, clear } from './dom.js';
-import { ENDING, ENDING_DURATION, ENDING_CARD, CREDITS } from '../data/text/ending.js';
+import { ENDING_DURATION, endingFor } from '../data/text/ending.js';
+
+/** Texte in der aktuellen Spielsprache. */
+const txt = () => endingFor(G.i18n?.getLocale?.() || 'de');
 import { getDifficulty } from '../data/difficulty.js';
 
 const CSS = `
@@ -101,7 +104,7 @@ export class Ending {
   armFromBoss() {
     if (this.running || this.armT >= 0) return;
     this.armT = 12;
-    setTimeout(() => { if (this.armT >= 0 && !this.running) G.ui?.toast?.('The Ash Throne shudders. The fire is going out…', 4); }, 3500);
+    setTimeout(() => { if (this.armT >= 0 && !this.running) G.ui?.toast?.('The Silent Station shudders. The fire is going out…', 4); }, 3500);
   }
 
   play() {
@@ -225,6 +228,7 @@ export class Ending {
       const nx = SCENES[this.scene + 1];
       if (nx && t >= nx.at - 1.0) { this._cutTo(this.scene + 1); return; }
       let cur = -1;
+      const ENDING = txt().lines;
       for (let i = 0; i < ENDING.length; i++) if (t >= ENDING[i].t) cur = i;
       if (cur !== this.idx) {
         this.idx = cur;
@@ -255,7 +259,7 @@ export class Ending {
     this.lineEl.classList.remove('show');
     this.veil.classList.add('on');
     clear(this.roll);
-    for (const c of CREDITS) {
+    for (const c of txt().credits) {
       if (c.title) this.roll.appendChild(el('div', { class: 'ct', text: c.title }));
       else if (c.h) this.roll.appendChild(el('div', { class: 'h', text: c.h }));
       else if (c.t) this.roll.appendChild(el('div', { class: 't', text: c.t }));
@@ -279,13 +283,14 @@ export class Ending {
     const fill = (s) => s.replace('{name}', c.name || 'Wanderer').replace('{level}', String(G.player?.level || c.level || 1))
       .replace('{kills}', String(c.stats?.kills || 0)).replace('{deaths}', String(c.stats?.deaths || 0)).replace('{playtime}', fmtTime(c.stats?.playtime));
     const nt = this.unlocked ? getDifficulty(this.unlocked) : null;
+    const ENDING_CARD = txt().card;
     clear(this.card);
     this.card.append(
-      el('div', { class: 'panel-title', text: 'Ashfall' }),
+      el('div', { class: 'panel-title', text: ENDING_CARD.panel }),
       el('h1', { text: ENDING_CARD.title }),
       el('p', { text: fill(ENDING_CARD.body) }),
       el('div', { class: 'stats' }, ...ENDING_CARD.stats.map((s) => el('span', { text: fill(s) }))),
-      nt ? el('div', { class: 'unlock', style: `color:${nt.color}`, text: `${fresh ? 'Unlocked' : 'Open to you'}: ${nt.name}` }) : null,
+      nt ? el('div', { class: 'unlock', style: `color:${nt.color}`, text: `${fresh ? ENDING_CARD.unlocked : ENDING_CARD.open}: ${nt.name}` }) : null,
       el('p', { class: 'next', text: ENDING_CARD.next }),
       el('button', { class: 'btn primary', id: 'ending-return', text: ENDING_CARD.button, onclick: (e) => { e.stopPropagation(); this.finish(); } }));
     setTimeout(() => this.card.classList.add('on'), 400);
@@ -318,18 +323,18 @@ export class Ending {
     this.phase = null;
     if (this.unlocked) {
       const t = getDifficulty(this.unlocked);
-      G.ui?.toast?.(`${t.name} difficulty is open. Choose it at the waypoint or in the quest log (J).`, 6);
+      G.ui?.toast?.(`${t.name} difficulty is open. Choose it at the station or in the quest log (J).`, 6);
       G.audio?.music?.stinger?.('difficulty');
     }
-    G.ui?.banner?.('Emberwatch', 'The fire still burns', 3);
+    G.ui?.banner?.('Hallstein', 'The fire still burns', 3);
     const carry = this._carry || [];
     this._carry = [];
     const p = G.player;
     if (carry.length && G.loot?.drop && p) {
       carry.forEach((it, k) => { const a = k * 2.4; G.loot.drop(it, p.pos.x + Math.cos(a) * 1.6, p.pos.z + Math.sin(a) * 1.6, { burst: true, delay: k * 0.08 }); });
-      G.ui?.toast?.(`Your bag and the stash were full: ${carry.length} of the Ash King's spoils lie at your feet.`, 6);
+      G.ui?.toast?.(`Your bag and the stash were full: ${carry.length} of Ystra's spoils lie at your feet.`, 6);
     }
-    if (this._stashed) G.ui?.toast?.(`${this._stashed} item${this._stashed > 1 ? 's' : ''} you could not carry from the Ash Throne wait in your stash.`, 6);
+    if (this._stashed) G.ui?.toast?.(`${this._stashed} item${this._stashed > 1 ? 's' : ''} you could not carry from the Silent Station wait in your stash.`, 6);
     this._stashed = 0;
     G.save?.write?.('ending');
     G.events.emit('ending:done', { unlocked: this.unlocked });

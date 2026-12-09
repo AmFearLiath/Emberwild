@@ -46,7 +46,7 @@ export class QuestLog {
     if (!this.sel || Q.state(this.sel) === 'locked') this.sel = (Q.focus() || QUESTS[0]).id;
     clear(this.listEl);
     for (const kind of ['main', 'side']) {
-      const grpTitle = kind === 'main' ? (G.t?.('quests_ui.main_quests') || 'The Ashfall') : (G.t?.('quests_ui.side_quests') || 'Side Quests');
+      const grpTitle = kind === 'main' ? (G.t?.('quests_ui.main_quests') || 'The Aethelgard') : (G.t?.('quests_ui.side_quests') || 'Side Quests');
       this.listEl.appendChild(el('div', { class: 'grp', text: grpTitle }));
       for (const q of QUESTS.filter((x) => x.kind === kind)) {
         const st = Q.state(q.id);
@@ -82,7 +82,7 @@ export class QuestLog {
       el('div', { class: 'desc', text: qDesc }));
     d.appendChild(el('h3', { text: G.t?.('quests_ui.objectives') || 'Objectives' }));
     if (st === 'available') {
-      const availTxt = giver ? (G.t?.('quests_ui.speak_or_go', { name: giver.name }) || `Speak to ${giver.name} in Emberwatch — or simply go and do it`) : (G.t?.('quests_ui.begin_quest') || 'Begin the quest');
+      const availTxt = giver ? (G.t?.('quests_ui.speak_or_go', { name: giver.name }) || `Speak to ${giver.name} in Hallstein — or simply go and do it`) : (G.t?.('quests_ui.begin_quest') || 'Begin the quest');
       d.appendChild(el('div', { class: 'obj cur' }, el('span', { class: 'b' }), el('span', { text: availTxt })));
     }
     q.objectives.forEach((o, i) => {

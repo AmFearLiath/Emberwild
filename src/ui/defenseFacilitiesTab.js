@@ -116,7 +116,7 @@ function renderFacilitiesKpis(metrics) {
   row.appendChild(cardWehr);
 
   // 2. Anlagen-Integrität
-  const tipInt = t('defense.facilities.kpi_integrity_tip') || 'Durchschnittlicher baulicher Zustand aller Verteidigungsanlagen von Emberwatch.';
+  const tipInt = t('defense.facilities.kpi_integrity_tip') || 'Durchschnittlicher baulicher Zustand aller Verteidigungsanlagen von Hallstein.';
   const intColor = metrics.avgIntegrity >= 90 ? '#2ecc71' : metrics.avgIntegrity >= 75 ? '#f39c12' : '#e74c3c';
   const cardInt = el('div', { class: 'ca-def-kpi-card' },
     el('div', { class: 'ca-def-kpi-header' },
@@ -204,7 +204,7 @@ function renderFortificationMapBox(panel, sm, metrics) {
       el('div', { class: 'ca-def-box-icon', html: DEFENSE_FORTRESS_WALL_SVG }),
       el('div', { style: 'display: flex; flex-direction: column;' },
         el('span', { class: 'ca-def-box-title', text: t('defense.facilities.map_title') || 'Siedlungsplan: Der Festungsring' }),
-        el('span', { style: 'font-size: 10px; color: #a89274; font-style: italic;', text: t('defense.facilities.map_subtitle') || 'Verteidigungs-Perimeter & Wachsektoren von Emberwatch' })
+        el('span', { style: 'font-size: 10px; color: #a89274; font-style: italic;', text: t('defense.facilities.map_subtitle') || 'Verteidigungs-Perimeter & Wachsektoren von Hallstein' })
       )
     ),
     infoBtn

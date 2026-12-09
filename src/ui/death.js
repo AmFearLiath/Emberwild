@@ -42,12 +42,14 @@ const CSS = `
 `;
 
 const LINES = [
-  'The ash settles over you, but it does not keep you.',
-  'Not yet. The fire is not finished with you.',
-  'Somewhere a bell cracks again. You rise to the sound.',
-  'The grey takes its tithe, and lets you go.',
+  'The station holds your signature. It brings you back.',
+  'Not yet. The Weave is not finished with you.',
+  'Somewhere a crystal lamp flickers. You wake to its light.',
+  'The station takes its due, and lets you go.',
   'Even embers that fall can be gathered back into flame.',
 ];
+/** Zeilen in der Spielsprache (locales death.lines), sonst die englische Fassung. */
+const deathLines = () => { const l = G.t?.('death.lines'); return Array.isArray(l) && l.length ? l : LINES; };
 
 export class DeathScreen {
   init() {
@@ -78,15 +80,15 @@ export class DeathScreen {
   _fill(a) {
     if (this.titleEl) this.titleEl.textContent = G.t?.('death.fallen') || 'You have fallen';
     if (this.waitEl) this.waitEl.textContent = G.t?.('death.rising') || 'Rising…';
-    this.lineEl.textContent = LINES[Math.floor(Math.random() * LINES.length)];
+    { const L = deathLines(); this.lineEl.textContent = L[Math.floor(Math.random() * L.length)]; }
     const lost = a.goldLost | 0;
     this.goldEl.innerHTML = '';
     if (lost > 0) {
       const goldTxt = G.t?.('death.ash_claims_gold', { lost, total: lost + (a.goldLeft | 0) });
       if (goldTxt) this.goldEl.textContent = goldTxt;
-      else this.goldEl.append('The ash claims ', el('b', { text: `${lost} gold` }), ` of the ${lost + (a.goldLeft | 0)} you carried.`);
+      else this.goldEl.append('Reconstruction costs ', el('b', { text: `${lost} gold` }), ` of the ${lost + (a.goldLeft | 0)} you carried.`);
     } else {
-      this.goldEl.textContent = G.t?.('death.no_gold') || 'You carried no gold for the ash to take.';
+      this.goldEl.textContent = G.t?.('death.no_gold') || 'You carried no gold for the reconstruction to take.';
     }
     if (a.wear && a.wear.items > 0) {
       const wearTxt = G.t?.('death.gear_worn', { pct: a.wear.pct }) || `Your gear is worn: −${a.wear.pct}% durability.`;
@@ -96,7 +98,7 @@ export class DeathScreen {
     const lastEntered = G.t?.('death.last_entered') || 'where you last entered';
     this.riseBtn.append(G.t?.('death.rise_checkpoint') || 'Rise at checkpoint', el('span', { class: 'sub', text: a.checkpointName || lastEntered }));
     this.townBtn.innerHTML = '';
-    this.townBtn.append(G.t?.('death.return_town') || 'Return to town', el('span', { class: 'sub', text: 'Emberwatch' }));
+    this.townBtn.append(G.t?.('death.return_town') || 'Return to town', el('span', { class: 'sub', text: 'Hallstein' }));
     this.townBtn.classList.toggle('hidden', !a.canTown);
     this.btns.classList.remove('hidden');
     this.waitEl.classList.add('hidden');

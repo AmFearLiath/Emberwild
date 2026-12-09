@@ -463,7 +463,7 @@ export class SettlementPanel {
     this.toggleBtnEl = el('button', {
       class: 'crown-icon-btn crown-btn-settle',
       html: BTN_SETTLE_SVG,
-      'data-crown-tip': G.t?.('settlement_hud.build_tip') || 'Architekten-Modus von Emberwatch [Taste V]',
+      'data-crown-tip': G.t?.('settlement_hud.build_tip') || 'Architekten-Modus von Hallstein [Taste V]',
       onclick: () => G.settlement?.toggleCrownMode(),
     });
     this.buildModeBtnEl = el('button', {
@@ -908,7 +908,7 @@ export class SettlementPanel {
     const safetyVal = sm.getMoraleState ? sm.getMoraleState().safety : 92;
 
     // Territory & Provinces
-    const provName = G.t?.('settlement_command.province_name') || 'Emberwatch';
+    const provName = G.t?.('settlement_command.province_name') || 'Hallstein';
     const ctrlPct = obCfg.provinceControlPercent || 100;
     const tier = sm.getMoraleTier ? sm.getMoraleTier() : { prodMul: 1.25 };
     const bonusVal = Math.round((tier.prodMul - 1.0) * 100);
@@ -1513,7 +1513,7 @@ export class SettlementPanel {
     // Sub-header
     const header = el('div', { class: 'ca-pop-header' },
       el('div', { class: 'ca-pop-title-group' },
-        el('div', { class: 'ca-pop-title', text: G.t?.('settlement_command.pop_title') || 'Bevölkerung & Bürger von Emberwatch' }),
+        el('div', { class: 'ca-pop-title', text: G.t?.('settlement_command.pop_title') || 'Bevölkerung & Bürger von Hallstein' }),
         el('div', { class: 'ca-pop-sub', text: G.t?.('settlement_command.pop_subtitle') || 'Zuweisungen, Spezialisierungen, Ränge und Bedürfnisse der Einwohner' })
       ),
       el('div', { class: 'ca-pop-kpi-chips' },
@@ -2339,7 +2339,7 @@ export class SettlementPanel {
             el('span', { text: lv === 0 ? 'Nicht errichtet' : (cfg.paused ? (G.t?.('settlement_command.status_paused') || 'Pausiert') : (G.t?.('settlement_command.status_active') || 'Aktiv')) })
           )
         ),
-        el('p', { class: 'ca-prod-ws-banner-desc', text: def.desc || (curFocus.desc || 'Produktionsstätte in Emberwatch.') })
+        el('p', { class: 'ca-prod-ws-banner-desc', text: def.desc || (curFocus.desc || 'Produktionsstätte in Hallstein.') })
       )
     );
     mainEl.appendChild(bannerEl);
@@ -2953,7 +2953,7 @@ export class SettlementPanel {
         )
       ),
       el('div', { class: 'ca-prod-ws-supply-info' },
-        el('p', { text: `Zentrale Logistikanbindung von ${def.name} an die Silos und Depots von Emberwatch.` }),
+        el('p', { text: `Zentrale Logistikanbindung von ${def.name} an die Silos und Depots von Hallstein.` }),
         el('div', { class: 'ca-prod-ws-supply-detail-row' },
           el('span', { class: 'bold', text: 'Depot-Puffer:' }),
           el('span', { text: '10.000 Einheiten (Direktlager)' })

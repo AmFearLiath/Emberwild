@@ -339,3 +339,18 @@ testen kannst.
 
 - **Werkzeugleiste im Baumodus:** Bei schmalen Fenstern (unter ~1100 px) rutschten Buttons, darunter der Studio-Button,
   aus dem Bild. Die Leiste scrollt jetzt seitlich, alle Werkzeuge bleiben erreichbar.
+
+## 12. Namens-Durchgang (09.12.2026, erledigt)
+
+Alle sichtbaren Namen und Story-Texte folgen jetzt der Story-Bibel: Intro, Ladebildschirme, Lore, Tipps, Quests (Akt I
+und Nebenquests), Dialoge der Kernfiguren, Boss-Banner, Abspann, Klassen, Ressourcen, Fähigkeitsnamen und -tooltips,
+Gegnernamen, Todesbildschirm, Mitwirkende. Technische IDs (`greyfields`, `ironclad`, `varkhul` …) bleiben, damit
+Spielstände weiter laden. Sie werden in den Engine-Paketen migriert.
+
+**Bewusst noch offen (gehört in die Engine-Pakete):**
+- Die Langbeschreibungen der Fähigkeiten in `src/skills/*.js` (`describe()`) sprechen noch von Knochen und Skeletten → E4.
+- Zufallsnamen für Items und Elite-Gegner (`items/names.js`, `data/eliteNames.js`) nutzen noch die alte Silbenliste → E8.
+- Interne Beschreibungen der Klangrezepte (`audio/recipes`) → E9; für Spieler unsichtbar.
+- Optik (Grau, Ascheregen, tote Bäume, Skelett-Modelle) → Texturen-Phase, E3 und E5.
+- Abspann, Boss-Banner und die meisten NPC-Dialoge gibt es nur auf Deutsch; die englische Fassung folgt mit der Quest-Engine v2 (E7).
+

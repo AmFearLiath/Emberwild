@@ -14,7 +14,7 @@ export const PROVINCE_ZONES = {
   emberwatch_citadel: {
     id: 'emberwatch_citadel',
     areaId: 'town',
-    name: 'Zitadelle Emberwatch',
+    name: 'Zitadelle Hallstein',
     type: 'quest_sanctuary',
     center: { x: 0, z: 0 },
     bounds: { minX: -41.5, maxX: 41.5, minZ: -41.5, maxZ: 41.5 },

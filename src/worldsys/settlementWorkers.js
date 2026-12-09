@@ -21,11 +21,11 @@ export const TOWN_WORKERS = {
       icon: ''
     },
     quotes: {
-      greeting: '„Seid gegrüßt, Herr von Emberwatch. Der Forst um die Mauern steht bereit.“',
+      greeting: '„Seid gegrüßt, Herr von Hallstein. Der Forst um die Mauern steht bereit.“',
       optimal: '„Die Gesellen arbeiten Hand in Hand. Unsere Axtschläge hallen bis zu den Toren und das Bauholz stapelt sich trocken!“',
       lowWorkers: '„Wir bräuchten dringend noch ein paar kräftige Hände, Herr. Das geschlagene Holz stapelt sich ungekappt am Waldrand.“',
       lowResources: '„Gebt uns etwas Eisen für neue Sägeblätter und Keile, sonst stockt der Schnitt!“',
-      lowTier: '„Ein Ausbau unseres Schuppens würde die Stämme vor der Asche schützen und Raum für Hobelbänke schaffen.“'
+      lowTier: '„Ein Ausbau unseres Schuppens würde die Stämme vor der Glut schützen und Raum für Hobelbänke schaffen.“'
     }
   },
   boran: {
@@ -45,7 +45,7 @@ export const TOWN_WORKERS = {
     },
     quotes: {
       greeting: '„Glückauf, Wanderer. Der Granit hier ist hart wie Zwergenstolz.“',
-      optimal: '„Die Meißel klingen im Takt! Wir brechen heute die besten Quader seit dem Ascheregen aus der Wand.“',
+      optimal: '„Die Meißel klingen im Takt! Wir brechen heute die besten Quader seit dem Glutregen aus der Wand.“',
       lowWorkers: '„Allein kann ich die schweren Blöcke kaum heben. Ein oder zwei Gesellen würden die Ausbeute glatt verdoppeln!“',
       lowResources: '„Uns fehlen geschmiedete Spitzhacken. Schickt Werkzeuge, sonst schlagen wir auf bloßen Kies.“',
       lowTier: '„Mit stabilen Flaschenzügen und einer ordentlichen Lore könnten wir doppelt so viel Gestein heranschaffen.“'
@@ -53,13 +53,13 @@ export const TOWN_WORKERS = {
   },
   aldric: {
     id: 'aldric',
-    name: 'Aldric Venn',
+    name: 'Hedda Brunnhart',
     job: 'Großschmiedemeister',
     icon: '',
     portrait: 'assets/icons/portraits/characters/knight/Knight_1.png',
     bonus: '+45% Eisen & Glutstahl-Veredelung',
     prefBuilding: 'arcane_forge',
-    masterTitle: 'Erzschmied von Emberwatch',
+    masterTitle: 'Erzschmied von Hallstein',
     masterTrait: {
       name: 'Ewige Esse',
       desc: '+25% schnellere Barren-Verarbeitung & meisterhafte Klingen-Härtung',
@@ -90,10 +90,10 @@ export const TOWN_WORKERS = {
     },
     quotes: {
       greeting: '„Die Essen glühen Tag und Nacht, mein Lord. Was darf es sein?“',
-      optimal: '„Die Blasebälge schnaufen kräftig, die Schlacke fließt rein ab. Wir schmieden heute die besten Klingen von Emberwatch!“',
+      optimal: '„Die Blasebälge schnaufen kräftig, die Schlacke fließt rein ab. Wir schmieden heute die besten Klingen von Hallstein!“',
       lowWorkers: '„Am Amboss stehe ich noch allein. Gebt mir einen Gesellen für den schweren Vorschlaghammer!“',
       lowResources: '„Das Roheisen wird knapp! Ohne Erz aus dem Steinbruch erkalten die Essen.“',
-      lowTier: '„Eine Esse mit doppelter Feuerkammer würde uns erlauben, auch Aschestahl und Runenbarren zu gießen.“'
+      lowTier: '„Eine Esse mit doppelter Feuerkammer würde uns erlauben, auch Glutstahl und Runenbarren zu gießen.“'
     }
   },
   senna: {
@@ -112,11 +112,11 @@ export const TOWN_WORKERS = {
       icon: ''
     },
     quotes: {
-      greeting: '„Hört Ihr, wie die Erde unter der Asche wieder atmet? Willkommen im Hain.“',
-      optimal: '„Die Tautropfen an den Silbermoosen glänzen rein. Unsere Salben lindern selbst den dunkelsten Aschebrand.“',
+      greeting: '„Hört Ihr, wie die Erde unter der Glut wieder atmet? Willkommen im Hain.“',
+      optimal: '„Die Tautropfen an den Silbermoosen glänzen rein. Unsere Salben lindern selbst den dunkelsten Glutbrand.“',
       lowWorkers: '„Der Garten wächst schneller, als ich ernten kann. Ein Helfer für die Kräutertrocknung wäre ein Segen.“',
       lowResources: '„Wir brauchen reine Glasphiolen und Quellwasser, um die Tinkturen haltbar zu machen.“',
-      lowTier: '„Ein schützendes Baldachin-Dach würde die zarten Heilpflanzen vor saurem Ascheregen bewahren.“'
+      lowTier: '„Ein schützendes Baldachin-Dach würde die zarten Heilpflanzen vor saurem Glutregen bewahren.“'
     }
   },
   garrick: {
@@ -158,11 +158,11 @@ export const TOWN_WORKERS = {
       icon: ''
     },
     quotes: {
-      greeting: '„Tretet ein an den warmen Kamin! Der Aschesturm bleibt draußen.“',
+      greeting: '„Tretet ein an den warmen Kamin! Der Glutsturm bleibt draußen.“',
       optimal: '„Das Starkbier schäumt, die Lauten klingen und die Humpen klirren! Ein voller Schankraum bringt die besten Gerüchte und Gold ins Dorf.“',
       lowWorkers: '„Allein schaffe ich es kaum, die Gäste zu bedienen und die Fässer anzustechen. Schickt mir eine Schankhilfe!“',
       lowResources: '„Uns gehen Hopfen und Malz aus! Ohne Nachschub trinken die Pioniere bald nur noch warmes Wasser.“',
-      lowTier: '„Ein zweiter Stock mit warmen Gästebetten würde reisende Händler für Wochen in Emberwatch halten.“'
+      lowTier: '„Ein zweiter Stock mit warmen Gästebetten würde reisende Händler für Wochen in Hallstein halten.“'
     }
   },
   torin: {
@@ -182,7 +182,7 @@ export const TOWN_WORKERS = {
     },
     quotes: {
       greeting: '„Ruhig an den Zäunen, mein Lord. Meine Späher haben die Hügel im Blick.“',
-      optimal: '„Die Wachablösung funktioniert tadellos. Pfeilköcher sind gefüllt, die Pechnasen beheizt. Keine Aschekreatur überrascht uns!“',
+      optimal: '„Die Wachablösung funktioniert tadellos. Pfeilköcher sind gefüllt, die Pechnasen beheizt. Keine Glutkreatur überrascht uns!“',
       lowWorkers: '„Die Mauerkronen sind zu dünn besetzt. Ich brauche mehr Wachposten an den Zinnen!“',
       lowResources: '„Schickt uns Sehnen und Holz für neue Armbrüste – die alten Wehren sind spröde geworden.“',
       lowTier: '„Ein befestigter Zinnenturm würde unseren Schützen freies Schussfeld bis zu den Provinzwäldern gewähren.“'
@@ -197,7 +197,7 @@ export const TOWN_WORKERS = {
     bonus: '+40% Nahrungs- & Ernteertrag',
     prefBuilding: 'ember_farm',
     questReq: 'theAshHarvest',
-    questTitle: 'Die Rettung der Asche-Ernte',
+    questTitle: 'Die Rettung der Herbsternte',
     masterTitle: 'Gutsverwalter des Kornhofs',
     masterTrait: {
       name: 'Goldene Ähre',
@@ -206,8 +206,8 @@ export const TOWN_WORKERS = {
       icon: ''
     },
     quotes: {
-      greeting: '„Möge die Asche den Boden düngen, statt ihn zu ersticken. Willkommen auf dem Hof.“',
-      optimal: '„Die Weizenhalme stehen dicht und goldgelb! Die Kornspeicher von Emberwatch werden diesen Winter wohlgefüllt sein.“',
+      greeting: '„Möge die Glut den Boden düngen, statt ihn zu ersticken. Willkommen auf dem Hof.“',
+      optimal: '„Die Weizenhalme stehen dicht und goldgelb! Die Kornspeicher von Hallstein werden diesen Winter wohlgefüllt sein.“',
       lowWorkers: '„Die Ähren biegen sich unter der Last. Wenn wir nicht bald abernten, verdirbt das Korn im Regen!“',
       lowResources: '„Wir brauchen neues Saatgut und Holz für Pflüge, um die brachliegenden Felder zu bestellen.“',
       lowTier: '„Eine Scheune mit trockenem Speicherboden würde verhindern, dass die Ernte durch Feuchte fault.“'
@@ -235,14 +235,14 @@ export const TOWN_WORKERS = {
       optimal: '„Die Kühe geben reichlich Milch, die Schafe tragen dichte Wolle. Unsere Weiden gedeihen prächtig!“',
       lowWorkers: '„Die Jungtiere müssen von Hand getränkt werden. Ich brauche dringend eine Magd zur Hilfe!“',
       lowResources: '„Das Heu reicht nur noch für wenige Tage. Wir müssen zusätzliches Gras im Umland mähen.“',
-      lowTier: '„Ein überdachter Unterstand würde die Herde im Winter vor Ascheschnee und Frost schützen.“'
+      lowTier: '„Ein überdachter Unterstand würde die Herde im Winter vor Glutschnee und Frost schützen.“'
     }
   },
 
   // --- Freispielbare Spezialisten durch Quests ---
   wren: {
     id: 'wren',
-    name: 'Wren',
+    name: 'Ilka',
     job: 'Meisterschützin & Jägerin',
     icon: '',
     portrait: 'assets/icons/portraits/characters/human/Human_7.png',
@@ -253,13 +253,13 @@ export const TOWN_WORKERS = {
     masterTitle: 'Meister-Jägerin & Kundschafterin',
     masterTrait: {
       name: 'Falkenauge',
-      desc: '+45% Späh-Ertrag & frühe Warnung vor Aschestürmen',
+      desc: '+45% Späh-Ertrag & frühe Warnung vor Glutstürmen',
       bonus: '+45% Weitsicht',
       icon: ''
     },
     quotes: {
-      greeting: '„Aus dem Schatten beobachtet es sich am besten. Die Asche trübt meinen Blick nicht.“',
-      optimal: '„Meine Späher kontrollieren jeden Pfad. Wer sich Emberwatch nähert, hat einen Pfeil auf der Brust, ehe er den Wall sieht.“',
+      greeting: '„Aus dem Schatten beobachtet es sich am besten. Die Glut trübt meinen Blick nicht.“',
+      optimal: '„Meine Späher kontrollieren jeden Pfad. Wer sich Hallstein nähert, hat einen Pfeil auf der Brust, ehe er den Wall sieht.“',
       lowWorkers: '„Ich kann nicht gleichzeitig im Ausguck sitzen und das Umland durchstreifen. Gebt mir Bogenschützen!“',
       lowResources: '„Wir brauchen gehärtete Stahlspitzen und Gänsefedern für Scharfschützen-Pfeile.“',
       lowTier: '„Ein hoher Adlerhorst auf der Bastion würde uns Sicht auf die Provinzen schenken.“'
@@ -284,7 +284,7 @@ export const TOWN_WORKERS = {
     },
     quotes: {
       greeting: '„Seid gegrüßt, Bauherr. Stein erinnert sich an alles – wir bauen für die Ewigkeit.“',
-      optimal: '„Perfekter Fugenschluss! Kein Aschewind wird diese Mauern je durchdringen. Die Gesellen leisten Meisterarbeit.“',
+      optimal: '„Perfekter Fugenschluss! Kein Glutwind wird diese Mauern je durchdringen. Die Gesellen leisten Meisterarbeit.“',
       lowWorkers: '„Große Architektur verlangt viele geschickte Hände. Teilt mir weitere Steinmetze zu!“',
       lowResources: '„Wir brauchen feinen Mörtel und Bauholz für Lehrgerüste, um die Bögen zu vollenden.“',
       lowTier: '„Ein Zunfthaus mit Zeichensaal würde begabte Steinmetze aus ganz Aethelgard anlocken.“'
@@ -309,9 +309,9 @@ export const TOWN_WORKERS = {
     },
     quotes: {
       greeting: '„Vorsicht beim Eintreten – die Destillationsblasen stehen unter erheblichem Druck!“',
-      optimal: '„Faszinierend! Die Asche-Rückstände verbinden sich perfekt mit dem Mondwurz-Extrakt. Unser Elixier ist von seltener Reinheit.“',
+      optimal: '„Faszinierend! Die Glut-Rückstände verbinden sich perfekt mit dem Mondwurz-Extrakt. Unser Elixier ist von seltener Reinheit.“',
       lowWorkers: '„Ich benötige Laborgehilfen, die den Mörser bedienen, ohne die Reagenzien zu verunreinigen.“',
-      lowResources: '„Bringt mir Toxindrüsen und Aschestaub aus den Provinzen – die Vorratsgläser leeren sich!“',
+      lowResources: '„Bringt mir Toxindrüsen und Glutstaub aus den Provinzen – die Vorratsgläser leeren sich!“',
       lowTier: '„Ein Alchemie-Turm mit alembischen Kühlern würde uns erlauben, die Essenz der Flamme selbst zu destillieren.“'
     }
   },
@@ -335,7 +335,7 @@ export const TOWN_WORKERS = {
     quotes: {
       greeting: '„Keine Kreatur ist unzähmbar – man muss nur ihren Stolz brechen oder ihren Respekt verdienen.“',
       optimal: '„Ein prächtiger Zuchterfolg! Die Muskelstränge dieser Nachkommen sind von unerreichter Kraft.“',
-      lowWorkers: '„Raubtiere und Aschebestien fordern ständige Wachsamkeit. Ich brauche erfahrene Fährtensucher an meiner Seite.“',
+      lowWorkers: '„Raubtiere und Glutbestien fordern ständige Wachsamkeit. Ich brauche erfahrene Fährtensucher an meiner Seite.“',
       lowResources: '„Wir brauchen Frischfleisch und Kraftfutter für die Zuchttiere – Stroh allein genügt nicht.“',
       lowTier: '„Eine befestigte Koppel für Kampftrainings würde unsere Bestien zu unaufhaltsamen Kriegsreittieren formen.“'
     }
@@ -385,7 +385,7 @@ export const TOWN_WORKERS = {
       optimal: '„Die Rebstöcke tragen schwere, süße Trauben! Der Saft für den nächsten Jahrgang wird unvergleichlich mundig.“',
       lowWorkers: '„Die Lese erfordert viele flinke Finger, sonst faulen die reifen Beeren an den Stöcken!“',
       lowResources: '„Wir brauchen neue Holzspaliere und Schnüre, um die Triebe hochzubinden.“',
-      lowTier: '„Ein befestigtes Glashaus würde es uns ermöglichen, auch exotische Südfrüchte in Emberwatch zu kultivieren.“'
+      lowTier: '„Ein befestigtes Glashaus würde es uns ermöglichen, auch exotische Südfrüchte in Hallstein zu kultivieren.“'
     }
   },
 

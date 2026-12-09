@@ -393,12 +393,12 @@ export class Hud {
         });
       },
       levelUp(level) { hud.levelUp(level); },
-      boss(name = 'The Bell Warden', title = 'Ringer of the Silent Tower', pct = 0.72, phase = 1) { G.ui.bossBar.show({ name, title, phases: [0.6, 0.25] }); G.ui.bossBar.set(pct, phase); return true; },
+      boss(name = 'The Timekeeper', title = 'Ringer of the Silent Tower', pct = 0.72, phase = 1) { G.ui.bossBar.show({ name, title, phases: [0.6, 0.25] }); G.ui.bossBar.set(pct, phase); return true; },
       /** Test actors for nameplates (straw dummies from combat when available, else plain actors). */
       dummies(n = 8, r = 6) {
         const p = G.player.pos;
         const ranks = ['normal', 'champion', 'rare', 'normal', 'miniboss', 'normal', 'normal', 'champion'];
-        const names = ['Grimskull the Unbroken', 'Vexmaw the Hollow', 'Harrowgast, the Field-Reaper'];
+        const names = ['Grimskull the Unbroken', 'Vexmaw the Ember Shafts', 'Dornmahd, the Field-Reaper'];
         const affs = [['fast', 'vampiric'], ['frozenAura', 'moltenTrail', 'teleporting'], []];
         const out = [];
         for (let i = 0; i < n; i++) {

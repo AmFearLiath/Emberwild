@@ -102,8 +102,8 @@ export class Portal {
     if (!p || !p.alive || G.state !== 'playing' || !c || !G.world.current) return false;
     if (this.casting) return false;
     const here = G.world.current;
-    if (here.id === 'town') { G.ui?.toast?.('You are already within the walls of Emberwatch.', 2.5); G.audio?.play?.('ui_error'); return false; }
-    if (!G.world.has('town')) { G.ui?.toast?.('The way to Emberwatch is lost.', 2.5); G.audio?.play?.('ui_error'); return false; }
+    if (here.id === 'town') { G.ui?.toast?.('You are already within the walls of Hallstein.', 2.5); G.audio?.play?.('ui_error'); return false; }
+    if (!G.world.has('town')) { G.ui?.toast?.('The way to Hallstein is lost.', 2.5); G.audio?.play?.('ui_error'); return false; }
     if (G.chests?.ambush) { G.ui?.toast?.('The curse holds the portal shut. Kill them first.', 2.5); G.audio?.play?.('ui_error'); return false; }
     // inside a rift no return portal can be anchored (the rift is gone once left): T tears the hero out instead —
     // press twice within 3 s to abandon the run (no scroll used); the rift's own portal home opens after the guardian
@@ -163,7 +163,7 @@ export class Portal {
       isProvinceDungeon: !!G.isProvinceDungeon,
       province: G.playerZone || G.character?.playerZone
     };
-    this.field = this._make(spot.x, spot.z, rot, { kind: 'field', label: 'Town Portal', sub: 'To Emberwatch' });
+    this.field = this._make(spot.x, spot.z, rot, { kind: 'field', label: 'Town Portal', sub: 'To Hallstein' });
     G.fx?.ring?.(spot.x, spot.z, 0xff9a4a, 3.5, 0.6, { startRadius: 0.4, thickness: 0.3, intensity: 1.8 });
     G.fx?.lightFlash?.(spot.x, 1.8, spot.z, 0xffa050, 26, 10, 0.5);
     G.cam?.shake?.(0.1, 0.18);
@@ -262,7 +262,7 @@ export class Portal {
         if (p && q) { p.placeAt(q.x, q.z, rot); G.cam?.snap?.(); G.fx?.burst?.('portal', q.x, 0.6, q.z, { count: 26, color: 0xffa050 }); }
       }
     } else if (cur.id === s.area && String(cur.seed) === String(s.seed) && cur.level === s.level && Number.isFinite(s.px)) {
-      this.field = this._make(s.px, s.pz, s.rot || 0, { kind: 'field', label: 'Town Portal', sub: 'To Emberwatch' });
+      this.field = this._make(s.px, s.pz, s.rot || 0, { kind: 'field', label: 'Town Portal', sub: 'To Hallstein' });
       this.field.open = 1; this.field.armed = false;
     }
   }

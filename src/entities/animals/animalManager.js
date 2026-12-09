@@ -351,7 +351,7 @@ export class AnimalManager {
       stabled.push(entry);
       G.events?.emit?.('stables:updated', { creature: entry, list: stabled });
       G.audio?.play?.('ui_confirm');
-      G.ui?.toast?.(`🐎 ${animal.name} (Tier ${animal.tier} · ${rName}) in die Ställe von Emberwatch überstellt!`, 4.0);
+      G.ui?.toast?.(`🐎 ${animal.name} (Tier ${animal.tier} · ${rName}) in die Ställe von Hallstein überstellt!`, 4.0);
 
       if (opts.mountNow && animal.species.rideable) {
         this.mount(animal);
@@ -380,7 +380,7 @@ export class AnimalManager {
 
       G.settlement?.addResources?.({ gold: goldYield, essence: essenceYield, wood: woodYield, stone: stoneYield });
       G.audio?.play?.('ui_confirm');
-      G.ui?.toast?.(`🥩 ${animal.name} der Dorfwirtschaft übergeben: +${goldYield} 🪙 Gold, +${essenceYield} 🌿 Essenz, +Fleisch & Leder für Emberwatch!`, 4.5);
+      G.ui?.toast?.(`🥩 ${animal.name} der Dorfwirtschaft übergeben: +${goldYield} 🪙 Gold, +${essenceYield} 🌿 Essenz, +Fleisch & Leder für Hallstein!`, 4.5);
     }
 
     // Effect on removal
@@ -473,7 +473,7 @@ export class AnimalManager {
 
       // 3. West Farm Ruins & Wren's Valley (x: -60..-85, z: 20..50)
       spawns.push(this.spawnHerd('deer', 4, -66, 42, 6, { tameness: 35 }));
-      spawns.push(this.spawn('stag', -72, 48, { tameness: 30, tier: 3, rarity: 'legendary', name: 'Kaiserlicher Asche-Hirsch' }));
+      spawns.push(this.spawn('stag', -72, 48, { tameness: 30, tier: 3, rarity: 'legendary', name: 'Kaiserlicher Glut-Hirsch' }));
       spawns.push(this.spawn('horse', -56, 30, { tameness: 35, tier: 2, rarity: 'rare', name: 'Wildes Auen-Pferd' }));
       spawns.push(this.spawn('fox', -78, 36, { tameness: 30 }));
 
@@ -488,7 +488,7 @@ export class AnimalManager {
 
       // 6. North Forest, Cliffs & Chapel Groves (x: 40..80, z: -80..-105 & x: -80..-110, z: -85..-110)
       spawns.push(this.spawnHerd('wolf', 3, 64, -92, 6, { tameness: 20, tier: 2, rarity: 'rare' }));
-      spawns.push(this.spawn('wolf', 68, -88, { tameness: 15, tier: 3, rarity: 'legendary', name: 'Asche-Alphawolf' }));
+      spawns.push(this.spawn('wolf', 68, -88, { tameness: 15, tier: 3, rarity: 'legendary', name: 'Glut-Alphawolf' }));
       spawns.push(this.spawnHerd('wolf', 2, -94, -88, 5, { tameness: 20, tier: 2 }));
       spawns.push(this.spawnHerd('deer', 3, -48, -86, 6, { tameness: 35 }));
     } else if (areaId === 'province') {
@@ -645,7 +645,7 @@ export class AnimalManager {
           {
             id: 'init_wolf_1',
             speciesId: 'wolf',
-            name: 'Glut-Aschewolf',
+            name: 'Glut-Glutwolf',
             tier: 2,
             rarity: 'rare',
             tameness: 100,

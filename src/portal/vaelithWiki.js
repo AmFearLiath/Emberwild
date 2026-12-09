@@ -36,7 +36,7 @@ const LORE_COMPENDIUM_CHAPTERS = [
     summary: 'Seit der Großen Katastrophe entwickelten sich die Oberfläche und die Tiefe völlig unabhängig voneinander – und besitzen doch genau das, was der anderen Seite zum Überleben fehlt.',
     content: `
       <h4>Die Oberwelt – Reich des Sonnenglanzes</h4>
-      <p>Die Oberwelt ist geprägt von weiten Wäldern, fruchtbaren Ebenen, mittelalterlichen Wehrstädten wie <strong>Emberwatch</strong> und den nebelverhangenen <strong>Grauen Feldern</strong>. Ihre Bewohner beherrschen Landwirtschaft, Viehzucht, Holzverarbeitung, Naturheilkunde und traditionelle Schmiedekunst. Doch für sie sind die alten Ruinen ihrer Vorfahren bloße Stätten des Aberglaubens.</p>
+      <p>Die Oberwelt ist geprägt von weiten Wäldern, fruchtbaren Ebenen, mittelalterlichen Wehrstädten wie <strong>Hallstein</strong> und den nebelverhangenen <strong>Wendelauen</strong>. Ihre Bewohner beherrschen Landwirtschaft, Viehzucht, Holzverarbeitung, Naturheilkunde und traditionelle Schmiedekunst. Doch für sie sind die alten Ruinen ihrer Vorfahren bloße Stätten des Aberglaubens.</p>
       <h4>Die Unterwelt – Die Techno-Magischen Kuppeln von Kaelor</h4>
       <p>Tief unter der Erdkruste erstrecken sich gigantische, von biolumineszenten Kristallen und Vaelith-Leitungen erleuchtete Kavernen. In <strong>Kaelor</strong> hat eine hochentwickelte Zivilisation überlebt, die Präzisionsmechanik, Kristall-Energietechnik und Resonanz-Schmiedekunst vereint. Doch der Unterwelt mangelt es an organischen Rohstoffen, Saatgut, Holz und frischer Biomasse.</p>
       <h4>Das Gesetz der Symbiose</h4>
@@ -52,7 +52,7 @@ const LORE_COMPENDIUM_CHAPTERS = [
     summary: 'Vaelith ist ein lebendiges, weltumspannendes Resonanznetzwerk aus Ley-Linien, Obelisken und Kristallknoten, das beide Reiche durchzieht.',
     content: `
       <h4>Was ist Vaelith?</h4>
-      <p>In dieser Welt wirkt der Spieler keine losgelösten Sprüche aus dem Nichts. Stattdessen trägt er das Blut beider Welten in sich und kann dadurch mit <strong>Vaelith</strong> in Resonanz treten. Wo Vaelith geschwächt ist, breiten sich Asche-Dürre und Verfall aus; wo Knotenpunkte geheilt werden, kehren Licht, reine Luft und kristalline Ordnung zurück.</p>
+      <p>In dieser Welt wirkt der Spieler keine losgelösten Sprüche aus dem Nichts. Stattdessen trägt er das Blut beider Welten in sich und kann dadurch mit <strong>Vaelith</strong> in Resonanz treten. Wo Vaelith geschwächt ist, breiten sich Glut-Dürre und Verfall aus; wo Knotenpunkte geheilt werden, kehren Licht, reine Luft und kristalline Ordnung zurück.</p>
       <h4>Die 7 Stufen der Vaelith-Resonanz</h4>
       <ul>
         <li><strong>Stufe 1 – Das Flüstern:</strong> Erste Wahrnehmung von Ley-Linien und verborgenen Siegeln durch das Amulett der Mutter.</li>
@@ -90,7 +90,7 @@ const LORE_COMPENDIUM_CHAPTERS = [
     summary: 'In Vaelith bleibt kein Fortschritt abstrakt: Ruinen werden zu blühenden Stützpunkten, Misstrauen wandelt sich in Bündnisse.',
     content: `
       <h4>Dynamische Weltveränderung</h4>
-      <p>Wenn du in einem Gebiet Vaelith-Knoten reinigst und Handelswege sicherst, verändert sich die Umgebung dauerhaft: Eingestürzte Brücken werden repariert, Laternen leuchten in türkis-goldenem Licht, und Händler aus Kaelor errichten Stände neben den Handwerkern von Emberwatch.</p>
+      <p>Wenn du in einem Gebiet Vaelith-Knoten reinigst und Handelswege sicherst, verändert sich die Umgebung dauerhaft: Eingestürzte Brücken werden repariert, Laternen leuchten in türkis-goldenem Licht, und Händler aus Kaelor errichten Stände neben den Handwerkern von Hallstein.</p>
       <h4>Die 5 NPC-Reaktionsstufen</h4>
       <p>Bewohner reagieren dynamisch auf deinen Resonanzrang und deine Taten: Von anfänglicher <em>Skepsis</em> über <em>Neugier</em> und <em>Respekt</em> bis hin zu <em>Tiefer Verbundenheit</em> und <em>Verehrung als Hüter des Geflechts</em>.</p>
     `,
@@ -523,11 +523,11 @@ export class VaelithWikiController {
             <label class="v-wsb-label">Zielregion</label>
             <select id="v-wiki-quest-area" class="v-wsb-select">
               <option value="all" ${this.questArea === 'all' ? 'selected' : ''}>Alle Regionen</option>
-              <option value="town" ${this.questArea === 'town' ? 'selected' : ''}>🏰 Emberwatch / Sanktuarium</option>
-              <option value="greyfields" ${this.questArea === 'greyfields' ? 'selected' : ''}>🌫️ Die Grauen Felder</option>
-              <option value="catacombs" ${this.questArea === 'catacombs' ? 'selected' : ''}>🏛️ Die Ertrunkenen Katakomben</option>
+              <option value="town" ${this.questArea === 'town' ? 'selected' : ''}>🏰 Hallstein / Sanktuarium</option>
+              <option value="greyfields" ${this.questArea === 'greyfields' ? 'selected' : ''}>🌫️ Die Wendelauen</option>
+              <option value="catacombs" ${this.questArea === 'catacombs' ? 'selected' : ''}>🏛️ Das versunkene Archiv</option>
               <option value="hollow" ${this.questArea === 'hollow' ? 'selected' : ''}>🔥 Die Brennende Senke & Kaelor</option>
-              <option value="throne" ${this.questArea === 'throne' ? 'selected' : ''}>👑 Der Aschethron & Vaelith-Kern</option>
+              <option value="throne" ${this.questArea === 'throne' ? 'selected' : ''}>👑 Der stille Station & Vaelith-Kern</option>
             </select>
           </div>
         </div>

@@ -263,7 +263,7 @@ function raiseSkeleton(ctx) {
   if (m) {
     GC.counters.raised++;
     if (isAsh) {
-      G.ui?.toast?.('🔥 Aschekrieger aus der Glut erweckt!', 2.2);
+      G.ui?.toast?.('🔥 Glutkrieger aus der Glut erweckt!', 2.2);
     }
   }
   if (isAsh) {
@@ -280,12 +280,12 @@ defineSkill({
   clipSpeed: GRAVE.bonewake.clipSpeed, recover: 0.04, cadence: 0.8,
   describe(t) {
     const B = GRAVE.bonewake;
-    return `Erwecke einen Skelettkrieger aus einer Leiche oder einen qualmenden Aschekrieger aus Ascheüberresten. Bis zu ${B.max} Krieger kämpfen an deiner Seite; neue Erweckungen ersetzen den ältesten Diener.`
+    return `Erwecke einen Skelettkrieger aus einer Leiche oder einen qualmenden Glutkrieger aus Glutüberresten. Bis zu ${B.max} Krieger kämpfen an deiner Seite; neue Erweckungen ersetzen den ältesten Diener.`
       + (t.has('skeletonsExplode') ? ` Krone der zerbrechlichen Könige: Diener explodieren beim Tod für ${t.dmg(params('skeletonsExplode').dmgPct || 120)} Schattenschaden.` : '');
   },
   canCast(point, target) {
     const pt = clampPoint(this, point, target);
-    return bonewakeCorpse(pt.x, pt.z) ? true : deny('Keine Leiche oder Asche zum Erwecken');
+    return bonewakeCorpse(pt.x, pt.z) ? true : deny('Kein Gefallener in der Nähe, dessen Echo du rufen kannst');
   },
   cast(ctx) {
     const c = bonewakeCorpse(ctx.x, ctx.z);
@@ -905,7 +905,7 @@ function installDev() {
   G.events.on('game:ready', () => {
     const dev = G.dev;
     if (!dev || !dev.addSection) return;
-    const sec = dev.addSection('Gravecaller');
+    const sec = dev.addSection('Echorufer');
     dev.addInfo(sec, () => {
       const p = G.player, M = G.minions;
       if (!p || !G.character || !M) return '—';

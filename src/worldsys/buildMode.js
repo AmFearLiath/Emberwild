@@ -42,7 +42,7 @@ export const DEFAULT_VILLAGE_CLAIMS = {
     { id: 'south_gate_hamlet', name: 'Südlicher Weiler am Nordtor', x: 20, z: 98, halfSize: 48, radius: 48 },
   ],
   town: [
-    { id: 'emberwatch_citadel', name: 'Zitadelle Emberwatch', x: 0, z: 0, minX: -41.5, maxX: 41.5, minZ: -41.5, maxZ: 41.5, halfSize: 41.5, radius: 41.5, isTownWalls: true },
+    { id: 'emberwatch_citadel', name: 'Zitadelle Hallstein', x: 0, z: 0, minX: -41.5, maxX: 41.5, minZ: -41.5, maxZ: 41.5, halfSize: 41.5, radius: 41.5, isTownWalls: true },
   ],
 };
 
@@ -372,7 +372,7 @@ export class BuildModeManager {
     if (flag) {
       const areaId = G.world?.id;
       if (areaId !== 'town' && areaId !== 'greyfields' && !String(areaId || '').startsWith('province')) {
-        G.ui?.toast?.('Der Baumodus ist nur in Emberwatch, den Grauen Feldern und eroberten Provinzen verfügbar!', 3.0);
+        G.ui?.toast?.('Der Baumodus ist nur in Hallstein, den Wendelauen und eroberten Provinzen verfügbar!', 3.0);
         return;
       }
       // Close Crown overhead mode if open so they don't conflict
@@ -718,7 +718,7 @@ export class BuildModeManager {
       case 'cobblestone': return 'Kopfsteinpflaster';
       case 'dirt': return 'Trampelpfad (Erde)';
       case 'grass': return 'Frische Wiese';
-      case 'ash': return 'Ur-Boden / Asche (Löschen)';
+      case 'ash': return 'Ur-Boden / Brache (Löschen)';
       default: return 'Weg';
     }
   }
@@ -1340,7 +1340,7 @@ export class BuildModeManager {
    */
   getActiveTerritoryClaims(areaId = G.world?.id) {
     if (areaId === 'town') {
-      return [{ id: 'town_walls', name: 'Zitadelle Emberwatch', x: 0, z: 0, minX: -41.5, maxX: 41.5, minZ: -41.5, maxZ: 41.5, halfSize: 41.5, radius: 41.5, isTownWalls: true }];
+      return [{ id: 'town_walls', name: 'Zitadelle Hallstein', x: 0, z: 0, minX: -41.5, maxX: 41.5, minZ: -41.5, maxZ: 41.5, halfSize: 41.5, radius: 41.5, isTownWalls: true }];
     }
     const claims = [];
     const defaults = DEFAULT_VILLAGE_CLAIMS[areaId] || [];
@@ -1463,7 +1463,7 @@ export class BuildModeManager {
         if (bp.category === 'housing' || bp.category === 'production' || bp.isWardstone) {
           return {
             valid: false,
-            reason: 'Einfache Dorf- und Bauernbauten dürfen nur außerhalb der Burg in den Grauen Feldern errichtet werden.',
+            reason: 'Einfache Dorf- und Bauernbauten dürfen nur außerhalb der Burg in den Wendelauen errichtet werden.',
             code: 'village_only_in_fields',
           };
         }
@@ -1471,7 +1471,7 @@ export class BuildModeManager {
         if (bp.category === 'citadel') {
           return {
             valid: false,
-            reason: 'Monumentale Zitadellen- und Schlossflügel dürfen nur innerhalb von Emberwatch errichtet werden.',
+            reason: 'Monumentale Zitadellen- und Schlossflügel dürfen nur innerhalb von Hallstein errichtet werden.',
             code: 'citadel_only_in_town',
           };
         }
@@ -1494,7 +1494,7 @@ export class BuildModeManager {
         if (!insideWalls) {
           return {
             valid: false,
-            reason: 'Außerhalb der Festungsmauern von Emberwatch!',
+            reason: 'Außerhalb der Festungsmauern von Hallstein!',
             code: 'out_of_territory',
           };
         }
@@ -1562,7 +1562,7 @@ export class BuildModeManager {
       return { valid: false, reason: 'Nordtor-Durchgang muss frei bleiben', code: 'gate_blocked' };
     }
     if (areaId === 'greyfields' && Math.hypot(x - 28, z - 122) < 6.5) {
-      return { valid: false, reason: 'Stadttor-Zugang nach Emberwatch muss frei bleiben', code: 'gate_blocked' };
+      return { valid: false, reason: 'Stadttor-Zugang nach Hallstein muss frei bleiben', code: 'gate_blocked' };
     }
 
     // 4. Solid world colliders

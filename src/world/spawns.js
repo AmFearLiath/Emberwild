@@ -53,7 +53,7 @@ function populateGreyfields(ctx) {
     // camera leans toward the wave while it pours down the road (released when the first body is close)
     M.later(0.25, () => G.audio?.ambience?.event?.('bell'));
     M.later(0.9, () => {
-      G.ui?.toast?.('Captain Holt: "They\'re at the gate! Hold the road!"', 4);
+      G.ui?.toast?.('Captain Hagen: "They\'re at the gate! Hold the road!"', 4);
       G.audio?.ambience?.event?.('horde');
     });
     let watchT = 0;
@@ -110,9 +110,9 @@ function populateGreyfields(ctx) {
   const gy = Z('graveyard');
   if (gy) {
     add(pack(gy.x + 6, gy.z + 6, mix(['ghoul', 18], ['archer', 6], ['knight', 2])));
-    add(M.spawnElitePack(gy.x - 7, gy.z - 6, { rank: 'rare', family: 'knights', name: 'Morrow Grimtallow', level: lv(gy.z) + 1,
+    add(M.spawnElitePack(gy.x - 7, gy.z - 6, { rank: 'rare', family: 'knights', name: 'Brakk Erdfresser', level: lv(gy.z) + 1,
       minionType: 'ghoul', minions: 6, rng: rng.fork('rare1') }));
-    for (const m of M.list) if (m.elite && m.elite.name === 'Morrow Grimtallow') m.questTarget = 'nameInAsh';
+    for (const m of M.list) if (m.elite && m.elite.name === 'Brakk Erdfresser') m.questTarget = 'nameInAsh';
   }
 
   // ---------------------------------------------------------------- chapel yard

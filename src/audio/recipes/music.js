@@ -63,7 +63,7 @@ export default [
   }, { vars: 1 }],
 
   // ------------------------------------------------------------------ ambience one-shots
-  ['amb_crow', 'Ambience: distant crow caws (Grey Fields)', (s) => {
+  ['amb_crow', 'Ambience: distant crow caws (Wendelauen)', (s) => {
     const o = s.buf(1.4);
     const k = s.ri(1, 3);
     for (let i = 0; i < k; i++) s.add(o, caw(s, { f: s.r(560, 700) }), i * s.r(0.35, 0.5), 1);
@@ -113,7 +113,7 @@ export default [
     const w = whisper(s, { dur: 2.0, vowels: [s.pick(['a', 'i', 'o']), s.pick(['u', 'e'])], shift: s.r(0.9, 1.4) });
     return s.reverb(s.pad(s.reverse(w), 0.8), { room: 0.9, wet: 0.5 });
   }, { vars: 3, lufs: -27 }],
-  ['amb_roar_distant', 'Ambience: distant demonic roar (Ash Throne)', (s) => distant(s, roar(s, { dur: 2.2, f0: 55 }), 900, 0.6), { vars: 2, lufs: -25 }],
+  ['amb_roar_distant', 'Ambience: distant demonic roar (Silent Station)', (s) => distant(s, roar(s, { dur: 2.2, f0: 55 }), 900, 0.6), { vars: 2, lufs: -25 }],
   ['amb_gust', 'Ambience: wind gust', (s) => {
     const dur = 3.0, o = s.noise(dur, 'pink');
     s.bp(o, s.randomWalk(dur, 2, 400, 1600, 0.3), 1.2);

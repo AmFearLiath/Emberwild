@@ -84,7 +84,7 @@ const GENERAL = [
   A('lifeOnKill', 'suffix', 'lifeOnKill', [WEAPON, 'ring', 'amulet', 'belt'],
     [[1, 2, 5, 'of Scraps'], [10, 6, 12, 'of Gorging'], [20, 13, 24, 'of the Carrion Feast'], [30, 25, 40, 'of the Glutton King'], [40, 41, 60, 'of Endless Gorging']]),
   A('resAll', 'suffix', 'resAll', [...NON_WEAPON],
-    [[6, 2, 4, 'of the Hearth'], [18, 5, 7, 'of Warding Ash'], [30, 8, 10, 'of the Unburnt'], [40, 11, 13, 'of the Sevenfold Seal']], { weight: 70 }),
+    [[6, 2, 4, 'of the Hearth'], [18, 5, 7, 'of Warding Embers'], [30, 8, 10, 'of the Unburnt'], [40, 11, 13, 'of the Sevenfold Seal']], { weight: 70 }),
   A('resFire', 'suffix', 'resFire', [...NON_WEAPON],
     [[1, 4, 8, 'of Soot'], [12, 9, 15, 'of the Kiln'], [24, 16, 22, 'of the Furnace-Born'], [36, 23, 30, 'of the Pyre-Walker']]),
   A('resFrost', 'suffix', 'resFrost', [...NON_WEAPON],

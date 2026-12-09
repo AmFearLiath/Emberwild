@@ -78,7 +78,7 @@ export class AdminNpcEditorModule {
       this.draftNpc = {
         id: `npc_${Date.now()}`,
         name: 'Neuer Charakter',
-        title: 'Bürger von Emberwatch',
+        title: 'Bürger von Hallstein',
         gender: 'male',
         age: 30,
         civilization: 'crown',
@@ -139,7 +139,7 @@ export class AdminNpcEditorModule {
         </div>
         <select class="ew-admin-select ew-admin-select-compact" id="npc-filter-civ">
           <option value="all" ${this.filterCiv === 'all' ? 'selected' : ''}>Alle Reiche / Fraktionen</option>
-          <option value="crown" ${this.filterCiv === 'crown' ? 'selected' : ''}>👑 Krone von Emberwatch (Oberwelt)</option>
+          <option value="crown" ${this.filterCiv === 'crown' ? 'selected' : ''}>👑 Krone von Hallstein (Oberwelt)</option>
           <option value="unterwelt" ${this.filterCiv === 'unterwelt' ? 'selected' : ''}>🔥 Schlund von Kaelor (Unterwelt)</option>
           <option value="vaelith" ${this.filterCiv === 'vaelith' ? 'selected' : ''}>✨ Vaelith-Geflecht</option>
           <option value="both" ${this.filterCiv === 'both' ? 'selected' : ''}>🤝 Beide Reiche (Neutral)</option>
@@ -568,7 +568,7 @@ export class AdminNpcEditorModule {
       const newNpc = {
         id: cleanId,
         name: name.trim(),
-        title: 'Bürger von Emberwatch',
+        title: 'Bürger von Hallstein',
         gender: 'male',
         age: 28,
         civilization: 'crown',

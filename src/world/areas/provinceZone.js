@@ -772,23 +772,23 @@ export default {
         z: waystonePos.z,
         r: 2.4,
         y: 2.0,
-        label: 'Grenz-Wegstein zur Zuflucht',
-        sub: '✦ Nach Emberwatch zurückkehren',
+        label: 'Grenz-Station zur Zuflucht',
+        sub: '✦ Nach Hallstein zurückkehren',
         color: '#ffd87a',
         onUse: () => {
           G.audio?.play?.('teleport');
           if (G.ui?.worldMap?.startTravelTransition) {
             G.ui.worldMap.startTravelTransition(
-              { name: 'Emberwatch', stateName: 'Bria', pole: [386, 150] },
+              { name: 'Hallstein', stateName: 'Bria', pole: [386, 150] },
               'mount',
               () => {
                 G.playerZone = {
                   id: 1,
-                  name: 'Emberwatch',
+                  name: 'Hallstein',
                   stateName: 'Bria',
                   biome: 'cinder_tundra',
                   pole: [386, 150],
-                  hub: 'Emberwatch'
+                  hub: 'Hallstein'
                 };
                 G.world.load('town', { silent: true, force: true });
               }

@@ -12,14 +12,14 @@ export const DIFFICULTIES = [
     hpMult: 1, dmgMult: 1, mf: 0, ilvlBonus: 0, goldMult: 1, xpMult: 1,
     recommendedPower: 0,
     unlock: null,
-    blurb: 'The ash is thin here. Learn the weight of your weapon.',
+    blurb: 'The withering is thin here. Learn the weight of your weapon.',
   },
   {
     id: 'nightmare', name: 'Nightmare', index: 1, color: '#6f8dff',
     hpMult: 2.5, dmgMult: 1.6, mf: 20, ilvlBonus: 6, goldMult: 1.4, xpMult: 1.5,
     recommendedPower: 90,
     unlock: { anyOf: [{ boss: 'bellWarden' }, { level: 10 }, { power: 90 }] },
-    unlockText: 'Slay the Bell Warden, reach level 10 or wear gear of power 90.',
+    unlockText: 'Slay the Timekeeper, reach level 10 or wear gear of power 90.',
     blurb: 'The dead remember how to hate.',
   },
   {
@@ -27,7 +27,7 @@ export const DIFFICULTIES = [
     hpMult: 5, dmgMult: 2.3, mf: 60, ilvlBonus: 10, goldMult: 1.9, xpMult: 2.1,
     recommendedPower: 230,
     unlock: { allOf: [{ boss: 'motherDrowned' }, { anyOf: [{ level: 18 }, { power: 230 }] }] },
-    unlockText: 'Slay the Mother of the Drowned and reach level 18 (or wear gear of power 230).',
+    unlockText: 'Slay Nereth, the Flood Warden and reach level 18 (or wear gear of power 230).',
     blurb: 'Every shadow has teeth.',
   },
   {
@@ -36,7 +36,7 @@ export const DIFFICULTIES = [
     recommendedPower: 330,
     unlock: { allOf: [{ difficulty: 'torment1' }, { anyOf: [{ level: 24 }, { power: 330 }] }] },
     unlockText: 'Reach level 24 or wear gear of power 330.',
-    blurb: 'The ash burns going down.',
+    blurb: 'The ember burns hotter going down.',
   },
   {
     id: 'torment3', name: 'Torment III', index: 4, color: '#ff4a2a',
@@ -44,7 +44,7 @@ export const DIFFICULTIES = [
     recommendedPower: 420,
     unlock: { allOf: [{ difficulty: 'torment2' }, { anyOf: [{ level: 28 }, { power: 420 }] }] },
     unlockText: 'Reach level 28 or wear gear of power 420.',
-    blurb: 'Only the Ash King laughs down here.',
+    blurb: 'Only Ystra laughs down here.',
   },
 ];
 

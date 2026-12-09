@@ -79,12 +79,12 @@ export class TitleScreen {
       el('div', { class: 'panel-title', text: 'Credits' }),
       el('button', { class: 'panel-close', text: '×', onclick: () => G.ui.close('credits') }),
       el('div', { class: 'body scroll' },
-        el('div', { class: 'dim', text: 'EMBERWILD is an original game. Every model, texture, sound and line of text was made for it.' }),
-        el('h3', { text: 'Engine & Systems' }), el('div', { text: 'Built on three.js (MIT) — plain ES modules, no bundler' }),
-        el('h3', { text: 'Art' }), el('div', { text: 'Procedural geometry and Blender-generated models' }),
-        el('h3', { text: 'Music & Sound' }), el('div', { text: 'Synthesised at runtime with the Web Audio API' }),
-        el('h3', { text: 'World & Lore' }), el('div', { text: 'The kingdom of Ashfall, the Ember Order and the Ash King' }),
-        el('div', { style: 'margin-top:22px', class: 'dim', text: 'Thank you for carrying the fire.' })),
+        el('div', { class: 'dim', text: 'EMBERWILD ist ein eigenständiges Spiel in der Welt von Vaelith.' }),
+        el('h3', { text: 'Technik' }), el('div', { text: 'three.js (MIT), reine ES-Module ohne Bundler' }),
+        el('h3', { text: 'Grafik' }), el('div', { text: 'Prozedurale Geometrie, eigene Modelle und frei lizenzierte Asset-Pakete' }),
+        el('h3', { text: 'Musik & Klang' }), el('div', { text: 'Zur Laufzeit mit der Web Audio API erzeugt' }),
+        el('h3', { text: 'Welt & Geschichte' }), el('div', { text: 'Burg Hallstein, die Wendelauen, das Geflecht und Vaelith' }),
+        el('div', { style: 'margin-top:22px', class: 'dim', text: 'Danke, dass du der Glut folgst.' })),
     );
     G.ui.register('credits', { el: credits, modal: true });
 
@@ -94,7 +94,7 @@ export class TitleScreen {
       el('div', { class: 'panel-title', text: G.t?.('menu.choose_hero_title') || 'Choose Your Hero' }),
       el('button', { class: 'panel-close', text: '×', onclick: () => G.ui.close('heroes') }),
       el('div', { class: 'body scroll' }, this.heroList,
-        el('div', { class: 'note', text: G.t?.('menu.shared_stash_note') || 'All heroes share the stash in Emberwatch.' })));
+        el('div', { class: 'note', text: G.t?.('menu.shared_stash_note') || 'All heroes share the stash in Hallstein.' })));
     G.ui.register('heroes', { el: heroes, modal: true, onOpen: () => this._buildHeroes() });
     G.events.on('locale:changed', () => {
       if (G.ui.isOpen('title') || G.state === 'menu') this._buildMenu();
@@ -110,7 +110,7 @@ export class TitleScreen {
     for (const c of chars) {
       const areaId = c.location?.area;
       const areaName = (areaId && G.world.registry?.get?.(areaId)?.name) || areaId || '';
-      const done = c.flags?.gameCompleted ? ' · Ash King slain' : '';
+      const done = c.flags?.gameCompleted ? ' · Ystra slain' : '';
       const del = el('button', { class: 'btn hero-del', text: G.t?.('menu.delete') || 'Delete', onclick: (e) => {
         e.stopPropagation();
         const conf = G.t?.('menu.delete_confirm') || 'Sure?';

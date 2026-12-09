@@ -53,15 +53,15 @@ function L(id, mod, slots, name, lore, tint = null) {
 export const LEGENDARIES = [
   // ── Ironclad ──
   L('cinderstepGreaves', 'cycloneFireTrail', ['boots'], 'Cinderstep Greaves', 'Every step a coal. Every circle a pyre.', '#ff9a66'),
-  L('pauldronsFallingSky', 'skyfallAftershock', ['shoulders'], 'Pauldrons of the Falling Sky', 'The sky fell on Ashfall once. These remember how it landed.'),
-  L('bulwarkLastGate', 'rushDrag', ['shield'], 'Bulwark of the Last Gate', 'It held the gate of Emberwatch for a night and a day. Then it went looking for the enemy.'),
-  L('gaolersGrasp', 'hookCone', ['gloves'], "Gaoler's Grasp", "The Ash King's jailers never lost a prisoner. They only lost the keys."),
+  L('pauldronsFallingSky', 'skyfallAftershock', ['shoulders'], 'Pauldrons of the Falling Sky', 'The sky fell on Aethelgard once. These remember how it landed.'),
+  L('bulwarkLastGate', 'rushDrag', ['shield'], 'Bulwark of the Last Gate', 'It held the gate of Hallstein for a night and a day. Then it went looking for the enemy.'),
+  L('gaolersGrasp', 'hookCone', ['gloves'], "Gaoler's Grasp", "Ystra's jailers never lost a prisoner. They only lost the keys."),
   L('anvilheart', 'anvilTriple', ['amulet'], 'Anvilheart', 'Beaten three times on a drowned forge, and still it rings.'),
   L('tectonicMaul', 'quakeTrident', ['maul2h'], 'Tectonic Maul', 'Strike the ground hard enough and the ground strikes back.'),
   // ── Hexweaver ──
   L('crownThriceBurned', 'cometTriple', ['helm'], 'Crown of the Thrice-Burned', 'They burned her at the stake three times. She did not stay dead for any of them.', '#ffb070'),
   L('wandRestlessEmbers', 'boltRicochet', ['wand'], 'Wand of Restless Embers', 'A spark that will not settle is a spark that finds a throat.'),
-  L('ringLongWinter', 'novaFrostField', ['ring'], 'Ring of the Long Winter', 'Somewhere under the ash it is still the winter the Order prayed would end.', '#bfe4ff'),
+  L('ringLongWinter', 'novaFrostField', ['ring'], 'Ring of the Long Winter', 'Somewhere under the withering it is still the winter the Order prayed would end.', '#bfe4ff'),
   L('stormheraldsStaff', 'arcStorm', ['staff'], "Stormherald's Staff", 'She announced every storm for forty years. Then she began to bring them.', '#c8d8ff'),
   L('veilwalkersBoots', 'blinkNova', ['boots'], "Veilwalker's Boots", 'Frost where she stood, frost where she arrived, and nothing at all between.'),
   L('girdlePyre', 'pyreRing', ['belt'], 'Girdle of the Pyre', 'The flames never touched her. They formed a ring and waited for permission.'),
@@ -72,7 +72,7 @@ export const LEGENDARIES = [
   L('effigyOfMany', 'golemTrio', ['chest'], 'Effigy of Many', 'Sewn from three barrow-dead who would not agree to lie still alone.'),
   L('wailingShroud', 'shellBurst', ['chest'], 'Wailing Shroud', 'The bones that guard you hate to be broken. They make it known.'),
   // ── Class-neutral ──
-  L('ringAshenPact', 'killExplode', ['ring'], 'Ring of the Ashen Pact', 'Signed in soot. Paid in others.', '#ff8a5a'),
+  L('ringAshenPact', 'killExplode', ['ring'], 'Ring of the Ember Pact', 'Signed in soot. Paid in others.', '#ff8a5a'),
   L('bellbreaker', 'fifthHitShock', ['maul2h'], 'Bellbreaker', 'Forged from the clapper of the last bell. It still wants to ring.', '#e0b070'),
   L('lanternLastEmber', 'lightBurn', ['amulet'], 'Lantern of the Last Ember', 'Carry the fire down, they said. No one said the fire would be hungry.', '#ffc070'),
   L('stormwake', 'killChainLightning', ['sword1h'], 'Stormwake', 'Where it has been, the air still smells of rain and copper.', '#c8d8ff'),
@@ -87,10 +87,10 @@ export const LEGENDARIES = [
   L('embertread', 'dodgeFlameBurst', ['boots'], 'Embertread', 'Run through the fire, and leave it behind you a little bigger.'),
   L('crimsonVow', 'potionNova', ['sword2h'], 'The Crimson Vow', 'Drink to the oath, and let the oath answer.', '#ff9090'),
   L('sashRedTithe', 'potionNova', ['belt'], 'Sash of the Red Tithe', 'Every draught owes a debt. Your enemies settle it.'),
-  L('harvestOfCinders', 'killExplode', ['scythe'], 'Harvest of Cinders', 'In Ashfall they burned the stubble after the harvest. Now the harvesters burn.'),
+  L('harvestOfCinders', 'killExplode', ['scythe'], 'Harvest of Cinders', 'In Aethelgard they burned the stubble after the harvest. Now the harvesters burn.'),
   L('bellringersYoke', 'fifthHitShock', ['shoulders'], "Bellringer's Yoke", 'A ringer does not carry the bell. He carries the silence after.'),
   L('crownKeptFlame', 'lightBurn', ['helm'], 'Crown of the Kept Flame', 'The Order kept one flame alight for three hundred years. This was its circlet.'),
-  L('beaconOfTheOrder', 'lightBurn', ['staff'], 'Beacon of the Ember Order', 'The dark backs away from it like a whipped dog.'),
+  L('beaconOfTheOrder', 'lightBurn', ['staff'], 'Beacon of the First Station', 'The dark backs away from it like a whipped dog.'),
 ];
 
 /** Lookup by id. */

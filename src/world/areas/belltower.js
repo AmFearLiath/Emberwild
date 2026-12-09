@@ -21,7 +21,7 @@ const MOON_DIR = [-0.62, 0.45, -0.64]; // light comes FROM -X/-Z (through the ta
 
 export default {
   id: 'belltower',
-  name: 'The Bell Tower',
+  name: 'The Chiming Tower',
   subtitle: 'The bell still tolls for no one',
   music: 'belltower',
   ambience: 'belltower',
@@ -153,7 +153,7 @@ export default {
       if (!e || (e.id !== 'bellWarden' && e.boss !== 'bellWarden')) return;
       const first = !hasFlag('bellWarden');
       setFlag('bellWarden');
-      if (first) setTimeout(() => G.ui?.toast?.('The bell falls silent. The catacomb stairs beneath the chapel are open.', 5), 3500);
+      if (first) setTimeout(() => G.ui?.toast?.('The bell falls silent. The archive stairs beneath the tower are open.', 5), 3500);
       G.save?.write?.('bellWarden');
     });
 

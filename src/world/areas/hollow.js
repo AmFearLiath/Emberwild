@@ -30,7 +30,7 @@ const OCCLUDERS = ['rock_cave_b', 'rock_cave_d', 'rock_cave_e', 'stalagmite_a', 
 
 export default {
   id: 'hollow',
-  name: 'The Burning Hollow',
+  name: 'The Ember Shafts',
   subtitle: 'Where the world still burns',
   music: 'hollow',
   ambience: 'hollow',
@@ -275,7 +275,7 @@ export default {
       const ent = {
         id: 'ashthrone', to: 'ashthrone', level: 1, x: front.x, z: front.z, r: 2.4,
         spawn: { x: spawn.x, z: spawn.z, rot: gateSpot.rot + PI },
-        hint: 'The Ash Throne gate is sealed with Slagjaw\'s brand. The Furnace Brute must fall first.',
+        hint: 'The Silent Station gate is sealed with Shaftbreaker\'s brand. The Furnace Brute must fall first.',
         get locked() { return !hasFlag('slagjaw') || !gate.opened; },
       };
       entrances.push(ent);
@@ -311,7 +311,7 @@ export default {
     }
     // waypoint (L1) a few metres into the cave
     const wpAt = pathXZ[Math.min(7, pathXZ.length - 1)];
-    const wp = floor === 1 ? { id: 'hollow', name: 'The Burning Hollow', x: wpAt.x + startDir.z * 3, z: wpAt.z - startDir.x * 3 } : null;
+    const wp = floor === 1 ? { id: 'hollow', name: 'The Ember Shafts', x: wpAt.x + startDir.z * 3, z: wpAt.z - startDir.x * 3 } : null;
     if (wp) {
       const spot = nav.nearestWalkable(wp.x, wp.z, 1.4, 6) || wpAt;
       wp.x = spot.x; wp.z = spot.z;
@@ -436,7 +436,7 @@ export default {
         setTimeout(() => {
           if (G.world.current && G.world.current.built && G.world.current.built.gate === gate) {
             gate.open(false);
-            G.ui?.toast?.('Slagjaw\'s brand fades. The Ash Throne gate grinds open.', 4);
+            G.ui?.toast?.('Shaftbreaker\'s brand fades. The Silent Station gate grinds open.', 4);
           }
         }, 1600);
       }

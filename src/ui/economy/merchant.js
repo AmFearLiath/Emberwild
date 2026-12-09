@@ -63,7 +63,7 @@ const CSS = `
 `;
 
 const LINES = [
-  'Coin first, questions never. The ash takes the curious.',
+  'Coin first, questions never. The withering takes the curious.',
   'Knock twice on the counter, love. It keeps the dead from haggling.',
   'Every sealed parcel holds a fortune or a curse. I sell both at a fair price.',
   'Potions, scrolls, a blade with a past. Mind the price; the past is free.',
@@ -83,7 +83,7 @@ export class MerchantPanel {
     this.root = panel.root;
     const eco = G.economy;
     const icons = host.icons;
-    panel.sub.innerHTML = '<b>Mirela Sorn</b> — merchant &amp; gambler';
+    panel.sub.innerHTML = '<b>Tamsin Weel</b> — merchant &amp; gambler';
     this.ledger = makeLedger(G, false);
     this.quote = el('div', { class: 'eco-quote' });
     this.tabs = makeTabs(['Wares', 'Buy-back', 'Gamble'], (i) => this._tab(i));
@@ -102,7 +102,7 @@ export class MerchantPanel {
     );
     this.scroll = this._consumable(
       G.t ? G.t('merchant.portal_scroll', 'Teleportrolle') : 'Teleportrolle',
-      'Öffnet ein blaues Stadtportal zurück nach Emberwatch [Taste T].',
+      'Öffnet ein blaues Stadtportal zurück nach Hallstein [Taste T].',
       'drop_scroll',
       () => this.buy('scroll')
     );
@@ -309,7 +309,7 @@ export class MerchantPanel {
     } else if (i === 1) {
       this.bb.render();
       const n = eco.buybackList().length;
-      this.bbNote.innerHTML = n ? `Mirela keeps the last <b>${n}</b> item${n === 1 ? '' : 's'} you sold. Click one to buy it back for what she paid.`
+      this.bbNote.innerHTML = n ? `Tamsin keeps the last <b>${n}</b> item${n === 1 ? '' : 's'} you sold. Click one to buy it back for what she paid.`
         : 'Nothing sold yet. Items you sell appear here for a while — buy them back for what she paid.';
     } else {
       for (const b of this.opts) { setPrice(b._price, P.gamble[b._id], gold); b.disabled = !!this._revealing; }

@@ -53,8 +53,8 @@ const SECTION_META = {
   Combat:      { tab: 'hero',     icon: 'might',           title: 'Kampf & Status-Effekte',    sub: 'Schadens-Tests, Ailments, Schrein-Buffs & Trainings-Dummy' },
   Skills:      { tab: 'hero',     icon: 'wrathOfIron',     title: 'Fertigkeiten & Ressourcen', sub: 'Skill-Bar, Wut/Mana/Essenz, Cooldowns & Skill-Mods' },
   Talents:     { tab: 'hero',     icon: 'precision',       title: 'Talentbaum',                sub: 'Talentpunkte vergeben, Baum füllen oder zurücksetzen' },
-  Hexweaver:   { tab: 'hero',     icon: 'stormcall',       title: 'Hexweaver (Magierin)',      sub: 'Klassenspezifische Zauber-Tests & Elementar-Mods' },
-  Gravecaller: { tab: 'hero',     icon: 'armyOfTheDead',   title: 'Gravecaller (Nekromant)',   sub: 'Skelette, Golem, Leichen & Fluch-Werkzeuge' },
+  Hexweaver:   { tab: 'hero',     icon: 'stormcall',       title: 'Fadenweber (Magierin)',      sub: 'Klassenspezifische Zauber-Tests & Elementar-Mods' },
+  Gravecaller: { tab: 'hero',     icon: 'armyOfTheDead',   title: 'Echorufer (Nekromant)',   sub: 'Skelette, Golem, Leichen & Fluch-Werkzeuge' },
   Equipment:   { tab: 'hero',     icon: 'ironSkin',        title: '3D-Ausrüstungs-Vorschau',   sub: 'Visuelle Slot-Tester direkt am 3D-Charaktermodell' },
 
   // Items & Economy
@@ -67,8 +67,8 @@ const SECTION_META = {
   World:       { tab: 'world',    icon: 'heavensBreak',    title: 'Welt, Wetter & Objekte',     sub: 'Wetter-Presets, Wegpunkte, Schreine, Truhen & Stadtportal' },
   Quests:      { tab: 'world',    icon: 'bloodTithe',      title: 'Quest-Steuerung',            sub: 'Akt-Fortschritt, Quest-Schritte überspringen & Finale testen' },
   Difficulty:  { tab: 'world',    icon: 'sunder',          title: 'Schwierigkeitsgrad & NG+',   sub: 'Stufen freischalten und Schwierigkeitsgrad wechseln' },
-  Rift:        { tab: 'world',    icon: 'soulDrain',       title: 'Ashen Rifts (Endgame)',      sub: 'Endgame-Rifts öffnen, Ebenen wechseln & Wächter beschwören' },
-  NPCs:        { tab: 'world',    icon: 'warCry',          title: 'Dorfbewohner & NPCs',        sub: 'Stadt-NPCs in Emberwatch inspizieren und verwalten' },
+  Rift:        { tab: 'world',    icon: 'soulDrain',       title: 'Weave Rifts (Endgame)',      sub: 'Endgame-Rifts öffnen, Ebenen wechseln & Wächter beschwören' },
+  NPCs:        { tab: 'world',    icon: 'warCry',          title: 'Dorfbewohner & NPCs',        sub: 'Stadt-NPCs in Hallstein inspizieren und verwalten' },
 
   // Monsters & Bosses
   Monsters:    { tab: 'monsters', icon: 'boneSpear',       title: 'Monster-Spawner & KI',       sub: 'Gegner-Typen, Elite-Packs (Champion/Rare), Horden & KI-Kontrolle' },
@@ -94,9 +94,9 @@ const RARITY_LIST = [
 const CLASS_LIST = [
   { id: 'current',     label: 'Aktuelle Klasse', color: '#f2d9a6' },
   { id: 'any',         label: 'Alle / Neutral',  color: '#b8ae99' },
-  { id: 'ironclad',    label: 'Ironclad',        color: '#e0724a' },
-  { id: 'hexweaver',   label: 'Hexweaver',       color: '#6eb0ff' },
-  { id: 'gravecaller', label: 'Gravecaller',     color: '#8ce6b0' },
+  { id: 'ironclad',    label: 'Glutwächter',        color: '#e0724a' },
+  { id: 'hexweaver',   label: 'Fadenweber',       color: '#6eb0ff' },
+  { id: 'gravecaller', label: 'Echorufer',     color: '#8ce6b0' },
 ];
 
 const SLOT_FILTER_OPTIONS = [
@@ -125,12 +125,12 @@ const SLOT_FILTER_OPTIONS = [
 ];
 
 const QUICK_AREAS = [
-  { id: 'town',       name: 'Emberwatch (Stadt)',      sub: 'Sichere Zuflucht, Händler, Schmied & Truhe', icon: 'vitality',     color: '#e8c266' },
-  { id: 'greyfields', name: 'The Grey Fields',         sub: 'Akt I · Außenwelt & Ruinen',                 icon: 'swiftness',    color: '#95d0a8' },
-  { id: 'belltower',  name: 'The Bell Tower',          sub: 'Akt I · Boss-Arena (Bell Warden)',           icon: 'sunder',       color: '#d8b07a' },
-  { id: 'catacombs',  name: 'The Drowned Catacombs',   sub: 'Akt II · Dungeon (3 Ebenen)',                icon: 'bonewake',     color: '#86c4d8', levels: [1, 2, 3] },
-  { id: 'hollow',     name: 'The Burning Hollow',      sub: 'Akt III · Vulkan-Schlucht (2 Ebenen)',       icon: 'cinderBolt',   color: '#ff8a48', levels: [1, 2] },
-  { id: 'ashthrone',  name: 'The Ash Throne',          sub: 'Finale · Boss-Arena (Varkhul)',              icon: 'heavensBreak', color: '#ff5a46' },
+  { id: 'town',       name: 'Hallstein (Stadt)',      sub: 'Sichere Zuflucht, Händler, Schmied & Truhe', icon: 'vitality',     color: '#e8c266' },
+  { id: 'greyfields', name: 'The Wendelauen',         sub: 'Akt I · Außenwelt & Ruinen',                 icon: 'swiftness',    color: '#95d0a8' },
+  { id: 'belltower',  name: 'The Chiming Tower',          sub: 'Akt I · Boss-Arena (Timekeeper)',           icon: 'sunder',       color: '#d8b07a' },
+  { id: 'catacombs',  name: 'The Sunken Archive',   sub: 'Akt II · Dungeon (3 Ebenen)',                icon: 'bonewake',     color: '#86c4d8', levels: [1, 2, 3] },
+  { id: 'hollow',     name: 'The Ember Shafts',      sub: 'Akt III · Vulkan-Schlucht (2 Ebenen)',       icon: 'cinderBolt',   color: '#ff8a48', levels: [1, 2] },
+  { id: 'ashthrone',  name: 'The Silent Station',          sub: 'Finale · Boss-Arena (Ystra)',              icon: 'heavensBreak', color: '#ff5a46' },
   { id: 'rift',       name: 'The Rift (Endgame)',      sub: 'Prozeduraler Endgame-Dungeon',               icon: 'soulDrain',    color: '#c48aff' },
 ];
 
@@ -1979,19 +1979,19 @@ export class DevPanel {
       el('button', {
         class: 'dev-qbtn',
         style: 'border-color:#e0724a;color:#ffb28a',
-        text: '⚔ Neu: Ironclad',
+        text: '⚔ Neu: Glutwächter',
         onclick: () => G.debug?.newCharacter?.('ironclad'),
       }),
       el('button', {
         class: 'dev-qbtn',
         style: 'border-color:#6eb0ff;color:#b5d6ff',
-        text: '✨ Neu: Hexweaver',
+        text: '✨ Neu: Fadenweber',
         onclick: () => G.debug?.newCharacter?.('hexweaver'),
       }),
       el('button', {
         class: 'dev-qbtn',
         style: 'border-color:#8ce6b0;color:#c2ffda',
-        text: '💀 Neu: Gravecaller',
+        text: '💀 Neu: Echorufer',
         onclick: () => G.debug?.newCharacter?.('gravecaller'),
       }),
     );
@@ -2079,7 +2079,7 @@ export class DevPanel {
             G.debug?.teleport?.({ x: g.x, z: g.z + 4 });
             G.ui?.toast?.(`🧭 Teleportiert zu: ${g.name}`);
           } else {
-            G.ui?.toast?.('Wechsle zuerst in The Grey Fields, um die 5 Haine zu besuchen.');
+            G.ui?.toast?.('Wechsle zuerst in die Wendelauen, um die 5 Haine zu besuchen.');
           }
         },
       }),
@@ -2105,8 +2105,8 @@ export class DevPanel {
       }),
       el('button', {
         class: 'dev-qbtn',
-        text: '🥀 Knorriger Aschebaum',
-        onclick: () => spawnNearHero('twisted_1', 'Knorriger Aschebaum'),
+        text: '🥀 Knorriger Welkbaum',
+        onclick: () => spawnNearHero('twisted_1', 'Knorriger Welkbaum'),
       }),
       el('button', {
         class: 'dev-qbtn',
@@ -2138,7 +2138,7 @@ export class DevPanel {
       ),
       el('button', {
         class: 'dev-qbtn ember',
-        text: '🏰 Nach Emberwatch reisen',
+        text: '🏰 Nach Hallstein reisen',
         onclick: () => G.debug?.teleport?.('town'),
       }),
       el('button', {
@@ -2166,11 +2166,11 @@ export class DevPanel {
         text: '📯 Dorf-Versammlung am Ratsfeuer',
         onclick: () => {
           if (!G.npcs?.list?.length) {
-            G.ui?.toast?.('Wechsle zuerst nach Emberwatch, um die Bewohner zu versammeln.');
+            G.ui?.toast?.('Wechsle zuerst nach Hallstein, um die Bewohner zu versammeln.');
             return;
           }
           for (const n of G.npcs.list) n.ai?.gatherAtCampfire?.();
-          G.ui?.banner?.('📯 Ratsfeuer-Versammlung in Emberwatch', 'Alle Dorfbewohner versammeln sich am großen Feuer!');
+          G.ui?.banner?.('📯 Ratsfeuer-Versammlung in Hallstein', 'Alle Dorfbewohner versammeln sich am großen Feuer!');
         },
       }),
       el('button', {
@@ -2187,7 +2187,7 @@ export class DevPanel {
               n.ai.social = 100;
             }
           }
-          G.ui?.toast?.('🍖 Festmahl in Emberwatch! Energie, Wärme & Moral aller Bewohner auf 100%!');
+          G.ui?.toast?.('🍖 Festmahl in Hallstein! Energie, Wärme & Moral aller Bewohner auf 100%!');
         },
       }),
     );
@@ -2198,14 +2198,14 @@ export class DevPanel {
   _buildSettlementQuickBar(pane) {
     const strip = el('div', { class: 'dev-quick-strip', style: 'margin-bottom: 10px; border-color: rgba(255, 215, 100, 0.55);' },
       el('span', { style: 'font-family: var(--font-display); font-size: 11px; color: #ffd87a; letter-spacing: 0.1em; text-transform: uppercase; width: 100%;' },
-        '👑 Meilenstein 4 · Siedlungsbau („The Crown“) & Wirtschaft in Emberwatch (Taste V: Bau-Ansicht):'
+        '👑 Meilenstein 4 · Siedlungsbau („The Crown“) & Wirtschaft in Hallstein (Taste V: Bau-Ansicht):'
       ),
       el('button', {
         class: 'dev-qbtn ember',
         text: '👑 Bau-Ansicht („The Crown“ [V])',
         onclick: () => {
           if (G.world?.id !== 'town') {
-            G.ui?.toast?.('Reise zuerst nach Emberwatch, um den Siedlungsbau zu öffnen.');
+            G.ui?.toast?.('Reise zuerst nach Hallstein, um den Siedlungsbau zu öffnen.');
             return;
           }
           this.close();
@@ -2306,7 +2306,7 @@ export class DevPanel {
       el('button', {
         class: 'dev-qbtn',
         style: 'border-color: #6eb0ff; color: #b5d6ff;',
-        text: '🐺 Asche-Wolf Begleiter',
+        text: '🐺 Glut-Wolf Begleiter',
         onclick: () => G.animals?.setCombatPet?.('wolf'),
       }),
       el('button', {

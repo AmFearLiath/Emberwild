@@ -191,7 +191,7 @@ export default [
     s.add(o, boom(s, { f0: 70, f1: 35, dur: 1.0, t60: 0.8 }), 0.7, 0.6);
     return o;
   }, { pos: false, lufs: -15 }],
-  ['world_waypoint_activate', 'Waypoint stone awakens: grinding stone, rune chime chord, whoosh', (s) => {
+  ['world_waypoint_activate', 'Station stone awakens: grinding stone, rune chime chord, whoosh', (s) => {
     const o = s.buf(2.4);
     s.add(o, crumble(s, { dur: 1.0, count: 8, f: 200, rumbleAmt: 0.6 }), 0, 0.6);
     s.add(o, whoosh(s, { dur: 1.0, f0: 300, f1: 2000, q: 0.8, at: 0.8 }), 0.2, 0.5);
@@ -200,14 +200,14 @@ export default [
     s.add(o, shimmer(s, { dur: 1.2, count: 20, fmin: 2500, fmax: 7000 }), 0.95, 0.4);
     return o;
   }, { lufs: -15 }],
-  ['world_waypoint_travel', 'Waypoint travel: rune flare, warp and chime', (s) => {
+  ['world_waypoint_travel', 'Station travel: rune flare, warp and chime', (s) => {
     const o = s.buf(1.8);
     s.add(o, riser(s, { dur: 0.6, f0: 300, f1: 2000 }), 0, 0.5);
     s.add(o, whoosh(s, { dur: 0.8, f0: 3000, f1: 300, q: 1, at: 0.15 }), 0.55, 0.8);
     s.add(o, chime(s, { notes: [hz(74), hz(69)], gap: 0.1, dur: 1.2, t60: 1.0 }), 0.55, 0.5);
     return o;
   }, { pos: false, lufs: -15 }],
-  ['world_waypoint_loop', 'Active waypoint idle hum (loop)', (s) => {
+  ['world_waypoint_loop', 'Active station idle hum (loop)', (s) => {
     const dur = 3.3, o = s.buf(dur);
     for (const f of [hz(50), hz(57), hz(62)]) s.add(o, s.osc('sine', dur, f * s.j(0.002)), 0, 0.3);
     s.am(o, 0.4, 0.4);
@@ -255,7 +255,7 @@ export default [
   }, { lufs: -15 }],
 
   // ------------------------------------------------------------------ weather, fire, ambient world
-  ['world_bell_distant', 'Distant chapel bell toll (Grey Fields ambience)', (s) => {
+  ['world_bell_distant', 'Distant chapel bell toll (Wendelauen ambience)', (s) => {
     const o = bell(s, { f: hz(43), dur: 4.0, t60: 3.2, bright: 0.5, strike: 0.1 });
     s.lp(o, 1800);
     return s.reverb(o, { room: 0.9, wet: 0.5, dry: 0.6 });
@@ -310,7 +310,7 @@ export default [
     }
     return s.lp(o, 2500);
   }, { vars: 3, lufs: -24, cap: 1, interval: 0.4 }],
-  ['world_horde_distant', 'Distant ghoul horde howling over the hill (first-minute horde)', (s) => {
+  ['world_horde_distant', 'Distant witherling horde howling over the hill (first-minute horde)', (s) => {
     const o = s.buf(3.4);
     for (let i = 0; i < 14; i++) s.add(o, growl(s, { dur: s.r(0.5, 0.9), f0: s.r(180, 280), fpeak: s.r(300, 450), f1: 220, vowel: 'a', rough: 0.7, breath: 0.6, shift: 1.25, drive: 3 }), s.r(0, 2.6), s.r(0.2, 0.5));
     s.add(o, rumble(s, { dur: 3.2, f: 100, t60: 3, att: 0.5 }), 0, 0.4);

@@ -40,7 +40,7 @@ export class WaypointPanel {
     this.el = el('div', { id: 'waypoints' },
       el('div', { class: 'modal-backdrop', onclick: () => G.ui.close('waypoints') }),
       el('div', { class: 'wp-box panel interactive' },
-        el('div', { class: 'panel-title', text: 'Waypoints' }),
+        el('div', { class: 'panel-title', text: 'Stationen' }),
         el('button', { class: 'panel-close', text: '×', onclick: () => G.ui.close('waypoints') }),
         this.subEl, this.listEl, this.diffEl,
         el('div', { class: 'wp-foot' }, el('button', { class: 'btn small', text: 'Close', onclick: () => G.ui.close('waypoints') }))));
@@ -58,7 +58,7 @@ export class WaypointPanel {
     const list = W.list();
     this.subEl.textContent = 'Touch a stone you have found, and the old roads open.';
     let lastArea = null;
-    if (!list.length) this.listEl.append(el('div', { class: 'wp-empty', text: 'No waypoints discovered yet.' }));
+    if (!list.length) this.listEl.append(el('div', { class: 'wp-empty', text: 'Noch keine Stationen entdeckt.' }));
     for (const w of list) {
       if (w.area !== lastArea) { lastArea = w.area; this.listEl.append(el('div', { class: 'wp-area', text: W.areaName(w.area) })); }
       const P = G.player && G.player.pos;

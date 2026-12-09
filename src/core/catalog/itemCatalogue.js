@@ -29,7 +29,7 @@ export const MATERIALS_CATALOG = [
     rarity: 'common',
     stackLimit: 9999,
     baseValue: 2,
-    lore: 'Wiederverwertete Eisenreste aus den befestigten Toren und Karren von Emberwatch.',
+    lore: 'Wiederverwertete Eisenreste aus den befestigten Toren und Karren von Hallstein.',
     icon: '⚙️',
   },
   {
@@ -81,7 +81,7 @@ export const MATERIALS_CATALOG = [
     rarity: 'rare',
     stackLimit: 9999,
     baseValue: 35,
-    lore: 'Geweihtes Silber zur Abwehr von Ascheghulen und zur Bindung von Segenssprüchen.',
+    lore: 'Geweihtes Silber zur Abwehr von Glutwelklingen und zur Bindung von Segenssprüchen.',
     icon: '⚪',
   },
   {
@@ -94,7 +94,7 @@ export const MATERIALS_CATALOG = [
     rarity: 'common',
     stackLimit: 999,
     baseValue: 5,
-    lore: 'Heilende Pflanzen, die an den sonnenbeschienenen Hängen außerhalb von Emberwatch gedeihen.',
+    lore: 'Heilende Pflanzen, die an den sonnenbeschienenen Hängen außerhalb von Hallstein gedeihen.',
     icon: '🌿',
   },
 
@@ -181,7 +181,7 @@ export const CONSUMABLES_CATALOG = [
     stackLimit: 50,
     baseValue: 15,
     restoreHp: 60,
-    lore: 'Einfacher Sud aus Wiesenkräutern und Quellwasser aus Emberwatch.',
+    lore: 'Einfacher Sud aus Wiesenkräutern und Quellwasser aus Hallstein.',
     icon: '🧪',
   },
   {
@@ -223,7 +223,7 @@ export const CONSUMABLES_CATALOG = [
     rarity: 'common',
     stackLimit: 50,
     baseValue: 25,
-    lore: 'Öffnet ein blau glimmendes Portal zurück in die sicheren Mauern von Emberwatch.',
+    lore: 'Öffnet ein blau glimmendes Portal zurück in die sicheren Mauern von Hallstein.',
     icon: '📜',
   },
   {
@@ -317,7 +317,7 @@ export const BUFFS_CATALOG = [
     rarity: 'common',
     durationSeconds: 180,
     effects: { armorPct: 30, blockChancePct: 10 },
-    lore: 'Unbeugsamer Schutzgeist der Garnison von Emberwatch.',
+    lore: 'Unbeugsamer Schutzgeist der Garnison von Hallstein.',
     icon: '🛡️',
   },
   {

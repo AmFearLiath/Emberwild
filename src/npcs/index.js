@@ -453,7 +453,7 @@ export class NpcSystem {
     if (G.dev && G.dev.addSection) {
       try {
         const s = G.dev.addSection('NPCs');
-        G.dev.addButton(s, 'Teleport to Emberwatch', () => G.debug.teleport?.('town'));
+        G.dev.addButton(s, 'Teleport to Hallstein', () => G.debug.teleport?.('town'));
         G.dev.addInfo(s, () => `${this.list.length} npcs · hover ${this.hover ? this.hover.label : '-'}`);
       } catch (e) { /* dev panel optional */ }
     }
@@ -573,7 +573,7 @@ export class NpcSystem {
     const b = G.world?.current?.built;
     this.objects = (b && b.interactables) || [];
     if (id === 'town') {
-      try { if (G.waypoints && !G.waypoints.defs?.has?.('town')) G.waypoints.add?.({ id: 'town', name: 'Emberwatch', area: 'town', level: 1, x: 0, z: 13.5, stone: false }); G.waypoints?.discover?.('town'); } catch (e) { console.warn('[npcs] waypoint', e); }
+      try { if (G.waypoints && !G.waypoints.defs?.has?.('town')) G.waypoints.add?.({ id: 'town', name: 'Hallstein', area: 'town', level: 1, x: 0, z: 13.5, stone: false }); G.waypoints?.discover?.('town'); } catch (e) { console.warn('[npcs] station', e); }
     }
     this._markerT = 0;
   }
@@ -739,7 +739,7 @@ export class NpcSystem {
       if (near.length) {
         const n = near[Math.floor(Math.random() * near.length)];
         const wrenHome = !!this.get('wren');
-        const pool = n.id === 'tobin' && !wrenHome ? ['Wren? Wren!', 'Has anyone seen my girl?', 'She was right here a moment ago.']
+        const pool = n.id === 'tobin' && !wrenHome ? ['Ilka? Ilka!', 'Has anyone seen my girl?', 'She was right here a moment ago.']
           : n.id === 'mirela' ? ['Potions! Scrolls! Luck, sealed and honest!', 'Fancy a gamble, wanderer?']
           : n.id === 'aldric' ? ['Bring me steel, not stories.', 'Salvage what you cannot use.']
           : (BARKS && BARKS.villagers) || [];

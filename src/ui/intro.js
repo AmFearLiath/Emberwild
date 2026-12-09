@@ -1,4 +1,4 @@
-// Narrator intro (Brief #96): the lore text over a slow camera flight through the ash. Skippable.
+// Narrator intro (Brief #96): the lore text over a slow camera flight across the Wendelauen. Skippable.
 import * as THREE from 'three';
 import { G, setState } from '../core/G.js';
 import { el, injectCSS, fade } from './dom.js';
@@ -16,13 +16,13 @@ const CSS = `
 `;
 
 export const INTRO_LINES = [
-  'For three hundred years the Ash King slept in chains beneath the Hollow, held there by the bells of the Ember Order.',
-  'Then, on a windless night, the last bell cracked.',
-  'Varkhul rose, and the sky over the kingdom of Ashfall tore open. Since that night the ash has never stopped falling —',
-  'on the empty fields, on the drowned dead beneath the chapel, on the few who still keep a fire lit.',
-  'The Order is gone. Its bell tower tolls with a dead man\'s hand.',
-  'Emberwatch is the last lit village in a dying land. It waits for someone foolish enough to walk into the grey,',
-  'and carry the fire down.',
+  'Beneath the meadows runs a current almost no one sees: the Weave, the living force of the world.',
+  'Four hundred years ago it tore. They call it the Breaking. Cities fell, and the peoples above and below the stone sealed every road between them.',
+  'Now the old nodes sleep beneath seals of stone and crystal, and the seals are crumbling.',
+  'Where the ember leaks, the land withers. Beasts twist, old wardens wake, and a tower in the meadows chimes with no hand on the rope.',
+  'In Wendelhain a herbalist named Aleit dies. Her last words are for her child: go to the tower that rings on its own.',
+  'She leaves a crystal shard set in wood. It glows when you touch it.',
+  'Someone is watching you walk toward Hallstein. He has been waiting a very long time.',
 ];
 
 const WARM_KEY = new THREE.Color(0xffbf85), WARM_GND = new THREE.Color(0x6a4630), WARM_FOG = new THREE.Color(0x4e4239), WARM_TINT = new THREE.Color(1.06, 1.0, 0.92);

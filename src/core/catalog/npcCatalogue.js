@@ -17,12 +17,12 @@ const STORAGE_KEY = 'emberwild_custom_npcs_v1';
 export const DEFAULT_NPCS = [
   {
     id: 'bram',
-    name: 'Hauptmann Bram Holt',
-    title: 'Wachkommandant der Grauen Felder',
+    name: 'Hauptmann Oswin Hagen',
+    title: 'Wachkommandant der Wendelauen',
     gender: 'male',
     age: 48,
     civilization: 'crown',
-    lore: 'Veteran der ersten Asche-Welle. Hat zwanzig Jahre das Tor der Büßer-Kapelle verteidigt und vertraut nur jenen, die sich im Kampf gegen die Ghule beweisen.',
+    lore: 'Veteran der ersten Glut-Welle. Hat zwanzig Jahre das Tor der Büßer-Kapelle verteidigt und vertraut nur jenen, die sich im Kampf gegen die Welklinge beweisen.',
     voice: 'gruff',
     jobId: 'guard_captain',
     jobTitle: 'Wachkommandant',
@@ -35,14 +35,14 @@ export const DEFAULT_NPCS = [
       { id: 'bram_alt_fire', type: 'campfire', name: 'Lagerfeuer am Vorplatz', x: -3, z: 9, rot: 45 },
     ],
     barks: [
-      'Haltet die Klingen scharf, der Asche-Nebel wird dichter.',
+      'Haltet die Klingen scharf, der Glut-Nebel wird dichter.',
       'Niemand passiert dieses Tor ohne meine Erlaubnis.',
-      'Die Grauen Felder verzeihen keine Unachtsamkeit.'
+      'Die Wendelauen verzeihen keine Unachtsamkeit.'
     ]
   },
   {
     id: 'aldric',
-    name: 'Aldric Venn',
+    name: 'Hedda Brunnhart',
     title: 'Meisterschmied & Waffenmeister',
     gender: 'male',
     age: 52,
@@ -68,12 +68,12 @@ export const DEFAULT_NPCS = [
   },
   {
     id: 'oda',
-    name: 'Schwester Oda',
-    title: 'Heilerin des Glut-Ordens',
+    name: 'Maren Lichtweg',
+    title: 'Heilerin des Ordens der Stille',
     gender: 'female',
     age: 39,
     civilization: 'crown',
-    lore: 'Hütet das geweihte Quellwasser und die Heilkräuter der Kapelle. Kennt alte Flüche und wie man die Asche-Seuche lindert.',
+    lore: 'Hütet das geweihte Quellwasser und die Heilkräuter der Kapelle. Kennt alte Flüche und wie man die Glut-Seuche lindert.',
     voice: 'soft',
     jobId: 'healer',
     jobTitle: 'Ordens-Heilerin',
@@ -89,17 +89,17 @@ export const DEFAULT_NPCS = [
     barks: [
       'Möge das Licht eure Schritte im Nebel leiten.',
       'Zeigt mir eure Wunden, das Sanktuarium spendet Trost.',
-      'Atmet die Asche nicht zu tief ein.'
+      'Atmet den Glutstaub nicht zu tief ein.'
     ]
   },
   {
     id: 'mirela',
-    name: 'Mirela Sorn',
+    name: 'Tamsin Weel',
     title: 'Fernhändlerin & Reliquienjägerin',
     gender: 'female',
     age: 34,
     civilization: 'both',
-    lore: 'Reist zwischen den Zinnen von Emberwatch und den tiefen Basaltstraßen von Kaelor. Zahlt gutes Gold für Artefakte und verbotene Schriften.',
+    lore: 'Reist zwischen den Zinnen von Hallstein und den tiefen Basaltstraßen von Kaelor. Zahlt gutes Gold für Artefakte und verbotene Schriften.',
     voice: 'sly',
     jobId: 'merchant',
     jobTitle: 'Handelsherrin',
@@ -124,7 +124,7 @@ export const DEFAULT_NPCS = [
     gender: 'male',
     age: 55,
     civilization: 'crown',
-    lore: 'Einst der Chefarchitekt der Feste Emberwatch. Kennt jedes Gewölbe und jeden Stützpfeiler der alten Katakomben.',
+    lore: 'Einst der Chefarchitekt der Feste Hallstein. Kennt jedes Gewölbe und jeden Stützpfeiler des alten Archivs.',
     voice: 'low',
     jobId: 'stonemason',
     jobTitle: 'Meister-Steinmetz',
@@ -162,7 +162,7 @@ export const DEFAULT_NPCS = [
       { id: 'senna_alt_tree', type: 'tree', name: 'Flüster-Eiche prüfen', x: 15, z: 10, rot: 90 }
     ],
     barks: [
-      'Hört ihr den Wind durch die Asche-Zweige wispern?',
+      'Hört ihr den Wind durch die Glut-Zweige wispern?',
       'Selbst im dunkelsten Moor wächst Hoffnung.',
       'Nicht jede Wurzel ist giftig, man muss nur wissen, wie man sie kocht.'
     ]
@@ -194,17 +194,17 @@ export const DEFAULT_NPCS = [
   },
   {
     id: 'elena',
-    name: 'Elena von Emberwatch',
+    name: 'Elena von Hallstein',
     title: 'Glockenhüterin & Chronistin',
     gender: 'female',
     age: 31,
     civilization: 'crown',
-    lore: 'Hütet die Glocke der Kapelle und dokumentiert die Helden der Grauen Felder in den Chroniken der Krone.',
+    lore: 'Hütet die Glocke der Kapelle und dokumentiert die Helden der Wendelauen in den Chroniken der Krone.',
     voice: 'soft',
     jobId: 'chronicler',
     jobTitle: 'Chronistin',
     workMode: 'idle',
-    spawnPoint: { x: 4, z: -10, rot: 0, label: 'Glockenturm-Aufgang' },
+    spawnPoint: { x: 4, z: -10, rot: 0, label: 'Klangturm-Aufgang' },
     despawnPoint: { x: 6, z: -14, rot: 90, label: 'Archiv-Kammer' },
     workSpot: { x: 3, z: -9, rot: 0, label: 'Pult der Chronik' },
     altSpots: [

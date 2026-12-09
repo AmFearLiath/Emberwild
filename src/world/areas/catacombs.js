@@ -85,7 +85,7 @@ SPAWN_PLANS.catacombs = populateCatacombs;
 // ------------------------------------------------------------------------------------------------ area
 export default {
   id: 'catacombs',
-  name: 'The Drowned Catacombs',
+  name: 'The Sunken Archive',
   subtitle: 'Below the chapel, the water remembers',
   music: 'catacombs',
   ambience: 'catacombs',
@@ -182,7 +182,7 @@ export default {
     let downEntrance = null;
     if (st.down && !isProvinceDungeon) {
       downEntrance = { id: 'down', to: 'catacombs', level: level + 1, entry: 'up', x: st.down.trigger.x, z: st.down.trigger.z, r: 0.8, spawn: { x: st.down.arrive.x, z: st.down.arrive.z, rot: 0 } };
-      if (level === 2 && !flags().siltAbbot) { downEntrance.locked = true; downEntrance.hint = 'A rusted grate bars the stairs. The Silt Abbot keeps its key.'; sealMouth(downEntrance, st.down.x, st.down.z); }
+      if (level === 2 && !flags().siltAbbot) { downEntrance.locked = true; downEntrance.hint = 'A rusted grate bars the stairs. Archivist Morvel keeps its key.'; sealMouth(downEntrance, st.down.x, st.down.z); }
       entrances.push(downEntrance);
     }
     // the L2 stair grate (closed until the Abbot falls)
@@ -201,7 +201,7 @@ export default {
       wpSpot = nearW;
       const rec = kit.place('waypointStone', nearW.x, nearW.z, { rot: -PI / 2 });
       if (!rec) wpSpot = null;
-      waypoints.push({ id: 'catacombs2', name: 'Drowned Catacombs (Level 2)', x: nearW.x, z: nearW.z, area: 'catacombs', level: 2 });
+      waypoints.push({ id: 'catacombs2', name: 'Sunken Archive (Level 2)', x: nearW.x, z: nearW.z, area: 'catacombs', level: 2 });
     }
 
     // ---------------------------------------------------------------- cracked walls → hidden rooms
@@ -375,7 +375,7 @@ export default {
       }
       if (chests.length) nav.finalize();
       // waypoint + cracked-wall interaction labels
-      if (wpSpot) { try { G.waypoints?.add?.({ id: 'catacombs2', name: 'Drowned Catacombs (Level 2)', area: 'catacombs', level: 2, x: wpSpot.x, z: wpSpot.z }); } catch (e) { /* optional */ } }
+      if (wpSpot) { try { G.waypoints?.add?.({ id: 'catacombs2', name: 'Sunken Archive (Level 2)', area: 'catacombs', level: 2, x: wpSpot.x, z: wpSpot.z }); } catch (e) { /* optional */ } }
       if (G.interact?.add) {
         walls.forEach((w, k) => {
           if (w.done) return;   // restored as broken from the save: no label over the open gap
@@ -512,7 +512,7 @@ export default {
           G.fx?.burst?.('dust', sx, 1, sz + 2, { count: 50, scale: 2.4 });
           G.cam?.shake?.(0.5, 0.8);
           G.audio?.play?.('world_quake', { x: sx, z: sz });
-          setTimeout(() => G.ui?.toast?.('The sluice collapses. Heat breathes up from the stairs below — the way to the Burning Hollow is open.', 6), 1600);
+          setTimeout(() => G.ui?.toast?.('The sluice collapses. Heat breathes up from the stairs below — the way to the Ember Shafts is open.', 6), 1600);
         }
       };
       arena.openPassage = openPassage;
@@ -766,7 +766,7 @@ export default {
               // the boss level follows the area's monster level (L3 = 15), not the dungeon level number
               try { G.bosses.start('motherDrowned', { level: L.mlvl + 1, arena: { x: arena.x, z: arena.z, r: arena.r, level: L.mlvl + 1, hooks: arena.hooks } }); } catch (e) { console.error('[catacombs] bosses.start failed', e); }
             } else {
-              G.ui?.toast?.('The black water stirs… but nothing rises. (The Mother of the Drowned is not here yet.)', 5);
+              G.ui?.toast?.('The black water stirs… but nothing rises. (Nereth, the Flood Warden is not here yet.)', 5);
             }
           }
         }

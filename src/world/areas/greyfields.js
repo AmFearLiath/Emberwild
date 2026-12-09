@@ -56,7 +56,7 @@ const polyLen = (pts) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - p
 
 export default {
   id: 'greyfields',
-  name: 'The Grey Fields',
+  name: 'The Wendelauen',
   subtitle: 'Where the harvest never came',
   music: 'greyfields',
   ambience: 'greyfields',
@@ -116,7 +116,7 @@ export default {
     // Apply player's custom painted paths & roads
     G.buildMode?.applySavedGroundPaint?.(splat, 'greyfields');
 
-    await ctx.progress(0.12, 'Ploughing the ash fields…');
+    await ctx.progress(0.12, 'Ploughing the meadows…');
 
     // ---------------------------------------------------------------- props
     const kit = new PropKit(group, nav, rng);
@@ -388,12 +388,12 @@ export default {
         // journey fix: the gate is 10 m behind a new hero — while the first-minute horde is still on him (aggro'd
         // enemies within 16 m) it stays shut, so backing off mid-fight cannot load Emberwatch (T portal still works)
         { id: 'town', to: 'town', x: 28, z: 121.2, r: 2.6, spawn: { x: 27.5, z: 113, rot: PI }, get locked() { return hordeAtGate(); },
-          get hint() { return hordeAtGate() ? 'The gate stays shut with the dead at your back. Break the horde first.' : 'The gate of Emberwatch is barred from within.'; } },
+          get hint() { return hordeAtGate() ? 'The gate stays shut with the dead at your back. Break the horde first.' : 'The gate of Hallstein is barred from within.'; } },
         // modelled chapel: the tower door / stairwell anchors of the GLB pieces; procedural: the built-in spots
-        belltowerDoor ? { id: 'belltower', to: 'belltower', x: belltowerDoor.x, z: belltowerDoor.z, r: 1.6, spawn: { x: belltowerDoor.x, z: belltowerDoor.z + 3, rot: 0 }, hint: 'The bell tower door will not yield. Something above is tolling.' }
-          : { id: 'belltower', to: 'belltower', x: -28.2, z: -87.2, r: 1.6, spawn: { x: -28, z: -83.5, rot: 0 }, hint: 'The bell tower door will not yield. Something above is tolling.' },
-        cryptEntry ? { id: 'catacombs', to: 'catacombs', x: cryptEntry.x, z: cryptEntry.z, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: cryptEntry.x, z: cryptEntry.z + 3, rot: 0 }, hint: 'The stairs are sealed while the bell still tolls. Silence the Bell Warden first.' }
-          : { id: 'catacombs', to: 'catacombs', x: -4, z: -98.2, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: -4, z: -95, rot: 0 }, hint: 'The stairs are sealed while the bell still tolls. Silence the Bell Warden first.' },
+        belltowerDoor ? { id: 'belltower', to: 'belltower', x: belltowerDoor.x, z: belltowerDoor.z, r: 1.6, spawn: { x: belltowerDoor.x, z: belltowerDoor.z + 3, rot: 0 }, hint: 'The Chiming Tower door will not yield. Something above is tolling.' }
+          : { id: 'belltower', to: 'belltower', x: -28.2, z: -87.2, r: 1.6, spawn: { x: -28, z: -83.5, rot: 0 }, hint: 'The Chiming Tower door will not yield. Something above is tolling.' },
+        cryptEntry ? { id: 'catacombs', to: 'catacombs', x: cryptEntry.x, z: cryptEntry.z, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: cryptEntry.x, z: cryptEntry.z + 3, rot: 0 }, hint: 'The stairs are sealed while the bell still tolls. Silence the Timekeeper first.' }
+          : { id: 'catacombs', to: 'catacombs', x: -4, z: -98.2, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: -4, z: -95, rot: 0 }, hint: 'The stairs are sealed while the bell still tolls. Silence the Timekeeper first.' },
       ],
       waypoints: [
         { id: 'fieldsRoad', name: 'Fields Road', x: 20.5, z: 72 },

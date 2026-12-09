@@ -62,9 +62,9 @@ export class AIDirector {
     this.bannerEl = el('div', { id: 'crisis-banner' }, [
       el('div', { class: 'crisis-head' }, [
         el('span', {}, 'EMERGENZ-EVENT:'),
-        el('span', { id: 'crisis-title' }, 'Aschebrut-Invasion'),
+        el('span', { id: 'crisis-title' }, 'Glutbrut-Invasion'),
       ]),
-      el('div', { id: 'crisis-location', style: 'font-size: 11.5px; color: #ff9977; font-weight: 600; display: flex; align-items: center; gap: 4px;' }, 'Ort: The Grey Fields'),
+      el('div', { id: 'crisis-location', style: 'font-size: 11.5px; color: #ff9977; font-weight: 600; display: flex; align-items: center; gap: 4px;' }, 'Ort: The Wendelauen'),
       el('div', { id: 'crisis-objective', class: 'crisis-obj' }, 'Besiege die Angreifer: 0 / 3'),
       el('div', { id: 'crisis-timer', class: 'crisis-timer' }, 'Verbleibende Zeit: 120s'),
     ]);
@@ -78,8 +78,8 @@ export class AIDirector {
     this.victoryEl = el('div', { id: 'crisis-victory-modal' }, [
       el('div', { class: 'cv-crest' }),
       el('div', { class: 'cv-title' }, 'ANGRIFF ABGEWEHRT!'),
-      el('div', { class: 'cv-sub' }, 'Die Verteidiger triumphieren! Das Dorf Emberwatch ist in Sicherheit.'),
-      el('div', { id: 'cv-event-name', class: 'cv-crisis-name' }, 'Event: Wilder Aschewolf-Überfall'),
+      el('div', { class: 'cv-sub' }, 'Die Verteidiger triumphieren! Das Dorf Hallstein ist in Sicherheit.'),
+      el('div', { id: 'cv-event-name', class: 'cv-crisis-name' }, 'Event: Wilder Glutwolf-Überfall'),
       el('div', { class: 'cv-rewards-box' }, [
         el('div', { class: 'cv-rewards-label' }, 'Erhaltene Belohnungen für Heldentum & Bauwerk:'),
         el('div', { id: 'cv-rewards', class: 'cv-rewards-grid' }),
@@ -93,7 +93,7 @@ export class AIDirector {
     if (!this.victoryEl) return;
     const nameEl = document.getElementById('cv-event-name');
     const gridEl = document.getElementById('cv-rewards');
-    if (nameEl) nameEl.textContent = `Event: ${c.name || c.title || 'Aschebrut-Invasion'}`;
+    if (nameEl) nameEl.textContent = `Event: ${c.name || c.title || 'Glutbrut-Invasion'}`;
 
     if (gridEl) {
       gridEl.innerHTML = '';
@@ -163,7 +163,7 @@ export class AIDirector {
       const roll = Math.random();
       if (roll < 0.4 && !this.queuedWildernessCrisis) {
         this.queuedWildernessCrisis = 'ash_pack_invasion';
-        G.ui?.toast?.('📡 Wachposten-Bericht: Vor den Toren in The Grey Fields formiert sich die Aschebrut! Verlasse das Dorf, um die Grenze zu verteidigen.', 5.5);
+        G.ui?.toast?.('📡 Wachposten-Bericht: Vor den Toren in den Wendelauen formiert sich die Glutbrut! Verlasse das Dorf, um die Grenze zu verteidigen.', 5.5);
       }
       return;
     }
@@ -185,7 +185,7 @@ export class AIDirector {
 
     // If triggered while in town, redirect to wilderness notification
     if (G.world?.id === 'town') {
-      G.ui?.toast?.('Emberwatch ist eine befestigte Schutzzone. Krisen und Angriffe finden vor den Toren in The Grey Fields statt.', 4.0);
+      G.ui?.toast?.('Hallstein ist eine befestigte Schutzzone. Krisen und Angriffe finden vor den Toren in den Wendelauen statt.', 4.0);
       this.queuedWildernessCrisis = crisisId;
       return;
     }
@@ -208,10 +208,10 @@ export class AIDirector {
 
     this.activeCrisis = {
       id: 'ash_pack_invasion',
-      name: 'Aschebrut-Invasion',
-      desc: 'Ein feindlicher Kriegstrupp greift das Umland an! Schlage die Wellen der Aschebrut zurück!',
+      name: 'Glutbrut-Invasion',
+      desc: 'Ein feindlicher Kriegstrupp greift das Umland an! Schlage die Wellen der Glutbrut zurück!',
       areaId: G.world?.id,
-      locationName: 'The Grey Fields (Vor dem Haupttor)',
+      locationName: 'The Wendelauen (Vor dem Haupttor)',
       markerPos: { x: px + 12, z: pz + 12 },
       duration: 300, // 5 minutes generous timer
       isWaveEvent: true,
@@ -229,8 +229,8 @@ export class AIDirector {
 
     this._showBanner();
     G.audio?.play?.('world_thunder');
-    G.ui?.banner?.('Aschebrut-Invasion!', 'Welle 1 von 3 formiert sich vor den Toren');
-    G.ui?.toast?.('KRISEN-ALARM: Aschebrut-Angriff in The Grey Fields! Schlage Welle 1 zurück!', 5.5);
+    G.ui?.banner?.('Glutbrut-Invasion!', 'Welle 1 von 3 formiert sich vor den Toren');
+    G.ui?.toast?.('KRISEN-ALARM: Glutbrut-Angriff in den Wendelauen! Schlage Welle 1 zurück!', 5.5);
 
     // Spawn first wave
     this._spawnWave(1);
@@ -246,20 +246,20 @@ export class AIDirector {
 
     const waveConfigs = {
       1: [
-        { type: 'ghoul', rank: 'normal', name: 'Asche-Plünderer' },
-        { type: 'ghoul', rank: 'normal', name: 'Asche-Plünderer' },
-        { type: 'ghoul', rank: 'normal', name: 'Asche-Schläger' },
-        { type: 'archer', rank: 'normal', name: 'Aschebrut-Bogenschütze' },
+        { type: 'ghoul', rank: 'normal', name: 'Glut-Plünderer' },
+        { type: 'ghoul', rank: 'normal', name: 'Glut-Plünderer' },
+        { type: 'ghoul', rank: 'normal', name: 'Glut-Schläger' },
+        { type: 'archer', rank: 'normal', name: 'Glutbrut-Bogenschütze' },
       ],
       2: [
-        { type: 'ghoulCharred', rank: 'normal', name: 'Glut-Ghoul' },
-        { type: 'ghoulCharred', rank: 'normal', name: 'Glut-Ghoul' },
-        { type: 'archer', rank: 'normal', name: 'Aschebrut-Scharfschütze' },
-        { type: 'archer', rank: 'normal', name: 'Aschebrut-Scharfschütze' },
-        { type: 'knight', rank: 'normal', name: 'Asche-Vorhutritter' },
+        { type: 'ghoulCharred', rank: 'normal', name: 'Glut-Witherling' },
+        { type: 'ghoulCharred', rank: 'normal', name: 'Glut-Witherling' },
+        { type: 'archer', rank: 'normal', name: 'Glutbrut-Scharfschütze' },
+        { type: 'archer', rank: 'normal', name: 'Glutbrut-Scharfschütze' },
+        { type: 'knight', rank: 'normal', name: 'Glut-Vorhutritter' },
       ],
       3: [
-        { type: 'knight', rank: 'champion', name: 'Aschebrut-Kriegsfürst' },
+        { type: 'knight', rank: 'champion', name: 'Glutbrut-Kriegsfürst' },
         { type: 'knight', rank: 'normal', name: 'Schwarzer Gardist' },
         { type: 'knight', rank: 'normal', name: 'Schwarzer Gardist' },
         { type: 'ghoulCharred', rank: 'normal', name: 'Feuer-Plünderer' },
@@ -392,7 +392,7 @@ export class AIDirector {
       name: 'Karawane in Not',
       desc: 'Eine Handelskarawane der Siedlung wird überfallen! Rette den Lastenesel vor den Monstern!',
       areaId: G.world?.id,
-      locationName: 'The Grey Fields (Nord-Handelsstraße)',
+      locationName: 'The Wendelauen (Nord-Handelsstraße)',
       markerPos: { x: px + 13, z: pz + 9 },
       duration: 150,
       totalEnemies: enemies.length,
@@ -410,7 +410,7 @@ export class AIDirector {
 
     this._showBanner();
     G.audio?.play?.('world_thunder');
-    G.ui?.toast?.('HILFERUF: Handelskarawane in The Grey Fields überfallen! Rette den Lastenesel und sichere die Vorräte!', 5.5);
+    G.ui?.toast?.('HILFERUF: Handelskarawane in den Wendelauen überfallen! Rette den Lastenesel und sichere die Vorräte!', 5.5);
   }
 
   /** Crisis 3: Spore Infestation in The Grey Fields */
@@ -446,7 +446,7 @@ export class AIDirector {
 
       const actor = {
         id: `spore_bulb_${i}_${Date.now()}`,
-        name: 'Asche-Sporenknolle',
+        name: 'Glut-Sporenknolle',
         kind: 'monster',
         faction: 'enemy',
         rank: 'normal',
@@ -478,7 +478,7 @@ export class AIDirector {
           z: sp.z,
           r: 2.8,
           y: 1.6,
-          label: 'Asche-Sporenknolle',
+          label: 'Glut-Sporenknolle',
           sub: 'Zerschlagen & reinigen [E]',
           color: '#c488ff',
           object: mesh,
@@ -538,9 +538,9 @@ export class AIDirector {
     this.activeCrisis = {
       id: 'spore_outbreak',
       name: 'Verderbte Sporenwucherung',
-      desc: 'Asche-Sporen vergiften die Natur in The Grey Fields! Reinige alle Sporenknollen!',
+      desc: 'Glut-Sporen vergiften die Natur in den Wendelauen! Reinige alle Sporenknollen!',
       areaId: G.world?.id,
-      locationName: 'The Grey Fields (Sporen-Gipfel)',
+      locationName: 'The Wendelauen (Sporen-Gipfel)',
       markerPos: { x: px + 10, z: pz },
       duration: 150,
       totalEnemies: 3,
@@ -554,7 +554,7 @@ export class AIDirector {
 
     this._showBanner();
     G.audio?.play?.('skill_teleport');
-    G.ui?.toast?.('KRISEN-ALARM: Asche-Sporen breiten sich in The Grey Fields aus! Zerstöre die Sporenknollen!', 5.5);
+    G.ui?.toast?.('KRISEN-ALARM: Glut-Sporen breiten sich in den Wendelauen aus! Zerstöre die Sporenknollen!', 5.5);
   }
 
   _showBanner() {
@@ -585,7 +585,7 @@ export class AIDirector {
 
     if (titleEl) titleEl.textContent = this.activeCrisis.name;
     if (locEl) {
-      locEl.innerHTML = `📍 <b>Ort:</b> ${this.activeCrisis.locationName || 'The Grey Fields (Außerhalb des Dorfes)'} · <span style="color:#ffd87a;">(Siehe rotes Warnsignal auf Minimap)</span>`;
+      locEl.innerHTML = `📍 <b>Ort:</b> ${this.activeCrisis.locationName || 'Die Wendelauen (außerhalb der Burg)'} · <span style="color:#ffd87a;">(Siehe rotes Warnsignal auf Minimap)</span>`;
     }
     if (objEl) {
       if (this.activeCrisis.isWaveEvent) {
@@ -647,7 +647,7 @@ export class AIDirector {
 
     G.ui?.toast?.(`Krise erfolgreich abgewehrt! Beute: ${parts.join(' · ')}`, 6.0);
     this._showVictoryModal(c, rew);
-    G.ui?.banner?.('Angriff abgewehrt!', 'Emberwatch ist in Sicherheit');
+    G.ui?.banner?.('Angriff abgewehrt!', 'Hallstein ist in Sicherheit');
     this.crisisCount++;
     this.timer = this.checkInterval; // reset cooldown so player has breathing room
   }
@@ -666,7 +666,7 @@ export class AIDirector {
     if (c.group && c.group.parent) c.group.parent.remove(c.group);
 
     G.audio?.play?.('player_death');
-    G.ui?.toast?.(`Krise fehlgeschlagen: Die Aschebrut hat Beute geraubt!`, 4.0);
+    G.ui?.toast?.(`Krise fehlgeschlagen: Die Glutbrut hat Beute geraubt!`, 4.0);
     this.timer = this.checkInterval;
   }
 

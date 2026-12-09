@@ -33,52 +33,52 @@ const heavyStep = (s, metalAmt = 0.3) => {
 
 export default [
   // ------------------------------------------------------------------ Ash-ghoul
-  ['mon_ghoul_aggro', 'Ash-ghoul spots the hero: rising raspy shriek', (s) => GHOUL(s, { dur: 0.7, f0: 210, fpeak: 420, f1: 260 }), { vars: 3, interval: 0.25 }],
-  ['mon_ghoul_attack', 'Ash-ghoul claw attack: snarl and swipe', (s) => {
+  ['mon_ghoul_aggro', 'Ember Witherling spots the hero: rising raspy shriek', (s) => GHOUL(s, { dur: 0.7, f0: 210, fpeak: 420, f1: 260 }), { vars: 3, interval: 0.25 }],
+  ['mon_ghoul_attack', 'Ember Witherling claw attack: snarl and swipe', (s) => {
     const o = GHOUL(s, { dur: 0.35, f0: 260, fpeak: 330, f1: 200, att: 0.01 });
     return s.add(o, claw(s), 0.05, 0.6);
   }, { vars: 3 }],
-  ['mon_ghoul_lunge', 'Ash-ghoul lunge (telegraphed leap)', (s) => {
+  ['mon_ghoul_lunge', 'Ember Witherling lunge (telegraphed leap)', (s) => {
     const o = whoosh(s, { dur: 0.4, f0: 300, f1: 1800, q: 1.4, at: 0.5 });
     return s.add(o, GHOUL(s, { dur: 0.4, f0: 300, fpeak: 380, f1: 300 }), 0, 0.8);
   }],
-  ['mon_ghoul_hurt', 'Ash-ghoul hurt yelp', (s) => GHOUL(s, { dur: 0.25, f0: 360, f1: 220, att: 0.005 }), { vars: 3, cap: 2, interval: 0.15 }],
-  ['mon_ghoul_death', 'Ash-ghoul death rattle', (s) => GHOUL(s, { dur: 0.8, f0: 260, f1: 110, vowel: ['a', 'o'], att: 0.01 }), { vars: 3 }],
+  ['mon_ghoul_hurt', 'Ember Witherling hurt yelp', (s) => GHOUL(s, { dur: 0.25, f0: 360, f1: 220, att: 0.005 }), { vars: 3, cap: 2, interval: 0.15 }],
+  ['mon_ghoul_death', 'Ember Witherling death rattle', (s) => GHOUL(s, { dur: 0.8, f0: 260, f1: 110, vowel: ['a', 'o'], att: 0.01 }), { vars: 3 }],
 
   // ------------------------------------------------------------------ Drowned ghoul
-  ['mon_ghoulDrowned_aggro', 'Drowned ghoul aggro: gurgling moan', (s) => {
+  ['mon_ghoulDrowned_aggro', 'Drowned witherling aggro: gurgling moan', (s) => {
     const o = DROWNED(s, { dur: 0.9, f0: 150, fpeak: 250, f1: 140 });
     return s.add(o, bubbles(s, { dur: 0.8, count: 8, fmin: 200, fmax: 800 }), 0, 0.5);
   }, { vars: 2, interval: 0.25 }],
-  ['mon_ghoulDrowned_attack', 'Drowned ghoul swipe: wet snarl', (s) => {
+  ['mon_ghoulDrowned_attack', 'Drowned witherling swipe: wet snarl', (s) => {
     const o = DROWNED(s, { dur: 0.4, f0: 180, fpeak: 220, f1: 150 });
     return s.add(o, claw(s), 0.05, 0.5);
   }],
-  ['mon_ghoulDrowned_grab', 'Drowned ghoul grabs and slows the hero: wet slap and gurgle', (s) => {
+  ['mon_ghoulDrowned_grab', 'Drowned witherling grabs and slows the hero: wet slap and gurgle', (s) => {
     const o = s.buf(0.7);
     s.add(o, squelch(s, { dur: 0.3, f0: 1400, f1: 300 }), 0, 0.9);
     s.add(o, thump(s, { f0: 140, f1: 60, dur: 0.2, t60: 0.1 }), 0, 0.6);
     s.add(o, gurgle(s, { dur: 0.6, f: 110 }), 0.08, 0.6);
     return o;
   }],
-  ['mon_ghoulDrowned_hurt', 'Drowned ghoul hurt: wet choke', (s) => DROWNED(s, { dur: 0.3, f0: 230, f1: 160 }), { vars: 3, cap: 2, interval: 0.15 }],
-  ['mon_ghoulDrowned_death', 'Drowned ghoul death: drowning gurgle', (s) => {
+  ['mon_ghoulDrowned_hurt', 'Drowned witherling hurt: wet choke', (s) => DROWNED(s, { dur: 0.3, f0: 230, f1: 160 }), { vars: 3, cap: 2, interval: 0.15 }],
+  ['mon_ghoulDrowned_death', 'Drowned witherling death: drowning gurgle', (s) => {
     const o = DROWNED(s, { dur: 0.9, f0: 190, f1: 90 });
     return s.add(o, bubbles(s, { dur: 0.9, count: 12, fmin: 150, fmax: 700 }), 0.1, 0.6);
   }],
 
   // ------------------------------------------------------------------ Charred ghoul
-  ['mon_ghoulCharred_aggro', 'Charred ghoul aggro: crackling rasp', (s) => {
+  ['mon_ghoulCharred_aggro', 'Charred witherling aggro: crackling rasp', (s) => {
     const o = CHARRED(s, { dur: 0.7, f0: 200, fpeak: 380, f1: 240 });
     return s.add(o, crackle(s, { dur: 0.7, rate: 40 }), 0, 0.4);
   }, { interval: 0.25 }],
-  ['mon_ghoulCharred_attack', 'Charred ghoul attack: hiss and ember swipe', (s) => {
+  ['mon_ghoulCharred_attack', 'Charred witherling attack: hiss and ember swipe', (s) => {
     const o = CHARRED(s, { dur: 0.35, f0: 250, fpeak: 320, f1: 200 });
     s.add(o, claw(s), 0.05, 0.5);
     return s.add(o, crackle(s, { dur: 0.35, rate: 60, decay: 0.2 }), 0.05, 0.4);
   }],
-  ['mon_ghoulCharred_hurt', 'Charred ghoul hurt: sizzling yelp', (s) => CHARRED(s, { dur: 0.25, f0: 340, f1: 220 }), { vars: 3, cap: 2, interval: 0.15 }],
-  ['mon_ghoulCharred_death', 'Charred ghoul death: rasp crumbling into ash', (s) => {
+  ['mon_ghoulCharred_hurt', 'Charred witherling hurt: sizzling yelp', (s) => CHARRED(s, { dur: 0.25, f0: 340, f1: 220 }), { vars: 3, cap: 2, interval: 0.15 }],
+  ['mon_ghoulCharred_death', 'Charred witherling death: rasp crumbling into ash', (s) => {
     const o = CHARRED(s, { dur: 0.7, f0: 240, f1: 100 });
     return s.add(o, hiss(s, { dur: 0.7, f: 3000, att: 0.05, t60: 0.5 }), 0.1, 0.4);
   }],
@@ -391,14 +391,14 @@ export default [
 
   // ------------------------------------------------------------------ mini-bosses
   // Harrowgast, the Field-Reaper (Grey Fields)
-  ['mini_harrowgast_aggro', 'Harrowgast awakens: raspy cackling roar, crows and rustling straw', (s) => {
+  ['mini_harrowgast_aggro', 'Dornmahd awakens: raspy cackling roar, crows and rustling straw', (s) => {
     const o = s.buf(2.2);
     s.add(o, growl(s, { dur: 1.6, f0: 120, fpeak: 170, f1: 100, vowel: ['a', 'e'], rough: 0.8, roughRate: 50, breath: 0.7, sub: 0.2, drive: 3, shift: 1.05 }), 0, 0.9);
     for (let i = 0; i < 4; i++) s.add(o, caw(s, { f: s.r(550, 750) }), 0.4 + i * s.r(0.2, 0.35), 0.35);
     s.add(o, burst(s, { dur: 1.5, color: 'white', bp: 3000, q: 0.5, att: 0.3, t60: 0.8 }), 0.2, 0.3);
     return o;
   }],
-  ['mini_harrowgast_sweep', 'Harrowgast scythe sweep: wide whoosh with a metallic shing', (s) => {
+  ['mini_harrowgast_sweep', 'Dornmahd scythe sweep: wide whoosh with a metallic shing', (s) => {
     const o = s.buf(0.9);
     s.add(o, whoosh(s, { dur: 0.7, f0: 250, f1: 2200, q: 1.3, at: 0.55 }), 0, 1);
     const sh = s.noise(0.5, 'white'); s.bp(sh, [[0, 4000], [0.5, 7000]], 6); s.mul(sh, s.env(0.5, [[0, 0], [0.3, 1], [0.5, 0]]));
@@ -406,20 +406,20 @@ export default [
     s.add(o, metal(s, { f: 1700, dur: 0.6, t60: 0.5, n: 5 }), 0.4, 0.25);
     return o;
   }],
-  ['mini_harrowgast_crows', 'Harrowgast crow swarm: flapping cawing flock', (s) => {
+  ['mini_harrowgast_crows', 'Dornmahd crow swarm: flapping cawing flock', (s) => {
     const o = s.buf(1.8);
     for (let i = 0; i < 12; i++) s.add(o, caw(s, { f: s.r(500, 850), dur: s.r(0.2, 0.35) }), s.r(0, 1.3), s.r(0.3, 0.7));
     for (let k = 0; k < 30; k++) s.add(o, burst(s, { dur: 0.08, color: 'pink', lp: 900, att: 0.01, t60: 0.04 }), k * 0.055, 0.6);
     return o;
   }],
-  ['mini_harrowgast_summon', 'Harrowgast summons ghouls from the soil', (s) => {
+  ['mini_harrowgast_summon', 'Dornmahd summons witherlings from the soil', (s) => {
     const o = s.buf(1.8);
     s.add(o, crumble(s, { dur: 1.6, count: 18, f: 200, rumbleAmt: 0.8 }), 0, 0.8);
     for (let i = 0; i < 3; i++) s.add(o, GHOUL(s, { dur: 0.7, f0: 200, fpeak: 330, f1: 220 }), 0.4 + i * 0.3, 0.4);
     return o;
   }],
-  ['mini_harrowgast_hurt', 'Harrowgast hurt rasp', (s) => growl(s, { dur: 0.4, f0: 150, f1: 120, vowel: 'a', rough: 0.8, breath: 0.7, drive: 3 }), { vars: 2, interval: 0.3 }],
-  ['mini_harrowgast_death', 'Harrowgast dies: long shriek, crows scatter, straw collapses', (s) => {
+  ['mini_harrowgast_hurt', 'Dornmahd hurt rasp', (s) => growl(s, { dur: 0.4, f0: 150, f1: 120, vowel: 'a', rough: 0.8, breath: 0.7, drive: 3 }), { vars: 2, interval: 0.3 }],
+  ['mini_harrowgast_death', 'Dornmahd dies: long shriek, crows scatter, straw collapses', (s) => {
     const o = s.buf(2.8);
     s.add(o, growl(s, { dur: 1.8, f0: 160, fpeak: 220, f1: 70, vowel: ['a', 'o'], rough: 0.8, breath: 0.7, drive: 3, shift: 1.1 }), 0, 0.9);
     for (let i = 0; i < 8; i++) s.add(o, caw(s, { f: s.r(500, 800) }), 0.8 + s.r(0, 1.4), 0.35);
@@ -427,18 +427,18 @@ export default [
     return o;
   }],
   // The Silt Abbot (Catacombs)
-  ['mini_siltAbbot_aggro', 'The Silt Abbot: gurgling chant and lantern chime', (s) => {
+  ['mini_siltAbbot_aggro', 'Archivist Morvel: gurgling chant and lantern chime', (s) => {
     const o = s.buf(2.2);
     for (const [f, t] of [[98, 0], [110, 0.6], [92, 1.1]]) s.add(o, DROWNED(s, { dur: 0.8, f0: f, f1: f * 0.95, vowel: 'o', rough: 0.4, shift: 0.85 }), t, 0.7);
     s.add(o, metal(s, { f: 1200, dur: 1.2, t60: 1.0, n: 5 }), 0.1, 0.25);
     s.add(o, bubbles(s, { dur: 2.0, count: 14, fmin: 200, fmax: 700 }), 0, 0.3);
     return s.reverb(o, { room: 0.85, wet: 0.35 });
   }],
-  ['mini_siltAbbot_waterbolt', 'Silt Abbot water bolt volley shot', (s) => {
+  ['mini_siltAbbot_waterbolt', 'Archivist Morvel water bolt volley shot', (s) => {
     const o = whoosh(s, { dur: 0.4, f0: 500, f1: 2000, q: 1.2, at: 0.3 });
     return s.add(o, splash(s, { dur: 0.4, size: 0.5, bubblesN: 4 }), 0, 0.5);
   }, { cap: 4, interval: 0.05 }],
-  ['mini_siltAbbot_lantern_slam', 'Silt Abbot lantern slam: metal, glass and a ghostly water ring', (s) => {
+  ['mini_siltAbbot_lantern_slam', 'Archivist Morvel lantern slam: metal, glass and a ghostly water ring', (s) => {
     const o = s.buf(1.5);
     s.add(o, thump(s, { f0: 140, f1: 40, dur: 0.6, t60: 0.4, click: 0.5, drive: 2 }), 0, 1);
     s.add(o, metal(s, { f: 700, dur: 0.8, t60: 0.5 }), 0, 0.5);
@@ -446,7 +446,7 @@ export default [
     s.add(o, swirl(s, { dur: 1.0, f0: 600, f1: 200, noiseAmt: 0.3 }), 0.05, 0.4);
     return o;
   }],
-  ['mini_siltAbbot_summon', 'Silt Abbot pulls drowned ghouls from the water', (s) => {
+  ['mini_siltAbbot_summon', 'Archivist Morvel pulls drowned witherlings from the water', (s) => {
     const o = s.buf(1.6);
     const ch = s.noise(1.5, 'pink'); s.lp(ch, 800); s.mul(ch, s.randomWalk(1.5, 8, 0.3, 1, 0.05)); s.mul(ch, s.env(1.5, [[0, 0], [0.4, 1], [1.5, 0]]));
     s.add(o, ch, 0, 0.7);
@@ -454,8 +454,8 @@ export default [
     for (let i = 0; i < 2; i++) s.add(o, DROWNED(s, { dur: 0.8, f0: 150, fpeak: 220, f1: 140 }), 0.5 + i * 0.4, 0.5);
     return o;
   }],
-  ['mini_siltAbbot_hurt', 'Silt Abbot hurt: wet grunt', (s) => DROWNED(s, { dur: 0.4, f0: 120, f1: 100 }), { vars: 2, interval: 0.3 }],
-  ['mini_siltAbbot_death', 'Silt Abbot dies: drowning chant collapses, lantern shatters', (s) => {
+  ['mini_siltAbbot_hurt', 'Archivist Morvel hurt: wet grunt', (s) => DROWNED(s, { dur: 0.4, f0: 120, f1: 100 }), { vars: 2, interval: 0.3 }],
+  ['mini_siltAbbot_death', 'Archivist Morvel dies: drowning chant collapses, lantern shatters', (s) => {
     const o = s.buf(2.6);
     s.add(o, DROWNED(s, { dur: 1.6, f0: 120, fpeak: 130, f1: 60 }), 0, 0.9);
     s.add(o, bubbles(s, { dur: 2.0, count: 20, fmin: 150, fmax: 600 }), 0.3, 0.5);
@@ -465,24 +465,24 @@ export default [
     return o;
   }],
   // Slagjaw, the Furnace Brute (Hollow)
-  ['mini_slagjaw_aggro', 'Slagjaw roars, molten fire flaring', (s) => {
+  ['mini_slagjaw_aggro', 'Shaftbreaker roars, molten fire flaring', (s) => {
     const o = roar(s, { dur: 1.8, f0: 62, size: 1 });
     return s.add(o, fire(s, { dur: 1.8, att: 0.2, t60: 1.2, crack: 0.5 }), 0, 0.5);
   }],
-  ['mini_slagjaw_charge', 'Slagjaw charges: pounding steps and a roar', (s) => {
+  ['mini_slagjaw_charge', 'Shaftbreaker charges: pounding steps and a roar', (s) => {
     const o = s.buf(1.4);
     for (let i = 0; i < 6; i++) s.add(o, thud(s, { dur: 0.3, f: 50, cloth: 0 }), i * 0.2, 0.7 + i * 0.05);
     s.add(o, growl(s, { dur: 1.2, f0: 70, fpeak: 90, f1: 65, vowel: 'a', rough: 0.7, sub: 0.5, drive: 2.5, shift: 0.8 }), 0, 0.6);
     return o;
   }],
-  ['mini_slagjaw_pound', 'Slagjaw ground pound with lava hiss', (s) => {
+  ['mini_slagjaw_pound', 'Shaftbreaker ground pound with lava hiss', (s) => {
     const o = s.buf(1.4);
     s.add(o, thump(s, { f0: 140, f1: 34, dur: 0.8, t60: 0.5, click: 0.6, drive: 2 }), 0, 1);
     s.add(o, crumble(s, { dur: 1.2, count: 16, rumbleAmt: 0.6 }), 0, 0.6);
     s.add(o, hiss(s, { dur: 1.2, f: 3000, att: 0.05, t60: 0.8 }), 0.05, 0.4);
     return o;
   }],
-  ['mini_slagjaw_spit', 'Slagjaw spits a lava glob', (s) => {
+  ['mini_slagjaw_spit', 'Shaftbreaker spits a lava glob', (s) => {
     const o = s.buf(1.0);
     s.add(o, growl(s, { dur: 0.3, f0: 90, f1: 70, vowel: 'o', rough: 0.8, breath: 0.6, drive: 3 }), 0, 0.6);
     s.add(o, whoosh(s, { dur: 0.4, f0: 300, f1: 1500, q: 1, at: 0.3 }), 0.15, 0.5);
@@ -490,8 +490,8 @@ export default [
     s.add(o, hiss(s, { dur: 0.6, f: 2500, att: 0.05, t60: 0.4 }), 0.35, 0.4);
     return o;
   }],
-  ['mini_slagjaw_hurt', 'Slagjaw hurt grunt', (s) => growl(s, { dur: 0.45, f0: 80, f1: 70, vowel: 'a', rough: 0.7, sub: 0.5, drive: 2.5, shift: 0.8 }), { vars: 2, interval: 0.3 }],
-  ['mini_slagjaw_death', 'Slagjaw dies: roar collapsing into hissing slag', (s) => {
+  ['mini_slagjaw_hurt', 'Shaftbreaker hurt grunt', (s) => growl(s, { dur: 0.45, f0: 80, f1: 70, vowel: 'a', rough: 0.7, sub: 0.5, drive: 2.5, shift: 0.8 }), { vars: 2, interval: 0.3 }],
+  ['mini_slagjaw_death', 'Shaftbreaker dies: roar collapsing into hissing slag', (s) => {
     const o = s.buf(2.8);
     s.add(o, roar(s, { dur: 1.8, f0: 70 }), 0, 0.9);
     s.add(o, thud(s, { dur: 0.6, f: 45 }), 1.5, 1);

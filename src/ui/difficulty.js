@@ -44,7 +44,7 @@ export class DifficultyPanel {
     this.powerEl = el('div', { class: 'power' });
     this.tiersEl = el('div', { class: 'tiers' });
     this.titleEl = el('div', { class: 'panel-title', text: G.t?.('difficulty_ui.title') || 'Choose Your Descent' });
-    this.subEl = el('div', { class: 'sub', text: G.t?.('difficulty_ui.subtitle') || 'Harder roads, richer ash. Monsters of the current area rise again when you change.' });
+    this.subEl = el('div', { class: 'sub', text: G.t?.('difficulty_ui.subtitle') || 'Harder roads, richer spoils. Monsters of the current area rise again when you change.' });
     this.footEl = el('div', { class: 'foot', text: G.t?.('difficulty_ui.foot') || 'Item power = the average power of your 11 equipment positions. Gear up to survive deeper tiers.' });
     this.el = el('div', { id: 'difficulty' },
       el('div', { class: 'modal-backdrop', onclick: () => G.ui.close('difficulty') }),
@@ -91,7 +91,7 @@ export class DifficultyPanel {
     const D = G.difficulty;
     if (!D) return;
     if (this.titleEl) this.titleEl.textContent = G.t?.('difficulty_ui.title') || 'Choose Your Descent';
-    if (this.subEl) this.subEl.textContent = G.t?.('difficulty_ui.subtitle') || 'Harder roads, richer ash. Monsters of the current area rise again when you change.';
+    if (this.subEl) this.subEl.textContent = G.t?.('difficulty_ui.subtitle') || 'Harder roads, richer spoils. Monsters of the current area rise again when you change.';
     if (this.footEl) this.footEl.textContent = G.t?.('difficulty_ui.foot') || 'Item power = the average power of your 11 equipment positions. Gear up to survive deeper tiers.';
     const list = D.list();
     const pw = D.power();

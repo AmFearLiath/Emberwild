@@ -334,7 +334,7 @@ export class AdminLiveDashboardModule {
     };
 
     const char = G.character || { name: 'Hochfürst', cls: 'ironclad', level: 50 };
-    const areaName = G.world?.id || G.world?.area?.name || 'Greyfields - Sektor A';
+    const areaName = G.world?.id || G.world?.area?.name || 'Wendelauen - Sektor A';
 
     const elapsedSec = Math.floor((Date.now() - this.sessionStartTime) / 1000);
     const pad = (n) => String(n).padStart(2, '0');
@@ -511,7 +511,7 @@ export class AdminLiveDashboardModule {
     const main = parts[0];
 
     if (main === 'players') {
-      liveLogCapture.log('MULTIPLAYER', 'Online Spieler: 1/64 · Admin (@amfearliath) [Ping: 12ms, Zone: Greyfields]', 'info');
+      liveLogCapture.log('MULTIPLAYER', 'Online Spieler: 1/64 · Admin (@amfearliath) [Ping: 12ms, Zone: Wendelauen]', 'info');
     } else if (main === 'shard') {
       liveLogCapture.log('MULTIPLAYER', 'Shard: Ember-EU-01 [Master] · Port: 8080 · Tickrate: 60Hz · Uptime: 99.98%', 'info');
     } else if (main === 'broadcast') {
@@ -562,7 +562,7 @@ export class AdminLiveDashboardModule {
     } else if (main === 'reset' && parts[1] === 'catacombs') {
       if (G.dungeonReset) {
         G.dungeonReset.forceReset('catacombs');
-        liveLogCapture.log('SUCCESS', 'Katakomben erfolgreich neu ausgewürfelt & generiert.', 'success');
+        liveLogCapture.log('SUCCESS', 'Archiv erfolgreich neu ausgewürfelt & generiert.', 'success');
       }
     } else if (main === 'stats') {
       const r = G.renderer?.info;
@@ -629,7 +629,7 @@ export class AdminLiveDashboardModule {
     const elTorches = this.container.querySelector('#tele-world-torches');
 
     if (elArea) {
-      const areaId = G.world?.id || G.world?.area?.name || 'Greyfields';
+      const areaId = G.world?.id || G.world?.area?.name || 'Wendelauen';
       elArea.textContent = String(areaId).toUpperCase();
     }
 

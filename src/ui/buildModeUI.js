@@ -241,9 +241,9 @@ export class BuildModeUI {
     const areaId = G.world?.id || 'greyfields';
     const zoneTitle =
       areaId === 'town'
-        ? 'Zitadelle Emberwatch'
+        ? 'Zitadelle Hallstein'
         : areaId === 'greyfields'
-          ? 'Weiler: Die Grauen Felder'
+          ? 'Weiler: Die Wendelauen'
           : 'Eroberte Grenzprovinz';
 
     const res = G.settlement?.resources || { wood: 0, stone: 0, iron: 0, essence: 0, food: 0, gold: 0 };
@@ -393,7 +393,7 @@ export class BuildModeUI {
           class: `ew-build-tool-btn icon-only ew-icon-btn path ${bm.pathPaintMode ? 'active' : ''}`,
           'data-tooltip-title': 'Wegebau & Pfade',
           'data-tooltip-badge': 'Taste P',
-          'data-tooltip-desc': 'Pflasterstein, Erde, Wiese oder Asche frei auf dem Boden verlegen.',
+          'data-tooltip-desc': 'Pflasterstein, Erde, Wiese oder Brache frei auf dem Boden verlegen.',
           onclick: () => bm.setPathPaintMode(!bm.pathPaintMode),
         },
         el('span', { html: UI_ICONS.path })
@@ -525,7 +525,7 @@ export class BuildModeUI {
           el('span', { class: 'ew-build-cat-banner-icon', html: BLUEPRINT_SVGS.path_brush }),
           el('span', { text: 'Wegebau & Pfade' })
         ),
-        el('div', { class: 'ew-build-cat-banner-sub', text: 'Pflasterstein, Erde, Wiese und Ur-Asche frei gestalten' })
+        el('div', { class: 'ew-build-cat-banner-sub', text: 'Pflasterstein, Erde, Wiese und Ur-Brache frei gestalten' })
       );
     } else {
       const activeCat = availableCategories.find((c) => c.id === bm.selectedCategory) || availableCategories[0];
@@ -618,7 +618,7 @@ export class BuildModeUI {
       { id: 'cobblestone', name: 'Kopfsteinpflaster', sub: 'Fester Steinweg für Marktplätze & Straßen', col: '#f0ca78' },
       { id: 'dirt', name: 'Trampelpfad (Erde)', sub: 'Gestampfter Erdboden für Weiler & Höfe', col: '#b58245' },
       { id: 'grass', name: 'Frische Wiese', sub: 'Saftiges Grünland für Gärten & Tierweiden', col: '#48bb78' },
-      { id: 'ash', name: 'Ur-Boden (Asche)', sub: 'Löscht angelegte Wege zurück zum Ascheboden', col: '#88929e' },
+      { id: 'ash', name: 'Ur-Boden (Brache)', sub: 'Löscht angelegte Wege zurück zum Glutboden', col: '#88929e' },
     ];
 
     const sizes = [

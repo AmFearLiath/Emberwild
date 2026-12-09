@@ -223,11 +223,11 @@ function installDevSection() {
     const s = dev.addSection('World');
     dev.addButton(s, 'Rain', () => G.weather.set('rain'));
     dev.addButton(s, 'Storm', () => G.weather.set('storm'));
-    dev.addButton(s, 'Clear (ash)', () => G.weather.set('ash'));
+    dev.addButton(s, 'Clear (ember dust)', () => G.weather.set('ash'));
     dev.addButton(s, 'Lightning', () => G.weather.lightning());
     dev.addButton(s, 'Town portal', () => G.debug.worldsys.portal());
-    dev.addButton(s, 'Discover waypoints', () => G.debug.worldsys.discoverAll());
-    dev.addButton(s, 'Waypoint panel', () => G.ui.open('waypoints'));
+    dev.addButton(s, 'Stationen entdecken', () => G.debug.worldsys.discoverAll());
+    dev.addButton(s, 'Station panel', () => G.ui.open('waypoints'));
     dev.addButton(s, 'Chest (normal)', () => G.debug.worldsys.chest('normal'));
     dev.addButton(s, 'Chest (ornate)', () => G.debug.worldsys.chest('ornate'));
     dev.addButton(s, 'Chest (cursed)', () => G.debug.worldsys.chest('cursed'));

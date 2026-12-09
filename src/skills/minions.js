@@ -28,7 +28,7 @@ const _slide = { x: 0, z: 0, blocked: false };
 export function isEmberwatchArea() {
   const wid = G.world?.id || G.world?.area?.id || '';
   const wname = G.world?.area?.name || '';
-  return wid === 'town' || wid === 'emberwatch' || wname === 'Emberwatch';
+  return wid === 'town' || wid === 'emberwatch' || wname === 'Hallstein';
 }
 
 /** Per-kind scaling: lifeHits = standard enemy hits survived (at 0 armour), dmgPct = % of one hero weapon hit per attack. */
@@ -66,7 +66,7 @@ export function registerMinionTypes() {
     MONSTER_TYPES.ashWarrior = {
       ...sk,
       id: 'ashWarrior',
-      name: 'Aschekrieger',
+      name: 'Glutkrieger',
       tint: ALLY_TINT.ashWarrior,
       allyGlow: ALLY_GLOW.ashWarrior,
       speed: 5.8,
@@ -143,7 +143,7 @@ export class MinionSystem {
     // Disallow summoning undead minions in Emberwatch sanctuary
     if (isEmberwatchArea()) {
       if (!opts.silent) {
-        G.ui?.toast?.(G.t?.('gravecaller.town_forbidden') || 'In der Zuflucht von Emberwatch ruhen die Toten. Keine Beschwörung in der Stadt!', 3.0);
+        G.ui?.toast?.(G.t?.('gravecaller.town_forbidden') || 'In der Zuflucht von Hallstein ruhen die Toten. Keine Beschwörung in der Stadt!', 3.0);
       }
       return null;
     }

@@ -25,27 +25,27 @@ import { G } from '../../core/G.js';
 export const QUEST_KINDS = [
   { id: 'main', label: '👑 Hauptquest (Chronik)', color: '#f5cd70' },
   { id: 'side', label: '📜 Nebenquest (Grenzland)', color: '#38bdf8' },
-  { id: 'dungeon', label: '💀 Dungeon- & Katakomben-Quest', color: '#c084fc' },
+  { id: 'dungeon', label: '💀 Dungeon- & Archiv-Quest', color: '#c084fc' },
   { id: 'settlement', label: '🏰 Siedlungs- & Provinz-Auftrag', color: '#4ade80' },
   { id: 'guild', label: '⚔️ Gilden- & Kopfgeld-Jagd', color: '#fb923c' },
 ];
 
 export const QUEST_AREAS = [
-  { id: 'town', label: 'Emberwatch (Hauptfeste & Zuflucht)' },
-  { id: 'greyfields', label: 'Die Grauen Felder (Startprovinz)' },
-  { id: 'catacombs', label: 'Die Versunkenen Katakomben (Dungeon L1–L3)' },
-  { id: 'hollow', label: 'Die Brennende Senke / Höllenschlund' },
-  { id: 'ashthrone', label: 'Der Aschethron (Endgame-Zitadelle)' },
-  { id: 'belltower', label: 'Der Verfallene Glockenturm' },
+  { id: 'town', label: 'Hallstein (Hauptfeste & Zuflucht)' },
+  { id: 'greyfields', label: 'Die Wendelauen (Startprovinz)' },
+  { id: 'catacombs', label: 'Das versunkene Archiv (Dungeon L1–L3)' },
+  { id: 'hollow', label: 'Die Brennende Senke / Glutschacht' },
+  { id: 'ashthrone', label: 'Der stille Station (Endgame-Zitadelle)' },
+  { id: 'belltower', label: 'Der Verfallene Klangturm' },
   { id: 'province', label: 'Spieler-Provinz & Burggrund' },
   { id: 'underworld_kaelor', label: 'Kaelor-Tiefen (Unterwelt-Metropole)' },
 ];
 
 export const QUEST_NPCS = [
-  { id: 'mirela', label: 'Mirela (Hüterin von Emberwatch)' },
-  { id: 'bram', label: 'Hauptmann Bram (Wachkommandant)' },
-  { id: 'oda', label: 'Schwester Oda (Kapellen-Gelehrte)' },
-  { id: 'aldric', label: 'Archivar Aldric (Chronist der Ruinen)' },
+  { id: 'mirela', label: 'Tamsin (Hüterin von Hallstein)' },
+  { id: 'bram', label: 'Hauptmann Hagen (Wachkommandant)' },
+  { id: 'oda', label: 'Maren Lichtweg (Kapellen-Gelehrte)' },
+  { id: 'aldric', label: 'Hedda Brunnhart (Schmiedin)' },
   { id: 'torvak', label: 'Schmiedemeister Torvak (Runenesse)' },
   { id: 'vael_envoy', label: 'Botschafterin Seraphina (Unterwelt-Gesandte)' },
   { id: 'world_shrine', label: 'Uralter Vaelith-Schrein (Weltobjekt)' },
@@ -139,7 +139,7 @@ export class AdminQuestEditorModule {
       title_de: `Neue Quest #${nextNum}`,
       title_en: `New Quest #${nextNum}`,
       kind: 'side',
-      questline: 'Chroniken der Grauen Felder',
+      questline: 'Chroniken der Wendelauen',
       act: 1,
       chapter: 1,
       order: nextNum,
@@ -163,7 +163,7 @@ export class AdminQuestEditorModule {
       description: 'Ausführliche Hintergrundgeschichte, Motivation und Hinweise für den Spieler.',
       description_de: 'Ausführliche Hintergrundgeschichte, Motivation und Hinweise für den Spieler.',
       description_en: 'Detailed lore background, motivation and hints for the player.',
-      completeText: 'Habt Dank, Wanderer! Ihr habt Emberwatch einen großen Dienst erwiesen.',
+      completeText: 'Habt Dank, Wanderer! Ihr habt Hallstein einen großen Dienst erwiesen.',
       objectives: [
         {
           id: 'step_1',
@@ -172,9 +172,9 @@ export class AdminQuestEditorModule {
           count: 1,
           area: 'greyfields',
           level: 1,
-          text: 'Untersuche den alten Grenzstein in den Grauen Feldern',
-          text_de: 'Untersuche den alten Grenzstein in den Grauen Feldern',
-          text_en: 'Examine the ancient border stone in the Greyfields',
+          text: 'Untersuche den alten Grenzstein in den Wendelauen',
+          text_de: 'Untersuche den alten Grenzstein in den Wendelauen',
+          text_en: 'Examine the ancient border stone in the Wendelauen',
         },
       ],
       rewards: {
@@ -327,7 +327,7 @@ export class AdminQuestEditorModule {
     const categories = [
       { id: 'cat_main', label: '👑 Hauptquests (Chronik)', icon: '👑', filter: (q) => q.kind === 'main' },
       { id: 'cat_side', label: '📜 Nebenquests (Grenzland)', icon: '📜', filter: (q) => q.kind === 'side' },
-      { id: 'cat_dungeon', label: '💀 Dungeons & Katakomben', icon: '💀', filter: (q) => q.kind === 'dungeon' },
+      { id: 'cat_dungeon', label: '💀 Dungeons & Archiv', icon: '💀', filter: (q) => q.kind === 'dungeon' },
       { id: 'cat_settlement', label: '🏰 Siedlung & Provinz', icon: '🏰', filter: (q) => q.kind === 'settlement' },
       { id: 'cat_guild', label: '⚔️ Gilde & Kopfgelder', icon: '⚔️', filter: (q) => q.kind === 'guild' },
     ];
@@ -602,7 +602,7 @@ export class AdminQuestEditorModule {
             <div class="config-field">
               <div class="config-field-label"><span>Zivilisation & Kulturkreis</span></div>
               <select class="ew-admin-select" id="qf-civ">
-                <option value="oberwelt" ${q.civilization === 'oberwelt' ? 'selected' : ''}>☀️ Oberwelt (Sonnenglanz / Emberwatch)</option>
+                <option value="oberwelt" ${q.civilization === 'oberwelt' ? 'selected' : ''}>☀️ Oberwelt (Sonnenglanz / Hallstein)</option>
                 <option value="unterwelt" ${q.civilization === 'unterwelt' ? 'selected' : ''}>🔥 Unterwelt (Tiefenglut / Kaelor)</option>
                 <option value="vaelith" ${q.civilization === 'vaelith' ? 'selected' : ''}>✨ Vaelith-Geflecht (Uralte Resonanz)</option>
                 <option value="both" ${q.civilization === 'both' ? 'selected' : ''}>🤝 Vereinte Reiche (Ober- & Unterwelt)</option>
@@ -1041,7 +1041,7 @@ export class AdminQuestEditorModule {
     if (this.boardGroupBy === 'level') {
       const brackets = [
         { id: 'lvl_1_5', title: 'Stufe 1 – 5 (Einstieg & Heimat)', min: 1, max: 5 },
-        { id: 'lvl_6_12', title: 'Stufe 6 – 12 (Graue Felder & Katakomben)', min: 6, max: 12 },
+        { id: 'lvl_6_12', title: 'Stufe 6 – 12 (Wendelauen & Archiv)', min: 6, max: 12 },
         { id: 'lvl_13_22', title: 'Stufe 13 – 22 (Unterwelt & Resonanz)', min: 13, max: 22 },
         { id: 'lvl_23_35', title: 'Stufe 23 – 35 (Vaelith-Netzwerk)', min: 23, max: 35 },
         { id: 'lvl_36_plus', title: 'Stufe 36+ (Meister & Neues Zeitalter)', min: 36, max: 999 },

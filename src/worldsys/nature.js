@@ -24,9 +24,9 @@ export const NATURE_ASSETS = {
   oak_3: { id: 'oak_3', name: 'Sommereiche III', path: 'assets/nature/CommonTree_3.gltf', scale: 0.88, category: 'tree_lush' },
   pine_1: { id: 'pine_1', name: 'Hochland-Kiefer I', path: 'assets/nature/Pine_1.gltf', scale: 0.92, category: 'tree_lush' },
   pine_2: { id: 'pine_2', name: 'Hochland-Kiefer II', path: 'assets/nature/Pine_2.gltf', scale: 0.90, category: 'tree_lush' },
-  twisted_1: { id: 'twisted_1', name: 'Knorriger Aschebaum I', path: 'assets/nature/TwistedTree_1.gltf', scale: 0.40, category: 'tree_corrupted' },
-  twisted_2: { id: 'twisted_2', name: 'Knorriger Aschebaum II', path: 'assets/nature/TwistedTree_2.gltf', scale: 0.40, category: 'tree_corrupted' },
-  twisted_3: { id: 'twisted_3', name: 'Knorriger Aschebaum III', path: 'assets/nature/TwistedTree_3.gltf', scale: 0.40, category: 'tree_corrupted' },
+  twisted_1: { id: 'twisted_1', name: 'Knorriger Welkbaum I', path: 'assets/nature/TwistedTree_1.gltf', scale: 0.40, category: 'tree_corrupted' },
+  twisted_2: { id: 'twisted_2', name: 'Knorriger Welkbaum II', path: 'assets/nature/TwistedTree_2.gltf', scale: 0.40, category: 'tree_corrupted' },
+  twisted_3: { id: 'twisted_3', name: 'Knorriger Welkbaum III', path: 'assets/nature/TwistedTree_3.gltf', scale: 0.40, category: 'tree_corrupted' },
   dead_1: { id: 'dead_1', name: 'Verdorrter Baum I', path: 'assets/nature/DeadTree_1.gltf', scale: 0.68, category: 'tree_corrupted' },
   dead_2: { id: 'dead_2', name: 'Verdorrter Baum II', path: 'assets/nature/DeadTree_2.gltf', scale: 0.68, category: 'tree_corrupted' },
   dead_3: { id: 'dead_3', name: 'Verdorrter Baum III', path: 'assets/nature/DeadTree_3.gltf', scale: 0.68, category: 'tree_corrupted' },
@@ -109,7 +109,7 @@ export const GREYFIELDS_GROVES = [
   },
   {
     id: 'grove_heart_crossroads',
-    name: 'Herz-Tempel der Grauen Felder',
+    name: 'Herz-Tempel der Wendelauen',
     x: 9.5,
     z: 4.5,
     radius: 50,
@@ -597,14 +597,14 @@ export class NatureManager {
         y: 3.2,
         label: rec.trialActive ? `⚔️ Läuterungs-Prüfung: ${rec.name}` : `🔥 Verdorbenes Heiligtum: ${rec.name}`,
         sub: rec.trialActive
-          ? `Besiege alle Asche-Wächter! (${rec.trialKills || 0}/${rec.trialTotal || 5})`
+          ? `Besiege alle Glut-Wächter! (${rec.trialKills || 0}/${rec.trialTotal || 5})`
           : 'Klicken oder [H]: Läuterungs-Prüfung starten & Schrein-Schänder besiegen',
         color: rec.trialActive ? 0xff4444 : 0xffaa44,
         object: rec.altarGroup,
         enabled: () => !rec.healed,
         onUse: () => {
           if (!rec.trialActive) this.startPurificationTrial(rec.id);
-          else G.ui?.toast?.(`⚔️ Besiege alle 5 Asche-Wächter rund um das Heiligtum!`, 2.5);
+          else G.ui?.toast?.(`⚔️ Besiege alle 5 Glut-Wächter rund um das Heiligtum!`, 2.5);
         },
       });
     }
@@ -827,13 +827,13 @@ export class NatureManager {
     }
     if (rec.interactHandle) {
       rec.interactHandle.label = `⚔️ Schrein-Prüfung: ${rec.name}`;
-      rec.interactHandle.sub = `Besiege alle Asche-Wächter! (0/5)`;
+      rec.interactHandle.sub = `Besiege alle Glut-Wächter! (0/5)`;
       rec.interactHandle.color = 0xff2244;
     }
 
     G.ui?.banner?.(
       `⚔️ Schrein-Prüfung: ${rec.name}`,
-      'Besiege 4 Asche-Schänder und den verdorbenen Hainwächter!'
+      'Besiege 4 Glut-Schänder und den verdorbenen Hainwächter!'
     );
 
     // Spawn 4 Minions + 1 Elite Champion using validated MONSTER_TYPES:
@@ -882,7 +882,7 @@ export class NatureManager {
 
       rec.trialTotal = Math.max(1, rec.spawnedMonsters.length);
       if (rec.interactHandle) {
-        rec.interactHandle.sub = `Besiege alle Asche-Wächter! (0/${rec.trialTotal})`;
+        rec.interactHandle.sub = `Besiege alle Glut-Wächter! (0/${rec.trialTotal})`;
       }
     }
   }
@@ -968,7 +968,7 @@ export class NatureManager {
         this._applyWorldBloomAtmosphere();
         G.ui?.banner?.(
           '✨ DIE GRAUEN FELDER BLÜHEN WIEDER! ✨',
-          'Alle 12 Heiligtümer wurden gereinigt! Der Asche-Fluch über dem gesamten Tal ist gebrochen!'
+          'Alle 12 Heiligtümer wurden gereinigt! Der Glut-Fluch über dem gesamten Tal ist gebrochen!'
         );
         if (G.loot && G.items && G.player) {
           const reward = G.items.generate({ ilvl: Math.max(5, G.player.level + 2), rarity: 'legendary' });
@@ -1080,7 +1080,7 @@ export class NatureManager {
         if (kills !== g.trialKills) {
           g.trialKills = kills;
           if (g.interactHandle) {
-            g.interactHandle.sub = `Besiege alle Asche-Wächter! (${g.trialKills}/${g.trialTotal})`;
+            g.interactHandle.sub = `Besiege alle Glut-Wächter! (${g.trialKills}/${g.trialTotal})`;
           }
         }
         if (aliveCount === 0) {

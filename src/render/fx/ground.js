@@ -74,7 +74,7 @@ const TELE_FRAG = /* glsl */`
         + uEdgeCol * (fe * (1.1 - uFaint * 0.55) * pulse + front * 0.75 * sk + inside * 0.8 * sk)
         + uEdgeCol * uFlash * (edge * 0.7 + mask * 0.12) * sk;
       a = clamp(baseA + fe * (0.6 - uFaint * 0.3), 0.0, 1.0);   // an opaque-ish edge keeps its hue (thin alpha let the blue ground turn it pink)
-      // fire areas (Hollow, Ash Throne): lava, burning monsters and fire skills share the orange — the danger zone reads
+      // fire areas (Hollow, Silent Station): lava, burning monsters and fire skills share the orange — the danger zone reads
       // as a DARK patch (ground dimmed, stripes darker) inside a white-hot rim instead of more orange on orange
       if (uHot > 0.5) {
         float rim = clamp(fe * (1.0 - uFaint * 0.5) * 0.85, 0.0, 1.0);

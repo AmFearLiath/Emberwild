@@ -32,7 +32,7 @@ const ALIAS = {
   alphaAshWolf: ['alphaAshWolf', 'alphaWolfDen'],
   alphaWolfSkull: ['alphaWolfSkull', 'alphaWolfDen'],
 };
-const NAMED_MONSTERS = { morrowGrimtallow: 'Morrow Grimtallow', alphaAshWolf: 'Alpha-Aschewolf' };
+const NAMED_MONSTERS = { morrowGrimtallow: 'Brakk Erdfresser', alphaAshWolf: 'Alpha-Glutwolf' };
 const BOSS_TARGETS = new Set(['bellWarden', 'motherDrowned', 'varkhul', 'siltAbbot', 'slagjaw', 'harrowgast']);
 
 export const QUEST_LOCATIONS = {
@@ -41,10 +41,10 @@ export const QUEST_LOCATIONS = {
   greenhouse: { x: 38, z: -46, r: 6, label: 'Verlassenes Gewächshaus', area: 'greyfields' },
   lyra: { x: 38, z: -46, r: 4, label: 'Alchemistin Lyra', area: 'greyfields' },
   theron: { x: -55, z: -35, r: 5, label: 'Bestienmeister Theron', area: 'greyfields' },
-  pureCinder: { x: -61, z: -60, r: 4, label: 'Reiner Asche-Glutstein', area: 'greyfields' },
+  pureCinder: { x: -61, z: -60, r: 4, label: 'Reiner Glutstein', area: 'greyfields' },
   weepingShrine: { x: -61, z: -60, r: 4, label: 'The Weeping Shrine', area: 'greyfields' },
   alphaWolfDen: { x: -68, z: 22, r: 8, label: 'Lager des Alpha-Wolfs', area: 'greyfields' },
-  alphaAshWolf: { x: -68, z: 22, r: 6, label: 'Alpha-Aschewolf', area: 'greyfields' },
+  alphaAshWolf: { x: -68, z: 22, r: 6, label: 'Alpha-Glutwolf', area: 'greyfields' },
   alphaWolfSkull: { x: -68, z: 22, r: 4, label: 'Schädel des Alpha-Wolfs', area: 'greyfields' },
 };
 

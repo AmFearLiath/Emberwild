@@ -10,7 +10,7 @@ export default {
     "play": "Spielen",
     "delete": "Löschen",
     "delete_confirm": "Sicher?",
-    "shared_stash_note": "Alle Helden teilen sich die Beutetruhe in Emberwatch.",
+    "shared_stash_note": "Alle Helden teilen sich die Beutetruhe in Hallstein.",
     "choose_hero_title": "Wähle deinen Helden"
   },
   "create": {
@@ -23,19 +23,19 @@ export default {
     "hint_drag": "Ziehen, um den Helden zu drehen",
     "classes": {
       "ironclad": {
-        "name": "Krieger (Ironclad)",
-        "res": "Wut",
-        "desc": "Gepanzerter Hüne mit Schild und schwerem Stahl. Zorn wächst mit jedem Schlag."
+        "name": "Glutwächter",
+        "res": "Glut",
+        "desc": "Erbe Uldruns: Kristallpanzer, Schild und Energieschläge. Die Glut wächst mit jedem Treffer."
       },
       "hexweaver": {
-        "name": "Magier (Hexweaver)",
-        "res": "Mana",
-        "desc": "Sturmmagier des Feuers, Frosts und Blitzes. Fragil, aber verheerend."
+        "name": "Fadenweber",
+        "res": "Resonanz",
+        "desc": "Erbe Aethelgards: webt Fäden des Geflechts zu Feuer, Frost und Blitz. Zerbrechlich, aber verheerend."
       },
       "gravecaller": {
-        "name": "Totenbeschwörer",
+        "name": "Echorufer",
         "res": "Essenz",
-        "desc": "Knochengeweihter Beschwörer, der die Gefallenen erweckt und die Lebenden verflucht."
+        "desc": "Erbe beider Welten: ruft gespeicherte Signaturen als Echos herbei und stört das Geflecht seiner Feinde."
       }
     }
   },
@@ -60,8 +60,8 @@ export default {
     "state_active": "In Bearbeitung",
     "state_done": "Abgeschlossen",
     "empty": "Keine Quest ausgewählt.",
-    "speak_to": "Sprich mit {name} in Emberwatch",
-    "speak_or_go": "Sprich mit {name} in Emberwatch — oder brich direkt auf",
+    "speak_to": "Sprich mit {name} in Hallstein",
+    "speak_or_go": "Sprich mit {name} in Hallstein — oder brich direkt auf",
     "begin_quest": "Beginne die Quest"
   },
   "common": {
@@ -174,8 +174,8 @@ export default {
   },
   "hud": {
     "health": "Leben",
-    "mana": "Mana",
-    "rage": "Wut",
+    "mana": "Resonanz",
+    "rage": "Glut",
     "essence": "Essenz",
     "potions": "Heiltrank",
     "carried": "im Besitz",
@@ -214,12 +214,12 @@ export default {
     "tier_level": "Ausbaustufe: Stufe {lvl} von 3",
     "tier_unbuilt": "Noch ungebaut (Stufe 0 von 3)",
     "tier_desc": "Aktuelle Stufe: {name}. Erhöht den Werkstatt-Ausstoß und bietet Platz für bis zu {max} Gesellen.",
-    "tier_desc_unbuilt": "Dieses Gebäude wurde noch nicht in Emberwatch errichtet.",
+    "tier_desc_unbuilt": "Dieses Gebäude wurde noch nicht in Hallstein errichtet.",
     "tier_max_sub": "Maximale Ausbaustufe erreicht",
     "tier_next_sub": "Nächste Stufe schaltet weiteren Handwerker-Platz frei",
     "master_badge": "MEISTER",
     "master_title_default": "Werkstattleiter",
-    "master_greeting_default": "„Zu Euren Diensten, Herr von Emberwatch.“",
+    "master_greeting_default": "„Zu Euren Diensten, Herr von Hallstein.“",
     "master_trait_label": "Meisterprägung:",
     "master_trait_tooltip_title": "Meisterprägung: {name}",
     "master_trait_tooltip_bonus": "Bonus-Effekt: {bonus}",
@@ -266,7 +266,7 @@ export default {
     "badge_auxiliary_tooltip_title": "Hilfskraft",
     "badge_auxiliary_tooltip_desc": "Allgemeiner Bürger. Hilft bei der Grundarbeit (+20% Basisertrag), ohne meisterliche Spezialisierung.",
     "no_specialists_hint": "Keine unbeschäftigten Fachkräfte verfügbar. Schalte auf „Alle Bürger“, um Hilfskräfte einzuteilen.",
-    "no_workers_available": "Keine weiteren Bürger in Emberwatch verfügbar.",
+    "no_workers_available": "Keine weiteren Bürger in Hallstein verfügbar.",
     "worker_is_master": "Meister",
     "worker_is_master_desc": "Aktueller Meister dieses Betriebs. Seine Meisterprägung und Moral beeinflussen die gesamte Produktion.",
     "worker_leads_workshop": "{name} führt die Werkstatt",
@@ -290,7 +290,7 @@ export default {
     "locked_btn": "Gesperrt",
     "locked_text": "Gesperrt: Benötigt Quest „{quest}“",
     "locked_tooltip_title": "Handwerker gesperrt",
-    "locked_tooltip_desc": "Schließe die Quest „{quest}“ ab, um {name} für Emberwatch freizuschalten.",
+    "locked_tooltip_desc": "Schließe die Quest „{quest}“ ab, um {name} für Hallstein freizuschalten.",
     "stables_quick_title": "Reitkunst, Satteltaschen & Zucht",
     "stables_quick_sub": "Reittiere satteln, Ausrüstung anpassen, Satteltaschen verwalten und Tiere kreuzen.",
     "stables_mount_btn": "Reittier & Sattel [H]",
@@ -298,7 +298,7 @@ export default {
     "upgrade_req": "Nächste Stufe erfordert: ",
     "build_now": "Gebäude jetzt errichten",
     "upgrade_to_level": "Ausbauen auf Stufe {lvl}",
-    "upgrade_tooltip_afford": "Alle benötigten Rohstoffe sind in Emberwatch vorrätig. Klicke, um den Ausbau durchzuführen.",
+    "upgrade_tooltip_afford": "Alle benötigten Rohstoffe sind in Hallstein vorrätig. Klicke, um den Ausbau durchzuführen.",
     "upgrade_tooltip_missing": "Es fehlen noch Rohstoffe für diesen Ausbau in der Siedlung.",
     "security_title": "Betriebssicherheit",
     "security_score": "Abwehrwert: {score}",
@@ -352,7 +352,7 @@ export default {
     "enemies_remaining": "Feinde besiegt: {cur} / {total} (Noch {alive} übrig)",
     "time_remaining": "Verbleibende Zeit: {s}s",
     "victory_title": "ANGRIFF ABGEWEHRT!",
-    "victory_desc": "Die Verteidiger triumphieren! Das Dorf Emberwatch ist in Sicherheit.",
+    "victory_desc": "Die Verteidiger triumphieren! Das Dorf Hallstein ist in Sicherheit.",
     "glory_btn": "Ruhm & Ehre"
   },
   "loading": {
@@ -368,74 +368,80 @@ export default {
       "Fackeln und Feuerschalen drängen die Dunkelheit zurück — und das, was in ihr lauert."
     ],
     "fallback_lore": [
-      "Dreihundert Jahre lang schlief der Aschenkönig in Ketten unter dem Schlund.",
-      "In einer windstillen Nacht zersprang die letzte Glocke des Glut-Ordens.",
-      "Seit dieser Nacht hat die Asche nie mehr aufgehört zu fallen.",
-      "Die Glocke im Turm läutet durch die Hand eines Toten.",
-      "Emberwatch ist die letzte beleuchtete Zuflucht in einem sterbenden Land.",
-      "Etwas Uraltes und Gewaltiges schläft in der Zisterne unter der Kapelle.",
-      "Wo der Stein flüssig glüht, schart der Aschenkönig einen Hofstaat aus Glut um sich."
+      "Vor vierhundert Jahren zerriss das Geflecht. Die Alten nennen es den Bruch, die Kinder nennen es gar nicht.",
+      "Glutstaub legt sich nicht auf Hallstein. Das Lagerfeuer brennt, seit der Turm von selbst zu läuten begann.",
+      "Die Wachwerke wurden gebaut, um die Knoten zu schützen. Sie schützen sie noch immer, auch vor denen, die sie heilen wollen.",
+      "Vor dem Welken hießen die Wendelauen die Goldauen.",
+      "Die Welklinge im Archiv treiben nicht im Wasser. Sie gehen auf dem Grund.",
+      "Archivar Morvel hat die Kerzen des Archivs vierzig Jahre lang brennen lassen. Sein Echo tut es noch immer.",
+      "Funkenkobolde entstehen, wo Glut zu schnell aus einem Riss tritt.",
+      "Niemand weiß, wer Ystra den Befehl gab, die Schwelle zu hüten. Sie selbst vielleicht auch nicht mehr."
     ],
-    "gathering_ash": "Sammle die Asche…",
+    "gathering_ash": "Sammle die Glut…",
     "clearing_ground": "Räume das alte Terrain…",
     "building_settlement": "Errichte Gebäude & Siedlung…",
     "compiling_shaders": "Kompiliere Shader & Beleuchtung…",
     "ready": "Bereit!",
     "area_lore": {
       "town": [
-        "Emberwatch: vierzig Dächer, ein einziges Tor und ein Feuer, das schon drei Hauptmänner überdauert hat.",
-        "Aldric lässt die Esse nicht erkalten, seit die Glocke sprang. Er sagt, an dem Tag, an dem sie erlischt, triumphiert die Asche.",
-        "Hauptmann Bram zählt jeden Abend die Seelen hinter den Mauern. Seit Jahren ist die Zahl nicht mehr gewachsen."
+        "Burg Hallstein: vierzig Dächer, ein einziges Tor und ein Feuer, das schon drei Hauptleute überdauert hat.",
+        "Hedda lässt die Esse nicht erkalten, seit der Turm wieder läutet. Sie sagt, an dem Tag, an dem sie erlischt, haben die Verwerfungen gewonnen.",
+        "Hauptmann Hagen zählt jeden Abend die Leute hinter den Mauern. Seit Jahren ist die Zahl nicht gewachsen."
       ],
       "greyfields": [
-        "Die Grauen Felder: Höfe ohne Bauern, eine Kapelle ohne Glocken und eine Straße, die sich noch an Fuhrwerke erinnert.",
-        "Harrowgast wandelt durch die Furchen, sobald die Krähen verstummen. Achte auf die Stille.",
-        "Die Kapelle auf der Nordhöhe barg die Glocke. Die Krypta darunter bewahrte alles andere."
+        "Die Wendelauen: Höfe ohne Bauern, Felder, die an den Rändern welken, und eine Straße, die sich noch an Fuhrwerke erinnert.",
+        "Dornmahd wandert durch die Furchen, sobald die Krähen verstummen. Achte auf die Stille.",
+        "Am Nordende der Auen steht der Klangturm. Unter ihm liegt, was älter ist als jede Burg."
       ],
       "belltower": [
-        "Der Glockenturm: einhundertzwölf Stufen und ein Glöckner an der Spitze, der seit Jahren nicht ruhte.",
-        "Der Glockenwächter war der letzte Läuter des Ordens. Er läutete, bis seine Hände bloße Knochen waren — und läutete weiter."
+        "Der Klangturm: einhundertzwölf Stufen und eine Glocke, die seit Wochen ohne Hand schlägt.",
+        "Der Taktgeber ist ein Konstrukt aus Bronze. Er hält den Takt des Siegels, auch jetzt, wo es bricht.",
+        "Wenn die große Glocke schlägt, bebt der Boden und die Balken fallen. Stell dich nicht darunter."
       ],
       "catacombs": [
-        "Die Ertrunkenen Katakomben: Das Wasser stieg in einer einzigen Nacht, doch die Toten ertranken nicht. Sie warteten.",
-        "Einige Katakombenwände wurden in aller Eile zugemauert. Die Risse zeugen von dieser Hast.",
-        "Der Schlick-Abt bewacht die Tiefentreppe mit einem Schlüssel, von dem er kaum noch weiß, dass es seiner ist.",
-        "Am Grund liegt die Zisterne, und darin die Mutter. Ihre Flut steigt, wenn sie verwundet wird."
+        "Das versunkene Archiv: Das Wasser stieg in der Nacht des Bruchs, und es ist nie wieder gesunken.",
+        "Einige Archivwände wurden in aller Eile zugemauert. Die Risse zeigen, wo die Eile war.",
+        "Archivar Morvel bewacht die Tiefentreppe mit einem Schlüssel, von dem er kaum noch weiß, dass es seiner ist.",
+        "Am Grund liegt die Flutkammer, und darin wacht Nereth. Ihre Flut steigt, wenn sie verwundet wird."
       ],
       "hollow": [
-        "Der Brennende Schlund: Wo der Glut-Orden einen König kettete und wo die Ketten nun rotglühend brennen.",
-        "Schlackenschlund schürt das Feuer am Tor zum Thron. Solange er atmet, öffnet sich das Tor für niemanden."
+        "Die Glutschächte: Energieleitungen aus Uldrun, seit dem Bruch aufgerissen. Die Glut darin glüht noch immer.",
+        "Der Schachtbrecher gräbt am Tor zur Station. Solange er arbeitet, öffnet sich das Tor für niemanden.",
+        "Die glühenden Ströme bewegen sich wie träge Tiere. Die Brücken haben Ingenieure aus Uldrun vor dem Bruch gebaut."
       ],
       "ashthrone": [
-        "Der Aschentron: Ein Hofstaat aus Glut, eine Krone aus Hörnern und ein König, der lange genug gewartet hat.",
-        "Varkhuls Boden ist älter als sein Thron. Wenn sein Zorn entbrennt, stürzt das Gestein in die Tiefe."
+        "Die stille Station: Kristalllampen ohne Licht, Gleise ohne Wagen und eine Wächterin, die lange genug gewartet hat.",
+        "Der Boden der Station ist älter als ihre Wächterin. Wenn Ystras Zorn entbrennt, stürzt das Gestein in die Tiefe.",
+        "Die Glut um die Plattform steigt mit Ystras Zorn. Bleib nahe der Mitte."
       ],
       "rift": [
-        "Ein Riss: Ein Ort, der aus den Bruchstücken vergessener Welten grob zusammengenäht wurde.",
-        "Riss-Wächter sind das, was übrig bleibt, wenn einem Albtraum ein Körper und ein Zeitlimit gegeben werden."
+        "Ein Geflechtriss: ein Ort, an dem sich die Verwerfungen sammeln, grob zusammengenäht aus allem, was die Glut berührt hat.",
+        "Risswächter sind das, was übrig bleibt, wenn eine Verwerfung einen Körper und eine Frist bekommt."
       ]
     },
     "area_tips": {
       "town": [
-        "Emberwatch ist sicher. Verkaufe Beute, repariere Ausrüstung und passe die Schwierigkeit am Wegstein an."
+        "Hallstein ist sicher. Verkaufe Beute, repariere Ausrüstung, lagere Gegenstände ein und wähle an der Station die Schwierigkeit, bevor du aufbrichst."
       ],
       "greyfields": [
-        "Die Tür zum Glockenturm und die Katakombentreppe liegen im Kapellenhof im Norden. Die Treppe bleibt versiegelt, solange die Glocke läutet."
+        "Der Klangturm steht im Turmhof im Norden. Die Treppe ins Archiv bleibt versiegelt, solange die Glocke schlägt."
       ],
       "belltower": [
-        "Das Läuten des Glockenwächters betäubt jeden, den die Schallwelle erfasst. Rolle mit dem Ausweichschritt hindurch."
+        "Die Schallringe des Taktgebers betäuben jeden, den sie erfassen. Rolle hindurch, wenn ein Ring dich erreicht."
       ],
       "catacombs": [
-        "Schlage zweimal gegen rissige Wände, um sie einzureißen. Dahinter verbergen sich oft Schatztruhen und Urnen."
+        "Schlage zweimal gegen rissige Wände, um sie einzureißen. Dahinter verbergen sich oft Truhen und Urnen.",
+        "Ebene 2 hat eine Station. Ebene 3 endet in der Flutkammer, wo Nereth wartet."
       ],
       "hollow": [
-        "Lava brennt unerbittlich. Die Ströme können nur über alte Steinbrücken überquert werden."
+        "Glut brennt. Die Ströme lassen sich nur über die alten Steinbrücken überqueren.",
+        "Bezwinge den Schachtbrecher auf Ebene 2, um das Tor zur stillen Station zu öffnen."
       ],
       "ashthrone": [
-        "Varkhul zerschmettert den Boden in seiner zweiten Phase und hebt die Lava in der dritten an. Halte dich auf festem Grund."
+        "Ystra zerbricht in der zweiten Phase den Boden und lässt in der dritten die Glut steigen. Bleib auf festem Grund."
       ],
       "rift": [
-        "Elite-Gegner füllen den Riss-Balken deutlich schneller als normales Getier. Bei 100 % erscheint der Wächter."
+        "Elite-Gegner füllen den Riss-Balken deutlich schneller als normale Gegner. Bei 100 % erscheint der Wächter."
       ]
     }
   },
@@ -451,18 +457,19 @@ export default {
     "more": "Weiter"
   },
   "death": {
+    "lines": ["Die Station kennt deine Signatur. Sie holt dich zurück.", "Noch nicht. Das Geflecht ist noch nicht fertig mit dir.", "Irgendwo flackert eine Kristalllampe. Du erwachst in ihrem Licht.", "Die Station nimmt ihren Anteil und lässt dich gehen.", "Auch gefallene Glut lässt sich wieder zur Flamme sammeln."],
     "fallen": "Du bist gefallen",
-    "rising": "Auferstehung…",
-    "ash_claims_gold": "Die Asche fordert {lost} Gold von deinen {total} getragenen Münzen.",
-    "no_gold": "Du trugst kein Gold bei dir, das die Asche fordern könnte.",
+    "rising": "Rekonstruktion…",
+    "ash_claims_gold": "Die Rekonstruktion kostet {lost} Gold von deinen {total} getragenen Münzen.",
+    "no_gold": "Du trugst kein Gold bei dir, das die Rekonstruktion kosten könnte.",
     "gear_worn": "Deine Ausrüstung ist abgenutzt: −{pct}% Haltbarkeit.",
-    "rise_checkpoint": "Am Kontrollpunkt auferstehen",
+    "rise_checkpoint": "An der Station rekonstruieren",
     "last_entered": "Wo du zuletzt betreten hast",
-    "return_town": "Zurück nach Emberwatch"
+    "return_town": "Zurück nach Hallstein"
   },
   "difficulty_ui": {
     "title": "Wähle deinen Abstieg",
-    "subtitle": "Härtere Pfade, reichere Asche. Monster des Gebiets erwachen neu beim Wechsel.",
+    "subtitle": "Härtere Pfade, reichere Beute. Monster des Gebiets erwachen neu beim Wechsel.",
     "foot": "Gegenstandsmacht = Durchschnittsmacht deiner 11 Ausrüstungsplätze. Rüste dich auf, um tiefere Grade zu überleben.",
     "your_power": "Deine Gegenstandsmacht",
     "item_power": "Gegenstandsmacht",
@@ -502,131 +509,131 @@ export default {
   },
   "quests": {
     "ashAtTheGate": {
-      "title": "Asche am Tor",
-      "summary": "Zerschlage die Ghulhorde vor Emberwatch.",
-      "description": "Aschenghule strömen über den Hügel auf die letzte beleuchtete Zuflucht in Ashfall zu. Hauptmann Holt hat das Tor hinter dir verriegelt. Es gibt nur einen Weg hinein: durch die Feinde hindurch.",
-      "completeText": "Das Tor hält stand. Für diese Nacht verdankt Emberwatch dir seine Mauern.",
+      "title": "Sturm auf Hallstein",
+      "summary": "Zerschlage die Welklinge vor dem Tor von Burg Hallstein.",
+      "description": "Aus den Wendelauen strömen Welklinge auf die Burg zu, Tiere und Menschen, die die Glut ausgezehrt hat. Hauptmann Hagen hat das Tor hinter dir verriegelt. Wenn du nach Hallstein willst, musst du durch sie hindurch.",
+      "completeText": "Das Tor hält. Hauptmann Hagen lässt dich ein und fragt nicht, wo du so kämpfen gelernt hast.",
       "objectives": {
-        "horde": "Zerschlage die Ghulhorde am Tor"
+        "horde": "Zerschlage die Welklinge am Tor"
       }
     },
     "silentBell": {
-      "title": "Die stumme Glocke",
-      "summary": "Erklimme den Kapellenturm und bezwinge den Glockenwächter.",
-      "description": "Jede Nacht läutet die Glocke der Kapelle und weckt mehr der Toten. Schwester Oda sagt, ein toter Mann läutet sie: der Glockenwächter, letzter Läuter des Glut-Ordens. Folge der Nordstraße über die Grauen Felder zur Kapelle und bringe ihn zum Schweigen.",
-      "completeText": "Die Glocke verstummt. Unter der Kapelle steht eine Treppe offen, die ein Jahrhundert lang versiegelt war.",
+      "title": "Der Turm, der von selbst läutet",
+      "summary": "Steige auf den Klangturm und bring den Taktgeber zur Ruhe.",
+      "description": "Maren Lichtweg erkennt den Splitter deiner Mutter sofort. Aleit kann nur einen Turm gemeint haben: den Klangturm am Nordende der Wendelauen. Seine Glocke schlägt seit Wochen ohne Hand, und mit jedem Schlag kommen mehr Verwerfungen. Folge der Nordstraße und finde heraus, wer den Takt hält.",
+      "completeText": "Die Glocke verstummt. Im Sockel des Turms leuchtet eine Inschrift in einer Schrift, die du nie gelernt hast und trotzdem lesen kannst.",
       "objectives": {
-        "chapel": "Erreiche die Kapelle am Nordende der Grauen Felder",
-        "tower": "Erklimme den Glockenturm",
-        "warden": "Bezwinge den Glockenwächter",
-        "report": "Berichte Schwester Oda, dass die Glocke schweigt"
+        "chapel": "Erreiche den Klangturm am Nordende der Wendelauen",
+        "tower": "Steige auf den Klangturm",
+        "warden": "Bezwinge den Taktgeber",
+        "report": "Berichte Maren, dass die Glocke schweigt"
       }
     },
     "beneathChapel": {
-      "title": "Unter der Kapelle",
-      "summary": "Steige in die Ertrunkenen Katakomben hinab und hole den Schlüssel des Schlick-Abtes.",
-      "description": "Mit der verstummten Glocke liegt die Treppe unter der Kapelle offen. Die Katakomben wurden überflutet, als der Aschenkönig erwachte, und ihr Hüter, der Schlick-Abt, wich nie von seiner Stelle. Er hütet den Schlüssel zur Tiefentreppe. Nimm ihn an dich.",
-      "completeText": "Der Schlüssel ist kalt, feucht und schwerer als Eisen sein sollte. Irgendwo in der Tiefe regt sich Wasser.",
+      "title": "Unter dem Klangturm",
+      "summary": "Steige in das versunkene Archiv hinab und nimm Archivar Morvel seinen Schlüssel ab.",
+      "description": "Die Inschrift im Turm trägt das Zeichen deines Vaters und weist nach unten: in ein Archiv aus der Zeit vor dem Bruch, das seit Jahrhunderten unter Wasser steht. Sein Archivar ist nie gegangen. Er verwahrt den Schlüssel zur Tiefentreppe.",
+      "completeText": "Der Schlüssel ist aus Kristall, kalt und schwerer, als er sein dürfte. Tief unten regt sich Wasser.",
       "objectives": {
-        "enter": "Steige in die Ertrunkenen Katakomben hinab",
-        "abbot": "Bezwinge den Schlick-Abt",
-        "key": "Nimm den Schlüssel des Schlick-Abtes an dich"
+        "enter": "Steige in das versunkene Archiv hinab",
+        "abbot": "Bezwinge Archivar Morvel",
+        "key": "Nimm Morvels Schlüssel an dich"
       }
     },
     "whatSleeps": {
-      "title": "Was in der Zisterne schläft",
-      "summary": "Öffne die Tiefentreppe und erschlage die Mutter der Ertrunkenen.",
-      "description": "Der Schlüssel des Abtes öffnet die Treppe zur alten Zisterne. Etwas Gewaltiges schläft dort unten und erwacht nun. Die Ertrunkenen nennen sie Mutter. Beende ihr Dasein, bevor sie ganz Ashfall in die Tiefe reißt.",
-      "completeText": "Die Zisterne entleert sich in eine Felsspalte, die von unten rot glüht. Der Weg in den Schlund ist frei.",
+      "title": "Die Flutwächterin",
+      "summary": "Öffne die Tiefentreppe und bezwinge Nereth, die Flutwächterin.",
+      "description": "Morvels Schlüssel öffnet die Treppe zur Flutkammer. Dort hält Nereth das Archiv unter Wasser, damit niemand liest, was darin steht. Hinter ihr liegen die Aufzeichnungen deines Vaters.",
+      "completeText": "Das Wasser läuft in eine Felsspalte ab, die von unten rot glüht. Zwischen den Regalen findest du Seiten in der Handschrift deines Vaters: Pläne einer Station tief unter den Glutschächten.",
       "objectives": {
-        "stair": "Öffne die Tiefentreppe mit dem Schlüssel des Abtes",
-        "cistern": "Finde die Zisterne",
-        "mother": "Erschlage die Mutter der Ertrunkenen",
-        "report": "Kehre zu Schwester Oda zurück"
+        "stair": "Öffne die Tiefentreppe mit Morvels Schlüssel",
+        "cistern": "Finde die Flutkammer",
+        "mother": "Bezwinge Nereth, die Flutwächterin",
+        "report": "Kehre zu Maren zurück"
       }
     },
     "intoHollow": {
-      "title": "In den Schlund",
-      "summary": "Durchquere den Brennenden Schlund und töte Schlackenschlund, um das Tor des Aschentrons zu öffnen.",
-      "description": "Unter der Zisterne fließt flüssiges Gestein. Der Brennende Schlund ist das Gefängnis des Aschenkönigs, das nun zu seinem Palast wurde. Das Tor bewacht Schlackenschlund, der Schmelzofenkoloss. Durchquere die Höhlen und bezwinge ihn.",
-      "completeText": "Das Tor öffnet sich ächzend über ein Meer aus Flammen und gibt den Blick auf den Aschentron frei.",
+      "title": "In die Glutschächte",
+      "summary": "Durchquere die Glutschächte, bezwinge den Schachtbrecher und öffne das Tor zur stillen Station.",
+      "description": "Die Pläne deines Vaters zeigen alte Energieleitungen aus Uldrun, die seit dem Bruch offen liegen und glühen. Eine Grabmaschine arbeitet dort noch immer, blind und ohne Auftrag. Hinter ihr liegt das Tor der Station.",
+      "completeText": "Das Tor gleitet zur Seite. Dahinter führt eine Halle aus Kristall in die Tiefe, und sie ist vollkommen still.",
       "objectives": {
-        "enter": "Betrete den Brennenden Schlund",
-        "slagjaw": "Töte Schlackenschlund, den Schmelzofenkoloss",
-        "gate": "Öffne das Tor des Aschentrons mit Gewalt"
+        "enter": "Betritt die Glutschächte",
+        "slagjaw": "Bezwinge den Schachtbrecher",
+        "gate": "Öffne das Tor der stillen Station"
       }
     },
     "ashKing": {
-      "title": "Der Aschenkönig",
-      "summary": "Erschlage Varkhul, den Aschenkönig.",
-      "description": "Varkhul thront auf Asche und Glut, gekrönt mit brennenden Hörnern. Dreihundert Jahre in Ketten haben ihn nicht geduldiger gemacht. Setze seinem Dasein ein Ende und stoppe den Aschenfall für immer.",
-      "completeText": "Der Aschenkönig ist zu Staub und Asche zerfallen.",
+      "title": "Die stille Station",
+      "summary": "Betritt die stille Station und stelle dich Ystra, der Hüterin der Schwelle.",
+      "description": "Die erste Station auf dem Weg nach Uldrun. Ihre Wächterin hält den Weg seit dem Bruch verschlossen, so wie es ihr aufgetragen wurde. Ob sie dich durchlässt, entscheidet sich im Kampf.",
+      "completeText": "Die Station hat dich erkannt. Von nun an holt sie dich zurück, wenn du fällst.",
       "objectives": {
-        "throne": "Betrete den Aschentron",
-        "varkhul": "Erschlage Varkhul, den Aschenkönig"
+        "throne": "Betritt die stille Station",
+        "varkhul": "Bezwinge Ystra, die Hüterin der Schwelle"
       }
     },
     "lostInGrey": {
-      "title": "Verloren im Grau",
-      "summary": "Finde Tobins Tochter Wren im alten Marrow-Gehöft.",
-      "description": "Wren schlich in der Dämmerung hinaus, um das Tuch ihrer Mutter vom Marrow-Gehöft westlich der Nordstraße zu holen. Dann kamen die Ghule. Ihr Vater kann nicht kämpfen — er kann nur um Hilfe flehen.",
-      "completeText": "Wren ist wohlbehalten nach Hause zurückgekehrt, rotes Band inklusive.",
+      "title": "Verirrt in den Auen",
+      "summary": "Finde Jorins Tochter Ilka im alten Markhof.",
+      "description": "Ilka hat sich in der Dämmerung davongeschlichen, um das Tuch ihrer Mutter vom Markhof westlich der Nordstraße zu holen. Dann kamen die Welklinge. Ihr Vater Jorin kann nicht kämpfen, er kann nur um Hilfe bitten.",
+      "completeText": "Ilka ist wohlbehalten zu Hause, das rote Band inklusive.",
       "objectives": {
-        "farm": "Durchsuche das Marrow-Gehöft",
-        "wren": "Finde Wren",
-        "report": "Kehre zu Tobin in Emberwatch zurück"
+        "farm": "Durchsuche den Markhof",
+        "wren": "Finde Ilka",
+        "report": "Kehre zu Jorin nach Hallstein zurück"
       }
     },
     "weepingShrine": {
-      "title": "Der weinende Schrein",
-      "summary": "Reinige den verfluchten Schrein auf dem Friedhof.",
-      "description": "Der alte Hesk schwört, dass der Schrein auf dem Friedhof der Grauen Felder erneut Blut weint und die Toten herbeieilen, um davon zu trinken. Berühre den Stein, überlebe die Schrecken und bringe ihn zum Schweigen.",
-      "completeText": "Der Stein ist trocken. Zum ersten Mal seit Jahren dürstet es auf dem Friedhof nach nichts mehr.",
+      "title": "Die weinende Resonanzstätte",
+      "summary": "Bring die gestörte Resonanzstätte am Ahnenhain zur Ruhe.",
+      "description": "Der alte Gerlach schwört, dass der Stein am Ahnenhain wieder Glut weint und die Welklinge von überall herbeikommen, um davon zu trinken. Berühre den Stein, halte stand und bring ihn zur Ruhe.",
+      "completeText": "Der Stein ist trocken. Zum ersten Mal seit Jahren ist es still am Ahnenhain.",
       "objectives": {
-        "reach": "Finde den weinenden Schrein auf dem Friedhof",
+        "reach": "Finde die weinende Resonanzstätte am Ahnenhain",
         "touch": "Berühre den weinenden Stein",
-        "waves": "Überlebe drei Wellen der dürstenden Toten",
-        "report": "Berichte dem alten Hesk, dass der Schrein gereinigt ist"
+        "waves": "Überstehe drei Wellen von Welklingen",
+        "report": "Berichte Gerlach, dass die Stätte ruht"
       }
     },
     "nameInAsh": {
-      "title": "Ein Name in der Asche",
-      "summary": "Jage den seltenen Elite-Gegner Morrow Grimtallow auf dem Friedhof.",
-      "description": "Morrow Grimtallow goss einst Kerzen für die Katakomben und nahm Aldrics Sohn mit in die Tiefe, um Talg zu sammeln. Keiner von beiden kehrte zurück. Nun wandelt Morrow über den Friedhof, gekrönt von brennenden Dochten. Aldric will, dass er vergeht.",
-      "completeText": "Die Docht-Krone ist Asche. Aldric sagt keinen Dank — er schmiedet stattdessen etwas Wertvolles für dich.",
+      "title": "Ein Name in der Erde",
+      "summary": "Jage den seltenen Elite-Welkling Brakk Erdfresser am Ahnenhain.",
+      "description": "Brakk war Totengräber am Ahnenhain, bis die Glut ihn verwelken ließ. Hedda Brunnharts Bruder hat ihn als Letzter gesehen und ist nie zurückgekommen. Jetzt frisst Brakk sich durch den Boden des Hains. Hedda will, dass es aufhört.",
+      "completeText": "Brakk ist gefallen. Hedda sagt kein Wort des Dankes. Sie schmiedet dir stattdessen etwas Gutes.",
       "objectives": {
-        "hunt": "Spüre Morrow Grimtallow auf dem Friedhof auf",
-        "report": "Kehre zu Aldric Venn zurück"
+        "hunt": "Spüre Brakk Erdfresser am Ahnenhain auf",
+        "report": "Kehre zu Hedda Brunnhart zurück"
       }
     },
     "ew_act1_mothers_hint": {
       "title": "Der letzte Hinweis der Mutter",
       "summary": "Finde das im Hof der Mutter verborgene Erbstück und das alte Siegel.",
-      "description": "Bevor deine Mutter einschlief, vertraute sie dir an, dass dein Vater nicht von dieser Welt stammte. Unter den Dielen des alten Hauses liegt ein uraltes Amulett und ein Hinweis auf eine verborgene Ruine in den Grauen Feldern.",
+      "description": "Bevor deine Mutter einschlief, vertraute sie dir an, dass dein Vater nicht von dieser Welt stammte. Unter den Dielen des alten Hauses liegt ein uraltes Amulett und ein Hinweis auf eine verborgene Ruine in den Wendelauen.",
       "completeText": "Das Amulett erwacht in deinen Händen und offenbart das Zeichen der Unterwelt.",
       "objectives": {
-        "search_cottage": "Untersuche die Truhe der Mutter in Emberwatch",
+        "search_cottage": "Untersuche die Truhe der Mutter in Hallstein",
         "examine_amulet": "Nimm das uralte Sonnen- und Tiefenstein-Amulett an dich"
       }
     },
     "ew_act1_fathers_shrine": {
       "title": "Die schlummernde Resonanzstätte",
       "summary": "Reise zum Weinenden Schrein und aktiviere den ersten Vaelith-Resonanzknoten.",
-      "description": "Das Amulett deiner Mutter reagiert auf uralte Basaltsteine in den Grauen Feldern. Dort hinterließ dein Vater eine Vorrichtung, die auf die Berührung seines Blutes wartet.",
+      "description": "Das Amulett deiner Mutter reagiert auf uralte Basaltsteine in den Wendelauen. Dort hinterließ dein Vater eine Vorrichtung, die auf die Berührung seines Blutes wartet.",
       "completeText": "Der Resonanzknoten pulsiert hellblau. Das Geflecht erwacht.",
       "objectives": {
-        "reach_shrine": "Erreiche den Weinenden Schrein in den Grauen Feldern",
+        "reach_shrine": "Erreiche den Weinenden Schrein in den Wendelauen",
         "resonate": "Berühre den Schrein mit dem Amulett der Mutter"
       }
     },
     "ew_act2_ancient_runes": {
       "title": "Inschriften der ersten Erbauer",
       "summary": "Finde die verschollenen Tagebuch-Fragmente deines Vaters und entziffere die Runenstele.",
-      "description": "Tief in den Katakomben liegen Fragmente der Aufzeichnungen deines Vaters. Sie beschreiben die Schwellenstation und den Abstieg in die Tiefenstädte.",
+      "description": "Tief im versunkenen Archiv liegen Fragmente der Aufzeichnungen deines Vaters. Sie beschreiben die Schwellenstation und den Abstieg in die Tiefenstädte.",
       "completeText": "Die Runen sind übersetzt: Der Zugang zur Unterwelt liegt im Schwellenbereich unter dem Schlund.",
       "objectives": {
         "find_journal_1": "Finde Fragment I des väterlichen Tagebuchs",
-        "activate_rune_pillar": "Entziffere die uralte Resonanzstele der Katakomben"
+        "activate_rune_pillar": "Entziffere die uralte Resonanzstele des Archivs"
       }
     },
     "ew_act3_underworld_gate": {
@@ -653,11 +660,11 @@ export default {
     },
     "ew_act5_trade_council": {
       "title": "Der Konvent der zwei Welten",
-      "summary": "Etabliere Handelsrouten zwischen Emberwatch und den Tiefenstädten und schließe den Friedensvertrag.",
+      "summary": "Etabliere Handelsrouten zwischen Hallstein und den Tiefenstädten und schließe den Friedensvertrag.",
       "description": "Misstrauen trennt die Völker. Bringe Nahrung und Bauholz aus der Oberwelt hinab und liefere Tiefenmetalle und Energie nach oben.",
       "completeText": "Die Handelsstraßen sind geöffnet. Karawanen ziehen friedlich durch den Schwellenaufzug.",
       "objectives": {
-        "convene_council": "Versammle Abgesandte von Emberwatch und der Unterwelt",
+        "convene_council": "Versammle Abgesandte von Hallstein und der Unterwelt",
         "establish_caravan": "Etabliere den ersten Schwellen-Handelskorridor",
         "sign_treaty": "Unterzeichne das historische Abkommen der Reiche"
       }
@@ -665,7 +672,7 @@ export default {
     "ew_act6_convergence": {
       "title": "Die Große Konvergenz",
       "summary": "Vollende das Lebenswerk deines Vaters und entzünde das Leuchtfeuer der Einheit.",
-      "description": "Auf der Spitze des Scheitelbauwerks müssen die Leitungen der Oberwelt und die Generatoren der Tiefe dauerhaft synchronisiert werden. Das Zeitalter der Asche endet hier.",
+      "description": "Auf der Spitze des Scheitelbauwerks müssen die Leitungen der Oberwelt und die Generatoren der Tiefe dauerhaft synchronisiert werden. Das Zeitalter der Glut endet hier.",
       "completeText": "Das Netz ist dauerhaft stabil. Oberwelt und Unterwelt sind für alle Ewigkeit vereint.",
       "objectives": {
         "activate_apex_beacon": "Erklimme das Scheitelbauwerk des Nexus",
@@ -707,24 +714,24 @@ export default {
     }
   },
   "areas": {
-    "greyfields": "Die Grauen Felder",
-    "town": "Emberwatch",
+    "greyfields": "Die Wendelauen",
+    "town": "Hallstein",
     "rift": "Der Riss",
-    "catacombs": "Die Ertrunkenen Katakomben",
-    "belltower": "Der Glockenturm",
-    "hollow": "Der Brennende Schlund",
-    "ashthrone": "Der Aschentron"
+    "catacombs": "Das versunkene Archiv",
+    "belltower": "Der Klangturm",
+    "hollow": "Die Glutschächte",
+    "ashthrone": "Die stille Station"
   },
   "intro": {
     "skip": "Esc / Leertaste / Klick — Überspringen",
     "lines": [
-      "Dreihundert Jahre lang schlief der Aschenkönig in Ketten unter dem Schlund, gehalten von den Glocken des Glut-Ordens.",
-      "Dann, in einer windstillen Nacht, zersprang die letzte Glocke.",
-      "Varkhul erhob sich, und der Himmel über dem Königreich Ashfall riss auf. Seit dieser Nacht hat die Asche nie mehr aufgehört zu fallen —",
-      "auf die verlassenen Felder, auf die Ertrunkenen unter der Kapelle, auf die wenigen, die noch ein Feuer hüten.",
-      "Der Orden ist vergangen. Sein Glockenturm läutet durch die Hand eines Toten.",
-      "Emberwatch ist die letzte beleuchtete Zuflucht in einem sterbenden Land. Sie wartet auf jemanden, der mutig genug ist, in das Grau hinauszutreten…",
-      "…und das Feuer hinab in die Tiefe zu tragen."
+      "Unter den Wiesen fließt ein Strom, den kaum jemand sieht: das Geflecht, die Lebenskraft der Welt.",
+      "Vor vierhundert Jahren zerriss es. Man nennt es den Bruch. Städte fielen, und die Völker über und unter dem Stein verschlossen alle Wege zueinander.",
+      "Seitdem schlafen die alten Knoten unter Siegeln aus Stein und Kristall. Doch die Siegel bröckeln.",
+      "Wo die Glut austritt, verwelkt das Land. Tiere verformen sich, alte Wächter erwachen, und ein Turm in den Auen läutet, ohne dass jemand am Seil zieht.",
+      "In Wendelhain stirbt eine Kräuterkundige namens Aleit. Ihre letzten Worte gelten ihrem Kind: Geh zum Turm, der von selbst läutet.",
+      "Sie hinterlässt einen Kristallsplitter, in Holz gefasst. Er glimmt, sobald du ihn berührst.",
+      "Jemand sieht dir nach, als du nach Hallstein aufbrichst. Er wartet schon sehr lange."
     ]
   },
   "talents": {
@@ -804,7 +811,7 @@ export default {
       "ic_battleTrance": { "name": "Kampftrance", "desc": "Der Kampf verlangsamt sich um dich herum." },
       "ic_whirlingGravity": { "name": "Wirbelnde Schwerkraft", "desc": "Eisenwirbel zieht Feinde in den Mahlstrom aus Stahl." },
       "ic_bloodlust": { "name": "Blutdurst", "desc": "Du labst dich an jeder Wunde, die du schlägst." },
-      "ic_juggernaut": { "name": "Koloss", "desc": "Nichts in Ashfall steht dir lange im Weg." },
+      "ic_juggernaut": { "name": "Koloss", "desc": "Nichts in Aethelgard steht dir lange im Weg." },
       "hw_kindling": { "name": "Zunder", "desc": "Dein Feuer fängt schneller und brennt heißer." },
       "hw_searingFocus": { "name": "Sengender Fokus", "desc": "Du zielst direkt ins Herz der Flamme." },
       "hw_smoulderingMind": { "name": "Glimmender Geist", "desc": "Brennende Worte kommen dir leichter über die Lippen." },
@@ -839,33 +846,33 @@ export default {
     "pick_skill": "Wähle eine Fertigkeit."
   },
   "skills": {
-    "sunder": { "name": "Zerschmettern" },
-    "bulwarkRush": { "name": "Bollwerk-Ansturm" },
-    "ironCyclone": { "name": "Eisenwirbel" },
-    "skyfall": { "name": "Himmelssturz" },
-    "warCry": { "name": "Eisenschrei" },
-    "earthsplitter": { "name": "Erdspalter" },
-    "chainHook": { "name": "Kettenhaken" },
-    "anvilDrop": { "name": "Ambossschlag" },
-    "wrathOfIron": { "name": "Zorn des Eisens" },
-    "cinderBolt": { "name": "Glutblitz" },
-    "rimeBurst": { "name": "Reifsturm" },
-    "arcLash": { "name": "Lichtbogen-Peitsche" },
-    "veilStep": { "name": "Schleierschritt" },
-    "pyreLine": { "name": "Feuerspur" },
+    "sunder": { "name": "Kristallhieb" },
+    "bulwarkRush": { "name": "Schildsturm" },
+    "ironCyclone": { "name": "Glutwirbel" },
+    "skyfall": { "name": "Sturzschlag" },
+    "warCry": { "name": "Resonanzruf" },
+    "earthsplitter": { "name": "Bruchlinie" },
+    "chainHook": { "name": "Glutkette" },
+    "anvilDrop": { "name": "Siegelschlag" },
+    "wrathOfIron": { "name": "Zorn von Uldrun" },
+    "cinderBolt": { "name": "Glutfaden" },
+    "rimeBurst": { "name": "Frostgeflecht" },
+    "arcLash": { "name": "Funkenpeitsche" },
+    "veilStep": { "name": "Fadensprung" },
+    "pyreLine": { "name": "Flammennaht" },
     "emberComet": { "name": "Glutkomet" },
     "shardstorm": { "name": "Splittersturm" },
-    "stormcall": { "name": "Sturmgewitter" },
-    "heavensBreak": { "name": "Himmelsbruch" },
-    "boneShards": { "name": "Knochensplitter" },
-    "bonewake": { "name": "Knochenerweckung" },
-    "carrionBlast": { "name": "Aasexplosion" },
-    "marrowLance": { "name": "Knochenlanze" },
-    "wiltingCurse": { "name": "Welkfluch" },
-    "ossuaryShell": { "name": "Beinhaus-Panzer" },
-    "barrowGolem": { "name": "Hügel-Golem" },
-    "dreadWail": { "name": "Schreckensklage" },
-    "paleLegion": { "name": "Bleiche Legion" }
+    "stormcall": { "name": "Gewitterknoten" },
+    "heavensBreak": { "name": "Himmelsriss" },
+    "boneShards": { "name": "Echosplitter" },
+    "bonewake": { "name": "Echoruf" },
+    "carrionBlast": { "name": "Signaturbruch" },
+    "marrowLance": { "name": "Echolanze" },
+    "wiltingCurse": { "name": "Geflechtstörung" },
+    "ossuaryShell": { "name": "Resonanzhülle" },
+    "barrowGolem": { "name": "Echo-Koloss" },
+    "dreadWail": { "name": "Störschrei" },
+    "paleLegion": { "name": "Legion der Echos" }
   },
   "stats": {
     "dmgPct": "Schaden",
@@ -965,8 +972,8 @@ export default {
     "worker_ready_for_promotion": "{name} an „{building}“ hat genug Erfahrung gesammelt und ist bereit für die Beförderung zum {rank}!",
     "worker_promoted": "{name} wurde an „{building}“ zum {rank} befördert! ({bonus})",
     "production_yield": "Siedlungs-Ertrag: {parts}",
-    "crown_only_town": "Siedlungsbau („The Crown“) ist nur in Emberwatch verfügbar!",
-    "grove_blessing": "Hain-Segen für Emberwatch: +55 Holz, +45 Stein, +25 Eisen, +30 Essenz!",
+    "crown_only_town": "Siedlungsbau („The Crown“) ist nur in Hallstein verfügbar!",
+    "grove_blessing": "Hain-Segen für Hallstein: +55 Holz, +45 Stein, +25 Eisen, +30 Essenz!",
     "wood": "Holz",
     "stone": "Stein",
     "iron": "Eisen",
@@ -978,7 +985,7 @@ export default {
   "settlement_crises": {
     "toast_defended": "{speaker}: {quote} (+{xp} XP für Handwerker an „{building}“)",
     "toast_failed": "Gefahr an „{building}“: {message}{loss}",
-    "default_defender": "Verteidiger von Emberwatch",
+    "default_defender": "Verteidiger von Hallstein",
     "dispatch_tag_defended": "Zunftbericht: Abgewehrt",
     "dispatch_tag_breached": "Sicherheits-Alarm: Durchbrochen",
     "dispatch_tag_council": "Rats-Dekret: Vollstreckt",
@@ -988,20 +995,20 @@ export default {
     "dispatch_loss_generic": "Materialverlust",
     "dispatch_threat_pos": "Gefahrenzone: {title}",
     "north_scouts": {
-      "name": "Aschespäher am Nordtor",
-      "desc": "Eine Gruppe finsterer Aschespäher schleicht um die Palisaden von Emberwatch.",
-      "resolve_quote": "„Unsere Schilde standen fest. Die Aschespäher wurden am Nordtor zurückgeschlagen!“",
-      "failure_message": "Die Nordtor-Bastion war unzureichend besetzt. Aschespäher haben Vorräte geplündert."
+      "name": "Glutspäher am Nordtor",
+      "desc": "Eine Gruppe finsterer Glutspäher schleicht um die Palisaden von Hallstein.",
+      "resolve_quote": "„Unsere Schilde standen fest. Die Glutspäher wurden am Nordtor zurückgeschlagen!“",
+      "failure_message": "Die Nordtor-Bastion war unzureichend besetzt. Glutspäher haben Vorräte geplündert."
     },
     "tunnel_saboteurs": {
       "name": "Tunnel-Saboteure im Wallgraben",
-      "desc": "Asche-Wühler graben nach Schwachstellen in den Wehrmauern von Emberwatch.",
+      "desc": "Glut-Wühler graben nach Schwachstellen in den Wehrmauern von Hallstein.",
       "resolve_quote": "„Die Tunnel wurden rechtzeitig eingestürzt und die Saboteure festgesetzt!“",
       "failure_message": "Saboteure beschädigten die Wallanlagen. Notfallreparaturen kosten Eisen und Gold."
     },
     "spark_fire": {
       "name": "Glutfunken am Sägewerk",
-      "desc": "Glühende Ascheflocken regnen auf die trockenen Holzstapel am Waldrand.",
+      "desc": "Glühende Glutflocken regnen auf die trockenen Holzstapel am Waldrand.",
       "resolve_quote": "„Wasserfässer herangeschafft und Glut erstickt! Unsere Holzstapel sind gerettet.“",
       "failure_message": "Niemand war am Sägewerk, um die Glut zu löschen. Ein Teil der Holzvorräte ist verbrannt."
     },
@@ -1013,7 +1020,7 @@ export default {
     },
     "ash_blight": {
       "name": "Wurzelfäule im Heilkräuterbeet",
-      "desc": "Schwarzer Aschepilz bedroht die seltenen Alchemiekräuter im Druiden-Hain.",
+      "desc": "Schwarzer Glutpilz bedroht die seltenen Alchemiekräuter im Druiden-Hain.",
       "resolve_quote": "„Mit reinem Quellwasser und Gegensporen haben wir die Fäule im Hain gebannt.“",
       "failure_message": "Im Druiden-Hain fehlten erfahrene Kräuterkundige. Kostbare Natur-Essenz ging verloren."
     },
@@ -1049,7 +1056,7 @@ export default {
     },
     "predator_prowl": {
       "name": "Raubtierfährte am Weidezaun",
-      "desc": "Hungrige Aschewölfe umkreisen das Viehgehege und die Koppeln von Emberwatch.",
+      "desc": "Hungrige Glutwölfe umkreisen das Viehgehege und die Koppeln von Hallstein.",
       "resolve_quote": "„Mit Fackeln und Hirtenhunden haben wir das Rudel vertrieben. Allen Tieren geht es gut!“",
       "failure_message": "Die Weiden waren unbewacht. Wölfe haben Vieh gerissen und Nahrungsvorräte dezimiert."
     },
@@ -1060,13 +1067,13 @@ export default {
       "failure_message": "Durchgebrochene Zäune und verletzte Tiere verursachen schmerzhafte Nahrungsausfälle."
     },
     "frost_bloom": {
-      "name": "Aschereif auf den Obsthainen",
+      "name": "Glutreif auf den Obsthainen",
       "desc": "Eisiger Wind aus den Bergen droht die empfindlichen Rebspaliere und Knospen zu erfrieren.",
       "resolve_quote": "„Rauchfeuer zwischen den Reben entzündet! Die Ernte ist vor dem Frost geschützt.“",
       "failure_message": "Die Plantage war ungeschützt. Frost hat viele Triebe und Früchte zerstört."
     },
     "locust_swarm": {
-      "name": "Schwarm Ascheheuschrecken",
+      "name": "Schwarm Glutheuschrecken",
       "desc": "Ein Heuschreckenschwarm steuert direkt auf die aromatischen Kräuterbeete zu.",
       "resolve_quote": "„Mit Rauchkräutern und Fächern den Schwarm ins Ödland abgedrängt!“",
       "failure_message": "Gefräßige Insekten fraßen ganze Beete kahl. Ernte und Natur-Essenz gingen verloren."
@@ -1085,7 +1092,7 @@ export default {
     },
     "cellar_infestation": {
       "name": "Schädlinge im Gewölbekeller",
-      "desc": "Gefräßige Ascheratten haben sich an die Vorratsfässer der Taverne herangewühlt.",
+      "desc": "Gefräßige Glutratten haben sich an die Vorratsfässer der Taverne herangewühlt.",
       "resolve_quote": "„Fallen scharfgestellt und Fässer hochgebockt! Der Keller bleibt sauber und trocken.“",
       "failure_message": "In der Taverne fehlte Aufsicht. Schädlinge haben Vorräte verdorben."
     },
@@ -1095,7 +1102,7 @@ export default {
       "resolve_quote": "„Ein Machtwort gesprochen und Freibier ausgeschenkt! Die Gemüter haben sich beruhigt.“",
       "failure_message": "Der Streit eskalierte, Tische gingen zu Bruch und Gold ging im Tumult verloren."
     },
-    "modal_title": "Rats-Depesche: Notlage über Emberwatch",
+    "modal_title": "Rats-Depesche: Notlage über Hallstein",
     "modal_subtitle": "Strategische Lagebesprechung im Ratssaal",
     "modal_speaker_label": "Berichterstatter:",
     "modal_threat_label": "Lagebericht:",
@@ -1111,24 +1118,24 @@ export default {
     "combat_spawns_toast": "Bedrohung gesichtet! Begib dich zum Tor und vernichte die Eindringlinge!",
     "opt_not_enough_res": "Ressourcen fehlen im Siedlungslager!",
     "major_maelstrom": {
-      "name": "Der Asche-Mahlstrom über dem Tal",
-      "desc": "Ein gewaltiger Wirbelsturm aus brennender Asche senkt sich über Emberwatch. Glühende Sturmböen drohen die Dächer des Sägewerks und die Plantagenhaine zu entzünden.",
+      "name": "Der Glut-Mahlstrom über dem Tal",
+      "desc": "Ein gewaltiger Wirbelsturm aus brennender Glut senkt sich über Hallstein. Glühende Sturmböen drohen die Dächer des Sägewerks und die Plantagenhaine zu entzünden.",
       "speaker": "Hauptmann Varek",
       "opt_res_label": "Schutzdächer & Notfall-Barrikaden montieren",
       "opt_res_desc": "Handwerker verwenden gelagertes Material, um sturmfeste Abdeckungen und Schilde zu errichten. Schützt die Stadt garantiert zu 100%.",
-      "opt_res_outcome": "Die Barrikaden hielten stand! Emberwatch übersteht den Mahlstrom ohne jeden Schaden.",
+      "opt_res_outcome": "Die Barrikaden hielten stand! Hallstein übersteht den Mahlstrom ohne jeden Schaden.",
       "opt_mas_label": "Meister Voran & Kael die Abwehr leiten lassen",
       "opt_mas_desc": "Voran und Kael koordinieren Löschtrupps und Stützbalken. Bei Erfolg winken hohe Erfahrungsgewinne für alle beteiligten Handwerker.",
       "opt_mas_success": "Meisterhafte Koordination! Der Mahlstrom wurde gebändigt und die Arbeiter erhalten +220 XP.",
       "opt_mas_failure": "Die Sturmböen waren zu heftig. Das Sägewerk erleidet einen temporären Produktionsausfall.",
       "opt_com_label": "Den Flammen-Kern am Nordtor im Zweikampf vernichten",
-      "opt_com_desc": "Ein Asche-Elementar treibt den Mahlstrom an. Tritt ihm am Nordtor entgegen, um den Sturm im Keim zu ersticken!",
+      "opt_com_desc": "Ein Glut-Elementar treibt den Mahlstrom an. Tritt ihm am Nordtor entgegen, um den Sturm im Keim zu ersticken!",
       "opt_com_outcome": "Der Flammen-Kern am Nordtor ist erschienen! Stelle dich dem Elementar im Kampf.",
       "combat_title": "Flammen-Kern des Mahlstroms"
     },
     "major_warband": {
-      "name": "Kriegsbande der Aschefürsten am Nordtor",
-      "desc": "Eine bewaffnete Streitmacht der Aschebrut hat sich im Wallgraben versammelt. Belagerungsleitern und Rammböcke werden gegen das Nordtor in Stellung gebracht.",
+      "name": "Kriegsbande der Glutfürsten am Nordtor",
+      "desc": "Eine bewaffnete Streitmacht der Glutbrut hat sich im Wallgraben versammelt. Belagerungsleitern und Rammböcke werden gegen das Nordtor in Stellung gebracht.",
       "speaker": "Schildwache Torin",
       "opt_res_label": "Pechkessel & schwere Torverstärkung",
       "opt_res_desc": "Schmiedestahl und kochendes Pech werden an den Zinnen montiert. Schlägt die Belagerer garantiert und verlustfrei zurück.",
@@ -1139,8 +1146,8 @@ export default {
       "opt_mas_failure": "Der Ausfall geriet ins Stocken. Die Bastion muss für einen Zyklus neu befestigt werden.",
       "opt_com_label": "Ich fordere den Kriegshäuptling zum Duell",
       "opt_com_desc": "Schreite selbst durch das Nordtor und strecke den gegnerischen Kriegsfürsten vor den Augen seiner Truppen nieder.",
-      "opt_com_outcome": "Der Asche-Kriegsfürst wartet am Nordtor! Besiege ihn, um die Belagerung zu brechen.",
-      "combat_title": "Asche-Kriegsfürst der Belagerer"
+      "opt_com_outcome": "Der Glut-Kriegsfürst wartet am Nordtor! Besiege ihn, um die Belagerung zu brechen.",
+      "combat_title": "Glut-Kriegsfürst der Belagerer"
     },
     "major_blight": {
       "name": "Der Schwarze Sporennebel",
@@ -1173,13 +1180,13 @@ export default {
     },
     "lumber_bow": {
       "name": "Weltenholz-Kompositbogen",
-      "desc": "Ein formvollendeter Langbogen aus gewässertem Eschen- und Kernholz von Emberwatch.",
+      "desc": "Ein formvollendeter Langbogen aus gewässertem Eschen- und Kernholz von Hallstein.",
       "lore": "„Geschmeidig wie der Waldwind, unzerbrechlich wie die uralte Eiche.“ — Meisterholzfäller",
       "perk": "+15% Holzertrag · +2 Abwehrwert"
     },
     "mason_obelisk": {
-      "name": "Runen-Obelisk von Emberwatch",
-      "desc": "Aus einem einzigen Granitblock geschlagener Pfeiler, verziert mit Schutzrunen gegen Aschestürme.",
+      "name": "Runen-Obelisk von Hallstein",
+      "desc": "Aus einem einzigen Granitblock geschlagener Pfeiler, verziert mit Schutzrunen gegen Glutstürme.",
       "lore": "„Stein vergisst nicht. Was wir heute behauen, trotzt den Jahrtausenden.“ — Steinmetzmeister",
       "perk": "+15% Steinertrag · +2 Abwehrwert"
     },
@@ -1198,13 +1205,13 @@ export default {
     "tavern_brew": {
       "name": "Sieben-Jahres-Glutgebräu",
       "desc": "Ein bernsteinfarbenes Meistergebräu, destilliert nach einem geheimen Familienrezept des Ordens.",
-      "lore": "„Ein Schluck vertreibt die Kälte der Asche und weckt den Mut der Helden.“ — Schankmeister",
+      "lore": "„Ein Schluck vertreibt die Kälte der Glut und weckt den Mut der Helden.“ — Schankmeister",
       "perk": "+15% Goldertrag · +2 Abwehrwert"
     },
     "bastion_shield": {
       "name": "Unbezwingbarer Bollwerksschild",
       "desc": "Ein gewaltiger Turmschild mit mehrfach gefaltetem Stahl und gehärtetem Eichenkern.",
-      "lore": "„Hinter diesem Schild steht nicht nur ein Krieger, sondern ganz Emberwatch.“ — Waffenmeister",
+      "lore": "„Hinter diesem Schild steht nicht nur ein Krieger, sondern ganz Hallstein.“ — Waffenmeister",
       "perk": "+4 Abwehrwert"
     },
     "farm_horn": {
@@ -1242,14 +1249,14 @@ export default {
     "pillar_hope_desc": "Tavernenkultur, gereinigte Haine und Eintracht am Ratsfeuer",
     "production_bonus": "Produktionseffekt: {val}%",
     "cycle_consumption": "Bedarf je Zyklus: {food} Nahrung · {wood} Brennholz",
-    "food_shortage_warning": "Nahrungsmangel in Emberwatch! Die Siedler hungern und die Moral sinkt rapide!",
+    "food_shortage_warning": "Nahrungsmangel in Hallstein! Die Siedler hungern und die Moral sinkt rapide!",
     "food_recovered": "Die Vorratskammern sind gefüllt — Sättigung und Zufriedenheit steigen wieder.",
     "golden_age_announced": "Ein Goldenes Zeitalter bricht an! Die Siedler sind hochmotiviert (+25% Ertrag)."
   },
   "settlement_hud": {
     "mount_tip": "Reittier & Satteltaschen öffnen [Taste H]",
     "breeding_tip": "Bestiarium & Zucht-Station öffnen [Taste U]",
-    "build_tip": "Architekten-Modus von Emberwatch [Taste V]",
+    "build_tip": "Architekten-Modus von Hallstein [Taste V]",
     "tier_tip": "Siedlungsstufe {tier}: {title} — {current} von {max} Ausbaustufen errichtet",
     "res_tip": "{name}: {val} im Lager"
   },
@@ -1292,12 +1299,12 @@ export default {
     "gate_forts": "Toranlagen",
     "safety": "Sicherheit",
     "provinces_title": "Gebiet & Provinzen",
-    "province_name": "Emberwatch",
+    "province_name": "Hallstein",
     "province_control": "Kontrolle",
     "resource_bonus": "Ressourcen-Bonus",
     "connected_areas": "Zugehörige Gebiete",
     "active_tasks": "Aktive Aufgaben",
-    "task_monument": "Monument des Glut-Ordens abschließen",
+    "task_monument": "Monument von Hallstein abschließen",
     "task_bastion": "Nordtor-Bastion verstärken",
     "task_province": "Neue Provinz sichern",
     "task_recruit": "Besonderen Meisterwerker rekrutieren",
@@ -1305,7 +1312,7 @@ export default {
     "status_ready": "Bereit zum Ausbau",
     "orchard_name": "Obsthain",
     "herb_garden_name": "Kräuterfelder",
-    "orchard_desc": "Sonnenverwöhnte Reben, süße Früchte und Beerenhaine zur optimalen Versorgung von Emberwatch.",
+    "orchard_desc": "Sonnenverwöhnte Reben, süße Früchte und Beerenhaine zur optimalen Versorgung von Hallstein.",
     "herb_garden_desc": "Wundwurzeln, Heilkräuter und aromatische Essenzen für Medizin und arkanes Handwerk.",
     "buildings_title": "Siedlungsgebäude & Werkstätten",
     "buildings_subtitle": "Übersicht, Ausbau, Spezialisierungen und Handwerker aller Betriebe",
@@ -1329,7 +1336,7 @@ export default {
     "sort_level": "Nach Stufe",
     "sort_name": "Nach Name",
     "sort_category": "Nach Kategorie",
-    "pop_title": "Bevölkerung & Bürger von Emberwatch",
+    "pop_title": "Bevölkerung & Bürger von Hallstein",
     "pop_subtitle": "Zuweisungen, Spezialisierungen, Ränge und Bedürfnisse der Einwohner",
     "pop_kpi_total": "Einwohner gesamt",
     "pop_kpi_growth": "+{val} / Woche",
@@ -1468,7 +1475,7 @@ export default {
     "title": "Tier-Begegnung",
     "subtitle": "Interaktion mit der Fauna von Emberwild",
     "status_wild": "Friedlich weidendes Wildtier",
-    "status_tamed": "Gezähmter Gefährte von Emberwatch",
+    "status_tamed": "Gezähmter Gefährte von Hallstein",
     "status_pet": "Aktiver Tierbegleiter",
     "status_mount": "Aktives Reittier",
     "tameness": "Zähmung",
@@ -1540,7 +1547,7 @@ export default {
       "kpi_total_wehr": "Gesamt-Wehrkraft",
       "kpi_total_wehr_tip": "Kombinierte Wehrkraft aller 12 Festungsanlagen, Mauern, Wachtürme und Sperrwerke.",
       "kpi_integrity": "Anlagen-Integrität",
-      "kpi_integrity_tip": "Durchschnittlicher baulicher Zustand aller Verteidigungsanlagen von Emberwatch.",
+      "kpi_integrity_tip": "Durchschnittlicher baulicher Zustand aller Verteidigungsanlagen von Hallstein.",
       "kpi_wall_hp": "Mauerstärke",
       "kpi_wall_hp_tip": "Aktuelle Trefferpunkte der äußeren Ringmauern und Palisaden im Verhältnis zum Maximalwert.",
       "kpi_repair": "Reparaturbedarf",
@@ -1556,7 +1563,7 @@ export default {
       "wall_north_name": "Nordtor-Palisaden",
       "wall_north_desc": "Verstärkte Holz- und Steinpalisade zum Schutz des nördlichen Hauptzugangs vor Belagerungswellen.",
       "wall_south_name": "Südtor-Barrikaden",
-      "wall_south_desc": "Schwere Eichenstamm-Barrikaden mit Eisenklammern gegen flankierende Ascheangriffe.",
+      "wall_south_desc": "Schwere Eichenstamm-Barrikaden mit Eisenklammern gegen flankierende Glutangriffe.",
       "wall_west_name": "Westwall",
       "wall_west_desc": "Massiver Festungswall aus behauenen Felsquadern entlang der westlichen Steilkante.",
       "wall_east_name": "Ostwall",
@@ -1568,7 +1575,7 @@ export default {
       "tower_sw_name": "Wachturm Südwest",
       "tower_sw_desc": "Grenz-Bastion zum Schutz der westlichen Weiden und Holzfällerrouten.",
       "tower_se_name": "Wachturm Südost",
-      "tower_se_desc": "Verteidigungsturm mit befestigtem Ballistenpodest gegen fliegende Aschekreaturen.",
+      "tower_se_desc": "Verteidigungsturm mit befestigtem Ballistenpodest gegen fliegende Glutkreaturen.",
       "gate_north_name": "Haupttor (Nord)",
       "gate_north_desc": "Zweilagiges Fallgatter aus Eisen und Eichenbohlen mit Pechschütten und Zugbrücke.",
       "gate_south_name": "Flankentor (Süd)",
@@ -1576,12 +1583,12 @@ export default {
       "traps_outer_name": "Umland-Pflockfallen & Pechkrüge",
       "traps_outer_desc": "Verdeckte Pfahlgruben, Stolperdrähte und explosive Pechkrüge im Vorfeld der Siedlung.",
       "lighting_ring_name": "Signalfeuer & Laternenring",
-      "lighting_ring_desc": "Verbundene Alarmfeuerkörbe und Ascheabwehr-Laternen entlang der Bastionskrone.",
+      "lighting_ring_desc": "Verbundene Alarmfeuerkörbe und Glutabwehr-Laternen entlang der Bastionskrone.",
       "status_stable": "Stabil",
       "status_repair_needed": "Reparaturbedarf",
       "status_critical": "Kritisch",
       "map_title": "Siedlungsplan: Der Festungsring",
-      "map_subtitle": "Verteidigungs-Perimeter & Wachsektoren von Emberwatch",
+      "map_subtitle": "Verteidigungs-Perimeter & Wachsektoren von Hallstein",
       "map_tip": "Interaktiver Siedlungsplan. Klicke auf eine Wehranlage im Ring, um Details anzuzeigen und Befehle zu erteilen.",
       "detail_title": "Anlagen-Detail",
       "detail_tip": "Detaillierte Spezifikationen, Besatzungsstärke und Ausbau-Aktionen der ausgewählten Wehranlage.",
@@ -1625,10 +1632,10 @@ export default {
       "vulnerable": "Gefährdet",
       "guarded": "Gesichert",
       "fortified": "Wehrhaftes Bollwerk",
-      "stronghold": "Bollwerk von Emberwatch"
+      "stronghold": "Bollwerk von Hallstein"
     },
     "log": {
-      "torin_scouts_repelled": "Torin wehrte Aschespäher am Nordtor ab. (+40 XP)",
+      "torin_scouts_repelled": "Torin wehrte Glutspäher am Nordtor ab. (+40 XP)",
       "dogs_repelled_wolves": "Wachhunde vertrieben hungriges Wolfsrudel. (+12 Wolfspelze)",
       "timber_stolen": "Holzdiebe entwendeten 20 Holz im Sägewerk. (Verlust)",
       "scouts_report_bandits": "Spähtrupp meldet Banditenlager im Westen. (Bedrohung +24 %)",
@@ -1656,7 +1663,7 @@ export default {
       "wehrkraft_boni": "+{pct} % (Boni)",
       "wehrkraft_tip": "Kumulierter Verteidigungswert inklusive aller Doktrin-, Kommandanten- und Rüstkammer-Boni.",
       "threat_env_title": "Gefahrenlage im Umland",
-      "gate_threat_name": "Tor-Bedrohung (Aschebrut)",
+      "gate_threat_name": "Tor-Bedrohung (Glutbrut)",
       "gate_threat_tip": "Akute Gefährdung der Tore durch Späher, Mutationen und Feindverbände.",
       "predator_hunger_name": "Raubtier-Hunger (Fauna)",
       "predator_hunger_tip": "Hungerindex der Carnivoren. Steigt bei sinkender Beutedichte und treibt Wölfe zu den Weiden.",
@@ -1666,7 +1673,7 @@ export default {
       "status_normal": "Normal",
       "commander_group": "Garnisons-Kommando",
       "commander_name": "Hauptmann Torin Ironmark",
-      "commander_quote": "„Wachsamkeit hält Emberwatch am Leben.“",
+      "commander_quote": "„Wachsamkeit hält Hallstein am Leben.“",
       "commander_role": "Kommandant der Stadtwache",
       "commander_tip": "Oberbefehlshaber der Stadtwache. Verleiht der gesamten Garnison einen passiven Führungsbonus.",
       "threat_tip": "Aktuelle Bedrohungslage an den Stadttoren und Hungerstatus wilder Raubtiere.",
@@ -1804,11 +1811,11 @@ export default {
       "kpi_eco": "Ökologische Gefahr",
       "kpi_eco_tip": "Aggressionspotenzial hungernder Raubtiere und vertriebener Bestien.",
       "kpi_hum": "Humanoide Gefahr",
-      "kpi_hum_tip": "Aktivität von Banditen, Aschespähern und Saboteuren im Umland.",
+      "kpi_hum_tip": "Aktivität von Banditen, Glutspähern und Saboteuren im Umland.",
       "kpi_stability": "Ökosystem-Stabilität",
       "kpi_stability_tip": "Gleichgewicht zwischen Beutetieren, Raubtierpopulation und Siedlungsexpansion.",
       "overhunting_banner_title": "Akute Überjagung im Finsterwald festgestellt!",
-      "overhunting_banner_desc": "Der anhaltende Beutemangel treibt hungrige Raubtiere und Bestien direkt auf die Weidezäune von Emberwatch zu.",
+      "overhunting_banner_desc": "Der anhaltende Beutemangel treibt hungrige Raubtiere und Bestien direkt auf die Weidezäune von Hallstein zu.",
       "filter_all": "Alle ({count})",
       "filter_eco": "Ökologisch ({count})",
       "filter_hum": "Humanoid ({count})",
@@ -1832,7 +1839,7 @@ export default {
       "sensor_prey_density": "Beutetier-Dichte",
       "sensor_predator_hunger": "Raubtier-Hunger",
       "sensor_overhunting": "Jagddruck / Überjagung",
-      "sensor_displacement": "Asche-Verdrängung",
+      "sensor_displacement": "Glut-Verdrängung",
       "timeline_title": "Gefahrenprognose & Angriffs-Timeline",
       "timeline_tip": "Echtzeit-Prognose der Entwicklung bei anhaltender Untätigkeit der Garnison.",
       "consequences_title": "Mögliche Folgen bei Durchbruch",
@@ -1851,7 +1858,7 @@ export default {
       "btn_traps": "Pflockfallen scharfstellen",
       "btn_traps_sub": "Schwächt anrückende Rudel",
       "btn_braziers": "Pechfeuer entzünden",
-      "btn_braziers_sub": "Schreckt Aschebestien ab",
+      "btn_braziers_sub": "Schreckt Glutbestien ab",
       "btn_repel": "Bedrohung abwehren (Sortie)",
       "btn_repel_sub": "Neutralisiert Gefahr · +XP für Garnison",
       "logbook_title": "Vorfalls- & Schlachtprotokoll",
@@ -1873,17 +1880,17 @@ export default {
       "wolves_t2": "+6 Std.: Annäherung an die äußeren Weidezäune.",
       "wolves_t3": "+12 Std.: Erster Durchbruchsversuch bei Einbruch der Nacht.",
       "wolves_t4": "+24 Std.: Offener Überfall auf die Herde bei Untätigkeit.",
-      "ash_scouts_name": "Aschebrut-Kundschafter",
-      "ash_scouts_desc": "Mutierte Kundschafter mit Aschebogen sondieren die Tore und Schwachstellen des Festungsrings.",
-      "ash_scouts_origin": "Aschekrater / Nordtal-Klamm",
+      "ash_scouts_name": "Glutbrut-Kundschafter",
+      "ash_scouts_desc": "Mutierte Kundschafter mit Glutbogen sondieren die Tore und Schwachstellen des Festungsrings.",
+      "ash_scouts_origin": "Glutkrater / Nordtal-Klamm",
       "ash_scouts_target": "Nordtor & Palisaden",
-      "ash_scouts_cause": "Die Aschebrut sucht gezielt nach beschädigten Palisadenabschnitten zur Vorbereitung eines Sturmangriffs.",
+      "ash_scouts_cause": "Die Glutbrut sucht gezielt nach beschädigten Palisadenabschnitten zur Vorbereitung eines Sturmangriffs.",
       "scouts_t1": "Aktuell: Späher beobachten Wachwechsel am Nordtor.",
       "scouts_t2": "+6 Std.: Markierung von toten Winkeln im Schussfeld.",
       "scouts_t3": "+12 Std.: Sabotageversuch an Scharnieren und Pfosten.",
       "scouts_t4": "+24 Std.: Signal für Sturmtrupp-Invasion.",
-      "starving_bear_name": "Reviersuchender Aschebär",
-      "starving_bear_desc": "Ein gewaltiger, durch Aschetoxine gereizter Bär wurde nahe den Holzfäller-Schneisen gesichtet.",
+      "starving_bear_name": "Reviersuchender Glutbär",
+      "starving_bear_desc": "Ein gewaltiger, durch Gluttoxine gereizter Bär wurde nahe den Holzfäller-Schneisen gesichtet.",
       "starving_bear_origin": "Südwald-Höhlen",
       "starving_bear_target": "Sägewerk & Holztransporte",
       "starving_bear_cause": "Waldrodungen und Jagd haben das Revier des Bären gestört. Er sucht Nahrung in den Vorratslagern.",
@@ -1901,7 +1908,7 @@ export default {
       "bandits_t3": "+12 Std.: Geplanter Hinterhalt auf die Nachmittags-Karawane.",
       "bandits_t4": "+24 Std.: Überfall und Plünderung wertvoller Rohstoffe.",
       "boar_pack_name": "Aufgeschreckte Wildschwein-Rotte",
-      "boar_pack_desc": "Aggressive Keiler wurden durch Aschestürme aus den Senken vertrieben und durchwühlen die Außenfelder.",
+      "boar_pack_desc": "Aggressive Keiler wurden durch Glutstürme aus den Senken vertrieben und durchwühlen die Außenfelder.",
       "boar_pack_origin": "Unterholz West",
       "boar_pack_target": "Ember-Farm & Kräutergarten",
       "boar_pack_cause": "Auf der Suche nach Wurzeln und Eicheln drängen die Keiler gegen die Ackerzäune der Ember-Farm.",
@@ -1930,28 +1937,28 @@ export default {
       "lore": "Lore-Relikte & Artefakte"
     },
     "items": {
-      "mat_timber_hardwood": { "name": "Oberwelt-Hartholz", "lore": "Festes Eschenholz aus den Hainen von Emberwatch." },
+      "mat_timber_hardwood": { "name": "Oberwelt-Hartholz", "lore": "Festes Eschenholz aus den Hainen von Hallstein." },
       "mat_granite_block": { "name": "Granit-Quader", "lore": "Schwerer Werkstein der Oberwelt für Burgen und feste Fundamente." },
-      "mat_copper_ore": { "name": "Kupfererz", "lore": "Leitfähiges Erz aus den oberen Schichten der Grauen Felder." },
-      "mat_herb_cinderblossom": { "name": "Glutblüte (Kraut)", "lore": "Widerstandsfähige Heilpflanze, die selbst auf Asche gedeiht." },
-      "mat_wheat_sheaf": { "name": "Goldweizen-Garbe", "lore": "Grundnahrungsmittel der Bürger von Emberwatch." },
-      "mat_ash_dust": { "name": "Aschenstaub", "lore": "Feiner, dunkler Aschestaub aus den Tiefen der Katakomben." },
+      "mat_copper_ore": { "name": "Kupfererz", "lore": "Leitfähiges Erz aus den oberen Schichten der Wendelauen." },
+      "mat_herb_cinderblossom": { "name": "Glutblüte (Kraut)", "lore": "Widerstandsfähige Heilpflanze, die selbst auf Glut gedeiht." },
+      "mat_wheat_sheaf": { "name": "Goldweizen-Garbe", "lore": "Grundnahrungsmittel der Bürger von Hallstein." },
+      "mat_ash_dust": { "name": "Glutstaub", "lore": "Feiner, dunkler Glutstaub aus den Tiefen des Archivs." },
       "mat_cinder_ember": { "name": "Tiefenglut-Partikel", "lore": "Nimmermüde Glutbrocken aus den Tieföfen der Unterwelt." },
       "mat_darkiron_ore": { "name": "Dunkel-Eisenerz", "lore": "Hochdichtes Erz der Unterwelt für Maschinen und schwere Schilde." },
       "mat_mithril_ingot": { "name": "Mithril-Barren", "lore": "Federleichtes, unzerstörbares Metall techno-magischer Schmiedekunst." },
       "mat_vaelith_crystal": { "name": "Vaelith-Resonanzkristall", "lore": "Kristallisierte Lebenskraft des antiken Geflechts. Pulsiert im Takt der Welten." },
       "mat_vaelith_resonator_core": { "name": "Resonator-Kern", "lore": "Präzisionsgefertigter Vaelith-Emitter zur Reaktivierung alter Leitungen." },
-      "potion_health_minor": { "name": "Kleiner Lebensbalsam", "lore": "Einfacher Sud aus Wiesenkräutern und Quellwasser aus Emberwatch." },
+      "potion_health_minor": { "name": "Kleiner Lebensbalsam", "lore": "Einfacher Sud aus Wiesenkräutern und Quellwasser aus Hallstein." },
       "potion_health_major": { "name": "Mächtiger Heiltrank", "lore": "Konzentrierte Lebensessenz, destilliert nach altem Wissen der Oberwelt." },
       "potion_rejuvenation": { "name": "Elixier der zwei Reiche", "lore": "Eine seltene Mixtur aus Oberweltkräutern und Unterwelt-Kristallessenzen. Stellt Leben und Zauberkraft vollkommen her." },
-      "scroll_town_portal": { "name": "Stadtportal-Schriftrolle", "lore": "Öffnet ein blau glimmendes Portal zurück in die sicheren Mauern von Emberwatch." },
+      "scroll_town_portal": { "name": "Stadtportal-Schriftrolle", "lore": "Öffnet ein blau glimmendes Portal zurück in die sicheren Mauern von Hallstein." },
       "scroll_respec_talents": { "name": "Schriftrolle der Läuterung", "lore": "Setzt alle Talentpunkte und Fähigkeiten des Helden zurück." },
-      "curr_gold": { "name": "Goldmünzen (Gold)", "lore": "Das gängige Zahlungsmittel der Händler von Emberwatch und der Oberwelt." },
+      "curr_gold": { "name": "Goldmünzen (Gold)", "lore": "Das gängige Zahlungsmittel der Händler von Hallstein und der Oberwelt." },
       "curr_cinder_shards": { "name": "Glutscherben", "lore": "Gehärtete Energiesplitter, geschätzt von Unterwelt-Ingenieuren und Alchemisten." },
       "curr_vaelith_energy": { "name": "Vaelith-Geflecht-Energie", "lore": "Reine Resonanzenergie, die beim Wiederherstellen alter Knoten freigesetzt wird." },
       "buff_vaelith_resonance": { "name": "Vaelith-Resonanz", "lore": "Das uralte Geflecht pulsiert harmonisch durch deinen Körper." },
       "buff_blood_both_worlds": { "name": "Blut beider Welten", "lore": "Die Vereinigung von Oberwelt und Unterwelt verleiht überragende Vitalität." },
-      "buff_ironclad_fortitude": { "name": "Festungswall der Oberwelt", "lore": "Unbeugsamer Schutzgeist der Garnison von Emberwatch." },
+      "buff_ironclad_fortitude": { "name": "Festungswall der Oberwelt", "lore": "Unbeugsamer Schutzgeist der Garnison von Hallstein." },
       "buff_underworld_machinery": { "name": "Techno-magische Präzision", "lore": "Mechanische Vorrichtungen führen deine Schläge mit unfehlbarer Genauigkeit." },
       "lore_mothers_amulet": { "name": "Amulett der Mutter", "lore": "Ein Amulett aus Basalt und Bernstein. Es öffnet alte Siegel beider Zivilisationen." },
       "lore_fathers_journal_1": { "name": "Tagebuch des Vaters – Fragment I", "lore": "Aufzeichnungen über den Bau des Vaelith-Aufzugs und die Gründe für die Verbindung mit der Oberwelt." },

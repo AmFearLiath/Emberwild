@@ -12,7 +12,7 @@ import { PlayerModel } from '../entities/playerModel.js';
 import { BotBrain } from './brain.js';
 
 const PAIR = { ironclad: 'hexweaver', hexweaver: 'ironclad', gravecaller: 'ironclad' };
-const NAMES = { ironclad: 'Brann the Ironclad', hexweaver: 'Isolde the Hexweaver', gravecaller: 'Morwen the Gravecaller' };
+const NAMES = { ironclad: 'Brann der Glutwächter', hexweaver: 'Isolde die Fadenweberin', gravecaller: 'Morwen die Echoruferin' };
 const SPEED = 6.0;
 const _slide = { x: 0, z: 0, blocked: false };
 

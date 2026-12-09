@@ -31,7 +31,7 @@ export class TamingModal {
     this.modalEl = el('div', { class: 'taming-modal' },
       el('div', { class: 'taming-header' },
         el('h2', {}, '🌿 Wildtier Gezähmt'),
-        el('span', {}, 'Emberwatch Zuweisung & Transfer')
+        el('span', {}, 'Hallstein Zuweisung & Transfer')
       ),
       el('div', { class: 'taming-body' },
         this.cardEl,
@@ -133,7 +133,7 @@ export class TamingModal {
       el('div', { class: 'taming-option-title' }, 'Als Reittier registrieren'),
       el('div', { class: 'taming-option-desc' },
         canRide
-          ? 'Zieht dauerhaft in die Ställe von Emberwatch ein. Kann gesattelt, ausgerüstet und jederzeit bestiegen werden.'
+          ? 'Zieht dauerhaft in die Ställe von Hallstein ein. Kann gesattelt, ausgerüstet und jederzeit bestiegen werden.'
           : 'Zieht als gezähmtes Tier in die Ställe ein und schützt das Gehege.'
       ),
       el('div', { class: 'taming-option-yield' }, `Platzhalter in Ställen frei · ${rDef.bagSlots} Satteltaschen-Slots`),

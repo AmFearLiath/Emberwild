@@ -91,7 +91,7 @@ export function installMonsterDebug(M) {
   G.dev.addButton(sec, 'Mixed pack 150', () => d.spawnPack('mixed', 150, { spacing: 1.1 }));
   G.dev.addButton(sec, 'Champion pack', () => d.spawnElite('champion'));
   G.dev.addButton(sec, 'Rare elite pack', () => d.spawnElite('rare'));
-  G.dev.addButton(sec, 'Harrowgast', () => d.spawn('harrowgast', 1, { dist: 10 }));
+  G.dev.addButton(sec, 'Dornmahd', () => d.spawn('harrowgast', 1, { dist: 10 }));
   G.dev.addButton(sec, '4 skeleton allies', () => d.spawn('skeleton', 4));
   G.dev.addButton(sec, 'Golem ally', () => d.spawn('golem', 1));
   G.dev.addButton(sec, 'Freeze all', () => d.freezeAll(3));

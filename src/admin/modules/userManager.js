@@ -701,9 +701,9 @@ export class AdminUserModule {
               <div class="form-field">
                 <label>Klasse</label>
                 <select class="ew-admin-select" id="char-cls">
-                  <option value="ironclad" ${c.cls === 'ironclad' ? 'selected' : ''}>Ironclad (Krieger)</option>
-                  <option value="hexweaver" ${c.cls === 'hexweaver' ? 'selected' : ''}>Hexweaver (Magier)</option>
-                  <option value="gravecaller" ${c.cls === 'gravecaller' ? 'selected' : ''}>Gravecaller (Nekromant)</option>
+                  <option value="ironclad" ${c.cls === 'ironclad' ? 'selected' : ''}>Glutwächter (Krieger)</option>
+                  <option value="hexweaver" ${c.cls === 'hexweaver' ? 'selected' : ''}>Fadenweber (Magier)</option>
+                  <option value="gravecaller" ${c.cls === 'gravecaller' ? 'selected' : ''}>Echorufer (Nekromant)</option>
                 </select>
               </div>
               <div class="form-field">
@@ -781,12 +781,12 @@ export class AdminUserModule {
               <div class="form-field">
                 <label>Aktuelle Zone / Gebiet</label>
                 <select class="ew-admin-select" id="char-area">
-                  <option value="greyfields" ${(c.location?.area || 'greyfields') === 'greyfields' ? 'selected' : ''}>Die Grauen Felder</option>
-                  <option value="town" ${(c.location?.area || '') === 'town' ? 'selected' : ''}>Emberwatch (Zitadelle)</option>
-                  <option value="belltower" ${(c.location?.area || '') === 'belltower' ? 'selected' : ''}>Glockenturm (Belltower)</option>
-                  <option value="catacombs" ${(c.location?.area || '') === 'catacombs' ? 'selected' : ''}>Katakomben (Catacombs)</option>
-                  <option value="hollow" ${(c.location?.area || '') === 'hollow' ? 'selected' : ''}>Ascheschlucht (Hollow)</option>
-                  <option value="ashthrone" ${(c.location?.area || '') === 'ashthrone' ? 'selected' : ''}>Der Aschethron</option>
+                  <option value="greyfields" ${(c.location?.area || 'greyfields') === 'greyfields' ? 'selected' : ''}>Die Wendelauen</option>
+                  <option value="town" ${(c.location?.area || '') === 'town' ? 'selected' : ''}>Hallstein (Zitadelle)</option>
+                  <option value="belltower" ${(c.location?.area || '') === 'belltower' ? 'selected' : ''}>Klangturm (Belltower)</option>
+                  <option value="catacombs" ${(c.location?.area || '') === 'catacombs' ? 'selected' : ''}>Archiv (Catacombs)</option>
+                  <option value="hollow" ${(c.location?.area || '') === 'hollow' ? 'selected' : ''}>Glutschlucht (Hollow)</option>
+                  <option value="ashthrone" ${(c.location?.area || '') === 'ashthrone' ? 'selected' : ''}>Der stille Station</option>
                 </select>
               </div>
               <div class="form-field">
@@ -807,7 +807,7 @@ export class AdminUserModule {
               </div>
             </div>
             <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-tp-town" style="margin-top: 12px; width: 100%;">
-              🏛️ Helden sofort sicher nach Emberwatch teleportieren
+              🏛️ Helden sofort sicher nach Hallstein teleportieren
             </button>
           </div>
         </div>
@@ -821,7 +821,7 @@ export class AdminUserModule {
       if (areaSel) areaSel.value = 'town';
       if (xInput) xInput.value = '0';
       if (zInput) zInput.value = '0';
-      G.ui?.toast?.('Aufenthaltsort auf Emberwatch (0, 0) gesetzt.', 2.5);
+      G.ui?.toast?.('Aufenthaltsort auf Hallstein (0, 0) gesetzt.', 2.5);
     });
 
     content.querySelector('.btn-delete-char')?.addEventListener('click', () => {
@@ -1921,7 +1921,7 @@ export class AdminUserModule {
           <input type="checkbox" id="perm-build" ${p.canBuild ? 'checked' : ''} />
           <div>
             <b>Builder-Modus freigeschaltet</b>
-            <div class="perm-desc">Erlaubt das Platzieren von fertigen Gebäuden, Deko und Zäunen in Emberwatch.</div>
+            <div class="perm-desc">Erlaubt das Platzieren von fertigen Gebäuden, Deko und Zäunen in Hallstein.</div>
           </div>
         </label>
         <label class="checkbox-row">

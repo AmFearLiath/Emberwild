@@ -934,7 +934,7 @@ function installDev() {
   G.events.on('game:ready', () => {
     const dev = G.dev;
     if (!dev || !dev.addSection) return;
-    const sec = dev.addSection('Hexweaver');
+    const sec = dev.addSection('Fadenweber');
     dev.addInfo(sec, () => {
       const p = G.player;
       if (!p || !G.character) return '—';
@@ -943,7 +943,7 @@ function installDev() {
         + `mods ${[...(p.mods || [])].filter((m) => HEXWEAVER_MODS.includes(m)).join(', ') || '—'}\n`
         + `bolts ${s.bolts} (split ${s.splits}, ricochet ${s.ricochets}) · arc ${s.arcHits}+${s.arcForks} · comets ${s.comets} · strikes ${s.strikes}`;
     });
-    dev.addButton(sec, 'New Hexweaver', () => G.debug.newCharacter?.('hexweaver'));
+    dev.addButton(sec, 'New Fadenweber', () => G.debug.newCharacter?.('hexweaver'));
     dev.addButton(sec, 'Unlock all (level 20)', () => G.debug.setLevel(Math.max(20, G.player.level)));
     dev.addButton(sec, 'Fill Mana', () => G.debug.fillResource(1));
     dev.addButton(sec, 'Reset cooldowns', () => G.debug.resetCooldowns());

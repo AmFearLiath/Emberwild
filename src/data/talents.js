@@ -46,7 +46,7 @@ const TREES = {
       N('ic_battleTrance', 'fury', 'Battle Trance', 'The fight slows down around you.', 3, 1, 1, { cdrPct: 3 }, { requires: ['ic_wrathful'] }),
       N('ic_whirlingGravity', 'fury', 'Whirling Gravity', 'Iron Cyclone pulls enemies into the storm of steel.', 1, 2, 0, {}, { mod: 'cyclonePull', requires: ['ic_battleTrance'] }),
       N('ic_bloodlust', 'fury', 'Bloodlust', 'You drink from every wound you open.', 3, 2, 2, { lifeSteal: 0.5 }, { requires: ['ic_relentless'] }),
-      N('ic_juggernaut', 'fury', 'Juggernaut', 'Nothing in Ashfall stands in your way for long.', 2, 3, 1, { moveSpeedPct: 5, resourceMax: 10 }),
+      N('ic_juggernaut', 'fury', 'Juggernaut', 'Nothing in Aethelgard stands in your way for long.', 2, 3, 1, { moveSpeedPct: 5, resourceMax: 10 }),
     ],
   },
 

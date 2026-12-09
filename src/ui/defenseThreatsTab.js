@@ -143,7 +143,7 @@ function renderThreatsKpis(metrics) {
   ));
 
   // 4. Humanoide Gefahr
-  const tipHum = t('defense.threats_tab.kpi_hum_tip') || 'Aktivität von Banditen, Aschespähern und Saboteuren im Umland.';
+  const tipHum = t('defense.threats_tab.kpi_hum_tip') || 'Aktivität von Banditen, Glutspähern und Saboteuren im Umland.';
   const humColor = metrics.humanoidThreatPct >= 70 ? '#e74c3c' : metrics.humanoidThreatPct >= 40 ? '#f39c12' : '#2ecc71';
   row.appendChild(el('div', { class: 'ca-def-kpi-card' },
     el('div', { class: 'ca-def-kpi-header' },
@@ -187,7 +187,7 @@ function renderOverhuntingBanner() {
     el('div', { class: 'ca-thr-alert-icon', html: DEFENSE_STATUS_ALERT_SVG }),
     el('div', { class: 'ca-thr-alert-content' },
       el('span', { class: 'ca-thr-alert-title', text: t('defense.threats_tab.overhunting_banner_title') || 'Akute Überjagung im Finsterwald festgestellt!' }),
-      el('span', { class: 'ca-thr-alert-desc', text: t('defense.threats_tab.overhunting_banner_desc') || 'Der anhaltende Beutemangel treibt hungrige Raubtiere und Bestien direkt auf die Weidezäune von Emberwatch zu.' })
+      el('span', { class: 'ca-thr-alert-desc', text: t('defense.threats_tab.overhunting_banner_desc') || 'Der anhaltende Beutemangel treibt hungrige Raubtiere und Bestien direkt auf die Weidezäune von Hallstein zu.' })
     )
   );
 }
@@ -372,7 +372,7 @@ function renderEcoRootCauseCard(threat) {
     { key: 'herbivoreDensity', label: t('defense.threats_tab.sensor_prey_density') || 'Beutetier-Dichte', val: causes.herbivoreDensity || 32, invert: true },
     { key: 'predatorHunger', label: t('defense.threats_tab.sensor_predator_hunger') || 'Raubtier-Hunger', val: causes.predatorHunger || 84, invert: false },
     { key: 'overhunting', label: t('defense.threats_tab.sensor_overhunting') || 'Jagddruck / Überjagung', val: causes.overhunting || 76, invert: false },
-    { key: 'displacement', label: t('defense.threats_tab.sensor_displacement') || 'Asche-Verdrängung', val: causes.displacement || 65, invert: false },
+    { key: 'displacement', label: t('defense.threats_tab.sensor_displacement') || 'Glut-Verdrängung', val: causes.displacement || 65, invert: false },
   ];
 
   for (const s of sensorDefs) {
@@ -553,7 +553,7 @@ function renderCountermeasuresCard(panel, sm, threat) {
     el('div', { class: 'ca-thr-counter-icon', html: DEFENSE_BRAZIER_SVG }),
     el('div', { class: 'ca-thr-counter-texts' },
       el('span', { class: 'ca-thr-counter-name', text: t('defense.threats_tab.btn_braziers') || 'Pechfeuer entzünden' }),
-      el('span', { class: 'ca-thr-counter-sub', text: t('defense.threats_tab.btn_braziers_sub') || 'Schreckt Aschebestien ab' })
+      el('span', { class: 'ca-thr-counter-sub', text: t('defense.threats_tab.btn_braziers_sub') || 'Schreckt Glutbestien ab' })
     )
   );
   actionsRow.appendChild(btnBraziers);
@@ -572,10 +572,10 @@ function renderCountermeasuresCard(panel, sm, threat) {
       btnSub = 'Beweis erbracht · Bastion ehrt den Sieg';
     } else if (qState === 'active') {
       btnLabel = 'Jagd aktiv: Alpha-Wolf stellen';
-      btnSub = 'Nordwesten der Grauen Felder · Wegpunkt aktiv';
+      btnSub = 'Nordwesten der Wendelauen · Wegpunkt aktiv';
     } else {
       btnLabel = 'Jagdauftrag: Alpha-Wolf stellen';
-      btnSub = 'Erlege den Rudelführer in den Grauen Feldern';
+      btnSub = 'Erlege den Rudelführer in den Wendelauen';
     }
   }
 
@@ -596,7 +596,7 @@ function renderCountermeasuresCard(panel, sm, threat) {
           return;
         }
         if (qState === 'active') {
-          G.ui?.toast?.('Jagd läuft! Spüre das Rudel im Nordwesten der Grauen Felder auf.', 4.5);
+          G.ui?.toast?.('Jagd läuft! Spüre das Rudel im Nordwesten der Wendelauen auf.', 4.5);
           G.quests?.track?.('bounty_wolves_hunger');
           return;
         }
@@ -604,7 +604,7 @@ function renderCountermeasuresCard(panel, sm, threat) {
         G.quests?.accept?.('bounty_wolves_hunger');
         G.quests?.track?.('bounty_wolves_hunger');
         G.ui?.banner?.('Kopfgeldjagd eröffnet', 'Die Jagd auf das Hunger-Rudel', 3.0);
-        G.ui?.toast?.('Jagdauftrag angenommen! Reite in die Grauen Felder oder sprich mit Hauptmann Torin.', 5.0);
+        G.ui?.toast?.('Jagdauftrag angenommen! Reite in die Wendelauen oder sprich mit Hauptmann Torin.', 5.0);
         renderDefenseTab(panel, sm);
         return;
       }

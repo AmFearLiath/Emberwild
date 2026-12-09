@@ -574,10 +574,10 @@ export class AdminServerConfigModule {
           <!-- Weather Dynamic -->
           <div class="config-field">
             <div class="config-field-label">
-              <span>Dynamisches Wetter & Aschestürme</span>
+              <span>Dynamisches Wetter & Glutstürme</span>
             </div>
             <select class="ew-admin-select" id="cfg-weather">
-              <option value="dynamic" ${w.weatherIntensity === 'dynamic' ? 'selected' : ''}>Voll dynamisch (Aschestürme, Nebel & Regen)</option>
+              <option value="dynamic" ${w.weatherIntensity === 'dynamic' ? 'selected' : ''}>Voll dynamisch (Glutstürme, Nebel & Regen)</option>
               <option value="moderate" ${w.weatherIntensity === 'moderate' ? 'selected' : ''}>Mäßig (Seltene Unwetter)</option>
               <option value="clear_only" ${w.weatherIntensity === 'clear_only' ? 'selected' : ''}>Immer klarer Himmel (Keine Stürme)</option>
             </select>

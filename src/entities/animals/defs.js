@@ -37,7 +37,7 @@ export const ANIMAL_SPECIES = {
     baseHp: 220,
     tameness: 100,
     diet: 'herbivore',
-    description: 'Kräftiges Reit- und Zugtier aus den Tälern von Emberwatch.',
+    description: 'Kräftiges Reit- und Zugtier aus den Tälern von Hallstein.',
   },
   stag: {
     id: 'stag',
@@ -74,7 +74,7 @@ export const ANIMAL_SPECIES = {
   },
   wolf: {
     id: 'wolf',
-    name: 'Asche-Wolf',
+    name: 'Glut-Wolf',
     model: 'assets/animals/Wolf.gltf',
     scale: 0.48,
     category: 'predator',
@@ -134,7 +134,7 @@ export const ANIMAL_SPECIES = {
     damage: 18,
     tameness: 95,
     diet: 'omnivore',
-    description: 'Lebhafter Haushund aus Emberwatch.',
+    description: 'Lebhafter Haushund aus Hallstein.',
   },
   bull: {
     id: 'bull',
@@ -168,7 +168,7 @@ export const ANIMAL_SPECIES = {
     baseHp: 200,
     tameness: 90,
     diet: 'herbivore',
-    description: 'Friedliches Nutztier für die Höfe von Emberwatch.',
+    description: 'Friedliches Nutztier für die Höfe von Hallstein.',
   },
   donkey: {
     id: 'donkey',
@@ -216,11 +216,11 @@ export const ANIMAL_SPECIES = {
     baseHp: 160,
     tameness: 95,
     diet: 'omnivore',
-    description: 'Gemütliches Nutztier der Emberwatch-Farm. Liefert reichlich Nahrung und Trüffel.',
+    description: 'Gemütliches Nutztier der Hallstein-Farm. Liefert reichlich Nahrung und Trüffel.',
   },
   sheep: {
     id: 'sheep',
-    name: 'Asche-Wollschaf',
+    name: 'Glut-Wollschaf',
     model: 'assets/animals/farm/Sheep.fbx',
     scale: 0.0028,
     category: 'herbivore',
@@ -231,7 +231,7 @@ export const ANIMAL_SPECIES = {
     baseHp: 130,
     tameness: 95,
     diet: 'herbivore',
-    description: 'Liefert feine Wolle und Milch für die Bürger von Emberwatch.',
+    description: 'Liefert feine Wolle und Milch für die Bürger von Hallstein.',
   },
   llama: {
     id: 'llama',
@@ -311,7 +311,7 @@ export const ANIMAL_RARITIES = {
     speedMul: 1.42,
     bagSlots: 24,
     icon: '🔥',
-    desc: 'Mythisches Kriegstier der Aschelande mit flammendem Hufschlag.',
+    desc: 'Mythisches Kriegstier der Welklande mit flammendem Hufschlag.',
   },
   unique: {
     id: 'unique',

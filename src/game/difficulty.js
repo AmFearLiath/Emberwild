@@ -103,7 +103,7 @@ export class DifficultySystem {
       c.unlockedDifficulty = t.id;
       G.events.emit('difficulty:unlocked', { id: t.id });
       if (!silent) {
-        G.ui?.toast?.(`New difficulty unlocked: ${t.name}. Choose it at the waypoint or in the quest log (J).`, 5);
+        G.ui?.toast?.(`New difficulty unlocked: ${t.name}. Choose it at the station or in the quest log (J).`, 5);
         G.audio?.music?.stinger?.('difficulty');
       }
       return t.id;

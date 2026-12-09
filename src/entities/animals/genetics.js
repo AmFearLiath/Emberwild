@@ -30,7 +30,7 @@ export const MUTATION_DEFS = {
     icon: '🔥',
     colorHex: 0xff6622,
     tintRgb: [1.0, 0.65, 0.4],
-    desc: 'Brennt vor Aschefeuer: Verbrennt Feinde bei Treffern kontinuierlich.',
+    desc: 'Brennt vor Glutfeuer: Verbrennt Feinde bei Treffern kontinuierlich.',
     statMods: { damageMul: 1.3, burnDps: 18 },
     particleColor: 0xff7722,
   },

@@ -116,7 +116,7 @@ export const BLUEPRINT_CATEGORIES = [
   {
     id: 'citadel',
     name: 'Zitadelle & Schloss',
-    subtitle: 'Herrschaftsflügel, Runenesse, Sanktuarium & Kaserne (Emberwatch)',
+    subtitle: 'Herrschaftsflügel, Runenesse, Sanktuarium & Kaserne (Hallstein)',
     svg: BLUEPRINT_SVGS.cat_citadel,
     allowedAreas: ['town', 'province'],
   },
@@ -178,20 +178,20 @@ export const MATERIAL_PALETTES = {
   // Holz & Beizen
   wood_natural: { id: 'wood_natural', name: 'Natur-Eiche', hex: '#8b6743', color: 0x8b6743, category: 'wood', desc: 'Helle, unbehandelte Eiche' },
   wood_walnut: { id: 'wood_walnut', name: 'Dunkel-Nussbaum', hex: '#442d1c', color: 0x442d1c, category: 'wood', desc: 'Tiefes, edles Walnussholz' },
-  wood_ebony: { id: 'wood_ebony', name: 'Ebenholz-Asche', hex: '#262423', color: 0x262423, category: 'wood', desc: 'Dunkel gebeiztes Kernholz' },
+  wood_ebony: { id: 'wood_ebony', name: 'Ebenholz-Ruß', hex: '#262423', color: 0x262423, category: 'wood', desc: 'Dunkel gebeiztes Kernholz' },
   wood_mahogany: { id: 'wood_mahogany', name: 'Blut-Mahagoni', hex: '#63251e', color: 0x63251e, category: 'wood', desc: 'Rötlich poliertes Edellaubholz' },
 
   // Stoffe, Baldachine & Banner
-  cloth_crimson: { id: 'cloth_crimson', name: 'Glut-Karmesin', hex: '#942224', color: 0x942224, category: 'cloth', desc: 'Wappenfarbe des Glut-Ordens' },
+  cloth_crimson: { id: 'cloth_crimson', name: 'Glut-Karmesin', hex: '#942224', color: 0x942224, category: 'cloth', desc: 'Wappenfarbe des Ordens der Stille' },
   cloth_azure: { id: 'cloth_azure', name: 'Ordens-Kobalt', hex: '#1e4878', color: 0x1e4878, category: 'cloth', desc: 'Tiefe Saphir-Tuchfärbung' },
   cloth_forest: { id: 'cloth_forest', name: 'Moos-Smaragd', hex: '#295228', color: 0x295228, category: 'cloth', desc: 'Pflanzlicher Waldläufer-Farbstoff' },
-  cloth_charcoal: { id: 'cloth_charcoal', name: 'Asche-Anthrazit', hex: '#3d3e42', color: 0x3d3e42, category: 'cloth', desc: 'Dunkel gewirkte Reisetücher' },
+  cloth_charcoal: { id: 'cloth_charcoal', name: 'Ruß-Anthrazit', hex: '#3d3e42', color: 0x3d3e42, category: 'cloth', desc: 'Dunkel gewirkte Reisetücher' },
   cloth_gold: { id: 'cloth_gold', name: 'Zitadellen-Gold', hex: '#c9932e', color: 0xc9932e, category: 'cloth', desc: 'Prunkvolles Sonnen-Ocker' },
 
   // Stein & Mauerwerk
   stone_granite: { id: 'stone_granite', name: 'Feld-Granit', hex: '#72777d', color: 0x72777d, category: 'stone', desc: 'Wettergegerbter Urstein' },
   stone_sandstone: { id: 'stone_sandstone', name: 'Kalk-Sandstein', hex: '#bfaa7e', color: 0xbfaa7e, category: 'stone', desc: 'Warmer Festungs-Quadersandstein' },
-  stone_slate: { id: 'stone_slate', name: 'Katakomben-Schiefer', hex: '#33373b', color: 0x33373b, category: 'stone', desc: 'Dunkler, feuerfester Basaltschiefer' },
+  stone_slate: { id: 'stone_slate', name: 'Archiv-Schiefer', hex: '#33373b', color: 0x33373b, category: 'stone', desc: 'Dunkler, feuerfester Basaltschiefer' },
 };
 
 /**
@@ -402,7 +402,7 @@ export const ARCHITECTURAL_STYLES = [
     id: 'voll_schiefer',
     group: 'Vollflächige Vorlagen',
     name: 'Vollflächig Dunkelschiefer',
-    desc: 'Dunkles Basalt- und Katakombenschiefer-Mauerwerk für Zitadellen & Wehrbauten',
+    desc: 'Dunkles Basalt- und Archivschiefer-Mauerwerk für Zitadellen & Wehrbauten',
     color: '#434850',
     accentColor: '#6d7075',
     upper: 'slatebrick',
@@ -534,7 +534,7 @@ export const ROOF_STYLES = [
   },
   {
     id: 'schiefer',
-    name: 'Schieferdach (Katakomben-Schiefer)',
+    name: 'Schieferdach (Archiv-Schiefer)',
     desc: 'Dunkelblauer, wetterfester Festungsschiefer',
     color: '#3b424c',
     meshVariant: 'ziegel',
@@ -570,7 +570,7 @@ export const ROOF_STYLES = [
   },
   {
     id: 'schwarz_holz',
-    name: 'Teer- & Ascheholz-Dach',
+    name: 'Teer- & Eschenholz-Dach',
     desc: 'Feuerfest geschwärzte Dachschindeln',
     color: '#2a2623',
     meshVariant: 'holz',
@@ -920,7 +920,7 @@ export const PART_REGISTRY = [
   { id: 'part_prop_anvil', name: 'Schmiedeamboss', category: 'production', source: 'props', path: 'assets/props/models/Anvil.gltf', tintable: false, unlock: { type: 'townTier', minTier: 2, label: 'Erfordert Siedlung Rang II (Weiler)' }, footprint: 0.9, cost: { iron: 20, stone: 15 } },
   { id: 'part_prop_workbench', name: 'Zimmermanns-Werkbank', category: 'production', source: 'props', path: 'assets/props/models/Workbench.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.4, cost: { wood: 30, iron: 10 } },
   { id: 'part_prop_whetstone', name: 'Drehbarer Schleifstein', category: 'production', source: 'props', path: 'assets/props/models/Whetstone.gltf', tintable: true, tints: ['wood', 'stone'], unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 10, stone: 15 } },
-  { id: 'part_prop_bookcase', name: 'Gelehrten-Buchwand', category: 'citadel', source: 'props', path: 'assets/props/models/Bookcase_2.gltf', tintable: true, tints: ['wood'], unlock: { type: 'quest', id: 'welcome_to_ashfall', label: 'Quest: Ein Funke im Aschenland' }, footprint: 1.3, cost: { wood: 35, gold: 30 } },
+  { id: 'part_prop_bookcase', name: 'Gelehrten-Buchwand', category: 'citadel', source: 'props', path: 'assets/props/models/Bookcase_2.gltf', tintable: true, tints: ['wood'], unlock: { type: 'quest', id: 'welcome_to_ashfall', label: 'Quest: Ein Funke im Welkland' }, footprint: 1.3, cost: { wood: 35, gold: 30 } },
   { id: 'part_prop_banner_1', name: 'Ritterliche Standarte', category: 'decor', source: 'props', path: 'assets/props/models/Banner_1.gltf', tintable: true, tints: ['cloth'], unlock: { type: 'free' }, footprint: 0.6, cost: { wood: 10, gold: 15 } },
   { id: 'part_prop_chest', name: 'Eichentruhe mit Eisenbeschlag', category: 'decor', source: 'props', path: 'assets/props/models/Chest_Wood.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 15, iron: 5 } },
   { id: 'part_prop_crate_apple', name: 'Gefüllte Apfel-Erntekiste', category: 'decor', source: 'props', path: 'assets/props/models/FarmCrate_Apple.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.7, cost: { wood: 8, food: 10 } },
@@ -929,7 +929,7 @@ export const PART_REGISTRY = [
   { id: 'part_prop_weapon_rack', name: 'Waffenständer & Rüstungsablage', category: 'production', source: 'props', path: 'assets/props/models/WeaponStand.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.0, cost: { wood: 15, iron: 8 } },
   { id: 'part_prop_campfire', name: 'Lagerfeuer-Glutstelle', category: 'citadel', source: 'town', node: 'campfire', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.5, cost: { wood: 12, stone: 8 } },
   { id: 'part_prop_woodpile', name: 'Kaminholz-Stapel', category: 'citadel', source: 'town', node: 'woodpile', glb: TOWN_GLB, tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.2, cost: { wood: 20 } },
-  { id: 'part_prop_waypoint', name: 'Runen-Wegstein & Teleport-Obelisk', category: 'sanctuary', source: 'town', node: 'waypoint_stone', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.6, cost: { stone: 40, gold: 25 } },
+  { id: 'part_prop_waypoint', name: 'Runen-Station & Teleport-Obelisk', category: 'sanctuary', source: 'town', node: 'waypoint_stone', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.6, cost: { stone: 40, gold: 25 } },
   { id: 'part_prop_portal', name: 'Glut-Portal', category: 'sanctuary', source: 'town', node: 'town_portal', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 50, gold: 40 } },
 
   // ===========================================================================
@@ -1093,7 +1093,7 @@ export const PART_REGISTRY = [
 export const DUNGEON_THEME_SETS = [
   {
     id: 'dungeon_modular_classic',
-    name: 'Klassisches Steinverlies & Katakomben',
+    name: 'Klassisches Steinverlies & Gewölbe',
     basePath: 'assets/dungeon/.Updated Modular Dungeon - May 2019/OBJ/',
     stoneType: 'granite',
     features: ['iron_grate', 'torch_sconce', 'mossy_arch', 'dungeon_cell'],
@@ -1101,11 +1101,11 @@ export const DUNGEON_THEME_SETS = [
   },
   {
     id: 'dungeon_modular_royal_crypt',
-    name: 'Königliche Aschegruft',
+    name: 'Königliche Glutgruft',
     basePath: 'assets/dungeon/.Updated Modular Dungeon - May 2019/OBJ/',
     stoneType: 'slate',
     features: ['gilded_pillar', 'tomb_altar', 'ember_brazier'],
-    loreDescription: 'Ruhestätte der alten Herrscher von Emberwatch mit feuerfesten Basaltarkaden.',
+    loreDescription: 'Ruhestätte der alten Herrscher von Hallstein mit feuerfesten Basaltarkaden.',
   },
 ];
 
@@ -1163,7 +1163,7 @@ export const BUILDING_BLUEPRINTS = [
   {
     id: 'citadel_arcane_spire',
     name: 'Arkanes Sanktuarium & Observatorium',
-    subtitle: 'Astralwarte des Glut-Ordens',
+    subtitle: 'Astralwarte des Ordens der Stille',
     category: 'citadel',
     svg: BLUEPRINT_SVGS.citadel_spire,
     allowedAreas: ['town', 'province'],
@@ -1207,7 +1207,7 @@ export const BUILDING_BLUEPRINTS = [
       heroBuff: { armorPct: 8, maxHp: 60 },
       bonusLabel: '+120 Wehrkraft · +8% Rüstung · +60 Max-LP',
     },
-    desc: 'Ein befestigtes Steinquartier mit schweren Eichentoren, Waffenständern und Wachbannern. Beherbergt die Eliteritter von Emberwatch.',
+    desc: 'Ein befestigtes Steinquartier mit schweren Eichentoren, Waffenständern und Wachbannern. Beherbergt die Eliteritter von Hallstein.',
     foundationScale: 1.35,
     light: { color: 0xffa445, intensity: 7.0, distance: 11.5, lx: 0, ly: 2.6, lz: 1.0 },
     pieces: [
@@ -1266,7 +1266,7 @@ export const BUILDING_BLUEPRINTS = [
       production: { gold: 8 },
       bonusLabel: '+2 Dorfbewohner · +8 Gold/Zyklus',
     },
-    desc: 'Ein wetterfestes Fachwerkhaus mit Kaminfeuer und Holzstapel. Bietet zwei Siedlern Schutz vor dem Ascheregen.',
+    desc: 'Ein wetterfestes Fachwerkhaus mit Kaminfeuer und Holzstapel. Bietet zwei Siedlern Schutz vor dem Glutregen.',
     foundationScale: 0.95,
     light: { color: 0xffa855, intensity: 4.5, distance: 8.5, lx: 0, ly: 2.2, lz: 1.1 },
     pieces: [
@@ -1513,7 +1513,7 @@ export const BUILDING_BLUEPRINTS = [
       bonusLabel: '+12 Nahrung · +20 Max-LP · Frisches Quellwasser',
     },
     interactAction: 'well_drink',
-    desc: 'Fördert klares Grundwasser aus tiefen Felsschichten unter der Asche. Schützt vor Bränden und erfrischt den Helden.',
+    desc: 'Fördert klares Grundwasser aus tiefen Felsschichten unter der Glut. Schützt vor Bränden und erfrischt den Helden.',
     foundationScale: 0.82,
     light: { color: 0x88ccff, intensity: 3.5, distance: 7.0, lx: 0, ly: 1.6, lz: 0 },
     pieces: [
@@ -1613,7 +1613,7 @@ export const BUILDING_BLUEPRINTS = [
       production: {},
       bonusLabel: '+60 Wehrkraft · Unüberwindbarer Steinwall',
     },
-    desc: 'Aus Granitquadern gefügte Festungsmauer nach dem Vorbild von Emberwatch.',
+    desc: 'Aus Granitquadern gefügte Festungsmauer nach dem Vorbild von Hallstein.',
     foundationScale: 0,
     pieces: [
       { glb: TOWN_GLB, node: 'town_wall_straight', lx: 0, lz: 0, rot: 0, scale: 0.92 },
@@ -1815,7 +1815,7 @@ export const BUILDING_BLUEPRINTS = [
       production: {},
       bonusLabel: '+3 Wehrkraft · Wind- und Sichtschutz',
     },
-    desc: 'Widerstandsfähige Kiefer mit dunkelgrünen Nadeln, die selbst eisigen Aschestürmen standhält.',
+    desc: 'Widerstandsfähige Kiefer mit dunkelgrünen Nadeln, die selbst eisigen Glutstürmen standhält.',
     foundationScale: 0.45,
     pieces: [
       { glb: 'assets/nature/Pine_1.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.92 },
@@ -1970,7 +1970,7 @@ export const BUILDING_BLUEPRINTS = [
       production: {},
       bonusLabel: '+2 Wehrkraft · Lebendige Natur',
     },
-    desc: 'Ein knorriger Baumriese, der dem Ascheregen trotzt und Höfen und Straßen Schatten spendet.',
+    desc: 'Ein knorriger Baumriese, der dem Glutregen trotzt und Höfen und Straßen Schatten spendet.',
     foundationScale: 0.5,
     pieces: [
       { glb: FIELDS_GLB, node: 'tree_dead_b', lx: 0, lz: 0, rot: 0, scale: 1.25 },
@@ -2175,7 +2175,7 @@ export const BUILDING_BLUEPRINTS = [
       population: 0,
       defense: 14,
       production: {},
-      bonusLabel: '+14 Wehrkraft · Erhellt die Aschenacht',
+      bonusLabel: '+14 Wehrkraft · Erhellt die Glutacht',
     },
     desc: 'Schmiedeeisernes Kohlenbecken auf Steinpflaster. Vertreibt den kalten Nebel und beleuchtet Straßen und Plätze.',
     foundationScale: 0.55,
@@ -2187,7 +2187,7 @@ export const BUILDING_BLUEPRINTS = [
   {
     id: 'decor_banner',
     name: 'Heraldisches Ordensbanner',
-    subtitle: 'Hoheitszeichen von Emberwatch',
+    subtitle: 'Hoheitszeichen von Hallstein',
     category: 'decor',
     svg: BLUEPRINT_SVGS.banner,
     allowedAreas: ['town', 'greyfields', 'province'],
@@ -2200,7 +2200,7 @@ export const BUILDING_BLUEPRINTS = [
       production: { gold: 4 },
       bonusLabel: '+10 Wehrkraft · +4 Gold · Stärkt die Moral',
     },
-    desc: 'Wehendes Banner des Glut-Ordens. Verkündet jedem Eindringling, wessen Gesetz in diesem Landstrich gilt.',
+    desc: 'Wehendes Banner des Ordens der Stille. Verkündet jedem Eindringling, wessen Gesetz in diesem Landstrich gilt.',
     foundationScale: 0.48,
     pieces: [
       { glb: TOWN_GLB, node: 'banner_pole', lx: 0, lz: 0, rot: 0, scale: 1.05 },
@@ -2222,7 +2222,7 @@ export const BUILDING_BLUEPRINTS = [
       production: {},
       bonusLabel: '+8 Wehrkraft · Warme Weglaterne',
     },
-    desc: 'Verzierte Laterne am Holzgalgen, die Reisende sicher durch Nacht und Aschefall leitet.',
+    desc: 'Verzierte Laterne am Holzgalgen, die Reisende sicher durch Nacht und Glutfall leitet.',
     foundationScale: 0.45,
     light: { color: 0xffb858, intensity: 4.5, distance: 8.5, lx: 0, ly: 2.3, lz: 0.3 },
     pieces: [
@@ -2366,7 +2366,7 @@ export const BUILDING_BLUEPRINTS = [
   {
     id: 'pasture_sheep_pen',
     name: 'Schafpferch & Wollweide',
-    subtitle: 'Weidezone mit 3 Asche-Wollschafe',
+    subtitle: 'Weidezone mit 3 Glut-Wollschafe',
     category: 'husbandry',
     svg: BLUEPRINT_SVGS.sheep_pen,
     allowedAreas: ['town', 'greyfields', 'province'],
@@ -2486,7 +2486,7 @@ export const BUILDING_BLUEPRINTS = [
       production: { essence: 8, food: 10 },
       bonusLabel: '2 Wald-Rehe (Radius 8.0m) · +8 Essenz · +10 Nahrung',
     },
-    desc: 'Ein naturbelassenes Wildgehege mit Aschebäumen und Grasinseln. 2 scheue Rehe grasen harmonisch in der 8m Schutzzone.',
+    desc: 'Ein naturbelassenes Wildgehege mit Welkbäumen und Grasinseln. 2 scheue Rehe grasen harmonisch in der 8m Schutzzone.',
     foundationScale: 1.1,
     pieces: [
       { glb: FIELDS_GLB, node: 'tree_dead_b', lx: 0, lz: -0.7, rot: 0.5, scale: 1.1 },
@@ -2588,7 +2588,7 @@ export const BUILDING_BLUEPRINTS = [
     unlock: {
       type: 'quest',
       id: 'welcome_to_ashfall',
-      label: 'Quest: Ein Funke im Aschenland',
+      label: 'Quest: Ein Funke im Welkland',
     },
     pieces: [
       { glb: 'assets/props/models/Bookcase_2.gltf', node: 'Bookcase_2', lx: 0, lz: -0.4, rot: 0, scale: 1.2 },
@@ -2599,7 +2599,7 @@ export const BUILDING_BLUEPRINTS = [
   {
     id: 'prop_order_banner',
     name: 'Ordens-Kriegsbanner',
-    subtitle: 'Standarte der Aschewacht',
+    subtitle: 'Standarte der Glutwacht',
     category: 'decor',
     svg: BLUEPRINT_SVGS.order_banner,
     allowedAreas: ['town', 'greyfields', 'province'],
@@ -2610,7 +2610,7 @@ export const BUILDING_BLUEPRINTS = [
       defense: 15,
       bonusLabel: '+15 Wehrkraft · Wehrhafter Ordensgeist',
     },
-    desc: 'Ein hoch aufragendes Banner des Glut-Ordens, das Mut spendet und das Territorium markiert.',
+    desc: 'Ein hoch aufragendes Banner des Ordens der Stille, das Mut spendet und das Territorium markiert.',
     foundationScale: 0.6,
     tintable: true,
     tints: ['cloth'],

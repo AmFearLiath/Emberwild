@@ -60,7 +60,7 @@ export class World {
       // same area/seed/level already built (e.g. the title backdrop): just (re)enter it
       def = cur.def; built = cur.built;
     } else {
-      if (showLoading) { G.ui.loading.show({ title: reg.name, id: areaId }); G.ui.loading.progress(0.02, G.t?.('loading.gathering_ash') || 'Sammle die Asche…'); }
+      if (showLoading) { G.ui.loading.show({ title: reg.name, id: areaId }); G.ui.loading.progress(0.02, G.t?.('loading.gathering_ash') || 'Sammle die Glut…'); }
       await nextFrame(); await nextFrame();
 
       const mod = await reg.loader();

@@ -33,13 +33,13 @@ const FALLBACK_TIPS = [
   'Torches and braziers push back the dark — and whatever waits in it.',
 ];
 const FALLBACK_LORE = [
-  'For three hundred years the Ash King slept in chains beneath the Hollow.',
-  'On a windless night, the last bell of the Ember Order cracked.',
-  'Since that night the ash has never stopped falling.',
-  'The bell tower tolls with a dead man\'s hand.',
-  'Emberwatch is the last lit village in a dying land.',
-  'Something vast now sleeps in the cistern beneath the chapel.',
-  'Where the stone runs molten, the Ash King gathers a court of cinders.',
+  'Four hundred years ago the Weave tore. They call it the Breaking.',
+  'Since the Breaking, the nodes have slept beneath their seals of stone and crystal.',
+  'The seals are crumbling. Where the ember leaks, the land withers.',
+  'The tower in the meadows chimes with no hand on the rope.',
+  'Hallstein Castle is the nearest light on the road through the Wendelauen.',
+  'Beneath the tower lies an archive that has stood under water since the Breaking.',
+  'Somewhere deep below, a silent station waits for a name it already knows.',
 ];
 
 export class LoadingScreen {

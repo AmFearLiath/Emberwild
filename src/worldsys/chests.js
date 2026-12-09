@@ -211,7 +211,7 @@ export class Chests {
     a.wave++;
     a.members = [];
     if (a.wave < a.waves) {
-      G.ui?.toast?.('More of them claw out of the ash!', 2.5);
+      G.ui?.toast?.('More of them claw out of the earth!', 2.5);
       a.spawnT = 1.4;
       this._telegraphWave(a);
       return;

@@ -177,7 +177,7 @@ export class PlayerState {
       this.deadT += realDt;
       if (this.deadT > 1.7 && !G.ui.isOpen('death') && !this._respawning) {
         const cp = this.checkpoint;
-        G.ui.open('death', { ...this.deathInfo, canTown: G.world.has('town'), checkpointName: cp ? (cp.kind === 'waypoint' ? `${cp.name} waypoint` : cp.name) : '' });
+        G.ui.open('death', { ...this.deathInfo, canTown: G.world.has('town'), checkpointName: cp ? (cp.kind === 'waypoint' ? `${cp.name} station` : cp.name) : '' });
       }
       return;
     }
@@ -198,7 +198,7 @@ export class PlayerState {
         const cp = this.checkpoint;
         if (cp && cp.kind === 'waypoint' && cp.id === w.id) break;
         const s = G.nav ? G.nav.nearestWalkable(w.x + 1.5, w.z + 1.5, p.radius, 4) || { x: p.pos.x, z: p.pos.z } : { x: p.pos.x, z: p.pos.z };
-        this.checkpoint = { area: G.world.id, level: G.world.current.level, x: s.x, z: s.z, kind: 'waypoint', id: w.id, name: w.name || 'Waypoint' };
+        this.checkpoint = { area: G.world.id, level: G.world.current.level, x: s.x, z: s.z, kind: 'waypoint', id: w.id, name: w.name || 'Station' };
         G.ui?.toast?.(`Checkpoint — ${this.checkpoint.name}`, 2.2);
         break;
       }
