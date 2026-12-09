@@ -770,6 +770,16 @@ export class AuthDialog {
   }
 
   async _handleDiscordAuth() {
+    // 1. Preferred: the Vaelith server (server/vaelith-server.mjs) runs the secure OAuth code flow and sends
+    //    the player straight back into the game (play.html), not to the portal.
+    if (await authManager.isServerDiscordLoginAvailable()) {
+      const here = window.location.pathname + window.location.search;
+      const mode = authManager.getCurrentUser() ? 'link' : 'login';
+      window.location.href = `/api/auth/discord/login?mode=${mode}&return=${encodeURIComponent(here)}`;
+      return;
+    }
+
+    // 2. Fallback without the server (plain static file server): Discord implicit grant.
     const config = G.config?.discord || {};
     const clientId = config.clientId;
 
@@ -785,6 +795,12 @@ export class AuthDialog {
     const authUrl = `https://discord.com/oauth2/authorize?client_id=${clientId.trim()}&redirect_uri=${redirectUri}&response_type=token&scope=${scope}`;
 
     if (typeof window !== 'undefined') {
+      // The registered redirect URI usually points at the portal (index.html). Remember where the game
+      // runs so the portal can hand the Discord token back to it (see vaelithPortal.js).
+      try {
+        sessionStorage.setItem('ew_discord_return', window.location.pathname + window.location.search);
+        localStorage.setItem('ew_discord_return', window.location.pathname + window.location.search);
+      } catch (e) { /* storage blocked */ }
       window.location.href = authUrl;
     }
   }

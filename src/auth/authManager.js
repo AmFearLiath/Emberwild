@@ -47,8 +47,84 @@ export class AuthManager {
     await this._ensureDefaultAdmin();
     this._restoreSession();
     await this.checkDiscordOAuthCallback();
+    await this.syncFromServerSession();
     this._installGlobalTelemetry();
     this.initialized = true;
+  }
+
+  /**
+   * True when the Vaelith server runs and has Discord OAuth configured (client id + secret).
+   * A plain static file server (python -m http.server) answers with the placeholder files in api/,
+   * which carry no `discord.loginAvailable` flag.
+   */
+  async isServerDiscordLoginAvailable() {
+    try {
+      const res = await fetch('/api/portal/config', { headers: { 'X-Vaelith-Request': '1' }, cache: 'no-store' });
+      if (!res.ok) return false;
+      const cfg = await res.json();
+      return !!cfg?.discord?.loginAvailable;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /** Shows why a server-side Discord login failed (…play.html?auth=<code>) and cleans the address bar. */
+  _reportServerAuthError() {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    const code = url.searchParams.get('auth');
+    if (!code || code === 'ok') return;
+    const reasons = {
+      cancelled: 'Anmeldung bei Discord abgebrochen.',
+      invalid_state: 'Die Anmeldung ist abgelaufen. Bitte noch einmal versuchen.',
+      guild_required: 'Für dieses Spiel ist eine Mitgliedschaft im Discord-Server nötig.',
+      banned: 'Dieses Konto ist gesperrt.',
+      discord_already_linked: 'Dieses Discord-Konto ist bereits mit einem anderen Konto verknüpft.',
+      discord_not_configured: 'Discord-Login ist auf dem Server nicht eingerichtet (DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET).',
+      discord_error: 'Discord hat die Anmeldung abgelehnt. Details stehen im Server-Log.',
+    };
+    url.searchParams.delete('auth');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    const msg = `Discord-Anmeldung fehlgeschlagen: ${reasons[code] || code}`;
+    console.warn('[AuthManager]', msg);
+    setTimeout(() => window.G?.ui?.toast?.(msg, 6.0), 1500);
+  }
+
+  /**
+   * After the server-side Discord login (cookie session), adopt that Discord identity in the game so the
+   * player's Discord-bound savegames become visible again.
+   */
+  async syncFromServerSession() {
+    if (typeof fetch === 'undefined') return;
+    this._reportServerAuthError();
+    if (this.currentUser?.discord?.connected) return;
+    try {
+      const res = await fetch('/api/session', { headers: { 'X-Vaelith-Request': '1' }, cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const dc = data?.authenticated ? data.user?.discord : null;
+      if (!dc?.id) return;
+      const payload = {
+        id: String(dc.id),
+        username: dc.username,
+        globalName: dc.globalName || dc.username,
+        avatar: dc.avatar || null,
+        email: '',
+      };
+      if (this.currentUser) {
+        this.linkDiscord(this.currentUser.id, payload);
+      } else {
+        await this.loginWithDiscord(payload);
+      }
+      if (typeof window !== 'undefined' && window.location.search.includes('auth=ok')) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('auth');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        window.G?.ui?.toast?.(`Willkommen zurück, ${payload.globalName}!`, 4.0);
+      }
+    } catch (e) {
+      console.warn('[AuthManager] Server session check skipped:', e);
+    }
   }
 
   _installGlobalTelemetry() {

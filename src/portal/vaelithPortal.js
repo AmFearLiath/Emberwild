@@ -87,6 +87,19 @@ class VaelithPortalApp {
   }
 
   async init() {
+    // The game's Discord login (implicit grant) returns here because the registered redirect URI is the
+    // portal root. Hand the token on to the game page that started the login instead of dropping it.
+    if (window.location.hash.includes('access_token')) {
+      let gamePath = null;
+      try {
+        gamePath = sessionStorage.getItem('ew_discord_return') || localStorage.getItem('ew_discord_return');
+        sessionStorage.removeItem('ew_discord_return');
+        localStorage.removeItem('ew_discord_return');
+      } catch (e) { /* storage blocked */ }
+      const safePath = gamePath && gamePath.startsWith('/') && !gamePath.startsWith('//') ? gamePath : '/play.html';
+      window.location.replace(safePath + window.location.hash);
+      return;
+    }
     this.architect.ensurePortalRuntimeEnvironment();
     vaelithTheme.init();
     await this.fetchSession();

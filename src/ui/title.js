@@ -170,6 +170,18 @@ export class TitleScreen {
     if (last) m.appendChild(item(G.t?.('menu.continue') || 'Continue', `${last.name} · ${cap(last.cls)} · ${G.t?.('common.level') || 'Level'} ${last.level}`, () => this.onContinue?.(last), 'title-continue'));
     const n = G.save.characters.length;
     if (n > 1) m.appendChild(item(G.t?.('menu.choose_hero') || 'Choose Hero', G.t?.('menu.saved_heroes', { n }) || `${n} saved heroes`, () => G.ui.open('heroes'), 'title-heroes'));
+    // Heroes bound to a Discord account stay hidden until that account signs in. Say so, instead of
+    // letting the save look lost.
+    const discordId = G.auth?.getCurrentUser?.()?.discord?.connected ? G.auth.getCurrentUser().discord.id : null;
+    const hidden = (G.save.allCharacters || []).filter((c) => c.discordId && c.discordId !== discordId).length;
+    if (hidden > 0) {
+      m.appendChild(item(
+        'Mit Discord anmelden',
+        `${hidden} gespeicherte${hidden === 1 ? 'r Held ist' : ' Helden sind'} an ein Discord-Konto gebunden`,
+        () => G.authDialog?._handleDiscordAuth?.(),
+        'title-discord-hidden',
+      ));
+    }
     m.appendChild(item(G.t?.('menu.new_game') || 'New Game', null, () => this.onNewGame?.(), 'title-new'));
     m.appendChild(item('Building Workshop', 'Architektur & Bauplan-Studio', () => this.onWorkshop?.(), 'title-workshop'));
     if (G.auth?.isAdmin?.() || G.auth?.hasPermission?.('canAccessAdmin')) {

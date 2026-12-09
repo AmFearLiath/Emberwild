@@ -467,7 +467,12 @@ async function handleDiscordCallback(req, res, url) {
   const cookieState = parseCookies(req).vaelith_oauth_state;
   const meta = state ? oauthStates.get(state) : null;
   const clearState = cookie('vaelith_oauth_state', '', { maxAge: 0 });
-  const back = (status) => redirect(res, `/#/sanctuary?auth=${encodeURIComponent(status)}`, { 'Set-Cookie': clearState });
+  // Errors go back to where the login started (the game or the portal), so the player sees why it failed.
+  const back = (status) => {
+    const target = meta?.returnTo || '/#/sanctuary';
+    const sep = target.includes('?') ? '&' : '?';
+    return redirect(res, `${target}${sep}auth=${encodeURIComponent(status)}`, { 'Set-Cookie': clearState });
+  };
 
   if (errParam) return back('cancelled');
   if (!code || !state || !meta || state !== cookieState || Date.now() - meta.createdAt > 10 * 60_000) return back('invalid_state');
