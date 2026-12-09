@@ -308,6 +308,8 @@ export const NPC_LOOKS = {
   wanderer: npc('male_ranger', 0x4e5868, 'fold', { height: 1.86, recolor: 0.85, eyeGlow: 0xd8f0ff, hair: hair('male', 0xd8dce2), clips: { Idle: 'Idle_FoldArms_Loop' } }),
   wandererStation: npc('male_ranger', 0x4e5868, 'fold', { height: 1.86, recolor: 0.85, eyeGlow: 0xd8f0ff, hair: hair('male', 0xd8dce2), clips: { Idle: 'Idle_FoldArms_Loop' } }),
   wandererCrossing: npc('male_ranger', 0x4e5868, 'fold', { height: 1.86, recolor: 0.85, eyeGlow: 0xd8f0ff, hair: hair('male', 0xd8dce2), clips: { Idle: 'Idle_FoldArms_Loop' } }),
+  // Vaelith nach der Befreiung (Ende Akt II): derselbe Fremde, die Augen heller, das Haar fast weiß
+  vaelith: npc('male_ranger', 0x4e5868, 'fold', { height: 1.86, recolor: 0.8, eyeGlow: 0xd8f0ff, hair: hair('male', 0xeef2f6), clips: { Idle: 'Idle_FoldArms_Loop' } }),
   aleit: npc('female_peasant', 0x7f8a6a, 'sit', { height: 1.66, hair: hair('braid', 0xa8a096),
     clips: { Idle: 'Sitting_Idle_Loop', Talk: 'Sitting_Idle_Loop', Wave: 'Sitting_Idle_Loop', Walk: 'Sitting_Idle_Loop', Run: 'Sitting_Idle_Loop', Death: 'Death01' } }),
 };

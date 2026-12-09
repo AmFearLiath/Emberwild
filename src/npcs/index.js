@@ -29,7 +29,7 @@ export const NPC_RIGS = {
   gerwin: 'npcVillagerMan', martha: 'npcHealer', veda: 'npcWren',
   varek: 'npcCaptain',
   aleit: 'npcHealer',
-  wanderer: 'npcElder', wandererStation: 'npcElder', wandererCrossing: 'npcElder',
+  wanderer: 'npcElder', wandererStation: 'npcElder', wandererCrossing: 'npcElder', vaelith: 'npcElder',
 };
 const EXTRA_NPCS = {
   varek: { name: 'Hauptmann Varek', title: 'Expeditionsleiter & Kommandant' },

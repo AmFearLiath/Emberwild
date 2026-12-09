@@ -12,7 +12,7 @@ import { loadNpcFigure } from '../npcs/index.js';
 import { spawnGateHorde } from '../world/spawns.js';
 import { Rng } from '../core/rng.js';
 import { QUEST_ITEMS } from '../data/text/quests.js';
-import { Act2 } from './act2.js?v=3';
+import { Act2 } from './act2.js?v=4';
 
 const SHRINE_POS = { x: -61, z: -60 };      // graveyard path crossing (greyfields zone 'graveyard')
 const GATE = { x: 27.5, z: 118.5 };          // Emberwatch gate (greyfields entrance 'town')
@@ -49,6 +49,7 @@ export class WorldQuests {
       const id = p?.id || p?.npcId;
       if (id === 'aleit') this._aleitFarewell();
       else if (id === 'wanderer' || id === 'wandererStation' || id === 'wandererCrossing') this._wandererLeave(id);
+      else if (id === 'vaelith') this.act2.unbound.spoken();
     });
     // Taktgeber besiegt: der Wanderer tritt kurz danach neben die verstummte Glocke
     G.events?.on?.('boss:defeated', (e) => {

@@ -663,6 +663,31 @@ export default {
         "report": "Bring your father's letter to Maren"
       }
     },
+    "threeNodes": {
+      "title": "Three Streams, One Tone",
+      "summary": "Attune the three nodes your father named with the shard: in the Chiming Tower, in the archive and deep in the shafts.",
+      "description": "Your father wrote that a key alone is not enough: the three streams must sound at once. Their nodes lie in the Chiming Tower, in the Sunken Archive and deep in the Ember Shafts. Gerlach warns that loose embers will break out when you touch them.",
+      "completeText": "My candle flames all lean the same way now. Towards the Ancestors' Grove.",
+      "objectives": {
+        "bell": "Attune the node beside the silent bell in the Chiming Tower",
+        "archive": "Attune the node at the old spring in the archive (level 1)",
+        "shaft": "Attune the node in Shaftbreaker's hall (Ember Shafts, level 2)",
+        "report": "Tell Gerlach that the streams are sounding"
+      }
+    },
+    "vaelithUnbound": {
+      "title": "The One Where the Streams Cross",
+      "summary": "Open the seal in the Ancestors' Grove with the shard and face whatever the first builders locked away.",
+      "description": "All three streams are sounding. The seal in the Ancestors' Grove answers now: stone and crystal, warmth and cold. Whoever touches it with a key from both worlds will wake its guardians, and then, perhaps, what lies beneath.",
+      "completeText": "Aleit saw him, the night you were born, standing in her garden. I did not believe her. Forgive me, Aleit.",
+      "objectives": {
+        "wake": "Touch the seal in the Ancestors' Grove with the shard",
+        "guardians": "Defeat the seal guardians of stone and crystal",
+        "release": "Release the seal",
+        "speak": "Speak with the one who was locked away",
+        "report": "Tell Maren what happened in the Ancestors' Grove"
+      }
+    },
     "lostInGrey": {
       "title": "Lost in the Meadows",
       "summary": "Find Jorin's daughter Ilka at the old Markhof farm.",
@@ -824,6 +849,12 @@ export default {
   "act2": {
     "read": "Read [F]",
     "touch": "Touch [F]",
+    "attune": "Attune shard [F]",
+    "surge": "The node answers, and loose embers break out of the ground!",
+    "surge_hold": "The node is trembling. The witherings must fall first.",
+    "nodes_left": "{n} nodes are still silent.",
+    "nodes_done": "All three nodes are sounding. You hear them wherever you go.",
+    "guardians_down": "The guardians crumble. The seal waits for your hand.",
     "streams_meet": "The three lines of light run together in the Ancestors' Grove."
   },
   "wanderer": {

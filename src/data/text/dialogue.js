@@ -20,6 +20,12 @@ export const NPCS = {
   peilStone3: { id: 'peilStone3', name: 'Peilstein der Erbauer', title: 'Am Glashaus, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   firstWaterSpring: { id: 'firstWaterSpring', name: 'Die alte Quellsenke', title: 'Versunkenes Archiv, verborgene Kammer', panel: null, idle: 'still', voice: 'none' },
   fatherDesk: { id: 'fatherDesk', name: 'Ein Brief an dich', title: 'Schreibpult deines Vaters', panel: null, idle: 'still', voice: 'none' },
+  nodeBell: { id: 'nodeBell', name: 'Knoten im Klangturm', title: 'Der erste Strom', panel: null, idle: 'still', voice: 'none' },
+  nodeArchive: { id: 'nodeArchive', name: 'Knoten an der alten Quelle', title: 'Der zweite Strom', panel: null, idle: 'still', voice: 'none' },
+  nodeShaft: { id: 'nodeShaft', name: 'Knoten in den Schächten', title: 'Der dritte Strom', panel: null, idle: 'still', voice: 'none' },
+  sealWake: { id: 'sealWake', name: 'Siegel im Ahnenhain', title: 'Die Wächter der Erbauer', panel: null, idle: 'still', voice: 'none' },
+  sealRelease: { id: 'sealRelease', name: 'Siegel im Ahnenhain', title: 'Wo die Ströme sich kreuzen', panel: null, idle: 'still', voice: 'none' },
+  vaelith: { id: 'vaelith', name: 'Vaelith', title: 'Der Wanderer, befreit', panel: null, idle: 'watching', voice: 'soft' },
   crossingSeal: { id: 'crossingSeal', name: 'Siegel aus Stein und Kristall', title: 'Ahnenhain, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   aleit: { id: 'aleit', name: 'Aleit', title: 'Kräuterkundige, deine Mutter', panel: null, idle: 'resting on the bench', voice: 'soft' },
   bram: { id: 'bram', name: 'Hauptmann Oswin Hagen', title: 'Torhauptmann von Hallstein', panel: null, idle: 'pacing the gate', voice: 'gruff' },
@@ -174,6 +180,54 @@ export const DIALOGUE = {
       '„Ich hätte gern dein Gesicht gesehen. – U.“',
     ] },
   ],
+  // Akt II, Kapitel 4 und 5: die drei Knoten, das Siegel, Vaelith (quests/act2.js, ThreeNodes / VaelithUnbound)
+  nodeBell: [
+    { when: 'default', lines: [
+      'Der Kristall summt, und die verstummte Glocke über dir antwortet mit einem Ton, so tief, dass du ihn mehr in den Knochen spürst als hörst.',
+      'Er bricht nicht ab. Der erste Strom klingt.',
+    ] },
+  ],
+  nodeArchive: [
+    { when: 'default', lines: [
+      'Der Splitter passt in die Fassung über der Quellsenke, als wäre er nie fort gewesen. Das Wasser in der Senke zittert, dann liegt es still, und das Licht darin beginnt zu klingen.',
+      'Als du den Splitter wieder herausnimmst, bleibt der Ton. Der zweite Strom klingt.',
+    ] },
+  ],
+  nodeShaft: [
+    { when: 'default', lines: [
+      'Die Halle des Schachtbrechers war voller Lärm, solange du sie kennst. Jetzt liegt unter dem Dröhnen der Glut ein klarer Ton, der nicht aufhört.',
+      'Der dritte Strom klingt. Weit über dir, im Ahnenhain, antwortet etwas.',
+    ] },
+  ],
+  sealWake: [
+    { when: 'default', lines: [
+      'Kaum berührt der Splitter den Kristall, wird das Gras um das Siegel grau. Hüllen schieben sich aus der Erde, und zu beiden Seiten richten sich zwei Gestalten auf: eine aus Stein, eine aus Kristall.',
+      'Die Wächter der Erbauer. Sie fragen nicht, wer du bist. Sie wurden gebaut, um niemanden durchzulassen.',
+    ] },
+  ],
+  sealRelease: [
+    { when: 'default', lines: [
+      'Du legst den Splitter auf den Kristall. Der Stein wird warm, der Kristall kalt, und die drei Ströme schlagen zugleich an: im Turm, im Archiv, in den Schächten. Du hörst alle drei.',
+      'Das Siegel öffnet sich nicht wie eine Tür. Es atmet aus. Licht steigt auf, kalt und hell, und mit ihm etwas, das sehr lange den Atem angehalten hat.',
+      'Eine Stimme, ganz nah, die du kennst: „Danke. Und verzeih, dass ich es dir nicht früher gesagt habe.“',
+      'Als das Licht sich legt, steht der Wanderer neben dem Siegel. Er sieht aus wie immer. Nur seine Augen wirken nicht mehr fremd, nur noch hell.',
+    ] },
+  ],
+  vaelith: [
+    { when: { vaelithUnbound: 'done' }, lines: [
+      'Hallstein. So nah war ich dem Ratsfeuer noch nie. Die Leute starren. Lass sie, sie haben ein Recht darauf.',
+      'Der größte Teil des Geflechts schweigt noch. Viele Knoten sind gebrochen, und hinter ihnen liegt Uldrun, das Land deines Vaters.',
+      'Du willst wissen, ob er noch lebt. Ich weiß es nicht. Ich spüre den Abdruck seiner Hand an jedem Knoten, den er berührt hat. Der letzte ist nicht alt.',
+      'Wenn du lernen willst, die Ströme zu lenken, statt ihnen nur zu folgen, komm zu mir. Langsam. Ich habe gesehen, was geschieht, wenn man es eilig hat.',
+    ] },
+    { when: 'default', lines: [
+      'Ja. Mich haben sie hier eingeschlossen. Der Wanderer war, was von mir durch die Ritzen der Siegel sickern konnte. Ein Schatten mit hellen Augen.',
+      'Mein Name ist Vaelith. Das Geflecht, das du gesehen hast, die Ströme, die Knoten: Das bin ich. Und das, was darin denkt.',
+      'Vor vierhundert Jahren wollte ich einen Krieg verhindern. Ich lenkte die Ströme um, und die Welt brach. Oben und unten haben mich danach versiegelt, und ich habe es geschehen lassen. Ich hatte es verdient.',
+      'Damals habe ich geschworen, nie wieder für jemanden zu entscheiden. Ich helfe dir, wenn du willst. Ich widerspreche dir, wenn ich muss. Die Wahl bleibt deine.',
+      'Dein Vater wusste das. Er hat mir nie ganz vertraut, und das war klug von ihm. Geh zu Maren. Sie hat lange genug auf die Wahrheit gewartet.',
+    ] },
+  ],
   wandererCrossing: [
     { when: 'default', lines: [
       'Du hast die Linien gelesen. Drei Steine, die jeder für Grenzsteine hielt. Grenzen waren es ja auch, nur nicht zwischen Feldern.',
@@ -201,6 +255,18 @@ export const DIALOGUE = {
     ] },
   ],
   oda: [
+    { when: { vaelithUnbound: 'done' }, lines: [
+      'Ein Wesen aus Licht und Strömen steht an unserem Rissobelisk und lässt sich von Pim Fragen stellen. Ich bin zu alt für so etwas, Kind. Und doch bin ich froh.',
+      'Aleit hätte gelacht. Sie hat immer gesagt, das Beste kommt spät, aber es kommt.',
+    ] },
+    { when: { vaelithUnbound: 'active' }, lines: [
+      'Die Kerzen flackern alle in dieselbe Richtung, seit du fort warst. Nach Norden, zum Ahnenhain.',
+      'Was immer dort unten wartet: Komm zurück und erzähl es mir. Ich will es von dir hören, nicht von Gerlach.',
+    ] },
+    { when: { threeNodes: 'active' }, lines: [
+      'Drei Knoten, drei Orte, an denen du schon einmal fast geblieben wärst. Nimm Tränke mit. Nimm mehr Tränke mit.',
+      'Gerlach sagt, die Knoten werden sich wehren. Ich sage: Du auch.',
+    ] },
     { when: { firstWater: 'done' }, lines: [
       'Ich habe den Brief dreimal gelesen. Er hat sie geliebt, Kind. Das steht nirgends darin, und doch steht es in jeder Zeile.',
       'Drei Knoten, sagt er. Den Klangturm kennst du, das Archiv auch, und die Schächte haben dich schon einmal fast behalten. Geh nicht ohne Vorräte.',
@@ -349,6 +415,19 @@ export const DIALOGUE = {
   ],
 
   hesk: [
+    { when: { vaelithUnbound: 'done' }, lines: [
+      'Vaelith. Ich habe den Namen in drei Büchern gefunden, jedes Mal durchgestrichen. Jetzt steht er an unserem Obelisk, und ich traue mich nicht, ihn anzusprechen.',
+      'Wenn du mit ihm redest, frag ihn nach der Schrift der Erbauer. Nein, frag lieber nicht. Doch. Frag ihn.',
+    ] },
+    { when: { vaelithUnbound: 'active' }, lines: [
+      'Drei Knoten klingen. Ich höre es nicht, aber meine Kerzenflammen stehen seit gestern schief, alle in Richtung Ahnenhain.',
+      'Geh zum Siegel. Und wer auch immer dort unten wartet: Sei höflich. Er ist älter als jede Schrift, die ich je gelesen habe.',
+    ] },
+    { when: { threeNodes: 'active' }, lines: [
+      'Eine Stimmgabel aus Stein und Kristall, sagte ich. Ich lag nicht weit daneben: Die Knoten müssen angeschlagen werden, einer nach dem anderen.',
+      'Leg den Splitter an, und lose Glut tritt aus. Verwerfungen formen sich daraus wie an den bröckelnden Siegeln. Halt stand, bis der Knoten ruhig klingt.',
+      'Im Klangturm neben der Glocke. Im Archiv an der alten Quelle. In den Schächten, in der Halle des Schachtbrechers.',
+    ] },
     { when: { firstWater: 'done' }, lines: [
       'Eine Kammer, in der die Erbauer die Ströme führten, und dein Vater saß mittendrin und schrieb Briefe. Ich beneide ihn. Und ich bin froh, dass ich nicht an seiner Stelle war.',
       'Drei Knoten, die gleichzeitig klingen müssen. Das klingt nach einer Stimmgabel aus Stein und Kristall. Lass mir die Abschrift des Briefes da, ich suche nach dem Wort für „klingen“ in der alten Schrift.',

@@ -469,7 +469,9 @@ export class FirstWater {
 
   enter(area, level) {
     this.exit();
-    if (area !== 'catacombs' || (level || G.world?.current?.level || 1) !== 1 || !this.active) return;
+    // nach Kapitel 3 bleiben Quellsenke und Pult als Einrichtung der Kammer stehen (ohne Interaktion)
+    const st = this.q.state(WATER_QUEST);
+    if (area !== 'catacombs' || (level || G.world?.current?.level || 1) !== 1 || (st !== 'active' && st !== 'done')) return;
     try { this._build(); } catch (e) { console.error('[act2] firstWater', e); }
   }
 
@@ -502,21 +504,7 @@ export class FirstWater {
   }
 
   /** Die erste verborgene Kammer der Ebene; ohne Kammer (Generator fand keinen Platz) der zweitfernste Raum. */
-  _place() {
-    const b = G.world?.current?.built || {};
-    const sec = b.dungeon?.secrets?.[0];
-    if (sec) {
-      let ix = sec.x - sec.wall.x, iz = sec.z - sec.wall.z;
-      const l = Math.hypot(ix, iz) || 1; ix /= l; iz /= l;
-      return { x: sec.x, z: sec.z, ix, iz, lx: -iz, lz: ix };
-    }
-    const up = (b.entrances || []).find((e) => e.id === 'up') || { x: 0, z: 0 };
-    const zs = (b.zones || []).filter((z) => z.tags && !z.tags.some((t) => ['secret', 'arena', 'stairs'].includes(t)))
-      .sort((a, c) => Math.hypot(c.x - up.x, c.z - up.z) - Math.hypot(a.x - up.x, a.z - up.z));
-    const z = zs[1] || zs[0] || { x: up.x + 6, z: up.z + 6 };
-    const p = G.nav?.nearestWalkable?.(z.x, z.z, 0.6, 8) || z;
-    return { x: p.x, z: p.z, ix: 0, iz: -1, lx: 1, lz: 0 };
-  }
+  _place() { return chamberSpot(); }
 
   _build() {
     const S = this.spot = this._place();
@@ -570,12 +558,14 @@ export class FirstWater {
   _item(id, group, p, label, sub, y, color = 0xbfe4ff) {
     const light = G.lights?.add?.({ x: p.x, y: 1.4, z: p.z, color, intensity: 6, distance: 6, flicker: 0.08, priority: 0.6 }) || null;
     const it = { id, group, light, x: p.x, z: p.z, handle: null };
+    this.items.push(it);
+    if (!this.active) return it;
     it.handle = this.w._interactable({
       id: `act2:${id}`, x: p.x, z: p.z, r: 2.0, y: y + 0.6,
       label, sub: G.t?.(sub) ?? 'Lesen [F]', color: '#bfe4ff', object: group, kind: 'use',
       onUse: () => this._use(it),
     });
-    this.items.push(it);
+    return it;
   }
 
   _use(it) {
@@ -592,13 +582,399 @@ export class FirstWater {
   }
 }
 
+// ================================================================================================================
+// Gemeinsame Bausteine für Kapitel 4 und 5: ein Kristallknoten mit Lichtring und ein Wellen-Kampf um ihn.
+// ================================================================================================================
+function heroLevel() { return Math.max(1, G.character?.level || G.player?.level || 1); }
+
+/** Kristallsäule mit Steinsockel und Lichtring (Knoten des Geflechts). */
+function buildNode(root, x, z, name) {
+  const group = new THREE.Group();
+  group.name = name;
+  group.position.set(x, 0, z);
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5e5d58, roughness: 0.95 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.9, 0.35, 8), stoneMat);
+  base.position.y = 0.17; base.castShadow = true; base.receiveShadow = true;
+  group.add(base);
+  const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), new THREE.MeshStandardMaterial({
+    color: 0x9fd4ff, emissive: 0x6ab8ff, emissiveIntensity: 0.45, roughness: 0.2, transparent: true, opacity: 0.92,
+  }));
+  crystal.scale.set(1, 2.1, 1);
+  crystal.position.y = 1.5;
+  group.add(crystal);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.35, 40), new THREE.MeshBasicMaterial({
+    color: 0xbfe4ff, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false,
+  }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04;
+  group.add(ring);
+  root.add(group);
+  return { group, crystal, ring };
+}
+
+/** Wellen von Verwerfungen um einen Punkt; onClear, wenn alle gefallen sind. Gibt eine Abbruch-Funktion zurück. */
+function startSurge(x, z, packId, mix, extras, onClear) {
+  const M = G.monsters;
+  if (!M) { onClear(); return () => {}; }
+  const lv = heroLevel();
+  let n = 0;
+  try {
+    const ms = M.spawnPack(null, x, z, 0, { mix, level: lv, packId, aggro: true, emerge: true, spacing: 1.1 }) || [];
+    n += ms.length;
+    for (const e of extras || []) {
+      const p = G.nav?.nearestWalkable?.(x + e.dx, z + e.dz, 0.8, 6) || { x: x + e.dx, z: z + e.dz };
+      const m = M.spawn(e.type, p.x, p.z, { level: lv + 1, rank: e.rank || 'rare', name: e.name, packId, aggro: true, emerge: true });
+      if (m) n++;
+    }
+  } catch (err) { console.error('[act2] surge', err); }
+  if (!n) { onClear(); return () => {}; }
+  const off = G.events.on('pack:cleared', (ev) => { if (ev.packId === packId) { off(); onClear(); } });
+  return off;
+}
+
+// ================================================================================================================
+// Akt II, Kapitel 4 – „Drei Ströme, ein Klang“ (Quest threeNodes)
+// Der Brief des Vaters: Die drei Ströme müssen gleichzeitig klingen, ihre Knoten liegen im Klangturm, im Archiv und
+// tief in den Schächten. An jedem Knoten legt der Held den Splitter an (F). Der Knoten antwortet, lose Glut bricht
+// aus, Verwerfungen formen sich. Sind sie gefallen, klingt der Knoten ruhig weiter (Flag nodeXTuned, Dialog nodeX).
+//  * Klangturm: neben der verstummten Glocke. * Archiv: in der Fassung über der alten Quellsenke (Ebene 1, Kammer
+//    des Vaters). * Schächte: Ebene 2, in der Halle des Schachtbrechers vor dem Tor zur stillen Station.
+// ================================================================================================================
+const NODES_QUEST = 'threeNodes';
+const NODES = {
+  nodeBell: { area: 'belltower', label: 'Knoten im Klangturm',
+    mix: [{ type: 'skeleton', n: 6 }, { type: 'archer', n: 3 }, { type: 'shieldbearer', n: 1 }] },
+  nodeArchive: { area: 'catacombs', level: 1, label: 'Knoten an der alten Quelle',
+    mix: [{ type: 'ghoulDrowned', n: 8 }, { type: 'archer', n: 2 }, { type: 'shieldbearer', n: 1 }] },
+  nodeShaft: { area: 'hollow', level: 2, label: 'Knoten in den Schächten',
+    mix: [{ type: 'ghoulCharred', n: 7 }, { type: 'imp', n: 4 }, { type: 'knightMolten', n: 1 }] },
+};
+
+export class ThreeNodes {
+  constructor(world) {
+    this.w = world;
+    this.q = world.q;
+    this.node = null;   // { id, group, crystal, ring, light, handle, x, z, tuned, surging }
+    this._off = null;
+    this._t = 0;
+  }
+
+  get active() { return this.q.state(NODES_QUEST) === 'active'; }
+  tuned(id) { return !!this.q.flag(`${id}Tuned`); }
+
+  enter(area, level) {
+    this.exit();
+    if (!this.active) return;
+    const lv = level || G.world?.current?.level || 1;
+    const id = Object.keys(NODES).find((k) => NODES[k].area === area && (!NODES[k].level || NODES[k].level === lv));
+    if (!id) return;
+    try { this._build(id); } catch (e) { console.error('[act2] node', e); }
+  }
+
+  exit() {
+    if (this._off) { this._off(); this._off = null; }
+    const n = this.node;
+    if (!n) return;
+    try { n.handle?.remove?.(); } catch (e) { /* */ }
+    try { n.light?.remove?.(); } catch (e) { /* */ }
+    n.group.parent?.remove(n.group);
+    G.assets?.disposeObject?.(n.group);
+    this.node = null;
+  }
+
+  handles(target) { return target in NODES; }
+
+  locate(target) {
+    if (!this.active || !(target in NODES) || this.tuned(target)) return null;
+    const n = this.node;
+    if (n && n.id === target) return { x: n.x, z: n.z, r: 3, label: NODES[target].label };
+    return null;
+  }
+
+  update(dt) {
+    const n = this.node;
+    if (!n) return;
+    this._t += dt;
+    n.crystal.rotation.y += dt * (n.tuned ? 1.1 : n.surging ? 2.6 : 0.3);
+    n.crystal.position.y = 1.5 + Math.sin(this._t * (n.surging ? 5 : 1.4)) * (n.surging ? 0.12 : 0.05);
+    n.ring.material.opacity = n.tuned ? 0.45 + 0.15 * Math.sin(this._t * 2) : n.surging ? 0.3 + 0.3 * Math.abs(Math.sin(this._t * 6)) : 0.22;
+    n.ring.rotation.z += dt * (n.tuned ? 0.6 : 0.15);
+  }
+
+  _spot(id) {
+    const b = G.world?.current?.built || {};
+    const zones = b.zones || [];
+    const snap = (x, z) => G.nav?.nearestWalkable?.(x, z, 0.9, 8) || { x, z };
+    if (id === 'nodeBell') return snap(3.6, -5.4);
+    if (id === 'nodeArchive') {
+      const S = chamberSpot();
+      return { x: S.x - S.lx * 1.5 + S.ix * 0.3, z: S.z - S.lz * 1.5 + S.iz * 0.3 };   // neben der Quellsenke, dem Pult gegenüber
+    }
+    const sj = zones.find((z) => z.id === 'slagjaw');
+    if (sj) return snap(sj.x, sj.z);
+    const up = (b.entrances || []).find((e) => e.id === 'up') || { x: 0, z: 0 };
+    let best = null, bd = -1;
+    for (const z of zones) { const d = Math.hypot(z.x - up.x, z.z - up.z); if (d > bd) { bd = d; best = z; } }
+    return snap(best ? best.x : up.x + 6, best ? best.z : up.z + 6);
+  }
+
+  _build(id) {
+    const p = this._spot(id);
+    const v = buildNode(G.world.current.group, p.x, p.z, `act2_${id}`);
+    const tuned = this.tuned(id);
+    const n = this.node = { id, ...v, light: null, handle: null, x: p.x, z: p.z, tuned, surging: false };
+    if (tuned) n.crystal.material.emissiveIntensity = 1.8;
+    n.light = G.lights?.add?.({ x: p.x, y: 1.9, z: p.z, color: 0xbfe4ff, intensity: tuned ? 9 : 4, distance: 8, flicker: 0.06, priority: 0.7 }) || null;
+    n.handle = this.w._interactable({
+      id: `act2:${id}`, x: p.x, z: p.z, r: 2.4, y: 2.2,
+      label: NODES[id].label, sub: G.t?.('act2.attune') ?? 'Splitter anlegen [F]', color: '#bfe4ff', object: n.group, kind: 'use',
+      onUse: () => this._use(n),
+    });
+  }
+
+  _use(n) {
+    if (n.tuned) { G.dialogue?.open?.(n.id); return; }
+    if (n.surging) { G.ui?.toast?.(G.t?.('act2.surge_hold') ?? 'Der Knoten bebt. Erst müssen die Verwerfungen fallen.', 2.5); return; }
+    n.surging = true;
+    n.crystal.material.emissiveIntensity = 1.2;
+    G.audio?.play?.('world_shrine_cleansed', { x: n.x, z: n.z });
+    G.fx?.column?.(n.x, n.z, { color: 0xbfe4ff, height: 7, dur: 1.1, radius: 0.7 });
+    G.fx?.burst?.('ember', n.x, 1.2, n.z, { count: 30, scale: 0.8 });
+    G.cam?.shake?.(0.3, 0.6);
+    G.ui?.toast?.(G.t?.('act2.surge') ?? 'Der Knoten antwortet, und lose Glut bricht aus dem Boden!', 3.5);
+    const cx = n.x, cz = n.z;
+    this._off = startSurge(cx, cz + 0.01, `act2_${n.id}`, NODES[n.id].mix, [], () => {
+      this._off = null;
+      if (this.node !== n) return;
+      this._tune(n);
+    });
+  }
+
+  _tune(n) {
+    n.surging = false; n.tuned = true;
+    n.crystal.material.emissiveIntensity = 1.8;
+    if (n.light) try { n.light.intensity = 9; } catch (e) { /* */ }
+    G.fx?.burst?.('beam_sparkle', n.x, 1.6, n.z, { count: 30, color: '#d8f0ff', light: false, scale: 1.1 });
+    G.audio?.play?.('world_shrine_cleansed', { x: n.x, z: n.z });
+    this.q.setFlag(`${n.id}Tuned`, true);
+    G.dialogue?.open?.(n.id);
+    // Ziele in Reihenfolge melden (Turm, Archiv, Schächte), bis zum ersten ungestimmten Knoten
+    for (const id of Object.keys(NODES)) {
+      if (!this.tuned(id)) break;
+      this.q.notify({ type: 'interact', target: id, area: NODES[id].area, level: NODES[id].level || 1 });
+    }
+    const left = Object.keys(NODES).filter((id) => !this.tuned(id)).length;
+    G.ui?.toast?.(left ? (G.t?.('act2.nodes_left', { n: left }) ?? `Noch ${left} Knoten schweigen.`) : (G.t?.('act2.nodes_done') ?? 'Alle drei Knoten klingen. Du hörst sie, wohin du auch gehst.'), 4);
+    G.save?.write?.('act2_node');
+  }
+}
+
+/** Mitte der Vaterkammer (erste verborgene Kammer auf Archiv-Ebene 1) mit Blickrichtung hinein. */
+function chamberSpot() {
+  const b = G.world?.current?.built || {};
+  const sec = b.dungeon?.secrets?.[0];
+  if (sec) {
+    let ix = sec.x - sec.wall.x, iz = sec.z - sec.wall.z;
+    const l = Math.hypot(ix, iz) || 1; ix /= l; iz /= l;
+    return { x: sec.x, z: sec.z, ix, iz, lx: -iz, lz: ix };
+  }
+  const up = (b.entrances || []).find((e) => e.id === 'up') || { x: 0, z: 0 };
+  const zs = (b.zones || []).filter((z) => z.tags && !z.tags.some((t) => ['secret', 'arena', 'stairs'].includes(t)))
+    .sort((a, c) => Math.hypot(c.x - up.x, c.z - up.z) - Math.hypot(a.x - up.x, a.z - up.z));
+  const z = zs[1] || zs[0] || { x: up.x + 6, z: up.z + 6 };
+  const p = G.nav?.nearestWalkable?.(z.x, z.z, 0.6, 8) || z;
+  return { x: p.x, z: p.z, ix: 0, iz: -1, lx: 1, lz: 0 };
+}
+
+// ================================================================================================================
+// Akt II, Kapitel 5 – „Der im Kreuz der Ströme“ (Quest vaelithUnbound, Finale von Akt II)
+// Mit drei klingenden Knoten antwortet das Siegel im Ahnenhain. Berührt der Held es mit dem Splitter, erheben sich
+// die Siegelwächter (Stein und Kristall) mit ihren Hüllen. Fallen sie, löst er das Siegel (Dialog sealRelease):
+// Der Gefangene ist der Wanderer, Vaelith. Er steht danach am Siegel (Gespräch vaelith), dann zu Maren.
+// Nach der Befreiung wartet Vaelith in Hallstein am Rissobelisk (Mentor, Story-Bibel §3.2).
+// ================================================================================================================
+const UNBOUND_QUEST = 'vaelithUnbound';
+
+export class VaelithUnbound {
+  constructor(world, crossing) {
+    this.w = world;
+    this.q = world.q;
+    this.cross = crossing;   // CrossingStreams (Kreuzungspunkt)
+    this.seal = null;
+    this.vaelith = null;     // NPC in den Wendelauen oder in Hallstein
+    this._off = null;
+    this._t = 0;
+  }
+
+  get state() { return this.q.state(UNBOUND_QUEST); }
+  get freed() { return !!this.q.flag('vaelithFreed'); }
+
+  enter(area) {
+    this.exit();
+    try {
+      if (area === 'greyfields' && this.state === 'active') this._buildSeal();
+      if (area === 'greyfields' && this.state === 'active' && this.freed && !this.q.flag('vaelithSpoken')) this._spawnVaelith('greyfields');
+      if (area === 'town' && this.freed) this._spawnVaelith('town');
+    } catch (e) { console.error('[act2] unbound', e); }
+  }
+
+  exit() {
+    if (this._off) { this._off(); this._off = null; }
+    if (this.seal) {
+      const s = this.seal;
+      try { s.handle?.remove?.(); } catch (e) { /* */ }
+      try { s.light?.remove?.(); } catch (e) { /* */ }
+      s.group.parent?.remove(s.group);
+      G.assets?.disposeObject?.(s.group);
+      this.seal = null;
+    }
+    if (this.vaelith) { try { G.npcs?.remove?.('vaelith'); } catch (e) { /* */ } this.vaelith = null; }
+  }
+
+  handles(target) { return ['sealWake', 'sealGuardians', 'sealRelease', 'vaelith'].includes(target); }
+
+  locate(target) {
+    if (this.state !== 'active') return null;
+    if (target === 'vaelith') {
+      const n = this.vaelith;
+      return n ? { x: n.pos.x, z: n.pos.z, r: 3, label: 'Vaelith' } : null;
+    }
+    const c = this.cross.crossing();
+    return { x: c.x, z: c.z, r: 4, label: 'Siegel im Ahnenhain' };
+  }
+
+  update(dt) {
+    const s = this.seal;
+    if (!s) return;
+    this._t += dt;
+    s.ring.rotation.z -= dt * (s.fighting ? 1.2 : 0.4);
+    s.crystal.rotation.y += dt * (s.open ? 0.2 : 0.8);
+    s.ring.material.opacity = s.open ? 0.15 : 0.45 + 0.25 * Math.sin(this._t * (s.fighting ? 6 : 2.4));
+    s.column.material.opacity = s.open ? 0 : 0.18 + 0.1 * Math.sin(this._t * 1.8);
+  }
+
+  _buildSeal() {
+    const c = this.cross.crossing();
+    const root = G.world.current.group;
+    const group = new THREE.Group();
+    group.name = 'act2_sealFinal';
+    group.position.set(c.x, 0, c.z);
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6a675f, roughness: 0.95 });
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.3, 0.22, 28), stoneMat);
+    disc.position.y = 0.06; disc.receiveShadow = true;
+    group.add(disc);
+    const runes = new THREE.Mesh(new THREE.CircleGeometry(1.95, 40), new THREE.MeshBasicMaterial({
+      map: runeTexture('crossingSeal'), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending,
+    }));
+    runes.rotation.x = -Math.PI / 2; runes.position.y = 0.18;
+    group.add(runes);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(2.25, 2.6, 48), new THREE.MeshBasicMaterial({
+      color: 0xbfe4ff, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false,
+    }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05;
+    group.add(ring);
+    const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.4, 0), new THREE.MeshStandardMaterial({
+      color: 0x9fd4ff, emissive: 0x6ab8ff, emissiveIntensity: 1.6, roughness: 0.2, transparent: true, opacity: 0.9,
+    }));
+    crystal.scale.set(1, 1.5, 1); crystal.position.y = 0.6;
+    group.add(crystal);
+    // die drei klingenden Ströme stehen jetzt als Lichtsäule über dem Siegel
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.6, 14, 24, 1, true), new THREE.MeshBasicMaterial({
+      color: 0xbfe4ff, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    }));
+    column.position.y = 7;
+    group.add(column);
+    root.add(group);
+    const open = this.freed;
+    if (open) { crystal.visible = false; column.visible = false; runes.material.opacity = 0.25; }
+    const light = G.lights?.add?.({ x: c.x, y: 2, z: c.z, color: 0xbfe4ff, intensity: open ? 6 : 14, distance: 12, flicker: 0.06, priority: 0.9 }) || null;
+    const s = this.seal = { group, crystal, ring, column, runes, light, x: c.x, z: c.z, fighting: false, open, handle: null };
+    s.handle = this.w._interactable({
+      id: 'act2:sealFinal', x: c.x, z: c.z, r: 3, y: 1.4,
+      label: 'Siegel im Ahnenhain', sub: G.t?.('act2.touch') ?? 'Berühren [F]', color: '#bfe4ff', object: group, kind: 'use',
+      onUse: () => this._use(),
+    });
+  }
+
+  _use() {
+    const s = this.seal;
+    if (!s || s.fighting) return;
+    if (this.freed) { G.dialogue?.open?.('sealRelease'); return; }
+    if (!this.q.flag('sealGuardiansDown')) {
+      // Siegel weckt seine Wächter (auch nach einem abgebrochenen Kampf wieder)
+      G.dialogue?.open?.('sealWake');
+      if (!this.q.flag('sealWoken')) { this.q.setFlag('sealWoken', true); this.q.notify({ type: 'interact', target: 'sealWake', area: 'greyfields' }); }
+      s.fighting = true;
+      G.cam?.shake?.(0.4, 0.8);
+      G.fx?.burst?.('beam_sparkle', s.x, 1, s.z, { count: 40, color: '#d8f0ff', light: false, scale: 1.3 });
+      G.audio?.play?.('world_shrine_cleansed', { x: s.x, z: s.z });
+      const ring = 7;
+      this._off = startSurge(s.x, s.z + ring, 'act2_sealGuard', [{ type: 'skeleton', n: 6 }, { type: 'archer', n: 2 }], [
+        { type: 'knight', dx: -ring, dz: 0, rank: 'rare', name: 'Siegelwächter aus Stein' },
+        { type: 'shieldbearerObsidian', dx: ring, dz: 0, rank: 'rare', name: 'Siegelwächter aus Kristall' },
+      ], () => {
+        this._off = null;
+        s.fighting = false;
+        this.q.setFlag('sealGuardiansDown', true);
+        this.q.notify({ type: 'interact', target: 'sealGuardians', area: 'greyfields' });
+        G.ui?.toast?.(G.t?.('act2.guardians_down') ?? 'Die Wächter zerfallen. Das Siegel wartet auf deine Hand.', 4);
+        G.save?.write?.('act2_guardians');
+      });
+      return;
+    }
+    // Wächter gefallen: das Siegel lösen
+    this.q.setFlag('vaelithFreed', true);
+    s.open = true;
+    s.crystal.visible = false;
+    G.fx?.column?.(s.x, s.z, { color: 0xd8f0ff, height: 16, dur: 2.2, radius: 1.6 });
+    G.fx?.burst?.('beam_sparkle', s.x, 1.5, s.z, { count: 70, color: '#d8f0ff', light: false, scale: 1.6 });
+    G.cam?.shake?.(0.6, 1.4);
+    G.audio?.play?.('world_shrine_cleansed', { x: s.x, z: s.z });
+    if (s.light) try { s.light.intensity = 6; } catch (e) { /* */ }
+    setTimeout(() => { if (this.seal === s) { s.column.visible = false; s.runes.material.opacity = 0.25; } }, 2200);
+    G.dialogue?.open?.('sealRelease');
+    this.q.notify({ type: 'interact', target: 'sealRelease', area: 'greyfields' });
+    G.save?.write?.('act2_freed');
+    this._spawnVaelith('greyfields').catch?.(() => {});
+  }
+
+  /** Vaelith als NPC: am offenen Siegel (bis zum ersten Gespräch) oder in Hallstein am Rissobelisk. */
+  async _spawnVaelith(area) {
+    if (!G.npcs?.spawn || this.vaelith) return;
+    let pos, face;
+    if (area === 'greyfields') {
+      const c = this.cross.crossing();
+      pos = G.nav?.nearestWalkable?.(c.x + 3.2, c.z + 2.4, 0.4, 5) || { x: c.x + 3.2, z: c.z + 2.4 };
+      face = G.player ? { x: G.player.pos.x, z: G.player.pos.z } : c;
+    } else {
+      const O = G.townStructures?.getStructureDef?.('town_rift_obelisk') || { x: -9.5, z: 14.5 };
+      pos = G.nav?.nearestWalkable?.(O.x - 2.6, O.z + 1.6, 0.4, 5) || { x: O.x - 2.6, z: O.z + 1.6 };
+      face = { x: 0, z: 2 };   // blickt zum Ratsfeuer
+    }
+    const rot = Math.atan2(face.x - pos.x, face.z - pos.z);
+    const n = await G.npcs.spawn('vaelith', pos.x, pos.z, rot, { mode: 'idle', noAI: true });
+    if (!n) return;
+    if (G.world?.id !== area) { G.npcs.remove('vaelith'); return; }
+    this.vaelith = n;
+    G.fx?.column?.(pos.x, pos.z, { color: 0xbfe4ff, height: 6, dur: 0.9, radius: 0.6 });
+  }
+
+  /** Gespräch mit Vaelith am Siegel erledigt (quests/worldQuests.js, npc:talk). */
+  spoken() {
+    if (this.state !== 'active' || !this.freed || this.q.flag('vaelithSpoken')) return;
+    this.q.setFlag('vaelithSpoken', true);
+    G.save?.write?.('act2_vaelith');
+  }
+}
+
 /** Die Kapitel von Akt II hinter einer Schnittstelle (worldQuests ruft enter/exit/update/handles/locate). */
 export class Act2 {
   constructor(world) {
     this.builders = new FirstBuilders(world);
     this.crossing = new CrossingStreams(world);
     this.water = new FirstWater(world);
-    this.parts = [this.builders, this.crossing, this.water];
+    this.nodes = new ThreeNodes(world);
+    this.unbound = new VaelithUnbound(world, this.crossing);
+    this.parts = [this.builders, this.crossing, this.water, this.nodes, this.unbound];
   }
   enter(area, level) { for (const p of this.parts) p.enter(area, level); }
   exit() { for (const p of this.parts) p.exit(); }

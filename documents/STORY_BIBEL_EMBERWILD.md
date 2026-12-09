@@ -132,8 +132,19 @@ Akt II („Die vergessene Vergangenheit“) endet mit Vaeliths Befreiung, Akt II
    an sein Kind: Der Splitter ist aus dem Kristall dieser Kammer geschliffen und von Aleit in Holz gefasst, Stein und
    Kristall zugleich. Ein Schlüssel allein genügt nicht: Die drei Ströme müssen gleichzeitig klingen, ihre Knoten
    liegen im Klangturm, im Archiv und in den Schächten. „Ich hätte gern dein Gesicht gesehen. – U.“ Abgabe bei Maren.
-4. *Offen:* Die drei Knoten zum Klingen bringen (Klangturm, Archiv, Schächte), die Versiegelung im Ahnenhain lösen,
-   Vaeliths Befreiung als Akt-II-Finale.
+4. **Drei Ströme, ein Klang** (`threeNodes`, umgesetzt). Gerlach deutet den Brief: Die Knoten müssen angeschlagen
+   werden. An jedem Knoten legt der Held den Splitter an, lose Glut bricht aus und formt Verwerfungen; sind sie
+   gefallen, klingt der Knoten dauerhaft. Knoten: neben der verstummten Glocke im Klangturm, an der alten Quelle in der
+   Vaterkammer (Archiv, Ebene 1; Quellsenke und Pult bleiben dort stehen), in der Halle des Schachtbrechers
+   (Glutschächte, Ebene 2). Abgabe bei Gerlach.
+5. **Der im Kreuz der Ströme** (`vaelithUnbound`, Finale von Akt II, umgesetzt). Mit drei klingenden Knoten steht eine
+   Lichtsäule über dem Siegel im Ahnenhain. Die Berührung weckt die Siegelwächter aus Stein und Kristall samt Hüllen.
+   Danach löst der Held das Siegel: Es „atmet aus“, und der Wanderer steht daneben. Er nennt sich Vaelith, erklärt,
+   dass der Wanderer sein durch die Siegel gesickerter Schatten war, gesteht die Weltspaltung vor 400 Jahren und
+   seinen Schwur, nie wieder für jemanden zu entscheiden. Abgabe bei Maren („Aleit hat ihn gesehen, in der Nacht
+   deiner Geburt“), Belohnung ein legendäres Amulett. Vaelith wartet danach in Hallstein am Rissobelisk (Mentor):
+   Viele Knoten sind gebrochen, dahinter liegt Uldrun; ob Ulrek lebt, weiß er nicht, sein letzter Abdruck ist jung.
+6. *Offen (Akt III):* Das gebrochene Geflecht, der Weg nach Uldrun, die Suche nach Ulrek.
 
 ## 5. Gegner: Verwerfungen und Wächter
 

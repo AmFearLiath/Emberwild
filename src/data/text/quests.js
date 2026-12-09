@@ -175,6 +175,37 @@ export const QUESTS = [
     turnIn: 'oda',
     completeText: 'He loved her, child. It is written nowhere in this letter, and yet it is in every line.',
   },
+  {
+    id: 'threeNodes', kind: 'main', order: 10, act: 2, title: 'Three Streams, One Tone', giver: 'hesk',
+    requires: ['firstWater'], autoStart: true,
+    summary: 'Attune the three nodes your father named with the shard: in the Chiming Tower, in the archive and deep in the shafts.',
+    description: 'Your father wrote that a key alone is not enough: the three streams must sound at once. Their nodes lie in the Chiming Tower, in the Sunken Archive and deep in the Ember Shafts. Gerlach warns that loose embers will break out when you touch them.',
+    objectives: [
+      { id: 'bell', type: 'interact', target: 'nodeBell', count: 1, area: 'belltower', text: 'Attune the node beside the silent bell in the Chiming Tower', marker: { area: 'belltower', target: 'nodeBell' } },
+      { id: 'archive', type: 'interact', target: 'nodeArchive', count: 1, area: 'catacombs', level: 1, text: 'Attune the node at the old spring in the archive (level 1)', marker: { area: 'catacombs', target: 'nodeArchive', level: 1 } },
+      { id: 'shaft', type: 'interact', target: 'nodeShaft', count: 1, area: 'hollow', level: 2, text: 'Attune the node in Shaftbreaker\'s hall (Ember Shafts, level 2)', marker: { area: 'hollow', target: 'nodeShaft', level: 2 } },
+      { id: 'report', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Tell Gerlach that the streams are sounding', marker: { area: 'town', target: 'hesk' } },
+    ],
+    rewards: { xp: 11000, gold: 1400 },
+    turnIn: 'hesk',
+    completeText: 'My candle flames all lean the same way now. Towards the Ancestors\' Grove.',
+  },
+  {
+    id: 'vaelithUnbound', kind: 'main', order: 11, act: 2, title: 'The One Where the Streams Cross', giver: 'hesk',
+    requires: ['threeNodes'], autoStart: true,
+    summary: 'Open the seal in the Ancestors\' Grove with the shard and face whatever the first builders locked away.',
+    description: 'All three streams are sounding. The seal in the Ancestors\' Grove answers now: stone and crystal, warmth and cold. Whoever touches it with a key from both worlds will wake its guardians, and then, perhaps, what lies beneath.',
+    objectives: [
+      { id: 'wake', type: 'interact', target: 'sealWake', count: 1, area: 'greyfields', text: 'Touch the seal in the Ancestors\' Grove with the shard', marker: { area: 'greyfields', target: 'sealWake' } },
+      { id: 'guardians', type: 'interact', target: 'sealGuardians', count: 1, area: 'greyfields', text: 'Defeat the seal guardians of stone and crystal', marker: { area: 'greyfields', target: 'sealGuardians' } },
+      { id: 'release', type: 'interact', target: 'sealRelease', count: 1, area: 'greyfields', text: 'Release the seal', marker: { area: 'greyfields', target: 'sealRelease' } },
+      { id: 'speak', type: 'talk', target: 'vaelith', count: 1, area: 'greyfields', text: 'Speak with the one who was locked away', marker: { area: 'greyfields', target: 'vaelith' } },
+      { id: 'report', type: 'talk', target: 'oda', count: 1, area: 'town', text: 'Tell Maren what happened in the Ancestors\' Grove', marker: { area: 'town', target: 'oda' } },
+    ],
+    rewards: { xp: 15000, gold: 2000, item: { rarity: 'legendary', slot: 'amulet' } },
+    turnIn: 'oda',
+    completeText: 'Aleit saw him, the night you were born, standing in her garden. I did not believe her. Forgive me, Aleit.',
+  },
   // ── side quests ─────────────────────────────────────────────────────────
   {
     id: 'lostInGrey', kind: 'side', order: 7, title: 'Lost in the Meadows', giver: 'tobin',

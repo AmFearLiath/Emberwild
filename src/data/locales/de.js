@@ -663,6 +663,31 @@ export default {
         "report": "Bring den Brief deines Vaters zu Maren"
       }
     },
+    "threeNodes": {
+      "title": "Drei Ströme, ein Klang",
+      "summary": "Stimme die drei Knoten, die dein Vater nannte, mit dem Splitter: im Klangturm, im Archiv und tief in den Schächten.",
+      "description": "Dein Vater schrieb, ein Schlüssel allein genüge nicht: Die drei Ströme müssen gleichzeitig klingen. Ihre Knoten liegen im Klangturm, im versunkenen Archiv und tief in den Glutschächten. Gerlach warnt: Wenn du sie berührst, bricht lose Glut aus.",
+      "completeText": "Meine Kerzenflammen neigen sich jetzt alle in dieselbe Richtung. Zum Ahnenhain.",
+      "objectives": {
+        "bell": "Stimme den Knoten neben der verstummten Glocke im Klangturm",
+        "archive": "Stimme den Knoten an der alten Quelle im Archiv (Ebene 1)",
+        "shaft": "Stimme den Knoten in der Halle des Schachtbrechers (Glutschächte, Ebene 2)",
+        "report": "Sag Gerlach, dass die Ströme klingen"
+      }
+    },
+    "vaelithUnbound": {
+      "title": "Der im Kreuz der Ströme",
+      "summary": "Öffne das Siegel im Ahnenhain mit dem Splitter und stell dich dem, was die ersten Erbauer dort eingeschlossen haben.",
+      "description": "Alle drei Ströme klingen. Das Siegel im Ahnenhain antwortet jetzt: Stein und Kristall, Wärme und Kälte. Wer es mit einem Schlüssel aus beiden Welten berührt, weckt seine Wächter und dann vielleicht das, was darunter liegt.",
+      "completeText": "Aleit hat ihn gesehen, in der Nacht deiner Geburt, in ihrem Garten. Ich habe ihr nicht geglaubt. Verzeih mir, Aleit.",
+      "objectives": {
+        "wake": "Berühre das Siegel im Ahnenhain mit dem Splitter",
+        "guardians": "Besiege die Siegelwächter aus Stein und Kristall",
+        "release": "Löse das Siegel",
+        "speak": "Sprich mit dem, der dort eingeschlossen war",
+        "report": "Erzähl Maren, was im Ahnenhain geschehen ist"
+      }
+    },
     "lostInGrey": {
       "title": "Verirrt in den Auen",
       "summary": "Finde Jorins Tochter Ilka im alten Markhof.",
@@ -824,6 +849,12 @@ export default {
   "act2": {
     "read": "Lesen [F]",
     "touch": "Berühren [F]",
+    "attune": "Splitter anlegen [F]",
+    "surge": "Der Knoten antwortet, und lose Glut bricht aus dem Boden!",
+    "surge_hold": "Der Knoten bebt. Erst müssen die Verwerfungen fallen.",
+    "nodes_left": "Noch {n} Knoten schweigen.",
+    "nodes_done": "Alle drei Knoten klingen. Du hörst sie, wohin du auch gehst.",
+    "guardians_down": "Die Wächter zerfallen. Das Siegel wartet auf deine Hand.",
     "streams_meet": "Die drei Lichtlinien laufen im Ahnenhain zusammen."
   },
   "wanderer": {

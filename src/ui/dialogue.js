@@ -21,7 +21,8 @@ const SERVICES = {
 const CREST = {
   aldric: ['#5a2a12', '#ff8a3a'], mirela: ['#3e1c3a', '#e2a84a'], oda: ['#2c2e30', '#ffb04a'], bram: ['#4a1414', '#d8b46a'],
   builderStone1: ['#1a2430', '#bfe4ff'], builderStone2: ['#1a2430', '#bfe4ff'], builderStone3: ['#1a2430', '#bfe4ff'],
-  wanderer: ['#141c2a', '#d8f0ff'], wandererStation: ['#141c2a', '#d8f0ff'], wandererCrossing: ['#141c2a', '#d8f0ff'],
+  wanderer: ['#141c2a', '#d8f0ff'], wandererStation: ['#141c2a', '#d8f0ff'], wandererCrossing: ['#141c2a', '#d8f0ff'], vaelith: ['#101826', '#e8f6ff'],
+  nodeBell: ['#1a2430', '#bfe4ff'], nodeArchive: ['#1a2430', '#bfe4ff'], nodeShaft: ['#1a2430', '#bfe4ff'], sealWake: ['#1a2430', '#bfe4ff'], sealRelease: ['#101826', '#e8f6ff'],
   peilStone1: ['#1a2430', '#bfe4ff'], peilStone2: ['#1a2430', '#bfe4ff'], peilStone3: ['#1a2430', '#bfe4ff'], crossingSeal: ['#1a2430', '#bfe4ff'],
   firstWaterSpring: ['#1a2430', '#bfe4ff'], fatherDesk: ['#2a2018', '#ffd9a8'],
   tobin: ['#2e3220', '#c9b27a'], hesk: ['#2a2622', '#e8d8b0'], lys: ['#3a3014', '#e6c45a'], wren: ['#3a1a14', '#e0604a'],
