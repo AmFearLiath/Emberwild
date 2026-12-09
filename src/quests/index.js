@@ -115,6 +115,12 @@ export class QuestSystem {
     const all = this.allQuests();
     for (const q of all) {
       const r = d[q.id];
+      // Katalog-Entwürfe (Akt II+, core/catalog) ohne Spielinhalt bleiben gesperrt: sie tauchten sonst im Tracker auf
+      // („Sprich mit Maren“), ließen sich aber nirgends annehmen. Spielbar machen: q.playable = true.
+      if (!QUEST_BY_ID[q.id] && !q.playable) {
+        if (r && r.state === 'available') r.state = 'locked';
+        continue;
+      }
       // ältere Spielstände: eine Auto-Quest, die schon verfügbar ist, aber nie angenommen wurde (z. B. Marens
       // „Der Turm, der von selbst läutet“ – vorher musste sie extra angenommen werden)
       if (r && r.state === 'available' && q.autoStart) { this.accept(q.id, { silent: !!this._quiet }); continue; }

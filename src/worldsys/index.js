@@ -26,7 +26,7 @@ import { WaypointPanel } from '../ui/waypoints.js';
 import { SettlementPanel } from '../ui/settlementPanel.js?v=135';
 import { BuildModeUI } from '../ui/buildModeUI.js?v=135';
 import { BreedingPanel } from '../ui/breedingPanel.js?v=16';
-import { BuildingWindow } from '../ui/buildingWindow.js?v=79';
+import { BuildingWindow } from '../ui/buildingWindow.js?v=80';
 import { CrisisModal } from '../ui/crisisModal.js?v=79';
 import { SettlementDispatch } from '../ui/settlementDispatch.js?v=79';
 import { MountPanel } from '../ui/mountPanel.js';

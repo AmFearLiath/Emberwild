@@ -57,7 +57,7 @@ import { installProgression } from './quests/install.js'; // G.quests, G.difficu
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
 import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes Ziel benutzen / aufheben
-import { installWorldsys } from './worldsys/index.js?v=136'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
+import { installWorldsys } from './worldsys/index.js?v=137'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
 import { catalog } from './core/catalog/index.js';
 
 const VERSION = '1.0.0';

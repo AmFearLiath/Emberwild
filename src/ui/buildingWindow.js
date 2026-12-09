@@ -243,7 +243,7 @@ export class BuildingWindow {
   }
 
   init() {
-    loadCSS('building-window', './src/ui/styles/buildingWindow.css?v=79');
+    loadCSS('building-window', './src/ui/styles/buildingWindow.css?v=80');
     this._buildDOM();
     G.buildingWindow = this;
     G.ui?.register?.('building', {

@@ -76,6 +76,14 @@ export class Input {
     window.addEventListener('wheel', (e) => this._wheel(e), active);
     window.addEventListener('contextmenu', (e) => { if (!isEditable(e.target)) e.preventDefault(); });
     window.addEventListener('blur', () => this.reset());
+    window.addEventListener('focus', () => this.reset());   // nach Alt-Tab: keine Tasten aus der Zeit davor
+    // Alt-Tab zurück: das Loslassen von Alt kommt oft nicht an. Alt hängt sonst fest, und „Alt gedrückt“ lässt den
+    // Zeiger absichtlich frei (Beute anklicken) – die Maus ließ sich dann nicht mehr einfangen.
+    const syncAlt = (e) => {
+      if (e.altKey || !(this.keys.has('AltLeft') || this.keys.has('AltRight'))) return;
+      for (const c of ['AltLeft', 'AltRight']) if (this.keys.delete(c)) this.releasedCodes.add(c);
+    };
+    for (const ev of ['mousemove', 'mousedown', 'keydown']) window.addEventListener(ev, syncAlt, { capture: true, passive: true });
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.reset(); });
     document.addEventListener('mouseleave', () => { if (!this.locked) { this.mouse.inside = false; this._hasReal = false; } });
     document.addEventListener('pointerlockchange', () => this._lockChanged());

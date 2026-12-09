@@ -146,7 +146,14 @@
   flex-direction: column;
   gap: 14px;
   max-height: calc(90vh - 120px);
+  flex: 1 1 auto;
+  min-height: 0;
 }
+/* Boxen nicht stauchen, sondern scrollen: in der Flex-Spalte schrumpften sie sonst, sobald Mitarbeiter
+   eingesetzt waren (die oberste Infobox wurde abgeschnitten) */
+.bw-body > *,
+.bw-assigned-box > *,
+.bw-available-box > * { flex-shrink: 0; }
 
 .bw-body::-webkit-scrollbar, .bw-assigned-box::-webkit-scrollbar, .bw-available-box::-webkit-scrollbar {
   width: 6px;

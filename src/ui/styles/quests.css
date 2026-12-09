@@ -250,7 +250,7 @@
 #hud-quests {
   position: absolute;
   right: 16px;
-  top: calc(14px + 252px * var(--hud-s, 1));
+  top: calc(14px + 292px * var(--hud-s, 1));   /* unter Gebietsname und Uhr (#hud-clock, top 256 px) */
   width: 270px;
   pointer-events: none;
   z-index: 2;
