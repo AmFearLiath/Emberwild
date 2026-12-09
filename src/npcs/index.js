@@ -15,7 +15,7 @@ import { G } from '../core/G.js';
 import { NPCS, BARKS } from '../data/text/dialogue.js';
 import { QUESTS } from '../data/text/quests.js';
 import { setGlow } from '../world/areas/townKit.js';
-import { VillagerAI, VillageClock } from './villagerAI.js?v=80';
+import { VillagerAI, VillageClock } from './villagerAI.js?v=81';
 import { pushOutNpc } from '../worldsys/common.js';
 import { hasNpcLook, loadNpcCharacter } from '../engine/characters/characterKit.js';
 

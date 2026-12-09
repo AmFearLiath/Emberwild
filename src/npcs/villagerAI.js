@@ -19,7 +19,7 @@ export const TOWN_POIS = {
   healer_herbs: { x: 13.8,   z: -16.4, rot: -2.4,                   exact: true,  label: 'Kräutertisch an der Hütte', clip: 'Work' },
   herb_garden_e:{ x: 12.2,   z: -17.2, rot: -Math.PI / 2,           exact: true,  label: 'Kräuterbeet an der Heilerin',         clip: 'Work' },
   herb_garden_w:{ x: -8.7,   z: 7.2,   rot: -Math.PI / 2,           exact: true,  label: 'Blumenwiese West',         clip: 'Work' },
-  well:         { x: -8.5,   z: -12.5, rot: -Math.PI / 2,           exact: true,  label: 'Dorfbrunnen',              clip: 'Work' },
+  well:         { x: -23.5,  z: 25.5,  rot: 0,                                exact: true,  label: 'Dorfbrunnen',              clip: 'Work' },
   north_gate:   { x: 3.4,    z: -39.2, rot: -Math.PI / 2 + 0.5,     useOriginFor: 'bram',   exact: true,  label: 'Nordtor-Wachposten',       clip: 'Idle' },
   gate_patrol_w:{ x: -3.4,   z: -38.8, rot: Math.PI / 2 - 0.4,      exact: true,  label: 'Westliche Torwache',       clip: 'Idle' },
   notice_board: { x: 4.3,    z: -14.4, rot: 2.89,                   exact: true,  label: 'Schwarzes Brett',          clip: 'Idle' },
@@ -32,7 +32,7 @@ export const TOWN_POIS = {
   campfire_s:   { x: 0.9,    z: 4.4,   rot: Math.PI + 0.2,          exact: false, label: 'Lagerfeuer (Süd)',         clip: 'Idle' },
   campfire_e:   { x: 2.5,    z: 1.2,   rot: -Math.PI / 2 + 0.3,     exact: false, label: 'Lagerfeuer (Ost)',         clip: 'Idle' },
   rest_house_nw:{ x: -25.0,  z: 21.2,  rot: Math.PI,                exact: true,  label: 'Wohnhaus an der Wohngasse', clip: 'Idle' },
-  rest_house_se:{ x: -19.0,  z: 27.4,  rot: 0,       exact: true,  label: 'Wohnhaus am Brunnen', clip: 'Idle' },
+  rest_house_se:{ x: -19.0,  z: 28.6,  rot: 0,       exact: true,  label: 'Wohnhaus am Brunnen', clip: 'Idle' },
   rest_bench_sw:{ x: -11.5,  z: 25.8,  rot: -0.6,                   exact: true,  label: 'Ruhebank Südwest',         clip: 'Idle' },
 
   // Werkstatt-Stationen der Siedlung (Emberwatch)
@@ -40,7 +40,7 @@ export const TOWN_POIS = {
   building_mason_guild:     { x: -24.5, z: -11.5, rot: -2.35,          exact: true,  label: 'Steinmetz-Werkbank',       clip: 'Work' },
   building_druid_sanctuary: { x: 22.8,  z: -19.2, rot: 1.15,           exact: true,  label: 'Druiden-Werkbank',         clip: 'Work' },
   building_arcane_forge:    { x: -22.8, z: 0.0,   rot: -Math.PI / 2,   exact: true,  label: 'Schmiede-Werkbank',        clip: 'Work' },
-  building_royal_stables:   { x: 25.0,  z: 12.0,  rot: 0,              exact: true,  label: 'Gestüt-Werkbank',          clip: 'Work' },
+  building_royal_stables:   { x: 28.5,  z: 11.0,  rot: 0,              exact: true,  label: 'Gestüt-Werkbank',          clip: 'Work' },
   building_grand_tavern:    { x: 22.5,  z: -4.0,  rot: Math.PI / 2,    exact: true,  label: 'Tavernen-Tresen',          clip: 'Work' },
   building_watch_bastion:   { x: -11.5, z: -34.0, rot: -1.2,           exact: true,  label: 'Bastion-Wachposten',       clip: 'Work' },
   building_ember_farm:      { x: 32.5,  z: 31.5,  rot: 0.3,            exact: true,  label: 'Kornhof-Feldstation',      clip: 'Work' },

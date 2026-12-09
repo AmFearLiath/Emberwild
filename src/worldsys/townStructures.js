@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { cloneNode, TOWN_GLB, PROPS_GLB, FIELDS_GLB, addCollider, removeCollider, root, state } from './common.js';
-import { TOWN_POIS } from '../npcs/villagerAI.js?v=80';
+import { TOWN_POIS } from '../npcs/villagerAI.js?v=81';
 
 const PI = Math.PI;
 
@@ -49,8 +49,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_waypoint',
     name: 'Station-Obelisk (Hallstein)',
     category: 'sanctuary',
-    x: 0,
-    z: 13.5,
+    x: -5,
+    z: 18.4,
     rot: PI / 4,
     radius: 2.0,
     pieces: [
@@ -103,8 +103,8 @@ export const TOWN_STRUCTURE_DEFS = [
     id: 'town_well',
     name: 'Steinerner Dorfbrunnen',
     category: 'decor',
-    x: -21,
-    z: 25.4,
+    x: -23.5,
+    z: 27.4,
     rot: 0,
     radius: 2.2,
     pieces: [
@@ -233,7 +233,7 @@ export const TOWN_STRUCTURE_DEFS = [
     category: 'housing',
     model: 'house_a',
     x: -10,
-    z: 31,
+    z: 32.5,
     rot: PI,
     radius: 3.2,
     pieces: [{ node: 'house_a', lx: 0, ly: 0, lz: 0, rot: 0 }],
@@ -1064,8 +1064,9 @@ export class TownStructuresManager {
       TOWN_POIS.waypoint.x = x + 1.5;
       TOWN_POIS.waypoint.z = z - 1.2;
     } else if (id === 'town_well') {
-      TOWN_POIS.well.x = x;
-      TOWN_POIS.well.z = z;
+      TOWN_POIS.well.x = x;          // Schöpfplatz auf der Gassenseite (Norden) des Brunnens
+      TOWN_POIS.well.z = z - 1.9;
+      TOWN_POIS.well.rot = 0;
     } else if (id === 'town_notice_board') {
       TOWN_POIS.notice_board.x = x;
       TOWN_POIS.notice_board.z = z + 1.2;

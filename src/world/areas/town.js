@@ -16,7 +16,7 @@ const H = 44;                    // expanded wall line (interior ≈ 86×86 m fo
 const IN = 43;                   // walkable interior edge
 export const TOWN = {
   campfire: { x: 0, z: 2 },
-  waypoint: { x: 0, z: 13.5 },
+  waypoint: { x: -5, z: 18.4 },
   stash: { x: 4.1, z: 4.4, rot: -0.5 },
   forge: { x: -25, z: 0, rot: PI / 2 },
   stall: { x: 16.5, z: -8.0, rot: 0 },
@@ -35,7 +35,7 @@ export default {
   footstep: 'dirt',
   safe: true,              // no monsters (DESIGN §3)
   palette: {
-    // cold grey ash night, warmed only by firelight: the moon/hemi stay cool and dim so the amber pools read
+    // Nachtstimmung (kühles Mondlicht, warme Feuerpools); tagsüber blendet engine/environment/dayNightCycle.js zum Tageslicht
     fog: 0x2b2d32, fogDensity: 0.017,
     hemiSky: 0x6d7a86, hemiGround: 0x2c2622, hemiIntensity: 1.75,
     moon: 0xa6b6c8, moonIntensity: 3.4, moonDir: [-0.58, 0.62, 0.6],
@@ -44,7 +44,8 @@ export default {
     grading: { exposure: 1.06, contrast: 1.15, saturation: 0.86, lift: [0.006, 0.006, 0.009], gamma: [0.99, 1.0, 1.01], gain: [1.01, 0.995, 0.98], tint: 0xfff4ea, vignette: 0.44, grain: 0.045 },
     bloom: { strength: 0.72, radius: 0.45, threshold: 0.85 },
     heroLight: { intensity: 24, offsetY: 4.8 },   // atmos: the default 36 @ 4 m blew the awnings near Bram out under bloom
-    ash: { density: 0.75, color: 0x9a968e, opacity: 0.7, wind: [0.7, 0, 0.3], fall: 0.6, size: 1.4, flutter: 0.6, emberDensity: 0.22, emberColor: 0xff9a40 },
+    // kein Ascheregen mehr (Glutstaub gibt es nur in Verwerfungsgebieten): nur ein paar Funken und Pollen in der Luft
+    ash: { density: 0.12, color: 0xd8d2c0, opacity: 0.45, wind: [0.5, 0, 0.2], fall: 0.25, size: 0.9, flutter: 0.8, emberDensity: 0.22, emberColor: 0xff9a40 },
     mist: { density: 0.6, opacity: 0.06, color: 0x5d6270, wind: [0.25, 0, 0.1], height: [0.3, 1.6] },
   },
 
@@ -225,7 +226,7 @@ export default {
     if (wrenHome) npcSpots.push({ id: 'wren', x: -0.8, z: 8.2, rot: PI * 0.9, mode: 'idle', talkEvery: 8 });
     if (voranHome) npcSpots.push({ id: 'voran', x: -26.5, z: -9.5, rot: 0.8, mode: 'work' });
     if (lyraHome) npcSpots.push({ id: 'lyra', x: 23.5, z: -17.5, rot: -1.2, mode: 'work' });
-    if (theronHome) npcSpots.push({ id: 'theron', x: 20.5, z: 14.0, rot: 0.5, mode: 'work' });
+    if (theronHome) npcSpots.push({ id: 'theron', x: 23.6, z: 12.6, rot: 0.5, mode: 'work' });
     if (kaelenHome) npcSpots.push({ id: 'kaelen', x: -22.0, z: -3.0, rot: -1.5, mode: 'work' });
     if (G.npcs) {
       await Promise.all(npcSpots.map((n) => G.npcs.spawn(n.id, n.x, n.z, n.rot, { ...n, parent: group }).catch((e) => console.warn('[town] npc', n.id, e))));
@@ -314,7 +315,7 @@ export const VILLAGE = {
   streets: [
     { name: 'Torstraße', w: 4.6, pts: [{ x: 0, z: -50 }, { x: 0, z: -44 }, { x: 0, z: -10 }] },
     { name: 'Südstraße', w: 4.2, pts: [{ x: 0, z: 13 }, { x: 0, z: 29 }] },
-    { name: 'Schmiedegasse', w: 4.2, pts: [{ x: -11, z: 2 }, { x: -31, z: 2 }] },
+    { name: 'Schmiedegasse', w: 4.2, pts: [{ x: -11, z: 2 }, { x: -19.6, z: 1.4 }] },   // endet am Schmiedehof
     { name: 'Händlergasse', w: 4.2, pts: [{ x: 11, z: 2 }, { x: 33, z: 2 }] },
   ],
   lanes: [
@@ -323,36 +324,42 @@ export const VILLAGE = {
     { name: 'Hofgasse', w: 3, pts: [{ x: 20, z: 3 }, { x: 18.2, z: 13 }, { x: 18.4, z: 23 }, { x: 27, z: 27.5 }] },
     { name: 'Wohngasse', w: 3.4, paved: true, k: 0.8, pts: [{ x: -2, z: 24 }, { x: -40, z: 24 }] },
     { name: 'Gartenweg 1', w: 1.5, k: 0.7, pts: [{ x: -14.5, z: 25 }, { x: -14.5, z: 41 }] },
-    { name: 'Gartenweg 2', w: 1.5, k: 0.7, pts: [{ x: -23.5, z: 25 }, { x: -23.5, z: 41 }] },
+    { name: 'Gartenweg 2', w: 1.5, k: 0.7, pts: [{ x: -23.5, z: 29.6 }, { x: -23.5, z: 41 }] },
     { name: 'Gartenweg 3', w: 1.5, k: 0.7, pts: [{ x: -32.5, z: 25 }, { x: -32.5, z: 41 }] },
     { name: 'Zur Heilerin', w: 2.4, k: 0.7, pts: [{ x: 16.5, z: -13.5 }, { x: 16.8, z: -17 }] },
     { name: 'Zum Wachhaus', w: 2.2, k: 0.7, pts: [{ x: 2, z: -35.5 }, { x: 14, z: -35.5 }] },
   ],
   plazas: [
     { name: 'Marktplatz', x: 0, z: 2, r: 12.2, soft: 0.4 },
-    { name: 'Station', x: 0, z: 13.5, r: 3.8 },
+    { name: 'Schmiedehof', x: -20.6, z: 1, r: 2.8 },
+    { name: 'Station', x: -4.4, z: 18.3, r: 3.7 },
     { name: 'Denkmalplatz', x: 0, z: 26, r: 5 },
-    { name: 'Brunnenplatz', x: -21, z: 24.5, r: 3.4 },
+    { name: 'Brunnenplatz', x: -23.5, z: 26.4, r: 3.4 },
     { name: 'Torplatz', x: 0, z: -40, r: 5 },
   ],
 };
 
 /** Ab dieser Version stehen die verschiebbaren Objekte und Bauplätze im neuen Dorfplan. */
-const TOWN_LAYOUT = 2;
-const MOVED_IN_LAYOUT_2 = [
+const TOWN_LAYOUT = 3;
+/** Je Planversion die Objekte, die dabei umgezogen sind (deren gespeicherte Position wird einmalig verworfen). */
+const MOVED_IN_LAYOUT = {
+  2: [
   'town_well', 'town_notice_board', 'town_stall', 'town_house_1', 'town_house_2', 'town_house_4', 'town_house_5', 'town_house_6',
   'town_cart_broken', 'town_lamp_1', 'town_lamp_2', 'town_lamp_7', 'town_lamp_8', 'town_lamp_9',
   'town_tree_nw', 'town_tree_se', 'town_tree_ne', 'town_tree_sw', 'town_flowerbed_n', 'town_flowerbed_e', 'town_bush_south',
   'town_nature_birch_1', 'town_nature_maple_2', 'town_nature_flowers_a', 'town_nature_flowers_b',
   'town_nature_maple_1', 'town_nature_mushroom_gold',
   'lumber_mill', 'mason_guild', 'royal_stables', 'ember_farm',
-];
+],
+  3: ['town_well', 'town_waypoint', 'town_house_5', 'royal_stables'],   // weg von Gassen und Straßen
+};
 
 /** Alte Spielstände einmalig auf den Dorfplan umstellen (früher verschobene Objekte, die im neuen Plan umgezogen sind). */
 function migrateTownLayout() {
   const st = G.settlement?.getState?.();
   if (!st || (st.townLayout || 0) >= TOWN_LAYOUT) return;
-  if (st.buildingPositions) for (const id of MOVED_IN_LAYOUT_2) delete st.buildingPositions[id];
+  const from = st.townLayout || 0;
+  if (st.buildingPositions) for (const [v, ids] of Object.entries(MOVED_IN_LAYOUT)) if (+v > from) for (const id of ids) delete st.buildingPositions[id];
   st.townLayout = TOWN_LAYOUT;
   G.save?.autosave?.('town_layout');
 }
@@ -383,15 +390,15 @@ function placeVillage(T, rng) {
   }
 
   // Wohnviertel: Südreihe der Wohngasse (die Nordreihe sind die verschiebbaren Häuser 1, 2 und 4)
-  for (const [id, x] of [['house_b', -19], ['house_a', -28], ['house_a', -37]]) T.lit(id, x, 31, { rot: PI }, { intensity: 10, distance: 7 });
+  for (const [id, x] of [['house_b', -19], ['house_a', -28], ['house_a', -37]]) T.lit(id, x, 32.5, { rot: PI }, { intensity: 10, distance: 7 });
   // Gärten hinter den Häusern, Holz für den Winter, Bänke an der Gasse
   for (const x of [-10, -19, -28, -37]) {
-    T.put('woodpile', x + 2.2, 37.2, { rot: rng.range(-0.3, 0.3) });
-    T.put(rng.chance(0.5) ? 'hay_bale' : 'barrel', x - 2.4, 38.6, { rot: rng.range(0, PI) });
+    T.put('woodpile', x + 2.2, 38.4, { rot: rng.range(-0.3, 0.3) });
+    T.put(rng.chance(0.5) ? 'hay_bale' : 'barrel', x - 2.4, 39.8, { rot: rng.range(0, PI) });
   }
   for (const x of [-16, -25, -36.5]) T.put('woodpile', x + 3.9, 13.4, { rot: PI / 2 });
-  T.put('bench', -17.6, 26.8, { rot: -PI / 2 });
-  T.put('bench', -24.4, 26.8, { rot: PI / 2 });
+  T.put('bench', -19.6, 27.2, { rot: -PI / 2 });
+  T.put('bench', -27.4, 27.2, { rot: PI / 2 });
   T.put('fence_town', -40.4, 36.5, { rot: PI / 2 });
   T.put('fence_town', -5.6, 36.5, { rot: PI / 2 });
 
@@ -409,7 +416,7 @@ function placeVillage(T, rng) {
   for (const [x, z, rot] of lamps) T.lit('lamp_post', x, z, { rot }, { intensity: 14, distance: 8 });
 
   // Wegweiser an den Abzweigungen
-  for (const [x, z, rot] of [[-3.4, -17.5, PI / 2], [-16.6, 4.8, PI], [-3.4, 21.4, PI / 2], [22.8, 5.2, PI]]) T.put('signpost', x, z, { rot });
+  for (const [x, z, rot] of [[-3.4, -17.5, PI / 2], [-16.6, 4.8, PI], [3.3, 18.8, -PI / 2], [22.8, 5.2, PI]]) T.put('signpost', x, z, { rot });
 
   // Torplatz: Wachbank, Vorräte
   T.put('bench', -6.2, -35.5, { rot: PI / 2 });

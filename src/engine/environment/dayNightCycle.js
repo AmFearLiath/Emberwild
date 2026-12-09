@@ -1,286 +1,142 @@
 // ============================================================================
-// EMBERENGINE CLEAN-ROOM REWRITE — DAY/NIGHT & ATMOSPHERE ENGINE
+// Tag und Nacht in den Außengebieten
 // ----------------------------------------------------------------------------
-// Deterministic 24-hour celestial progression with smooth interpolation for:
-// - Sun & Moon orbital trajectory (directional key light vector)
-// - Atmospheric gradients (zenith, horizon, ground bounce, fog)
-// - Dynamic lantern / torch ignition triggers for settlements & keeps
+// Die Uhrzeit kommt aus der Dorfuhr (G.clock, die Uhr unter der Minikarte), damit Licht, HUD und Tagesablauf der
+// Bewohner zusammenpassen. Die Palette eines Gebiets (world.applyPalette) ist seine Nachtstimmung; tagsüber wird
+// zu einer Tagespalette überblendet (Standard unten, je Gebiet über palette.day anpassbar), morgens und abends mit
+// warmem Licht. Innenräume und Dungeons behalten ihre eigene Palette unverändert.
 // ============================================================================
 
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 
-// Reusable scratch objects to eliminate Garbage Collection allocations in 60Hz tick
-const _cTo = new THREE.Color();
+export const DAY_PHASES = { DAWN: 'dawn', DAY: 'day', DUSK: 'dusk', NIGHT: 'night' };
 
-export const DAY_PHASES = {
-  DAWN: 'dawn',
-  DAY: 'day',
-  DUSK: 'dusk',
-  NIGHT: 'night'
-};
+/** Gebiete unter freiem Himmel. */
+const OUTDOOR = new Set(['town', 'greyfields', 'province']);
 
-const PALETTES = {
-  dawn: {
-    startHour: 5.0,
-    endHour: 7.5,
-    dirColor: 0xffa055,
-    dirIntensity: 1.1,
-    hemiSky: 0x5a6888,
-    hemiGround: 0x3a2e24,
-    hemiIntensity: 0.8,
-    fogColor: 0x484252,
-    fogDensity: 0.016,
-    ambientWindows: false
-  },
-  day: {
-    startHour: 7.5,
-    endHour: 17.5,
-    dirColor: 0xffeed8,
-    dirIntensity: 1.6,
-    hemiSky: 0x7aa5d2,
-    hemiGround: 0x4d4234,
-    hemiIntensity: 1.0,
-    fogColor: 0x556070,
-    fogDensity: 0.012,
-    ambientWindows: false
-  },
-  dusk: {
-    startHour: 17.5,
-    endHour: 20.5,
-    dirColor: 0xe85d26,
-    dirIntensity: 1.2,
-    hemiSky: 0x422f4c,
-    hemiGround: 0x2e1a12,
-    hemiIntensity: 0.75,
-    fogColor: 0x3d2836,
-    fogDensity: 0.018,
-    ambientWindows: true
-  },
-  night: {
-    startHour: 20.5,
-    endHour: 5.0,
-    dirColor: 0x5577bb,
-    dirIntensity: 0.65,
-    hemiSky: 0x161b2e,
-    hemiGround: 0x0c0d14,
-    hemiIntensity: 0.45,
-    fogColor: 0x0c101c,
-    fogDensity: 0.022,
-    ambientWindows: true
-  }
+/** Tagesstimmung: klarer, leicht diesiger Himmel über dem Tal (ein Gebiet kann einzelne Werte über palette.day ändern). */
+const DAY = {
+  hemiSky: 0xb4c8dc, hemiGround: 0x5e5040, hemiIntensity: 1.55,
+  sun: 0xfff0d8, sunIntensity: 4.2,
+  fog: 0x9eadbb, fogDensity: 0.0085,
+  horizon: 0xbfcfdd, zenith: 0x4d7db4,
+  saturation: 1.0, vignette: 0.3,
 };
+/** Morgen- und Abendrot. */
+const WARM = { sun: 0xffa262, hemiSky: 0xc7a596, fog: 0x9c8078, horizon: 0xe3a27a, zenith: 0x56609a };
+
+const _a = new THREE.Color(), _b = new THREE.Color(), _w = new THREE.Color();
+const _v = new THREE.Vector3(), _m = new THREE.Vector3();
+const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
 
 export class DayNightCycle {
-  /**
-   * @param {Object} [config]
-   * @param {number} [config.dayDurationMinutes=20] - Real-world minutes for a full 24-hour in-game day
-   * @param {number} [config.startHour=10.0] - Starting time in hours (0.0 to 24.0)
-   * @param {boolean} [config.paused=false]
-   */
+  /** @param {{dayDurationMinutes?: number, startHour?: number, paused?: boolean}} [config] */
   constructor(config = {}) {
-    this.dayDurationMinutes = config.dayDurationMinutes ?? 20;
+    this.dayDurationMinutes = config.dayDurationMinutes ?? 20;   // nur ohne Dorfuhr
     this.currentHour = config.startHour ?? 10.0;
     this.paused = !!config.paused;
     this.timeScale = 1.0;
-
     this.currentPhase = DAY_PHASES.DAY;
     this._lastPhase = null;
-
-    // Celestial vector caches
-    this.sunVector = new THREE.Vector3();
-    this.moonVector = new THREE.Vector3();
-
-    // Interpolated output values
-    this.interpolated = {
-      dirColor: new THREE.Color(),
-      dirIntensity: 1.0,
-      dirPosition: new THREE.Vector3(),
-      hemiSky: new THREE.Color(),
-      hemiGround: new THREE.Color(),
-      hemiIntensity: 0.8,
-      fogColor: new THREE.Color(),
-      fogDensity: 0.015,
-      torchesActive: false
-    };
-
+    this.daylight = 1;      // 0 Nacht … 1 voller Tag
+    this.warmth = 0;        // Morgen-/Abendrot
     this.subscribers = new Set();
   }
 
-  /**
-   * Advance simulation time by delta seconds
-   * @param {number} dtSeconds 
-   */
   update(dtSeconds) {
-    if (this.paused || dtSeconds <= 0) return;
-
-    // 24 game hours / (dayDurationMinutes * 60 seconds)
-    const hoursPerSecond = 24.0 / (this.dayDurationMinutes * 60.0);
-    this.currentHour = (this.currentHour + dtSeconds * hoursPerSecond * this.timeScale) % 24.0;
-    if (this.currentHour < 0) this.currentHour += 24.0;
-
-    this._evaluatePhaseAndInterpolation();
-    this._applyToWorld();
+    if (this.paused) return;
+    const t = G.clock?.getTime?.();
+    if (t) this.currentHour = t.hour + t.minute / 60;
+    else if (dtSeconds > 0) this.currentHour = (this.currentHour + dtSeconds * 24 / (this.dayDurationMinutes * 60) * this.timeScale) % 24;
+    this._evaluate();
+    this._apply();
   }
 
-  /**
-   * Calculate active phase and interpolate color/lighting parameters
-   */
-  _evaluatePhaseAndInterpolation() {
+  _evaluate() {
     const h = this.currentHour;
-
-    // Determine current phase
-    let phase = DAY_PHASES.NIGHT;
-    if (h >= 5.0 && h < 7.5) phase = DAY_PHASES.DAWN;
-    else if (h >= 7.5 && h < 17.5) phase = DAY_PHASES.DAY;
-    else if (h >= 17.5 && h < 20.5) phase = DAY_PHASES.DUSK;
-
+    // hell ab 5 Uhr, voller Tag 8–17 Uhr, Abenddämmerung bis 21:30
+    this.daylight = h < 12 ? smooth(4.8, 8, h) : 1 - smooth(17, 21.5, h);
+    this.warmth = Math.max(Math.exp(-(((h - 6.6) / 1.2) ** 2)), Math.exp(-(((h - 19.2) / 1.4) ** 2)));
+    const phase = h >= 5 && h < 8 ? DAY_PHASES.DAWN : h >= 8 && h < 17.5 ? DAY_PHASES.DAY : h >= 17.5 && h < 21.5 ? DAY_PHASES.DUSK : DAY_PHASES.NIGHT;
     this.currentPhase = phase;
     if (this._lastPhase !== phase) {
-      this._notifyPhaseChange(phase);
       this._lastPhase = phase;
-    }
-
-    // Determine keyframes to interpolate between
-    let from, to, t;
-    if (h >= 5.0 && h < 7.5) {
-      from = PALETTES.night; to = PALETTES.dawn; t = (h - 5.0) / 2.5;
-    } else if (h >= 7.5 && h < 11.0) {
-      from = PALETTES.dawn; to = PALETTES.day; t = (h - 7.5) / 3.5;
-    } else if (h >= 11.0 && h < 17.5) {
-      from = PALETTES.day; to = PALETTES.day; t = 1.0;
-    } else if (h >= 17.5 && h < 20.5) {
-      from = PALETTES.day; to = PALETTES.dusk; t = (h - 17.5) / 3.0;
-    } else if (h >= 20.5 && h < 23.0) {
-      from = PALETTES.dusk; to = PALETTES.night; t = (h - 20.5) / 2.5;
-    } else {
-      from = PALETTES.night; to = PALETTES.night; t = 1.0;
-    }
-
-    // Smoothstep easing for natural lighting transitions
-    const smoothT = t * t * (3 - 2 * t);
-
-    // Color & Intensity lerping (Zero-GC with preallocated scratch color)
-    this.interpolated.dirColor.set(from.dirColor).lerp(_cTo.set(to.dirColor), smoothT);
-    this.interpolated.dirIntensity = THREE.MathUtils.lerp(from.dirIntensity, to.dirIntensity, smoothT);
-
-    this.interpolated.hemiSky.set(from.hemiSky).lerp(_cTo.set(to.hemiSky), smoothT);
-    this.interpolated.hemiGround.set(from.hemiGround).lerp(_cTo.set(to.hemiGround), smoothT);
-    this.interpolated.hemiIntensity = THREE.MathUtils.lerp(from.hemiIntensity, to.hemiIntensity, smoothT);
-
-    this.interpolated.fogColor.set(from.fogColor).lerp(_cTo.set(to.fogColor), smoothT);
-    this.interpolated.fogDensity = THREE.MathUtils.lerp(from.fogDensity, to.fogDensity, smoothT);
-
-    this.interpolated.torchesActive = (h >= 19.0 || h < 6.0);
-
-    // Celestial orbital arc
-    // Sun rises at 6:00 (East, +X), peaks at 12:00 (South, zenith +Y, +Z), sets at 18:00 (West, -X)
-    const sunAngle = ((h - 6.0) / 24.0) * Math.PI * 2.0;
-    const isDay = (h >= 5.5 && h <= 18.5);
-
-    if (isDay) {
-      this.sunVector.set(
-        Math.cos(sunAngle) * 50.0,
-        Math.max(12.0, Math.sin(sunAngle) * 65.0),
-        Math.sin(sunAngle) * 35.0
-      );
-      this.interpolated.dirPosition.copy(this.sunVector);
-    } else {
-      // Moon follows opposite trajectory
-      const moonAngle = sunAngle + Math.PI;
-      this.moonVector.set(
-        Math.cos(moonAngle) * 50.0,
-        Math.max(15.0, Math.sin(moonAngle) * 60.0),
-        Math.sin(moonAngle) * 35.0
-      );
-      this.interpolated.dirPosition.copy(this.moonVector);
+      G.events?.emit?.('daynight:phase_changed', { phase, hour: h });
     }
   }
 
-  /**
-   * Apply calculated parameters to game lights, fog and sky if available
-   */
-  _applyToWorld() {
-    if (!G.scene) return;
+  /** Mischt die Nachtpalette des Gebiets mit der Tagespalette. */
+  _apply() {
+    const cur = G.world?.current, p = G.world?.palette;
+    if (!G.scene || !cur || !p || !OUTDOOR.has(cur.id) || !G.lights) return;
+    const D = p.day ? { ...DAY, ...p.day } : DAY;
+    const k = this.daylight, w = this.warmth * 0.85;
+    const mix = (night, day, warm) => {
+      _a.set(night ?? 0x000000); _b.set(day);
+      if (warm !== undefined && w > 0) _b.lerp(_w.set(warm), w);
+      return _a.lerp(_b, k);
+    };
+    const lerp = (a, b) => (a ?? b) + (b - (a ?? b)) * k;
 
-    // Apply to Directional Key Light & Hemisphere Fill
-    if (G.lights) {
-      if (typeof G.lights.setHemi === 'function') {
-        G.lights.setHemi({
-          sky: this.interpolated.hemiSky,
-          ground: this.interpolated.hemiGround,
-          intensity: this.interpolated.hemiIntensity
-        });
-      }
-      if (typeof G.lights.setDir === 'function') {
-        G.lights.setDir({
-          color: this.interpolated.dirColor,
-          intensity: this.interpolated.dirIntensity,
-          pos: [
-            this.interpolated.dirPosition.x,
-            this.interpolated.dirPosition.y,
-            this.interpolated.dirPosition.z
-          ]
-        });
+    // Sonnenbahn: Aufgang im Osten (+X), mittags im Süden (+Z), Untergang im Westen
+    const ang = ((this.currentHour - 6) / 12) * Math.PI;
+    _v.set(Math.cos(ang), Math.max(0.22, Math.sin(ang)) * 1.25, 0.5).normalize();
+    const md = p.moonDir || [-0.58, 0.62, 0.6];
+    _m.set(md[0], md[1], md[2]).normalize().lerp(_v, k).normalize();
+
+    G.lights.setHemi({ sky: mix(p.hemiSky, D.hemiSky, WARM.hemiSky), ground: _b.set(p.hemiGround ?? 0x222222).lerp(_w.set(D.hemiGround), k), intensity: lerp(p.hemiIntensity, D.hemiIntensity) });
+    G.lights.setKey({ color: mix(p.moon, D.sun, WARM.sun), intensity: lerp(p.moonIntensity, D.sunIntensity) * (1 - 0.25 * w), dir: [_m.x, _m.y, _m.z] });
+
+    const fog = G.scene.fog;
+    if (fog) {
+      fog.color.copy(mix(p.fog, D.fog, WARM.fog));
+      fog.density = lerp(p.fogDensity, D.fogDensity);
+      if (G.scene.background?.isColor) G.scene.background.copy(fog.color);
+    }
+
+    // Himmelskuppel: Farben, und tagsüber steht dort die Sonne statt des Mondes
+    if (this._skyFor !== cur) { this._skyFor = cur; this._sky = cur.group?.getObjectByName?.('sky') || null; this._sat = this._vig = undefined; }
+    const sky = this._sky;
+    const u = sky?.material?.uniforms;
+    if (u?.uHorizon) {
+      const base = sky.userData.night || (sky.userData.night = { horizon: u.uHorizon.value.clone(), zenith: u.uZenith.value.clone(), moonDir: u.uMoonDir.value.clone(), moon: u.uMoonColor.value.clone() });
+      u.uHorizon.value.copy(base.horizon).lerp(_b.set(D.horizon).lerp(_w.set(WARM.horizon), w), k);
+      u.uZenith.value.copy(base.zenith).lerp(_b.set(D.zenith).lerp(_w.set(WARM.zenith), w * 0.6), k);
+      if (k > 0.5) { u.uMoonDir.value.copy(_v); u.uMoonColor.value.set(0xfff2d0).multiplyScalar(0.35 + 0.65 * w); }
+      else { u.uMoonDir.value.copy(base.moonDir); u.uMoonColor.value.copy(base.moon).multiplyScalar(1 - k * 2); }
+    }
+
+    // Farbsättigung und Vignette: nachts gedämpft, tagsüber offen (nur bei spürbarer Änderung neu setzen)
+    if (G.post?.setGrading && p.grading) {
+      const sat = lerp(p.grading.saturation ?? 1, D.saturation), vig = lerp(p.grading.vignette ?? 0.4, D.vignette);
+      if (Math.abs(sat - (this._sat ?? -1)) > 0.004 || Math.abs(vig - (this._vig ?? -1)) > 0.004) {
+        this._sat = sat; this._vig = vig;
+        G.post.setGrading({ saturation: sat, vignette: vig });
       }
     }
 
-    // Apply to Fog & Background
-    if (G.scene.fog && G.scene.fog.color) {
-      G.scene.fog.color.copy(this.interpolated.fogColor);
-      G.scene.fog.density = this.interpolated.fogDensity;
-    }
-    if (G.scene.background && G.scene.background.isColor) {
-      G.scene.background.copy(this.interpolated.fogColor);
-    }
-
-    // Inform subscribers
-    for (const callback of this.subscribers) {
-      try {
-        callback(this);
-      } catch (err) {
-        console.error('[DayNightCycle] Callback error:', err);
-      }
+    for (const cb of this.subscribers) {
+      try { cb(this); } catch (err) { console.error('[DayNightCycle] Callback error:', err); }
     }
   }
 
-  _notifyPhaseChange(newPhase) {
-    if (G.events?.emit) {
-      G.events.emit('daynight:phase_changed', { phase: newPhase, hour: this.currentHour });
-    }
-  }
-
-  /**
-   * Set specific time of day in hours (0.0 .. 24.0)
-   * @param {number} hour 
-   */
+  /** Uhrzeit setzen (0–24). Mit Dorfuhr wird deren Phase passend gestellt. */
   setTime(hour) {
-    this.currentHour = Math.max(0, Math.min(24.0, hour)) % 24.0;
-    this._evaluatePhaseAndInterpolation();
-    this._applyToWorld();
+    this.currentHour = ((hour % 24) + 24) % 24;
+    this._evaluate();
+    this._apply();
   }
 
-  /**
-   * Subscribe to cycle update ticks
-   * @param {Function} cb 
-   */
   subscribe(cb) {
     this.subscribers.add(cb);
     return () => this.subscribers.delete(cb);
   }
 
-  /**
-   * Get human readable 24h clock string e.g. "14:30"
-   */
   getFormattedTime() {
-    const totalMinutes = Math.floor(this.currentHour * 60);
-    const hh = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
-    const mm = String(totalMinutes % 60).padStart(2, '0');
-    return `${hh}:${mm}`;
+    const m = Math.floor(this.currentHour * 60);
+    return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   }
 
-  dispose() {
-    this.subscribers.clear();
-  }
+  dispose() { this.subscribers.clear(); }
 }
-

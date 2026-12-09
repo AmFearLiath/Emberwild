@@ -7,7 +7,7 @@ import { G } from '../core/G.js';
 import { t } from '../core/i18n.js';
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB, addCollider, removeCollider } from './common.js';
 import { ringTexture } from './waypoints.js';
-import { TOWN_POIS, VILLAGER_PROFILES } from '../npcs/villagerAI.js?v=80';
+import { TOWN_POIS, VILLAGER_PROFILES } from '../npcs/villagerAI.js?v=81';
 import { TOWN_WORKERS, WORKER_RANKS, PROMOTION_COSTS } from './settlementWorkers.js?v=79';
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 import { SETTLEMENT_INCIDENTS, calculateDefenseScore, pickNextIncident, registerSettlementIncident, getIncidentText, MAJOR_CRISES, pickNextMajorCrisis, registerMajorCrisis, getMajorCrisisText, calculateMasterCrisisChance } from './settlementCrises.js?v=79';
@@ -215,11 +215,11 @@ export const BUILDING_DEFS = [
     icon: '🐎',
     category: 'Natur & Landwirtschaft',
     categoryGroups: ['nature'],
-    x: 25.0,
-    z: 16.0,
+    x: 28.5,
+    z: 15.0,
     rot: Math.PI,
     radius: 4.8,
-    workSpot: { x: 25.0, z: 12.0, rot: 0 },
+    workSpot: { x: 28.5, z: 11.0, rot: 0 },
     desc: 'Beheimatet gezähmte Reitpferde und treue Begleithunde auf den Südost-Koppeln von Hallstein, mit offenem Zugang zum Dorf.',
     tiers: [
       {
