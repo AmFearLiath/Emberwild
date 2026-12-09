@@ -79,10 +79,8 @@ export class Input {
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.reset(); });
     document.addEventListener('mouseleave', () => { if (!this.locked) { this.mouse.inside = false; this._hasReal = false; } });
     document.addEventListener('pointerlockchange', () => this._lockChanged());
-    document.addEventListener('pointerlockerror', () => {
-      this._lockAsked = performance.now() + 1500;
-      if (++this._lockFails >= 3) this.lockUnavailable = true;
-    });
+    // Ablehnungen (z. B. kurz nach ESC) sind vorübergehend: später erneut versuchen, nie dauerhaft aufgeben
+    document.addEventListener('pointerlockerror', () => { this._lockAsked = performance.now() + 1200; this._lockFails++; });
   }
 
   /** Für Kompatibilität: die Belegung wird bei jeder Abfrage direkt aus den Einstellungen gelesen. */
@@ -241,13 +239,15 @@ export class Input {
   _lockFailed(err) {
     this._lockAsked = performance.now() + 1500;
     const name = err?.name || '';
-    if (name === 'WrongDocumentError' || name === 'NotSupportedError' || ++this._lockFails >= 3) this.lockUnavailable = true;
+    this._lockFails++;
+    if (name === 'WrongDocumentError' || name === 'NotSupportedError') this.lockUnavailable = true;
   }
 
   unlockPointer() { if (this.locked) document.exitPointerLock?.(); }
 
   _lockChanged() {
-    if (!this.locked) this.mouse.worldDown.fill(false);
+    if (this.locked) this._lockFails = 0;
+    else this.mouse.worldDown.fill(false);
     this.lookDX = 0; this.lookDY = 0;
     this._applyAim();
   }
@@ -283,6 +283,24 @@ export class Input {
     this.mouse.y = r.top + (1 - AIM_NDC.y) / 2 * r.height;
     cross.style.left = `${this.mouse.x}px`;
     cross.style.top = `${this.mouse.y}px`;
+  }
+
+  /** Hinweis, solange die Maus eingefangen werden soll, der Browser sie aber (noch) nicht hergibt. */
+  setLockHint(on) {
+    on = !!on && !this.lockUnavailable;
+    if (on === !!this._hintOn) return;
+    this._hintOn = on;
+    if (!this._hint) {
+      const el = document.createElement('div');
+      el.id = 'ew-lock-hint';
+      el.style.cssText = 'position:fixed;left:50%;top:14%;transform:translateX(-50%);pointer-events:none;z-index:50;'
+        + 'padding:4px 12px;border-radius:4px;background:rgba(10,8,6,.62);color:#f3d9b0;font:13px/1.4 sans-serif;'
+        + 'text-shadow:0 1px 2px #000;display:none;';
+      el.textContent = G.t?.('controls.lock_hint') ?? 'Klicke ins Spiel, um die Maus einzufangen';
+      document.body.append(el);
+      this._hint = el;
+    }
+    this._hint.style.display = on ? 'block' : 'none';
   }
 
   _crosshair() {

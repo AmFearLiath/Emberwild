@@ -134,7 +134,8 @@ export function locate(target, area, level, quests) {
     // no direct exit on this level: take the stairs toward it (deeper areas: down, the surface: up)
     if (!e && hop !== cur.id) e = entranceTo(built, cur.id, cur.id, curLevel, (DEPTH[hop] ?? 0) > (DEPTH[cur.id] ?? 0) ? 99 : 0);
     if (!e) return null;
-    const label = hop === cur.id ? `To ${areaName(cur.id)} ${level ? `level ${level}` : ''}`.trim() : `To ${areaName(hop)}`;
+    const to = G.i18n?.locale === 'en' || G.settings?.get?.('language') === 'en' ? 'To' : 'Nach';
+    const label = hop === cur.id ? `${to} ${areaName(cur.id)} ${level ? `(${level})` : ''}`.trim() : `${to} ${areaName(hop)}`;
     return { x: e.x, z: e.z, r: e.r || 2, label, kind: 'entrance', route: true };
   }
   // quest world objects (Wren, the Weeping Shrine, pureCinder, rescues)
@@ -252,8 +253,8 @@ export class QuestMarkers {
       const marks = [];
       for (const t of list) {
         const key = `${Math.round(t.x)}:${Math.round(t.z)}`;
-        if (seen.has(key)) { if (t.focus) seen.get(key).kind = 'quest'; continue; }
-        const m = { id: `quest:${t.questId}`, questId: t.questId, x: t.x, z: t.z, kind: t.focus ? 'quest' : (t.kind === 'npc' ? 'npc' : 'objective'), label: t.label };
+        if (seen.has(key)) { const o = seen.get(key); if (t.focus) { o.kind = 'quest'; o.focus = true; o.color = '#ffb347'; } if (t.glyph === '?' || (t.glyph && !o.glyph)) o.glyph = t.glyph; continue; }
+        const m = { id: `quest:${t.questId}`, questId: t.questId, x: t.x, z: t.z, kind: t.focus ? 'quest' : 'objective', label: t.label, glyph: t.glyph || null, focus: !!t.focus };
         if (t.focus) m.color = '#ffb347';
         seen.set(key, m);
         marks.push(m);

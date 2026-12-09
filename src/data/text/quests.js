@@ -59,7 +59,7 @@ export const QUESTS = [
   },
   {
     id: 'silentBell', kind: 'main', order: 2, title: 'The Tower That Rings Itself', giver: 'oda',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Climb the Chiming Tower and bring the Timekeeper to rest.',
     description: 'Maren Lichtweg recognises your mother\'s shard at once. Aleit can only have meant one tower: the Chiming Tower at the north end of the Wendelauen. For weeks its bell has rung with no hand on the rope, and every stroke draws more of the withered. Follow the north road and find out who keeps the beat.',
     objectives: [
@@ -74,7 +74,7 @@ export const QUESTS = [
   },
   {
     id: 'beneathChapel', kind: 'main', order: 3, title: 'Beneath the Chiming Tower', giver: 'oda',
-    requires: ['silentBell'],
+    requires: ['silentBell'], autoStart: true,
     summary: 'Descend into the Sunken Archive and take Archivist Morvel\'s key.',
     description: 'The inscription in the tower bears your father\'s mark and points downward: to an archive from before the Breaking that has stood under water for centuries. Its archivist never left. He keeps the key to the deep stair.',
     objectives: [
@@ -103,7 +103,7 @@ export const QUESTS = [
   },
   {
     id: 'intoHollow', kind: 'main', order: 5, title: 'Into the Ember Shafts', giver: 'oda',
-    requires: ['whatSleeps'],
+    requires: ['whatSleeps'], autoStart: true,
     summary: 'Cross the Ember Shafts, defeat the Shaftbreaker and open the gate to the Silent Station.',
     description: 'Your father\'s plans show old power conduits from Uldrun that have lain open and glowing since the Breaking. A digging machine still works down there, blind and without orders. Behind it lies the gate of the station.',
     objectives: [
@@ -132,7 +132,7 @@ export const QUESTS = [
   // ── side quests ─────────────────────────────────────────────────────────
   {
     id: 'lostInGrey', kind: 'side', order: 7, title: 'Lost in the Meadows', giver: 'tobin',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Find Jorin\'s daughter Ilka at the old Markhof farm.',
     description: 'Ilka slipped out at dusk to fetch her mother\'s shawl from the Markhof farm west of the north road. Then the witherlings came. Her father Jorin cannot fight. He can only ask for help.',
     objectives: [
@@ -146,7 +146,7 @@ export const QUESTS = [
   },
   {
     id: 'weepingShrine', kind: 'side', order: 8, title: 'The Weeping Stone', giver: 'hesk',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Calm the disturbed resonance site at the Ancestors\' Grove.',
     description: 'Old Gerlach swears the stone at the Ancestors\' Grove is weeping ember again, and witherlings come from everywhere to drink from it. Touch the stone, hold your ground and bring it to rest.',
     objectives: [
@@ -161,7 +161,7 @@ export const QUESTS = [
   },
   {
     id: 'nameInAsh', kind: 'side', order: 9, title: 'A Name in the Earth', giver: 'aldric',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Hunt the rare elite witherling Brakk Earth-Eater at the Ancestors\' Grove.',
     description: 'Brakk was the gravedigger at the Ancestors\' Grove until the ember withered him. Hedda Brunnhart\'s brother was the last to see him and never came back. Now Brakk eats his way through the soil of the grove. Hedda wants it to stop.',
     objectives: [
@@ -174,7 +174,7 @@ export const QUESTS = [
   },
   {
     id: 'trappedInTheCrypt', kind: 'side', order: 10, title: 'Der verschollene Steinmetz', giver: 'bram',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Rette Meister Voran aus den alten Grüften der Wendelauen.',
     description: 'Hauptmann Hagen berichtet, dass Meister Voran auf der Suche nach alten Fundamentsteinen in die Nähe der alten Gruft ging und von Welklingen eingeschlossen wurde. Finde ihn und bringe ihn sicher nach Hallstein zurück.',
     objectives: [
@@ -188,7 +188,7 @@ export const QUESTS = [
   },
   {
     id: 'theForgottenGreenhouse', kind: 'side', order: 11, title: 'Das vergessene Gewächshaus', giver: 'senna',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Rette Alchemistin Lyra im überwucherten Konservatorium der Wendelauen.',
     description: 'Senna sorgt sich um Lyra, eine fähige Erz-Alchemistin, die sich in den Ruinen des alten Klostergartens verschanzt hat, um seltene Sporenproben vor der Glutbrut zu bewahren.',
     objectives: [
@@ -202,7 +202,7 @@ export const QUESTS = [
   },
   {
     id: 'theIronHound', kind: 'side', order: 12, title: 'Die Jagd nach der Eisenbestie', giver: 'garrick',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Finde Bestienmeister Theron in den östlichen Einöden der Wendelauen.',
     description: 'Garrick sucht Theron, einen erfahrenen Züchter und Fährtenleser, der einem gepanzerten Glut-Wolf nachgestellt ist. Stehe ihm bei und lade ihn in die königlichen Stallungen ein.',
     objectives: [
@@ -216,7 +216,7 @@ export const QUESTS = [
   },
   {
     id: 'kindleTheFlame', kind: 'side', order: 13, title: 'Die ewige Glut', giver: 'hesk',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Entfache die ewige Flamme der Runen-Schmiede mit Kaelen.',
     description: 'Dorfältester Gerlach erzählt von Akolyth Kaelen, der ein uraltes Ritual vorbereitet hat, um die Esse der Runenschmiede mit unvergänglicher Glut zu weihen.',
     objectives: [
@@ -230,7 +230,7 @@ export const QUESTS = [
   },
   {
     id: 'theAshHarvest', kind: 'side', order: 14, title: 'Die Rettung der Herbsternte', giver: 'gerwin',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Berge das uralte Saatgut aus den Ruinen der verlassenen Holloway-Farm.',
     description: 'Bauer Gerwin benötigt keimfähiges Ur-Saatgut, um die Getreidefelder der Ember-Farm zu bestellen. Auf der Holloway-Farm im Osten lagern die letzten Säcke, bewacht von Glutplünderern.',
     objectives: [
@@ -244,7 +244,7 @@ export const QUESTS = [
   },
   {
     id: 'lostLivestock', kind: 'side', order: 15, title: 'Das verlorene Vieh', giver: 'martha',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Spüre 3 verirrte Nutztiere in den Wendelauen auf und bringe sie heim.',
     description: 'Bäuerin Martha vermisst ihre wertvollen Schafe und Kühe, die bei einem Monsterüberfall in die Weiten der Wendelauen geflohen sind. Finde die Tiere und sichere sie.',
     objectives: [
@@ -257,7 +257,7 @@ export const QUESTS = [
   },
   {
     id: 'purifyTwelveGroves', kind: 'side', order: 16, title: 'Die Läuterung der Zwölf Haine', giver: 'senna',
-    requires: ['ashAtTheGate'],
+    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
     summary: 'Befreie alle 12 uralten Schrein-Heiligtümer und begrüne das gesamte Land.',
     description: 'Hain-Hüterin Senna spürt die tiefen Wunden der Erde. Zwölf alte Schrein-Heiligtümer sind von der Glut korrumpiert. Bestehe die Läuterungsprüfungen der Wächter, um das gesamte Tal wieder aufblühen zu lassen.',
     objectives: [

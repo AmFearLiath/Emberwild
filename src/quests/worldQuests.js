@@ -319,15 +319,15 @@ export class WorldQuests {
       if (p) G.fx?.burst?.('ember', p.pos.x, 1.1, p.pos.z, { count: 14, scale: 0.6 });
     }
     this.q.notify({ type: 'interact', target: 'aleit', area: 'greyfields' });
-    this._aleitFade = 4;
+    this._aleitFade = 1.6;   // kurz nachklingen lassen, dann legt sie sich hin
   }
 
   _updatePrologue(dt) {
     if (this.area !== 'greyfields') return;
     // Aleit schläft ein
-    if (this._aleitFade > 0 && this.aleit?.mixer) {
-      this._aleitFade = Math.max(0, this._aleitFade - dt);
-      this.aleit.mixer.timeScale = this._aleitFade / 4;
+    if (this._aleitFade > 0 && this.aleit) {
+      this._aleitFade -= dt;
+      if (this._aleitFade <= 0) { this._aleitFade = 0; this.aleit.lieDown?.({ shift: 0.35 }); }
     }
     // die erste Horde: kommt, sobald der Held nach dem Abschied in die Nähe des Tors kommt
     if (this._hordeArmed) return;
@@ -652,7 +652,7 @@ export class WorldQuests {
       r: 2.4,
       y: 1.5,
       label: 'Reiner Glutstein',
-      sub: 'Glutstein bergen [E]',
+      sub: 'Glutstein bergen [F]',
       color: '#ffa500',
       object: cg,
       highlight: cg,
@@ -838,7 +838,7 @@ export class WorldQuests {
       r: 2.6,
       y: 1.2,
       label: '🌾 Uraltes Saatgut',
-      sub: 'Saatgutsack bergen [E]',
+      sub: 'Saatgutsack bergen [F]',
       color: '#ffd700',
       object: group,
       kind: 'loot',
@@ -888,7 +888,7 @@ export class WorldQuests {
 
           if (animal._interactHandle) {
             animal._interactHandle.label = `🐾 [Quest] ${sp.name}`;
-            animal._interactHandle.sub = 'Beruhigen & Heimschicken [E] · Zähmen & Ställe [Klick]';
+            animal._interactHandle.sub = 'Beruhigen & Heimschicken [F] · Zähmen & Ställe [Klick]';
             animal._interactHandle.color = '#77ffaa';
           }
         }).catch(() => {});
@@ -1096,7 +1096,7 @@ export class WorldQuests {
       r: 2.8,
       y: 1.2,
       label: '🐺 Schädel des Alpha-Wolfs',
-      sub: 'Trophäe an dich nehmen [E]',
+      sub: 'Trophäe an dich nehmen [F]',
       color: '#ff5533',
       object: group,
       kind: 'loot',

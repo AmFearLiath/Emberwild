@@ -285,7 +285,7 @@ export class ViewCamera {
   get wantsPointerLock() {
     if (this.activeView !== 'third' || this.mode !== 'follow' || G.state !== 'playing') return false;
     if (G.settings?.get?.('tpMouseLook') === false || G.buildMode?.active) return false;
-    if ((G.ui?.stack?.length || 0) > 0 || G.ui?.photo?.active) return false;
+    if ((G.ui?.stack?.length || 0) > 0 || G.ui?.photo?.active || G.ui?.popupOpen?.()) return false;
     return !G.input?.alt;   // Alt gedrückt: Zeiger frei, um Beute-Schilder oder die Leiste anzuklicken
   }
 
@@ -295,6 +295,7 @@ export class ViewCamera {
     inp.setAimMode?.(want);   // Fadenkreuz + Weltzeiger in der Mitte, auch wenn der Browser nicht einfangen kann
     if (want && !inp.locked && navigator.userActivation?.isActive) inp.lockPointer();
     else if (!want && inp.locked) inp.unlockPointer();
+    inp.setLockHint?.(want && !inp.locked);
   }
 
   _handleControls(dt, inp, third, prof) {
@@ -310,15 +311,6 @@ export class ViewCamera {
       if (inp.locked || !inp.mouse.overUI) {
         this.yaw = wrapAngle(this.yaw - inp.lookDX * sens);
         this.tpPitch = THREE.MathUtils.clamp(this.tpPitch + inp.lookDY * sens * 0.8, prof.pitchMin, prof.pitchMax);
-      }
-      // ohne Pointer Lock stößt der echte Zeiger irgendwann an den Fensterrand: dort weiterdrehen
-      if (!inp.locked) {
-        const nx = inp.real?.ndcX ?? 0;
-        const edge = Math.abs(nx) - 0.88;
-        if (edge > 0 || !inp.mouse.inside) {
-          const k = inp.mouse.inside ? Math.min(1, edge / 0.12) : 1;
-          this.yaw = wrapAngle(this.yaw - Math.sign(nx || 1) * 2.2 * k * (G.settings?.get?.('mouseSensitivity') ?? 1) * dt);
-        }
       }
     }
 

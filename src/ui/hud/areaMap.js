@@ -273,7 +273,7 @@ export const MARKER_COLORS = {
 };
 
 /** Draw one marker glyph centred at (x, y); s = size multiplier (screen px). */
-export function drawMarker(ctx, kind, x, y, s = 1, color) {
+export function drawMarker(ctx, kind, x, y, s = 1, color, glyph = null) {
   const col = color || MARKER_COLORS[kind] || '#ffffff';
   ctx.save();
   ctx.translate(x, y);
@@ -302,7 +302,10 @@ export function drawMarker(ctx, kind, x, y, s = 1, color) {
       ctx.shadowColor = col; ctx.shadowBlur = 8;
       ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(6, 0); ctx.lineTo(0, 8); ctx.lineTo(-6, 0); ctx.closePath();
       ctx.stroke(); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.fillStyle = '#2a1a04'; ctx.fillRect(-1, -4.5, 2, 5); ctx.fillRect(-1, 2, 2, 2);
+      if (glyph === '?') {
+        ctx.fillStyle = '#2a1a04'; ctx.font = '900 10px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('?', 0, 0.5);
+      } else { ctx.fillStyle = '#2a1a04'; ctx.fillRect(-1, -4.5, 2, 5); ctx.fillRect(-1, 2, 2, 2); }
       break;
     }
     case 'crisis': {
@@ -326,6 +329,28 @@ export function drawMarker(ctx, kind, x, y, s = 1, color) {
     case 'danger': { ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, 7); ctx.fill(); break; }
     default: { ctx.beginPath(); ctx.arc(0, 0, 4, 0, 7); ctx.stroke(); ctx.fill(); }
   }
+  ctx.restore();
+}
+
+/** Questmarker auf Karten: größer, pulsierend, zuletzt gezeichnet (über NPC-Punkten). */
+export function drawQuestMarker(ctx, mk, x, y, s = 1) {
+  const t = (typeof performance !== 'undefined' ? performance.now() : 0) / 1000;
+  const pulse = 0.5 + 0.5 * Math.sin(t * 4 + (mk.x || 0));
+  const col = mk.color || MARKER_COLORS.quest;
+  ctx.save();
+  ctx.globalAlpha = 0.25 + 0.3 * pulse;
+  ctx.fillStyle = col;
+  ctx.beginPath(); ctx.arc(x, y, (9 + pulse * 4) * s, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  drawMarker(ctx, 'quest', x, y, s * (mk.focus ? 1.15 : 1), col, mk.glyph || null);
+}
+
+/** Pfeil am Kartenrand zu einem Questziel außerhalb des Ausschnitts. */
+export function drawRimPointer(ctx, x, y, angle, color, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-5, -7); ctx.lineTo(-1.5, 0); ctx.lineTo(-5, 7); ctx.closePath();
+  ctx.fillStyle = color; ctx.shadowColor = color; ctx.shadowBlur = 8; ctx.fill();
+  ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.lineWidth = 1.4; ctx.stroke();
   ctx.restore();
 }
 

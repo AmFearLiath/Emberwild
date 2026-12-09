@@ -210,8 +210,8 @@ export class Animal {
       y: 1.25,
       label: this.isQuestTarget ? `🐾 [Quest] ${this.name}` : `[${tierDef.shortName} · ${rarityDef.name}] ${this.name}`,
       sub: this.isQuestTarget
-        ? 'Beruhigen & Heimschicken [E]'
-        : '[E / Klick] Interagieren (Füttern, Reiten, Jagen)',
+        ? 'Beruhigen & Heimschicken [F]'
+        : '[F / Klick] Interagieren (Füttern, Reiten, Jagen)',
       color: this.isQuestTarget ? '#77ffaa' : rarityDef.color,
       object: this.root,
       onUse: () => {

@@ -256,7 +256,7 @@ export class Player {
           }
         }
       }
-      if (input.pressed('dodge')) {
+      if (input.pressed('dodge') && !G.ui?.popupOpen?.() && !G.ui?.isOpen?.('dialogue')) {
         let dx, dz;
         if (wasdActive) { dx = wantX; dz = wantZ; }
         else if (this.path.length) { dx = this.path[0].x - this.pos.x; dz = this.path[0].z - this.pos.z; }

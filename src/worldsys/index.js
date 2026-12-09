@@ -70,7 +70,7 @@ export function installWorldsys(loop) {
   const panel = new WaypointPanel(); panel.init();
   const crownPanel = new SettlementPanel(); crownPanel.init();
   const buildModeUI = new BuildModeUI(); buildModeUI.init();
-  const breedingPanel = new BreedingPanel(); breedingPanel.init();
+  const breedingPanel = G.ui.breedingPanel = new BreedingPanel(); breedingPanel.init();
   const buildingWindow = G.buildingWindow = new BuildingWindow(); buildingWindow.init();
   const crisisModal = G.crisisModal = new CrisisModal(); crisisModal.init();
   const settlementDispatch = G.settlementDispatch = new SettlementDispatch(); settlementDispatch.init();

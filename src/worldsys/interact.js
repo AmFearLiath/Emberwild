@@ -142,7 +142,13 @@ export class Interact {
     if (e.button !== 0 || G.state !== 'playing' || !G.player || !G.player.alive) return false;
     const h = this.hovered && this.isEnabled(this.hovered) ? this.hovered : this._pick();
     if (!h) { this.pending = null; return false; }
+    return this.walkUse(h);
+  }
+
+  /** Benutzen, wenn in Reichweite – sonst hinlaufen und bei Ankunft benutzen (Klick und Interaktionstaste). */
+  walkUse(h) {
     const p = G.player;
+    if (!p || !this.isEnabled(h)) return false;
     const d = Math.hypot(p.pos.x - h.x, p.pos.z - h.z);
     G.fx?.ring(h.x, h.z, 0xffc870, h.r + 0.5, 0.3, { startRadius: h.r * 0.5, thickness: 0.25, intensity: 1.4 });
     if (d <= h.r + REACH || !h.walk) { this.use(h); return true; }

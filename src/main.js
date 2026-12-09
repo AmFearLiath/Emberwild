@@ -56,6 +56,7 @@ import { installDialogue } from './ui/dialogue.js'; // panel 'dialogue' + G.dial
 import { installProgression } from './quests/install.js'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
+import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes Ziel benutzen / aufheben
 import { installWorldsys } from './worldsys/index.js?v=136'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
 import { catalog } from './core/catalog/index.js';
 
@@ -229,6 +230,7 @@ async function boot() {
   installEconomy(loop); // G.economy + panels merchant / blacksmith / healer + HUD scroll count (after installInventory: reuses its sheet)
   installProgression(loop); // G.difficulty + G.quests (ORDER.quests) + quest log J, HUD tracker, markers, difficulty selector, ending (src/quests/install.js)
   installBosses(loop); // G.bosses (ORDER.monsters + 2): Bell Warden, Mother of the Drowned, Varkhul, rift guardians (src/bosses/)
+  installInteractKey(loop);
   installWorldsys(loop); // G.interact, G.waypoints (+ panel 'waypoints'), G.portal (T), G.destructibles, G.chests, G.shrines, G.weather (src/worldsys/)
 
   // ---------------------------------------------------------------- game flow

@@ -17,6 +17,7 @@ export const ACTIONS = [
   { id: 'dodge', label: 'Dodge roll', group: 'Combat', keys: ['Space'] },
   { id: 'potion', label: 'Health potion', group: 'Combat', keys: ['KeyQ'] },
   { id: 'manaPotion', label: 'Mana potion', group: 'Combat', keys: ['KeyE'] },
+  { id: 'interact', label: 'Interagieren / aufheben', group: 'Combat', keys: ['KeyF'] },
   { id: 'forceStand', label: 'Stand still (hold)', group: 'Combat', keys: ['ShiftLeft'] },
   { id: 'moveUp', label: 'Move up (WASD mode)', group: 'Movement', keys: ['KeyW'] },
   { id: 'moveDown', label: 'Move down (WASD mode)', group: 'Movement', keys: ['KeyS'] },

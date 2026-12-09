@@ -9,7 +9,7 @@
 //   G.ui.map.current (AreaMap), exploredFraction(), revealAll() (debug)
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
-import { AreaMap, makeProjection, drawMarker, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js';
+import { AreaMap, makeProjection, drawMarker, drawQuestMarker, drawRimPointer, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js';
 import { FONT_DISPLAY, FONT_BODY } from './hud/layout.js';
 
 const FALLBACK_KEY = (id, level) => {
@@ -322,10 +322,15 @@ export class MapSystem {
       drawMarker(ctx, 'waypoint', x, y, 1.4 * S);
       lab(w.name || 'Station', x, y + 11 * S, '#a8d0ff');
     }
-    for (const mk of this.markers) {
-      const x = proj.x(mk.x, mk.z), y = proj.y(mk.x, mk.z);
-      drawMarker(ctx, mk.kind || 'quest', x, y, 1.4 * S, mk.color);
-      if (mk.label) lab(mk.label, x, y + 12 * S, mk.color || MARKER_COLORS[mk.kind] || MARKER_COLORS.quest);
+    const isQuest = (mk) => mk.kind === 'quest' || mk.kind === 'objective' || !!mk.questId;
+    for (const pass of [false, true]) {
+      for (const mk of this.markers) {
+        if (isQuest(mk) !== pass) continue;
+        const x = proj.x(mk.x, mk.z), y = proj.y(mk.x, mk.z);
+        if (pass) drawQuestMarker(ctx, mk, x, y, 1.5 * S);
+        else drawMarker(ctx, mk.kind || 'quest', x, y, 1.4 * S, mk.color);
+        if (mk.label) lab(mk.label, x, y + 12 * S, mk.color || MARKER_COLORS[mk.kind] || MARKER_COLORS.quest);
+      }
     }
     for (const a of this.allies) drawMarker(ctx, 'ally', proj.x(a.pos.x, a.pos.z), proj.y(a.pos.x, a.pos.z), S);
     for (const a of this.elites) {

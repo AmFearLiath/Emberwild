@@ -115,6 +115,9 @@ export class QuestSystem {
     const all = this.allQuests();
     for (const q of all) {
       const r = d[q.id];
+      // ältere Spielstände: eine Auto-Quest, die schon verfügbar ist, aber nie angenommen wurde (z. B. Marens
+      // „Der Turm, der von selbst läutet“ – vorher musste sie extra angenommen werden)
+      if (r && r.state === 'available' && q.autoStart) { this.accept(q.id, { silent: !!this._quiet }); continue; }
       if (!r || r.state !== 'locked') continue;
       if (Array.isArray(q.requires) && !q.requires.every((id) => this._reqMet(id))) continue;
       r.state = 'available';
@@ -483,11 +486,13 @@ export class QuestSystem {
     for (const q of list) {
       const st = this.state(q.id);
       let obj = st === 'active' ? this.objective(q.id) : null;
-      let marker = obj ? obj.marker : { area: 'town', target: q.giver };
+      let marker = obj ? (obj.marker || (obj.target ? { area: obj.area, target: obj.target } : null)) : { area: 'town', target: q.giver };
       if (!marker) continue;
       const loc = locate(marker.target, marker.area, marker.level, this);
       if (!loc) continue;
-      out.push({ questId: q.id, x: loc.x, z: loc.z, r: loc.r, label: loc.label || (obj ? (obj.text.length <= 30 ? obj.text : q.title) : `Speak to ${NPCS[q.giver]?.name || q.giver}`), kind: loc.kind || (obj && obj.type === 'talk' ? 'npc' : 'quest'), focus: focus && focus.id === q.id, objective: obj, route: !!loc.route });
+      const title = G.t?.(`quests.${q.id}.title`) || q.title;
+      const objText = obj ? (G.t?.(`quests.${q.id}.objectives.${obj.id}`) || obj.text || '') : '';
+      out.push({ questId: q.id, x: loc.x, z: loc.z, r: loc.r, label: loc.label || (obj ? (objText.length <= 30 ? objText : title) : `${G.t?.('dialogue.speak_to') ?? 'Sprich mit'} ${NPCS[q.giver]?.name || q.giver}`), kind: loc.kind || (obj && obj.type === 'talk' ? 'npc' : 'quest'), glyph: loc.route ? null : (!obj ? '!' : obj.type === 'talk' ? '?' : null), focus: focus && focus.id === q.id, objective: obj, route: !!loc.route });
     }
 
     // In province area: merge provincial quest targets for minimap & direction chevrons

@@ -87,6 +87,11 @@ export class AIDirector {
       btn,
     ]);
     document.body.appendChild(this.victoryEl);
+    // für G.ui.popups(): Esc / Leertaste schließen die Siegesmeldung, die Maus wird solange frei
+    this.victoryPopup = {
+      isOpen: () => !!this.victoryEl?.classList.contains('active'),
+      close: () => this._hideVictoryModal(),
+    };
   }
 
   _showVictoryModal(c, rew) {

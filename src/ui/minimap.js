@@ -4,7 +4,7 @@
 // Click it to open the full map (Tab).
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
-import { makeProjection, drawMarker, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js';
+import { makeProjection, drawMarker, drawQuestMarker, drawRimPointer, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js';
 import { FONT_DISPLAY } from './hud/layout.js';
 import { CLOCK_SUN_SVG, CLOCK_MOON_SVG } from './crownIcons.js';
 
@@ -192,17 +192,19 @@ export class Minimap {
         const x = proj.x(a.pos.x, a.pos.z), y = proj.y(a.pos.x, a.pos.z);
         if (inside(x, y)) drawMarker(ctx, a.kind === 'boss' ? 'boss' : a.rank || a.elite?.rank, x, y, 0.95);
       }
+      // erst gewöhnliche Marker, dann Questmarker obenauf (größer, pulsierend; außerhalb: Pfeil am Rand)
+      const isQuest = (mk) => mk.kind === 'quest' || mk.kind === 'objective' || !!mk.questId;
       for (const mk of this.sys.markers) {
+        if (isQuest(mk)) continue;
+        const x = proj.x(mk.x, mk.z), y = proj.y(mk.x, mk.z);
+        if (inside(x, y, 6)) drawMarker(ctx, mk.kind || 'poi', x, y, 0.9, mk.color);
+      }
+      for (const mk of this.sys.markers) {
+        if (!isQuest(mk)) continue;
         let x = proj.x(mk.x, mk.z), y = proj.y(mk.x, mk.z);
-        if (inside(x, y, 8)) { drawMarker(ctx, mk.kind || 'quest', x, y, 1, mk.color); continue; }
-        // off the map: a pointer on the rim
+        if (inside(x, y, 9)) { drawQuestMarker(ctx, mk, x, y, 1.15); continue; }
         const a = Math.atan2(y - C, x - C);
-        x = C + Math.cos(a) * (R - 9); y = C + Math.sin(a) * (R - 9);
-        ctx.save(); ctx.translate(x, y); ctx.rotate(a);
-        ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(-4, -6); ctx.lineTo(-1, 0); ctx.lineTo(-4, 6); ctx.closePath();
-        ctx.fillStyle = mk.color || MARKER_COLORS[mk.kind] || MARKER_COLORS.quest; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 6; ctx.fill();
-        ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.restore();
+        drawRimPointer(ctx, C + Math.cos(a) * (R - 10), C + Math.sin(a) * (R - 10), a, mk.color || MARKER_COLORS.quest, 1.35);
       }
       const d = proj.dir(p.rot);
       drawPlayerArrow(ctx, C, C, d.x, d.y, 1);

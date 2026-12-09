@@ -90,6 +90,7 @@ export class DialoguePanel {
   }
 
   open(npcId, o = {}) {
+    this._openT = 0;
     const meta = NPCS[npcId];
     if (!meta) return false;
     if (this.npc && this.npc !== o.npc) {
@@ -298,6 +299,15 @@ export class DialoguePanel {
   // ------------------------------------------------------------------------------------------ frame
   update(rdt) {
     if (!this.npcId) return;
+    // Tastatur: Leertaste / Enter / Interaktionstaste blättern weiter, auf der letzten Seite schließen sie
+    this._openT = (this._openT || 0) + rdt;
+    const inp = G.input;
+    if (inp && this._openT > 0.25 && (inp.keyPressed('Space') || inp.keyPressed('Enter') || inp.pressed('interact'))) {
+      inp.consume('dodge'); inp.consume('interact');
+      const last = this.idx >= this.lines.length - 1 && this.shown >= this.full.length;
+      if (last) { this.close(); return; }
+      this.advance();
+    }
     if (this.shown < this.full.length) {
       this.shown = Math.min(this.full.length, this.shown + rdt * 55);
       this.lineEl.textContent = this.full.slice(0, Math.floor(this.shown));

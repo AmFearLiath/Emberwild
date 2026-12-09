@@ -302,6 +302,7 @@ export class QuestCatalogue {
       description_de: questDef.description_de || questDef.description || existing.description_de || '',
       description_en: questDef.description_en || existing.description_en || '',
       objectives: Array.isArray(questDef.objectives) ? questDef.objectives.map((o, idx) => ({
+        ...o,   // marker, label … bleiben erhalten (ohne marker fehlten die Questmarker auf Minimap und Karte)
         id: o.id || `obj_${idx + 1}`,
         type: o.type || 'interact',
         target: o.target || '',

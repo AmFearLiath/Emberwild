@@ -300,7 +300,7 @@ export const NPC_LOOKS = {
   varek: npc('male_ranger', 0x4a5a6a, 'fold'),
   // Aleit, Mutter des Helden (Prolog): sitzt geschwächt auf der Bank vor ihrer Kräuterhütte und steht nicht mehr auf
   aleit: npc('female_peasant', 0x7f8a6a, 'sit', { height: 1.66, hair: hair('braid', 0xa8a096),
-    clips: { Idle: 'Sitting_Idle_Loop', Talk: 'Sitting_Idle_Loop', Wave: 'Sitting_Idle_Loop', Walk: 'Sitting_Idle_Loop', Run: 'Sitting_Idle_Loop' } }),
+    clips: { Idle: 'Sitting_Idle_Loop', Talk: 'Sitting_Idle_Loop', Wave: 'Sitting_Idle_Loop', Walk: 'Sitting_Idle_Loop', Run: 'Sitting_Idle_Loop', Death: 'Death01' } }),
 };
 
 export function hasNpcLook(id) {

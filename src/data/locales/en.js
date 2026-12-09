@@ -784,6 +784,9 @@ export default {
     "rift": "A wound in the world",
     "town": "The Fire of Hallstein"
   },
+  "controls": {
+    "lock_hint": "Click into the game to capture the mouse"
+  },
   "stations": {
     "discovered": "Station registered: {name}",
     "sub_on": "Station · travel",

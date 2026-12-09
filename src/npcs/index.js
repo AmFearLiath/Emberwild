@@ -132,6 +132,22 @@ export class Npc {
     this.current = a; this.clip = this.actions[name] ? name : 'Idle';
   }
 
+  /**
+   * Hinlegen (Aleits Abschied): der Death-Clip ab `from` Sekunden, weich aus der aktuellen Pose überblendet und am
+   * Ende gehalten. Danach kein Verhalten und kein Kopfdrehen mehr (sonst addiert sich die Kopfdrehung ohne Clip auf).
+   */
+  lieDown({ fade = 1.1, from = 0.5, speed = 0.55, shift = 0 } = {}) {
+    this.still = true; this.talking = false; this.hold = false; this._headYaw = 0;
+    if (this.moving) this.stopMoving?.(false);
+    if (shift) { this.pos.x += Math.sin(this.rot) * shift; this.pos.z += Math.cos(this.rot) * shift; }
+    const a = this.actions.Death;
+    if (!a) { this.mixer.timeScale = 0; return; }
+    a.reset(); a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true;
+    a.enabled = true; a.setEffectiveWeight(1); a.setEffectiveTimeScale(speed); a.time = from; a.play();
+    if (this.current && this.current !== a) this.current.crossFadeTo(a, fade, false);
+    this.current = a; this.clip = 'Death';
+  }
+
   face(x, z) { this.targetRot = Math.atan2(x - this.pos.x, z - this.pos.z); }
 
   /** Walk (or run) along the nav grid; resolves when arrived (or gave up). */
@@ -216,6 +232,8 @@ export class Npc {
   }
 
   update(dt) {
+    // liegt (lieDown): nur noch die Pose halten, kein Verhalten, kein Kopfdrehen
+    if (this.still) { this.mixer.update(dt); this.sync(); return; }
     // behaviour
     if (this.talking || this.hold) {
       if (this.moving) this.stopMoving(false);

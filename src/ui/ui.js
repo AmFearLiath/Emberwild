@@ -113,7 +113,7 @@ export class UIManager {
 
   get(id) { return this.panels.get(id); }
 
-  anyModalOpen() { return this.stack.some((id) => this.panels.get(id)?.modal); }
+  anyModalOpen() { return this.stack.some((id) => this.panels.get(id)?.modal) || this.popupOpen(); }
 
   /** Is the pointer over any open panel (world clicks are blocked by the input layer already). */
   get topId() { return this.stack[this.stack.length - 1] || null; }
@@ -175,13 +175,53 @@ export class UIManager {
     setTimeout(() => t.remove(), dur * 1000);
   }
 
+  /**
+   * Eigene DOM-Fenster außerhalb des Panel-Stapels (Weltkarte, Reisen, Tierbegegnung, Reittier, Zucht, Gebäude,
+   * Krisen, Siegesmeldung). Offene geben die eingefangene Maus frei und schließen mit Esc oder Leertaste.
+   */
+  popups() {
+    const list = [];
+    for (const o of [this.travelModal, this.worldMap, this.animalInteractModal, this.mountPanel, this.tamingModal,
+      this.breedingPanel, G.buildingWindow, G.crisisModal, G.director?.victoryPopup]) {
+      if (!o || typeof o.close !== 'function') continue;
+      let open = false;
+      try { open = typeof o.isOpen === 'function' ? !!o.isOpen() : !!o.isOpen; } catch (e) { open = false; }
+      if (open) list.push(o);
+    }
+    return list;
+  }
+
+  popupOpen() { return this.popups().length > 0; }
+
+  /** Kurzlebige Einblendungen (Banner, Stufenaufstieg, Meldungen) sofort ausblenden. */
+  dismissNotices() {
+    let any = false;
+    if (this._bannerT > 0) { this._bannerT = 0; this.bannerEl.classList.remove('show'); any = true; }
+    for (const t of [...this.toastsEl.children]) { t.remove(); any = true; }
+    const lv = document.querySelector('#hud-levelup.show');
+    if (lv) { lv.classList.remove('show'); any = true; }
+    return any;
+  }
+
   update(realDt) {
     const inp = G.input;
-    // Esc: close the top panel, else open pause while playing
+    // eigene Fenster (Esc / Leertaste): schließen, ohne das Pausenmenü zu öffnen oder auszuweichen.
+    // Manche Fenster schließen sich bei Esc schon selbst (eigener keydown) – das Fenster des Vorbilds zählt mit.
+    const popups = this.popups();
+    const hadPopup = popups.length > 0 || this._popupWas;
+    this._popupWas = popups.length > 0;
+    if (hadPopup && (inp.pressed('pause') || inp.keyPressed('Space'))) {
+      inp.consume('pause'); inp.consume('dodge');
+      for (const o of popups.reverse()) { try { o.close(); } catch (e) { console.warn('[ui] popup close', e); } }
+      this._popupWas = false;
+    }
+    // Esc: close the top panel, else dismiss notices, else open pause while playing
     if (inp.pressed('pause')) {
       inp.consume('pause');
-      if (!this.closeTop() && G.state === 'playing' && this.panels.has('pause')) this.open('pause');
+      if (!this.closeTop() && !this.dismissNotices() && G.state === 'playing' && this.panels.has('pause')) this.open('pause');
     }
+    // Leertaste blendet Banner und Meldungen aus (das Ausweichen bleibt erhalten)
+    if (G.state === 'playing' && inp.keyPressed('Space') && !this.stack.length) this.dismissNotices();
     // F2 dev panel only in game (not over the title, intro, loading or character creation); always closable
     if (inp.pressed('dev') && this.panels.has('dev') && (this.isOpen('dev') || ['playing', 'paused', 'dead'].includes(G.state))) this.toggle('dev');
     if (this._bannerT > 0) { this._bannerT -= realDt; if (this._bannerT <= 0) this.bannerEl.classList.remove('show'); }

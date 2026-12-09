@@ -784,6 +784,9 @@ export default {
     "rift": "Eine Wunde in der Welt",
     "town": "Das Feuer von Hallstein"
   },
+  "controls": {
+    "lock_hint": "Klicke ins Spiel, um die Maus einzufangen"
+  },
   "stations": {
     "discovered": "Station registriert: {name}",
     "sub_on": "Station · Reisen",
