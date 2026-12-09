@@ -140,7 +140,8 @@ export class AIDirector {
         this.activeCrisis.onUpdate(dt);
       }
 
-      if (this.activeCrisis.duration <= 0) {
+      // onUpdate kann die Krise selbst abschließen (activeCrisis ist dann null)
+      if (this.activeCrisis && this.activeCrisis.duration <= 0) {
         this.failActiveCrisis();
       }
       return;

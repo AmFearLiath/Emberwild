@@ -371,3 +371,11 @@ Spielstände weiter laden. Sie werden in den Engine-Paketen migriert.
 - Es gibt nur noch eine Engine; Umschalter (`?engine=`, `ew_engine_override`, `config.json` → `engine`) sind entfernt. Titelbild-Fußzeile: „Emberwild Engine v3.0“.
 - Teilschritte: Spielzeit eines Bilds wird in Logik-Schritte von höchstens 1/30 s aufgeteilt (max. 4). Unter 30 FPS läuft das Spiel dadurch nicht mehr in Zeitlupe. Tasten-Flanken sehen Spielsysteme nur im ersten Teilschritt; Echtzeit-Systeme (Kamera, UI) laufen einmal pro Bild.
 - Punktlicht-Schatten: engerer Filter gegen gestrichelte Würfelkanten (Quadrat um den Helden).
+
+## 15. Engine-Paket E3: Spielfigur & Charaktere (09.12.2026, Teil 1 erledigt)
+
+- **Quellen (CC0, Quaternius):** Modular Character Outfits – Fantasy (Peasant, Ranger), Characters – Fantasy Races (Elf, Ork), Universal Animation Library 1 + 2. Alle nutzen dasselbe 65-Knochen-Skelett.
+- **Pipeline:** `python tools/characters/build_characters.py` → `assets/models/characters/<figur>.glb` (Texturen 1024/512 px, JPEG) und `anims_core.glb` (Held, 31 Clips), `anims_life.glb` (Alltag, 18), `anims_monster.glb` (Gegner, 11).
+- **Laufzeit:** `src/engine/characters/characterKit.js` – `loadCharacter(look)` liefert Figur, in-place-Clips mit Spielnamen (Idle, Run, Attack1 …), Sockel an den Knochen und Umfärbung per Shader. `PlayerModel` nutzt das zuerst; altes Helden-GLB bzw. prozeduraler Held bleiben als Rückfall (`legacyHeroModel` in den Einstellungen erzwingt das alte Modell).
+- **Helden-Looks:** Glutwächter = Waldläufer in Stahlgrau mit Schwert/Schild-Animationen; Fadenweber = Waldläuferin in Indigo; Echorufer = Bauer in Moosgrün (Platzhalter).
+- **Offen (Teil 2):** Reithaltung an das neue Skelett anpassen, Ausrüstung (equipment.glb) an Kopf/Brust/Schultern prüfen, Charaktereditor (Körper, Volk, Farben), NPCs auf den Baukasten umstellen (Hagen, Maren, Hedda …), Echorufer-Outfit.

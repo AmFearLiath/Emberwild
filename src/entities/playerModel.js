@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { applyHeroRim, applyHeroRimDeep } from './heroMarker.js';
+import { LOOKS, hasCharacterAssets, loadCharacter } from '../engine/characters/characterKit.js';
 
 export const SOCKETS = ['socket_weapon_R', 'socket_offhand_L', 'socket_helm', 'socket_shoulder_L', 'socket_shoulder_R', 'socket_chest'];
 /** Item slot → socket bone(s). Shoulder visual ids ('shoulder_c') attach as a pair (_L + _R). */
@@ -61,6 +62,17 @@ export class PlayerModel {
 
   /** Load the GLB if present, else build the procedural fallback. Resolves when ready. */
   async load() {
+    // E3: Quaternius-Figur aus dem Charakter-Baukasten (bevorzugt), sonst altes Helden-GLB, sonst prozedural
+    const look = LOOKS[this.cls];
+    if (hasCharacterAssets(look) && G.settings?.get?.('legacyHeroModel') !== true) {
+      try {
+        this._fromCharacter(await loadCharacter(this.cls));
+        await this.equipStarter();
+        return this;
+      } catch (e) {
+        console.warn(`[playerModel] Charakter-Baukasten für ${this.cls} fehlgeschlagen, nutze altes Modell`, e);
+      }
+    }
     const path = `assets/models/hero_${this.cls}.glb`;
     if (G.assets.has(path)) {
       try {
@@ -112,6 +124,37 @@ export class PlayerModel {
       if (c && c.action === e.action) this._finishOnce();
     });
     this.source = 'glb';
+    this._playBase('Idle', 0);
+  }
+
+  // -------------------------------------------------------------------------------------------- Charakter-Baukasten (E3)
+  _fromCharacter(ch) {
+    const obj = ch.scene;
+    this.meta = { ...ch.meta };
+    obj.traverse((o) => {
+      if (!o.isMesh) return;
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        this.ownedMaterials.push(m);
+        applyHeroRim(m);
+        if (m.emissive) this.flashMats.push({ m, base: m.emissive.clone(), baseI: m.emissiveIntensity ?? 1 });
+      }
+    });
+    this.sockets = { ...ch.sockets };
+    this.headgear = obj.getObjectByName('Male_Ranger_Head_Hood') || obj.getObjectByName('Female_Ranger_Head_Hood') || null;
+    this.root.add(obj);
+    this.mixer = new THREE.AnimationMixer(obj);
+    this.actions = {};
+    for (const [name, clip] of Object.entries(ch.clips)) {
+      const a = this.mixer.clipAction(clip);
+      if (!LOOPING.has(name)) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
+      this.actions[name] = a;
+    }
+    this.mixer.addEventListener('finished', (e) => {
+      const c = this.current;
+      if (c && c.action === e.action) this._finishOnce();
+    });
+    this.source = 'glb';
+    this.kit = true;
     this._playBase('Idle', 0);
   }
 
@@ -480,17 +523,19 @@ export class PlayerModel {
     this.root.position.set(0, off.y ?? 0.85, off.z ?? -0.06);
 
     if (!this._rideBones) {
+      // Knochennamen: altes Heldenmodell (thigh_L …) oder Quaternius-Skelett (thigh_l, calf_l …)
+      const bone = (...names) => { for (const n of names) { const b = this.root.getObjectByName(n); if (b) return b; } return null; };
       this._rideBones = {
-        hips: this.root.getObjectByName('hips'),
-        spine: this.root.getObjectByName('spine'),
-        thighL: this.root.getObjectByName('thigh_L'),
-        thighR: this.root.getObjectByName('thigh_R'),
-        shinL: this.root.getObjectByName('shin_L'),
-        shinR: this.root.getObjectByName('shin_R'),
-        footL: this.root.getObjectByName('foot_L'),
-        footR: this.root.getObjectByName('foot_R'),
-        armL: this.root.getObjectByName('upperarm_L'),
-        forearmL: this.root.getObjectByName('forearm_L'),
+        hips: bone('hips', 'pelvis'),
+        spine: bone('spine', 'spine_02'),
+        thighL: bone('thigh_L', 'thigh_l'),
+        thighR: bone('thigh_R', 'thigh_r'),
+        shinL: bone('shin_L', 'calf_l'),
+        shinR: bone('shin_R', 'calf_r'),
+        footL: bone('foot_L', 'foot_l'),
+        footR: bone('foot_R', 'foot_r'),
+        armL: bone('upperarm_L', 'upperarm_l'),
+        forearmL: bone('forearm_L', 'lowerarm_l'),
       };
     }
 
