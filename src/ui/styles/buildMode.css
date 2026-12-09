@@ -140,6 +140,17 @@ body.build-mode-active #hud-minimap {
   display: flex;
   align-items: center;
   gap: 6px;
+  /* Narrow windows: keep every tool reachable (incl. the Studio button) by scrolling the bar instead of
+     pushing buttons past the right edge of the screen. */
+  min-width: 0;
+  flex-shrink: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.ew-build-actions > * {
+  flex-shrink: 0;
 }
 
 .ew-build-tool-btn {

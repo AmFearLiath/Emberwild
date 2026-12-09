@@ -166,8 +166,38 @@ besonderer Endboss), wäre das ein Fall für einen 3D-Artist oder ein weiteres A
 
 ## 7. Ego- und 3D-Perspektive (Machbarkeit)
 
-*Wird nach der technischen Prüfung ergänzt, siehe Abschnitt 7a. Ich trage das Ergebnis hier ein, sobald ich den
-Kamera-, Eingabe- und Kampfcode durchgesehen habe.*
+**Kurzfassung:** Machbar ja. Eine **optionale Third-Person-Ansicht** (Kamera hinter der Schulter) lohnt sich und passt
+zum vorhandenen Konzept `3D_PERSPEKTIVE_UND_VERTIKALITAET_KONZEPT.md`. Eine **echte Ego-Perspektive** würde ich nur für
+Erkundung und Siedlung anbieten, nicht als vollwertigen Kampfmodus.
+
+**Was schon da ist und hilft**
+- Alle Modelle sind echte 3D-Modelle, die Welt ist von allen Seiten gebaut.
+- Die Kamera (`src/render/camera.js`) hat bereits einen freien Modus mit Maus-Blick (Fotomodus). Darauf lässt sich aufbauen.
+- WASD-Steuerung relativ zur Kamera gibt es schon (Einstellungen → Gameplay).
+- Es gibt eine Himmelskuppel (`buildSky`), Nebel und Tag/Nacht.
+
+**Was dagegen spricht oder Arbeit macht**
+| Thema | Problem in Ego-Sicht | Aufwand |
+|---|---|---|
+| Zielen | Fähigkeiten zielen auf den Bodenpunkt unter dem Mauszeiger (`input.js`, Ebene y = 0). In Ego-Sicht braucht es ein Fadenkreuz und eine neue Zielauswahl, für Blicke zum Horizont einen Ersatzpunkt. | mittel |
+| Kampfbalance | Bis zu 150 Gegner, Flächenangriffe und Boden-Warnungen sind für die Draufsicht gebaut. Von vorne sieht man Angriffe von hinten und Bodenmarkierungen kaum. Das würde den Kampf in Ego-Sicht deutlich schwerer und unübersichtlicher machen. | hoch |
+| Sichtweite & Leistung | Draufsicht sieht ~30 m Boden. In Ego-Sicht sieht man bis zum Horizont, also viel mehr Gegner, Objekte und Draw-Calls. Braucht Detailstufen (LOD) und Sichtweiten-Ausblendung. | mittel–hoch |
+| Dungeons | Katakomben und Höhlen haben keine Decken, weil die Kamera von oben schaut. In Ego-Sicht blickt man in den offenen Himmel. | mittel |
+| Höhen | Die Figur läuft auf y = 0. Treppen, Mauern und Brücken sind nicht begehbar. In der Draufsicht fällt das kaum auf, in Ego-Sicht sofort. | hoch (eigenes Projekt) |
+| Darstellung | Ego-Sicht braucht eigene Arme und Waffe vor der Kamera (Viewmodel) mit eigenen Animationen. | mittel |
+
+**Empfehlung, in drei Stufen**
+1. **Freie Draufsicht** (klein): Kamera mit gehaltener mittlerer Maustaste drehen, Neigung und Zoom stufenlos. Sofort
+   spürbarer Gewinn, keine Nebenwirkungen.
+2. **Third-Person** (mittel): Weit hineinzoomen senkt die Kamera hinter die Schulter. Steuerung mit WASD, Zielen mit
+   Fadenkreuz. Kampf funktioniert, weil man die Umgebung um den Helden noch sieht. Passt gut zu den neuen
+   Charaktermodellen aus Phase C, weil man sie dann aus der Nähe sieht.
+3. **Ego-Perspektive** (groß, optional): als Erkundungsmodus in der eigenen Siedlung und in friedlichen Gebieten. Erst
+   sinnvoll, wenn Höhen (Treppen, Wehrgänge) begehbar sind.
+
+Stufe 1 und 2 würde ich nach Phase C einplanen. Stufe 3 erst, wenn die Vertikalität aus dem 3D-Konzept umgesetzt ist.
+
+❓ **Entscheidung:** Reicht dir Third-Person als „echte 3D-Sicht“, oder ist die Ego-Perspektive für dich ein Muss?
 
 ---
 
@@ -210,4 +240,23 @@ testen kannst.
 1. Namen für Heimatdorf und Gebiete (Vorschläge in Abschnitt 3).
 2. Klassen umbenennen und behalten oder langfristig klassenlos (Abschnitt 4.3).
 3. Umgang mit Assets ungeklärter Lizenz im öffentlichen Repo (Abschnitt 9).
-4. Ego-Perspektive umsetzen ja/nein, nach der Machbarkeitsprüfung (Abschnitt 7).
+4. Third-Person reicht, oder Ego-Perspektive als Muss (Abschnitt 7).
+
+---
+
+## 11. Bereits erledigt (Phase A, 09.12.2026)
+
+- **Git:** Lokales Repository mit `.gitignore` angelegt (ohne `.env`, Rohpakete, Backups, ZIPs, `ASHFALL/` und Icons mit
+  ungeklärter Lizenz). Noch nicht nach GitHub gepusht (siehe Abschnitt 9).
+- **Baugebiete:** Die Schutzzone der Zitadelle deckte den ganzen Burghof ab, deshalb war dort kein Zitadellen-Bau
+  möglich (0 von 169 Testpunkten gültig, danach 89). Im eigenen Baugebiet gilt jetzt nur ein kleiner Abstand zu
+  Bewohnern (3,5 m) und Questmarkern (6 m).
+- **Studio aus dem Baumodus:** Der Baumodus hatte keine `exit()`/`enter()`-Methoden. Das Studio brach beim Öffnen ab.
+  Behoben, inklusive sauberer Rückkehr in den Baumodus.
+- **Designer-Anzeige:** Die Kamera richtet sich jetzt nach den echten Maßen des Gebäudes, auch beim Wechsel von
+  Bauplänen und nachdem Bauteile nachgeladen sind. Große Gebäude sind vollständig im Bild.
+- **ASHFALL (technisch):** Speicherstand und Einstellungen heißen jetzt `emberwild.v1` / `emberwild.settings` und
+  werden automatisch übernommen. `window.ASHFALL`, Engine-Name und interne Kennungen sind umbenannt.
+
+- **Werkzeugleiste im Baumodus:** Bei schmalen Fenstern (unter ~1100 px) rutschten Buttons, darunter der Studio-Button,
+  aus dem Bild. Die Leiste scrollt jetzt seitlich, alle Werkzeuge bleiben erreichbar.
