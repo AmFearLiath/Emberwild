@@ -381,3 +381,10 @@ Spielstände weiter laden. Sie werden in den Engine-Paketen migriert.
 - **Köpfe & Haare:** Die Outfits enthalten keinen Kopf. Das Build-Skript schneidet ihn aus der Basisfigur (`head_male.glb`, `head_female.glb`), zur Laufzeit wird er wie die Haare der Fantasy Races (Elfen-/Ork-Frisuren, eingefärbt) auf das Outfit-Skelett gebunden. Waldläufer (Kapuze) bekommen kein Haar.
 - **NPCs (Teil 2, erledigt):** Alle 24 Bewohner nutzen `NPC_LOOKS` in characterKit.js (Kleidung, Farbe, Haar, Arbeitsclip, Größe). Teil-Rigs bleiben als Rückfall (`legacyNpcModels`). Porträts im Dialog werden mit den neuen Figuren gerendert.
 - **Offen:** Reithaltung an das neue Skelett anpassen, Ausrüstung (equipment.glb) an Kopf/Brust/Schultern prüfen, Charaktereditor (Körper, Volk, Farben), Quest-Szenen in quests/worldQuests.js (laden noch Teil-Rigs), Echorufer-Outfit, Haar für den Helden (Kapuze ab-/aufsetzbar).
+
+## 16. Engine-Paket E5: Gegner (09./10.12.2026, Teil 1 erledigt)
+
+- **Massen-Renderer** `src/engine/characters/crowdRenderer.js`: Figuren aus dem Charakter-Baukasten als Horde. Pro Gegnerart und Material ein InstancedMesh; alle Clips mit 30 Bildern/s als Skinning-Matrizen in eine Float-Textur gebacken (ca. 75 ms pro Art beim Laden). Der Vertex-Shader ersetzt three.js' Skinning, auch in Tiefen- und Punktlicht-Schatten. Nur Gegner in Heldennähe werfen Punktlicht-Schatten (wie beim Teil-Renderer).
+- **Einbindung:** `MonsterRenderer` (entities/monsters/render.js) reicht alle Rig-Ids aus `CROWD_RIGS` an den Massen-Renderer weiter; alle anderen bleiben Teil-Rigs. KI und Kampf merken keinen Unterschied (gleiche `rig()`-Schnittstelle, Clipdauern und Treffer-Zeitpunkte des alten Rigs werden beim Backen übernommen). `legacyMonsterModels` in den Einstellungen schaltet zurück.
+- **Umgestellt:** Welkling, Schlickwelkling, Glutwelkling (Zombie-Animationen aus der Universal Animation Library). 113–130 Welklinge gleichzeitig ohne messbaren Bildratenverlust.
+- **Offen (Teil 2):** Splitterschütze, Wachwerk, Schildwerk als Konstrukte (Ritter-/Rüstungslook), Echos des Echorufers, Elite-Varianten; Zerfall-Tode (shatter/explode) für Skinned-Figuren.

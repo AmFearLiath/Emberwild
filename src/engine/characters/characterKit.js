@@ -76,6 +76,16 @@ function inPlace(clip, name) {
   return c;
 }
 
+/** Ein Bibliotheksclip (in-place) nach Namen, aus anims_core, ‑life oder ‑monster (für den Massen-Renderer). */
+export async function libraryClip(name) {
+  for (const group of ['core', 'life', 'monster']) {
+    if (!G.assets.has(ANIM_FILES[group])) continue;
+    const lib = await libraryClips(group);
+    if (lib[name]) return inPlace(lib[name], name);
+  }
+  return null;
+}
+
 const libCache = new Map();    // Gruppe → Promise<{Clipname: Clip}>
 function libraryClips(group = 'core') {
   if (!libCache.has(group)) {
@@ -127,7 +137,11 @@ function tintMaterials(scene, look) {
     for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
       m.emissive = m.emissive || new THREE.Color(0);
       const n = (m.name || '').toLowerCase();
-      if (/regular|superhero|eye|hair|elf_|orc_|skin/.test(n)) continue;
+      if (/regular|superhero|elf_|orc_|skin/.test(n)) {
+        if (look.skin != null && m.color) m.color.multiply(new THREE.Color(look.skin));   // Hautton (z. B. Welklinge)
+        continue;
+      }
+      if (/eye|hair/.test(n)) continue;
       const uTint = { value: tint.clone() }, uAmount = { value: amount };
       m.userData.recolor = { tint: uTint, amount: uAmount };
       const prev = m.onBeforeCompile;

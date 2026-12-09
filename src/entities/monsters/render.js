@@ -33,6 +33,7 @@ import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { partRigShadowMaterials, PART_RIG_PARS } from '../../render/shadowMats.js';
 import { fxBudget } from '../../render/fx/common.js';
+import { CrowdRenderer } from '../../engine/characters/crowdRenderer.js';
 
 export const BAKE_FPS = 30;
 const STRIDE = 10;                 // px py pz qx qy qz qw sx sy sz
@@ -215,11 +216,14 @@ export class MonsterRenderer {
     this._shadowKind = null;
     this._debrisN = 0;                     // live debris chunks (fxBudget().debris cap)
     this.fxDebris = false;                 // A/B: rig-part breakups as the pass-2 FX debris kinds (?mondebris=fx)
+    // E5: Gegnerarten aus dem Charakter-Baukasten (Skinned, instanziert) – alle anderen bleiben Teil-Rigs
+    this.crowd = new CrowdRenderer();
   }
 
   init() {
     this.fxDebris = !!(G.params && G.params.get && G.params.get('mondebris') === 'fx');
     G.scene.add(this.group);
+    G.scene.add(this.crowd.group);
     this.shadows = G.quality ? G.quality.name !== 'low' : true;
     this._shadowBudget();
     G.events.on('quality:changed', ({ name }) => { this.setShadows(name !== 'low'); this._warm = Math.max(this._warm, 3); });
@@ -268,11 +272,12 @@ export class MonsterRenderer {
   }
 
   /** Rig if loaded and baked, else null. */
-  rig(id) { const r = this.rigs.get(id); return r && r.ready ? r : null; }
+  rig(id) { const r = this.rigs.get(id); return r && r.ready ? r : this.crowd.rig(id); }
 
   /** Load + bake a rig (cached). Resolves to the Rig (or null if the GLB is missing). */
   load(id) {
     if (this.loading.has(id)) return this.loading.get(id);
+    if (this.crowd.handles(id)) { const p = this.crowd.load(id); this.loading.set(id, p); return p; }
     const path = `assets/models/rigs/${id}.glb`;
     const p = (G.assets.has(path) ? G.assets.loadGLB(path) : Promise.reject(new Error('missing ' + path)))
       .then((gltf) => this._bake(id, gltf))
@@ -472,6 +477,7 @@ export class MonsterRenderer {
   // ------------------------------------------------------------------------------------------- frame
   /** Start a frame: refresh the view frustum, reset the record list. */
   begin() {
+    this.crowd.begin();
     const cam = G.camera;
     if (cam) {
       cam.updateMatrixWorld();
@@ -489,6 +495,7 @@ export class MonsterRenderer {
 
   /** Everything drawn so far this frame is "near the hero" (point-light shadow casters). */
   markNear() {
+    this.crowd.markNear();
     this.nearRec = this.recCount;
     for (const rig of this.rigs.values()) rig.nearCount = rig.count;
   }
@@ -582,6 +589,7 @@ export class MonsterRenderer {
    * m.tint [r,g,b] and m.fx [r,g,b,w]).
    */
   draw(m) {
+    if (this.crowd.rigs.has(m.rig)) { const ok = this.crowd.draw(m); if (ok) this.stats.actors++; return ok; }
     const rig = this.pose(m);
     if (!rig || !this.mesh) return false;
     const rec = this._record();
@@ -634,6 +642,7 @@ export class MonsterRenderer {
    * per pass (`?mondebris=fx` / `renderer.fxDebris = true` restores the FX kinds for A/B).
    */
   breakApart(m, opts = {}) {
+    if (this.crowd.rigs.has(m.rig)) return 0;   // Skinned-Figuren zerfallen nicht in Teile
     const rig = this.pose(m);
     if (!rig) return 0;
     const A = this.A;
@@ -909,6 +918,7 @@ export class MonsterRenderer {
 
   /** Finish the frame: loose parts, bubbles, record upload (only the rows in use). */
   end(dt) {
+    this.crowd.end();
     this._updateLoose(dt);
     this._writeLoose();
     const now = G.time ? G.time.realNow : 0;
