@@ -1143,14 +1143,18 @@ export class BuildingWorkshopManager {
           const bpPaths = (this.currentBlueprint.blueprint?.components || [])
             .map((c) => PART_REGISTRY.find((p) => p.id === c.assetId)?.path)
             .filter(Boolean);
+          this._autoFramePending = true;
           if (bpPaths.length > 0) {
             preloadKits(bpPaths).then(() => {
+              if (!this.active) return;
               this.rebuildAllComponents();
+              if (this._autoFramePending) this.frameWholeBuilding();
             }).catch(() => {});
           }
 
+          this.selectedComponentId = null;
           this.rebuildAllComponents();
-          this.focusSelectedOrCenter();
+          this.frameWholeBuilding();
           if (typeof G !== 'undefined' && G.events) {
             G.events.emit('workshop:blueprintLoaded', { blueprint: this.currentBlueprint });
           }
@@ -1220,22 +1224,25 @@ export class BuildingWorkshopManager {
     const bpPaths = (this.currentBlueprint.blueprint?.components || [])
       .map((c) => PART_REGISTRY.find((p) => p.id === c.assetId)?.path)
       .filter(Boolean);
+    this._autoFramePending = true;
     if (bpPaths.length > 0) {
       preloadKits(bpPaths).then(() => {
-        if (this.active) this.rebuildAllComponents();
+        if (!this.active) return;
+        this.rebuildAllComponents();
+        if (this._autoFramePending) this.frameWholeBuilding();
       }).catch(() => {});
     }
 
     this.rebuildAllComponents();
 
-    this.camTarget.set(0, 1.2, 0);
-    this.camDistance = Math.max(7.5, (this.currentBlueprint.blueprint?.bounds?.radius || 2) * 2.8);
     this.camAzimuth = Math.PI * 0.25;
     this.camElevation = 0.52;
-    this._updateCamera();
+    this.frameWholeBuilding();
 
     safeRaf(() => {
       this.onResize();
+      // The aspect ratio is only known once the canvas is laid out: fit again with the real one.
+      if (this._autoFramePending) this.frameWholeBuilding();
     });
 
     this._startRenderLoop();
@@ -1270,8 +1277,11 @@ export class BuildingWorkshopManager {
         G.ui.title.show();
       }
     } else if (this._wasBuildModeActive && G.buildMode) {
-      G.buildMode.enter();
-      G.buildMode.setCategory('workshop');
+      // enter() is async (it loads the build kits and picks a default category), so switch to the
+      // workshop category only once it has finished.
+      Promise.resolve(G.buildMode.enter()).then(() => {
+        if (G.buildMode.active) G.buildMode.setCategory('workshop');
+      });
     }
   }
 
@@ -1607,6 +1617,11 @@ export class BuildingWorkshopManager {
       return;
     }
 
+    if (this._isOrbiting || this._isPanning) {
+      // The user took over the camera: don't re-frame when late-loading parts arrive.
+      this._autoFramePending = false;
+    }
+
     if (this._isOrbiting) {
       this.camAzimuth -= dx * 0.008;
       this.camElevation += dy * 0.008;
@@ -1651,7 +1666,8 @@ export class BuildingWorkshopManager {
     if (!this.active) return;
     e.preventDefault();
     this.camDistance += e.deltaY * 0.012;
-    this.camDistance = Math.max(3.0, Math.min(30.0, this.camDistance));
+    this.camDistance = Math.max(3.0, Math.min(this.camMaxDistance || 30.0, this.camDistance));
+    this._autoFramePending = false;
     this._updateCamera();
   }
 
@@ -1822,9 +1838,44 @@ export class BuildingWorkshopManager {
     const comp = this.getSelectedComponent();
     if (comp) {
       this.camTarget.set(comp.position.x, comp.position.y + 1.0, comp.position.z);
+      this._updateCamera();
     } else {
-      this.camTarget.set(0, 1.2, 0);
+      this.frameWholeBuilding();
     }
+  }
+
+  /**
+   * Fits the studio camera to the whole building, measured from the meshes actually in the scene
+   * (falls back to the blueprint's stored bounds while parts are still loading). Keeps the current
+   * orbit angles and also widens the zoom limit so large castles can be seen in full.
+   */
+  frameWholeBuilding() {
+    const box = new THREE.Box3();
+    if (this.componentsGroup && this.componentsGroup.children.length > 0) {
+      this.componentsGroup.updateMatrixWorld(true);
+      box.setFromObject(this.componentsGroup);
+    }
+    if (box.isEmpty()) {
+      const b = this.currentBlueprint?.blueprint?.bounds || {};
+      const r = b.radius || 2;
+      const h = b.height || 3;
+      box.set(new THREE.Vector3(-r, 0, -r), new THREE.Vector3(r, h, r));
+    }
+
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const radius = Math.max(1.5, sphere.radius);
+
+    const cam = this.studioCamera;
+    const vFov = THREE.MathUtils.degToRad(cam?.fov || 45);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * (cam?.aspect || 16 / 9));
+    const fitFov = Math.min(vFov, hFov);
+    // Distance at which the bounding sphere fits the narrower field of view, plus a margin for the UI panels.
+    const fitDistance = (radius / Math.sin(fitFov / 2)) * 1.12;
+
+    this.camMaxDistance = Math.max(30, fitDistance * 2);
+    this.camTarget.copy(sphere.center);
+    this.camTarget.y = Math.max(0.6, sphere.center.y);
+    this.camDistance = Math.max(4.0, Math.min(this.camMaxDistance, fitDistance));
     this._updateCamera();
   }
 
@@ -2143,6 +2194,16 @@ export class BuildingWorkshopManager {
       this.updateSelectionBox();
     }
     this._refreshBlueprintStats();
+
+    // A placeholder box was swapped for the real model, so the building may have grown: re-fit once
+    // per frame while the user has not moved the camera yet.
+    if (this._autoFramePending && !this._reframeQueued) {
+      this._reframeQueued = true;
+      safeRaf(() => {
+        this._reframeQueued = false;
+        if (this.active && this._autoFramePending) this.frameWholeBuilding();
+      });
+    }
   }
 
   _spawnComponentMesh(c) {

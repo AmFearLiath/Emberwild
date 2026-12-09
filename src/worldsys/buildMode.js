@@ -358,6 +358,16 @@ export class BuildModeManager {
     this.setActive(!this.active);
   }
 
+  /** Enter build mode (used by the Building Workshop when it hands control back). */
+  enter() {
+    return this.setActive(true);
+  }
+
+  /** Leave build mode (used by the Building Workshop before it opens the studio). */
+  exit() {
+    return this.setActive(false);
+  }
+
   async setActive(flag) {
     if (flag) {
       const areaId = G.world?.id;
@@ -1425,8 +1435,9 @@ export class BuildModeManager {
 
     // Check if location falls inside player's own active castle or hamlet territory claim
     const claims = this.getActiveTerritoryClaims(areaId);
+    // The castle courtyard (town walls) is the player's own claim too: citadel wings may only be built there.
     let insidePlayerClaim = false;
-    if (areaId !== 'town' && claims.length > 0) {
+    if (claims.length > 0) {
       insidePlayerClaim = claims.some((c) => {
         const hs = c.halfSize || c.radius || 28;
         return x >= c.x - hs && x <= c.x + hs && z >= c.z - hs && z <= c.z + hs;

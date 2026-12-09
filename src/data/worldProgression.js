@@ -219,10 +219,18 @@ export function getTerritoryTier(level = 1) {
 export function isPointInProtectedZone(areaId, x, z, options = {}) {
   const { isPlayerClaim = false, ignoreNpcProximity = false } = options;
 
+  // Inside the player's own claim only a small clearance around townsfolk and quest markers applies,
+  // so buildings never land on top of them. Outside claims the wide story sanctuary applies.
+  const npcClearance = isPlayerClaim ? 3.5 : 20.0;
+  const questClearance = isPlayerClaim ? 6.0 : 22.0;
+
   // 1. Static declared province sanctuary zones (Citadel, sacred groves, etc.)
   for (const zone of Object.values(PROVINCE_ZONES)) {
     if (zone.areaId !== areaId) continue;
     if (zone.claimable) continue;
+    // A sanctuary that covers the player's own castle courtyard must not block building inside it.
+    // Small nature sanctuaries (groves, ritual sites) inside a claim stay protected.
+    if (isPlayerClaim && zone.type === 'quest_sanctuary') continue;
 
     if (zone.bounds) {
       if (
@@ -242,18 +250,17 @@ export function isPointInProtectedZone(areaId, x, z, options = {}) {
   }
 
   // 2. Dynamic NPC Sanctuary Protection:
-  // Applies strictly to world areas outside player's personal settlement claim.
-  // Within the player's own claim, players can freely build around their villagers and craftspeople.
-  if (!isPlayerClaim && !ignoreNpcProximity) {
+  // Outside the player's claim: wide story sanctuary. Inside it: only a small personal clearance.
+  if (!ignoreNpcProximity) {
     if (typeof G !== 'undefined' && G.npcs?.list) {
       for (const npc of G.npcs.list) {
         if (!npc?.pos) continue;
         const dist = Math.hypot(x - npc.pos.x, z - npc.pos.z);
-        if (dist < 20.0) {
+        if (dist < npcClearance) {
           return {
             protected: true,
             zone: { id: `npc_${npc.id}`, name: npc.name || 'Bürger & Questgeber', type: 'quest_sanctuary' },
-            reason: `Geschütztes Gebiet: Nähe zu Bürger/Questgeber ${npc.name || npc.id} (mind. 20m Sicherheitsabstand erforderlich)`,
+            reason: `Zu nah an ${npc.name || npc.id} (mind. ${Math.round(npcClearance)} m Abstand erforderlich)`,
           };
         }
       }
@@ -265,7 +272,7 @@ export function isPointInProtectedZone(areaId, x, z, options = {}) {
   if (typeof G !== 'undefined' && G.world?.questGivers) {
     for (const qg of G.world.questGivers) {
       const dist = Math.hypot(x - qg.x, z - qg.z);
-      if (dist < 22.0) {
+      if (dist < questClearance) {
         return {
           protected: true,
           zone: { id: `quest_${qg.id}`, name: qg.name || 'Quest-Schreine & Meilensteine', type: 'quest_sanctuary' },
