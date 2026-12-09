@@ -6,6 +6,7 @@
 // derselbe Raum bei jedem Besuch); Ebene 3 neben der Zisterne.
 import * as THREE from 'three';
 import { G } from '../core/G.js';
+import { MONSTER_TYPES } from '../entities/monsters/types.js';
 
 const QUEST = 'firstBuilders';
 const STONES = { 1: 'builderStone1', 2: 'builderStone2', 3: 'builderStone3' };
@@ -616,9 +617,11 @@ function startSurge(x, z, packId, mix, extras, onClear) {
   const M = G.monsters;
   if (!M) { onClear(); return () => {}; }
   const lv = heroLevel();
+  const enemyType = (t) => (MONSTER_TYPES[t]?.faction || 'enemy') === 'enemy';
+  mix = mix.filter((e) => enemyType(e.type));
   let n = 0;
   try {
-    const ms = M.spawnPack(null, x, z, 0, { mix, level: lv, packId, aggro: true, emerge: true, spacing: 1.1 }) || [];
+    const ms = M.spawnPack(null, x, z, 0, { mix, level: lv, packId, aggro: true, emerge: true, spacing: 1.1, faction: 'enemy' }) || [];
     n += ms.length;
     for (const e of extras || []) {
       const p = G.nav?.nearestWalkable?.(x + e.dx, z + e.dz, 0.8, 6) || { x: x + e.dx, z: z + e.dz };
@@ -627,8 +630,14 @@ function startSurge(x, z, packId, mix, extras, onClear) {
     }
   } catch (err) { console.error('[act2] surge', err); }
   if (!n) { onClear(); return () => {}; }
-  const off = G.events.on('pack:cleared', (ev) => { if (ev.packId === packId) { off(); onClear(); } });
-  return off;
+  // fertig, sobald kein feindlicher Gegner dieser Welle mehr lebt (Ereignis oder Nachzählen alle 0,5 s)
+  let done = false;
+  const living = () => M.list.some((m) => m.alive && m.packId === packId && m.faction === 'enemy');
+  const finish = () => { if (done) return; done = true; stop(); onClear(); };
+  const offEv = G.events.on('pack:cleared', (ev) => { if (ev.packId === packId) finish(); });
+  const iv = setInterval(() => { if (!living()) finish(); }, 500);
+  const stop = () => { offEv?.(); clearInterval(iv); };
+  return () => { done = true; stop(); };
 }
 
 // ================================================================================================================
@@ -642,7 +651,7 @@ function startSurge(x, z, packId, mix, extras, onClear) {
 const NODES_QUEST = 'threeNodes';
 const NODES = {
   nodeBell: { area: 'belltower', label: 'Knoten im Klangturm',
-    mix: [{ type: 'skeleton', n: 6 }, { type: 'archer', n: 3 }, { type: 'shieldbearer', n: 1 }] },
+    mix: [{ type: 'ghoul', n: 6 }, { type: 'archer', n: 3 }, { type: 'knight', n: 1 }, { type: 'shieldbearer', n: 1 }] },
   nodeArchive: { area: 'catacombs', level: 1, label: 'Knoten an der alten Quelle',
     mix: [{ type: 'ghoulDrowned', n: 8 }, { type: 'archer', n: 2 }, { type: 'shieldbearer', n: 1 }] },
   nodeShaft: { area: 'hollow', level: 2, label: 'Knoten in den Schächten',
@@ -666,8 +675,17 @@ export class ThreeNodes {
     if (!this.active) return;
     const lv = level || G.world?.current?.level || 1;
     const id = Object.keys(NODES).find((k) => NODES[k].area === area && (!NODES[k].level || NODES[k].level === lv));
+    this._sync();
     if (!id) return;
     try { this._build(id); } catch (e) { console.error('[act2] node', e); }
+  }
+
+  /** Gestimmte Knoten der Reihe nach melden (holt nach, was die feste Zielreihenfolge zurückgehalten hat). */
+  _sync() {
+    for (const id of Object.keys(NODES)) {
+      if (!this.tuned(id)) break;
+      this.q.notify({ type: 'interact', target: id, area: NODES[id].area, level: NODES[id].level || 1, quiet: true });
+    }
   }
 
   exit() {
@@ -758,10 +776,7 @@ export class ThreeNodes {
     this.q.setFlag(`${n.id}Tuned`, true);
     G.dialogue?.open?.(n.id);
     // Ziele in Reihenfolge melden (Turm, Archiv, Schächte), bis zum ersten ungestimmten Knoten
-    for (const id of Object.keys(NODES)) {
-      if (!this.tuned(id)) break;
-      this.q.notify({ type: 'interact', target: id, area: NODES[id].area, level: NODES[id].level || 1 });
-    }
+    this._sync();
     const left = Object.keys(NODES).filter((id) => !this.tuned(id)).length;
     G.ui?.toast?.(left ? (G.t?.('act2.nodes_left', { n: left }) ?? `Noch ${left} Knoten schweigen.`) : (G.t?.('act2.nodes_done') ?? 'Alle drei Knoten klingen. Du hörst sie, wohin du auch gehst.'), 4);
     G.save?.write?.('act2_node');
@@ -908,7 +923,7 @@ export class VaelithUnbound {
       G.fx?.burst?.('beam_sparkle', s.x, 1, s.z, { count: 40, color: '#d8f0ff', light: false, scale: 1.3 });
       G.audio?.play?.('world_shrine_cleansed', { x: s.x, z: s.z });
       const ring = 7;
-      this._off = startSurge(s.x, s.z + ring, 'act2_sealGuard', [{ type: 'skeleton', n: 6 }, { type: 'archer', n: 2 }], [
+      this._off = startSurge(s.x, s.z + ring, 'act2_sealGuard', [{ type: 'ghoul', n: 6 }, { type: 'archer', n: 2 }], [
         { type: 'knight', dx: -ring, dz: 0, rank: 'rare', name: 'Siegelwächter aus Stein' },
         { type: 'shieldbearerObsidian', dx: ring, dz: 0, rank: 'rare', name: 'Siegelwächter aus Kristall' },
       ], () => {
