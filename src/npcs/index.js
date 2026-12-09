@@ -17,6 +17,7 @@ import { QUESTS } from '../data/text/quests.js';
 import { setGlow } from '../world/areas/townKit.js';
 import { VillagerAI, VillageClock } from './villagerAI.js?v=79';
 import { pushOutNpc } from '../worldsys/common.js';
+import { hasNpcLook, loadNpcCharacter } from '../engine/characters/characterKit.js';
 
 export const NPC_RIGS = {
   aldric: 'npcSmith', mirela: 'npcMerchant', oda: 'npcHealer', bram: 'npcCaptain',
@@ -88,7 +89,8 @@ export class Npc {
       if (!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = false;
       const ms = Array.isArray(o.material) ? o.material : [o.material];
-      const cl = ms.map((m) => { const c = m.clone(); c.userData.baseEmissive = c.emissive ? c.emissive.clone() : null; c.userData.baseEI = c.emissiveIntensity ?? 1; this.mats.push(c); return c; });
+      // Baukasten-Figuren haben schon eigene Materialien (mit Umfärbe-Shader, den clone() nicht mitnimmt)
+      const cl = ms.map((m) => { const c = ud.ownMaterials ? m : m.clone(); c.userData.baseEmissive = c.emissive ? c.emissive.clone() : null; c.userData.baseEI = c.emissiveIntensity ?? 1; this.mats.push(c); return c; });
       o.material = Array.isArray(o.material) ? cl : cl[0];
     });
     this.bark = null;          // {text, t}
@@ -384,7 +386,7 @@ export class Npc {
 
   /** Head tracking: standing townsfolk turn their head toward a nearby hero (additive on top of the clip). */
   _lookAtHero(dt) {
-    if (this._head === undefined) this._head = this.root.getObjectByName('head') || null;
+    if (this._head === undefined) this._head = this.root.getObjectByName('head') || this.root.getObjectByName('Head') || null;
     const head = this._head;
     if (!head) return;
     const p = G.player;
@@ -489,7 +491,7 @@ export class NpcSystem {
   async _makePortrait(id) {
     const rig = NPC_RIGS[id];
     if (!rig) return null;
-    const gltf = await G.assets.loadGLB(`assets/models/rigs/${rig}.glb`);
+    const gltf = await this._loadFigure(id);
     const W = 224, H = 272;
     if (!this._pr) {
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -505,15 +507,15 @@ export class NpcSystem {
       this._pr = { r, scene, cam, cv };
     }
     const { r, scene, cam, cv } = this._pr;
-    const src = gltf.scene.getObjectByName(rig) || gltf.scene.children[0];
-    const root = src.clone(true);
+    const src = gltf.root;
+    const root = gltf.kit ? gltf.root : src.clone(true);
     const mixer = new THREE.AnimationMixer(root);
     const clip = (gltf.animations || []).find((k) => k.name === 'Talk') || (gltf.animations || []).find((k) => k.name === 'Idle');
     if (clip) { mixer.clipAction(clip).play(); mixer.update(0.45); }
     root.rotation.y = 0.4;
     scene.add(root);
     root.updateMatrixWorld(true);
-    const head = root.getObjectByName('head');
+    const head = root.getObjectByName('head') || root.getObjectByName('Head');
     const hp = new THREE.Vector3();
     if (head) head.getWorldPosition(hp); else hp.set(0, (src.userData?.height || 1.7) * 0.88, 0);
     hp.y += 0.06;
@@ -532,6 +534,24 @@ export class NpcSystem {
     return out;
   }
 
+  /**
+   * Figur eines NPCs: Quaternius-Figur aus dem Charakter-Baukasten (E3), sonst das alte Teil-Rig.
+   * → { root, animations, kit } – bei kit ist root bereits eine eigene Kopie.
+   */
+  async _loadFigure(id) {
+    if (hasNpcLook(id) && G.settings?.get?.('legacyNpcModels') !== true) {
+      try {
+        const f = await loadNpcCharacter(id);
+        return { ...f, kit: true };
+      } catch (e) {
+        console.warn(`[npcs] Baukasten-Figur für ${id} fehlgeschlagen, nutze Teil-Rig`, e);
+      }
+    }
+    const rig = NPC_RIGS[id];
+    const gltf = await G.assets.loadGLB(`assets/models/rigs/${rig}.glb`);
+    return { root: gltf.scene.getObjectByName(rig) || gltf.scene.children[0], animations: gltf.animations || [], kit: false };
+  }
+
   get(id) { return this.list.find((n) => n.id === id) || null; }
   pos(id) { const n = this.get(id); return n ? { x: n.pos.x, z: n.pos.z } : null; }
 
@@ -539,11 +559,10 @@ export class NpcSystem {
   async spawn(id, x, z, rot = 0, opts = {}) {
     const rig = NPC_RIGS[id];
     if (!rig) throw new Error(`[npcs] unknown npc "${id}"`);
-    const gltf = await G.assets.loadGLB(`assets/models/rigs/${rig}.glb`);
-    const src = gltf.scene.getObjectByName(rig) || gltf.scene.children[0];
-    const root = src.clone(true);
-    root.userData = { ...(src.userData || {}) };
-    const npc = new Npc(id, root, gltf, { ...opts, x, z, rot });
+    const fig = await this._loadFigure(id);
+    const root = fig.kit ? fig.root : fig.root.clone(true);
+    if (!fig.kit) root.userData = { ...(fig.root.userData || {}) };
+    const npc = new Npc(id, root, fig, { ...opts, x, z, rot });
     (opts.parent || G.world?.current?.group || G.scene).add(root);
     this.remove(id);
     this.list.push(npc);

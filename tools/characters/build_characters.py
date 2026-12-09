@@ -19,6 +19,8 @@ import struct
 import sys
 import zipfile
 
+import numpy as np
+
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -163,6 +165,10 @@ def build_character(char_id, doc, buffers, folder):
     for acc in doc.get('accessors', []):
         if 'bufferView' in acc:
             acc['bufferView'] = view_map[acc['bufferView']]
+        sparse = acc.get('sparse')      # Morph-Ziele der Fantasy Races (Gesichtsausdrücke)
+        if sparse:
+            sparse['indices']['bufferView'] = view_map[sparse['indices']['bufferView']]
+            sparse['values']['bufferView'] = view_map[sparse['values']['bufferView']]
     cache = {}
     for idx, img in enumerate(doc.get('images', [])):
         if 'uri' in img:
@@ -183,6 +189,68 @@ def build_character(char_id, doc, buffers, folder):
     path = os.path.join(OUT, f'{char_id}.glb')
     write_glb(doc, bytes(packer.blob), path)
     return path
+
+
+# ---------------------------------------------------------------------------------------------- Köpfe
+# Die Outfits enthalten keinen Kopf (Readme: „only the head of the model is required“). Aus der Basisfigur bleiben
+# nur Dreiecke, deren Ecken überwiegend an Head/neck_01 hängen, dazu Augen und Augenbrauen. Zur Laufzeit wird der Kopf
+# auf das Skelett des Outfits gebunden (characterKit.js).
+HEADS = {
+    'head_male': os.path.join(BASE, 'Superhero_Male_FullBody.gltf'),
+    'head_female': os.path.join(BASE, 'Superhero_Female_FullBody.gltf'),
+}
+HEAD_BONES = ('Head', 'neck_01')
+_NP = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+_NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+
+
+def read_accessor(doc, buffers, index):
+    acc = doc['accessors'][index]
+    v = doc['bufferViews'][acc['bufferView']]
+    dt = np.dtype(_NP[acc['componentType']])
+    n = _NC[acc['type']]
+    start = v.get('byteOffset', 0) + acc.get('byteOffset', 0)
+    stride = v.get('byteStride') or dt.itemsize * n
+    raw = buffers[v['buffer']]
+    rows = [np.frombuffer(raw, dt, n, start + i * stride) for i in range(acc['count'])] if stride != dt.itemsize * n else None
+    if rows is not None:
+        return np.array(rows)
+    return np.frombuffer(raw, dt, acc['count'] * n, start).reshape(acc['count'], n)
+
+
+def fix_image_uris(doc, folder):
+    """Einige Basis-gltf verweisen auf „…_png.png“, auf der Platte liegt „….png“."""
+    for img in doc.get('images', []):
+        uri = img.get('uri')
+        if uri and not os.path.exists(os.path.join(folder, uri)):
+            alt = uri.replace('_png.png', '.png')
+            if os.path.exists(os.path.join(folder, alt)):
+                img['uri'] = alt
+
+
+def head_document(path):
+    doc, buffers, folder = read_gltf(path)
+    fix_image_uris(doc, folder)
+    joints = doc['skins'][0]['joints']
+    keep = {i for i, j in enumerate(joints) if doc['nodes'][j]['name'] in HEAD_BONES}
+    body_mesh = max(range(len(doc['meshes'])), key=lambda m: doc['accessors'][doc['meshes'][m]['primitives'][0]['attributes']['POSITION']]['count'])
+    extra = bytearray()
+    for prim in doc['meshes'][body_mesh]['primitives']:
+        jw = read_accessor(doc, buffers, prim['attributes']['JOINTS_0']).astype(np.int64)
+        ww = read_accessor(doc, buffers, prim['attributes']['WEIGHTS_0']).astype(np.float32)
+        head_w = (ww * np.isin(jw, list(keep))).sum(axis=1)
+        idx = read_accessor(doc, buffers, prim['indices']).reshape(-1, 3).astype(np.uint32)
+        tri = idx[(head_w[idx] >= 0.5).all(axis=1)]
+        data = tri.astype(np.uint32).tobytes()
+        doc['bufferViews'].append({'buffer': len(buffers), 'byteOffset': len(extra), 'byteLength': len(data), 'target': 34963})
+        extra.extend(data)
+        doc['accessors'].append({'bufferView': len(doc['bufferViews']) - 1, 'componentType': 5125, 'count': int(tri.size), 'type': 'SCALAR'})
+        prim['indices'] = len(doc['accessors']) - 1
+        print(f'  Kopf: {len(tri)} von {len(idx)} Dreiecken')
+    doc['meshes'][body_mesh]['name'] = 'Head'
+    buffers.append(bytes(extra))
+    doc['buffers'].append({'byteLength': len(extra)})
+    return doc, buffers, folder
 
 
 # ---------------------------------------------------------------------------------------------- Animationen
@@ -268,6 +336,10 @@ def main():
         path = build_character(char_id, doc, buffers, folder)
         written.append(path)
         print(f'{char_id:16s} {os.path.getsize(path) // 1024:6d} KB')
+    for head_id, src in HEADS.items():
+        path = build_character(head_id, *head_document(src))
+        written.append(path)
+        print(f'{head_id:16s} {os.path.getsize(path) // 1024:6d} KB')
     for group, wanted in ANIM_GROUPS.items():
         path, clips = build_animation_library(group, set(wanted))
         written.append(path)

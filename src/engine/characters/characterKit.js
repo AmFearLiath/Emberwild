@@ -50,7 +50,7 @@ const SOCKETS = {
   socket_shoulder_R: ['upperarm_r', [0, 0.02, 0], [0, 0, 0]],
 };
 
-const clipCache = new Map();   // lookId → {Spielname: Clip}
+const clipCache = new Map();   // Clip-Tabelle (JSON) → Promise<{Spielname: Clip}>
 
 export function hasCharacterAssets(look) {
   const a = G.assets;
@@ -75,22 +75,41 @@ function inPlace(clip, name) {
   return c;
 }
 
-async function libraryClips(group = 'core') {
-  const gltf = await G.assets.loadGLB(ANIM_FILES[group]);
-  const map = {};
-  for (const clip of gltf.animations) map[clip.name] = clip;
-  return map;
+const libCache = new Map();    // Gruppe → Promise<{Clipname: Clip}>
+function libraryClips(group = 'core') {
+  if (!libCache.has(group)) {
+    libCache.set(group, G.assets.loadGLB(ANIM_FILES[group]).then((gltf) => {
+      const map = {};
+      for (const clip of gltf.animations) map[clip.name] = clip;
+      return map;
+    }));
+  }
+  return libCache.get(group);
 }
 
-/** Spiel-Clips für einen Look (gecacht). */
-async function clipsFor(lookId, look) {
-  if (clipCache.has(lookId)) return clipCache.get(lookId);
-  const lib = await libraryClips('core');
-  const table = { ...BASE_CLIPS, ...(look.clips || {}) };
-  const out = {};
-  for (const [name, src] of Object.entries(table)) if (lib[src]) out[name] = inPlace(lib[src], name);
-  clipCache.set(lookId, out);
-  return out;
+/**
+ * Spiel-Clips für eine Clip-Tabelle (gecacht nach Inhalt, Clips werden zwischen Figuren geteilt). Quellclips werden
+ * zuerst in anims_core gesucht; fehlt einer, werden anims_life und anims_monster nachgeladen.
+ */
+async function clipsFor(table) {
+  const key = JSON.stringify(table);
+  if (clipCache.has(key)) return clipCache.get(key);
+  const p = (async () => {
+    const libs = [await libraryClips('core')];
+    const need = () => Object.values(table).filter((src) => !libs.some((l) => l[src]));
+    for (const group of ['life', 'monster']) {
+      if (!need().length) break;
+      if (G.assets.has(ANIM_FILES[group])) libs.push(await libraryClips(group));
+    }
+    const out = {};
+    for (const [name, src] of Object.entries(table)) {
+      const lib = libs.find((l) => l[src]);
+      if (lib) out[name] = inPlace(lib[src], name);
+    }
+    return out;
+  })();
+  clipCache.set(key, p);
+  return p;
 }
 
 /**
@@ -130,14 +149,72 @@ function tintMaterials(scene, look) {
   });
 }
 
+/** Welcher Kopf zu einem Outfit gehört (Elfen/Orks bringen ihren eigenen mit). */
+function headFor(look) {
+  if (look.head !== undefined) return look.head;
+  if (/^(male|female)_/.test(look.body)) return look.body.startsWith('female') ? 'head_female' : 'head_male';
+  return null;
+}
+
+/**
+ * Kopf der Basisfigur auf das Skelett des Outfits binden: gleiche Knochennamen, gleiche Ruhepose, daher reicht es,
+ * die Knochenliste jedes SkinnedMesh durch die gleichnamigen Knochen der Figur zu ersetzen.
+ */
+async function attachHead(scene, look) {
+  const head = headFor(look);
+  if (!head) return;
+  await bindParts(scene, head);
+  const hair = hairFor(look);
+  if (hair) {
+    const [m] = await bindParts(scene, hair.from, [hair.mesh]);
+    if (m && hair.color != null) { m.material.color = new THREE.Color(hair.color); m.userData.hair = true; }
+  }
+}
+
+/** Haare aus den Fantasy-Races-Figuren (gleiche Kopfbasis). look.hair: false | {from, mesh, color}. */
+export const HAIR = {
+  male: { from: 'elf_male', mesh: 'Elf_Male_Hair' },          // langes, gescheiteltes Haar
+  beard: { from: 'orc_male', mesh: 'Orc_Male_Hair' },         // Vollbart mit Haarkranz
+  female: { from: 'elf_female', mesh: 'Elf_Female_Hair' },
+  braid: { from: 'orc_female', mesh: 'Orc_Female_Hair' },     // langer Zopf
+};
+function hairFor(look) {
+  // Waldläufer-Kleidung hat eine Kapuze: kein Haar, das durchsticht
+  if (look.hair === false || (look.hair === undefined && look.body.includes('ranger'))) return null;
+  const base = look.body.startsWith('female') ? HAIR.female : HAIR.male;
+  return { ...base, color: 0x4a3222, ...(look.hair || {}) };
+}
+
+/** SkinnedMeshes einer Teil-Datei (optional nur bestimmte) auf das Skelett der Figur binden. */
+async function bindParts(scene, file, only = null) {
+  if (!G.assets.has(DIR + file + '.glb')) return [];
+  const gltf = await G.assets.loadGLB(DIR + file + '.glb');
+  const src = G.assets.cloneSkinned(gltf.scene);
+  const meshes = [];
+  src.traverse((o) => { if (o.isSkinnedMesh && (!only || only.includes(o.name))) meshes.push(o); });
+  const out = [];
+  for (const m of meshes) {
+    const bones = m.skeleton.bones.map((b) => scene.getObjectByName(b.name));
+    if (bones.some((b) => !b)) continue;
+    const skel = new THREE.Skeleton(bones, m.skeleton.boneInverses.map((x) => x.clone()));
+    m.removeFromParent();
+    m.material = m.material.clone();
+    scene.add(m);
+    m.bind(skel, m.bindMatrix);
+    out.push(m);
+  }
+  return out;
+}
+
 /** Figur laden: Szene (geklont, eigene Materialien), Spiel-Clips, Sockel. */
 export async function loadCharacter(lookIdOrLook) {
   const lookId = typeof lookIdOrLook === 'string' ? lookIdOrLook : (lookIdOrLook.id || lookIdOrLook.body);
   const look = typeof lookIdOrLook === 'string' ? LOOKS[lookIdOrLook] : lookIdOrLook;
   if (!look) throw new Error(`unbekannter Look: ${lookId}`);
-  const [gltf, clips] = await Promise.all([G.assets.loadGLB(DIR + look.body + '.glb'), clipsFor(lookId, look)]);
+  const [gltf, clips] = await Promise.all([G.assets.loadGLB(DIR + look.body + '.glb'), clipsFor({ ...(look.base || BASE_CLIPS), ...(look.clips || {}) })]);
   const scene = G.assets.cloneSkinned(gltf.scene);
   scene.name = 'character_' + lookId;
+  await attachHead(scene, look);
   tintMaterials(scene, look);
   const sockets = {};
   for (const [socket, [boneName, pos, rot]] of Object.entries(SOCKETS)) {
@@ -151,5 +228,77 @@ export async function loadCharacter(lookIdOrLook) {
     sockets[socket] = s;
   }
   scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
-  return { scene, clips, sockets, meta: { height: look.height || 1.8, speed_Run: 4.2, speed_Walk: 1.6 } };
+  if (look.scale && look.scale !== 1) scene.scale.setScalar(look.scale);
+  return { scene, clips, sockets, meta: { height: (look.height || 1.8) * (look.scale || 1), speed_Run: 4.2, speed_Walk: 1.6 } };
+}
+
+// ------------------------------------------------------------------------------------------------ Dorfbewohner
+/** Grundclips für NPCs (Spielnamen aus src/npcs: Idle, Walk, Run, Talk, Wave, Cower, Work). */
+const NPC_CLIPS = {
+  Idle: 'Idle_Loop', Walk: 'Walk_Loop', Run: 'Jog_Fwd_Loop', Talk: 'Idle_Talking_Loop', Wave: 'Yes',
+  Cower: 'Crouch_Idle_Loop', Work: 'Interact',
+};
+
+const WORK = {
+  smith: 'TreeChopping_Loop', chop: 'TreeChopping_Loop', farm: 'Farm_Harvest', plant: 'Farm_PlantSeed',
+  water: 'Farm_Watering', table: 'PickUp_Table', kneel: 'Fixing_Kneeling', fold: 'Idle_FoldArms_Loop',
+  torch: 'Idle_Torch_Loop', lantern: 'Idle_Lantern_Loop', carry: 'Walk_Carry_Loop', sit: 'Sitting_Idle_Loop',
+};
+
+const hair = (style, color) => ({ ...HAIR[style], color });
+const npc = (body, tint, work, extra = {}) => ({
+  body, tint, base: NPC_CLIPS, height: body.startsWith('female') ? 1.7 : 1.8, clips: { Work: WORK[work] || WORK.table, ...(extra.clips || {}) }, ...extra,
+});
+
+/**
+ * Bewohner von Hallstein und Umgebung (Ids wie in src/data/text/dialogue.js). Alle Menschen: Peasant-Kleidung für
+ * Handwerk und Feld, Ranger-Kleidung für Wache, Jagd und Wanderer. Farben grob nach Beruf.
+ * impactWork: Zeitpunkt (s) des Schlags im Arbeitsclip (Funken/Klang der Schmiede).
+ */
+export const NPC_LOOKS = {
+  aldric: npc('female_peasant', 0x6a5a50, 'smith', { impactWork: 0.62, height: 1.72, hair: hair('braid', 0x7a3a1c) }),     // Hedda, Schmiedin
+  mirela: npc('female_peasant', 0x9a4a5e, 'table', { height: 1.68, hair: hair('female', 0x1e1612) }),                        // Tamsin, Händlerin
+  oda: npc('female_ranger', 0xb9c2b0, 'kneel', { height: 1.7 }),                             // Maren, Heilerin
+  bram: npc('male_ranger', 0x5d6f8f, 'fold', { height: 1.88, clips: { Idle: 'Idle_FoldArms_Loop' } }), // Hagen
+  tobin: npc('male_peasant', 0x8a6e4a, 'farm', { hair: hair('male', 0x6a4a2a) }),                                              // Jorin, Bauer
+  hesk: npc('male_peasant', 0x77727a, 'lantern', { clips: { Idle: 'Idle_No_Loop' }, hair: hair('beard', 0xb8b4ac) }),       // Gerlach, Gelehrter
+  lys: npc('male_peasant', 0x7c8a55, 'kneel', { scale: 0.62, hair: hair('male', 0xa07a40) }),                              // Pim, Kind
+  wren: npc('female_peasant', 0xa0705a, 'kneel', { scale: 0.6, hair: hair('female', 0x8a5a2a) }),                            // Ilka, Kind
+  kael: npc('male_peasant', 0x6f5a3e, 'chop', { hair: hair('beard', 0x3a2618) }),
+  garrick: npc('male_ranger', 0x7a5a3a, 'water'),
+  senna: npc('female_ranger', 0x5f8a50, 'plant'),
+  torin: npc('male_ranger', 0x7d8594, 'fold', { clips: { Idle: 'Idle_Shield_Loop' } }),
+  balin: npc('male_peasant', 0x8f6a3a, 'table', { hair: hair('beard', 0x8a4a22) }),
+  boran: npc('male_peasant', 0x6d6a66, 'chop', { hair: hair('beard', 0x2a2420) }),
+  darin: npc('male_peasant', 0x5a4c44, 'smith', { impactWork: 0.62, hair: hair('male', 0x1a1410) }),
+  elise: npc('female_peasant', 0xb08a60, 'carry', { hair: hair('braid', 0xc0904a) }),
+  voran: npc('male_ranger', 0x8c8476, 'table'),
+  lyra: npc('female_ranger', 0x6a4a8a, 'table'),
+  theron: npc('male_ranger', 0x6a4a30, 'water'),
+  kaelen: npc('male_peasant', 0x9a3a22, 'torch', { hair: false }),
+  gerwin: npc('male_peasant', 0xa08a4a, 'farm', { hair: hair('beard', 0x7a7064) }),
+  martha: npc('female_peasant', 0x8a6a6a, 'water', { hair: hair('braid', 0x5a3a24) }),
+  veda: npc('female_peasant', 0x6a8a4a, 'plant', { hair: hair('female', 0x9a5a2a) }),
+  varek: npc('male_ranger', 0x4a5a6a, 'fold'),
+};
+
+export function hasNpcLook(id) {
+  return !!NPC_LOOKS[id] && hasCharacterAssets(NPC_LOOKS[id]) && G.assets.has(ANIM_FILES.life);
+}
+
+/**
+ * NPC-Figur im Format der alten Teil-Rigs: { root (Group mit userData height/radius/speed_*), animations }.
+ * Die Materialien sind bereits Kopien dieser Figur (root.userData.ownMaterials).
+ */
+export async function loadNpcCharacter(id) {
+  const look = NPC_LOOKS[id];
+  const ch = await loadCharacter({ ...look, id: 'npc_' + id });
+  const root = new THREE.Group();
+  root.name = 'npc_' + id;
+  root.add(ch.scene);
+  root.userData = {
+    height: ch.meta.height, radius: 0.38 * (look.scale || 1), speed_Walk: 1.25 * (look.scale || 1),
+    speed_Run: 3.1 * (look.scale || 1), impact_Work: look.impactWork ?? null, ownMaterials: true, kit: true,
+  };
+  return { root, animations: Object.values(ch.clips) };
 }

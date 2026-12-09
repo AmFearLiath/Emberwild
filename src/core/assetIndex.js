@@ -3,6 +3,8 @@
 // Lists the asset files that exist, so the runtime only requests files that are present
 // (a missing optional GLB must never produce a 404). Do not edit by hand.
 export const ASSET_INDEX = [
+  'assets/models/characters/head_male.glb',
+  'assets/models/characters/head_female.glb',
   'assets/models/characters/anims_core.glb',
   'assets/models/characters/anims_life.glb',
   'assets/models/characters/anims_monster.glb',
