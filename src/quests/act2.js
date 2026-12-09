@@ -171,3 +171,289 @@ function runeTexture(seed) {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+
+// ================================================================================================================
+// Akt II, Kapitel 2 – „Wo kreuzen sich die Ströme?“ (Quest crossingStreams)
+// Gerlach kennt aus alten Flurkarten drei „Grenzsteine“ in den Wendelauen, die nie zu einer Grenze passten. Es sind
+// Peilsteine der Erbauer: Stein mit Kristallkappe, gesetzt über einem Strom. Liest der Held einen (F), zeigt ihm die
+// Geflechtsicht den Strom darunter als Kette kalter Lichtpunkte, die in eine Richtung zieht. Die drei Linien treffen
+// sich im Ahnenhain: dort liegt, unter Gras, ein Siegel aus Stein und Kristall. Berührt der Held es, antwortet etwas
+// tief darunter, und der Wanderer steht plötzlich neben ihm (quests/worldQuests.js, Flag wandererCrossingMet).
+// ================================================================================================================
+const CROSS_QUEST = 'crossingStreams';
+const PEIL = {
+  peilStone1: { x: 24, z: 66, label: 'Peilstein am Feldweg' },
+  peilStone2: { x: -62, z: 30, label: 'Peilstein am Westhof' },
+  peilStone3: { x: 31, z: -36, label: 'Peilstein am Glashaus' },
+};
+const CROSSING = { id: 'crossingSeal', x: -58, z: -60, label: 'Siegel im Ahnenhain' };
+const MOTE_SPACING = 2.6;
+
+export class CrossingStreams {
+  constructor(world) {
+    this.w = world;
+    this.q = world.q;
+    this.stones = new Map();   // id → { id, group, crystal, light, handle, x, z }
+    this.seal = null;          // { group, crystal, ring, light, handle, x, z }
+    this.streams = null;       // InstancedMesh der Lichtpunkte aller gelesenen Steine
+    this.lines = [];           // { x, z, dx, dz, len, n, from }
+    this._t = 0;
+    this._m = new THREE.Matrix4();
+    this._q = new THREE.Quaternion();
+    this._s = new THREE.Vector3();
+    this._p = new THREE.Vector3();
+  }
+
+  get active() { return this.q.state(CROSS_QUEST) === 'active'; }
+  read(id) { return !!this.q.flag(`${id}Read`); }
+  allRead() { return Object.keys(PEIL).every((id) => this.read(id)); }
+
+  /** Kreuzungspunkt (begehbar eingerastet, sobald die Wendelauen geladen sind). */
+  crossing() {
+    if (!this._cross && G.world?.id === 'greyfields') this._cross = G.nav?.nearestWalkable?.(CROSSING.x, CROSSING.z, 1.2, 10) || { x: CROSSING.x, z: CROSSING.z };
+    return this._cross || { x: CROSSING.x, z: CROSSING.z };
+  }
+
+  enter(area) {
+    this.exit();
+    if (area !== 'greyfields' || !this.active) return;
+    try {
+      for (const id of Object.keys(PEIL)) this._buildStone(id);
+      if (this.allRead()) this._buildSeal();
+      this._rebuildStreams();
+    } catch (e) { console.error('[act2] crossing', e); }
+  }
+
+  exit() {
+    for (const s of this.stones.values()) this._dispose(s);
+    this.stones.clear();
+    if (this.seal) { this._dispose(this.seal); this.seal = null; }
+    if (this.streams) { this.streams.parent?.remove(this.streams); this.streams.geometry.dispose(); this.streams.material.dispose(); this.streams = null; }
+    this.lines = [];
+    this._cross = null;
+  }
+
+  _dispose(s) {
+    try { s.handle?.remove?.(); } catch (e) { /* */ }
+    try { s.light?.remove?.(); } catch (e) { /* */ }
+    s.group.parent?.remove(s.group);
+    G.assets?.disposeObject?.(s.group);
+  }
+
+  handles(target) { return target in PEIL || target === CROSSING.id; }
+
+  locate(target) {
+    if (!this.active) return null;
+    if (target in PEIL) {
+      if (this.read(target)) return null;
+      const s = this.stones.get(target);
+      const p = s || PEIL[target];
+      return { x: p.x, z: p.z, r: 3, label: PEIL[target].label };
+    }
+    if (target === CROSSING.id) {
+      if (!this.allRead() || this.q.flag('crossingSealTouched')) return null;
+      const c = this.crossing();
+      return { x: c.x, z: c.z, r: 4, label: CROSSING.label };
+    }
+    return null;
+  }
+
+  update(dt) {
+    if (!this.stones.size && !this.seal) return;
+    this._t += dt;
+    for (const s of this.stones.values()) {
+      s.crystal.rotation.y += dt * (s.read ? 0.9 : 0.35);
+      s.crystal.position.y = 1.55 + Math.sin(this._t * 1.6 + s.x) * 0.05;
+    }
+    if (this.seal) {
+      this.seal.ring.rotation.z -= dt * 0.25;
+      this.seal.crystal.rotation.y += dt * 0.5;
+      this.seal.ring.material.opacity = 0.35 + 0.2 * Math.sin(this._t * 2.2);
+    }
+    this._updateStreams();
+  }
+
+  // -------------------------------------------------------------------------------------------- Peilsteine
+  _buildStone(id) {
+    const def = PEIL[id];
+    const p = G.nav?.nearestWalkable?.(def.x, def.z, 0.9, 10) || def;
+    const group = new THREE.Group();
+    group.name = `act2_${id}`;
+    group.position.set(p.x, 0, p.z);
+    group.rotation.y = (p.x * 7 + p.z * 3) % (Math.PI * 2);
+
+    // verwitterter Stein, schief ins Gras gesunken
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6d6a62, roughness: 0.95 });
+    const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.46, 1.4, 6), stoneMat);
+    stone.position.y = 0.6;
+    stone.rotation.z = 0.12; stone.rotation.x = -0.06;
+    stone.castShadow = true; stone.receiveShadow = true;
+    group.add(stone);
+    // die Kristallkappe (Uldrun) auf dem Stein (Aethelgard): das Zeichen der Erbauer
+    const read = this.read(id);
+    const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 0), new THREE.MeshStandardMaterial({
+      color: 0x9fd4ff, emissive: 0x6ab8ff, emissiveIntensity: read ? 1.6 : 0.5, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.92,
+    }));
+    crystal.scale.set(1, 1.6, 1);
+    crystal.position.y = 1.55;
+    group.add(crystal);
+    G.world.current.group.add(group);
+
+    const light = G.lights?.add?.({ x: p.x, y: 1.8, z: p.z, color: 0xbfe4ff, intensity: read ? 7 : 3, distance: 6, flicker: 0.05, priority: 0.5 }) || null;
+    const s = { id, group, crystal, light, x: p.x, z: p.z, read, handle: null };
+    s.handle = this.w._interactable({
+      id: `act2:${id}`, x: p.x, z: p.z, r: 2.4, y: 1.6,
+      label: def.label, sub: G.t?.('act2.read') ?? 'Lesen [F]', color: '#bfe4ff', object: group, kind: 'use',
+      onUse: () => this._readStone(s),
+    });
+    this.stones.set(id, s);
+  }
+
+  _readStone(s) {
+    G.audio?.play?.('world_shrine_cleansed', { x: s.x, z: s.z });
+    G.fx?.burst?.('beam_sparkle', s.x, 1.5, s.z, { count: 20, color: '#d8f0ff', light: false });
+    G.fx?.column?.(s.x, s.z, { color: 0xbfe4ff, height: 5, dur: 0.8, radius: 0.4 });
+    G.dialogue?.open?.(s.id);
+    if (this.read(s.id)) return;
+    this.q.setFlag(`${s.id}Read`, true);
+    s.read = true;
+    s.crystal.material.emissiveIntensity = 1.6;
+    if (s.light) try { s.light.intensity = 7; } catch (e) { /* */ }
+    this._rebuildStreams();
+    // Questziele laufen der Reihe nach (ein späteres Ziel würde frühere überspringen): gelesene Steine in
+    // Reihenfolge melden, bis zum ersten ungelesenen
+    for (const id of Object.keys(PEIL)) {
+      if (!this.read(id)) break;
+      this.q.notify({ type: 'interact', target: id, area: 'greyfields' });
+    }
+    if (this.allRead() && !this.seal) {
+      this._buildSeal();
+      G.ui?.toast?.(G.t?.('act2.streams_meet') ?? 'Die drei Linien laufen im Ahnenhain zusammen.', 4.5);
+    }
+    G.save?.write?.('act2_peil');
+  }
+
+  // -------------------------------------------------------------------------------------------- Ströme
+  /** Je gelesenem Peilstein eine Kette von Lichtpunkten vom Stein zum Kreuzungspunkt. */
+  _rebuildStreams() {
+    if (this.streams) { this.streams.parent?.remove(this.streams); this.streams.geometry.dispose(); this.streams.material.dispose(); this.streams = null; }
+    const c = this.crossing();
+    this.lines = [];
+    let total = 0;
+    for (const s of this.stones.values()) {
+      if (!s.read) continue;
+      const dx = c.x - s.x, dz = c.z - s.z, len = Math.hypot(dx, dz);
+      if (len < 1) continue;
+      const n = Math.floor(len / MOTE_SPACING);
+      this.lines.push({ x: s.x, z: s.z, dx: dx / len, dz: dz / len, len, n, from: total });
+      total += n;
+    }
+    if (!total) return;
+    const mesh = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshBasicMaterial({
+      color: 0xbfe4ff, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending,
+    }), total);
+    mesh.name = 'act2_streams';
+    mesh.frustumCulled = false;
+    G.world.current.group.add(mesh);
+    this.streams = mesh;
+    this._updateStreams();
+  }
+
+  _updateStreams() {
+    const m = this.streams;
+    if (!m) return;
+    const t = this._t;
+    for (const L of this.lines) {
+      for (let i = 0; i < L.n; i++) {
+        // die Punkte ziehen langsam zum Kreuz; eine Welle läuft mit, damit die Richtung lesbar ist
+        const d = (i * MOTE_SPACING + t * 1.6) % L.len;
+        const wave = 0.5 + 0.5 * Math.sin(d * 0.35 - t * 3.2);
+        const fade = Math.min(1, d / 4, (L.len - d) / 3);
+        this._p.set(L.x + L.dx * d, 0.45 + Math.sin(t * 2 + i) * 0.08 + wave * 0.25, L.z + L.dz * d);
+        const sc = (0.55 + wave * 0.75) * Math.max(0.05, fade);
+        this._s.set(sc, sc * 1.4, sc);
+        this._m.compose(this._p, this._q, this._s);
+        m.setMatrixAt(L.from + i, this._m);
+      }
+    }
+    m.instanceMatrix.needsUpdate = true;
+  }
+
+  // -------------------------------------------------------------------------------------------- Siegel
+  _buildSeal() {
+    if (this.seal) return;
+    const c = this.crossing();
+    const group = new THREE.Group();
+    group.name = 'act2_crossingSeal';
+    group.position.set(c.x, 0, c.z);
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6a675f, roughness: 0.95 });
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.3, 0.22, 28), stoneMat);
+    disc.position.y = 0.06;
+    disc.receiveShadow = true;
+    group.add(disc);
+    const runes = new THREE.Mesh(new THREE.CircleGeometry(1.95, 40), new THREE.MeshBasicMaterial({
+      map: runeTexture('crossingSeal'), transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending,
+    }));
+    runes.rotation.x = -Math.PI / 2;
+    runes.position.y = 0.18;
+    group.add(runes);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(2.25, 2.55, 48), new THREE.MeshBasicMaterial({
+      color: 0xbfe4ff, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false,
+    }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.05;
+    group.add(ring);
+    const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), new THREE.MeshStandardMaterial({
+      color: 0x9fd4ff, emissive: 0x6ab8ff, emissiveIntensity: 1.2, roughness: 0.2, transparent: true, opacity: 0.9,
+    }));
+    crystal.scale.set(1, 1.5, 1);
+    crystal.position.y = 0.55;
+    group.add(crystal);
+    G.world.current.group.add(group);
+    const light = G.lights?.add?.({ x: c.x, y: 1.4, z: c.z, color: 0xbfe4ff, intensity: 10, distance: 9, flicker: 0.06, priority: 0.7 }) || null;
+    const s = this.seal = { group, crystal, ring, light, x: c.x, z: c.z, handle: null };
+    s.handle = this.w._interactable({
+      id: 'act2:crossingSeal', x: c.x, z: c.z, r: 3, y: 1.2,
+      label: CROSSING.label, sub: G.t?.('act2.touch') ?? 'Berühren [F]', color: '#bfe4ff', object: group, kind: 'use',
+      onUse: () => this._touchSeal(),
+    });
+  }
+
+  _touchSeal() {
+    const s = this.seal;
+    if (!s) return;
+    G.audio?.play?.('world_shrine_cleansed', { x: s.x, z: s.z });
+    G.fx?.burst?.('beam_sparkle', s.x, 0.8, s.z, { count: 34, color: '#d8f0ff', light: false, scale: 1.2 });
+    G.cam?.shake?.(0.25, 0.5);
+    G.dialogue?.open?.('crossingSeal');
+    if (this.q.flag('crossingSealTouched')) return;
+    this.q.setFlag('crossingSealTouched', true);
+    this.q.notify({ type: 'interact', target: CROSSING.id, area: 'greyfields' });
+    G.save?.write?.('act2_seal');
+    // der Wanderer steht danach neben dem Siegel (worldQuests._spawnWanderer, Fall „wandererCrossing“)
+    this.w._spawnWanderer('greyfields').then(() => {
+      const n = this.w.wanderer;
+      if (n) G.fx?.column?.(n.pos.x, n.pos.z, { color: 0xbfe4ff, height: 6, dur: 0.9, radius: 0.6 });
+    }).catch((e) => console.error('[act2] wanderer', e));
+  }
+
+  /** Platz für den Wanderer neben dem Siegel. */
+  wandererSpot() {
+    const c = this.crossing();
+    return G.nav?.nearestWalkable?.(c.x + 3.4, c.z + 2.2, 0.4, 5) || { x: c.x + 3.4, z: c.z + 2.2 };
+  }
+}
+
+/** Beide Kapitel von Akt II hinter einer Schnittstelle (worldQuests ruft enter/exit/update/handles/locate). */
+export class Act2 {
+  constructor(world) {
+    this.builders = new FirstBuilders(world);
+    this.crossing = new CrossingStreams(world);
+    this.parts = [this.builders, this.crossing];
+  }
+  enter(area, level) { for (const p of this.parts) p.enter(area, level); }
+  exit() { for (const p of this.parts) p.exit(); }
+  update(dt) { for (const p of this.parts) p.update(dt); }
+  handles(target) { return this.parts.some((p) => p.handles(target)); }
+  locate(target) { for (const p of this.parts) if (p.handles(target)) return p.locate(target); return null; }
+}

@@ -639,6 +639,19 @@ export default {
         "decode": "Bring deine Abschriften zu Gerlach nach Hallstein"
       }
     },
+    "crossingStreams": {
+      "title": "Wo kreuzen sich die Ströme?",
+      "summary": "Lies die Peilsteine der Erbauer in den Wendelauen und folge ihren Strömen bis dorthin, wo sie sich kreuzen.",
+      "description": "Gerlach kennt aus alten Flurkarten drei Grenzsteine, die zu keiner Grenze passen. Wenn es Peilsteine der ersten Erbauer sind, zeigen sie auf etwas. Deine Geflechtsicht zeigt dir, was unter ihnen fließt.",
+      "completeText": "Ein Schloss braucht eine Tür. „Die Kammer, wo das Wasser zuerst stand.“ Gib mir Zeit mit meinen Büchern.",
+      "objectives": {
+        "peil1": "Lies den Peilstein am Feldweg",
+        "peil2": "Lies den Peilstein am Westhof",
+        "peil3": "Lies den Peilstein am alten Glashaus",
+        "cross": "Finde die Stelle, an der sich die Ströme kreuzen",
+        "report": "Erzähl Gerlach, was du gefunden hast"
+      }
+    },
     "lostInGrey": {
       "title": "Verirrt in den Auen",
       "summary": "Finde Jorins Tochter Ilka im alten Markhof.",
@@ -798,7 +811,9 @@ export default {
     "town": "Das Feuer von Hallstein"
   },
   "act2": {
-    "read": "Lesen [F]"
+    "read": "Lesen [F]",
+    "touch": "Berühren [F]",
+    "streams_meet": "Die drei Lichtlinien laufen im Ahnenhain zusammen."
   },
   "wanderer": {
     "gone": "Als du wieder hinsiehst, ist der Fremde fort. Der Splitter in deiner Tasche ist noch warm."

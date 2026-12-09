@@ -639,6 +639,19 @@ export default {
         "decode": "Bring your copies to Gerlach in Hallstein"
       }
     },
+    "crossingStreams": {
+      "title": "Where the Streams Cross",
+      "summary": "Read the builders' bearing stones in the Wendelauen and follow their streams to where they cross.",
+      "description": "Gerlach knows three boundary stones from old field maps that never matched any boundary. If they are bearing stones of the first builders, they point somewhere. Your Weave-sight shows you what runs beneath them.",
+      "completeText": "A lock needs a door. \"The chamber where the water first stood.\" Give me time with my books.",
+      "objectives": {
+        "peil1": "Read the bearing stone by the field road",
+        "peil2": "Read the bearing stone at the west farm",
+        "peil3": "Read the bearing stone by the old glasshouse",
+        "cross": "Find the place where the streams cross",
+        "report": "Tell Gerlach what you found"
+      }
+    },
     "lostInGrey": {
       "title": "Lost in the Meadows",
       "summary": "Find Jorin's daughter Ilka at the old Markhof farm.",
@@ -798,7 +811,9 @@ export default {
     "town": "The Fire of Hallstein"
   },
   "act2": {
-    "read": "Read [F]"
+    "read": "Read [F]",
+    "touch": "Touch [F]",
+    "streams_meet": "The three lines of light run together in the Ancestors' Grove."
   },
   "wanderer": {
     "gone": "When you look again, the stranger is gone. The shard in your pocket is still warm."

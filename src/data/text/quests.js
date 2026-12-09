@@ -145,6 +145,22 @@ export const QUESTS = [
     turnIn: 'hesk',
     completeText: 'U. and A. Child, these notes were written by your father. And the script he wrote in was his mother tongue.',
   },
+  {
+    id: 'crossingStreams', kind: 'main', order: 8, act: 2, title: 'Where the Streams Cross', giver: 'hesk',
+    requires: ['firstBuilders'], autoStart: true,
+    summary: 'Read the builders\' bearing stones in the Wendelauen and follow their streams to where they cross.',
+    description: 'Gerlach knows three boundary stones from old field maps that never matched any boundary. If they are bearing stones of the first builders, they point somewhere. Your Weave-sight shows you what runs beneath them.',
+    objectives: [
+      { id: 'peil1', type: 'interact', target: 'peilStone1', count: 1, area: 'greyfields', text: 'Read the bearing stone by the field road', marker: { area: 'greyfields', target: 'peilStone1' } },
+      { id: 'peil2', type: 'interact', target: 'peilStone2', count: 1, area: 'greyfields', text: 'Read the bearing stone at the west farm', marker: { area: 'greyfields', target: 'peilStone2' } },
+      { id: 'peil3', type: 'interact', target: 'peilStone3', count: 1, area: 'greyfields', text: 'Read the bearing stone by the old glasshouse', marker: { area: 'greyfields', target: 'peilStone3' } },
+      { id: 'cross', type: 'interact', target: 'crossingSeal', count: 1, area: 'greyfields', text: 'Find the place where the streams cross', marker: { area: 'greyfields', target: 'crossingSeal' } },
+      { id: 'report', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Tell Gerlach what you found', marker: { area: 'town', target: 'hesk' } },
+    ],
+    rewards: { xp: 8000, gold: 1100 },
+    turnIn: 'hesk',
+    completeText: 'A lock needs a door. "The chamber where the water first stood" - give me time with my books.',
+  },
   // ── side quests ─────────────────────────────────────────────────────────
   {
     id: 'lostInGrey', kind: 'side', order: 7, title: 'Lost in the Meadows', giver: 'tobin',

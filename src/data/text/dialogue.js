@@ -14,6 +14,11 @@ export const NPCS = {
   builderStone3: { id: 'builderStone3', name: 'Inschrift der Erbauer', title: 'Versunkenes Archiv, Ebene 3', panel: null, idle: 'still', voice: 'none' },
   wanderer: { id: 'wanderer', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
   wandererStation: { id: 'wandererStation', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
+  wandererCrossing: { id: 'wandererCrossing', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
+  peilStone1: { id: 'peilStone1', name: 'Peilstein der Erbauer', title: 'Am Feldweg, Wendelauen', panel: null, idle: 'still', voice: 'none' },
+  peilStone2: { id: 'peilStone2', name: 'Peilstein der Erbauer', title: 'Am Westhof, Wendelauen', panel: null, idle: 'still', voice: 'none' },
+  peilStone3: { id: 'peilStone3', name: 'Peilstein der Erbauer', title: 'Am Glashaus, Wendelauen', panel: null, idle: 'still', voice: 'none' },
+  crossingSeal: { id: 'crossingSeal', name: 'Siegel aus Stein und Kristall', title: 'Ahnenhain, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   aleit: { id: 'aleit', name: 'Aleit', title: 'Kräuterkundige, deine Mutter', panel: null, idle: 'resting on the bench', voice: 'soft' },
   bram: { id: 'bram', name: 'Hauptmann Oswin Hagen', title: 'Torhauptmann von Hallstein', panel: null, idle: 'pacing the gate', voice: 'gruff' },
   tobin: { id: 'tobin', name: 'Jorin', title: 'Bauer', panel: null, idle: 'wringing his cap', voice: 'worried' },
@@ -118,6 +123,45 @@ export const DIALOGUE = {
       'Dein Splitter ist warm. Für einen Augenblick glaubst du, hinter dir atmet jemand. Als du dich umdrehst, ist da nur Wasser.',
     ] },
   ],
+  // Akt II, Kapitel 2: Peilsteine der Erbauer, das Siegel im Ahnenhain (quests/act2.js, CrossingStreams)
+  peilStone1: [
+    { when: 'default', lines: [
+      'Ein Grenzstein, halb im Gras versunken. Auf seiner Spitze sitzt ein Kristall, matt wie altes Eis. Niemand hätte ihn bemerkt.',
+      'Du legst die Hand auf den Stein. Der Splitter in deiner Tasche wird warm, und plötzlich siehst du es: ein kaltes Licht im Boden, Punkt für Punkt, das langsam nach Nordwesten zieht.',
+      'Unten am Fuß des Steins ein einzelnes Zeichen der Erbauer. Du liest es ohne Mühe: „Hier fließt es.“',
+    ] },
+  ],
+  peilStone2: [
+    { when: 'default', lines: [
+      'Der zweite Stein steht schief neben dem alten Zaun des Westhofs. Jemand hat Kerben hineingeschnitten, um die Weidegrenze zu zählen.',
+      'Unter deiner Hand erwacht der Kristall. Die Lichtpunkte im Boden laufen nach Norden, schnurgerade, über Felder und Gräben hinweg, als gäbe es sie nicht.',
+      'Am Sockel eine Wachstafel, verwittert, dieselbe Hand wie im Archiv: „Drei Linien, ein Kreuz. Die Erbauer haben nichts dem Zufall überlassen. Ich auch nicht. – U.“',
+    ] },
+  ],
+  peilStone3: [
+    { when: 'default', lines: [
+      'Der dritte Stein steht am Rand des alten Glashauses. Wurzeln haben ihn halb umschlungen, der Kristall glimmt schon, bevor du ihn berührst.',
+      'Das Licht im Boden zieht nach Westen, zum Hügel mit der Kapelle und weiter, zu den Gräbern.',
+      'Drei Linien. Du musst nicht rechnen. Du weißt, wo sie sich treffen: im Ahnenhain, dort, wo die Alten ihre Toten in warme Erde legten.',
+    ] },
+  ],
+  crossingSeal: [
+    { when: 'default', lines: [
+      'Zwischen den ältesten Gräbern liegt ein Rund aus Stein unter dem Gras, in seiner Mitte ein Kristall. Stein und Kristall, beides. Hier treffen sich die drei Lichtlinien und versinken.',
+      'Du legst die Hand darauf. Der Stein antwortet mit Wärme, der Kristall mit Kälte. Und tief unten, sehr tief, antwortet etwas anderes.',
+      'Es ist kein Laut. Es ist, als würde jemand in einem dunklen Raum den Kopf heben, weil er Schritte hört.',
+      'Das Siegel gibt nicht nach. Es wartet. Nicht auf Kraft. Auf etwas anderes.',
+    ] },
+  ],
+  wandererCrossing: [
+    { when: 'default', lines: [
+      'Du hast die Linien gelesen. Drei Steine, die jeder für Grenzsteine hielt. Grenzen waren es ja auch, nur nicht zwischen Feldern.',
+      'Hier haben sie ihn eingeschlossen. Nicht in diesem Stein. Darunter, wo die Ströme sich kreuzen und keiner sie mehr hört.',
+      'Wer er ist? Jemand, der zu genau zugehört hat. Der glaubte, er wüsste, was gut für alle ist. Er hat sich geirrt. Er weiß es.',
+      'Das Siegel ist das Schloss, nicht die Tür. Dein Vater hat die Tür gesucht. Frag den alten Gelehrten, was in den Notizen über eine Kammer steht.',
+      'Und wenn du sie findest: Hör zuerst zu, bevor du öffnest. Das ist mehr, als ich damals getan habe.',
+    ] },
+  ],
   wanderer: [
     { when: 'default', lines: [
       'Die Glocke schweigt. Du hast sie nicht zerschlagen, du hast sie zur Ruhe gebracht. Das gelingt nicht vielen.',
@@ -136,6 +180,14 @@ export const DIALOGUE = {
     ] },
   ],
   oda: [
+    { when: { crossingStreams: 'done' }, lines: [
+      'Der Ahnenhain. Deine Mutter ging jedes Frühjahr dorthin, Kräuter schneiden, sagte sie. Ich habe sie nie gefragt, warum gerade dort.',
+      'Gerlach redet von einer Kammer. Pass auf dich auf, Kind. Manche Türen sind aus gutem Grund zu.',
+    ] },
+    { when: { crossingStreams: 'active' }, lines: [
+      'Grenzsteine, die keine Grenzen markieren? Gerlach hat mir eine halbe Stunde lang alte Flurkarten erklärt. Ich habe nur die Hälfte verstanden.',
+      'Wenn der Splitter warm wird, hör auf ihn. Aleit hat das auch getan.',
+    ] },
     { when: { firstBuilders: 'done' }, lines: [
       'Gerlach war hier. Er hat geweint, sagt er, vor Freude. Ich glaube, es war beides.',
       'U. und A., die Erbauer, eine Schrift, die du lesen kannst … ich habe deine Mutter dreißig Jahre gekannt und nichts davon gewusst. Sie wollte dich schützen, Kind. Vor genau dem, was jetzt beginnt.',
@@ -268,6 +320,16 @@ export const DIALOGUE = {
   ],
 
   hesk: [
+    { when: { crossingStreams: 'done' }, lines: [
+      'Im Ahnenhain! Unter den Toten, natürlich. Wer würde dort graben? Die Erbauer haben ihr Schloss an den einen Ort gelegt, den jeder in Ruhe lässt.',
+      'Ein Schloss braucht eine Tür. In der zweiten Notiz deines Vaters steht ein Satz, den ich bisher für eine Ortsangabe im Archiv hielt: „Die Kammer, wo das Wasser zuerst stand.“',
+      'Gib mir Zeit mit meinen Büchern. Wenn ich weiß, wo das Wasser zuerst stand, weißt du es als Erster.',
+    ] },
+    { when: { crossingStreams: 'active' }, lines: [
+      'Drei Grenzsteine in den Wendelauen, auf jeder Flurkarte eingezeichnet, und keiner passt zu einer Grenze. Ich habe das vierzig Jahre für einen Fehler der Landvermesser gehalten.',
+      'Am Feldweg, am Westhof, am alten Glashaus. Wenn das Peilsteine der Erbauer sind, zeigen sie auf etwas. Lies sie, und folge ihnen.',
+      'Und dann komm zurück und erzähl mir alles. Jede Einzelheit.',
+    ] },
     { when: { firstBuilders: 'done' }, lines: [
       'Die Erbauer haben jemanden eingeschlossen. Nicht etwas, jemanden. „Er lernte unsere Worte, dann unsere Namen.“',
       'Wenn ich die dritte Inschrift richtig lese, sitzt er noch immer dort, wo sich die Ströme kreuzen. Ich wüsste gern, wo das ist. Und ich fürchte, du wirst es herausfinden.',

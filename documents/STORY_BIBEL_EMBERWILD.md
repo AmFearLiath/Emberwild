@@ -119,8 +119,15 @@ Akt II („Die vergessene Vergangenheit“) endet mit Vaeliths Befreiung, Akt II
    die Erbauer legten die Ströme unter die Erde; einer lernte ihre Worte, Namen und Furcht; sie schlossen ihn ein,
    „wo die Ströme sich kreuzen“, und nur wer beide Welten in sich trägt, kann ihn befreien. Gerlach erkennt, dass
    die Notizen vom Vater stammen und die Schrift seine Muttersprache war. Der Name Ulrek fällt weiterhin nicht.
-2. *Offen:* Wo kreuzen sich die Ströme? Nächste Ziele: Geflechtsicht vertiefen, eine verborgene Kammer, die
-   Versiegelung selbst, Vaeliths Befreiung als Akt-II-Finale.
+2. **Wo kreuzen sich die Ströme?** (`crossingStreams`, umgesetzt). Gerlach kennt drei „Grenzsteine“ aus alten
+   Flurkarten, die zu keiner Grenze passen: Peilsteine der Erbauer (Stein mit Kristallkappe) am Feldweg, am Westhof und
+   am alten Glashaus. Die Geflechtsicht zeigt unter jedem einen Strom als Kette kalter Lichtpunkte. Die drei Linien
+   treffen sich im **Ahnenhain**: ein Siegel aus Stein und Kristall unter dem Gras. Etwas tief darunter „hebt den
+   Kopf“. Der Wanderer erscheint ein drittes Mal und spricht von „ihm“, der zu genau zugehört hat (Vaelith über sich
+   selbst, unerkannt). Das Siegel ist das Schloss, nicht die Tür. Gerlach findet in der zweiten Notiz des Vaters den
+   Satz „Die Kammer, wo das Wasser zuerst stand.“
+3. *Offen:* Die verborgene Kammer („wo das Wasser zuerst stand“), die Versiegelung selbst, Vaeliths Befreiung als
+   Akt-II-Finale.
 
 ## 5. Gegner: Verwerfungen und Wächter
 

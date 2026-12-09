@@ -12,7 +12,7 @@ import { loadNpcFigure } from '../npcs/index.js';
 import { spawnGateHorde } from '../world/spawns.js';
 import { Rng } from '../core/rng.js';
 import { QUEST_ITEMS } from '../data/text/quests.js';
-import { FirstBuilders } from './act2.js';
+import { Act2 } from './act2.js?v=2';
 
 const SHRINE_POS = { x: -61, z: -60 };      // graveyard path crossing (greyfields zone 'graveyard')
 const GATE = { x: 27.5, z: 118.5 };          // Emberwatch gate (greyfields entrance 'town')
@@ -42,13 +42,13 @@ export class WorldQuests {
     this.skullGroup = null;
     this.skullHandle = null;
     this._v = new THREE.Vector3();
-    this.act2 = new FirstBuilders(this);   // Akt II: Inschriften der ersten Erbauer (quests/act2.js)
+    this.act2 = new Act2(this);   // Akt II: Inschriften der Erbauer, Kreuz der Ströme (quests/act2.js)
     G.ui?.overlay?.add?.((ctx) => this._drawSpeech(ctx), 8);
     // Prolog: alle Sätze Aleits gelesen → Abschied
     G.events?.on?.('npc:talk', (p) => {
       const id = p?.id || p?.npcId;
       if (id === 'aleit') this._aleitFarewell();
-      else if (id === 'wanderer' || id === 'wandererStation') this._wandererLeave(id);
+      else if (id === 'wanderer' || id === 'wandererStation' || id === 'wandererCrossing') this._wandererLeave(id);
     });
     // Taktgeber besiegt: der Wanderer tritt kurz danach neben die verstummte Glocke
     G.events?.on?.('boss:defeated', (e) => {
@@ -344,6 +344,10 @@ export class WorldQuests {
     } else if (area === 'town' && !f.wandererStationMet && this.q.state('ashKing') === 'done') {
       const W = G.townStructures?.getStructureDef?.('town_waypoint') || { x: 0, z: 13.5 };
       id = 'wandererStation'; pos = snap(W.x + 4.6, W.z - 2.2); face = { x: W.x, z: W.z };   // neben dem Stationsstein, blickt auf ihn
+    } else if (area === 'greyfields' && f.crossingSealTouched && !f.wandererCrossingMet && this.q.state('crossingStreams') === 'active') {
+      // Akt II, Kapitel 2: am Siegel im Ahnenhain, wo sich die Ströme kreuzen
+      const c = this.act2.crossing;
+      id = 'wandererCrossing'; pos = c.wandererSpot(); face = c.crossing();
     }
     if (!id) return;
     const rot = face ? Math.atan2(face.x - pos.x, face.z - pos.z) : 0;
@@ -354,7 +358,7 @@ export class WorldQuests {
   }
 
   _wandererLeave(id) {
-    const key = id === 'wanderer' ? 'wandererTowerMet' : 'wandererStationMet';
+    const key = id === 'wanderer' ? 'wandererTowerMet' : id === 'wandererCrossing' ? 'wandererCrossingMet' : 'wandererStationMet';
     if (this.q.flags[key]) return;
     this.q.setFlag(key, true);
     G.save?.write?.('wanderer');
