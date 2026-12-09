@@ -1,10 +1,83 @@
 # Emberwild – Entwicklungsplan nach ASHFALL
 
-**Stand:** 09.12.2026 · **Status:** Vorschlag zur Abstimmung
+**Stand:** 09.12.2026 (Runde 2) · **Status:** Abgestimmt, Umsetzung läuft
 
 Dieses Dokument beschreibt, wie ich Emberwild weiterentwickeln würde. Es beantwortet deine Wünsche (ASHFALL entfernen, neue
 Charaktere, neue Texturen, Story-Umbau, Ego-Perspektive) und ordnet sie in eine Reihenfolge, bei der das Spiel nach jeder
 Phase spielbar bleibt. Stellen, an denen ich deine Entscheidung brauche, sind mit **❓ Entscheidung** markiert.
+
+---
+
+## 0. Stand nach der zweiten Abstimmung
+
+**Entschieden:** Namen, Gegner, Freunde und Klassen hat Claude festgelegt, siehe
+[`STORY_BIBEL_EMBERWILD.md`](STORY_BIBEL_EMBERWILD.md). Sie führt die Emberwild-Grundlagen mit dem Vaelith-Konzept
+(`github.com/AmFearLiath/vaelith`) zusammen. Abschnitt 3 und 4.3 unten sind damit überholt. Die Asset-Pakete in
+`downloads/` sind frei verwendbar, Abschnitt 9 ist erledigt. Gewünscht: wählbare Ansicht Isometrie / Third-Person / Ego.
+Entwicklungs-Repo bleibt `github.com/AmFearLiath/Emberwild`.
+
+### 0.1 Prüfung: Hat Emberwild eine eigene Engine?
+
+**Nein, noch nicht.** Das Spiel läuft auf dem ASHFALL-Unterbau. Ergebnis eines zeilengenauen Vergleichs von `src/` mit
+`ASHFALL/src/` (Skript: Vergleich jeder Datei mit ihrem Gegenstück, Leerzeilen ignoriert):
+
+| Bereich | Zeilen | davon aus ASHFALL |
+|---|---:|---:|
+| Rendering (`render/`) | 5.802 | **99 %** |
+| Kampf (`combat/`) | 2.533 | **100 %** |
+| Bosse (`bosses/`) | 1.892 | **100 %** |
+| Fähigkeiten (`skills/`) | 5.706 | **97 %** |
+| Audio (`audio/`) | 5.126 | **100 %** |
+| Inventar (`inventory/`) | 830 | **100 %** |
+| Loot (`loot/`) | 1.994 | 90 % |
+| Spielregeln (`game/`) | 1.919 | 89 % |
+| Welt & Gebiete (`world/`) | 7.778 | 82 % |
+| Gegner, Spieler (`entities/`) | 7.672 | 65 % |
+| Items (`items/`) | 2.660 | 45 % |
+| Oberfläche (`ui/`) | 27.003 | 43 % |
+| Kern (`core/`) | 4.377 | 39 % |
+| EmberKernel (`engine/`) | 1.480 | 0 % |
+
+Insgesamt stammen rund **59.000 von 157.000 Zeilen** direkt aus ASHFALL, 148 Dateien sind **unverändert identisch**.
+Alles, was neu ist (Siedlung, Baumodus, Workshop, Admin, Portal, Zucht, Provinzen), sitzt **auf** diesem Unterbau.
+
+Die „EmberEngine“ aus `bausystem_und_expansion/01_MASTER_ROADMAP…` und dem Audit-Dokument
+`LEGACY_ASHFALL_AUDIT_UND_OBSOLETE_FILES.md` ist nur eine Spielschleife mit Tag/Nacht und einem Dungeon-Generator
+(~1.500 Zeilen). Sie ist **nicht aktiv**: `config.json` steht auf `"engine": "legacy"`, und auch mit `"ember"` würden
+Rendering, Kampf, Gegner, Fähigkeiten und Audio weiter aus ASHFALL kommen. Die Aussagen „vollständig abgelöst“ und
+„keinerlei funktionale Abhängigkeiten“ in diesen Dokumenten stimmen nicht.
+
+### 0.2 Plan: ASHFALL vollständig ersetzen, ohne dass das Spiel kaputtgeht
+
+Ein Neuschreiben von ~60.000 Zeilen in einem Zug würde das Spiel für Wochen unspielbar machen. Ich ersetze deshalb
+**Subsystem für Subsystem**: Jedes neue Modul übernimmt die Schnittstelle des alten (`G.combat`, `G.cam`, …), das
+alte wird gelöscht, das Spiel bleibt nach jedem Schritt spielbar. Neu geschrieben heißt: eigener Entwurf nach
+Emberwild-/Vaelith-Konzept, kein Umbenennen von ASHFALL-Code.
+
+Reihenfolge nach Nutzen. Zuerst kommen die Teile, die für neue Funktionen ohnehin neu gebaut werden müssen:
+
+| # | Paket | Ersetzt | Neu dabei |
+|---|---|---|---|
+| E1 | **Kern & Schleife** | `core/loop`, `render/engine`, EmberKernel | Feste Logik-Rate, sauberes Laden/Entladen, eine Engine statt zwei |
+| E2 | **Kamera & Eingabe** | `render/camera`, `core/input` | Wählbare Ansichten **Isometrie / Third-Person / Ego**, Fadenkreuz-Zielen, freie Drehung |
+| E3 | **Spielfigur & Charaktere** | `entities/player*`, `npcs/` (Rigs), Heldenmodelle | Quaternius-Basis + Outfits + Animationsbibliothek, sichtbare Ausrüstung, Charaktereditor |
+| E4 | **Kampf & Fähigkeiten** | `combat/`, `skills/` | Die drei Resonanz-Pfade, Zielen für alle drei Ansichten, Geflechtsicht |
+| E5 | **Gegner & KI** | `entities/monsters/`, `bosses/` | Verwerfungen und Knotenwächter aus der Story-Bibel, neue Modelle |
+| E6 | **Welt & Gebiete** | `world/`, `areas/` | Wendelauen, Burg Hallstein, Klangturm …; begehbare Höhen (Voraussetzung für Ego) |
+| E7 | **Quest-Engine v2 & Story** | `quests/`, `data/text/` | Akt I komplett nach Story-Bibel, NPC-Wissensstufen, Weltzustände |
+| E8 | **Items, Loot, Inventar** | `items/`, `loot/`, `inventory/` | Item-Daten aus `documents/Items` (Vaelith-Itemmodell) |
+| E9 | **Audio** | `audio/` | Neue Klangwelt, Motiv für Emberwild |
+| E10 | **Oberfläche** | ASHFALL-Teile von `ui/` | Einheitliches Emberwild-UI |
+
+Am Ende fliegt der Ordner `ASHFALL/` aus dem Projekt, und ein automatischer Test stellt sicher, dass keine Zeile
+mehr übereinstimmt.
+
+**Zu den Ansichten:** Isometrie und Third-Person sind im Rahmen von E2 + E4 machbar. Ego braucht zusätzlich begehbare
+Höhen und Dungeondecken (E6) sowie Arme und Waffe vor der Kamera (E3). Daher kommt Ego als letzte Ansicht dazu.
+Erst Ego ist wirklich teuer, deshalb bekommt sie keinen eigenen Kampf-Feinschliff, solange du das nicht willst.
+
+**Realistischer Umfang:** Das ist ein Projekt über viele Sitzungen. Jedes Paket endet mit einem spielbaren, getesteten
+Commit auf GitHub.
 
 ---
 
@@ -46,6 +119,8 @@ dazu die PolyHaven-Texturen, die der Designer schon nutzt.
 ---
 
 ## 3. Die Story-Übersetzung: ASHFALL → Emberwild
+
+> **Überholt** durch [`STORY_BIBEL_EMBERWILD.md`](STORY_BIBEL_EMBERWILD.md).
 
 Das Konzept verlangt: *kein klassisches Gut gegen Böse*, friedliche Heimat, Düsternis wächst mit der Entfernung.
 ASHFALLs Gegnerschaft (Untote, ein Dämonenkönig) passt dazu nicht. Mein Vorschlag für die Gegner-Logik:
@@ -223,6 +298,8 @@ testen kannst.
 
 ## 9. Repository und Lizenzen (wichtig, weil das Repo öffentlich ist)
 
+> **Erledigt:** Alle Pakete in `downloads/` sind frei verwendbar (Bestätigung 09.12.2026). `assets/icons/` ist wieder im Repo.
+
 - **Zugangsdaten:** `.env` (Discord-Secret, Bot-Token, DB-Passwort) kommt nie ins Repo. `.env.example` schon.
 - **Größe:** `assets/` hat 1,6 GB, `downloads/` 3,5 GB, die ZIP-Backups zusammen über 60 MB. GitHub lehnt Dateien
   über 100 MB ab und wird ab einigen GB sehr langsam. Ich nehme nur die Assets auf, die das Spiel tatsächlich lädt,
@@ -236,6 +313,8 @@ testen kannst.
 ---
 
 ## 10. Offene Entscheidungen auf einen Blick
+
+> **Alle beantwortet** (09.12.2026), siehe Abschnitt 0.
 
 1. Namen für Heimatdorf und Gebiete (Vorschläge in Abschnitt 3).
 2. Klassen umbenennen und behalten oder langfristig klassenlos (Abschnitt 4.3).

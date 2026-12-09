@@ -1,3 +1,8 @@
+> [!WARNING]
+> **Korrektur vom 09.12.2026:** Die Aussagen dieses Audits treffen nicht zu. Das Spiel läuft weiterhin auf dem
+> ASHFALL-Unterbau (Rendering, Kampf, Gegner, Fähigkeiten, Audio zu 90–100 %), die EmberEngine ist nicht aktiv.
+> Messung und Ersatzplan: `documents/ENTWICKLUNGSPLAN_EMBERWILD.md`, Abschnitt 0.1 und 0.2.
+
 # Audit-Bericht: Vollständigkeit der EmberEngine & Liste der obsoleten Ashfall-Dateien
 
 **Projekt**: EMBERWILD  

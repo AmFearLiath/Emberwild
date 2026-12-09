@@ -1,0 +1,180 @@
+# Emberwild – Story-Bibel
+
+**Stand:** 09.12.2026 · **Version:** 1.0 · **Status:** Festlegung für die Umsetzung
+
+Diese Bibel ist die verbindliche Grundlage für alle Namen, Texte, Gegner, Figuren und Klassen im Spiel. Sie führt zwei
+Quellen zusammen:
+
+- `documents/story/emberwild-grundlagen.md`: Vaelith als Lebenskraft und Netzwerk (das Geflecht), Ober- und Unterwelt,
+  das Erbe des Vaters, Transportstationen, Rekonstruktion.
+- Das Vaelith-Konzept (`github.com/AmFearLiath/vaelith`, `docs/03`, `docs/04`): Vaelith als nahezu allmächtige,
+  gefangene Wesenheit, die aus Fehlern gelernt hat, einen Eid geschworen hat und nach ihrer Befreiung Mentor wird.
+
+Wo die Quellen offen waren oder sich widersprachen, habe ich entschieden (Freigabe vom 09.12.2026). Diese Stellen sind
+mit **[Festlegung]** markiert, damit sie in das Entscheidungsregister des Vaelith-Konzepts übernommen werden können.
+
+---
+
+## 1. Die Zusammenführung in einem Absatz
+
+**[Festlegung]** Vaelith ist beides: das Geflecht *und* das Bewusstsein darin. Das weltumspannende Netz aus
+Lebenskraft ist sein Körper. Vor Jahrhunderten griff er ein, um einen Krieg zwischen Oberwelt und Unterwelt zu
+verhindern. Er lenkte die Ströme um, überlastete die Knoten und löste damit die Katastrophe aus, die beide Völker
+trennte. Danach versiegelten beide Zivilisationen das Geflecht, und Vaelith ließ es geschehen. Das war der Anfang
+seines Eides, nie wieder eigenmächtig einzugreifen. Seitdem ist er in den versiegelten Knoten gefangen und zersplittert.
+Die Siegel lassen sich nur von jemandem lösen, der beide Erbschaften in sich trägt. Genau das ist der Held.
+
+Daraus folgt ohne Widerspruch zu beiden Quellen:
+- Das Geflecht wiederherzustellen (Emberwild) **ist** Vaeliths Befreiung (Vaelith-Konzept).
+- Die Trennung der Welten (Emberwild) **ist** die Folge seines größten Eingriffs (Vaelith-Konzept).
+- Die Aura des Helden verschiebt die Ströme (Vaelith-Konzept), weil er an die Siegel rührt (Emberwild).
+
+## 2. Welt und Kosmologie
+
+| Begriff | Festlegung |
+|---|---|
+| **Die Welt** | Ein Planet mit zwei bewohnten Schichten. Ober- und Unterwelt sind **physische Orte**: Oberfläche und ein riesiges Höhlen- und Hallensystem darunter. Keine Jenseits- oder Paralleldimension. **[Festlegung]** |
+| **Aethelgard** | Name der Oberwelt-Königreiche (übernommen aus `concept_fusion/05`). Landwirtschaft, Handwerk, natürliche Magie. |
+| **Uldrun** | Name der Unterwelt, das „Reich unter dem Stein“. Kristall-Technik, Energieanlagen, alte Stationen, ein König. **[Festlegung]** |
+| **Das Geflecht** | Vaeliths Körper: Ströme aus Lebenskraft zwischen Knoten. Für die meisten unsichtbar. |
+| **Glut** | Der sichtbare Funke, wo Geflecht-Energie in die Welt tritt: Leuchten in Kristallen, Funken über Knoten, das Glimmen in der Aura des Helden. Daher der Name *Emberwild*. **[Festlegung]** |
+| **Der Bruch** | Die Katastrophe vor ~400 Jahren. Vaelith lenkte die Ströme um, um den Krieg zu beenden. Knoten barsten, Städte fielen, beide Völker zogen sich zurück. **[Festlegung]** |
+| **Die Versiegelung** | Nach dem Bruch schlossen Ober- und Unterwelt gemeinsam die Knoten mit Siegeln aus Stein (Oberwelt) und Kristall (Unterwelt). Ein Siegel öffnet nur, wer beides berührt. **[Festlegung]** |
+| **Verwerfungen** | Wo Siegel bröckeln, tritt ungeordnete Glut aus. Sie verformt Tiere und Pflanzen, belebt Überreste alter Anlagen und weckt Wächter-Konstrukte. Das sind die Gegner. Kein Böses, sondern Wunden. |
+| **Stationen** | Das alte Transportnetz Uldruns. Es speichert die Signatur registrierter Personen. Schnellreise und Rekonstruktion nach dem Tod (Emberwild-Grundlagen 8.2/8.3). |
+| **Geflechtrisse** | Zeitweise aufgerissene Stellen im Geflecht, in denen sich Verwerfungen sammeln (Spielmodus „Risse“). |
+
+**Ton nach Entfernung** (aus den Grundlagen): Heimat grün und warm → Provinzen lebendig → Ruinen kühl und mystisch →
+Glutschächte technisch und heiß → Uldrun kristallin und fremd.
+
+## 3. Figuren
+
+### 3.1 Der Held
+Kind von **Aleit** (Oberwelt) und dem **König von Uldrun**. Wächst in Wendelhain ohne Vater auf, übernimmt früh harte
+Arbeit. Name und Aussehen wählt der Spieler. Seine Aura lässt Glut aufglimmen, wo er Siegel berührt. Die Abstammung
+erklärt, warum Vaelith ihn bemerkt. Ob er der Richtige ist, entscheiden seine Taten.
+
+### 3.2 Familie und Vaelith
+
+| Figur | Rolle | Festlegung |
+|---|---|---|
+| **Aleit** | Mutter, Kräuterkundige in Wendelhain | Verschwieg die Herkunft, weil der **Orden der Stille** Kinder mit Glut in der Aura „verwahrt“. Gibt am Sterbebett den Hinweis auf den Klangturm und ein Erbstück: einen Kristallsplitter in Holz gefasst. **[Festlegung zu LORE-008]** |
+| **König von Uldrun** | Vater | Name im Spiel: **Kaelvar**. Wird erst in Akt III genannt. Er wollte Vaelith nicht benutzen, sondern ihn kontrolliert befreien und dafür ein Kind beider Welten. Er hinterließ Aufzeichnungen und vorbereitete Anlagen. Ob er noch lebt, bleibt bis Akt III offen. **[Festlegung zu LORE-009]** |
+| **Vaelith** | Gefangenes Bewusstsein des Geflechts | Erscheint in Akt I und II als **„der Wanderer“**, ein Fremder mit hellen Augen, der an Knoten auftaucht, zu viel weiß und nie direkt hilft. Nach der Befreiung (Ende Akt II) Begleiter und Mentor mit Meinung, Zweifeln und Erinnerung. Darf widersprechen, entscheidet nie für den Helden. |
+
+### 3.3 Freunde (Ersatz der ASHFALL-NPCs)
+
+| Modell / alte Figur | Neue Figur | Rolle und Wissensstufe (Grundlagen 9.2) |
+|---|---|---|
+| Captain Bram Holt | **Hauptmann Oswin Kael** | Torhauptmann von Burg Hallstein. Gewöhnlich → später Verbündeter. Gibt die erste Hauptquest in der Burg. |
+| Aldric Venn (Schmied) | **Hedda Brunnhart** | Schmiedin. Skeptikerin: „Runen lesen macht noch keinen Anführer.“ Zerlegen, Reparieren, Umschmieden. |
+| Mirela Sorn (Händlerin) | **Tamsin Weel** | Händlerin und Glücksspiel. Hört alle Gerüchte, kennt Händler aus Uldrun-Legenden. |
+| Sister Oda (Heilerin) | **Maren Lichtweg** | Heilerin, Freundin Aleits. Wissende: erkennt das Erbstück. Gibt Hauptquests 2–6. |
+| Old Hesk (Ältester) | **Gerlach** | Alter Gelehrter. Hielt die Schrift für Legende, bis der Held sie liest. |
+| Tobin (Kind) | **Pim** | Neugieriges Kind, Nebenquest. |
+| Wren (Gerettete) | **Ilka** | Junge Kundschafterin, verirrt sich in den Wendelauen. Wird gerettet und zieht in die Burg. |
+| Lys | **Enna** | Bürgerin der Burg, Tierhaltung und Zucht. |
+| Dorfbewohner | Bewohner von Wendelhain und Hallstein | Gewöhnliche Wissensstufe, Tagesabläufe. |
+
+### 3.4 Fraktionen (Akt I–III)
+
+| Fraktion | Haltung |
+|---|---|
+| **Burg Hallstein** | Neutral bis freundlich. Will Sicherheit für die Wendelauen. |
+| **Orden der Stille** | Hüter der Siegel. Keine Bösewichte: Sie fürchten einen zweiten Bruch. Konservative und Gegner im Sinne der Grundlagen 9.2. **[Festlegung]** |
+| **Die Gelehrten von Hallstein** | Neugierig, halten die alte Schrift für verloren. |
+| **Uldrun** (ab Akt III) | Eigene Interessen, Händler, Techniker, Skeptiker gegenüber der Oberwelt. |
+
+## 4. Gebiete in Akt I – „Das Vermächtnis“
+
+| Technisch (alt) | Neuer Name | Inhalt |
+|---|---|---|
+| `greyfields` | **Die Wendelauen** | Grüne Auen, Höfe, der Ahnenhain (Friedhof), Wendelhain mit Aleits Haus, Wegstationen. Am Rand erste Verwerfungen. |
+| `town` | **Burg Hallstein** | Hub: Schmiedin, Händlerin, Heilerin, Stash, Station, Rissobelisk. Der Burghof ist das Zitadellen-Baugebiet. |
+| `belltower` | **Der Klangturm** | Alte Resonanzstätte, deren Glocke ohne Hand schlägt: ein bröckelndes Siegel. Erste Inschrift des Vaters, Geflechtsicht Stufe 1. |
+| `catacombs` | **Das versunkene Archiv** | Überflutete Bibliothek aus der Zeit vor dem Bruch, drei Ebenen. Aufzeichnungen des Vaters, die alte Schrift. |
+| `hollow` | **Die Glutschächte** | Aufgebrochene Energieleitungen Uldruns, zwei Ebenen. Hitze, Maschinen, erste Kristalltechnik. |
+| `ashthrone` | **Die stille Station** | Erste Transportstation nach Uldrun. Finale von Akt I. |
+| `rift` | **Geflechtriss** | Zeitlich begrenzte Instanz voller Verwerfungen. |
+
+Die technischen IDs bleiben vorerst, damit Spielstände kompatibel sind. Sie werden in der Engine-Neuimplementierung
+sauber migriert (siehe Entwicklungsplan).
+
+### Ablauf Akt I
+1. **Wendelhain.** Alltag, Bewohner, Kampf-Einführung an den Dorfrändern.
+2. **Aleits letzter Hinweis.** Abschied am Sterbebett, das Erbstück, „Geh zum Turm, der von selbst läutet.“
+3. **Der Klangturm.** Erste Inschrift, Geflechtsicht. Erste Begegnung mit dem Wanderer. Knotenwächter.
+4. **Das versunkene Archiv.** Aufzeichnungen des Vaters, Archivar, Flutwächterin.
+5. **Die Glutschächte.** Uldrun-Technik, Schachtbrecher.
+6. **Die stille Station.** Die Schwellenhüterin. Die Station erwacht und registriert den Helden. Damit sind Tod und
+   Wiederkehr erklärt. Ausblick nach Uldrun.
+
+Akt II („Die vergessene Vergangenheit“) endet mit Vaeliths Befreiung, Akt III („Die verborgene Welt“) führt nach Uldrun.
+
+## 5. Gegner: Verwerfungen und Wächter
+
+### 5.1 Normale Gegner
+
+| Rig (alt) | Neuer Name | Was es ist |
+|---|---|---|
+| ghoul | **Welkling** | Tier oder Mensch, dessen Leib die Glut ausgezehrt hat. Getrieben, nicht böse. |
+| ghoulCharred | **Glutwelkling** | Welkling aus den Glutschächten, glimmende Risse in der Haut. |
+| ghoulDrowned | **Schlickwelkling** | Welkling aus dem versunkenen Archiv. |
+| skeleton | **Hülle** | Leeres Gerüst eines alten Wächter-Konstrukts, belebt von loser Glut. |
+| archer | **Splitterschütze** | Hülle mit Kristallschleuder. |
+| knight | **Wachwerk** | Gepanzertes Konstrukt der alten Zeit. |
+| knightMolten | **Glutwachwerk** | Überhitztes Wachwerk aus den Schächten. |
+| shieldbearer | **Schildwerk** | Konstrukt mit Schildplatte. |
+| shieldbearerObsidian | **Obsidian-Schildwerk** | Variante aus Uldrun-Gestein. |
+| bloater | **Faulquell** | Aufgedunsene Pflanze, platzt in Sporenwolken. |
+| burrower | **Wühler** | Verformtes Grabtier. |
+| burrowerMagma | **Magmawühler** | Wühler aus den Glutschächten. |
+| golem | **Siegelgolem** | Steinkoloss, der ein bröckelndes Siegel bewacht. |
+| imp | **Funkenkobold** | Kleines, flinkes Glutwesen. |
+
+### 5.2 Nebenbosse und Knotenwächter (Story-Bosse)
+
+| Alt | Neu | Wesen und Auflösung |
+|---|---|---|
+| Harrowgast (Wendelauen) | **Dornmahd** | Ein von Glut verformter Weidenbaum, der über den östlichen Feldern wandert. |
+| Bell Warden (Klangturm) | **Der Taktgeber** | Bronze-Konstrukt, das den Glockenschlag des Siegels hält. Kommt nach dem Sieg zur Ruhe, die Glocke verstummt. |
+| Silt Abbot (Archiv) | **Archivar Morvel** | Gelehrter aus der Zeit vor dem Bruch, dessen Echo mit der Archivmaschine verschmolzen ist. |
+| Mother of the Drowned (Archiv) | **Nereth, die Flutwächterin** | Wasserknoten-Wächterin, die das Archiv flutet, um es vor Eindringlingen zu schützen. |
+| Slagjaw (Schächte) | **Der Schachtbrecher** | Riesige Grabmaschine Uldruns, die seit dem Bruch blind weiterarbeitet. |
+| Varkhul (Station) | **Ystra, Hüterin der Schwelle** | Letzte Wächterin der stillen Station, dazu bestimmt, den Weg verschlossen zu halten. Erkennt am Ende die Signatur des Helden. |
+| Morrow Grimtallow (Elite) | **Brakk Erdfresser** | Seltener Elite-Welkling, Ziel einer Nebenquest. |
+
+## 6. Klassen: Resonanz-Pfade
+
+**[Festlegung zu PROG-002]** Der Held wählt zu Beginn einen Pfad. Er bestimmt Ausgangsfähigkeiten, Ressource und Spielstil.
+Mit Vaeliths Befreiung (Ende Akt II) öffnet sich das **vollständige Potenzial**: Fähigkeiten aller Pfade werden zugänglich
+und lassen sich frei kombinieren. Kontrolle und Meisterschaft wachsen danach durch Übung und Vaeliths Unterricht.
+Das setzt Vaelith-Konzept 4.3 und 4.11 um, ohne künstliche Sperren.
+
+| Alt | Pfad | Erbe | Spielstil | Ressource |
+|---|---|---|---|---|
+| Ironclad | **Glutwächter / Glutwächterin** | Uldrun: Kristallpanzer, Energieschläge, Schildtechnik | Nahkampf, robust | **Glut** (baut sich im Kampf auf) |
+| Hexweaver | **Fadenweber / Fadenweberin** | Aethelgard: webt Geflechtfäden zu Feuer, Frost und Blitz | Fernkampf, Magie | **Resonanz** |
+| Gravecaller | **Echorufer / Echoruferin** | Beides: ruft gespeicherte Signaturen aus dem Stationsnetz als **Echos** herbei, statt Tote zu erwecken | Beschwörung, Flüche | **Essenz** |
+
+Fähigkeitsnamen werden beim Umbau der Fertigkeiten im Ton der Pfade neu vergeben (Untote → Echos, Knochen → Kristall,
+Flüche → Störungen im Geflecht).
+
+## 7. Sprache und Begriffe im Spiel
+
+| Alt (ASHFALL) | Neu |
+|---|---|
+| Asche, Ascheregen | Glutstaub (nur in Verwerfungsgebieten), sonst normales Wetter |
+| Untote, Ghule | Verwerfungen, Welklinge |
+| Waypoint / Wegstein | Station |
+| Checkpoint / Auferstehen | Rekonstruktion an der Station |
+| Schrein | Resonanzstätte |
+| Rift / Riss | Geflechtriss |
+| Ember Order / Glut-Orden | Orden der Stille (anderer Charakter: Siegelhüter, nicht Krieger) |
+| Glutstein (Bau-Claim) | **Siegelstein**: markiert eigenes Land, weil er die Ströme dort beruhigt |
+
+## 8. Offen gebliebene Punkte (bewusst nicht festgelegt)
+
+- Wer genau die Versiegelung leitete und welche Namen die Königreiche vor dem Bruch trugen (für Akt II).
+- Ob der König von Uldrun noch lebt (Auflösung Akt III).
+- Die Science-Fantasy-Ausprägung in Uldrun im Detail (Architektur, Technik-Look) für die Asset-Phase.

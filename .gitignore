@@ -27,9 +27,6 @@ assets/**/Blends/
 assets/**/FBX/
 assets/**/OBJ/
 
-# --- Assets mit ungeklärter Weitergabelizenz (öffentliches Repo) ---
-assets/icons/
-
 # --- Werkzeuge / Systemdateien ---
 node_modules/
 .DS_Store
