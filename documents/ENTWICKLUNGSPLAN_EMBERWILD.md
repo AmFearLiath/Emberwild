@@ -362,7 +362,7 @@ Spielstände weiter laden. Sie werden in den Engine-Paketen migriert.
 - Kamera drehen: mittlere Maustaste halten und ziehen (beide Ansichten; in Third-Person auch neigen) oder Pfeiltasten links/rechts. Wechsel zurück zur Isometrie stellt den 45°-Winkel wieder her. Der Baumodus erzwingt die Isometrie.
 - Third-Person nutzt immer Tastatur-Bewegung relativ zur Kamera (`keyboardMovement()`), Linksklick greift direkt an. Die Bodenauswahl begrenzt in Third-Person Ziele über dem Horizont auf 28 m in Blickrichtung.
 - Neue belegbare Aktionen (Gruppe Kamera): `cycleView`, `camRotate`, `camLeft`, `camRight`.
-- Third-Person: Die Kamera folgt der Maus (Pointer Lock, Zielmarke über dem Helden). Alt, Esc oder ein offenes Fenster geben den Zeiger frei; ein Klick fängt ihn wieder ein. Wo der Browser kein Pointer Lock erlaubt (eingebettete Vorschau), dreht der Zeiger am linken/rechten Bildrand die Kamera. Einstellungen: `tpMouseLook`, `mouseSensitivity`.
+- Third-Person: Die Kamera folgt der Maus (Pointer Lock, Zielmarke über dem Helden). Alt, Esc oder ein offenes Fenster geben den Zeiger frei; ein Klick fängt ihn wieder ein. Fadenkreuz in der Bildmitte, Zielen und Hover laufen darüber. Wo der Browser kein Pointer Lock erlaubt (eingebettete Vorschau), folgt die Kamera trotzdem jeder Mausbewegung (Zeiger über dem Spiel ausgeblendet); erst am Fensterrand dreht sie selbstständig weiter. Einstellungen: `tpMouseLook`, `mouseSensitivity`.
 - Ego-Perspektive folgt nach E6.
 
 ## 14. Engine-Paket E1: Kern und Schleife (09.12.2026, erledigt)

@@ -21,8 +21,8 @@ import * as THREE from 'three';
 import { G } from '../../core/G.js';
 
 const MAX_PICK_RANGE = 28;
-/** Zielmarke der Third-Person-Maussteuerung (NDC): etwas über der Bildmitte, damit der Held sie nicht verdeckt. */
-export const AIM_NDC = { x: 0, y: 0.22 };
+/** Fadenkreuz der Third-Person-Maussteuerung (NDC): Bildmitte. Die Kamera hält den Held darunter (viewCamera). */
+export const AIM_NDC = { x: 0, y: 0 };
 const BLOCK_DEFAULT = new Set(['Tab', 'Space', 'AltLeft', 'AltRight', 'F1', 'F2', 'F3', 'F4',
   'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backquote']);
 
@@ -53,7 +53,9 @@ export class Input {
     this.lookDY = 0;
     this._lockAsked = 0;
     this._lockFails = 0;
-    this.lockUnavailable = false;     // Browser/Einbettung erlaubt kein Einfangen (dann Rand-Steuerung der Kamera)
+    this.lockUnavailable = false;
+    this.aimMode = false;
+    this.real = { x: 0, y: 0, ndcX: 0, ndcY: 0 };   // echter Zeiger (auch im Zielmodus)     // Browser/Einbettung erlaubt kein Einfangen (dann Rand-Steuerung der Kamera)
     this.ground = new THREE.Vector3();
     this.groundValid = false;
     this.groundClamped = false;       // Punkt wurde in Blickrichtung begrenzt (kein echter Bodentreffer)
@@ -75,7 +77,7 @@ export class Input {
     window.addEventListener('contextmenu', (e) => { if (!isEditable(e.target)) e.preventDefault(); });
     window.addEventListener('blur', () => this.reset());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.reset(); });
-    document.addEventListener('mouseleave', () => { if (!this.locked) this.mouse.inside = false; });
+    document.addEventListener('mouseleave', () => { if (!this.locked) { this.mouse.inside = false; this._hasReal = false; } });
     document.addEventListener('pointerlockchange', () => this._lockChanged());
     document.addEventListener('pointerlockerror', () => {
       this._lockAsked = performance.now() + 1500;
@@ -202,15 +204,19 @@ export class Input {
   }
 
   _mouseMove(e) {
+    // Mausbewegung für die Kamera immer mitzählen (mit und ohne eingefangenen Zeiger)
+    // eingefangen: movementX/Y; sonst die Differenz der echten Zeigerposition (movementX ist dort unzuverlässig)
+    const clamp = (v) => Math.max(-120, Math.min(120, v));   // Ausreißer (Sprünge beim Einfangen) begrenzen
     if (this.locked) {
-      this.lookDX += e.movementX || 0;
-      this.lookDY += e.movementY || 0;
-      this.mouse.inside = true;
-      this.mouse.overUI = false;
-      return;
+      this.lookDX += clamp(e.movementX || 0);
+      this.lookDY += clamp(e.movementY || 0);
+    } else if (this._hasReal) {
+      this.lookDX += clamp(e.clientX - this.real.x);
+      this.lookDY += clamp(e.clientY - this.real.y);
     }
-    this._trackPointer(e);
     this.mouse.inside = true;
+    if (this.locked) { this.mouse.overUI = false; return; }
+    this._trackPointer(e);
     this.mouse.overUI = e.target !== this.canvas;
     this.mouse.lastTarget = e.target;
   }
@@ -241,23 +247,42 @@ export class Input {
   unlockPointer() { if (this.locked) document.exitPointerLock?.(); }
 
   _lockChanged() {
-    const crosshair = this._crosshair();
-    if (this.locked) {
-      // Zeiger auf die Zielmarke setzen: Hover-Abfragen (Gegner, Beute) arbeiten mit mouse.x/y
-      const r = this.canvas.getBoundingClientRect();
-      this.mouse.ndc.set(AIM_NDC.x, AIM_NDC.y);
-      this.mouse.x = r.left + (AIM_NDC.x + 1) / 2 * r.width;
-      this.mouse.y = r.top + (1 - AIM_NDC.y) / 2 * r.height;
-      this.mouse.overUI = false;
-      this.mouse.inside = true;
-      crosshair.style.left = `${this.mouse.x}px`;
-      crosshair.style.top = `${this.mouse.y}px`;
-      crosshair.style.display = 'block';
-    } else {
-      crosshair.style.display = 'none';
-      this.mouse.worldDown.fill(false);
-    }
+    if (!this.locked) this.mouse.worldDown.fill(false);
     this.lookDX = 0; this.lookDY = 0;
+    this._applyAim();
+  }
+
+  /**
+   * Zielmodus (Third-Person-Maussteuerung): Für die Spielwelt steht der Zeiger fest auf der Zielmarke, die Kamera
+   * folgt der Mausbewegung. Der echte Zeiger (mouse.real) bleibt für die Oberfläche erhalten und ist über der
+   * Spielfläche ausgeblendet. G.cam setzt aimMode in jedem Bild.
+   */
+  setAimMode(on) {
+    on = !!on;
+    if (on === this.aimMode) return;
+    this.aimMode = on;
+    if (!on) {
+      // zurück zum echten Zeiger
+      this.mouse.x = this.real.x; this.mouse.y = this.real.y;
+      this.mouse.ndc.set(this.real.ndcX, this.real.ndcY);
+    }
+    this._applyAim();
+  }
+
+  get aiming() { return this.aimMode || this.locked; }
+
+  _applyAim() {
+    const cross = this._crosshair();
+    const on = this.aiming;
+    cross.style.display = on ? 'block' : 'none';
+    this.canvas.style.cursor = this.aimMode && !this.locked ? 'none' : '';
+    if (!on) return;
+    const r = this.canvas.getBoundingClientRect();
+    this.mouse.ndc.set(AIM_NDC.x, AIM_NDC.y);
+    this.mouse.x = r.left + (AIM_NDC.x + 1) / 2 * r.width;
+    this.mouse.y = r.top + (1 - AIM_NDC.y) / 2 * r.height;
+    cross.style.left = `${this.mouse.x}px`;
+    cross.style.top = `${this.mouse.y}px`;
   }
 
   _crosshair() {
@@ -275,10 +300,17 @@ export class Input {
   }
 
   _trackPointer(e) {
-    this.mouse.x = e.clientX;
-    this.mouse.y = e.clientY;
     const r = this.canvas.getBoundingClientRect();
-    this.mouse.ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
+    const real = this.real;
+    this._hasReal = true;
+    real.x = e.clientX;
+    real.y = e.clientY;
+    real.ndcX = ((e.clientX - r.left) / r.width) * 2 - 1;
+    real.ndcY = 1 - ((e.clientY - r.top) / r.height) * 2;
+    if (this.aiming) return;   // im Zielmodus bleibt der Weltzeiger auf der Zielmarke
+    this.mouse.x = real.x;
+    this.mouse.y = real.y;
+    this.mouse.ndc.set(real.ndcX, real.ndcY);
   }
 
   _wheel(e) {
@@ -295,6 +327,7 @@ export class Input {
   update() {
     const cam = G.camera;
     if (!cam) return;
+    if (this.aiming) this._applyAim();
     this.groundValid = this._pick(this.mouse.ndc.x, this.mouse.ndc.y, this.ground);
   }
 

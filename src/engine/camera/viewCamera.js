@@ -3,7 +3,8 @@
 // Ansichten (G.cam.view, Einstellung 'cameraView', Taste 'cycleView' = F5):
 //   iso    – schräg von oben (52°), drehbar mit gedrückter mittlerer Maustaste oder den Pfeiltasten
 //   third  – Third-Person hinter dem Helden; die Kamera folgt der Maus (eingefangener Zeiger, Zielmarke), Alt oder
-//            ein offenes Fenster geben den Zeiger frei. Ohne Pointer Lock dreht der Zeiger am Bildrand die Kamera.
+//            ein offenes Fenster geben den Zeiger frei. Ohne Pointer Lock folgt die Kamera trotzdem der Mausbewegung
+//            (Zeiger ausgeblendet); am Fensterrand dreht sie weiter.
 //            Bewegung immer per Tastatur.
 // Wechsel werden weich überblendet (Abstand, Neigung, Sichtfeld). Der Baumodus erzwingt die Isometrie.
 //
@@ -291,6 +292,7 @@ export class ViewCamera {
   _syncPointerLock(inp) {
     if (!inp || !inp.lockPointer) return;
     const want = this.wantsPointerLock;
+    inp.setAimMode?.(want);   // Fadenkreuz + Weltzeiger in der Mitte, auch wenn der Browser nicht einfangen kann
     if (want && !inp.locked && navigator.userActivation?.isActive) inp.lockPointer();
     else if (!want && inp.locked) inp.unlockPointer();
   }
@@ -300,19 +302,23 @@ export class ViewCamera {
     if (!G.buildMode?.active && inp.pressed('cycleView')) { inp.consume('cycleView'); this.cycleView(); }
     const building = !!G.buildMode?.active;
 
-    // Third-Person mit eingefangener Maus: die Kamera folgt der Mausbewegung
-    if (third && inp.locked) {
+    // Third-Person-Maussteuerung: die Kamera folgt immer der Mausbewegung (Fadenkreuz in der Mitte)
+    const mouseLook = third && this.wantsPointerLock;
+    if (mouseLook) {
       const sens = 0.0026 * (G.settings?.get?.('mouseSensitivity') ?? 1);
-      this.yaw = wrapAngle(this.yaw - inp.lookDX * sens);
-      this.tpPitch = THREE.MathUtils.clamp(this.tpPitch + inp.lookDY * sens * 0.8, prof.pitchMin, prof.pitchMax);
-    }
-
-    // Ohne Pointer Lock (z. B. eingebettete Browser): Zeiger nahe am linken/rechten Rand dreht die Kamera
-    if (third && !inp.locked && inp.lockUnavailable && this.wantsPointerLock && inp.mouse.inside && !inp.mouse.overUI) {
-      const edge = Math.abs(inp.mouse.ndc.x) - 0.55;
-      if (edge > 0) {
-        const speed = 2.6 * Math.min(1, edge / 0.4) ** 1.5 * (G.settings?.get?.('mouseSensitivity') ?? 1);
-        this.yaw = wrapAngle(this.yaw - Math.sign(inp.mouse.ndc.x) * speed * dt);
+      // ohne eingefangenen Zeiger zählt Bewegung über Fenstern der Oberfläche nicht (dort wird geklickt)
+      if (inp.locked || !inp.mouse.overUI) {
+        this.yaw = wrapAngle(this.yaw - inp.lookDX * sens);
+        this.tpPitch = THREE.MathUtils.clamp(this.tpPitch + inp.lookDY * sens * 0.8, prof.pitchMin, prof.pitchMax);
+      }
+      // ohne Pointer Lock stößt der echte Zeiger irgendwann an den Fensterrand: dort weiterdrehen
+      if (!inp.locked) {
+        const nx = inp.real?.ndcX ?? 0;
+        const edge = Math.abs(nx) - 0.88;
+        if (edge > 0 || !inp.mouse.inside) {
+          const k = inp.mouse.inside ? Math.min(1, edge / 0.12) : 1;
+          this.yaw = wrapAngle(this.yaw - Math.sign(nx || 1) * 2.2 * k * (G.settings?.get?.('mouseSensitivity') ?? 1) * dt);
+        }
       }
     }
 
@@ -426,7 +432,9 @@ export class ViewCamera {
       tmpC.set(r.x * sh, 0, r.z * sh);
       this.camera.position.add(tmpC);
       this.camera.position.y = Math.max(this.camera.position.y, this.target.y + 0.35);
-      this.camera.lookAt(tmpA.copy(this.focus).add(tmpC));
+      // Blick etwas über den Kopf: der Held steht unter dem Fadenkreuz in der Bildmitte
+      const over = 0.35 + this.distance * 0.05;
+      this.camera.lookAt(tmpA.copy(this.focus).add(tmpC).setY(this.focus.y + over));
     } else {
       this.camera.lookAt(this.focus);
     }
