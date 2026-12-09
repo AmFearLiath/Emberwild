@@ -6,10 +6,19 @@
 import { G, setState } from '../core/G.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 import { el, injectCSS, clear } from './dom.js';
-import { ENDING_DURATION, endingFor } from '../data/text/ending.js';
+import { endingFor } from '../data/text/ending.js';
+import { QUESTS } from '../data/text/quests.js';
 
-/** Texte in der aktuellen Spielsprache. */
-const txt = () => endingFor(G.i18n?.getLocale?.() || 'de');
+/** Aktuelle Sequenz ('threshold' nach Ystra, 'finale' nach der letzten Hauptquest). */
+let KIND = 'threshold';
+/** Texte in der aktuellen Spielsprache und Sequenz. */
+const txt = () => endingFor(G.i18n?.getLocale?.() || 'de', KIND);
+/** Letzte Hauptquest des bisherigen Inhalts: nach ihr kommt der Abspann (rückt mit neuen Kapiteln automatisch nach). */
+export function finaleQuestId() {
+  let best = null;
+  for (const q of QUESTS) if (q.kind === 'main' && typeof q.order === 'number' && (!best || q.order > best.order)) best = q;
+  return best ? best.id : null;
+}
 import { getDifficulty } from '../data/difficulty.js';
 
 const CSS = `
@@ -95,8 +104,13 @@ export class Ending {
     this.phase = null;
     this.armT = -1;
     G.ending = this;
-    G.events.on('game:ending', () => this.play());
-    G.debug.ending = () => this.play();
+    G.events.on('game:ending', () => this.play('threshold'));
+    G.debug.ending = (kind = 'threshold') => this.play(kind);
+    // Abspann erst nach der letzten Hauptquest (nur beim echten Abschließen, nie beim Laden eines Spielstands)
+    G.events.on('quest:completed', (p) => {
+      if (!p || p.questId !== finaleQuestId()) return;
+      setTimeout(() => this.play('finale'), 2500);
+    });
     loop.add('ending', ORDER.ui - 5, (rdt) => this.update(rdt), { real: true });
   }
 
@@ -107,18 +121,20 @@ export class Ending {
     setTimeout(() => { if (this.armT >= 0 && !this.running) G.ui?.toast?.('The Silent Station shudders. The fire is going out…', 4); }, 3500);
   }
 
-  play() {
+  play(kind = 'threshold') {
     if (this.running) return;
+    KIND = kind === 'finale' ? 'finale' : 'threshold';
+    this.kind = KIND;
     // fell together with the king: roll the ending once the hero is back on their feet
     if (G.state === 'dead' || (G.player && G.player.alive === false)) {
-      if (!this._waitRespawn) { this._waitRespawn = true; const off = G.events.on('player:respawn', () => { off(); this._waitRespawn = false; setTimeout(() => this.play(), 800); }); }
+      if (!this._waitRespawn) { this._waitRespawn = true; const off = G.events.on('player:respawn', () => { off(); this._waitRespawn = false; setTimeout(() => this.play(kind), 800); }); }
       return;
     }
-    if (G.state === 'loading' || G.world?.loadingPromise) { setTimeout(() => this.play(), 1000); return; }
+    if (G.state === 'loading' || G.world?.loadingPromise) { setTimeout(() => this.play(kind), 1000); return; }
     this.running = true;
     this.armT = -1;
     this.t = 0; this.idx = -1; this.phase = 'narration';
-    this._gatherLoot();
+    if (KIND === 'threshold') this._gatherLoot();
     const p = G.player;
     this._wasGod = !!p?.god;
     p?.setGod?.(true);
@@ -138,7 +154,11 @@ export class Ending {
     // the Emberwatch campfire / the hero (see _cutTo), so the picture follows the narration.
     this.scene = 0; this._busy = false;
     this.veil.classList.remove('fast');
-    if (G.world?.id === 'ashthrone') {
+    if (KIND === 'finale') {
+      // das Finale wird über Schwarz erzählt, das Spiel bleibt, wo es ist
+      G.cam.stopCinematic(false);
+      this.veil.classList.add('on');
+    } else if (G.world?.id === 'ashthrone') {
       const keys = [
         { pos: [6, 3.6, 10], look: [0, 2, -4] },
         { pos: [-13, 6.5, 5], look: [0, 3, -12] },
@@ -194,7 +214,7 @@ export class Ending {
       G.audio?.music?.setArea?.('ending');
       G.player?.setGod?.(true);
       const keys = sc.keys(G.world.area || {}, G.player);
-      const total = (SCENES[i + 1] ? SCENES[i + 1].at : ENDING_DURATION) - sc.at + 1.2;
+      const total = (SCENES[i + 1] ? SCENES[i + 1].at : txt().duration) - sc.at + 1.2;
       if (sc.spline) G.cam.cinematic(keys, null, { spline: true, duration: total, ease: 'inOut' });
       else G.cam.cinematic(keys, null, {});
       this.veil.classList.remove('on');
@@ -206,8 +226,10 @@ export class Ending {
     }
   }
 
+  _afterNarration() { if (txt().credits) this._toCredits(); else this._toCard(); }
+
   _skip() {
-    if (this.phase === 'narration') this._toCredits();
+    if (this.phase === 'narration') this._afterNarration();
     else if (this.phase === 'credits') this._toCard();
     else if (this.phase === 'card') this.finish();
   }
@@ -225,7 +247,7 @@ export class Ending {
     this.t += rdt;
     if (this.phase === 'narration') {
       const t = this.t;
-      const nx = SCENES[this.scene + 1];
+      const nx = KIND === 'threshold' ? SCENES[this.scene + 1] : null;
       if (nx && t >= nx.at - 1.0) { this._cutTo(this.scene + 1); return; }
       let cur = -1;
       const ENDING = txt().lines;
@@ -243,7 +265,7 @@ export class Ending {
       }
       const L = ENDING[this.idx];
       if (L && t > L.t + L.dur) this.lineEl.classList.remove('show');
-      if (t >= ENDING_DURATION) this._toCredits();
+      if (t >= txt().duration) this._afterNarration();
     } else if (this.phase === 'credits') {
       const H = this.roll.offsetHeight || 1200;
       const vh = this.el.offsetHeight || window.innerHeight;
@@ -277,7 +299,7 @@ export class Ending {
     // the next tier opens now; shown on the card and as a toast in Emberwatch
     const D = G.difficulty;
     const before = G.character?.unlockedDifficulty;
-    this.unlocked = D?.unlockNext?.() || null;
+    this.unlocked = KIND === 'threshold' ? (D?.unlockNext?.() || null) : null;
     const fresh = this.unlocked && before !== G.character?.unlockedDifficulty;
     const c = G.character || {};
     const fill = (s) => s.replace('{name}', c.name || 'Wanderer').replace('{level}', String(G.player?.level || c.level || 1))
@@ -300,6 +322,7 @@ export class Ending {
   async finish() {
     if (!this.running || this.phase === 'leaving') return;
     this.phase = 'leaving';
+    if (KIND === 'finale') return this._finishFinale();
     const c = G.character;
     if (c) {
       c.flags ||= {};
@@ -338,5 +361,26 @@ export class Ending {
     this._stashed = 0;
     G.save?.write?.('ending');
     G.events.emit('ending:done', { unlocked: this.unlocked });
+  }
+
+  /** Nach dem Finale: zurück ins Spiel, genau dort, wo der Held stand. */
+  _finishFinale() {
+    const c = G.character;
+    if (c) { c.flags ||= {}; c.flags.finaleSeen = finaleQuestId(); }
+    G.cam.stopCinematic(false);
+    G.cam.mode = 'follow';
+    if (G.player) G.cam.follow(G.player);
+    G.player?.setGod?.(this._wasGod);
+    this.el.classList.add('hidden');
+    this.card.classList.remove('on');
+    this.veil.classList.remove('on');
+    this.credits.classList.remove('on');
+    setState('playing');
+    G.audio?.music?.setArea?.(G.world?.id || 'town');
+    G.ui.hud?.show?.(true);
+    this.running = false;
+    this.phase = null;
+    G.save?.write?.('finale');
+    G.events.emit('ending:done', { unlocked: null, kind: 'finale' });
   }
 }

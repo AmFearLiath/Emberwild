@@ -108,11 +108,14 @@ sauber migriert (siehe Entwicklungsplan).
 4. **Das versunkene Archiv.** Aufzeichnungen des Vaters, Archivar, Flutwächterin.
 5. **Die Glutschächte.** Uldrun-Technik, Schachtbrecher.
 6. **Die stille Station.** Die Schwellenhüterin. Die Station erwacht und registriert den Helden. Damit sind Tod und
-   Wiederkehr erklärt. Ausblick nach Uldrun.
+   Wiederkehr erklärt. Ausblick nach Uldrun. Zwischensequenz „Die Schwelle ist offen“ (Erzählung und Karte, kein Abspann).
 
-Akt II („Die vergessene Vergangenheit“) endet mit Vaeliths Befreiung, Akt III („Die verborgene Welt“) führt nach Uldrun.
+**[Festlegung, 09.12.2026]** Die frühere Trennung in Akt I und Akt II ist aufgehoben: Beides zusammen ist **Akt I
+„Das Vermächtnis“**. Ystra ist die Mitte des Akts, Vaeliths Befreiung sein Ende. Akt III („Die verborgene Welt“)
+führt nach Uldrun. Der **Abspann** läuft nur nach der letzten Hauptquest des jeweils vorhandenen Inhalts
+(`ui/ending.js`, höchste `order`) und rückt mit neuen Kapiteln automatisch nach hinten.
 
-### Ablauf Akt II – „Die vergessene Vergangenheit“ (im Aufbau)
+### Ablauf Akt I, zweite Hälfte – „Die vergessene Vergangenheit“
 1. **Inschriften der ersten Erbauer** (`firstBuilders`, umgesetzt). Startet nach der stillen Station; der Wanderer
    hat am Stationsstein darauf hingewiesen. Auf jeder Ebene des versunkenen Archivs eine Inschrift der Erbauer,
    daneben eine Notiz des Vaters, gezeichnet „U.“ (in Notiz 2 erwähnt er „A.“, Aleit). Die drei Inschriften erzählen:

@@ -194,7 +194,7 @@ export class QuestCatalogue {
   _initializeBaseCatalog() {
     // 1. Register canonical base quests
     for (const q of BASE_QUESTS) {
-      const defaultAct = q.kind === 'main' ? (q.order <= 2 ? 1 : q.order <= 4 ? 2 : 3) : 1;
+      const defaultAct = 1;   // Akt I „Das Vermächtnis“ umfasst alle bisherigen Hauptquests (Ystra ist die Mitte, Vaelith das Ende)
       const defaultLvl = q.order ? Math.max(1, (q.order - 1) * 3 + 1) : 5;
       this.registerQuest({
         ...q,

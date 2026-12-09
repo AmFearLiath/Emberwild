@@ -131,7 +131,7 @@ export const QUESTS = [
   },
   // ── Akt II: Die vergessene Vergangenheit (quests/act2.js) ──────────────
   {
-    id: 'firstBuilders', kind: 'main', order: 7, act: 2, title: 'Inscriptions of the First Builders', giver: 'oda',
+    id: 'firstBuilders', kind: 'main', order: 7, act: 1, title: 'Inscriptions of the First Builders', giver: 'oda',
     requires: ['ashKing'], autoStart: true,
     summary: 'Find the inscriptions of the first builders in the Sunken Archive and bring your copies to Gerlach.',
     description: 'Since the water in the archive sank, signs have surfaced on the walls on every level. The stranger at the station called them the names of the first builders. Gerlach has spent forty years on this script.',
@@ -146,7 +146,7 @@ export const QUESTS = [
     completeText: 'U. and A. Child, these notes were written by your father. And the script he wrote in was his mother tongue.',
   },
   {
-    id: 'crossingStreams', kind: 'main', order: 8, act: 2, title: 'Where the Streams Cross', giver: 'hesk',
+    id: 'crossingStreams', kind: 'main', order: 8, act: 1, title: 'Where the Streams Cross', giver: 'hesk',
     requires: ['firstBuilders'], autoStart: true,
     summary: 'Read the builders\' bearing stones in the Wendelauen and follow their streams to where they cross.',
     description: 'Gerlach knows three boundary stones from old field maps that never matched any boundary. If they are bearing stones of the first builders, they point somewhere. Your Weave-sight shows you what runs beneath them.',
@@ -162,7 +162,7 @@ export const QUESTS = [
     completeText: 'A lock needs a door. "The chamber where the water first stood" - give me time with my books.',
   },
   {
-    id: 'firstWater', kind: 'main', order: 9, act: 2, title: 'Where the Water First Stood', giver: 'hesk',
+    id: 'firstWater', kind: 'main', order: 9, act: 1, title: 'Where the Water First Stood', giver: 'hesk',
     requires: ['crossingStreams'], autoStart: true,
     summary: 'Find the hidden chamber on the first level of the Sunken Archive, where the water first rose.',
     description: 'Archivist Morvel kept a record of every flood. The first one did not rise at the cistern but on the topmost level, from a spring behind a wall that has cracked since the water sank. Your father wrote of "the chamber where the water first stood".',
@@ -176,7 +176,7 @@ export const QUESTS = [
     completeText: 'He loved her, child. It is written nowhere in this letter, and yet it is in every line.',
   },
   {
-    id: 'threeNodes', kind: 'main', order: 10, act: 2, title: 'Three Streams, One Tone', giver: 'hesk',
+    id: 'threeNodes', kind: 'main', order: 10, act: 1, title: 'Three Streams, One Tone', giver: 'hesk',
     requires: ['firstWater'], autoStart: true,
     summary: 'Attune the three nodes your father named with the shard: in the Chiming Tower, in the archive and deep in the shafts.',
     description: 'Your father wrote that a key alone is not enough: the three streams must sound at once. Their nodes lie in the Chiming Tower, in the Sunken Archive and deep in the Ember Shafts. Gerlach warns that loose embers will break out when you touch them.',
@@ -191,7 +191,7 @@ export const QUESTS = [
     completeText: 'My candle flames all lean the same way now. Towards the Ancestors\' Grove.',
   },
   {
-    id: 'vaelithUnbound', kind: 'main', order: 11, act: 2, title: 'The One Where the Streams Cross', giver: 'hesk',
+    id: 'vaelithUnbound', kind: 'main', order: 11, act: 1, title: 'The One Where the Streams Cross', giver: 'hesk',
     requires: ['threeNodes'], autoStart: true,
     summary: 'Open the seal in the Ancestors\' Grove with the shard and face whatever the first builders locked away.',
     description: 'All three streams are sounding. The seal in the Ancestors\' Grove answers now: stone and crystal, warmth and cold. Whoever touches it with a key from both worlds will wake its guardians, and then, perhaps, what lies beneath.',

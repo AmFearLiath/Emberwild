@@ -1,4 +1,9 @@
-// Abschluss von Akt I nach dem Sieg über Ystra in der stillen Station (Story: documents/STORY_BIBEL_EMBERWILD.md).
+// Zwei Sequenzen (Story: documents/STORY_BIBEL_EMBERWILD.md):
+//  * 'threshold': nach dem Sieg über Ystra in der stillen Station. Erzählung und Karte, KEIN Abspann: die Geschichte
+//    geht weiter (Gerlach, „Inschriften der ersten Erbauer“).
+//  * 'finale': nach der letzten Hauptquest des bisherigen Inhalts (ui/ending.js sucht sie über die höchste order).
+//    Erzählung über Schwarz, dann der Abspann, dann eine Karte „Fortsetzung folgt“. Kommen neue Hauptquests dazu,
+//    rückt das Finale automatisch mit ans Ende.
 // Gleiches Zeilenformat wie das Intro: {t, dur, text, cue, style?}; cues: 'throne', 'lava', 'sky', 'fields', 'town',
 // 'hero', 'title'. Danach zeigt das Spiel ENDING_CARD und bringt den Helden zurück nach Hallstein.
 // Sprachwahl: endingFor(locale) liefert die deutsche oder englische Fassung (Standard: Deutsch).
@@ -27,21 +32,21 @@ export const ENDING_DURATION = 35.5;
 
 /** Karte nach der Sequenz (die Oberfläche setzt Name und Werte ein). */
 const CARD_DE = {
-  panel: 'Akt I – Das Vermächtnis',
+  panel: 'Das Vermächtnis – Die Schwelle',
   title: 'Die Schwelle ist offen',
   body: 'Die Station kennt dich jetzt, {name}. Das Geflecht ist nicht geheilt, aber es hört zu.',
   stats: ['Stufe {level}', '{kills} Gegner besiegt', '{deaths} Rekonstruktionen', 'Spielzeit {playtime}'],
-  next: 'Härtere Wege stehen offen. Wähle an der Station einen neuen Schwierigkeitsgrad oder öffne einen Geflechtriss und finde heraus, wie tief die Wunde reicht.',
+  next: 'Gerlach wartet in Hallstein: Die Station hat Inschriften freigelegt, die seit dem Bruch niemand lesen konnte. Härtere Wege stehen ebenfalls offen, an der Station oder in einem Geflechtriss.',
   button: 'Zurück nach Hallstein',
   unlocked: 'Freigeschaltet', open: 'Für dich offen',
 };
 
 const CARD_EN = {
-  panel: 'Act I – The Legacy',
+  panel: 'The Legacy – The Threshold',
   title: 'The Threshold Opens',
   body: 'The station knows you now, {name}. The Weave is not healed, but it is listening.',
   stats: ['Level {level}', '{kills} foes defeated', '{deaths} reconstructions', 'Played {playtime}'],
-  next: 'Harder roads now lie open. Choose a new difficulty at the station, or open a Weave Rift and see how deep the wound goes.',
+  next: 'Gerlach is waiting in Hallstein: the station has laid bare inscriptions no one has read since the Breaking. Harder roads are open too, at the station or in a Weave Rift.',
   button: 'Return to Hallstein',
   unlocked: 'Unlocked', open: 'Open to you',
 };
@@ -49,7 +54,7 @@ const CARD_EN = {
 /** Abspann nach der Erzählung. Zeilen: {title}, {h} Überschrift, {t} Text, {gap} Abstand. */
 const CREDITS_DE = [
   { title: 'EMBERWILD' },
-  { t: 'Akt I – Das Vermächtnis' },
+  { t: 'Akt I – Das Vermächtnis' }, { t: 'bis „Der im Kreuz der Ströme“' },
   { gap: 1 },
   { h: 'Entwicklung' }, { t: 'Das Emberwild-Team' },
   { gap: 1 },
@@ -57,6 +62,7 @@ const CREDITS_DE = [
   { h: 'Resonanz-Pfade' }, { t: 'Glutwächter · Fadenweber · Echorufer' },
   { h: 'Die Leute von Hallstein' }, { t: 'Hauptmann Oswin Hagen · Maren Lichtweg · Hedda Brunnhart' }, { t: 'Tamsin Weel · Jorin · Ilka · Gerlach · Pim' },
   { h: 'Die Wächter' }, { t: 'Der Taktgeber · Archivar Morvel · Nereth, die Flutwächterin' }, { t: 'Der Schachtbrecher · Ystra, Hüterin der Schwelle' },
+  { h: 'Das Geflecht' }, { t: 'Vaelith' },
   { h: 'In Erinnerung an' }, { t: 'Aleit aus Wendelhain' },
   { h: 'Musik & Klang' }, { t: 'Live im Browser erzeugt, Note für Note' },
   { h: 'Technik' }, { t: 'Three.js und reines JavaScript' },
@@ -66,7 +72,7 @@ const CREDITS_DE = [
 
 const CREDITS_EN = [
   { title: 'EMBERWILD' },
-  { t: 'Act I – The Legacy' },
+  { t: 'Act I – The Legacy' }, { t: 'up to “The One Where the Streams Cross”' },
   { gap: 1 },
   { h: 'Development' }, { t: 'The Emberwild Team' },
   { gap: 1 },
@@ -74,6 +80,7 @@ const CREDITS_EN = [
   { h: 'Resonance Paths' }, { t: 'Ember Warden · Threadweaver · Echo Caller' },
   { h: 'The Folk of Hallstein' }, { t: 'Captain Oswin Hagen · Maren Lichtweg · Hedda Brunnhart' }, { t: 'Tamsin Weel · Jorin · Ilka · Gerlach · Pim' },
   { h: 'The Wardens' }, { t: 'The Timekeeper · Archivist Morvel · Nereth, the Flood Warden' }, { t: 'The Shaftbreaker · Ystra, Keeper of the Threshold' },
+  { h: 'The Weave' }, { t: 'Vaelith' },
   { h: 'In memory of' }, { t: 'Aleit of Wendelhain' },
   { h: 'Music & Sound' }, { t: 'Synthesized live in your browser, note by note' },
   { h: 'Engine' }, { t: 'Three.js and plain JavaScript' },
@@ -81,10 +88,47 @@ const CREDITS_EN = [
   { t: 'Thank you for following the ember.' },
 ];
 
-/** Fassung für eine Sprache ('de' | 'en'); unbekannte Sprachen bekommen Deutsch. */
-export function endingFor(locale) {
+// Finale des bisherigen Inhalts: über Schwarz erzählt, danach Abspann und „Fortsetzung folgt“.
+const FINALE_DE = [
+  { t: 0.8, dur: 4.6, text: 'Im Ahnenhain liegt das Siegel offen. Die drei Ströme klingen, im Turm, im Archiv, in den Schächten.' },
+  { t: 6.0, dur: 4.6, text: 'In Hallstein steht ein Fremder mit hellen Augen am Rissobelisk und beantwortet Pims Fragen. Fast alle.' },
+  { t: 11.2, dur: 4.8, text: 'Maren hat eine zweite Kerze neben die für Aleit gestellt. Sie weiß noch nicht, für wen.' },
+  { t: 16.6, dur: 5.0, text: 'Tief unter dem Stein, hinter gebrochenen Knoten, liegt Uldrun. Irgendwo dort ist ein Abdruck einer Hand, nicht älter als ein Jahr.' },
+  { t: 22.2, dur: 4.0, text: 'EMBERWILD', style: 'title' },
+];
+const FINALE_EN = [
+  { t: 0.8, dur: 4.6, text: 'In the Ancestors’ Grove the seal lies open. The three streams are sounding: in the tower, in the archive, in the shafts.' },
+  { t: 6.0, dur: 4.6, text: 'In Hallstein a stranger with pale eyes stands by the rift obelisk and answers Pim’s questions. Almost all of them.' },
+  { t: 11.2, dur: 4.8, text: 'Maren has set a second candle beside Aleit’s. She does not know yet for whom.' },
+  { t: 16.6, dur: 5.0, text: 'Deep beneath the stone, behind broken nodes, lies Uldrun. Somewhere down there is the print of a hand, no older than a year.' },
+  { t: 22.2, dur: 4.0, text: 'EMBERWILD', style: 'title' },
+];
+export const FINALE_DURATION = 26.8;
+
+const FINALE_CARD_DE = {
+  panel: 'Ende des bisherigen Weges',
+  title: 'Fortsetzung folgt',
+  body: 'Du hast alles gespielt, was es bisher gibt, {name}. Das Geflecht wartet auf dich, und Uldrun auch.',
+  stats: ['Stufe {level}', '{kills} Gegner besiegt', '{deaths} Rekonstruktionen', 'Spielzeit {playtime}'],
+  next: 'Nebenaufgaben, Geflechtrisse und höhere Schwierigkeitsgrade stehen dir weiter offen.',
+  button: 'Weiter', unlocked: 'Freigeschaltet', open: 'Für dich offen',
+};
+const FINALE_CARD_EN = {
+  panel: 'The end of the road so far',
+  title: 'To be continued',
+  body: 'You have played everything there is so far, {name}. The Weave is waiting for you, and so is Uldrun.',
+  stats: ['Level {level}', '{kills} foes defeated', '{deaths} reconstructions', 'Played {playtime}'],
+  next: 'Side tasks, Weave Rifts and higher difficulties remain open to you.',
+  button: 'Continue', unlocked: 'Unlocked', open: 'Open to you',
+};
+
+/** Fassung für eine Sprache ('de' | 'en') und Sequenz ('threshold' | 'finale'); unbekannte Sprachen bekommen Deutsch. */
+export function endingFor(locale, kind = 'threshold') {
   const en = locale === 'en';
-  return { lines: en ? ENDING_EN : ENDING_DE, card: en ? CARD_EN : CARD_DE, credits: en ? CREDITS_EN : CREDITS_DE };
+  if (kind === 'finale') {
+    return { lines: en ? FINALE_EN : FINALE_DE, card: en ? FINALE_CARD_EN : FINALE_CARD_DE, credits: en ? CREDITS_EN : CREDITS_DE, duration: FINALE_DURATION };
+  }
+  return { lines: en ? ENDING_EN : ENDING_DE, card: en ? CARD_EN : CARD_DE, credits: null, duration: ENDING_DURATION };
 }
 
 // Rückwärtskompatible Exporte (deutsche Standardfassung).
