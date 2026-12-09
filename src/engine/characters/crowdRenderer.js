@@ -20,8 +20,9 @@ import { loadCharacter, libraryClip, hasCharacterAssets } from './characterKit.j
 import { MONSTER_TYPES } from '../../entities/monsters/types.js';
 
 const FPS = 30;
-const LOOPS = new Set(['Idle', 'Walk', 'Run', 'Fly', 'Block']);
+const LOOPS = new Set(['Idle', 'Walk', 'Run', 'Fly', 'Block']);   // wie im Teil-Renderer
 const START_CAP = 32;
+const FX_K = 0.5;
 
 /**
  * Gegnerarten aus dem Baukasten. clips: Spielname → {src: Bibliotheksclip, dur?: Zieldauer (s)}. Mit dur wird der
@@ -61,6 +62,72 @@ export const CROWD_RIGS = {
 };
 
 // Grundfarbe der Gegnerart (types.js tint) – wird beim Zeichnen herausgerechnet
+for (const [id, def] of Object.entries(CROWD_RIGS)) def.typeTint = (MONSTER_TYPES[id] && MONSTER_TYPES[id].tint) || [1, 1, 1];
+
+// Konstrukte (Story-Bibel §5): Hüllen der alten Zeit, steinerne Haut, Rüstung aus equipment.glb als starre Anbauteile.
+// attach: [Sockel, equipment.glb-Id] – Schultern als Paar (_L/_R).
+const KNIGHT_CLIPS = {
+  Idle: { src: 'Sword_Idle' }, Walk: { src: 'Walk_Loop' },
+  Attack: { src: 'Sword_Attack', dur: 1.6 }, Attack2: { src: 'Sword_Regular_C', dur: 1.4 },
+  Hit: { src: 'Hit_Chest', dur: 0.5 }, Death: { src: 'Death01', dur: 1.87 },
+};
+const KNIGHT_EXTRAS = { height: 2.2, radius: 0.6, impact_Attack: 0.9, reach_Attack: 2.2, impact_Attack2: 0.8, reach_Attack2: 1.83, speed_Walk: 1.24 };
+const KNIGHT_GEAR = [['socket_weapon_R', 'wpn_sword2h_b'], ['socket_helm', 'helm_d'], ['socket_chest', 'chest_c'], ['socket_shoulder_L', 'shoulder_c_L'], ['socket_shoulder_R', 'shoulder_c_R']];
+const WARDEN_CLIPS = {
+  Idle: { src: 'Idle_Shield_Loop' }, Walk: { src: 'Walk_Loop' }, Block: { src: 'Sword_Block' },
+  Attack: { src: 'Shield_OneShot', dur: 1.2 }, Hit: { src: 'Hit_Chest', dur: 0.5 }, Death: { src: 'Death01', dur: 1.6 },
+};
+const WARDEN_EXTRAS = { height: 1.95, radius: 0.65, impact_Attack: 0.667, reach_Attack: 1.66, speed_Walk: 0.89 };
+const WARDEN_GEAR = [['socket_weapon_R', 'wpn_mace1h_b'], ['socket_offhand_L', 'shield_c'], ['socket_helm', 'helm_c'], ['socket_chest', 'chest_d']];
+Object.assign(CROWD_RIGS, {
+  // Wachwerk: gepanzertes Konstrukt der alten Zeit (größer als ein Mensch)
+  knight: {
+    look: { body: 'male_ranger', tint: 0x9aa0aa, recolor: 0.9, skin: 0x8e8e96, hair: false, scale: 1.17 },
+    attach: KNIGHT_GEAR, clips: KNIGHT_CLIPS, extras: KNIGHT_EXTRAS,
+  },
+  knightMolten: {
+    look: { body: 'male_ranger', tint: 0x3a2a24, recolor: 0.9, skin: 0x5a3a2a, hair: false, scale: 1.17, emissive: 0x3a1204 },
+    attach: KNIGHT_GEAR, clips: KNIGHT_CLIPS, extras: KNIGHT_EXTRAS,
+  },
+  // Schildwerk: Konstrukt mit Schildplatte
+  shieldbearer: {
+    look: { body: 'male_ranger', tint: 0xa49e90, recolor: 0.9, skin: 0x908a82, hair: false, scale: 1.06 },
+    attach: WARDEN_GEAR, clips: WARDEN_CLIPS, extras: WARDEN_EXTRAS,
+  },
+  shieldbearerObsidian: {
+    look: { body: 'male_ranger', tint: 0x2a262e, recolor: 0.92, skin: 0x3a3440, hair: false, scale: 1.06, emissive: 0x2a0c04 },
+    attach: WARDEN_GEAR, clips: WARDEN_CLIPS, extras: WARDEN_EXTRAS,
+  },
+  // Splitterschütze: Hülle mit Kristallschleuder (Wurfbewegung)
+  archer: {
+    look: { body: 'female_ranger', tint: 0x8a9a9c, recolor: 0.85, skin: 0x9aa4a0, hair: false },
+    attach: [['socket_weapon_R', 'wpn_dagger_b']],
+    clips: {
+      Idle: { src: 'Idle_Loop' }, Walk: { src: 'Walk_Loop' }, Attack: { src: 'OverhandThrow', dur: 1.4 },
+      Hit: { src: 'Hit_Chest', dur: 0.4 }, Death: { src: 'Death01', dur: 1.33 },
+    },
+    extras: { height: 1.85, radius: 0.4, impact_Attack: 1, reach_Attack: 0.87, speed_Walk: 1.3 },
+  },
+  // Echos (Echorufer): gerufene Signaturen, bläulich leuchtend; tauchen aus dem Boden auf (Sterben rückwärts)
+  skeleton: {
+    look: { body: 'male_ranger', tint: 0x86aed0, recolor: 0.9, skin: 0xa8cce6, hair: false, emissive: 0x0c3050 },
+    attach: [['socket_weapon_R', 'wpn_sword1h_a']],
+    clips: {
+      Idle: { src: 'Sword_Idle' }, Run: { src: 'Jog_Fwd_Loop' }, Attack: { src: 'Sword_Regular_A', dur: 0.8 },
+      Hit: { src: 'Hit_Chest', dur: 0.4 }, Death: { src: 'Death01', dur: 1.2 }, Rise: { src: 'Death01', dur: 1.5, reverse: true },
+    },
+    extras: { height: 1.85, radius: 0.4, impact_Attack: 0.433, reach_Attack: 1.27, speed_Run: 3.4 },
+  },
+  golem: {
+    look: { body: 'orc_male', tint: 0x86aed0, recolor: 0.9, skin: 0x9cc0dc, hair: false, scale: 1.65, emissive: 0x0c3050 },
+    clips: {
+      Idle: { src: 'Idle_Loop' }, Walk: { src: 'Walk_Loop' }, Attack: { src: 'Punch_Cross', dur: 1.6 },
+      Hit: { src: 'Hit_Chest', dur: 0.5 }, Death: { src: 'Death01', dur: 1.8 }, Rise: { src: 'Death01', dur: 2.0, reverse: true },
+    },
+    extras: { height: 3, radius: 1, impact_Attack: 0.933, reach_Attack: 2.26, speed_Walk: 2.0 },
+  },
+});
+// Grundfarbe auch für die nachgetragenen Arten
 for (const [id, def] of Object.entries(CROWD_RIGS)) def.typeTint = (MONSTER_TYPES[id] && MONSTER_TYPES[id].tint) || [1, 1, 1];
 
 export function crowdHandles(id) {
@@ -149,11 +216,11 @@ function patchVertex(sh) {
 }
 
 /** Farbmaterial: Kopie des Figurmaterials + Crowd-Skinning + Umfärbung (wie characterKit) + tint/fx je Instanz. */
-function crowdMaterial(src, animU, setCol, emissive) {
+function crowdMaterial(src, animU, setCol, emissive, vertexColors = false) {
   const m = src.clone();
   const recolor = src.userData.recolor;
   m.userData = {};
-  m.vertexColors = false;   // die zusammengeführte Geometrie trägt keine Vertexfarben (sonst schwarz)
+  m.vertexColors = vertexColors;   // nur wenn die zusammengeführte Geometrie Farben trägt (sonst schwarz)
   if (emissive != null && m.emissive) { m.emissive = new THREE.Color(emissive); m.emissiveIntensity = 1; }
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uAnimTex = animU;
@@ -188,7 +255,7 @@ export class CrowdRenderer {
     this.group.name = 'crowd';
     this.rigs = new Map();
     this.loading = new Map();
-    this.stats = { actors: 0, rigs: 0, bakeMs: 0 };
+    this.stats = { actors: 0, rigs: 0, loadMs: 0 }   // loadMs: Summe der Aufbauzeiten inkl. paralleler Ladewartezeit;
   }
 
   handles(id) { return crowdHandles(id); }
@@ -212,6 +279,7 @@ export class CrowdRenderer {
     // --- Skinning-Sätze: Meshes mit gleichen Knochen-Inversen teilen sich Spalten der Animationstextur
     const meshes = [];
     fig.traverse((o) => { if (o.isSkinnedMesh) meshes.push(o); });
+    if (def.attach) meshes.push(...await this._rigidParts(fig, ch.sockets, def.attach, meshes[0]));
     const boneNames = meshes[0].skeleton.bones.map((b) => b.name);
     const nb = boneNames.length;
     const sets = [];   // {inverses: Matrix4[] (in boneNames-Reihenfolge)}
@@ -235,18 +303,17 @@ export class CrowdRenderer {
     for (const mesh of meshes) {
       const set = setOf(mesh);
       const mat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
-      const key = mat.name + '|' + (mat.map?.uuid || '') + '|' + set;
+      const key = mat.name + '|' + (mat.map?.uuid || '') + '|' + set + '|' + !!mesh.geometry.attributes.color;
       if (!groups.has(key)) groups.set(key, { mat, set, meshes: [] });
       groups.get(key).meshes.push(mesh);
     }
     const geos = [];
-    for (const g of groups.values()) geos.push({ ...g, geo: this._merge(g.meshes, boneNames) });
+    for (const g of groups.values()) geos.push({ ...g, geo: this._merge(g.meshes, boneNames), colors: g.meshes.every((m) => m.geometry.attributes.color) && !!g.mat.vertexColors });
 
     // --- Clips backen
     const bones = boneNames.map((n) => fig.getObjectByName(n));
     const mixer = new THREE.AnimationMixer(fig);
     const frames = [];   // Float32Array je Zeile
-    const figInv = _inv.copy(fig.matrixWorld).invert();
     const W = sets.length * nb * 3;
     for (const [name, spec] of Object.entries(def.clips)) {
       const src = await libraryClip(spec.src);
@@ -258,14 +325,16 @@ export class CrowdRenderer {
       action.reset(); action.play(); action.setLoop(THREE.LoopRepeat, Infinity);
       const row0 = frames.length;
       for (let f = 0; f < n; f++) {
-        const t = (f / (n - 1)) * srcDur;
+        const k = f / (n - 1);
+        const t = (spec.reverse ? 1 - k : k) * srcDur;   // reverse: z. B. Auftauchen = Sterben rückwärts
         action.time = Math.min(t, srcDur - 1e-4);
         mixer.update(0);
         fig.updateMatrixWorld(true);
         const row = new Float32Array(W * 4);
         for (let s = 0; s < sets.length; s++) {
           for (let b = 0; b < nb; b++) {
-            _m.multiplyMatrices(figInv, bones[b].matrixWorld).multiply(sets[s].inverses[b]);
+            // Weltmatrix der Figur im Ursprung (enthält look.scale) × Inverse
+            _m.copy(bones[b].matrixWorld).multiply(sets[s].inverses[b]);
             const e = _m.elements, o = ((s * nb + b) * 3) * 4;
             // 3 Zeilen der 3×4-Matrix (column-major elements → Zeile j = e[j], e[4+j], e[8+j], e[12+j])
             for (let j = 0; j < 3; j++) { row[o + j * 4] = e[j]; row[o + j * 4 + 1] = e[4 + j]; row[o + j * 4 + 2] = e[8 + j]; row[o + j * 4 + 3] = e[12 + j]; }
@@ -291,7 +360,7 @@ export class CrowdRenderer {
     this._alloc(rig, START_CAP);
     for (const g of geos) {
       const setCol = g.set * nb * 3;
-      const mat = crowdMaterial(g.mat, animU, setCol, def.look.emissive);
+      const mat = crowdMaterial(g.mat, animU, setCol, def.look.emissive, g.colors);
       const im = new THREE.InstancedMesh(g.geo, mat, rig.cap);
       im.instanceMatrix = rig.matrix;
       im.geometry.setAttribute('aAnim', rig.anim);
@@ -312,8 +381,51 @@ export class CrowdRenderer {
     }
     rig.ready = true;
     this.rigs.set(id, rig);
-    this.stats.bakeMs += performance.now() - t0;
+    this.stats.loadMs += performance.now() - t0;
     return rig;
+  }
+
+  /**
+   * Starre Anbauteile (equipment.glb) als SkinnedMeshes, die zu 100 % am Sockel-Knochen hängen. Die Vertices werden so
+   * vorab transformiert, dass Knochen × Inverse (wie beim Körper) sie exakt an den Sockel setzt.
+   */
+  async _rigidParts(fig, sockets, list, body) {
+    const EQUIP = 'assets/models/equipment.glb';
+    if (!G.assets.has(EQUIP)) return [];
+    const gltf = await G.assets.loadGLB(EQUIP);
+    const skel = body.skeleton;
+    const out = [];
+    fig.updateMatrixWorld(true);
+    for (const [socketName, visual] of list) {
+      const socket = sockets[socketName];
+      const node = gltf.scene.getObjectByName(visual);
+      if (!socket || !node) continue;
+      const bone = socket.parent;
+      const bi = skel.bones.indexOf(bone);
+      if (bi < 0) continue;
+      const obj = node.clone(true);
+      obj.position.set(0, 0, 0); obj.rotation.set(0, 0, 0); obj.scale.set(1, 1, 1);
+      socket.add(obj);
+      fig.updateMatrixWorld(true);
+      // v_bind = Inverse⁻¹ · Knochen(Ruhe)⁻¹ · Mesh-Welt · v
+      const pre = new THREE.Matrix4().copy(skel.boneInverses[bi]).invert().multiply(new THREE.Matrix4().copy(bone.matrixWorld).invert());
+      obj.traverse((o) => {
+        if (!o.isMesh) return;
+        const g = o.geometry.clone();
+        g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(pre, o.matrixWorld));
+        const n = g.attributes.position.count;
+        const si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+        for (let i = 0; i < n; i++) { si[i * 4] = bi; sw[i * 4] = 1; }
+        g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4));
+        g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+        const sm = new THREE.SkinnedMesh(g, o.material);
+        sm.bind(skel, new THREE.Matrix4());
+        sm.name = 'gear_' + visual;
+        out.push(sm);
+      });
+      socket.remove(obj);
+    }
+    return out;
   }
 
   /** Meshes eines Materials zu einer Geometrie (position, normal, uv, skinIndex in boneNames-Reihenfolge, skinWeight). */
@@ -325,6 +437,8 @@ export class CrowdRenderer {
     }
     const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
     const si = new Uint16Array(nv * 4), sw = new Float32Array(nv * 4);
+    const withColor = meshes.every((m) => m.geometry.attributes.color);
+    const col = withColor ? new Float32Array(nv * 3) : null;
     const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
     let vo = 0, io = 0;
     const nameIdx = new Map(boneNames.map((n, i) => [n, i]));
@@ -339,6 +453,7 @@ export class CrowdRenderer {
         pos[(vo + i) * 3] = v3.x; pos[(vo + i) * 3 + 1] = v3.y; pos[(vo + i) * 3 + 2] = v3.z;
         if (a.normal) { v3.fromBufferAttribute(a.normal, i); if (!identity) v3.transformDirection(bind); nor[(vo + i) * 3] = v3.x; nor[(vo + i) * 3 + 1] = v3.y; nor[(vo + i) * 3 + 2] = v3.z; }
         if (a.uv) { uv[(vo + i) * 2] = a.uv.getX(i); uv[(vo + i) * 2 + 1] = a.uv.getY(i); }
+        if (col) { col[(vo + i) * 3] = a.color.getX(i); col[(vo + i) * 3 + 1] = a.color.getY(i); col[(vo + i) * 3 + 2] = a.color.getZ(i); }
         for (let k = 0; k < 4; k++) {
           si[(vo + i) * 4 + k] = remap[a.skinIndex.getComponent(i, k)] ?? 0;
           sw[(vo + i) * 4 + k] = a.skinWeight.getComponent(i, k);
@@ -355,6 +470,7 @@ export class CrowdRenderer {
     geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4));
     geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+    if (col) geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     geo.setIndex(new THREE.BufferAttribute(idx, 1));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 2.5);
     return geo;
@@ -422,7 +538,8 @@ export class CrowdRenderer {
     const T = rig.tint.array, tint = m.tint || [1, 1, 1], base = rig.typeTint;
     T[i * 3] = tint[0] / base[0]; T[i * 3 + 1] = tint[1] / base[1]; T[i * 3 + 2] = tint[2] / base[2];
     const F = rig.fx.array, fx = m.fx || [0, 0, 0, 1];
-    F[i * 4] = fx[0]; F[i * 4 + 1] = fx[1]; F[i * 4 + 2] = fx[2]; F[i * 4 + 3] = fx[3];
+    // Effektleuchten (Hover, Treffer, Elite) war für die hellen Teil-Rigs bemessen: auf texturierten Figuren halbiert
+    F[i * 4] = fx[0] * FX_K; F[i * 4 + 1] = fx[1] * FX_K; F[i * 4 + 2] = fx[2] * FX_K; F[i * 4 + 3] = fx[3];
     return true;
   }
 
