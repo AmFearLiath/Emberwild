@@ -51,7 +51,7 @@ import { installTalents } from './game/talents.js';
 import { installInventory } from './inventory/index.js';
 import { installRift } from './rift/index.js'; // G.rift: rift mode (src/rift/, area rift, src/ui/rift.js)
 import { installModes } from './modes/index.js'; // G.demo (F3) + G.companion (B): shared bot brain (src/modes/)
-import { installNpcs } from './npcs/index.js?v=77'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
+import { installNpcs } from './npcs/index.js?v=78'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
 import { installDialogue } from './ui/dialogue.js'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
 import { installProgression } from './quests/install.js'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)

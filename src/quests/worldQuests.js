@@ -43,7 +43,21 @@ export class WorldQuests {
     this._v = new THREE.Vector3();
     G.ui?.overlay?.add?.((ctx) => this._drawSpeech(ctx), 8);
     // Prolog: alle Sätze Aleits gelesen → Abschied
-    G.events?.on?.('npc:talk', (p) => { if ((p?.id || p?.npcId) === 'aleit') this._aleitFarewell(); });
+    G.events?.on?.('npc:talk', (p) => {
+      const id = p?.id || p?.npcId;
+      if (id === 'aleit') this._aleitFarewell();
+      else if (id === 'wanderer' || id === 'wandererStation') this._wandererLeave(id);
+    });
+    // Taktgeber besiegt: der Wanderer tritt kurz danach neben die verstummte Glocke
+    G.events?.on?.('boss:defeated', (e) => {
+      if (!e || (e.id !== 'bellWarden' && e.boss !== 'bellWarden') || this.area !== 'belltower') return;
+      setTimeout(() => {
+        if (this.area !== 'belltower' || this.wanderer) return;
+        this._spawnWanderer('belltower').then(() => {
+          if (this.wanderer) G.fx?.column?.(this.wanderer.pos.x, this.wanderer.pos.z, { color: 0xbfe4ff, height: 6, dur: 0.9, radius: 0.6 });
+        }).catch((err) => console.error('[quests] wanderer', err));
+      }, 7000);
+    });
     G.events?.on?.('quest:accepted', (p) => {
       if (p?.questId === 'lostLivestock' && this.area === 'greyfields') {
         this._spawnLostCattle();
@@ -93,6 +107,7 @@ export class WorldQuests {
     this.exit();
     this.area = id;
     this._hordeArmed = false;
+    this._spawnWanderer(id).catch((e) => console.error('[quests] wanderer', e));
     if (id !== 'greyfields') return;
     if (this.q.state('aleitsHint') !== 'done') this._spawnAleit().catch((e) => console.error('[quests] aleit', e));
     try { this._buildShrine(); } catch (e) { console.error('[quests] shrine', e); }
@@ -143,6 +158,7 @@ export class WorldQuests {
 
   exit() {
     this.aleit = null;
+    this.wanderer = null; this._wandererGone = 0;
     for (const h of this.handles) { try { h?.remove?.(); } catch (e) { /* worldsys handle */ } }
     this.handles = [];
     if (this.shrine && this.shrine.waveActive) this._failWaves(true);
@@ -295,6 +311,64 @@ export class WorldQuests {
       else if (h.dwell > -999) h.dwell = 0;
       else if (d > (s.r || 2) + 3) h.dwell = 0;     // re-arm after walking away
     }
+  }
+
+  // ---------------------------------------------------------------------------------------------- Der Wanderer
+  /**
+   * Der Wanderer (Vaelith, Story-Bibel §3.2/§4): erscheint an Knoten, weiß zu viel, hilft nie direkt.
+   *  1. Klangturm: nach dem Taktgeber (silentBell beim Bericht an Maren) im Turm neben der Glocke – oder am Turmhof
+   *     der Wendelauen, falls der Held den Turm schon verlassen hat. Flag wandererTowerMet.
+   *  2. Station von Hallstein: nach „Die stille Station“ (Ende Akt I), Hinweis auf die Inschriften der Erbauer
+   *     (Akt II). Flag wandererStationMet.
+   * Nach dem Gespräch löst er sich auf, sobald der Dialog geschlossen ist.
+   */
+  async _spawnWanderer(area) {
+    const c = G.character, f = this.q.flags;
+    if (!c || !f || !G.npcs?.spawn) return;
+    const bell = this.q.state('silentBell');
+    const towerDue = !f.wandererTowerMet && ((bell === 'active' && !!c.flags?.bellWarden)
+      || (bell === 'done' && this.q.state('beneathChapel') !== 'done' && this.q.state('beneathChapel') !== 'active'));
+    const snap = (x, z) => (G.nav?.nearestWalkable?.(x, z, 0.4, 5)) || { x, z };
+    let id = null, pos = null, face = null;
+    if (towerDue && area === 'belltower') {
+      id = 'wanderer'; pos = snap(-3.4, -6.0); face = { x: 0, z: 0 };
+    } else if (towerDue && area === 'greyfields') {
+      const z = (G.world.current?.built?.zones || []).find((zz) => zz.id === 'belltowerDoor');
+      if (z) { id = 'wanderer'; pos = snap(z.x + 3.2, z.z + 3.2); face = G.player ? { x: G.player.pos.x, z: G.player.pos.z } : null; }
+    } else if (area === 'town' && !f.wandererStationMet && this.q.state('ashKing') === 'done') {
+      const W = G.townStructures?.getStructureDef?.('town_waypoint') || { x: 0, z: 13.5 };
+      id = 'wandererStation'; pos = snap(W.x + 4.6, W.z - 2.2); face = { x: W.x, z: W.z };   // neben dem Stationsstein, blickt auf ihn
+    }
+    if (!id) return;
+    const rot = face ? Math.atan2(face.x - pos.x, face.z - pos.z) : 0;
+    const n = await G.npcs.spawn(id, pos.x, pos.z, rot, { mode: 'idle', noAI: true });
+    if (this.area !== area) { G.npcs.remove(id); return; }
+    this.wanderer = n;
+    this._wandererGone = 0;
+  }
+
+  _wandererLeave(id) {
+    const key = id === 'wanderer' ? 'wandererTowerMet' : 'wandererStationMet';
+    if (this.q.flags[key]) return;
+    this.q.setFlag(key, true);
+    G.save?.write?.('wanderer');
+    this._wandererGone = 0.8;
+  }
+
+  /** Nach dem Gespräch: sobald der Dialog zu ist, löst er sich in kaltes Licht auf. */
+  _updateWanderer(dt) {
+    const n = this.wanderer;
+    if (!n || !(this._wandererGone > 0)) return;
+    if (G.ui?.isOpen?.('dialogue')) return;
+    this._wandererGone -= dt;
+    if (this._wandererGone > 0) return;
+    const x = n.pos.x, z = n.pos.z;
+    G.fx?.burst?.('beam_sparkle', x, 1.2, z, { count: 26, color: '#d8f0ff', light: false, scale: 1.1 });
+    G.fx?.column?.(x, z, { color: 0xbfe4ff, height: 6, dur: 0.9, radius: 0.6 });
+    G.audio?.play?.('world_shrine_cleansed', { x, z });
+    G.npcs.remove(n.id);
+    this.wanderer = null;
+    G.ui?.toast?.(G.t?.('wanderer.gone') ?? 'Als du wieder hinsiehst, ist der Fremde fort. Der Splitter in deiner Tasche ist noch warm.', 5);
   }
 
   // ---------------------------------------------------------------------------------------------- Prolog: Aleit
@@ -1113,8 +1187,9 @@ export class WorldQuests {
   }
 
   update(dt, realDt) {
-    if (this.area !== 'greyfields') return;
     if (G.state !== 'playing' && G.state !== 'dead') return;
+    this._updateWanderer(dt);
+    if (this.area !== 'greyfields') return;
     this._updateFallbacks(dt);
     this._updateWren(dt);
     this._updatePrologue(dt);

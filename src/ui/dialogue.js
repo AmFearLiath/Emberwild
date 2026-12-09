@@ -20,6 +20,7 @@ const SERVICES = {
 // crest colours per NPC for the drawn portrait background
 const CREST = {
   aldric: ['#5a2a12', '#ff8a3a'], mirela: ['#3e1c3a', '#e2a84a'], oda: ['#2c2e30', '#ffb04a'], bram: ['#4a1414', '#d8b46a'],
+  wanderer: ['#141c2a', '#d8f0ff'], wandererStation: ['#141c2a', '#d8f0ff'],
   tobin: ['#2e3220', '#c9b27a'], hesk: ['#2a2622', '#e8d8b0'], lys: ['#3a3014', '#e6c45a'], wren: ['#3a1a14', '#e0604a'],
 };
 

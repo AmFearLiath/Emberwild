@@ -784,6 +784,9 @@ export default {
     "rift": "A wound in the world",
     "town": "The Fire of Hallstein"
   },
+  "wanderer": {
+    "gone": "When you look again, the stranger is gone. The shard in your pocket is still warm."
+  },
   "controls": {
     "lock_hint": "Click into the game to capture the mouse"
   },

@@ -142,6 +142,11 @@ function tintMaterials(scene, look) {
         if (look.skin != null && m.color) m.color.multiply(new THREE.Color(look.skin));   // Hautton (z. B. Welklinge)
         continue;
       }
+      if (/eye/.test(n) && look.eyeGlow != null) {   // helle, leuchtende Augen (der Wanderer)
+        m.emissive = new THREE.Color(look.eyeGlow); m.emissiveIntensity = 2.2;
+        if (m.color) m.color.lerp(new THREE.Color(look.eyeGlow), 0.7);
+        continue;
+      }
       if (/eye|hair/.test(n)) continue;
       const uTint = { value: tint.clone() }, uAmount = { value: amount };
       m.userData.recolor = { tint: uTint, amount: uAmount };
@@ -299,6 +304,9 @@ export const NPC_LOOKS = {
   veda: npc('female_peasant', 0x6a8a4a, 'plant', { hair: hair('female', 0x9a5a2a) }),
   varek: npc('male_ranger', 0x4a5a6a, 'fold'),
   // Aleit, Mutter des Helden (Prolog): sitzt geschwächt auf der Bank vor ihrer Kräuterhütte und steht nicht mehr auf
+  // Der Wanderer (Vaelith, Akt I–II): ein Fremder mit hellen Augen, der an Knoten auftaucht (Story-Bibel §3.2)
+  wanderer: npc('male_ranger', 0x4e5868, 'fold', { height: 1.86, recolor: 0.85, eyeGlow: 0xd8f0ff, hair: hair('male', 0xd8dce2), clips: { Idle: 'Idle_FoldArms_Loop' } }),
+  wandererStation: npc('male_ranger', 0x4e5868, 'fold', { height: 1.86, recolor: 0.85, eyeGlow: 0xd8f0ff, hair: hair('male', 0xd8dce2), clips: { Idle: 'Idle_FoldArms_Loop' } }),
   aleit: npc('female_peasant', 0x7f8a6a, 'sit', { height: 1.66, hair: hair('braid', 0xa8a096),
     clips: { Idle: 'Sitting_Idle_Loop', Talk: 'Sitting_Idle_Loop', Wave: 'Sitting_Idle_Loop', Walk: 'Sitting_Idle_Loop', Run: 'Sitting_Idle_Loop', Death: 'Death01' } }),
 };

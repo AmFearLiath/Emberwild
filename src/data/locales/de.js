@@ -784,6 +784,9 @@ export default {
     "rift": "Eine Wunde in der Welt",
     "town": "Das Feuer von Hallstein"
   },
+  "wanderer": {
+    "gone": "Als du wieder hinsiehst, ist der Fremde fort. Der Splitter in deiner Tasche ist noch warm."
+  },
   "controls": {
     "lock_hint": "Klicke ins Spiel, um die Maus einzufangen"
   },

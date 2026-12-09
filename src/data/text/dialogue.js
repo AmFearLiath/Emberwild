@@ -9,6 +9,8 @@ export const NPCS = {
   aldric: { id: 'aldric', name: 'Hedda Brunnhart', title: 'Schmiedin', panel: 'blacksmith', idle: 'hammering', voice: 'low' },
   mirela: { id: 'mirela', name: 'Tamsin Weel', title: 'Händlerin & Glücksspielerin', panel: 'merchant', idle: 'shuffling cards', voice: 'sly' },
   oda: { id: 'oda', name: 'Maren Lichtweg', title: 'Heilerin, Freundin Aleits', panel: 'healer', idle: 'tending candles', voice: 'soft' },
+  wanderer: { id: 'wanderer', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
+  wandererStation: { id: 'wandererStation', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
   aleit: { id: 'aleit', name: 'Aleit', title: 'Kräuterkundige, deine Mutter', panel: null, idle: 'resting on the bench', voice: 'soft' },
   bram: { id: 'bram', name: 'Hauptmann Oswin Hagen', title: 'Torhauptmann von Hallstein', panel: null, idle: 'pacing the gate', voice: 'gruff' },
   tobin: { id: 'tobin', name: 'Jorin', title: 'Bauer', panel: null, idle: 'wringing his cap', voice: 'worried' },
@@ -88,6 +90,25 @@ export const DIALOGUE = {
     ] },
   ],
 
+  // Der Wanderer (Vaelith). Weiß zu viel, hilft nie direkt (Story-Bibel §3.2). Nach dem Gespräch verschwindet er
+  // (quests/worldQuests.js, Flags wandererTowerMet / wandererStationMet).
+  wanderer: [
+    { when: 'default', lines: [
+      'Die Glocke schweigt. Du hast sie nicht zerschlagen, du hast sie zur Ruhe gebracht. Das gelingt nicht vielen.',
+      'Die Inschrift im Sockel. Du kannst sie lesen, obwohl dir nie jemand diese Schrift beigebracht hat. Frag dich, warum.',
+      'Wer ich bin? Einer, der an Orten wartet, an denen die Welt dünn geworden ist. Dieser Turm war so ein Ort.',
+      'Dein Splitter wird warm, wenn ich spreche. Merk dir das. Nicht jeder Wärme ist zu trauen, auch meiner nicht.',
+      'Die Schrift zeigt nach unten. Den Weg zeige ich dir nicht. Aber wenn du ankommst, werde ich davon wissen.',
+    ] },
+  ],
+  wandererStation: [
+    { when: 'default', lines: [
+      'Die Station hat deinen Namen gesprochen. Sie hat lange auf jemanden wie dich gewartet. Ich auch.',
+      'Unter Hallstein, unter dem Archiv und den Schächten liegt ein Netz, älter als jede Krone. Du hast es geweckt.',
+      'Die ersten Erbauer haben ihre Namen in Stein geschrieben, bevor man sie vergaß. Such ihre Inschriften. Dann verstehst du, was dein Vater gesucht hat.',
+      'Frag Maren nicht nach mir. Sie würde mich nicht erkennen. Noch nicht.',
+    ] },
+  ],
   oda: [
     { when: { ashKing: 'done' }, lines: [
       'Die Station hat dich beim Namen genannt. Aleit hätte gewusst, was das bedeutet. Ich weiß nur, dass sie stolz wäre.',
