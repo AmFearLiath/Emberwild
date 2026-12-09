@@ -95,7 +95,7 @@ erklärt, warum Vaelith ihn bemerkt. Ob er der Richtige ist, entscheiden seine T
 | `belltower` | **Der Klangturm** | Alte Resonanzstätte, deren Glocke ohne Hand schlägt: ein bröckelndes Siegel. Erste Inschrift des Vaters, Geflechtsicht Stufe 1. |
 | `catacombs` | **Das versunkene Archiv** | Überflutete Bibliothek aus der Zeit vor dem Bruch, drei Ebenen. Aufzeichnungen des Vaters, die alte Schrift. |
 | `hollow` | **Die Glutschächte** | Aufgebrochene Energieleitungen Uldruns, zwei Ebenen. Hitze, Maschinen, erste Kristalltechnik. |
-| `ashthrone` | **Die stille Station** | Erste Transportstation nach Uldrun. Finale von Akt I. |
+| `ashthrone` | **Die stille Station** | Erste Transportstation nach Uldrun. Mitte von Akt I, später Schauplatz von „Die Station verstummt“. |
 | `rift` | **Geflechtriss** | Zeitlich begrenzte Instanz voller Verwerfungen. |
 
 Die technischen IDs bleiben vorerst, damit Spielstände kompatibel sind. Sie werden in der Engine-Neuimplementierung
@@ -147,7 +147,32 @@ führt nach Uldrun. Der **Abspann** läuft nur nach der letzten Hauptquest des j
    seinen Schwur, nie wieder für jemanden zu entscheiden. Abgabe bei Maren („Aleit hat ihn gesehen, in der Nacht
    deiner Geburt“), Belohnung ein legendäres Amulett. Vaelith wartet danach in Hallstein am Rissobelisk (Mentor):
    Viele Knoten sind gebrochen, dahinter liegt Uldrun; ob Ulrek lebt, weiß er nicht, sein letzter Abdruck ist jung.
-6. *Offen (Akt III):* Das gebrochene Geflecht, der Weg nach Uldrun, die Suche nach Ulrek.
+6. **Die Hüter der Stille** (`orderOfSilence`, umgesetzt). Nach der Befreiung schickt der Orden der Stille die
+   Siegelhüterin **Brida Stillmann** nach Hallstein: Der Orden will Vaelith wieder versiegeln und hat Stillsteine um
+   den Ahnenhain gestellt, bewacht von gehorsamen alten Wachwerken. Gerlach erklärt sie, der Held bricht sie. Vaelith
+   bittet nicht darum, er sagt nur, was sie tun.
+7. **Die Station verstummt** (`silentStation`, umgesetzt). Der Orden entzündet in Ystras Halle Stillfeuer und legt das
+   Herz der Station in Ketten: Sie soll die Signatur des Helden vergessen und den Weg nach Uldrun schließen. Nach
+   „Dem Schweigenden“, dem Wachwerk des Priors, ergibt sich **Prior Anselm Grauwald** und bietet einen Ausweg: kein
+   neues Siegel, wenn Vaelith sich vor Zeugen bindet.
+8. **Ein Schwur am Siegel** (`oathAtTheSeal`, umgesetzt, derzeitiges Ende). Am offenen Siegel legt der Held den Splitter
+   auf einen Schwurstein, Vaelith schwört laut: Er rät, widerspricht und geht mit, entscheidet aber nie. Bricht er den
+   Schwur, klingt der Stein für jeden Siegelhüter. Der Orden wird zum wachsamen Verbündeten. Abgabe bei Maren.
+9. *Offen (Akt III):* Das gebrochene Geflecht, der Weg nach Uldrun, die Suche nach Ulrek.
+
+**[Festlegung, 09.12.2026]** Die Versiegelung nach dem Bruch leitete **Hesmet Stillwasser**, die erste Priorin des
+Ordens der Stille, gemeinsam mit den Kristallschmieden Uldruns. Der Orden führte ein Register „verwahrter“ Kinder.
+Kaelen schloss als junger Novize die Akte des Helden mit „Nicht auffindbar“ und schützte ihn damit.
+
+### Nebenquests (datengetrieben, `quests/storyPropsData.js`)
+| Quest | Geber | Inhalt |
+|---|---|---|
+| `fatherNotes` Ulreks verstreute Notizen | Gerlach | Fünf Notizen „U.“ in Wendelauen, Klangturm, Archiv Ebene 2, Glutschächten: Aleit, der Orden, der Taktgeber, das Kind, der Ruf nach Uldrun. |
+| `kaelenRegister` Das Register der Stille | Kaelen | Stillschrein am Westrand der Wendelauen, das Register, Kaelens Lüge, die den Helden rettete. |
+| `deepTraders` Händler aus der Tiefe | Tamsin | Kiste mit Uldrun-Siegel in den Glutschächten: drei Kristallfassungen für „U.“, geliefert in diesem Frühjahr. |
+| `morvelPages` Morvels letzte Seiten | Gerlach | Morvel bat seine Schülerin Nereth, das Archiv zu fluten, damit es Plünderer übersteht. |
+| `pimSparks` Pims drei Fragen | Pim | Drei Glutfunken im Dorf, drei Antworten Vaeliths (Funken, Angst, Alter). |
+| `heddasTest` Heddas Probe | Hedda | 20 Glutwelklinge mit ihrer Siegelstein-Klinge. |
 
 ## 5. Gegner: Verwerfungen und Wächter
 

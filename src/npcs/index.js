@@ -29,7 +29,7 @@ export const NPC_RIGS = {
   gerwin: 'npcVillagerMan', martha: 'npcHealer', veda: 'npcWren',
   varek: 'npcCaptain',
   aleit: 'npcHealer',
-  wanderer: 'npcElder', wandererStation: 'npcElder', wandererCrossing: 'npcElder', vaelith: 'npcElder',
+  wanderer: 'npcElder', wandererStation: 'npcElder', wandererCrossing: 'npcElder', vaelith: 'npcElder', brida: 'npcCaptain', anselm: 'npcElder',
 };
 const EXTRA_NPCS = {
   varek: { name: 'Hauptmann Varek', title: 'Expeditionsleiter & Kommandant' },
@@ -203,6 +203,7 @@ export class Npc {
   }
 
   resumeRoutine() {
+    if (this.disposed) return;   // Figur schon abgebaut (Gebietswechsel bei offenem Dialog)
     this.talking = false;
     this.hold = false;
     this._blockedT = 0;
@@ -455,7 +456,7 @@ export class Npc {
     G.fx?.burst?.('sparks', ax, 0.92, az, { count: 5 });
   }
 
-  dispose() { this.stopMoving(false); this.mixer.stopAllAction(); this.mixer.uncacheRoot(this.root); this.root.parent?.remove(this.root); }
+  dispose() { this.disposed = true; this.stopMoving(false); this.mixer.stopAllAction(); this.mixer.uncacheRoot(this.root); this.root.parent?.remove(this.root); }
 }
 
 export class NpcSystem {

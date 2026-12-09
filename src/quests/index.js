@@ -105,7 +105,13 @@ export class QuestSystem {
   }
 
   /** Requirement met: the quest is done or only its turn-in talk remains (never blocks the next step). */
-  _reqMet(id) { return this.state(id) === 'done' || this.ready(id); }
+  // erfüllt, wenn erledigt oder nur noch die Abgabe (das letzte Ziel, ein Gespräch) fehlt; ein Gespräch mitten in
+  // der Quest (z. B. „Sprich mit der Gesandten“ als erstes Ziel) schaltet die Folgequest noch nicht frei
+  _reqMet(id) {
+    if (this.state(id) === 'done') return true;
+    const q = this.def(id), r = this.rec(id);
+    return this.ready(id) && !!q && !!r && r.step === q.objectives.length - 1;
+  }
 
   /** Unlock quests whose requirements are met (autoStart quests start at once). Returns newly opened ids. */
   refresh() {

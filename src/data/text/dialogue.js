@@ -26,6 +26,27 @@ export const NPCS = {
   sealWake: { id: 'sealWake', name: 'Siegel im Ahnenhain', title: 'Die Wächter der Erbauer', panel: null, idle: 'still', voice: 'none' },
   sealRelease: { id: 'sealRelease', name: 'Siegel im Ahnenhain', title: 'Wo die Ströme sich kreuzen', panel: null, idle: 'still', voice: 'none' },
   vaelith: { id: 'vaelith', name: 'Vaelith', title: 'Der Wanderer, befreit', panel: null, idle: 'watching', voice: 'soft' },
+  brida: { id: 'brida', name: 'Brida Stillmann', title: 'Siegelhüterin des Ordens der Stille', panel: null, idle: 'standing very still', voice: 'low' },
+  anselm: { id: 'anselm', name: 'Prior Anselm Grauwald', title: 'Prior des Ordens der Stille', panel: null, idle: 'hands folded', voice: 'old' },
+  stillStone: { id: 'stillStone', name: 'Stillstein', title: 'Orden der Stille', panel: null, idle: 'still', voice: 'none' },
+  stationFire: { id: 'stationFire', name: 'Stillfeuer', title: 'Die stille Station', panel: null, idle: 'still', voice: 'none' },
+  stationHeartWake: { id: 'stationHeartWake', name: 'Herz der Station', title: 'In Ketten gelegt', panel: null, idle: 'still', voice: 'none' },
+  stationHeart: { id: 'stationHeart', name: 'Herz der Station', title: 'Die stille Station', panel: null, idle: 'still', voice: 'none' },
+  oathStone: { id: 'oathStone', name: 'Schwurstein am Siegel', title: 'Ahnenhain, Wendelauen', panel: null, idle: 'still', voice: 'none' },
+  fatherNote1: { id: 'fatherNote1', name: 'Notiz, gezeichnet „U.“', title: 'Wendelauen, Feldweg', panel: null, idle: 'still', voice: 'none' },
+  fatherNote2: { id: 'fatherNote2', name: 'Notiz, gezeichnet „U.“', title: 'Wendelauen, Westhof', panel: null, idle: 'still', voice: 'none' },
+  fatherNote3: { id: 'fatherNote3', name: 'Notiz, gezeichnet „U.“', title: 'Klangturm', panel: null, idle: 'still', voice: 'none' },
+  fatherNote4: { id: 'fatherNote4', name: 'Notiz, gezeichnet „U.“', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
+  fatherNote5: { id: 'fatherNote5', name: 'Notiz, gezeichnet „U.“', title: 'Glutschächte, Ebene 1', panel: null, idle: 'still', voice: 'none' },
+  stillShrine: { id: 'stillShrine', name: 'Stillschrein', title: 'Orden der Stille, westliche Wendelauen', panel: null, idle: 'still', voice: 'none' },
+  orderRegister: { id: 'orderRegister', name: 'Register des Ordens', title: 'Stillschrein, westliche Wendelauen', panel: null, idle: 'still', voice: 'none' },
+  traderCache: { id: 'traderCache', name: 'Kiste mit Uldrun-Siegel', title: 'Glutschächte, Ebene 1', panel: null, idle: 'still', voice: 'none' },
+  morvelPage1: { id: 'morvelPage1', name: 'Seite aus Morvels Flutbuch', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
+  morvelPage2: { id: 'morvelPage2', name: 'Seite aus Morvels Flutbuch', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
+  morvelPage3: { id: 'morvelPage3', name: 'Seite aus Morvels Flutbuch', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
+  pimSpark1: { id: 'pimSpark1', name: 'Glutfunke', title: 'Am Brunnen', panel: null, idle: 'still', voice: 'none' },
+  pimSpark2: { id: 'pimSpark2', name: 'Glutfunke', title: 'An der Schmiede', panel: null, idle: 'still', voice: 'none' },
+  pimSpark3: { id: 'pimSpark3', name: 'Glutfunke', title: 'Am Rissobelisk', panel: null, idle: 'still', voice: 'none' },
   crossingSeal: { id: 'crossingSeal', name: 'Siegel aus Stein und Kristall', title: 'Ahnenhain, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   aleit: { id: 'aleit', name: 'Aleit', title: 'Kräuterkundige, deine Mutter', panel: null, idle: 'resting on the bench', voice: 'soft' },
   bram: { id: 'bram', name: 'Hauptmann Oswin Hagen', title: 'Torhauptmann von Hallstein', panel: null, idle: 'pacing the gate', voice: 'gruff' },
@@ -214,6 +235,30 @@ export const DIALOGUE = {
     ] },
   ],
   vaelith: [
+    { when: { pimSparks: 'active' }, lines: [
+      'Pim schickt dich mit Funken in der Hand? Dann muss ich wohl antworten.',
+      'Warum Funken leuchten: Weil ein Strom, der aus dem Geflecht tritt, nicht weiß, wohin. Ein Funke ist ein Stück von mir, das sich verlaufen hat.',
+      'Ob ich Angst habe: Jeden Tag. Davor, dass ich mich wieder irre. Angst ist nicht schlimm, Pim. Schlimm ist nur, wenn man sie für Weisheit hält.',
+      'Wie alt ich bin: Älter als der Fluss, jünger als die Berge. Sag ihr, sie soll weiter fragen. Das hat mich am Leben gehalten.',
+    ] },
+    { when: { oathAtTheSeal: 'done' }, lines: [
+      'Der Stein summt. Ich höre ihn überall, wie einen Herzschlag, der nicht meiner ist. Ich glaube, ich werde mich daran gewöhnen. Ich hoffe es.',
+      'Uldrun liegt offen. Wenn du bereit bist, gehen wir. Wenn nicht, warten wir. Diesmal entscheide nicht ich.',
+    ] },
+    { when: { oathAtTheSeal: 'active' }, lines: [
+      'Anselm wartet am Siegel. Ich habe vierhundert Jahre darunter gelegen. Es ist seltsam, freiwillig dorthin zurückzugehen.',
+      'Ich werde schwören. Du wirst den Splitter auflegen. Dann gehört mein Wort nicht mehr nur mir.',
+    ] },
+    { when: { silentStation: 'active' }, lines: [
+      'Die Station wird leiser. Ich spüre es wie Taubheit in einer Hand. Der Orden hat in Ystras Halle Stillfeuer entzündet und ihr Herz in Ketten gelegt.',
+      'Wenn sie verstummt, vergisst sie deine Signatur. Dann gibt es keine Rückkehr nach dem Fallen und keinen Weg nach Uldrun.',
+      'Lösch die Feuer. Befreie das Herz. Und wenn du Anselm triffst, hör ihn an, bevor du urteilst. Das ist mehr, als ich damals getan habe.',
+    ] },
+    { when: { orderOfSilence: 'active' }, lines: [
+      'Der Orden. Ich erinnere mich an Hesmet Stillwasser, die erste Priorin. Sie hat geweint, als sie das Siegel schloss. Ich habe ihr nie gesagt, dass ich es verstanden habe.',
+      'Ihre Stillsteine drücken auf die Ströme um den Ahnenhain. Es ist, als legte man jemandem ein Kissen aufs Gesicht, sanft und entschlossen.',
+      'Ich bitte dich nicht, sie zu brechen. Ich sage dir nur, was sie tun. Die Wahl ist deine.',
+    ] },
     { when: { vaelithUnbound: 'done' }, lines: [
       'Hallstein. So nah war ich dem Ratsfeuer noch nie. Die Leute starren. Lass sie, sie haben ein Recht darauf.',
       'Der größte Teil des Geflechts schweigt noch. Viele Knoten sind gebrochen, und hinter ihnen liegt Uldrun, das Land deines Vaters.',
@@ -226,6 +271,129 @@ export const DIALOGUE = {
       'Vor vierhundert Jahren wollte ich einen Krieg verhindern. Ich lenkte die Ströme um, und die Welt brach. Oben und unten haben mich danach versiegelt, und ich habe es geschehen lassen. Ich hatte es verdient.',
       'Damals habe ich geschworen, nie wieder für jemanden zu entscheiden. Ich helfe dir, wenn du willst. Ich widerspreche dir, wenn ich muss. Die Wahl bleibt deine.',
       'Dein Vater wusste das. Er hat mir nie ganz vertraut, und das war klug von ihm. Geh zu Maren. Sie hat lange genug auf die Wahrheit gewartet.',
+    ] },
+  ],
+  brida: [
+    { when: 'default', lines: [
+      'Ich bin Brida Stillmann, Siegelhüterin. Der Orden der Stille schickt mich, nicht um zu drohen, sondern um zu bitten.',
+      'Vor vierhundert Jahren hat dieses Wesen die Welt zerbrochen. Unsere erste Priorin, Hesmet Stillwasser, hat mit den Kristallschmieden Uldruns die Knoten versiegelt. Seitdem halten wir Wache.',
+      'Du hast das Siegel im Ahnenhain geöffnet. Gib uns den Splitter, und wir schließen es wieder, bevor es zu spät ist.',
+      'Du willst nicht? Dann wisse: Unsere Stillsteine stehen bereits um den Ahnenhain. Sie dämpfen die Ströme, bis er wieder schläft. Prior Anselm wird nicht warten.',
+    ] },
+  ],
+  anselm: [
+    { when: { oathAtTheSeal: 'active' }, lines: [
+      'Da bist du. Und er auch. Gut. Was hier gesagt wird, soll unter freiem Himmel gesagt werden.',
+      'Ich werde ihn nicht wieder versiegeln, wenn er sich selbst bindet. Ein Schwur am Siegel, auf dem Stein, der ihn gefangen hielt, bezeugt vom Orden.',
+      'Leg deinen Splitter auf den Schwurstein. Stein und Kristall, wie damals. Bricht er sein Wort, wird der Stein klingen, und jeder Siegelhüter im Land wird es hören.',
+    ] },
+    { when: 'default', lines: [
+      'Halt. Du hast meinen Schweigenden zerbrochen und meine Feuer gelöscht. Ich bin zu alt, um mit dir zu kämpfen, und zu müde, um davonzulaufen.',
+      'Ich bin Anselm Grauwald, Prior des Ordens der Stille. Ich habe mein Leben lang Siegel gehütet. Ich habe nie gefragt, was hinter ihnen atmet.',
+      'Ich wollte die Station verstummen lassen, damit niemand mehr hinab nach Uldrun geht. Damit sich der Bruch nicht wiederholt.',
+      'Sag deinem Wesen Folgendes: Der Orden versiegelt ihn nicht wieder, wenn er schwört. Am Siegel, vor Zeugen. Ein Wort, das man hören kann, wenn es bricht.',
+    ] },
+  ],
+  stillStone: [
+    { when: 'default', lines: [
+      'Der Stillstein bricht entzwei, und das fahle Runenband erlischt. Unter deinen Füßen holt der Strom tief Luft, wie jemand, dem man die Hand vom Mund genommen hat.',
+    ] },
+  ],
+  stationFire: [
+    { when: 'default', lines: [
+      'Die kalte Flamme fällt in sich zusammen. Hinter dir, tief in der Station, erwacht eine Kristalllampe wieder.',
+    ] },
+  ],
+  stationHeartWake: [
+    { when: 'default', lines: [
+      'Graue Ketten liegen um das Herz der Station, jede Glied für Glied mit Stillrunen beschrieben. Als du die erste berührst, richtet sich hinter dem Kristall etwas Großes auf.',
+    ] },
+  ],
+  stationHeart: [
+    { when: 'default', lines: [
+      'Die letzte Kette fällt. Das Herz der Station flackert, dann leuchtet es ruhig. Eine Stimme aus Glas sagt deinen Namen, als hätte sie ihn nie vergessen.',
+      'Am Rand der Halle steht ein alter Mann in Grau und sieht dich an. Er hebt die leeren Hände.',
+    ] },
+  ],
+  oathStone: [
+    { when: 'default', lines: [
+      'Du legst den Splitter auf den Schwurstein. Vaelith tritt an das offene Siegel, und zum ersten Mal klingt seine Stimme nicht in deinem Kopf, sondern laut, für alle.',
+      '„Ich habe einmal für zwei Völker entschieden, und beide haben es mit ihren Städten bezahlt. Ich schwöre bei diesem Stein: Nie wieder handle ich ohne den Willen derer, die mit mir gehen.“',
+      '„Ich rate. Ich widerspreche. Ich gehe mit. Aber ich entscheide nicht. Und bricht dieser Schwur, so soll der Stein klingen.“',
+      'Prior Anselm senkt den Kopf. Der Stein unter deiner Hand summt, leise und gleichmäßig. Er wird es nie wieder aufhören.',
+    ] },
+  ],
+  fatherNote1: [
+    { when: 'default', lines: [
+      '„Die Leute hier nennen den Fluss die Wendel. Eine Frau aus Wendelhain hat mir heute Thymian gegen das Fieber gegeben und gelacht, als ich mich zu förmlich bedankt habe. A. Ich muss lernen, wie man hier oben spricht. – U.“',
+    ] },
+  ],
+  fatherNote2: [
+    { when: 'default', lines: [
+      '„Graue Steine am Westhof. Der Orden dämpft die Ströme, wo sie zu laut werden. Sie wissen nicht, dass sie damit die Wunden nur zuhalten. Ich darf mich nicht zeigen. – U.“',
+    ] },
+  ],
+  fatherNote3: [
+    { when: 'default', lines: [
+      '„Der Taktgeber hält den Schlag des Siegels, Tag und Nacht, seit vierhundert Jahren. Ich habe ihm zugehört, bis ich den Rhythmus kannte. Wenn A. lacht, klingt es fast genauso. – U.“',
+    ] },
+  ],
+  fatherNote4: [
+    { when: 'default', lines: [
+      '„Morvel ist kein Mensch mehr, nur noch Echo und Maschine. Er hat mich trotzdem gegrüßt. Gelehrte erkennen einander. Das Kind kommt im Herbst. A. will es nach niemandem benennen. – U.“',
+    ] },
+  ],
+  fatherNote5: [
+    { when: 'default', lines: [
+      '„Die Station hat mich registriert. Wenn ich falle, holt sie mich zurück, aber nur bis Uldrun. Der Rat ruft mich heim. Wenn ich nicht zurückkomme, dann nicht, weil ich nicht wollte. – U.“',
+    ] },
+  ],
+  stillShrine: [
+    { when: 'default', lines: [
+      'Die Hüllen zerfallen. Im Schrein, unter der Glocke ohne Klöppel, liegt ein in graues Leder gebundenes Buch. Auf dem Rücken steht nur ein Wort: Verwahrt.',
+    ] },
+  ],
+  orderRegister: [
+    { when: 'default', lines: [
+      'Namen, Daten, Orte. Neben jedem Namen dasselbe Wort: „verwahrt“. Kinder mit Glut in der Aura, aus allen Dörfern der Wendelauen, über zweihundert Jahre.',
+      'Ein Eintrag aus dem Herbst deiner Geburt: „Kind der Aleit aus Wendelhain. Glut in der Aura, deutlich.“',
+      'Darunter, in einer jungen, ordentlichen Schrift: „Nicht auffindbar. Akte geschlossen. – K.“',
+    ] },
+  ],
+  traderCache: [
+    { when: 'default', lines: [
+      'In der Kiste liegt Werkzeug aus Kupfer und Kristall, sorgfältig in Wolle gepackt. Obenauf ein Frachtbrief mit den gekreuzten Hämmern Uldruns.',
+      '„Drei Kristallfassungen, feinste Ausführung. Empfänger: U. Geliefert im Frühjahr, Lager Schacht eins.“ Die Tinte ist kaum verblasst.',
+    ] },
+  ],
+  morvelPage1: [
+    { when: 'default', lines: [
+      '„Das Wasser steigt schneller als im letzten Jahr. Die Maschine flüstert jetzt mit meiner Stimme. Ich habe Nereth gebeten, die Bücher auf die oberen Ebenen zu tragen. – M.“',
+    ] },
+  ],
+  morvelPage2: [
+    { when: 'default', lines: [
+      '„Ich kann die Maschine nicht mehr verlassen. Wenn ich es versuche, vergesse ich, wer ich bin. Nereth bringt mir jeden Abend eine Kerze. Sie ist eine bessere Schülerin, als ich ein Lehrer war. – M.“',
+    ] },
+  ],
+  morvelPage3: [
+    { when: 'default', lines: [
+      '„Letzter Eintrag. Ich habe Nereth gebeten, das Archiv zu fluten, sobald jemand ohne Signatur die Treppe herabkommt. Wasser zerstört Papier. Plünderer zerstören alles. Verzeih mir, Kind. – M.“',
+    ] },
+  ],
+  pimSpark1: [
+    { when: 'default', lines: [
+      'Der Funke landet warm in deiner Hand und brennt nicht. Pims erste Frage: Warum leuchten Funken überhaupt?',
+    ] },
+  ],
+  pimSpark2: [
+    { when: 'default', lines: [
+      'Dieser Funke ist unruhiger als der erste. Pims zweite Frage: Hast du auch manchmal Angst?',
+    ] },
+  ],
+  pimSpark3: [
+    { when: 'default', lines: [
+      'Der Funke am Obelisk ist der hellste. Pims dritte Frage: Wie alt bist du eigentlich?',
     ] },
   ],
   wandererCrossing: [
@@ -255,6 +423,25 @@ export const DIALOGUE = {
     ] },
   ],
   oda: [
+    { when: { oathAtTheSeal: 'done' }, lines: [
+      'Ein Stein, der klingt, wenn er lügt. Ich glaube, es ist das erste Mal seit vierhundert Jahren, dass Oberwelt, Orden und Geflecht am selben Feuer gesessen haben.',
+      'Ruh dich aus, Kind. Uldrun wartet seit vierhundert Jahren. Es wartet auch noch einen Abend.',
+    ] },
+    { when: { oathAtTheSeal: 'active' }, lines: [
+      'Ein Schwur am Siegel. Aleit hat immer gesagt, Worte sind Werkzeug. Man muss sie nur dort sprechen, wo andere sie hören.',
+      'Geh. Und komm zurück und erzähl mir, ob er gezittert hat.',
+    ] },
+    { when: { kaelenRegister: 'active' }, lines: [
+      'Kaelen hat dich zum Stillschrein geschickt? Dann zeig mir, was du gefunden hast. Ich habe Aleit damals versprochen, nie danach zu fragen.',
+      '… „Nicht auffindbar.“ Kaelen. Er war damals noch ein Junge. Er hat dich gesehen, Kind, und er hat gelogen. Geh zu ihm.',
+    ] },
+    { when: { silentStation: 'active' }, lines: [
+      'Die Kristalllampe in meinem Fenster ist ausgegangen. Gerlach sagt, das hat mit der Station zu tun. Pass auf dich auf da unten.',
+    ] },
+    { when: { orderOfSilence: 'active' }, lines: [
+      'Graue Kutten am Tor. Der Orden der Stille. Sie haben Aleit früher besucht, jedes Jahr im Herbst, und sie hat ihnen jedes Jahr Tee gekocht und nichts verraten.',
+      'Hör sie dir an, Kind. Sie sind keine Ungeheuer. Sie haben nur sehr lange Angst gehabt.',
+    ] },
     { when: { vaelithUnbound: 'done' }, lines: [
       'Ein Wesen aus Licht und Strömen steht an unserem Rissobelisk und lässt sich von Pim Fragen stellen. Ich bin zu alt für so etwas, Kind. Und doch bin ich froh.',
       'Aleit hätte gelacht. Sie hat immer gesagt, das Beste kommt spät, aber es kommt.',
@@ -336,6 +523,13 @@ export const DIALOGUE = {
   ],
 
   aldric: [
+    { when: { heddasTest: 'done' }, lines: [
+      'Die Klinge hat gehalten. Gut. Ich schmiede dir noch eine, wenn du willst. Aber erzähl mir nichts von Runen dabei.',
+    ] },
+    { when: { heddasTest: 'active' }, lines: [
+      'Zwanzig Glutwelklinge. Nicht neunzehn. Ich will wissen, ob Siegelsteinstaub in der Klinge etwas taugt oder nur gut klingt, wenn Gerlach darüber redet.',
+      'Runen lesen macht noch keinen Anführer. Halten, wenn es heiß wird, schon eher.',
+    ] },
     { when: { nameInAsh: 'done' }, lines: [
       'Brakk ist tot. Ganz tot. Ich dachte, ich fühle mich danach leichter.',
       'Mein Bruder ist mit ihm in den Hain gegangen und nie zurückgekommen. Jetzt geht wenigstens nichts mehr an seiner Stelle dort herum.',
@@ -364,6 +558,13 @@ export const DIALOGUE = {
   ],
 
   mirela: [
+    { when: { deepTraders: 'done' }, lines: [
+      'Uldrun handelt noch. Weißt du, was das heißt? Neue Waren, neue Preise, neue Wetten. Und ein Vater, der Kristallfassungen bestellt. Für wen wohl?',
+    ] },
+    { when: { deepTraders: 'active' }, lines: [
+      'Eine Kupferkiste mit gekreuzten Hämmern, auf der ersten Ebene der Glutschächte. Der Köhler war nüchtern, sagt er. Das ist bei ihm selten genug, um es zu glauben.',
+      'Bring mir den Frachtbrief. Ich will wissen, wer da unten mit wem Geschäfte macht.',
+    ] },
     { when: { ashKing: 'done' }, lines: [
       'Die stille Station spricht deinen Namen, und du kommst hier rein, als wäre nichts. Die Karten haben das vorhergesagt. Ich dachte, sie wären betrunken.',
       'Für dich gibt es Rabatt. Einen kleinen. Ich bin abergläubisch, nicht sentimental.',
@@ -415,6 +616,19 @@ export const DIALOGUE = {
   ],
 
   hesk: [
+    { when: { orderOfSilence: 'active' }, lines: [
+      'Stillsteine. Ich habe von ihnen gelesen. Der Orden stellt sie dort auf, wo die Ströme zu laut werden. Sie dämpfen, wie eine Hand auf einer Glocke.',
+      'Um den Ahnenhain? Dann wollen sie Vaelith zurück in den Schlaf drücken. Die Steine werden bewacht sein: alte Wachwerke, die der Orden gelehrt hat zu gehorchen.',
+      'Brich sie. Behutsam, wenn es geht. Und ohne Behutsamkeit, wenn nicht.',
+    ] },
+    { when: { fatherNotes: 'active' }, lines: [
+      'Fünf Notizen, gezeichnet „U.“. Zwei in den Wendelauen, beim Feldweg und beim Westhof. Eine im Klangturm. Eine auf der zweiten Ebene des Archivs, eine in den Glutschächten.',
+      'Er schrieb, wo er arbeitete. Folge seiner Arbeit, und du findest seine Worte.',
+    ] },
+    { when: { morvelPages: 'active' }, lines: [
+      'Morvels Flutbuch endet mitten im Jahr. Die letzten Seiten müssen auf die zweite Ebene getrieben sein, als das Wasser fiel.',
+      'Bring sie mir. Ich will wissen, ob er wusste, was aus ihm wurde.',
+    ] },
     { when: { vaelithUnbound: 'done' }, lines: [
       'Vaelith. Ich habe den Namen in drei Büchern gefunden, jedes Mal durchgestrichen. Jetzt steht er an unserem Obelisk, und ich traue mich nicht, ihn anzusprechen.',
       'Wenn du mit ihm redest, frag ihn nach der Schrift der Erbauer. Nein, frag lieber nicht. Doch. Frag ihn.',
@@ -496,6 +710,13 @@ export const DIALOGUE = {
   ],
 
   lys: [
+    { when: { pimSparks: 'done' }, lines: [
+      'Vaelith hat auch Angst! Und er ist älter als der Fluss! Ich hab mir gleich eine vierte Frage ausgedacht, aber die sag ich erst morgen.',
+    ] },
+    { when: { pimSparks: 'active' }, lines: [
+      'Du musst einen Funken in der Hand halten, sonst zählt die Frage nicht! Am Brunnen, an der Schmiede und am Obelisk fliegen welche.',
+      'Und dann fragst du ihn: Warum leuchten Funken? Hast du Angst? Wie alt bist du? Genau so, nicht anders!',
+    ] },
     { when: { ashKing: 'done' }, lines: [
       'Ist es vorbei? Wirklich? Mama sagt, die Auen werden wieder ganz grün!',
       'Ich hab dich gemalt. Du bist die große Gestalt mit dem Leuchten. Die Hässliche ist die Wächterin.',
@@ -674,6 +895,14 @@ export const DIALOGUE = {
   ],
 
   kaelen: [
+    { when: { kaelenRegister: 'done' }, lines: [
+      'Ich habe die Glut in der Schmiede jeden Tag gehütet, als könnte ich damit wiedergutmachen, was der Orden mit all den anderen Kindern getan hat.',
+      'Du lebst. Du bist frei. Für ein Leben ist das genug Wahrheit.',
+    ] },
+    { when: { kaelenRegister: 'active' }, lines: [
+      'Der Stillschrein steht westlich der Höfe, wo der Feldweg in den Wald biegt. Unter der Glocke ohne Klöppel liegt das Register.',
+      'Lies es. Lies den Eintrag aus dem Herbst deiner Geburt. Und dann zeig es Maren. Danach reden wir.',
+    ] },
     { when: 'default', lines: [
       "Die Flamme des Ordens brennt wieder rein und unerschütterlich.",
       "Ich segne das Erz in der Runenschmiede mit dem Segen des Lichts.",

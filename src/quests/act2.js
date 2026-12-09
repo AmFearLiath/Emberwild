@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { MONSTER_TYPES } from '../entities/monsters/types.js';
+import { StoryProps } from './storyProps.js?v=1';
 
 const QUEST = 'firstBuilders';
 const STONES = { 1: 'builderStone1', 2: 'builderStone2', 3: 'builderStone3' };
@@ -848,11 +849,11 @@ export class VaelithUnbound {
   handles(target) { return ['sealWake', 'sealGuardians', 'sealRelease', 'vaelith'].includes(target); }
 
   locate(target) {
-    if (this.state !== 'active') return null;
     if (target === 'vaelith') {
       const n = this.vaelith;
       return n ? { x: n.pos.x, z: n.pos.z, r: 3, label: 'Vaelith' } : null;
     }
+    if (this.state !== 'active') return null;
     const c = this.cross.crossing();
     return { x: c.x, z: c.z, r: 4, label: 'Siegel im Ahnenhain' };
   }
@@ -989,11 +990,12 @@ export class Act2 {
     this.water = new FirstWater(world);
     this.nodes = new ThreeNodes(world);
     this.unbound = new VaelithUnbound(world, this.crossing);
-    this.parts = [this.builders, this.crossing, this.water, this.nodes, this.unbound];
+    this.story = new StoryProps(world);   // datengetriebene Quest-Objekte (quests/storyPropsData.js)
+    this.parts = [this.builders, this.crossing, this.water, this.nodes, this.unbound, this.story];
   }
   enter(area, level) { for (const p of this.parts) p.enter(area, level); }
   exit() { for (const p of this.parts) p.exit(); }
   update(dt) { for (const p of this.parts) p.update(dt); }
   handles(target) { return this.parts.some((p) => p.handles(target)); }
-  locate(target) { for (const p of this.parts) if (p.handles(target)) return p.locate(target); return null; }
+  locate(target) { for (const p of this.parts) if (p.handles(target)) { const r = p.locate(target); if (r) return r; } return null; }
 }

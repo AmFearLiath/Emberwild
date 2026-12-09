@@ -90,14 +90,14 @@ const CREDITS_EN = [
 
 // Finale des bisherigen Inhalts: über Schwarz erzählt, danach Abspann und „Fortsetzung folgt“.
 const FINALE_DE = [
-  { t: 0.8, dur: 4.6, text: 'Im Ahnenhain liegt das Siegel offen. Die drei Ströme klingen, im Turm, im Archiv, in den Schächten.' },
+  { t: 0.8, dur: 4.6, text: 'Im Ahnenhain liegt das Siegel offen, daneben summt ein Schwurstein. Die drei Ströme klingen, und der Orden hält Wache, ohne zu schweigen.' },
   { t: 6.0, dur: 4.6, text: 'In Hallstein steht ein Fremder mit hellen Augen am Rissobelisk und beantwortet Pims Fragen. Fast alle.' },
   { t: 11.2, dur: 4.8, text: 'Maren hat eine zweite Kerze neben die für Aleit gestellt. Sie weiß noch nicht, für wen.' },
   { t: 16.6, dur: 5.0, text: 'Tief unter dem Stein, hinter gebrochenen Knoten, liegt Uldrun. Irgendwo dort ist ein Abdruck einer Hand, nicht älter als ein Jahr.' },
   { t: 22.2, dur: 4.0, text: 'EMBERWILD', style: 'title' },
 ];
 const FINALE_EN = [
-  { t: 0.8, dur: 4.6, text: 'In the Ancestors’ Grove the seal lies open. The three streams are sounding: in the tower, in the archive, in the shafts.' },
+  { t: 0.8, dur: 4.6, text: 'In the Ancestors’ Grove the seal lies open, an oath stone humming beside it. The three streams are sounding, and the Order keeps watch without silencing them.' },
   { t: 6.0, dur: 4.6, text: 'In Hallstein a stranger with pale eyes stands by the rift obelisk and answers Pim’s questions. Almost all of them.' },
   { t: 11.2, dur: 4.8, text: 'Maren has set a second candle beside Aleit’s. She does not know yet for whom.' },
   { t: 16.6, dur: 5.0, text: 'Deep beneath the stone, behind broken nodes, lies Uldrun. Somewhere down there is the print of a hand, no older than a year.' },

@@ -688,6 +688,103 @@ export default {
         "report": "Erzähl Maren, was im Ahnenhain geschehen ist"
       }
     },
+    "orderOfSilence": {
+      "title": "Die Hüter der Stille",
+      "summary": "Am Tor von Hallstein wartet eine Gesandte des Ordens der Stille. Der Orden will Vaelith wieder versiegeln.",
+      "description": "Die Kunde vom offenen Siegel hat sich schnell verbreitet. Der Orden der Stille, Hüter der Siegel seit dem Bruch, hat eine Gesandte nach Hallstein geschickt, und über Nacht sind graue Steine um den Ahnenhain gewachsen.",
+      "completeText": "Sie haben recht, mich zu fürchten. Sie irren sich nur darin, was die Furcht von ihnen verlangt.",
+      "objectives": {
+        "brida": "Sprich mit der Gesandten des Ordens am Tor",
+        "hesk": "Frag Gerlach nach den Stillsteinen des Ordens",
+        "stones": "Brich die Stillsteine um den Ahnenhain",
+        "report": "Sag Vaelith, was der Orden vorhat"
+      }
+    },
+    "silentStation": {
+      "title": "Die Station verstummt",
+      "summary": "Der Orden bringt die stille Station zum Schweigen. Vergisst sie deine Signatur, gibt es keine Rekonstruktion und keinen Weg nach Uldrun.",
+      "description": "Vaelith spürt, wie die Station leiser wird. Der Orden hat in der Halle, in der Ystra Wache stand, Stillfeuer entzündet und das Herz der Station in Ketten gelegt. Prior Anselm Grauwald führt sie selbst an.",
+      "completeText": "Einen Zeugen. Er will einen Zeugen. Dann soll er einen haben, und zwar das ganze Tal.",
+      "objectives": {
+        "fires": "Lösche die Stillfeuer in der stillen Station",
+        "heart": "Befreie das Herz der Station von den Ketten des Ordens",
+        "anselm": "Sprich mit Prior Anselm Grauwald",
+        "report": "Bring Vaelith Anselms Antwort"
+      }
+    },
+    "oathAtTheSeal": {
+      "title": "Ein Schwur am Siegel",
+      "summary": "Am offenen Siegel will Vaelith seinen Schwur vor dem Orden leisten. Du trägst den Schlüssel, der ihn bindet.",
+      "description": "Prior Anselm wird Vaelith nicht wieder versiegeln, wenn Vaelith sich selbst bindet: mit einem Schwur an dem Siegel, unter dem er gefangen lag, bezeugt vom Orden und besiegelt mit dem Splitter aus Stein und Kristall.",
+      "completeText": "Ein Schwur vor Zeugen. Das hätte Aleit gefallen. Sie hat nie etwas getraut, das im Dunkeln gesagt wurde.",
+      "objectives": {
+        "oath": "Triff Anselm und Vaelith am Siegel im Ahnenhain und leg den Splitter auf den Schwurstein",
+        "report": "Erzähl Maren von dem Schwur"
+      }
+    },
+    "fatherNotes": {
+      "title": "Ulreks verstreute Notizen",
+      "summary": "Dein Vater hat mehr als einen Brief hinterlassen. Gerlach hat Hinweise auf fünf weitere Notizen gefunden, gezeichnet „U.“.",
+      "description": "Am Rand von Morvels Flutbüchern fand Gerlach immer wieder dieselbe Hand: Notizen, die dein Vater dort zurückließ, wo er arbeitete. Zwei in den Wendelauen, eine im Klangturm, eine auf der zweiten Ebene des Archivs, eine in den Glutschächten.",
+      "completeText": "Er hat in fünf Notizen elfmal „A.“ geschrieben. Ich habe gezählt. Verzeih einem alten Mann seine Neugier.",
+      "objectives": {
+        "notes": "Finde die Notizen deines Vaters (Wendelauen ×2, Klangturm, Archiv Ebene 2, Glutschächte Ebene 1)",
+        "report": "Bring die Notizen zu Gerlach"
+      }
+    },
+    "kaelenRegister": {
+      "title": "Das Register der Stille",
+      "summary": "Kaelen weiß, wo der Orden sein Register der Kinder mit Glut in der Aura führte.",
+      "description": "Bevor er den Orden verließ, diente Kaelen an einem Stillschrein westlich der Höfe. Dessen Register verzeichnet jedes Kind, das der Orden „verwahrt“ hat. Er möchte, dass du es liest und danach Maren zeigst.",
+      "completeText": "Ich schrieb „nicht auffindbar“ und schloss die Akte. Es war das einzig Wahre, das ich je für den Orden getan habe.",
+      "objectives": {
+        "shrine": "Öffne den Stillschrein des Ordens in den westlichen Wendelauen",
+        "register": "Lies das Register des Ordens",
+        "maren": "Zeig Maren das Register",
+        "kaelen": "Geh zurück zu Kaelen"
+      }
+    },
+    "deepTraders": {
+      "title": "Händler aus der Tiefe",
+      "summary": "Tamsin hat von einer Kiste mit Uldrun-Siegel in den Glutschächten gehört. Neu, nicht vierhundert Jahre alt.",
+      "description": "Ein Köhler schwört, er habe auf der ersten Ebene der Glutschächte eine kupferbeschlagene Kiste gesehen, gezeichnet mit den gekreuzten Hämmern Uldruns. Tamsin will wissen, was darin ist und wer sie dort abgestellt hat.",
+      "completeText": "Drei Kristallfassungen, für „U.“, geliefert in diesem Frühjahr. Da unten macht noch jemand Geschäfte mit deiner Familie.",
+      "objectives": {
+        "cache": "Finde die Kiste mit dem Uldrun-Siegel (Glutschächte, Ebene 1)",
+        "report": "Erzähl Tamsin, was du gefunden hast"
+      }
+    },
+    "morvelPages": {
+      "title": "Morvels letzte Seiten",
+      "summary": "Die letzten Seiten von Archivar Morvels Flutbuch fehlen. Gerlach glaubt, sie sind auf die zweite Ebene getrieben.",
+      "description": "Morvel hat über jede Flut Buch geführt, bis seine Aufzeichnungen einfach abbrechen. Gerlach will wissen, was mit dem Archivar geschah, bevor sein Echo mit der Archivmaschine verschmolz.",
+      "completeText": "Er hat seine eigene Schülerin gebeten, sein Lebenswerk zu ertränken, damit es überlebt. Ich hätte das nicht gekonnt.",
+      "objectives": {
+        "pages": "Birg Morvels Seiten (Archiv, Ebene 2)",
+        "report": "Bring die Seiten zu Gerlach"
+      }
+    },
+    "pimSparks": {
+      "title": "Pims drei Fragen",
+      "summary": "Pim hat drei Fragen an Vaelith und stellt sie nur, wenn du vorher drei Glutfunken fängst.",
+      "description": "Seit Vaelith in Hallstein ist, treiben Glutfunken durchs Dorf: am Brunnen, an der Schmiede, am Rissobelisk. Pim sagt, man darf nur fragen, wenn man einen Funken in der Hand hält.",
+      "completeText": "Er hat auch Angst? Dann muss ich nicht allein Angst haben.",
+      "objectives": {
+        "sparks": "Fang drei Glutfunken in Hallstein",
+        "ask": "Stell Vaelith Pims Fragen",
+        "report": "Sag Pim die Antworten"
+      }
+    },
+    "heddasTest": {
+      "title": "Heddas Probe",
+      "summary": "Hedda traut keinen Runen, nur Stahl. Ihre Siegelstein-Klinge soll sich gegen Glutwelklinge beweisen.",
+      "description": "„Runen lesen macht noch keinen Anführer.“ Hedda hat Siegelsteinstaub in eine Klinge geschmiedet. Wenn sie etwas taugt, hält sie gegen die Kreaturen der Glutschächte.",
+      "completeText": "Immer noch scharf. Gut. Vielleicht taugst du doch mehr als deine Runen.",
+      "objectives": {
+        "kill": "Besiege 20 Glutwelklinge in den Glutschächten",
+        "report": "Melde dich bei Hedda"
+      }
+    },
     "lostInGrey": {
       "title": "Verirrt in den Auen",
       "summary": "Finde Jorins Tochter Ilka im alten Markhof.",
@@ -845,6 +942,20 @@ export default {
     "ashthrone": "Sitz Ystras, Hüterin der Schwelle",
     "rift": "Eine Wunde in der Welt",
     "town": "Das Feuer von Hallstein"
+  },
+  "story": {
+    "read": "Lesen [F]",
+    "touch": "Berühren [F]",
+    "hold": "Erst müssen die Gegner fallen.",
+    "order_guard": "Graue Wachwerke des Ordens treten aus dem Nebel!",
+    "douse": "Löschen [F]",
+    "unchain": "Ketten lösen [F]",
+    "silent_one": "Der Schweigende erhebt sich, das Wachwerk des Priors!",
+    "oath": "Splitter auflegen [F]",
+    "open": "Öffnen [F]",
+    "catch": "Fangen [F]",
+    "shrine_wake": "Die Glocke ohne Klöppel schlägt, und lose Glut antwortet!",
+    "cache_wake": "Unter der Kiste rührt sich etwas!"
   },
   "act2": {
     "read": "Lesen [F]",

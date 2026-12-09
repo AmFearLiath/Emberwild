@@ -688,6 +688,103 @@ export default {
         "report": "Tell Maren what happened in the Ancestors' Grove"
       }
     },
+    "orderOfSilence": {
+      "title": "Keepers of the Silence",
+      "summary": "A grey-robed envoy of the Order of Silence waits at Hallstein's gate. The Order wants Vaelith sealed again.",
+      "description": "Word of the open seal has travelled fast. The Order of Silence, keepers of the seals since the Breaking, has sent an envoy to Hallstein, and grey stones have risen around the Ancestors' Grove overnight.",
+      "completeText": "They are not wrong to fear me. They are only wrong about what fear should make them do.",
+      "objectives": {
+        "brida": "Speak with the envoy of the Order at the gate",
+        "hesk": "Ask Gerlach about the Order's still stones",
+        "stones": "Break the still stones around the Ancestors' Grove",
+        "report": "Tell Vaelith what the Order is doing"
+      }
+    },
+    "silentStation": {
+      "title": "The Station Falls Silent",
+      "summary": "The Order is silencing the Silent Station. If it forgets your signature, there is no reconstruction and no road to Uldrun.",
+      "description": "Vaelith feels the station going quiet. The Order has lit still fires in the hall where Ystra stood guard and chained the station's heart. Prior Anselm Grauwald himself leads them.",
+      "completeText": "A witness. He wants a witness. Then let him have one, and let it be the whole valley.",
+      "objectives": {
+        "fires": "Douse the still fires in the Silent Station",
+        "heart": "Free the station's heart from the Order's chains",
+        "anselm": "Speak with Prior Anselm Grauwald",
+        "report": "Bring Anselm's answer to Vaelith"
+      }
+    },
+    "oathAtTheSeal": {
+      "title": "An Oath at the Seal",
+      "summary": "At the open seal, Vaelith will swear his oath before the Order. You carry the key that binds it.",
+      "description": "Prior Anselm will not seal Vaelith again if Vaelith binds himself: an oath spoken at the seal where he was locked away, witnessed by the Order and sealed with the shard of stone and crystal.",
+      "completeText": "An oath before witnesses. Aleit would have liked that. She never trusted anything that was said in the dark.",
+      "objectives": {
+        "oath": "Meet Anselm and Vaelith at the seal in the Ancestors' Grove and lay the shard on the oath stone",
+        "report": "Tell Maren about the oath"
+      }
+    },
+    "fatherNotes": {
+      "title": "Ulrek's Scattered Notes",
+      "summary": "Your father left more than one letter. Gerlach has found hints of five more notes signed \"U.\".",
+      "description": "In the margins of Morvel's flood books Gerlach found the same hand again and again: notes your father left wherever he worked. Two in the Wendelauen, one in the Chiming Tower, one on the second level of the archive, one in the Ember Shafts.",
+      "completeText": "He wrote \"A.\" eleven times in five notes. I counted. Forgive an old man his curiosity.",
+      "objectives": {
+        "notes": "Find your father's notes (Wendelauen ×2, Chiming Tower, archive level 2, Ember Shafts level 1)",
+        "report": "Bring the notes to Gerlach"
+      }
+    },
+    "kaelenRegister": {
+      "title": "The Register of Silence",
+      "summary": "Kaelen knows where the Order kept its register of children with ember in their aura.",
+      "description": "Before he left the Order, Kaelen served at a wayside still shrine west of the farms. Its register lists every child the Order \"kept\". He wants you to read it, and then to show it to Maren.",
+      "completeText": "I wrote \"not to be found\" and closed the file. It was the only true thing I ever did for the Order.",
+      "objectives": {
+        "shrine": "Open the Order's still shrine in the western Wendelauen",
+        "register": "Read the Order's register",
+        "maren": "Show the register to Maren",
+        "kaelen": "Return to Kaelen"
+      }
+    },
+    "deepTraders": {
+      "title": "Traders from the Deep",
+      "summary": "Tamsin has heard of a crate with an Uldrun seal in the Ember Shafts. Recent, not four hundred years old.",
+      "description": "A charcoal burner swears he saw a copper-bound crate on the first level of the Ember Shafts, marked with the crossed hammers of Uldrun. Tamsin wants to know what is inside, and who left it there.",
+      "completeText": "Three crystal settings, for \"U.\", delivered this spring. Someone down there is still doing business with your family.",
+      "objectives": {
+        "cache": "Find the crate with the Uldrun seal (Ember Shafts, level 1)",
+        "report": "Tell Tamsin what you found"
+      }
+    },
+    "morvelPages": {
+      "title": "Morvel's Last Pages",
+      "summary": "The last pages of Archivist Morvel's flood book are missing. Gerlach believes they drifted down to the second level.",
+      "description": "Morvel kept a record of every flood, until his record simply stops. Gerlach wants to know what happened to the archivist before his echo fused with the archive machine.",
+      "completeText": "He asked his own student to drown his life's work so that it would survive. I could not have done it.",
+      "objectives": {
+        "pages": "Recover Morvel's pages (archive, level 2)",
+        "report": "Bring the pages to Gerlach"
+      }
+    },
+    "pimSparks": {
+      "title": "Pim's Three Questions",
+      "summary": "Pim has three questions for Vaelith and will only ask them if you catch three ember sparks first.",
+      "description": "Since Vaelith came to Hallstein, ember sparks drift through the village: at the well, at the forge, at the rift obelisk. Pim says you can only ask a question if you hold a spark in your hand.",
+      "completeText": "He is afraid too? Then I don't have to be afraid alone.",
+      "objectives": {
+        "sparks": "Catch three ember sparks in Hallstein",
+        "ask": "Ask Vaelith Pim's questions",
+        "report": "Tell Pim the answers"
+      }
+    },
+    "heddasTest": {
+      "title": "Hedda's Proof",
+      "summary": "Hedda does not trust runes, only steel. She wants her seal-stone blade tested against Ember Witherlings.",
+      "description": "\"Reading runes doesn't make you a leader.\" Hedda has hammered seal-stone dust into a blade. If it is worth anything, it will hold against the creatures of the Ember Shafts.",
+      "completeText": "Still sharp. Fine. Maybe you're worth more than your runes after all.",
+      "objectives": {
+        "kill": "Defeat 20 Ember Witherlings in the Ember Shafts",
+        "report": "Report back to Hedda"
+      }
+    },
     "lostInGrey": {
       "title": "Lost in the Meadows",
       "summary": "Find Jorin's daughter Ilka at the old Markhof farm.",
@@ -845,6 +942,20 @@ export default {
     "ashthrone": "Seat of Ystra, Keeper of the Threshold",
     "rift": "A wound in the world",
     "town": "The Fire of Hallstein"
+  },
+  "story": {
+    "read": "Read [F]",
+    "touch": "Touch [F]",
+    "hold": "The enemies must fall first.",
+    "order_guard": "Grey Order wardworks step out of the mist!",
+    "douse": "Douse [F]",
+    "unchain": "Loosen chains [F]",
+    "silent_one": "The Silent One rises, the Prior's wardwork!",
+    "oath": "Lay the shard [F]",
+    "open": "Open [F]",
+    "catch": "Catch [F]",
+    "shrine_wake": "The bell without a clapper rings, and loose embers answer!",
+    "cache_wake": "Something stirs beneath the crate!"
   },
   "act2": {
     "read": "Read [F]",
