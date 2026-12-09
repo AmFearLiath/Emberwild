@@ -1,5 +1,6 @@
 // Animal entity class for Emberwild (Living Kingdoms Meilenstein 1 & 5).
 import * as THREE from 'three';
+import { fitSkinnedBounds } from '../../engine/characters/skinnedBounds.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { G } from '../../core/G.js';
 import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS, rollCreatureTierAndRarity } from './defs.js';
@@ -120,9 +121,10 @@ export class Animal {
         if (o.isMesh) {
           o.castShadow = true;
           o.receiveShadow = false;
-          o.frustumCulled = false;
         }
       });
+      // feste Hüllkugel: entfernte Tiere werden nicht mehr in jedem Bild (und jedem Schatten-Durchgang) gezeichnet
+      fitSkinnedBounds(this.root);
 
       this.torsoBone =
         this.root.getObjectByName('Torso2') ||
@@ -392,13 +394,29 @@ export class Animal {
     this.alive = false;
   }
 
+  /**
+   * Animation nach Entfernung zum Helden (Leistung): nah jedes Bild, mittel ~10×/s, fern ~3×/s. Die Zeit geht nicht verloren
+   * (aufgesammelt), nur die Knochen werden seltener gestellt – aus 40+ m sieht man den Unterschied nicht.
+   */
+  _tickMixer(dt) {
+    const p = G.player && G.player.pos;
+    const d = p ? Math.hypot(this.pos.x - p.x, this.pos.z - p.z) : 0;
+    if (d < 40 || this.state === 'mounted') {
+      if (this._mixAcc) { dt += this._mixAcc; this._mixAcc = 0; }
+      this.mixer.update(dt);
+      return;
+    }
+    this._mixAcc = (this._mixAcc || 0) + dt;
+    if (this._mixAcc >= (d < 80 ? 0.1 : 0.3)) { this.mixer.update(this._mixAcc); this._mixAcc = 0; }
+  }
+
   update(dt) {
     if (!this.ready || !this.alive) {
       if (this.mixer) this.mixer.update(dt);
       return;
     }
 
-    if (this.mixer) this.mixer.update(dt);
+    if (this.mixer) this._tickMixer(dt);
     if (this.attackCd > 0) this.attackCd -= dt;
 
     // Height sync with ground

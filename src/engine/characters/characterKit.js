@@ -9,6 +9,7 @@
 //   Wurzelbewegung) und gehören nur dieser Figur. Sockel (socket_weapon_R …) hängen an den Hand-, Kopf- und
 //   Brustknochen, damit die vorhandene Ausrüstungslogik unverändert funktioniert.
 import * as THREE from 'three';
+import { fitSkinnedBounds } from './skinnedBounds.js';
 import { G } from '../../core/G.js';
 
 const DIR = 'assets/models/characters/';
@@ -243,8 +244,9 @@ export async function loadCharacter(lookIdOrLook) {
     bone.add(s);
     sockets[socket] = s;
   }
-  scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
+  scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   if (look.scale && look.scale !== 1) scene.scale.setScalar(look.scale);
+  fitSkinnedBounds(scene);   // feste Hüllkugel statt frustumCulled = false (Leistung, siehe skinnedBounds.js)
   return { scene, clips, sockets, meta: { height: (look.height || 1.8) * (look.scale || 1), speed_Run: 4.2, speed_Walk: 1.6 } };
 }
 

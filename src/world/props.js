@@ -17,6 +17,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { G } from '../core/G.js';
 import { cutoutMaterial, patchCutout } from '../render/occlusion.js';
 
+/** Teile unter diesem Radius (m) werfen keine Schatten (Leistung, Paket P1 L3). */
+const SMALL_NO_SHADOW_R = 0.35;
+const _maxScale = (m) => { const e = m.elements; return Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10])); };
+
 const V3 = THREE.Vector3;
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
@@ -958,7 +962,12 @@ export class PropKit {
           instanced += n;
         }
         mesh.matrixWorldNeedsUpdate = true;
-        mesh.castShadow = !part.glow;
+        // kleine Teile (Beschläge, Kerzen, Kleinkram) werfen keine Schatten: in den Schatten-Durchgängen (Sonne + 6 Seiten je
+        // Punktlicht) kosten sie Draw-Calls, sichtbar sind ihre Schatten aus der Spielkamera nicht
+        if (!part.geo.boundingSphere) part.geo.computeBoundingSphere();
+        const partR = part.geo.boundingSphere.radius * _maxScale(g.mats[0]);
+        mesh.castShadow = !part.glow && partR >= SMALL_NO_SHADOW_R;
+        if (!part.glow && partR < SMALL_NO_SHADOW_R) this.stats.smallNoShadow = (this.stats.smallNoShadow || 0) + 1;
         mesh.receiveShadow = !part.glow;
         mesh.name = 'piece_' + key;
         this.group.add(mesh);

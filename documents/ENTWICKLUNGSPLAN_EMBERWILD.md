@@ -389,3 +389,25 @@ Spielstände weiter laden. Sie werden in den Engine-Paketen migriert.
 - **Umgestellt:** Welkling, Schlickwelkling, Glutwelkling (Zombie-Animationen aus der Universal Animation Library). 113–130 Welklinge gleichzeitig ohne messbaren Bildratenverlust.
 - **Teil 2 erledigt:** Wachwerk/Glutwachwerk (Hörnerhelm, Platten, Zweihänder), Schildwerk/Obsidian-Schildwerk (Schild + Streitkolben), Splitterschütze (Wurfbewegung), Echos (Echo, Echo-Koloss; bläulich leuchtend, Auftauchen = Sterben rückwärts gebacken). Rüstung aus equipment.glb wird als starres Teil fest an den Sockel-Knochen gebunden und mit den Vertexfarben mitgerendert. Effektleuchten auf texturierten Figuren halbiert. 162 Massen-Figuren ≈ 17–18 fps (vorher 20 mit Teil-Rigs bei weniger Figuren).
 - **Offen:** Zerfall-Tode (shatter/explode) für Skinned-Figuren (derzeit normaler Tod + Leiche), Kobolde/Faulquell/Bosse bleiben Teil-Rigs, eigene Konstrukt-Texturen (Stein statt Stoff).
+
+## 17. Paket P1: Leistung + Story-Einstieg (09.12.2026)
+
+Messung vorher (Wendelauen, Spielstand Stufe 4): ~18–20 fps, 2863 Draw-Calls und 3,1 Mio. Dreiecke pro Bild (inkl. Schatten).
+Hauptursache: Alle Skinned-Figuren (40 Tiere à 7 Meshes, alle Kit-NPCs) hatten `frustumCulled = false` und wurden in jedem Bild
+achtfach gezeichnet (Kamera, Sonnenschatten, 6 Seiten des Laternen-Punktlichts), auch 200 m entfernt. Ohne Tiere: 46 → 12 ms Bildzeit.
+
+**Leistung**
+- [x] L1 Feste Hüllkugeln für Skinned-Figuren (`engine/characters/skinnedBounds.js`), genutzt von Tieren und dem Charakter-Baukasten.
+- [x] L2 Tiere: Animation nah jedes Bild, ab 40 m ~10×/s, ab 80 m ~3×/s (`Animal._tickMixer`).
+- [x] L3 Kleine statische Props (< 0,35 m) werfen keine Schatten mehr.
+- **Ergebnis Wendelauen:** Bildzeit (CPU+GPU) 46 → 12,7 ms, Draw-Calls 2863 → 569, Dreiecke 3,1 → 1,4 Mio. Hallstein 13,8 ms.
+  Hinweis: Das eingebettete Vorschaufenster der Entwicklungsumgebung taktet `requestAnimationFrame` auf ~24/s herunter
+  (auch mit verstecktem Canvas); die Bildzeit ist dort das aussagekräftige Maß.
+
+**Story-Einstieg (Story-Bibel §4 „Ablauf Akt I“, Grundlagen §5.4)**
+- [ ] S1 Prolog „Aleits letzter Hinweis“: Ein neues Spiel beginnt in Wendelhain an Aleits Kräuterhütte (Osthof der Wendelauen),
+  nicht vor dem Tor. Abschied am Sterbebett (Dialog), Erbstück „Aleits Splitter“ (Kristallsplitter in Holz), Auftrag: nach Hallstein zu Maren.
+- [ ] S2 Die erste Horde stürmt das Tor, wenn der Held sich ihm nähert (nicht mehr beim Laden). Kampfeinführung auf dem Weg.
+- [ ] S3 Questkatalog bereinigen: Die alte Truhen-Quest (`ew_act1_mothers_hint`, nicht abschließbar) und die doppelte Schrein-Quest
+  weichen dem Prolog; Siedlungsstufe 2 hängt am Klangturm (`silentBell`).
+- [ ] S4 Erste Station: Bei der ersten Aktivierung erklärt ein kurzer Text Registrierung und Rekonstruktion (Grundlagen §8).
