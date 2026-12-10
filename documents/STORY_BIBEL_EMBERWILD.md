@@ -117,8 +117,8 @@ führt nach Uldrun. Der **Abspann** läuft nur nach der letzten Hauptquest des j
 
 ### Ablauf Akt I, zweite Hälfte – „Die vergessene Vergangenheit“
 1. **Inschriften der ersten Erbauer** (`firstBuilders`, umgesetzt). Startet nach der stillen Station; der Wanderer
-   hat am Stationsstein darauf hingewiesen. Auf jeder Ebene des versunkenen Archivs eine Inschrift der Erbauer,
-   daneben eine Notiz des Vaters, gezeichnet „U.“ (in Notiz 2 erwähnt er „A.“, Aleit). Die drei Inschriften erzählen:
+   hat am Stationsstein darauf hingewiesen. Im **Steinbruch Hallgrub**, aus dem die Erbauer den Stein der Siegel
+   brachen, drei Inschriften (Bruchwand, Bauhütte, unvollendeter Siegelstein), daneben je eine Notiz des Vaters, gezeichnet „U.“ (in Notiz 2 erwähnt er „A.“, Aleit). Die drei Inschriften erzählen:
    die Erbauer legten die Ströme unter die Erde; einer lernte ihre Worte, Namen und Furcht; sie schlossen ihn ein,
    „wo die Ströme sich kreuzen“, und nur wer beide Welten in sich trägt, kann ihn befreien. Gerlach erkennt, dass
    die Notizen vom Vater stammen und die Schrift seine Muttersprache war. Der Name Ulrek fällt weiterhin nicht.
@@ -128,18 +128,17 @@ führt nach Uldrun. Der **Abspann** läuft nur nach der letzten Hauptquest des j
    treffen sich im **Ahnenhain**: ein Siegel aus Stein und Kristall unter dem Gras. Etwas tief darunter „hebt den
    Kopf“. Der Wanderer erscheint ein drittes Mal und spricht von „ihm“, der zu genau zugehört hat (Vaelith über sich
    selbst, unerkannt). Das Siegel ist das Schloss, nicht die Tür. Gerlach findet in der zweiten Notiz des Vaters den
-   Satz „Die Kammer, wo das Wasser zuerst stand.“
-3. **Wo das Wasser zuerst stand** (`firstWater`, umgesetzt). Laut Archivar Morvels Flutbüchern stieg die erste Flut
-   auf Ebene 1 des Archivs, aus einer Quelle hinter einer heute rissigen Wand (die erste verborgene Kammer der Ebene).
-   Darin die alte Quellsenke mit einer leeren Fassung in Splittergröße und das Schreibpult des Vaters mit einem Brief
-   an sein Kind: Der Splitter ist aus dem Kristall dieser Kammer geschliffen und von Aleit in Holz gefasst, Stein und
+   Satz „Wo das Wasser zuerst stand.“
+3. **Wo das Wasser zuerst stand** (`firstWater`, umgesetzt). Laut Archivar Morvels Flutbüchern kam das Wasser des
+   Archivs vom Quelltopf des Wendelbachs. Dort steht **Ulreks Klause**: der Quelltopf mit einer leeren Fassung in
+   Splittergröße und in der Werkstatt das Pult des Vaters mit einem Brief an sein Kind: Der Splitter ist aus dem
+   Kristall dieser Quelle geschliffen und von Aleit in Holz gefasst, Stein und
    Kristall zugleich. Ein Schlüssel allein genügt nicht: Die drei Ströme müssen gleichzeitig klingen, ihre Knoten
-   liegen im Klangturm, im Archiv und in den Schächten. „Ich hätte gern dein Gesicht gesehen. – U.“ Abgabe bei Maren.
+   liegen im Welkmoor, in der Rabenklamm und unter den Hügelgräbern. „Ich hätte gern dein Gesicht gesehen. – U.“ Abgabe bei Maren.
 4. **Drei Ströme, ein Klang** (`threeNodes`, umgesetzt). Gerlach deutet den Brief: Die Knoten müssen angeschlagen
    werden. An jedem Knoten legt der Held den Splitter an, lose Glut bricht aus und formt Verwerfungen; sind sie
-   gefallen, klingt der Knoten dauerhaft. Knoten: neben der verstummten Glocke im Klangturm, an der alten Quelle in der
-   Vaterkammer (Archiv, Ebene 1; Quellsenke und Pult bleiben dort stehen), in der Halle des Schachtbrechers
-   (Glutschächte, Ebene 2). Abgabe bei Gerlach.
+   gefallen, klingt der Knoten dauerhaft. Knoten: im Steinkreis des **Welkmoors** (wo das Welken begann), im Kessel
+   der **Rabenklamm**, im Steinkreis der **Hügelgräber**. Abgabe bei Gerlach.
 5. **Der im Kreuz der Ströme** (`vaelithUnbound`, Finale von Akt II, umgesetzt). Mit drei klingenden Knoten steht eine
    Lichtsäule über dem Siegel im Ahnenhain. Die Berührung weckt die Siegelwächter aus Stein und Kristall samt Hüllen.
    Danach löst der Held das Siegel: Es „atmet aus“, und der Wanderer steht daneben. Er nennt sich Vaelith, erklärt,
@@ -148,8 +147,8 @@ führt nach Uldrun. Der **Abspann** läuft nur nach der letzten Hauptquest des j
    deiner Geburt“), Belohnung ein legendäres Amulett. Vaelith wartet danach in Hallstein am Rissobelisk (Mentor):
    Viele Knoten sind gebrochen, dahinter liegt Uldrun; ob Ulrek lebt, weiß er nicht, sein letzter Abdruck ist jung.
 6. **Die Hüter der Stille** (`orderOfSilence`, umgesetzt). Nach der Befreiung schickt der Orden der Stille die
-   Siegelhüterin **Brida Stillmann** nach Hallstein: Der Orden will Vaelith wieder versiegeln und hat Stillsteine um
-   den Ahnenhain gestellt, bewacht von gehorsamen alten Wachwerken. Gerlach erklärt sie, der Held bricht sie. Vaelith
+   Siegelhüterin **Brida Stillmann** nach Hallstein: Der Orden will Vaelith wieder versiegeln und lädt im **Ordenshaus
+   Stillfurt** Stillsteine, die um den Ahnenhain gelegt werden sollen, bewacht von gehorsamen alten Wachwerken. Gerlach erklärt sie, der Held bricht sie. Vaelith
    bittet nicht darum, er sagt nur, was sie tun.
 7. **Die Station verstummt** (`silentStation`, umgesetzt). Der Orden entzündet in Ystras Halle Stillfeuer und legt das
    Herz der Station in Ketten: Sie soll die Signatur des Helden vergessen und den Weg nach Uldrun schließen. Nach

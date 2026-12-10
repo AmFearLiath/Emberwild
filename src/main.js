@@ -57,8 +57,9 @@ import { installProgression } from './quests/install.js'; // G.quests, G.difficu
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
 import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes Ziel benutzen / aufheben
-import { installWorldsys } from './worldsys/index.js?v=139'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
+import { installWorldsys } from './worldsys/index.js?v=140'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
 import { catalog } from './core/catalog/index.js';
+import { SITES } from './data/sites.js';
 
 const VERSION = '1.0.0';
 window.G = G;
@@ -162,6 +163,8 @@ async function boot() {
   G.world.register('hollow', () => import('./world/areas/hollow.js'), { name: 'The Ember Shafts', level: 1 });
   G.world.register('ashthrone', () => import('./world/areas/ashthrone.js'), { name: 'The Silent Station', level: 1 });
   G.world.register('province', () => import('./world/areas/provinceZone.js'), { name: 'Provinz-Zone', level: 1 });
+  // Schauplätze der Wendelauen (Weltkonzept Ardun 6a): ein Gebiet je Eintrag in data/sites.js
+  for (const [id, def] of Object.entries(SITES)) G.world.register(id, () => import('./world/areas/site.js').then((m) => ({ default: m.siteModule(id) })), { name: def.name, level: 1 });
   G.player = new Player();
   G.player.init();
   // map game events → sounds, listener follow, title/area music on state changes, volume settings

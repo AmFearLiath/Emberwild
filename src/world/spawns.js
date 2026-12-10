@@ -12,6 +12,7 @@
 import { G } from '../core/G.js';
 import { Rng } from '../core/rng.js';
 import { GREYFIELDS_GROVES } from '../worldsys/nature.js';
+import { SITES } from '../data/sites.js';
 
 /**
  * Befreite Gebiete: Jeder Punkt der Wendelauen gehört zum nächstgelegenen der 12 Hain-Heiligtümer. Ist dessen Schrein
@@ -233,7 +234,28 @@ function populateProvince(ctx) {
   return total;
 }
 
+/** Schauplätze (data/sites.js): Gruppen an Landmarken, Stufe nach dem Helden. */
+function populateSite(ctx) {
+  const { M, rng } = ctx;
+  const id = G.world.id, def = SITES[id], b = G.world.current?.built || {};
+  if (!def) return 0;
+  const lv = Math.max(1, G.character?.level || G.player?.level || 1);
+  let total = 0;
+  def.packs.forEach((p, i) => {
+    const at0 = typeof p.at === 'string' ? b.landmarks?.[p.at] : p.at;
+    if (!at0) return;
+    const at = G.nav?.nearestWalkable?.(at0.x, at0.z, 1, 10) || at0;
+    const r = rng.fork(`site${i}`);
+    const ms = p.elite
+      ? M.spawnElitePack(at.x, at.z, { rank: p.elite, family: 'skeletons', level: lv + (p.lv || 0) + 1, rng: r })
+      : M.spawnPack(null, at.x, at.z, 0, { rng: r, mix: p.mix.map(([type, n]) => ({ type, n })), level: lv + (p.lv || 0), spacing: 1.15 });
+    total += ms ? ms.length : 0;
+  });
+  return total;
+}
+
 const PLANS = { greyfields: populateGreyfields, province: populateProvince };
+for (const id of Object.keys(SITES)) PLANS[id] = populateSite;
 
 /** Subscribe the population to area changes. */
 export function installSpawns(M) {

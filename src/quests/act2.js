@@ -1,88 +1,73 @@
-// Akt II, Kapitel 1 – „Inschriften der ersten Erbauer“ (Quest firstBuilders, Story-Bibel §4, Entwicklungsplan 10.2).
-// Im versunkenen Archiv sind auf jeder Ebene, seit das Wasser gesunken ist, Inschriften der ersten Erbauer sichtbar.
-// Neben jeder liegt eine Notiz des Vaters (gezeichnet „U.“). Der Held liest sie mit F (Dialogfenster mit den Zeilen
-// der Sprecher builderStone1..3 aus data/text/dialogue.js), das Quest-Ziel rückt vor, danach geht es zu Gerlach.
-// Die Tafeln stehen im Raum, der am weitesten von der Treppe nach oben entfernt ist (die Ebenen sind fest geseedet,
-// derselbe Raum bei jedem Besuch); Ebene 3 neben der Zisterne.
+// Akt I, „Inschriften der ersten Erbauer“ (Quest firstBuilders, Story-Bibel §4, Weltkonzept Ardun 6a).
+// Im Steinbruch Hallgrub, aus dem die Erbauer den Stein der Siegel brachen, sind seit dem Erwachen der Station
+// Inschriften aufgetaucht: an der Bruchwand, in der Bauhütte, am unvollendeten Siegelstein. Neben jeder liegt eine
+// Notiz des Vaters (gezeichnet „U.“). Der Held liest sie mit F (Sprecher builderStone1..3 aus data/text/dialogue.js),
+// das Quest-Ziel rückt vor, danach geht es zu Gerlach. Plätze: Landmarken des Schauplatzes (world/areas/site.js).
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { MONSTER_TYPES } from '../entities/monsters/types.js';
-import { StoryProps } from './storyProps.js?v=1';
+import { StoryProps } from './storyProps.js?v=2';
 
 const QUEST = 'firstBuilders';
-const STONES = { 1: 'builderStone1', 2: 'builderStone2', 3: 'builderStone3' };
+const STONE_AREA = 'hallgrub';
+const STONES = { builderStone1: 'face1', builderStone2: 'lodge', builderStone3: 'sealBlock' };
 const LABEL = 'Inschrift der Erbauer';
 
 export class FirstBuilders {
   constructor(world) {
     this.w = world;          // WorldQuests (für _interactable und den Quest-Zugriff)
     this.q = world.q;
-    this.stone = null;       // { id, group, light, handle, x, z }
+    this.stones = [];        // [{ id, group, light, handle, x, z }]
     this._t = 0;
   }
 
-  /** Tafel der aktuellen Archiv-Ebene, solange sie noch nicht gelesen wurde. */
-  enter(area, level) {
+  /** Alle Tafeln im Steinbruch (gelesene bleiben stehen, leuchten aber ruhiger). */
+  enter(area) {
     this.exit();
-    if (area !== 'catacombs' || this.q.state(QUEST) !== 'active') return;
-    const lv = level || G.world?.current?.level || 1;
-    const id = STONES[lv];
-    if (!id || this.q.flag(`${id}Read`)) return;
-    try { this._build(id, lv); } catch (e) { console.error('[act2] stone', e); }
+    const st = this.q.state(QUEST);
+    if (area !== STONE_AREA || (st !== 'active' && st !== 'done')) return;
+    for (const id of Object.keys(STONES)) {
+      try { this._build(id); } catch (e) { console.error('[act2] stone', e); }
+    }
   }
 
   exit() {
-    const s = this.stone;
-    if (!s) return;
-    try { s.handle?.remove?.(); } catch (e) { /* worldsys handle */ }
-    try { s.light?.remove?.(); } catch (e) { /* light pool cleared */ }
-    s.group.parent?.remove(s.group);
-    G.assets?.disposeObject?.(s.group);
-    this.stone = null;
+    for (const s of this.stones) {
+      try { s.handle?.remove?.(); } catch (e) { /* worldsys handle */ }
+      try { s.light?.remove?.(); } catch (e) { /* light pool cleared */ }
+      s.group.parent?.remove(s.group);
+      G.assets?.disposeObject?.(s.group);
+    }
+    this.stones = [];
   }
 
-  handles(target) { return Object.values(STONES).includes(target); }
+  handles(target) { return target in STONES; }
 
   locate(target) {
     if (!this.handles(target)) return null;
-    const s = this.stone;
-    if (!s || s.id !== target) return null;
+    const s = this.stones.find((t) => t.id === target);
+    if (!s) return null;
     return { x: s.x, z: s.z, r: 3, label: LABEL };
   }
 
   update(dt) {
-    const s = this.stone;
-    if (!s) return;
     this._t += dt;
     const k = 0.75 + 0.25 * Math.sin(this._t * 2.1);
-    s.runes.material.opacity = 0.55 + 0.4 * k;
-    s.ring.rotation.z += dt * 0.35;
+    for (const s of this.stones) {
+      s.runes.material.opacity = this.q.flag(`${s.id}Read`) ? 0.35 : 0.55 + 0.4 * k;
+      s.ring.rotation.z += dt * 0.35;
+    }
   }
 
   // ------------------------------------------------------------------------------------------------ Aufbau
-  _spot(lv) {
-    const built = G.world?.current?.built || {};
-    const zones = built.zones || [];
-    const up = (built.entrances || []).find((e) => e.id === 'up') || { x: 0, z: 0 };
-    let p = null;
-    if (lv === 3) {
-      const c = zones.find((z) => z.id === 'cistern');
-      if (c) p = { x: c.x, z: c.z + (c.r || 15) * 0.8 };   // am Rand der Zisterne, auf der Seite zum Eingang
-    }
-    if (!p) {
-      let best = null, bd = -1;
-      for (const z of zones) {
-        if (!z.tags || z.tags.includes('secret') || z.tags.includes('arena') || z.tags.includes('stairs')) continue;
-        const d = Math.hypot(z.x - up.x, z.z - up.z);
-        if (d > bd) { bd = d; best = z; }
-      }
-      p = best ? { x: best.x, z: best.z } : { x: up.x + 4, z: up.z + 4 };
-    }
+  _spot(id) {
+    const b = G.world?.current?.built || {};
+    const p = b.landmarks?.[STONES[id]] || { x: 0, z: 0 };
     return G.nav?.nearestWalkable?.(p.x, p.z, 0.6, 8) || p;
   }
 
-  _build(id, lv) {
-    const p = this._spot(lv);
+  _build(id) {
+    const p = this._spot(id);
     const y = G.nav?.heightAt ? G.nav.heightAt(p.x, p.z) : 0;
     const group = new THREE.Group();
     group.name = `act2_${id}`;
@@ -119,13 +104,14 @@ export class FirstBuilders {
     ring.position.y = 0.04;
     group.add(ring);
 
-    // zur Mitte des Raums drehen (zur Treppe nach oben)
-    const up = (G.world?.current?.built?.entrances || []).find((e) => e.id === 'up');
-    if (up) group.rotation.y = Math.atan2(up.x - p.x, up.z - p.z);
+    // zur Mitte des Steinbruchs drehen
+    group.rotation.y = Math.atan2(0 - p.x, 6 - p.z);
 
     G.world.current.group.add(group);
     const light = G.lights?.add?.({ x: p.x, y: y + 1.6, z: p.z, color: 0xbfe4ff, intensity: 9, distance: 8, flicker: 0.06, priority: 0.7 }) || null;
-    const s = this.stone = { id, lv, group, light, runes, ring, x: p.x, z: p.z, handle: null };
+    const s = { id, group, light, runes, ring, x: p.x, z: p.z, handle: null };
+    this.stones.push(s);
+    if (this.q.flag(`${id}Read`)) ring.material.opacity = 0.12;
     s.handle = this.w._interactable({
       id: `act2:${id}`, x: p.x, z: p.z, r: 2.4, y: 1.8,
       label: LABEL, sub: G.t?.('act2.read') ?? 'Lesen [F]', color: '#bfe4ff', object: group, kind: 'use',
@@ -134,14 +120,18 @@ export class FirstBuilders {
   }
 
   _read(s) {
-    if (!s || this.stone !== s) return;
+    if (!s || !this.stones.includes(s)) return;
     const flag = `${s.id}Read`;
     G.audio?.play?.('world_shrine_cleansed', { x: s.x, z: s.z });
     G.fx?.burst?.('beam_sparkle', s.x, 1.4, s.z, { count: 18, color: '#d8f0ff', light: false });
     G.dialogue?.open?.(s.id);
     if (this.q.flag(flag)) return;
     this.q.setFlag(flag, true);
-    this.q.notify({ type: 'interact', target: s.id, area: 'catacombs', level: s.lv });
+    // der Reihe nach melden (die Ziele sind fest geordnet), bis zur ersten ungelesenen Tafel
+    for (const id of Object.keys(STONES)) {
+      if (!this.q.flag(`${id}Read`)) break;
+      this.q.notify({ type: 'interact', target: id, area: STONE_AREA, quiet: id !== s.id });
+    }
     G.save?.write?.('act2_stone');
     // die Tafel bleibt stehen (man kann sie erneut lesen), leuchtet aber ruhiger
     s.ring.material.opacity = 0.12;
@@ -447,13 +437,13 @@ export class CrossingStreams {
 }
 
 // ================================================================================================================
-// Akt II, Kapitel 3 – „Wo das Wasser zuerst stand“ (Quest firstWater)
-// Gerlach findet in den Flutbüchern des Archivars: Das Wasser stieg zuerst auf der obersten Ebene des Archivs, hinter
-// einer Wand, die heute rissig ist. Dahinter liegt die erste verborgene Kammer der Ebene (dungeon.secrets[0], die
-// rissige Wand bricht man wie gewohnt auf). Darin: die alte Quellsenke (F: lesen) und das Schreibpult des Vaters mit
-// einem Brief an sein Kind. Danach zu Maren.
+// Akt I, „Wo das Wasser zuerst stand“ (Quest firstWater, Weltkonzept Ardun 6a)
+// Das Wasser, das das Archiv füllte, kam vom Quelltopf des Wendelbachs. An der Klause dort hat der Vater gearbeitet:
+// der Quelltopf (F: lesen) und sein Pult in der Werkstatt mit einem Brief an sein Kind (Landmarke workshop des
+// Schauplatzes klause). Danach zu Maren.
 // ================================================================================================================
 const WATER_QUEST = 'firstWater';
+const WATER_AREA = 'klause';
 const SPRING = 'firstWaterSpring';
 const DESK = 'fatherDesk';
 
@@ -471,9 +461,9 @@ export class FirstWater {
 
   enter(area, level) {
     this.exit();
-    // nach Kapitel 3 bleiben Quellsenke und Pult als Einrichtung der Kammer stehen (ohne Interaktion)
+    // nach der Quest bleiben Quelltopf und Pult als Einrichtung der Werkstatt stehen (ohne Interaktion)
     const st = this.q.state(WATER_QUEST);
-    if (area !== 'catacombs' || (level || G.world?.current?.level || 1) !== 1 || (st !== 'active' && st !== 'done')) return;
+    if (area !== WATER_AREA || (st !== 'active' && st !== 'done')) return;
     try { this._build(); } catch (e) { console.error('[act2] firstWater', e); }
   }
 
@@ -494,7 +484,7 @@ export class FirstWater {
   locate(target) {
     if (!this.active || !this.handles(target) || this.q.flag(`${target}Read`)) return null;
     const it = this.items.find((i) => i.id === target);
-    if (it) return { x: it.x, z: it.z, r: 2.5, label: target === SPRING ? 'Die alte Quellsenke' : 'Schreibpult deines Vaters' };
+    if (it) return { x: it.x, z: it.z, r: 2.5, label: target === SPRING ? 'Der Quelltopf' : 'Schreibpult deines Vaters' };
     return null;
   }
 
@@ -505,15 +495,18 @@ export class FirstWater {
     this.glow.rotation.z += dt * 0.2;
   }
 
-  /** Die erste verborgene Kammer der Ebene; ohne Kammer (Generator fand keinen Platz) der zweitfernste Raum. */
-  _place() { return chamberSpot(); }
+  /** Die Werkstatt vor der Klause, am Quelltopf (Landmarke des Schauplatzes, mit Blickrichtung). */
+  _place() {
+    const w = G.world?.current?.built?.landmarks?.workshop;
+    return { ix: 0, iz: -1, lx: 1, lz: 0, ...(w || { x: 0, z: 0 }) };
+  }
 
   _build() {
     const S = this.spot = this._place();
     const root = G.world.current.group;
     const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5a5f5c, roughness: 0.95 });
 
-    // Quellsenke: ein Becken mit Kalkringen, ein Faden kaltes Licht in der Mitte
+    // Quelltopf: ein Becken mit Kalkringen, ein Faden kaltes Licht in der Mitte
     const sp = { x: S.x - S.ix * 0.2, z: S.z - S.iz * 0.2 };
     const g1 = new THREE.Group();
     g1.name = 'act2_firstWaterSpring';
@@ -530,7 +523,7 @@ export class FirstWater {
     glow.rotation.x = -Math.PI / 2; glow.position.y = 0.07;
     g1.add(glow);
     root.add(g1);
-    this._item(SPRING, g1, sp, 'Die alte Quellsenke', 'act2.read', 1.0);
+    this._item(SPRING, g1, sp, 'Der Quelltopf', 'act2.read', 1.0);
 
     // Schreibpult des Vaters an der Seitenwand, Blick in die Kammer
     const dp = { x: S.x + S.lx * 1.55 + S.ix * 0.5, z: S.z + S.lz * 1.55 + S.iz * 0.5 };
@@ -579,7 +572,7 @@ export class FirstWater {
     // Ziele der Reihe nach melden (erst die Senke, dann das Pult)
     for (const id of [SPRING, DESK]) {
       if (!this.q.flag(`${id}Read`)) break;
-      this.q.notify({ type: 'interact', target: id, area: 'catacombs', level: 1 });
+      this.q.notify({ type: 'interact', target: id, area: WATER_AREA });
     }
   }
 }
@@ -643,20 +636,20 @@ function startSurge(x, z, packId, mix, extras, onClear) {
 
 // ================================================================================================================
 // Akt II, Kapitel 4 – „Drei Ströme, ein Klang“ (Quest threeNodes)
-// Der Brief des Vaters: Die drei Ströme müssen gleichzeitig klingen, ihre Knoten liegen im Klangturm, im Archiv und
-// tief in den Schächten. An jedem Knoten legt der Held den Splitter an (F). Der Knoten antwortet, lose Glut bricht
-// aus, Verwerfungen formen sich. Sind sie gefallen, klingt der Knoten ruhig weiter (Flag nodeXTuned, Dialog nodeX).
-//  * Klangturm: neben der verstummten Glocke. * Archiv: in der Fassung über der alten Quellsenke (Ebene 1, Kammer
-//    des Vaters). * Schächte: Ebene 2, in der Halle des Schachtbrechers vor dem Tor zur stillen Station.
+// Der Brief des Vaters: Die drei Ströme müssen gleichzeitig klingen. Ihre Knoten liegen im Welkmoor, in der
+// Rabenklamm und unter den Hügelgräbern (Schauplätze der Wendelauen, Landmarke node). An jedem Knoten legt der Held
+// den Splitter an (F). Der Knoten antwortet, lose Glut bricht aus, Verwerfungen formen sich. Sind sie gefallen,
+// klingt der Knoten ruhig weiter (Flag nodeXTuned, Dialog nodeX).
 // ================================================================================================================
 const NODES_QUEST = 'threeNodes';
 const NODES = {
-  nodeBell: { area: 'belltower', label: 'Knoten im Klangturm',
-    mix: [{ type: 'ghoul', n: 6 }, { type: 'archer', n: 3 }, { type: 'knight', n: 1 }, { type: 'shieldbearer', n: 1 }] },
-  nodeArchive: { area: 'catacombs', level: 1, label: 'Knoten an der alten Quelle',
-    mix: [{ type: 'ghoulDrowned', n: 8 }, { type: 'archer', n: 2 }, { type: 'shieldbearer', n: 1 }] },
-  nodeShaft: { area: 'hollow', level: 2, label: 'Knoten in den Schächten',
-    mix: [{ type: 'ghoulCharred', n: 7 }, { type: 'imp', n: 4 }, { type: 'knightMolten', n: 1 }] },
+  // Ids aus der ersten Fassung (Turm, Archiv, Schächte) bleiben wegen gespeicherter Flags; die Orte sind neu
+  nodeBell: { area: 'welkmoor', label: 'Knoten im Welkmoor',
+    mix: [{ type: 'ghoulDrowned', n: 8 }, { type: 'bloater', n: 2 }, { type: 'shieldbearer', n: 1 }] },
+  nodeArchive: { area: 'rabenklamm', label: 'Knoten in der Rabenklamm',
+    mix: [{ type: 'ghoul', n: 6 }, { type: 'archer', n: 3 }, { type: 'burrower', n: 2 }] },
+  nodeShaft: { area: 'huegelgraeber', label: 'Knoten unter den Hügelgräbern',
+    mix: [{ type: 'ghoul', n: 6 }, { type: 'archer', n: 2 }, { type: 'knight', n: 1 }, { type: 'shieldbearer', n: 1 }] },
 };
 
 export class ThreeNodes {
@@ -719,21 +712,9 @@ export class ThreeNodes {
     n.ring.rotation.z += dt * (n.tuned ? 0.6 : 0.15);
   }
 
-  _spot(id) {
-    const b = G.world?.current?.built || {};
-    const zones = b.zones || [];
-    const snap = (x, z) => G.nav?.nearestWalkable?.(x, z, 0.9, 8) || { x, z };
-    if (id === 'nodeBell') return snap(3.6, -5.4);
-    if (id === 'nodeArchive') {
-      const S = chamberSpot();
-      return { x: S.x - S.lx * 1.5 + S.ix * 0.3, z: S.z - S.lz * 1.5 + S.iz * 0.3 };   // neben der Quellsenke, dem Pult gegenüber
-    }
-    const sj = zones.find((z) => z.id === 'slagjaw');
-    if (sj) return snap(sj.x, sj.z);
-    const up = (b.entrances || []).find((e) => e.id === 'up') || { x: 0, z: 0 };
-    let best = null, bd = -1;
-    for (const z of zones) { const d = Math.hypot(z.x - up.x, z.z - up.z); if (d > bd) { bd = d; best = z; } }
-    return snap(best ? best.x : up.x + 6, best ? best.z : up.z + 6);
+  _spot() {
+    const p = G.world?.current?.built?.landmarks?.node || { x: 0, z: 0 };
+    return G.nav?.nearestWalkable?.(p.x, p.z, 0.9, 8) || p;
   }
 
   _build(id) {
@@ -776,29 +757,12 @@ export class ThreeNodes {
     G.audio?.play?.('world_shrine_cleansed', { x: n.x, z: n.z });
     this.q.setFlag(`${n.id}Tuned`, true);
     G.dialogue?.open?.(n.id);
-    // Ziele in Reihenfolge melden (Turm, Archiv, Schächte), bis zum ersten ungestimmten Knoten
+    // Ziele in Reihenfolge melden (Moor, Klamm, Hügelgräber), bis zum ersten ungestimmten Knoten
     this._sync();
     const left = Object.keys(NODES).filter((id) => !this.tuned(id)).length;
     G.ui?.toast?.(left ? (G.t?.('act2.nodes_left', { n: left }) ?? `Noch ${left} Knoten schweigen.`) : (G.t?.('act2.nodes_done') ?? 'Alle drei Knoten klingen. Du hörst sie, wohin du auch gehst.'), 4);
     G.save?.write?.('act2_node');
   }
-}
-
-/** Mitte der Vaterkammer (erste verborgene Kammer auf Archiv-Ebene 1) mit Blickrichtung hinein. */
-function chamberSpot() {
-  const b = G.world?.current?.built || {};
-  const sec = b.dungeon?.secrets?.[0];
-  if (sec) {
-    let ix = sec.x - sec.wall.x, iz = sec.z - sec.wall.z;
-    const l = Math.hypot(ix, iz) || 1; ix /= l; iz /= l;
-    return { x: sec.x, z: sec.z, ix, iz, lx: -iz, lz: ix };
-  }
-  const up = (b.entrances || []).find((e) => e.id === 'up') || { x: 0, z: 0 };
-  const zs = (b.zones || []).filter((z) => z.tags && !z.tags.some((t) => ['secret', 'arena', 'stairs'].includes(t)))
-    .sort((a, c) => Math.hypot(c.x - up.x, c.z - up.z) - Math.hypot(a.x - up.x, a.z - up.z));
-  const z = zs[1] || zs[0] || { x: up.x + 6, z: up.z + 6 };
-  const p = G.nav?.nearestWalkable?.(z.x, z.z, 0.6, 8) || z;
-  return { x: p.x, z: p.z, ix: 0, iz: -1, lx: 1, lz: 0 };
 }
 
 // ================================================================================================================

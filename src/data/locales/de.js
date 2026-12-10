@@ -629,13 +629,13 @@ export default {
     },
     "firstBuilders": {
       "title": "Inschriften der ersten Erbauer",
-      "summary": "Finde die Inschriften der ersten Erbauer im versunkenen Archiv und bring deine Abschriften zu Gerlach.",
-      "description": "Seit das Wasser im Archiv gesunken ist, sind auf jeder Ebene Zeichen an den Wänden aufgetaucht. Der Fremde an der Station nannte sie die Namen der ersten Erbauer. Gerlach sitzt seit vierzig Jahren über dieser Schrift.",
+      "summary": "Finde die Inschriften der ersten Erbauer im Steinbruch Hallgrub und bring deine Abschriften zu Gerlach.",
+      "description": "Der Fremde an der Station sprach von den ersten Erbauern. Gerlach weiß, woher ihr Stein kam: aus dem alten Steinbruch Hallgrub östlich der Wendelauen, verlassen seit dem Bruch. Seit die Station erwacht ist, sind dort an den Wänden Zeichen aufgetaucht, die vorher niemand sah.",
       "completeText": "U. und A. Kind, diese Notizen hat dein Vater geschrieben. Und die Schrift, in der er schrieb, war seine Muttersprache.",
       "objectives": {
-        "stone1": "Lies die Inschrift im versunkenen Archiv (Ebene 1)",
-        "stone2": "Lies die Inschrift im versunkenen Archiv (Ebene 2)",
-        "stone3": "Lies die Inschrift an der Zisterne (Ebene 3)",
+        "stone1": "Lies die Inschrift an der westlichen Bruchwand",
+        "stone2": "Lies die Inschrift in der Bauhütte der Ersten",
+        "stone3": "Lies die Inschrift am unvollendeten Siegelstein",
         "decode": "Bring deine Abschriften zu Gerlach nach Hallstein"
       }
     },
@@ -643,7 +643,7 @@ export default {
       "title": "Wo kreuzen sich die Ströme?",
       "summary": "Lies die Peilsteine der Erbauer in den Wendelauen und folge ihren Strömen bis dorthin, wo sie sich kreuzen.",
       "description": "Gerlach kennt aus alten Flurkarten drei Grenzsteine, die zu keiner Grenze passen. Wenn es Peilsteine der ersten Erbauer sind, zeigen sie auf etwas. Deine Geflechtsicht zeigt dir, was unter ihnen fließt.",
-      "completeText": "Ein Schloss braucht eine Tür. „Die Kammer, wo das Wasser zuerst stand.“ Gib mir Zeit mit meinen Büchern.",
+      "completeText": "Ein Schloss braucht eine Tür. „Wo das Wasser zuerst stand.“ Gib mir Zeit mit meinen Büchern.",
       "objectives": {
         "peil1": "Lies den Peilstein am Feldweg",
         "peil2": "Lies den Peilstein am Westhof",
@@ -654,24 +654,24 @@ export default {
     },
     "firstWater": {
       "title": "Wo das Wasser zuerst stand",
-      "summary": "Finde die verborgene Kammer auf der ersten Ebene des versunkenen Archivs, in der das Wasser zuerst stieg.",
-      "description": "Archivar Morvel hat über jede Flut Buch geführt. Die erste stieg nicht an der Zisterne, sondern ganz oben, aus einer Quelle hinter einer Wand, die rissig geworden ist, seit das Wasser sank. Dein Vater schrieb von „der Kammer, wo das Wasser zuerst stand“.",
+      "summary": "Finde den Quelltopf des Wendelbachs und die Klause, in der dein Vater gearbeitet hat.",
+      "description": "Archivar Morvel hat über jede Flut Buch geführt. Das Wasser, das das Archiv füllte, kam nicht aus der Zisterne, sondern vom Quelltopf des Wendelbachs, oben im Wald. Dort steht eine Klause, die keinem gehört. Dein Vater schrieb vom Ort, „wo das Wasser zuerst stand“.",
       "completeText": "Er hat sie geliebt, Kind. Das steht nirgends in diesem Brief, und doch steht es in jeder Zeile.",
       "objectives": {
-        "spring": "Brich die rissige Wand auf Ebene 1 des Archivs auf und untersuche die alte Quelle",
-        "desk": "Lies, was dein Vater auf seinem Pult hinterlassen hat",
+        "spring": "Untersuche den Quelltopf an der Klause am Wendelbach",
+        "desk": "Lies, was dein Vater in seiner Werkstatt hinterlassen hat",
         "report": "Bring den Brief deines Vaters zu Maren"
       }
     },
     "threeNodes": {
       "title": "Drei Ströme, ein Klang",
-      "summary": "Stimme die drei Knoten, die dein Vater nannte, mit dem Splitter: im Klangturm, im Archiv und tief in den Schächten.",
-      "description": "Dein Vater schrieb, ein Schlüssel allein genüge nicht: Die drei Ströme müssen gleichzeitig klingen. Ihre Knoten liegen im Klangturm, im versunkenen Archiv und tief in den Glutschächten. Gerlach warnt: Wenn du sie berührst, bricht lose Glut aus.",
+      "summary": "Stimme die drei Knoten, die dein Vater nannte, mit dem Splitter: im Welkmoor, in der Rabenklamm und unter den Hügelgräbern.",
+      "description": "Dein Vater schrieb, ein Schlüssel allein genüge nicht: Die drei Ströme müssen gleichzeitig klingen. Ihre Knoten liegen im Welkmoor, wo das Welken begann, im Kessel der Rabenklamm und im Steinkreis der Hügelgräber. Gerlach warnt: Wenn du sie berührst, bricht lose Glut aus.",
       "completeText": "Meine Kerzenflammen neigen sich jetzt alle in dieselbe Richtung. Zum Ahnenhain.",
       "objectives": {
-        "bell": "Stimme den Knoten neben der verstummten Glocke im Klangturm",
-        "archive": "Stimme den Knoten an der alten Quelle im Archiv (Ebene 1)",
-        "shaft": "Stimme den Knoten in der Halle des Schachtbrechers (Glutschächte, Ebene 2)",
+        "bell": "Stimme den Knoten im Steinkreis des Welkmoors",
+        "archive": "Stimme den Knoten im Kessel der Rabenklamm",
+        "shaft": "Stimme den Knoten im Steinkreis der Hügelgräber",
         "report": "Sag Gerlach, dass die Ströme klingen"
       }
     },
@@ -691,12 +691,12 @@ export default {
     "orderOfSilence": {
       "title": "Die Hüter der Stille",
       "summary": "Am Tor von Hallstein wartet eine Gesandte des Ordens der Stille. Der Orden will Vaelith wieder versiegeln.",
-      "description": "Die Kunde vom offenen Siegel hat sich schnell verbreitet. Der Orden der Stille, Hüter der Siegel seit dem Bruch, hat eine Gesandte nach Hallstein geschickt, und über Nacht sind graue Steine um den Ahnenhain gewachsen.",
+      "description": "Die Kunde vom offenen Siegel hat sich schnell verbreitet. Der Orden der Stille, Hüter der Siegel seit dem Bruch, hat eine Gesandte nach Hallstein geschickt. In Stillfurt, dem alten Ordenshaus an der Furt, laden die Brüder Stillsteine, die das Siegel wieder schließen sollen.",
       "completeText": "Sie haben recht, mich zu fürchten. Sie irren sich nur darin, was die Furcht von ihnen verlangt.",
       "objectives": {
         "brida": "Sprich mit der Gesandten des Ordens am Tor",
         "hesk": "Frag Gerlach nach den Stillsteinen des Ordens",
-        "stones": "Brich die Stillsteine um den Ahnenhain",
+        "stones": "Brich die Stillsteine im Ordenshaus Stillfurt",
         "report": "Sag Vaelith, was der Orden vorhat"
       }
     },
@@ -735,10 +735,10 @@ export default {
     "kaelenRegister": {
       "title": "Das Register der Stille",
       "summary": "Kaelen weiß, wo der Orden sein Register der Kinder mit Glut in der Aura führte.",
-      "description": "Bevor er den Orden verließ, diente Kaelen an einem Stillschrein westlich der Höfe. Dessen Register verzeichnet jedes Kind, das der Orden „verwahrt“ hat. Er möchte, dass du es liest und danach Maren zeigst.",
+      "description": "Bevor er den Orden verließ, diente Kaelen am Stillschrein vor dem Ordenshaus Stillfurt. Dessen Register verzeichnet jedes Kind, das der Orden „verwahrt“ hat. Er möchte, dass du es liest und danach Maren zeigst.",
       "completeText": "Ich schrieb „nicht auffindbar“ und schloss die Akte. Es war das einzig Wahre, das ich je für den Orden getan habe.",
       "objectives": {
-        "shrine": "Öffne den Stillschrein des Ordens in den westlichen Wendelauen",
+        "shrine": "Öffne den Stillschrein vor dem Ordenshaus Stillfurt",
         "register": "Lies das Register des Ordens",
         "maren": "Zeig Maren das Register",
         "kaelen": "Geh zurück zu Kaelen"
@@ -932,9 +932,21 @@ export default {
     "catacombs": "Das versunkene Archiv",
     "belltower": "Der Klangturm",
     "hollow": "Die Glutschächte",
-    "ashthrone": "Die stille Station"
+    "ashthrone": "Die stille Station",
+    "hallgrub": "Steinbruch Hallgrub",
+    "klause": "Ulreks Klause",
+    "welkmoor": "Das Welkmoor",
+    "rabenklamm": "Die Rabenklamm",
+    "huegelgraeber": "Die Hügelgräber",
+    "stillfurt": "Ordenshaus Stillfurt"
   },
   "areas_sub": {
+    "hallgrub": "Woher der Stein der Siegel kam",
+    "klause": "Am Quelltopf des Wendelbachs",
+    "welkmoor": "Hier begann das Welken",
+    "rabenklamm": "Wo die Raben nicht schweigen",
+    "huegelgraeber": "Die Alten schlafen unter dem Gras",
+    "stillfurt": "Ein Haus des Ordens der Stille",
     "greyfields": "Wo die Ernte nie kam",
     "belltower": "Die Glocke läutet für niemanden",
     "catacombs": "Unter der Kapelle erinnert sich das Wasser",

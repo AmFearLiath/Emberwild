@@ -55,7 +55,11 @@ export class Signposts {
     const s = place.signpost;
     if (!s) return null;
     let x = s.x, z = s.z;
-    if (s.entrance) {
+    if (s.landmark) {
+      const l = built.landmarks?.[s.landmark];
+      if (!l) return null;
+      x = l.x; z = l.z;
+    } else if (s.entrance) {
       const e = (built.entrances || []).find((en) => en.id === s.entrance || en.to === s.entrance);
       const sp = e?.spawn || e;
       if (!sp) return null;

@@ -178,7 +178,7 @@ Die Zuordnung ist pro Ort fest (aus der Azgaar-ID gesetzt), also immer derselbe 
 
 ---
 
-## 6a. Akt I über die ganze Provinz Wendelauen **[Vorschlag, 10.12.2026]**
+## 6a. Akt I über die ganze Provinz Wendelauen **[umgesetzt bis auf den Ahnenhain, 10.12.2026]**
 
 Heute schickt die zweite Hälfte von Akt I den Spieler immer wieder an bekannte Orte: ins Archiv fünfmal (Kapitel
 beneathChapel, whatSleeps, firstBuilders, firstWater, threeNodes), in Klangturm und Glutschächte je zweimal, in die
@@ -197,6 +197,13 @@ Erneute Besuche bleiben nur, wo sie erzählerisch etwas bedeuten (die Station, d
 | Ein Schwur am Siegel | Siegel | **Ahnenhain** (bewusste Rückkehr zum Ort der Befreiung) |
 
 Das sind **7 neue Orte**. Die Nebenquests, die heute alle in den Wendelauen spielen, verteilen sich mit darauf.
+
+**Stand der Umsetzung:** Sechs Orte stehen (`src/data/sites.js`, `src/world/areas/site.js`, in `regions.js` als
+Reiseziele): Hallgrub, Ulreks Klause, Welkmoor, Rabenklamm, Hügelgräber, Stillfurt. Umgezogen sind firstBuilders,
+firstWater, threeNodes, die Stillsteine von orderOfSilence und Kaelens Register (Nebenquest kaelenRegister). Die
+Quest-Ids der Ziele (nodeBell, nodeArchive, nodeShaft …) bleiben wegen gespeicherter Flags.
+**Zurückgestellt:** der Ahnenhain als eigenes Gebiet. Siegel, Peilsteine, Schwurstein und mehrere Story-Objekte
+hängen an der Kreuzung in den Wendelauen (`at: { crossing }`); er bleibt vorerst dort.
 
 **Wie man hinkommt:** Nicht jeder Ort bekommt einen Ausgang am Rand der Wendelauen. Stattdessen gibt es **Wegweiser**
 (in Hallstein, in den Wendelauen und an jedem neuen Ort) mit einer **Reisekarte der Provinz**. Ein Ort erscheint dort,

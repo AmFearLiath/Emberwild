@@ -22,6 +22,13 @@ export const REGIONS = {
       { id: 'catacombs', area: 'catacombs', map: [52, 20], travel: false, parent: 'greyfields', kind: 'crypt' },
       { id: 'hollow', area: 'hollow', map: [66, 14], travel: false, parent: 'catacombs', kind: 'shaft' },
       { id: 'ashthrone', area: 'ashthrone', map: [78, 8], travel: false, parent: 'hollow', kind: 'station' },
+      // Schauplätze (data/sites.js, world/areas/site.js)
+      { id: 'hallgrub', area: 'hallgrub', map: [82, 44], travel: true, kind: 'quarry', signpost: { landmark: 'signpost' } },
+      { id: 'klause', area: 'klause', map: [20, 64], travel: true, kind: 'hermitage', signpost: { landmark: 'signpost' } },
+      { id: 'welkmoor', area: 'welkmoor', map: [14, 36], travel: true, kind: 'moor', signpost: { landmark: 'signpost' } },
+      { id: 'rabenklamm', area: 'rabenklamm', map: [86, 22], travel: true, kind: 'gorge', signpost: { landmark: 'signpost' } },
+      { id: 'huegelgraeber', area: 'huegelgraeber', map: [24, 12], travel: true, kind: 'barrows', signpost: { landmark: 'signpost' } },
+      { id: 'stillfurt', area: 'stillfurt', map: [80, 74], travel: true, kind: 'abbey', signpost: { landmark: 'signpost' } },
     ],
     links: [['town', 'greyfields'], ['greyfields', 'belltower'], ['greyfields', 'catacombs'], ['catacombs', 'hollow'], ['hollow', 'ashthrone']],
   },

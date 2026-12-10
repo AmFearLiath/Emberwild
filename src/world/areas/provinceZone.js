@@ -23,7 +23,7 @@ const FIELDS_GLB = 'assets/models/env_fields.glb';
 const TAU = Math.PI * 2;
 
 // Biome-specific color palettes and lighting moods across all 13 macro biomes
-const BIOME_PALETTES = {
+export const BIOME_PALETTES = {
   ember_woods: {
     fog: 0x362c20, fogDensity: 0.009,
     hemiSky: 0xa8b898, hemiGround: 0x483a2c, hemiIntensity: 2.3,
@@ -990,7 +990,7 @@ export default {
   }
 };
 
-function makeMinimap(splat, nav) {
+export function makeMinimap(splat, nav) {
   const size = 256;
   const c = document.createElement('canvas');
   c.width = c.height = size;

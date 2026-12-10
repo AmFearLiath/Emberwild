@@ -126,6 +126,9 @@ export class StoryProps {
     if (at.crossing) {
       const c = this.w.act2?.crossing?.crossing?.() || { x: -58, z: -60 };
       x = c.x; z = c.z;
+    } else if (at.spot) {
+      const l = b.landmarks?.[at.spot];
+      if (l) { x = l.x; z = l.z; }
     } else if (at.structure) {
       const d = G.townStructures?.getStructureDef?.(at.structure);
       if (d) { x = d.x; z = d.z; }

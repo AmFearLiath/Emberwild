@@ -16,11 +16,11 @@ const ORDER_GUARD = (extra = []) => ({
 export const STORY_PROPS = [
   // ── Hauptquest: Die Hüter der Stille (orderOfSilence) ──────────────────────────────────────────────────────
   { id: 'brida', quest: 'orderOfSilence', npc: 'brida', area: 'town', at: { x: -1.4, z: -35.6 }, faceTo: 'player', label: 'Siegelhüterin Brida', arrive: false },
-  { id: 'stillStone1', quest: 'orderOfSilence', notify: 'stillStone', kind: 'stone', area: 'greyfields', at: { crossing: true, dx: 15, dz: 2 },
+  { id: 'stillStone1', quest: 'orderOfSilence', notify: 'stillStone', kind: 'stone', area: 'stillfurt', at: { spot: 'stone1' },
     label: 'Stillstein des Ordens', dialog: 'stillStone', surge: ORDER_GUARD(), color: 0xb8bcd8 },
-  { id: 'stillStone2', quest: 'orderOfSilence', notify: 'stillStone', kind: 'stone', area: 'greyfields', at: { crossing: true, dx: -7, dz: 14 },
+  { id: 'stillStone2', quest: 'orderOfSilence', notify: 'stillStone', kind: 'stone', area: 'stillfurt', at: { spot: 'stone2' },
     label: 'Stillstein des Ordens', dialog: 'stillStone', surge: ORDER_GUARD(), color: 0xb8bcd8 },
-  { id: 'stillStone3', quest: 'orderOfSilence', notify: 'stillStone', kind: 'stone', area: 'greyfields', at: { crossing: true, dx: -8, dz: -13 },
+  { id: 'stillStone3', quest: 'orderOfSilence', notify: 'stillStone', kind: 'stone', area: 'stillfurt', at: { spot: 'stone3' },
     label: 'Stillstein des Ordens', dialog: 'stillStone', surge: ORDER_GUARD(), color: 0xb8bcd8 },
 
   // ── Hauptquest: Die Station verstummt (silentStation) ──────────────────────────────────────────────────────
@@ -48,9 +48,9 @@ export const STORY_PROPS = [
   { id: 'fatherNote5', quest: 'fatherNotes', notify: 'fatherNote', kind: 'note', area: 'hollow', level: 1, at: { room: 2 }, label: 'Notiz, gezeichnet „U.“' },
 
   // ── Nebenquest: Das Register der Stille (kaelenRegister, Kaelen) ───────────────────────────────────────────
-  { id: 'stillShrine', quest: 'kaelenRegister', kind: 'shrine', area: 'greyfields', at: { x: -82, z: 66 }, label: 'Stillschrein des Ordens', sub: 'story.touch',
+  { id: 'stillShrine', quest: 'kaelenRegister', kind: 'shrine', area: 'stillfurt', at: { spot: 'shrine' }, label: 'Stillschrein des Ordens', sub: 'story.touch',
     dialog: 'stillShrine', surge: { mix: [{ type: 'ghoul', n: 7 }, { type: 'bloater', n: 1 }, { type: 'shieldbearer', n: 1 }], toast: 'story.shrine_wake' }, color: 0xdfe6ff },
-  { id: 'orderRegister', quest: 'kaelenRegister', kind: 'note', area: 'greyfields', at: { x: -82, z: 63.6 }, label: 'Register des Ordens', after: ['stillShrine'] },
+  { id: 'orderRegister', quest: 'kaelenRegister', kind: 'note', area: 'stillfurt', at: { spot: 'register' }, label: 'Register des Ordens', after: ['stillShrine'] },
 
   // ── Nebenquest: Händler aus der Tiefe (deepTraders, Tamsin) ────────────────────────────────────────────────
   { id: 'traderCache', quest: 'deepTraders', kind: 'cache', area: 'hollow', level: 1, at: { room: 0 }, label: 'Kiste mit Uldrun-Siegel', sub: 'story.open',

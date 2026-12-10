@@ -9,20 +9,20 @@ export const NPCS = {
   aldric: { id: 'aldric', name: 'Hedda Brunnhart', title: 'Schmiedin', panel: 'blacksmith', idle: 'hammering', voice: 'low' },
   mirela: { id: 'mirela', name: 'Tamsin Weel', title: 'Händlerin & Glücksspielerin', panel: 'merchant', idle: 'shuffling cards', voice: 'sly' },
   oda: { id: 'oda', name: 'Maren Lichtweg', title: 'Heilerin, Freundin Aleits', panel: 'healer', idle: 'tending candles', voice: 'soft' },
-  builderStone1: { id: 'builderStone1', name: 'Inschrift der Erbauer', title: 'Versunkenes Archiv, Ebene 1', panel: null, idle: 'still', voice: 'none' },
-  builderStone2: { id: 'builderStone2', name: 'Inschrift der Erbauer', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
-  builderStone3: { id: 'builderStone3', name: 'Inschrift der Erbauer', title: 'Versunkenes Archiv, Ebene 3', panel: null, idle: 'still', voice: 'none' },
+  builderStone1: { id: 'builderStone1', name: 'Inschrift der Erbauer', title: 'Steinbruch Hallgrub, Bruchwand', panel: null, idle: 'still', voice: 'none' },
+  builderStone2: { id: 'builderStone2', name: 'Inschrift der Erbauer', title: 'Steinbruch Hallgrub, Bauhütte', panel: null, idle: 'still', voice: 'none' },
+  builderStone3: { id: 'builderStone3', name: 'Inschrift der Erbauer', title: 'Steinbruch Hallgrub, unvollendeter Siegelstein', panel: null, idle: 'still', voice: 'none' },
   wanderer: { id: 'wanderer', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
   wandererStation: { id: 'wandererStation', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
   wandererCrossing: { id: 'wandererCrossing', name: 'Der Wanderer', title: 'Ein Fremder mit hellen Augen', panel: null, idle: 'watching', voice: 'soft' },
   peilStone1: { id: 'peilStone1', name: 'Peilstein der Erbauer', title: 'Am Feldweg, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   peilStone2: { id: 'peilStone2', name: 'Peilstein der Erbauer', title: 'Am Westhof, Wendelauen', panel: null, idle: 'still', voice: 'none' },
   peilStone3: { id: 'peilStone3', name: 'Peilstein der Erbauer', title: 'Am Glashaus, Wendelauen', panel: null, idle: 'still', voice: 'none' },
-  firstWaterSpring: { id: 'firstWaterSpring', name: 'Die alte Quellsenke', title: 'Versunkenes Archiv, verborgene Kammer', panel: null, idle: 'still', voice: 'none' },
+  firstWaterSpring: { id: 'firstWaterSpring', name: 'Der Quelltopf', title: 'Klause am Wendelbach', panel: null, idle: 'still', voice: 'none' },
   fatherDesk: { id: 'fatherDesk', name: 'Ein Brief an dich', title: 'Schreibpult deines Vaters', panel: null, idle: 'still', voice: 'none' },
-  nodeBell: { id: 'nodeBell', name: 'Knoten im Klangturm', title: 'Der erste Strom', panel: null, idle: 'still', voice: 'none' },
-  nodeArchive: { id: 'nodeArchive', name: 'Knoten an der alten Quelle', title: 'Der zweite Strom', panel: null, idle: 'still', voice: 'none' },
-  nodeShaft: { id: 'nodeShaft', name: 'Knoten in den Schächten', title: 'Der dritte Strom', panel: null, idle: 'still', voice: 'none' },
+  nodeBell: { id: 'nodeBell', name: 'Knoten im Welkmoor', title: 'Der erste Strom', panel: null, idle: 'still', voice: 'none' },
+  nodeArchive: { id: 'nodeArchive', name: 'Knoten in der Rabenklamm', title: 'Der zweite Strom', panel: null, idle: 'still', voice: 'none' },
+  nodeShaft: { id: 'nodeShaft', name: 'Knoten unter den Hügelgräbern', title: 'Der dritte Strom', panel: null, idle: 'still', voice: 'none' },
   sealWake: { id: 'sealWake', name: 'Siegel im Ahnenhain', title: 'Die Wächter der Erbauer', panel: null, idle: 'still', voice: 'none' },
   sealRelease: { id: 'sealRelease', name: 'Siegel im Ahnenhain', title: 'Wo die Ströme sich kreuzen', panel: null, idle: 'still', voice: 'none' },
   vaelith: { id: 'vaelith', name: 'Vaelith', title: 'Der Wanderer, befreit', panel: null, idle: 'watching', voice: 'soft' },
@@ -38,8 +38,8 @@ export const NPCS = {
   fatherNote3: { id: 'fatherNote3', name: 'Notiz, gezeichnet „U.“', title: 'Klangturm', panel: null, idle: 'still', voice: 'none' },
   fatherNote4: { id: 'fatherNote4', name: 'Notiz, gezeichnet „U.“', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
   fatherNote5: { id: 'fatherNote5', name: 'Notiz, gezeichnet „U.“', title: 'Glutschächte, Ebene 1', panel: null, idle: 'still', voice: 'none' },
-  stillShrine: { id: 'stillShrine', name: 'Stillschrein', title: 'Orden der Stille, westliche Wendelauen', panel: null, idle: 'still', voice: 'none' },
-  orderRegister: { id: 'orderRegister', name: 'Register des Ordens', title: 'Stillschrein, westliche Wendelauen', panel: null, idle: 'still', voice: 'none' },
+  stillShrine: { id: 'stillShrine', name: 'Stillschrein', title: 'Ordenshaus Stillfurt', panel: null, idle: 'still', voice: 'none' },
+  orderRegister: { id: 'orderRegister', name: 'Register des Ordens', title: 'Stillschrein, Ordenshaus Stillfurt', panel: null, idle: 'still', voice: 'none' },
   traderCache: { id: 'traderCache', name: 'Kiste mit Uldrun-Siegel', title: 'Glutschächte, Ebene 1', panel: null, idle: 'still', voice: 'none' },
   morvelPage1: { id: 'morvelPage1', name: 'Seite aus Morvels Flutbuch', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
   morvelPage2: { id: 'morvelPage2', name: 'Seite aus Morvels Flutbuch', title: 'Versunkenes Archiv, Ebene 2', panel: null, idle: 'still', voice: 'none' },
@@ -132,7 +132,7 @@ export const DIALOGUE = {
   // Akt II, Kapitel 1: Inschriften der ersten Erbauer und die Notizen des Vaters (gezeichnet „U.“, „A.“ ist Aleit)
   builderStone1: [
     { when: 'default', lines: [
-      'Die Zeichen leuchten auf, als du näher trittst. Du liest sie, ohne nachzudenken: „Wir, die zuerst bauten, legten die Ströme unter die Erde, damit die Welt darüber atmen kann.“',
+      'Die Zeichen in der Bruchwand leuchten auf, als du näher trittst. Du liest sie, ohne nachzudenken: „Wir, die zuerst bauten, legten die Ströme unter die Erde, damit die Welt darüber atmen kann.“',
       'Am Sockel liegt eine Wachstafel. Die Handschrift kommt dir seltsam vertraut vor.',
       '„Oben hält man diese Schrift für Zierrat. Ich lese sie wie einen Brief von zu Hause. – U.“',
     ] },
@@ -140,16 +140,16 @@ export const DIALOGUE = {
   builderStone2: [
     { when: 'default', lines: [
       '„Die Ströme sangen, und einer hörte zu. Er lernte unsere Worte, dann unsere Namen, dann unsere Furcht.“',
-      'Wieder eine Wachstafel, dieselbe Hand, die Buchstaben enger, als hätte er in Eile geschrieben.',
-      '„A. fragt, warum ich nachts in das Archiv gehe. Ich kann es ihr nicht sagen. Noch nicht. Wenn das Kind kommt, muss alles bereit sein. – U.“',
+      'Zwischen Werkzeug und Spänen der Bauhütte wieder eine Wachstafel, dieselbe Hand, die Buchstaben enger, als hätte er in Eile geschrieben.',
+      '„A. fragt, warum ich nachts in den Steinbruch gehe. Ich kann es ihr nicht sagen. Noch nicht. Wenn das Kind kommt, muss alles bereit sein. – U.“',
     ] },
   ],
   builderStone3: [
     { when: 'default', lines: [
       '„Wir schlossen ihn ein, wo die Ströme sich kreuzen. Wer ihn befreien will, muss beide Welten in sich tragen.“',
-      'Die letzte Tafel ist zerkratzt, als hätte jemand sie oft in der Hand gedreht.',
+      'Am Siegelstein, den nie jemand fertig gehauen hat, liegt die letzte Tafel. Sie ist zerkratzt, als hätte jemand sie oft in der Hand gedreht.',
       '„Ich will ihn nicht benutzen. Ich will ihn freilassen, ohne dass die Welt darüber zerbricht. Dafür braucht es mehr als mich. – U.“',
-      'Dein Splitter ist warm. Für einen Augenblick glaubst du, hinter dir atmet jemand. Als du dich umdrehst, ist da nur Wasser.',
+      'Dein Splitter ist warm. Für einen Augenblick glaubst du, hinter dir atmet jemand. Als du dich umdrehst, ist da nur Stein und Wind.',
     ] },
   ],
   // Akt II, Kapitel 2: Peilsteine der Erbauer, das Siegel im Ahnenhain (quests/act2.js, CrossingStreams)
@@ -164,7 +164,7 @@ export const DIALOGUE = {
     { when: 'default', lines: [
       'Der zweite Stein steht schief neben dem alten Zaun des Westhofs. Jemand hat Kerben hineingeschnitten, um die Weidegrenze zu zählen.',
       'Unter deiner Hand erwacht der Kristall. Die Lichtpunkte im Boden laufen nach Norden, schnurgerade, über Felder und Gräben hinweg, als gäbe es sie nicht.',
-      'Am Sockel eine Wachstafel, verwittert, dieselbe Hand wie im Archiv: „Drei Linien, ein Kreuz. Die Erbauer haben nichts dem Zufall überlassen. Ich auch nicht. – U.“',
+      'Am Sockel eine Wachstafel, verwittert, dieselbe Hand wie im Steinbruch: „Drei Linien, ein Kreuz. Die Erbauer haben nichts dem Zufall überlassen. Ich auch nicht. – U.“',
     ] },
   ],
   peilStone3: [
@@ -182,21 +182,21 @@ export const DIALOGUE = {
       'Das Siegel gibt nicht nach. Es wartet. Nicht auf Kraft. Auf etwas anderes.',
     ] },
   ],
-  // Akt II, Kapitel 3: die Kammer, wo das Wasser zuerst stand (quests/act2.js, FirstWater)
+  // Akt I: der Quelltopf, wo das Wasser zuerst stand (Klause am Wendelbach) (quests/act2.js, FirstWater)
   firstWaterSpring: [
     { when: 'default', lines: [
-      'Eine runde Senke im Boden, die Ränder voller Kalk, Ring um Ring wie die Jahresringe eines Baumes. Hier stand Wasser, lange bevor das Archiv flutete.',
+      'Ein runder Quelltopf, die Ränder voller Kalk, Ring um Ring wie die Jahresringe eines Baumes. Von hier lief das Wasser durch die alten Leitungen bis ins Archiv, lange bevor es flutete.',
       'In der Mitte glimmt noch immer ein Faden kaltes Licht und läuft in den Stein. Dasselbe Licht wie unter den Peilsteinen.',
-      'Der Splitter in deiner Tasche zieht, als wolle er zurück an diesen Ort. In der Wand über der Senke sitzt eine leere Fassung, genau so groß wie er.',
+      'Der Splitter in deiner Tasche zieht, als wolle er zurück an diesen Ort. Im Stein am Rand des Quelltopfs sitzt eine leere Fassung, genau so groß wie er.',
     ] },
   ],
   fatherDesk: [
     { when: 'default', lines: [
-      'Auf dem Pult liegt ein gefalteter Bogen, beschwert mit einem Stein. Auf der Außenseite steht nur ein Wort, in der Schrift der Erbauer: „Für dich.“',
+      'In der Werkstatt vor der Klause steht ein Pult. Darauf liegt ein gefalteter Bogen, beschwert mit einem Stein. Auf der Außenseite steht nur ein Wort, in der Schrift der Erbauer: „Für dich.“',
       '„Wenn du das liest, hat dich die Station erkannt, und du bist dem Licht der Peilsteine gefolgt. Dann hat deine Mutter recht behalten. Sie hat immer gesagt, du findest deinen Weg allein.“',
-      '„Hier stand das Wasser zuerst. Die Erbauer leiteten die Ströme durch diese Kammer, bevor sie sie unter die Erde legten. Ich habe hier gearbeitet, nah genug am Siegel, um es zu hören, weit genug, damit es mich nicht hört.“',
-      '„Das Siegel im Ahnenhain öffnet nur, wer Stein und Kristall zugleich berührt. Den Splitter habe ich aus dem Kristall dieser Kammer geschliffen. Deine Mutter hat ihn in Holz gefasst. Er ist beides, so wie du.“',
-      '„Ein Schlüssel allein genügt nicht. Die drei Ströme müssen gleichzeitig klingen. Ihre Knoten liegen im Klangturm, hier im Archiv und tief in den Schächten. Ich habe sie nicht mehr alle erreicht.“',
+      '„Hier stand das Wasser zuerst. Die Erbauer leiteten die Ströme durch diese Quelle, bevor sie sie unter die Erde legten. Ich habe hier gearbeitet, nah genug am Siegel, um es zu hören, weit genug, damit es mich nicht hört.“',
+      '„Das Siegel im Ahnenhain öffnet nur, wer Stein und Kristall zugleich berührt. Den Splitter habe ich aus dem Kristall dieser Quelle geschliffen. Deine Mutter hat ihn in Holz gefasst. Er ist beides, so wie du.“',
+      '„Ein Schlüssel allein genügt nicht. Die drei Ströme müssen gleichzeitig klingen. Ihre Knoten liegen im Welkmoor, in der Rabenklamm und unter den Hügelgräbern. Ich habe sie nicht mehr alle erreicht.“',
       '„Der, der dort unten wartet, hat einmal die Welt zerbrochen, um sie zu retten. Ich glaube, er hat daraus gelernt. Sicher bin ich nicht. Wenn du ihn hörst, entscheide du.“',
       '„Ich hätte gern dein Gesicht gesehen. – U.“',
     ] },
@@ -204,19 +204,19 @@ export const DIALOGUE = {
   // Akt II, Kapitel 4 und 5: die drei Knoten, das Siegel, Vaelith (quests/act2.js, ThreeNodes / VaelithUnbound)
   nodeBell: [
     { when: 'default', lines: [
-      'Der Kristall summt, und die verstummte Glocke über dir antwortet mit einem Ton, so tief, dass du ihn mehr in den Knochen spürst als hörst.',
-      'Er bricht nicht ab. Der erste Strom klingt.',
+      'Der Kristall summt, und das schwarze Wasser der Tümpel ringsum kräuselt sich, als liefe ein Wind darüber, den du nicht spürst. Dann ein Ton, so tief, dass du ihn mehr in den Knochen spürst als hörst.',
+      'Er bricht nicht ab. Hier begann das Welken, und hier klingt jetzt der erste Strom.',
     ] },
   ],
   nodeArchive: [
     { when: 'default', lines: [
-      'Der Splitter passt in die Fassung über der Quellsenke, als wäre er nie fort gewesen. Das Wasser in der Senke zittert, dann liegt es still, und das Licht darin beginnt zu klingen.',
-      'Als du den Splitter wieder herausnimmst, bleibt der Ton. Der zweite Strom klingt.',
+      'Der Ton steigt die Felswände hinauf, und von oben antworten die Raben, alle zugleich, dann verstummen sie.',
+      'Als du den Splitter wieder herausnimmst, bleibt der Ton im Kessel stehen. Der zweite Strom klingt.',
     ] },
   ],
   nodeShaft: [
     { when: 'default', lines: [
-      'Die Halle des Schachtbrechers war voller Lärm, solange du sie kennst. Jetzt liegt unter dem Dröhnen der Glut ein klarer Ton, der nicht aufhört.',
+      'Die alten Steine im Kreis summen mit, einer nach dem anderen, als erinnerten sie sich an ein Lied. Unter den Hügeln drehen sich die Schläfer um und schlafen weiter.',
       'Der dritte Strom klingt. Weit über dir, im Ahnenhain, antwortet etwas.',
     ] },
   ],
@@ -228,7 +228,7 @@ export const DIALOGUE = {
   ],
   sealRelease: [
     { when: 'default', lines: [
-      'Du legst den Splitter auf den Kristall. Der Stein wird warm, der Kristall kalt, und die drei Ströme schlagen zugleich an: im Turm, im Archiv, in den Schächten. Du hörst alle drei.',
+      'Du legst den Splitter auf den Kristall. Der Stein wird warm, der Kristall kalt, und die drei Ströme schlagen zugleich an: im Moor, in der Klamm, unter den Hügeln. Du hörst alle drei.',
       'Das Siegel öffnet sich nicht wie eine Tür. Es atmet aus. Licht steigt auf, kalt und hell, und mit ihm etwas, das sehr lange den Atem angehalten hat.',
       'Eine Stimme, ganz nah, die du kennst: „Danke. Und verzeih, dass ich es dir nicht früher gesagt habe.“',
       'Als das Licht sich legt, steht der Wanderer neben dem Siegel. Er sieht aus wie immer. Nur seine Augen wirken nicht mehr fremd, nur noch hell.',
@@ -256,7 +256,7 @@ export const DIALOGUE = {
     ] },
     { when: { orderOfSilence: 'active' }, lines: [
       'Der Orden. Ich erinnere mich an Hesmet Stillwasser, die erste Priorin. Sie hat geweint, als sie das Siegel schloss. Ich habe ihr nie gesagt, dass ich es verstanden habe.',
-      'Ihre Stillsteine drücken auf die Ströme um den Ahnenhain. Es ist, als legte man jemandem ein Kissen aufs Gesicht, sanft und entschlossen.',
+      'Ihre Stillsteine in Stillfurt ziehen schon jetzt an den Strömen. Es ist, als legte man jemandem ein Kissen aufs Gesicht, sanft und entschlossen.',
       'Ich bitte dich nicht, sie zu brechen. Ich sage dir nur, was sie tun. Die Wahl ist deine.',
     ] },
     { when: { vaelithUnbound: 'done' }, lines: [
@@ -278,7 +278,7 @@ export const DIALOGUE = {
       'Ich bin Brida Stillmann, Siegelhüterin. Der Orden der Stille schickt mich, nicht um zu drohen, sondern um zu bitten.',
       'Vor vierhundert Jahren hat dieses Wesen die Welt zerbrochen. Unsere erste Priorin, Hesmet Stillwasser, hat mit den Kristallschmieden Uldruns die Knoten versiegelt. Seitdem halten wir Wache.',
       'Du hast das Siegel im Ahnenhain geöffnet. Gib uns den Splitter, und wir schließen es wieder, bevor es zu spät ist.',
-      'Du willst nicht? Dann wisse: Unsere Stillsteine stehen bereits um den Ahnenhain. Sie dämpfen die Ströme, bis er wieder schläft. Prior Anselm wird nicht warten.',
+      'Du willst nicht? Dann wisse: In Stillfurt laden unsere Brüder bereits die Stillsteine. Sind sie voll, legen wir sie um den Ahnenhain, und er schläft wieder. Prior Anselm wird nicht warten.',
     ] },
   ],
   anselm: [
@@ -401,7 +401,7 @@ export const DIALOGUE = {
       'Du hast die Linien gelesen. Drei Steine, die jeder für Grenzsteine hielt. Grenzen waren es ja auch, nur nicht zwischen Feldern.',
       'Hier haben sie ihn eingeschlossen. Nicht in diesem Stein. Darunter, wo die Ströme sich kreuzen und keiner sie mehr hört.',
       'Wer er ist? Jemand, der zu genau zugehört hat. Der glaubte, er wüsste, was gut für alle ist. Er hat sich geirrt. Er weiß es.',
-      'Das Siegel ist das Schloss, nicht die Tür. Dein Vater hat die Tür gesucht. Frag den alten Gelehrten, was in den Notizen über eine Kammer steht.',
+      'Das Siegel ist das Schloss, nicht die Tür. Dein Vater hat die Tür gesucht. Frag den alten Gelehrten, was in den Notizen über den Ort steht, wo das Wasser zuerst stand.',
       'Und wenn du sie findest: Hör zuerst zu, bevor du öffnest. Das ist mehr, als ich damals getan habe.',
     ] },
   ],
@@ -456,15 +456,15 @@ export const DIALOGUE = {
     ] },
     { when: { firstWater: 'done' }, lines: [
       'Ich habe den Brief dreimal gelesen. Er hat sie geliebt, Kind. Das steht nirgends darin, und doch steht es in jeder Zeile.',
-      'Drei Knoten, sagt er. Den Klangturm kennst du, das Archiv auch, und die Schächte haben dich schon einmal fast behalten. Geh nicht ohne Vorräte.',
+      'Drei Knoten, sagt er. Im Welkmoor, in der Rabenklamm, bei den Hügelgräbern. Lauter Orte, an die man nicht geht. Geh nicht ohne Vorräte.',
     ] },
     { when: { firstWater: 'active' }, lines: [
-      'Gerlach hat in den alten Flutbüchern geblättert, bis ihm die Kerze ausging. Das Wasser stieg zuerst oben im Archiv, sagt er, hinter einer Wand, die heute rissig ist.',
+      'Gerlach hat in den alten Flutbüchern geblättert, bis ihm die Kerze ausging. Das Wasser im Archiv kam vom Quelltopf des Wendelbachs, sagt er, oben im Wald, wo die alte Klause steht.',
       'Wenn dein Vater dort etwas hinterlassen hat, dann für dich. Bring es mir, wenn du magst. Ich will die Hand sehen, die Aleit so lange verschwiegen hat.',
     ] },
     { when: { crossingStreams: 'done' }, lines: [
       'Der Ahnenhain. Deine Mutter ging jedes Frühjahr dorthin, Kräuter schneiden, sagte sie. Ich habe sie nie gefragt, warum gerade dort.',
-      'Gerlach redet von einer Kammer. Pass auf dich auf, Kind. Manche Türen sind aus gutem Grund zu.',
+      'Gerlach redet von einer Klause im Wald. Pass auf dich auf, Kind. Manche Türen sind aus gutem Grund zu.',
     ] },
     { when: { crossingStreams: 'active' }, lines: [
       'Grenzsteine, die keine Grenzen markieren? Gerlach hat mir eine halbe Stunde lang alte Flurkarten erklärt. Ich habe nur die Hälfte verstanden.',
@@ -476,7 +476,7 @@ export const DIALOGUE = {
       'Wohin der Weg auch führt: Hallstein bleibt dein Zuhause.',
     ] },
     { when: { firstBuilders: 'active' }, lines: [
-      'Seit das Wasser im Archiv gesunken ist, sind an den Wänden Zeichen aufgetaucht. Die Fischer aus dem Unterdorf schwören, sie leuchten nachts.',
+      'Im alten Steinbruch Hallgrub sind Zeichen an den Wänden aufgetaucht. Die Steinsucher aus dem Unterdorf schwören, sie leuchten nachts.',
       'Ein Fremder mit hellen Augen hat dich an der Station erwartet? Ich habe niemanden gesehen. Und hier sieht man jeden.',
       'Lies, was die Erbauer hinterlassen haben, auf jeder Ebene. Gerlach wartet schon ungeduldig auf deine Abschriften.',
     ] },
@@ -618,7 +618,7 @@ export const DIALOGUE = {
   hesk: [
     { when: { orderOfSilence: 'active' }, lines: [
       'Stillsteine. Ich habe von ihnen gelesen. Der Orden stellt sie dort auf, wo die Ströme zu laut werden. Sie dämpfen, wie eine Hand auf einer Glocke.',
-      'Um den Ahnenhain? Dann wollen sie Vaelith zurück in den Schlaf drücken. Die Steine werden bewacht sein: alte Wachwerke, die der Orden gelehrt hat zu gehorchen.',
+      'In Stillfurt? Dort laden sie Stillsteine, seit es den Orden gibt. Sie wollen Vaelith zurück in den Schlaf drücken. Die Steine werden bewacht sein: alte Wachwerke, die der Orden gelehrt hat zu gehorchen.',
       'Brich sie. Behutsam, wenn es geht. Und ohne Behutsamkeit, wenn nicht.',
     ] },
     { when: { fatherNotes: 'active' }, lines: [
@@ -640,19 +640,19 @@ export const DIALOGUE = {
     { when: { threeNodes: 'active' }, lines: [
       'Eine Stimmgabel aus Stein und Kristall, sagte ich. Ich lag nicht weit daneben: Die Knoten müssen angeschlagen werden, einer nach dem anderen.',
       'Leg den Splitter an, und lose Glut tritt aus. Verwerfungen formen sich daraus wie an den bröckelnden Siegeln. Halt stand, bis der Knoten ruhig klingt.',
-      'Im Klangturm neben der Glocke. Im Archiv an der alten Quelle. In den Schächten, in der Halle des Schachtbrechers.',
+      'Im Steinkreis des Welkmoors. Im Kessel der Rabenklamm. Im Steinkreis der Hügelgräber. Drei Orte, die die Leute meiden, und jetzt weiß ich, warum.',
     ] },
     { when: { firstWater: 'done' }, lines: [
-      'Eine Kammer, in der die Erbauer die Ströme führten, und dein Vater saß mittendrin und schrieb Briefe. Ich beneide ihn. Und ich bin froh, dass ich nicht an seiner Stelle war.',
+      'Ein Quelltopf, durch den die Erbauer die Ströme führten, und dein Vater saß mittendrin und schrieb Briefe. Ich beneide ihn. Und ich bin froh, dass ich nicht an seiner Stelle war.',
       'Drei Knoten, die gleichzeitig klingen müssen. Das klingt nach einer Stimmgabel aus Stein und Kristall. Lass mir die Abschrift des Briefes da, ich suche nach dem Wort für „klingen“ in der alten Schrift.',
     ] },
     { when: { firstWater: 'active' }, lines: [
-      'Archivar Morvel hat über jede Flut Buch geführt. Die erste stieg nicht unten an der Zisterne, sondern ganz oben, auf der ersten Ebene, aus einer Quelle hinter einer Wand.',
+      'Archivar Morvel hat über jede Flut Buch geführt. Das Wasser, das sein Archiv füllte, kam nicht aus der Zisterne. Es kam vom Quelltopf des Wendelbachs, oben im Wald, durch die alten Leitungen der Erbauer.',
       'Die Wand gibt es noch. Sie ist rissig geworden, als das Wasser sank. Brich sie auf, vorsichtig, und sieh nach, was dahinter liegt.',
     ] },
     { when: { crossingStreams: 'done' }, lines: [
       'Im Ahnenhain! Unter den Toten, natürlich. Wer würde dort graben? Die Erbauer haben ihr Schloss an den einen Ort gelegt, den jeder in Ruhe lässt.',
-      'Ein Schloss braucht eine Tür. In der zweiten Notiz deines Vaters steht ein Satz, den ich bisher für eine Ortsangabe im Archiv hielt: „Die Kammer, wo das Wasser zuerst stand.“',
+      'Ein Schloss braucht eine Tür. In der zweiten Notiz deines Vaters steht ein Satz, den ich bisher für eine Redensart hielt: „Wo das Wasser zuerst stand.“',
       'Gib mir Zeit mit meinen Büchern. Wenn ich weiß, wo das Wasser zuerst stand, weißt du es als Erster.',
     ] },
     { when: { crossingStreams: 'active' }, lines: [
@@ -666,7 +666,7 @@ export const DIALOGUE = {
       'Ich ordne die Abschriften. Komm wieder, wenn du mehr von dieser Schrift findest. Jede Zeile zählt.',
     ] },
     { when: { firstBuilders: 'active' }, lines: [
-      'Inschriften im Archiv? Aus der Zeit vor dem Bruch? Bring mir Abschriften, jede einzelne, und lass keine Zeile aus!',
+      'Inschriften im Steinbruch Hallgrub? Aus der Zeit vor dem Bruch? Bring mir Abschriften, jede einzelne, und lass keine Zeile aus!',
       'Vierzig Jahre habe ich gebraucht, um drei Wörter dieser Schrift zu lesen. Und du sagst, du verstehst sie einfach?',
     ] },
     { when: { kindleTheFlame: 'done' }, lines: [
@@ -900,7 +900,7 @@ export const DIALOGUE = {
       'Du lebst. Du bist frei. Für ein Leben ist das genug Wahrheit.',
     ] },
     { when: { kaelenRegister: 'active' }, lines: [
-      'Der Stillschrein steht westlich der Höfe, wo der Feldweg in den Wald biegt. Unter der Glocke ohne Klöppel liegt das Register.',
+      'Der Stillschrein steht vor dem Ordenshaus Stillfurt, westlich der Mauer. Unter der Glocke ohne Klöppel liegt das Register.',
       'Lies es. Lies den Eintrag aus dem Herbst deiner Geburt. Und dann zeig es Maren. Danach reden wir.',
     ] },
     { when: 'default', lines: [

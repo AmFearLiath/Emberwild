@@ -629,13 +629,13 @@ export default {
     },
     "firstBuilders": {
       "title": "Inscriptions of the First Builders",
-      "summary": "Finde die Inscriptions of the First Builders im versunkenen Archiv und bring deine Abschriften zu Gerlach.",
-      "description": "Since the water in the archive sank, signs have surfaced on the walls on every level. The stranger at the station called them the names of the first builders. Gerlach has spent forty years on this script.",
+      "summary": "Find the inscriptions of the first builders in Hallgrub Quarry and bring your copies to Gerlach.",
+      "description": "The stranger at the station spoke of the first builders. Gerlach knows where their stone came from: the old Hallgrub quarry east of the Wendelauen, abandoned since the Breaking. Since the station woke, signs have surfaced on its walls that no one saw before.",
       "completeText": "U. and A. Child, these notes were written by your father. And the script he wrote in was his mother tongue.",
       "objectives": {
-        "stone1": "Read the inscription in the Sunken Archive (level 1)",
-        "stone2": "Read the inscription in the Sunken Archive (level 2)",
-        "stone3": "Read the inscription by the cistern (level 3)",
+        "stone1": "Read the inscription on the western quarry face",
+        "stone2": "Read the inscription in the builders' lodge",
+        "stone3": "Read the inscription on the unfinished seal stone",
         "decode": "Bring your copies to Gerlach in Hallstein"
       }
     },
@@ -643,7 +643,7 @@ export default {
       "title": "Where the Streams Cross",
       "summary": "Read the builders' bearing stones in the Wendelauen and follow their streams to where they cross.",
       "description": "Gerlach knows three boundary stones from old field maps that never matched any boundary. If they are bearing stones of the first builders, they point somewhere. Your Weave-sight shows you what runs beneath them.",
-      "completeText": "A lock needs a door. \"The chamber where the water first stood.\" Give me time with my books.",
+      "completeText": "A lock needs a door. \"Where the water first stood.\" Give me time with my books.",
       "objectives": {
         "peil1": "Read the bearing stone by the field road",
         "peil2": "Read the bearing stone at the west farm",
@@ -654,24 +654,24 @@ export default {
     },
     "firstWater": {
       "title": "Where the Water First Stood",
-      "summary": "Find the hidden chamber on the first level of the Sunken Archive, where the water first rose.",
-      "description": "Archivist Morvel kept a record of every flood. The first one did not rise at the cistern but on the topmost level, from a spring behind a wall that has cracked since the water sank. Your father wrote of \"the chamber where the water first stood\".",
+      "summary": "Find the spring of the Wendel brook and the hermitage where your father worked.",
+      "description": "Archivist Morvel kept a record of every flood. The water that filled the archive did not come from the cistern but from the spring of the Wendel brook, up in the woods. A hermitage stands there that belongs to no one. Your father wrote of the place \"where the water first stood\".",
       "completeText": "He loved her, child. It is written nowhere in this letter, and yet it is in every line.",
       "objectives": {
-        "spring": "Break through the cracked wall on level 1 of the archive and examine the old spring",
-        "desk": "Read what your father left on his desk",
+        "spring": "Examine the spring by the hermitage on the Wendel brook",
+        "desk": "Read what your father left in his workshop",
         "report": "Bring your father's letter to Maren"
       }
     },
     "threeNodes": {
       "title": "Three Streams, One Tone",
-      "summary": "Attune the three nodes your father named with the shard: in the Chiming Tower, in the archive and deep in the shafts.",
-      "description": "Your father wrote that a key alone is not enough: the three streams must sound at once. Their nodes lie in the Chiming Tower, in the Sunken Archive and deep in the Ember Shafts. Gerlach warns that loose embers will break out when you touch them.",
+      "summary": "Attune the three nodes your father named with the shard: in the Witherfen, in Raven Gorge and beneath the Barrows.",
+      "description": "Your father wrote that a key alone is not enough: the three streams must sound at once. Their nodes lie in the Witherfen, where the withering began, in the basin of Raven Gorge and in the stone circle of the Barrows. Gerlach warns that loose embers will break out when you touch them.",
       "completeText": "My candle flames all lean the same way now. Towards the Ancestors' Grove.",
       "objectives": {
-        "bell": "Attune the node beside the silent bell in the Chiming Tower",
-        "archive": "Attune the node at the old spring in the archive (level 1)",
-        "shaft": "Attune the node in Shaftbreaker's hall (Ember Shafts, level 2)",
+        "bell": "Attune the node in the stone circle of the Witherfen",
+        "archive": "Attune the node in the basin of Raven Gorge",
+        "shaft": "Attune the node in the stone circle of the Barrows",
         "report": "Tell Gerlach that the streams are sounding"
       }
     },
@@ -691,12 +691,12 @@ export default {
     "orderOfSilence": {
       "title": "Keepers of the Silence",
       "summary": "A grey-robed envoy of the Order of Silence waits at Hallstein's gate. The Order wants Vaelith sealed again.",
-      "description": "Word of the open seal has travelled fast. The Order of Silence, keepers of the seals since the Breaking, has sent an envoy to Hallstein, and grey stones have risen around the Ancestors' Grove overnight.",
+      "description": "Word of the open seal has travelled fast. The Order of Silence, keepers of the seals since the Breaking, has sent an envoy to Hallstein. At Stillford, the Order's old house by the ford, the brothers are charging still stones meant to close the seal again.",
       "completeText": "They are not wrong to fear me. They are only wrong about what fear should make them do.",
       "objectives": {
         "brida": "Speak with the envoy of the Order at the gate",
         "hesk": "Ask Gerlach about the Order's still stones",
-        "stones": "Break the still stones around the Ancestors' Grove",
+        "stones": "Break the still stones at Stillford Priory",
         "report": "Tell Vaelith what the Order is doing"
       }
     },
@@ -735,10 +735,10 @@ export default {
     "kaelenRegister": {
       "title": "The Register of Silence",
       "summary": "Kaelen knows where the Order kept its register of children with ember in their aura.",
-      "description": "Before he left the Order, Kaelen served at a wayside still shrine west of the farms. Its register lists every child the Order \"kept\". He wants you to read it, and then to show it to Maren.",
+      "description": "Before he left the Order, Kaelen served at the still shrine outside Stillford Priory. Its register lists every child the Order \"kept\". He wants you to read it, and then to show it to Maren.",
       "completeText": "I wrote \"not to be found\" and closed the file. It was the only true thing I ever did for the Order.",
       "objectives": {
-        "shrine": "Open the Order's still shrine in the western Wendelauen",
+        "shrine": "Open the still shrine outside Stillford Priory",
         "register": "Read the Order's register",
         "maren": "Show the register to Maren",
         "kaelen": "Return to Kaelen"
@@ -932,9 +932,21 @@ export default {
     "catacombs": "The Sunken Archive",
     "belltower": "The Chiming Tower",
     "hollow": "The Ember Shafts",
-    "ashthrone": "The Silent Station"
+    "ashthrone": "The Silent Station",
+    "hallgrub": "Hallgrub Quarry",
+    "klause": "Ulrek's Hermitage",
+    "welkmoor": "The Witherfen",
+    "rabenklamm": "Raven Gorge",
+    "huegelgraeber": "The Barrows",
+    "stillfurt": "Stillford Priory"
   },
   "areas_sub": {
+    "hallgrub": "Where the stone of the seals was cut",
+    "klause": "At the spring of the Wendel brook",
+    "welkmoor": "Where the withering began",
+    "rabenklamm": "Where the ravens never fall silent",
+    "huegelgraeber": "The old ones sleep beneath the grass",
+    "stillfurt": "A house of the Order of Silence",
     "greyfields": "Where the harvest never came",
     "belltower": "The bell still tolls for no one",
     "catacombs": "Below the chapel, the water remembers",
