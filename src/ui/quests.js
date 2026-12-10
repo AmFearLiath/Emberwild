@@ -46,7 +46,7 @@ export class QuestLog {
     if (!this.sel || Q.state(this.sel) === 'locked') this.sel = (Q.focus() || QUESTS[0]).id;
     clear(this.listEl);
     for (const kind of ['main', 'side']) {
-      const grpTitle = kind === 'main' ? (G.t?.('quests_ui.main_quests') || 'The Aethelgard') : (G.t?.('quests_ui.side_quests') || 'Side Quests');
+      const grpTitle = kind === 'main' ? (G.t?.('quests_ui.main_quests') || 'Main Quests') : (G.t?.('quests_ui.side_quests') || 'Side Quests');
       this.listEl.appendChild(el('div', { class: 'grp', text: grpTitle }));
       for (const q of QUESTS.filter((x) => x.kind === kind)) {
         const st = Q.state(q.id);

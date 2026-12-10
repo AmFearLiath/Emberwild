@@ -287,7 +287,7 @@ export const TOWN_WORKERS = {
       optimal: '„Perfekter Fugenschluss! Kein Glutwind wird diese Mauern je durchdringen. Die Gesellen leisten Meisterarbeit.“',
       lowWorkers: '„Große Architektur verlangt viele geschickte Hände. Teilt mir weitere Steinmetze zu!“',
       lowResources: '„Wir brauchen feinen Mörtel und Bauholz für Lehrgerüste, um die Bögen zu vollenden.“',
-      lowTier: '„Ein Zunfthaus mit Zeichensaal würde begabte Steinmetze aus ganz Aethelgard anlocken.“'
+      lowTier: '„Ein Zunfthaus mit Zeichensaal würde begabte Steinmetze aus ganz Ardun anlocken.“'
     }
   },
   lyra: {
@@ -300,7 +300,7 @@ export const TOWN_WORKERS = {
     prefBuilding: 'druid_sanctuary',
     questReq: 'theForgottenGreenhouse',
     questTitle: 'Das vergessene Gewächshaus',
-    masterTitle: 'Erz-Alchemistin von Aethelgard',
+    masterTitle: 'Erz-Alchemistin von Ardun',
     masterTrait: {
       name: 'Transmutation',
       desc: '+30% seltene Alchemie-Essenzen & verlängerte Trankwirkung',

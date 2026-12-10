@@ -53,7 +53,7 @@ function L(id, mod, slots, name, lore, tint = null) {
 export const LEGENDARIES = [
   // ── Ironclad ──
   L('cinderstepGreaves', 'cycloneFireTrail', ['boots'], 'Cinderstep Greaves', 'Every step a coal. Every circle a pyre.', '#ff9a66'),
-  L('pauldronsFallingSky', 'skyfallAftershock', ['shoulders'], 'Pauldrons of the Falling Sky', 'The sky fell on Aethelgard once. These remember how it landed.'),
+  L('pauldronsFallingSky', 'skyfallAftershock', ['shoulders'], 'Pauldrons of the Falling Sky', 'The sky fell on Ardun once. These remember how it landed.'),
   L('bulwarkLastGate', 'rushDrag', ['shield'], 'Bulwark of the Last Gate', 'It held the gate of Hallstein for a night and a day. Then it went looking for the enemy.'),
   L('gaolersGrasp', 'hookCone', ['gloves'], "Gaoler's Grasp", "Ystra's jailers never lost a prisoner. They only lost the keys."),
   L('anvilheart', 'anvilTriple', ['amulet'], 'Anvilheart', 'Beaten three times on a drowned forge, and still it rings.'),
@@ -87,7 +87,7 @@ export const LEGENDARIES = [
   L('embertread', 'dodgeFlameBurst', ['boots'], 'Embertread', 'Run through the fire, and leave it behind you a little bigger.'),
   L('crimsonVow', 'potionNova', ['sword2h'], 'The Crimson Vow', 'Drink to the oath, and let the oath answer.', '#ff9090'),
   L('sashRedTithe', 'potionNova', ['belt'], 'Sash of the Red Tithe', 'Every draught owes a debt. Your enemies settle it.'),
-  L('harvestOfCinders', 'killExplode', ['scythe'], 'Harvest of Cinders', 'In Aethelgard they burned the stubble after the harvest. Now the harvesters burn.'),
+  L('harvestOfCinders', 'killExplode', ['scythe'], 'Harvest of Cinders', 'In Ardun they burned the stubble after the harvest. Now the harvesters burn.'),
   L('bellringersYoke', 'fifthHitShock', ['shoulders'], "Bellringer's Yoke", 'A ringer does not carry the bell. He carries the silence after.'),
   L('crownKeptFlame', 'lightBurn', ['helm'], 'Crown of the Kept Flame', 'The Order kept one flame alight for three hundred years. This was its circlet.'),
   L('beaconOfTheOrder', 'lightBurn', ['staff'], 'Beacon of the First Station', 'The dark backs away from it like a whipped dog.'),

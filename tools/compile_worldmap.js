@@ -287,7 +287,7 @@ console.log(`[Compiler] Vectors extracted:
 // 9. Build Complete Manifest Object
 const manifest = {
   meta: {
-    title: 'Aethelgard – Die Aschelande',
+    title: 'Ardun',
     version: '1.0.0',
     mapVersion,
     worldSeed,

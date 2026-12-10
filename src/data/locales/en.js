@@ -30,7 +30,7 @@ export default {
       "hexweaver": {
         "name": "Threadweaver",
         "res": "Resonance",
-        "desc": "Heir of Aethelgard: weaves threads of the Weave into fire, frost and lightning. Fragile, but devastating."
+        "desc": "Heir of Ardun: weaves threads of the Weave into fire, frost and lightning. Fragile, but devastating."
       },
       "gravecaller": {
         "name": "Echo Caller",
@@ -173,7 +173,7 @@ export default {
         "talents": "Talents",
         "quests": "Quest log",
         "map": "Area Map (Zone)",
-        "worldMap": "Continental World Map (Aethelgard)",
+        "worldMap": "Continental World Map (Ardun)",
         "showItems": "Show items on ground",
         "lootFilter": "Toggle loot filter",
         "pause": "Pause / close",
@@ -1070,7 +1070,7 @@ export default {
       "ic_battleTrance": { "name": "Battle Trance", "desc": "The fight slows down around you." },
       "ic_whirlingGravity": { "name": "Whirling Gravity", "desc": "Iron Cyclone pulls enemies into the storm of steel." },
       "ic_bloodlust": { "name": "Bloodlust", "desc": "You drink from every wound you open." },
-      "ic_juggernaut": { "name": "Juggernaut", "desc": "Nothing in Aethelgard stands in your way for long." },
+      "ic_juggernaut": { "name": "Juggernaut", "desc": "Nothing in Ardun stands in your way for long." },
       "hw_kindling": { "name": "Kindling", "desc": "Your fire catches faster and burns hotter." },
       "hw_searingFocus": { "name": "Searing Focus", "desc": "You aim for the heart of the flame." },
       "hw_smoulderingMind": { "name": "Smouldering Mind", "desc": "Words of burning come quicker to your tongue." },

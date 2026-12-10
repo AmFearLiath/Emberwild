@@ -30,7 +30,7 @@ const SWORD_CLIPS = {
 
 /**
  * Looks: Körper + Färbung + Clips. tint färbt die Kleidung (Material ≠ Haut), skin die Haut/Gesicht (optional).
- * Die Heldenpfade (Story-Bibel): Glutwächter = Erbe Uldruns (dunkler Stahl, Glut), Fadenweber = Erbe Aethelgards
+ * Die Heldenpfade (Story-Bibel): Glutwächter = Erbe Uldruns (dunkler Stahl, Glut), Fadenweber = Erbe Arduns
  * (Indigo, Silber), Echorufer = Erbe beider Welten (Moosgrün, Knochenweiß).
  */
 export const LOOKS = {

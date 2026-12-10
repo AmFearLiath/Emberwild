@@ -22,7 +22,7 @@ export const SHRINES = {
   warding: {
     id: 'warding', name: 'Shrine of the Last Watch', color: '#fff2c0', duration: 8,
     stats: {}, flags: { invulnerable: true },
-    banner: 'Untouchable', line: 'For a few heartbeats, nothing in Aethelgard can touch you.',
+    banner: 'Untouchable', line: 'For a few heartbeats, nothing in Ardun can touch you.',
   },
   kindling: {
     id: 'kindling', name: 'Shrine of Kindling', color: '#ffa04a', duration: 30,

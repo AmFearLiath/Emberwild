@@ -1,4 +1,4 @@
-// Master World & Province Progression System ("Aethelgard & Provinzen")
+// Master World & Province Progression System ("Ardun & Provinzen")
 // Controls Sanctuary Quest Zones, Claimable Outposts, Staged Castle & Territory Expansion,
 // Centralized Regional Upkeep, and Minimal Starter Settlement State.
 import { G } from '../core/G.js';

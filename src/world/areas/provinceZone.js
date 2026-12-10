@@ -2,7 +2,7 @@
  * src/world/areas/provinceZone.js
  * 
  * Emberwild Dynamic Provincial Zone Generator (On-Demand 2.5D World).
- * Generates an explorable 180×180m wilderness zone for any active province on Aethelgard:
+ * Generates an explorable 180×180m wilderness zone for any active province on Ardun:
  * - Biome-adaptive terrain, palette & atmosphere across all 13 macro biomes.
  * - Procedural sector placement deterministically seeded by province ID & geography.
  * - Central Provincial Sanctuary with floating heart crystal, guardian pillars & altar fire.
@@ -172,7 +172,7 @@ const BIOME_PALETTES = {
 export default {
   id: 'province',
   name: 'Provinz-Zone',
-  subtitle: 'Die Weiten von Aethelgard',
+  subtitle: 'Die Weiten von Ardun',
   music: 'town',
   ambience: 'town',
   footstep: 'dirt',

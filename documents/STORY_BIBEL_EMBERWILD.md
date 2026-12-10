@@ -34,7 +34,7 @@ Daraus folgt ohne Widerspruch zu beiden Quellen:
 | Begriff | Festlegung |
 |---|---|
 | **Die Welt** | Ein Planet mit zwei bewohnten Schichten. Ober- und Unterwelt sind **physische Orte**: Oberfläche und ein riesiges Höhlen- und Hallensystem darunter. Keine Jenseits- oder Paralleldimension. **[Festlegung]** |
-| **Aethelgard** | Name der Oberwelt-Königreiche (übernommen aus `concept_fusion/05`). Landwirtschaft, Handwerk, natürliche Magie. |
+| **Ardun** | Name der Oberwelt (früher „Aethelgard“). Landwirtschaft, Handwerk, natürliche Magie. Klingt bewusst verwandt mit Uldrun: Vor dem Bruch waren beide eine Welt. **[Festlegung, 10.12.2026]** Karte und Reiche: `WELTKONZEPT_ARDUN.md`. |
 | **Uldrun** | Name der Unterwelt, das „Reich unter dem Stein“. Kristall-Technik, Energieanlagen, alte Stationen, ein König. **[Festlegung]** |
 | **Das Geflecht** | Vaeliths Körper: Ströme aus Lebenskraft zwischen Knoten. Für die meisten unsichtbar. |
 | **Glut** | Der sichtbare Funke, wo Geflecht-Energie in die Welt tritt: Leuchten in Kristallen, Funken über Knoten, das Glimmen in der Aura des Helden. Daher der Name *Emberwild*. **[Festlegung]** |
@@ -217,7 +217,7 @@ Das setzt Vaelith-Konzept 4.3 und 4.11 um, ohne künstliche Sperren.
 | Alt | Pfad | Erbe | Spielstil | Ressource |
 |---|---|---|---|---|
 | Ironclad | **Glutwächter / Glutwächterin** | Uldrun: Kristallpanzer, Energieschläge, Schildtechnik | Nahkampf, robust | **Glut** (baut sich im Kampf auf) |
-| Hexweaver | **Fadenweber / Fadenweberin** | Aethelgard: webt Geflechtfäden zu Feuer, Frost und Blitz | Fernkampf, Magie | **Resonanz** |
+| Hexweaver | **Fadenweber / Fadenweberin** | Ardun: webt Geflechtfäden zu Feuer, Frost und Blitz | Fernkampf, Magie | **Resonanz** |
 | Gravecaller | **Echorufer / Echoruferin** | Beides: ruft gespeicherte Signaturen aus dem Stationsnetz als **Echos** herbei, statt Tote zu erwecken | Beschwörung, Flüche | **Essenz** |
 
 Fähigkeitsnamen werden beim Umbau der Fertigkeiten im Ton der Pfade neu vergeben (Untote → Echos, Knochen → Kristall,
@@ -238,7 +238,7 @@ Flüche → Störungen im Geflecht).
 
 ## 8. Offen gebliebene Punkte (bewusst nicht festgelegt)
 
-- Welche Namen die Königreiche vor dem Bruch trugen: Vorschlag in `WELTKONZEPT_AETHELGARD.md` (Azgaar-Namen der
+- Welche Namen die Königreiche vor dem Bruch trugen: Vorschlag in `WELTKONZEPT_ARDUN.md` (Azgaar-Namen der
   verhüllten Reiche). Die Versiegelung leitete Hesmet Stillwasser (siehe Abschnitt 4).
 - Ob der König von Uldrun noch lebt (Auflösung Akt III).
 - Die Science-Fantasy-Ausprägung in Uldrun im Detail (Architektur, Technik-Look) für die Asset-Phase.

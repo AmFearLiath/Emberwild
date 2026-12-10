@@ -459,7 +459,7 @@ export class ProvinceQuestManager {
   open(province = null) {
     this.currentProvince = province || G.playerZone || G.character?.playerZone || {
       id: 1,
-      fullName: 'Grenzlande von Aethelgard',
+      fullName: 'Grenzlande von Ardun',
       stateName: 'Bria'
     };
     this.isOpen = true;
@@ -502,7 +502,7 @@ export class ProvinceQuestManager {
           <div class="pq-npc-avatar">${cmd.avatar || '🛡️'}</div>
           <div class="pq-title-box">
             <div class="pq-npc-name">${cmd.fullName || cmd.name}</div>
-            <div class="pq-npc-title">${cmd.title || 'Vorposten-Kommandant'} (${prov.stateName || 'Aethelgard'})</div>
+            <div class="pq-npc-title">${cmd.title || 'Vorposten-Kommandant'} (${prov.stateName || 'Ardun'})</div>
           </div>
         </div>
         <button class="pq-close-btn" id="pq-btn-close">&times;</button>

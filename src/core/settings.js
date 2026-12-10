@@ -34,7 +34,7 @@ export const ACTIONS = [
   { id: 'talents', label: 'Talents', group: 'Interface', keys: ['KeyN'] },
   { id: 'quests', label: 'Quest log', group: 'Interface', keys: ['KeyJ'] },
   { id: 'map', label: 'Map (Zone)', group: 'Interface', keys: ['Tab'] },
-  { id: 'worldMap', label: 'Weltkarte (Aethelgard)', group: 'Interface', keys: ['KeyM'] },
+  { id: 'worldMap', label: 'Weltkarte (Ardun)', group: 'Interface', keys: ['KeyM'] },
   { id: 'showItems', label: 'Show items on ground', group: 'Interface', keys: ['AltLeft', 'AltRight'] },
   { id: 'lootFilter', label: 'Toggle loot filter', group: 'Interface', keys: ['KeyY'] },
   { id: 'pause', label: 'Pause / close', group: 'Interface', keys: ['Escape'] },

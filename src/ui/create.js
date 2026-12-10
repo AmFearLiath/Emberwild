@@ -34,7 +34,7 @@ const CSS = `
 
 export const CLASS_INFO = [
   { id: 'ironclad', name: 'Glutwächter', res: 'Glut', desc: 'Erbe Uldruns: Kristallpanzer, Schild und Energieschläge. Die Glut wächst mit jedem Treffer.', defaultPortrait: 'assets/icons/portraits/classes/warrior/Barbarian_1.png' },
-  { id: 'hexweaver', name: 'Fadenweber', res: 'Resonanz', desc: 'Erbe Aethelgards: webt Fäden des Geflechts zu Feuer, Frost und Blitz. Zerbrechlich, aber verheerend.', defaultPortrait: 'assets/icons/portraits/classes/mage/Monk_1.png' },
+  { id: 'hexweaver', name: 'Fadenweber', res: 'Resonanz', desc: 'Erbe Arduns: webt Fäden des Geflechts zu Feuer, Frost und Blitz. Zerbrechlich, aber verheerend.', defaultPortrait: 'assets/icons/portraits/classes/mage/Monk_1.png' },
   { id: 'gravecaller', name: 'Echorufer', res: 'Essenz', desc: 'Erbe beider Welten: ruft gespeicherte Signaturen als Echos herbei und stört das Geflecht seiner Feinde.', defaultPortrait: 'assets/icons/portraits/classes/necromancer/Necromancer_1.png' },
 ];
 

@@ -1,4 +1,4 @@
-# Weltkonzept Aethelgard – die Azgaar-Karte als Oberwelt
+# Weltkonzept Ardun – die Azgaar-Karte als Oberwelt
 
 Stand: 10.12.2026 · Grundlage: `src/data/world_manifest.json` (aus `downloads/assets/azgaars.map`),
 `STORY_BIBEL_EMBERWILD.md`, `story/emberwild-grundlagen.md`.
@@ -10,7 +10,7 @@ Markierungen wie in der Story-Bibel: **[Vorschlag]** = zur Prüfung, **[Festlegu
 
 ## 1. Grundidee
 
-**[Vorschlag]** Die Azgaar-Karte **ist Aethelgard**, die Oberwelt. Uldrun liegt *darunter* und erscheint nicht als
+**[Vorschlag]** Die Azgaar-Karte **ist Ardun**, die Oberwelt. Uldrun liegt *darunter* und erscheint nicht als
 Fläche auf der Karte, sondern nur über **Abstiege** (alte Schächte, Stationen), die an festen Orten der Oberwelt liegen.
 
 Die Karte hat 11 Reiche. Vier sind offen (Bria, Malsckenia, Swavia, Montria), sieben verhüllt. Das passt fast
@@ -92,7 +92,7 @@ Glutschächte, stille Station) gelten als Orte dieser einen Provinz.
 Erster Akt mit Reisen über die Weltkarte. Drei Stränge, die man in beliebiger Reihenfolge spielt, dann ein Finale:
 
 1. **Die Siegelkarte (Stille Lande).** Prior Anselm geleitet den Helden nach Hesmetsruh. Im Großen Register liegt
-   Hesmets Siegelkarte: alle Knoten Aethelgards, versiegelte wie gebrochene. **Spielmechanisch schaltet das die
+   Hesmets Siegelkarte: alle Knoten Arduns, versiegelte wie gebrochene. **Spielmechanisch schaltet das die
    Knoten-Ebene der Weltkarte frei.** Nicht alle im Orden sind mit dem Schwur einverstanden.
 2. **Die Krone (Malsken).** In Sternhafen hat man gehört, dass Knoten wieder klingen. Der König will sie für Handel und
    Verteidigung nutzen. Vaelith schweigt dazu, wie er geschworen hat. Der Held entscheidet, ob er der Krone hilft.
@@ -164,7 +164,7 @@ und sollte nicht jedes Biom färben.
 | frost_peaks | Frostgipfel | Hochgebirge |
 | blight_fen | Seuchenmoor | Welkmoor *(nach dem „Welken“ der Wendelauen)* |
 
-Auch der Kartentitel „Aethelgard – Die Aschelande“ wird zu **„Aethelgard“**.
+Der Kartentitel „Aethelgard – Die Aschelande“ heißt jetzt **„Ardun“** (umgesetzt).
 
 ### Wortbausteine für erzeugte Ortsnamen
 Damit 900 Orte nach Emberwild klingen, setzt der Generator Namen aus Bausteinen je Reich zusammen:
@@ -220,6 +220,36 @@ Kloster, Hain) statt sieben handgebauter Gebiete. Derselbe Baukasten trägt spä
   3. Liegt das Ziel woanders, zeigt der Marker zum nächsten Wegweiser („Reise nach …“), und auf Reise- und Weltkarte
      ist das Ziel markiert.
 
+## 6c. Die Karte von Uldrun **[Vorschlag, 10.12.2026]**
+
+Ja, Uldrun braucht eine eigene Karte, aber **keine zweite Azgaar-Karte**. Uldrun ist kein Kontinent, sondern ein
+Hallen- und Stollensystem. Gereist wird dort über die **Stationen**, das alte Transportnetz (Story-Bibel, Abschnitt 2).
+Deshalb ist die Karte von Uldrun ein **Netzplan**, kleiner und schematisch, wie ein Plan von Bahnlinien:
+
+- **Knoten des Plans:** Stationen und große Hallen, etwa **15–20 Orte** zum Start.
+- **Linien:** Stollen und Strömungsbahnen zwischen ihnen. Gebrochene Linien sind gestrichelt und erst nach einer
+  Quest befahrbar.
+- **Bezug zur Oberwelt:** Jede Station liegt unter einem Punkt in Ardun. Der Plan zeigt das als Hinweis
+  („unter Erzhalden“), und auf der Ardun-Karte erscheinen geöffnete Stationen als kleine Kristallzeichen. So
+  verbinden sich beide Karten, ohne dass Uldrun eine Geländekarte braucht.
+- **Freischalten:** Eine Station ist erreichbar, sobald die Signatur des Helden dort registriert ist. Das ist
+  dieselbe Mechanik wie Wiederkehr und Schnellreise heute.
+- **Darstellung:** Dieselbe Weltkarten-Oberfläche mit einem Umschalter **Ardun / Uldrun**. Der Plan ist Handarbeit
+  in einer Datendatei (`src/data/uldrunNetwork.js`), kein Generator.
+
+Bezirke für den Start **[Vorschlag]**:
+
+| Bezirk | Lage unter Ardun | Inhalt |
+|---|---|---|
+| **Erzhalden-Schacht** | unter Mondrach | Der erste Abstieg, Grenzstation, Händler und Zöllner. Einstieg in Akt III. |
+| **Die Tiefenwerke** | unter Malsken | Energieanlagen, Maschinenhallen, die Leitungen, deren Ende man in den Glutschächten sah. |
+| **Die Kristallschmieden** | unter den Stillen Landen | Wo Uldruns Siegelkristalle entstanden. Gegenstück zum Orden der Stille. |
+| **Die Königshallen** | unter der Brannmark | Hauptstadt Uldruns, Sitz Ulreks. Liegt bewusst unter der Heimat des Helden. |
+| **Die stillen Linien** | unter Okumira | Gebrochene Strecken unter den Bruchlanden. Gesperrt bis zum Endspiel. |
+
+Dass die Königshallen unter der Brannmark liegen, erklärt, warum Ulrek Aleit in Wendelhain fand und warum die
+stille Station so nah an Hallstein liegt.
+
 ## 7. Technische Umsetzung (Reihenfolge)
 
 0. **Wegweiser, Reisekarte, Marker über Orte und Provinzen** (6b) und **Schauplatz-Baukasten** (6a), dann Akt I
@@ -237,7 +267,8 @@ Kloster, Hain) statt sieben handgebauter Gebiete. Derselbe Baukasten trägt spä
 ## 8. Offene Entscheidungen
 
 **[Festlegung, 10.12.2026]** Reichsnamen, Hauptstädte, alte Namen der verhüllten Reiche und Grobriss Akt II wie
-vorgeschlagen. Der Name **Aethelgard** wird ersetzt (Name offen).
+vorgeschlagen. Die Oberwelt heißt **Ardun** statt Aethelgard (umgesetzt in Code, Texten und Story-Bibel).
+Ardun klingt bewusst verwandt mit Uldrun: Vor dem Bruch waren beide eine Welt.
 
 - ❓ Reichsnamen und Hauptstädte (Abschnitt 2).
 - ❓ Verhüllte Reiche behalten ihre Azgaar-Namen als alte Namen: ja oder nein?

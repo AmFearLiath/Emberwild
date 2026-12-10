@@ -694,7 +694,7 @@ class VaelithPortalApp {
         <div class="v-container">
           <!-- Dignified, compact section header without sprawling 5-line clutter -->
           <div class="v-section-head v-section-head-compact">
-            <div class="v-eyebrow">AETHELGARD & KAELOR · ATLAS DER ZWEI WELTEN</div>
+            <div class="v-eyebrow">ARDUN & ULDRUN · ATLAS DER ZWEI WELTEN</div>
             <h2 class="v-title-monumental v-title-compact">Die Reiche von Vaelith</h2>
             <p class="v-lead-text">
               Zwei getrennte Zivilisationen, verbunden durch ein uraltes Geflecht. Wähle eine Weltansicht als Hauptkategorie oder erkunde direkt die regionalen Zonen.
@@ -711,7 +711,7 @@ class VaelithPortalApp {
               <div class="v-dmc-bg" style="background-image: linear-gradient(180deg, rgba(13,12,11,0.2) 0%, rgba(13,12,11,0.94) 100%), url('assets/portal/overworld.jpg');"></div>
               <div class="v-dmc-content">
                 <div class="v-dmc-badge">☀️ HAUPTKATEGORIE: OBERWELT</div>
-                <h3 class="v-dmc-title">Aethelgard · Sonnenglanz & Bollwerk</h3>
+                <h3 class="v-dmc-title">Ardun · Sonnenglanz & Bollwerk</h3>
                 <p class="v-dmc-desc">
                   Weite Steppen, der Zufluchtsort Hallstein und die nebelverhangenen Wendelauen. Geprägt von Fachwerk, Quaderstein und wärmenden Schmiedefeuern.
                 </p>

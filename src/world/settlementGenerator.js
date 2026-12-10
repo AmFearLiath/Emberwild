@@ -68,7 +68,7 @@ export class SettlementGenerator {
     const layout = {
       id: burgId,
       name: burg.name,
-      fullName: `${burg.name} · ${province?.fullName || 'Aethelgard'}`,
+      fullName: `${burg.name} · ${province?.fullName || 'Ardun'}`,
       provinceId: province?.id || 1,
       provinceName: province?.name || 'Provincia',
       biome: province?.biome || 'cinder_tundra',

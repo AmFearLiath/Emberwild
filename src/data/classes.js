@@ -100,7 +100,7 @@ export const CLASSES = {
   hexweaver: {
     id: 'hexweaver',
     name: 'Threadweaver',
-    title: 'Heir of Aethelgard',
+    title: 'Heir of Ardun',
     blurb: 'Pulls threads from the Weave and braids them into fire, frost and lightning. Fragile, and the last thing many a warden ever sees.',
     color: '#5aa2ff',
     lightColor: '#a9c8ff',

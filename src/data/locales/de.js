@@ -30,7 +30,7 @@ export default {
       "hexweaver": {
         "name": "Fadenweber",
         "res": "Resonanz",
-        "desc": "Erbe Aethelgards: webt Fäden des Geflechts zu Feuer, Frost und Blitz. Zerbrechlich, aber verheerend."
+        "desc": "Erbe Arduns: webt Fäden des Geflechts zu Feuer, Frost und Blitz. Zerbrechlich, aber verheerend."
       },
       "gravecaller": {
         "name": "Echorufer",
@@ -173,7 +173,7 @@ export default {
         "talents": "Talentbaum",
         "quests": "Quest-Tagebuch",
         "map": "Gebietskarte (Zone)",
-        "worldMap": "Große Weltkarte (Aethelgard)",
+        "worldMap": "Große Weltkarte (Ardun)",
         "showItems": "Gegenstandsnamen am Boden",
         "lootFilter": "Beutefilter umschalten",
         "pause": "Pause / Schließen",
@@ -1070,7 +1070,7 @@ export default {
       "ic_battleTrance": { "name": "Kampftrance", "desc": "Der Kampf verlangsamt sich um dich herum." },
       "ic_whirlingGravity": { "name": "Wirbelnde Schwerkraft", "desc": "Eisenwirbel zieht Feinde in den Mahlstrom aus Stahl." },
       "ic_bloodlust": { "name": "Blutdurst", "desc": "Du labst dich an jeder Wunde, die du schlägst." },
-      "ic_juggernaut": { "name": "Koloss", "desc": "Nichts in Aethelgard steht dir lange im Weg." },
+      "ic_juggernaut": { "name": "Koloss", "desc": "Nichts in Ardun steht dir lange im Weg." },
       "hw_kindling": { "name": "Zunder", "desc": "Dein Feuer fängt schneller und brennt heißer." },
       "hw_searingFocus": { "name": "Sengender Fokus", "desc": "Du zielst direkt ins Herz der Flamme." },
       "hw_smoulderingMind": { "name": "Glimmender Geist", "desc": "Brennende Worte kommen dir leichter über die Lippen." },

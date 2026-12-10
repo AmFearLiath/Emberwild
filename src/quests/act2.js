@@ -291,7 +291,7 @@ export class CrossingStreams {
     stone.rotation.z = 0.12; stone.rotation.x = -0.06;
     stone.castShadow = true; stone.receiveShadow = true;
     group.add(stone);
-    // die Kristallkappe (Uldrun) auf dem Stein (Aethelgard): das Zeichen der Erbauer
+    // die Kristallkappe (Uldrun) auf dem Stein (Ardun): das Zeichen der Erbauer
     const read = this.read(id);
     const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 0), new THREE.MeshStandardMaterial({
       color: 0x9fd4ff, emissive: 0x6ab8ff, emissiveIntensity: read ? 1.6 : 0.5, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.92,

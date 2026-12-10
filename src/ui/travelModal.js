@@ -2,7 +2,7 @@
  * src/ui/travelModal.js
  * 
  * Emberwild Travel Planner & Expedition Dispatcher (Macro-to-Micro Transition).
- * Manages travel planning from the current province to any active destination on Aethelgard:
+ * Manages travel planning from the current province to any active destination on Ardun:
  * - 3 Travel Modes: Marsch zu Fuß (Trek), Im Reitsattel (Mount-Expedition), Schrein-Resonanz (Portal-Sprung).
  * - Live distance & route calculation.
  * - Resource validation (Proviant / Gold / Flammen-Essenz).

@@ -418,7 +418,7 @@ export class AdminItemManagerModule {
         rarity: 'rare',
         civilization: 'oberwelt',
         tier: 1,
-        lore: 'In den Tiefen von Aethelgard geschmiedet.',
+        lore: 'In den Tiefen von Ardun geschmiedet.',
         icon: '📦',
         image: 'assets/icons/crafting/ore/Ore_1.png',
         stats: {},

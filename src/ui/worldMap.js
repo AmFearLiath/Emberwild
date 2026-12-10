@@ -1,8 +1,8 @@
 /**
  * src/ui/worldMap.js
  * 
- * Emberwild Continental World Map (Aethelgard Macro View).
- * Displays the 294 provinces of Aethelgard generated from Azgaar's Map Generator.
+ * Emberwild Continental World Map (Ardun Macro View).
+ * Displays the 294 provinces of Ardun generated from Azgaar's Map Generator.
  * Key features:
  * - High-performance 2D Canvas with smooth Pan & Zoom.
  * - Renders landmass, coastlines, state/province borders, and trade routes via Path2D vectors.
@@ -310,7 +310,7 @@ export class WorldMapUI {
 
   _buildDOM() {
     // Header
-    this.titleEl = el('div', { class: 'wm-title' }, 'Aethelgard');
+    this.titleEl = el('div', { class: 'wm-title' }, 'Ardun');
     this.subTitleEl = el('div', { class: 'wm-subtitle' }, G.t?.('worldmap.subtitle') || 'Die Welklande & Reiche der Ersten Flamme');
     this.statsPillEl = el('div', { class: 'wm-stats-pill' });
     this.closeBtnEl = el('button', { class: 'wm-close-btn', text: '×', onclick: () => this.close() });
