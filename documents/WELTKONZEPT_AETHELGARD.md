@@ -1,0 +1,198 @@
+# Weltkonzept Aethelgard – die Azgaar-Karte als Oberwelt
+
+Stand: 10.12.2026 · Grundlage: `src/data/world_manifest.json` (aus `downloads/assets/azgaars.map`),
+`STORY_BIBEL_EMBERWILD.md`, `story/emberwild-grundlagen.md`.
+
+Markierungen wie in der Story-Bibel: **[Vorschlag]** = zur Prüfung, **[Festlegung]** = entschieden.
+❓ markiert Entscheidungen, die du treffen solltest.
+
+---
+
+## 1. Grundidee
+
+**[Vorschlag]** Die Azgaar-Karte **ist Aethelgard**, die Oberwelt. Uldrun liegt *darunter* und erscheint nicht als
+Fläche auf der Karte, sondern nur über **Abstiege** (alte Schächte, Stationen), die an festen Orten der Oberwelt liegen.
+
+Die Karte hat 11 Reiche. Vier sind offen (Bria, Malsckenia, Swavia, Montria), sieben verhüllt. Das passt fast
+wörtlich zur Geschichte:
+
+- **Offene Reiche:** Dort halten die Siegel. Das Geflecht ist gedämpft, aber intakt; Straßen, Handel und Boten
+  funktionieren. Hier lebt man, ohne vom Geflecht zu wissen.
+- **Verhüllte Reiche:** Dort sind die Knoten beim Bruch **gebrochen**, nicht versiegelt. Über ihnen liegt der
+  **Schleier**: dichter grauer Dunst aus toter Glut, in dem Wege verschwinden, Kompasse kreisen und Verwerfungen
+  wandern. Seit 400 Jahren kommt niemand zuverlässig hindurch. Was dahinter liegt, kennt man nur aus Archiven.
+- **Fortschritt:** Ein Reich entschleiert sich, wenn der Held mit Vaelith dessen Grenzknoten wieder zum Klingen bringt.
+  Das ist exakt das, was er in Akt I schon dreimal getan hat, nur im Großen.
+
+Der Portalname „The Fractured Veil“ und der Reise-Schleier der Weltkarte (`wm-travel-veil`) passen dazu bereits.
+
+### Namen: neu für die offenen, alt für die verhüllten Reiche
+
+**[Vorschlag]** Die Azgaar-Namen klingen fremd (Cersia, Okumira, Gimstia). Statt alles umzubenennen, nutzen wir das:
+
+- Die **offenen Reiche** bekommen Namen im Ton von Hallstein, Wendelauen und Stillwasser.
+- Die **verhüllten Reiche behalten ihre Azgaar-Namen** als **Namen aus der Zeit vor dem Bruch**, wie sie im
+  versunkenen Archiv stehen. Niemand weiß, wie sie heute heißen oder ob es sie noch gibt.
+
+Das beantwortet auch den offenen Punkt der Story-Bibel (Abschnitt 8): „welche Namen die Königreiche vor dem Bruch
+trugen“.
+
+---
+
+## 2. Die vier offenen Reiche
+
+Lage auf der Karte (1920 × 917): Bria im Nordwesten, Montria an der Westküste darunter, Malsckenia als großes
+Mittelreich, Swavia im Norden der Mitte. Die verhüllten Reiche liegen im Osten und Süden.
+
+| Azgaar | Vorschlag | Form | Größe | Charakter und Rolle |
+|---|---|---|---|---|
+| Bria (Grand Duchy) | **Herzogtum Brannmark** | Herzogtum | 9 Provinzen | Heimat. Wendelauen, Hallstein, der Ahnenhain. Ländlich, abgelegen, nah an den drei Strömen. Schauplatz von Akt I. |
+| Malsckenia (Kingdom) | **Königreich Malsken** | Königreich | 34 Provinzen | Das große Mittelreich: Häfen, Märkte, Straßen, alte Haine. Die **Krone** sieht in klingenden Knoten Macht, Handel und Waffen. Politische Bühne von Akt II. |
+| Swavia (Theocracy) | **Die Stillen Lande** | Ordensstaat | 33 Provinzen | Hoheitsgebiet des **Ordens der Stille**. Die erste Priorin Hesmet Stillwasser gründete ihn nach dem Bruch. Ordenshäuser, Siegelwachen, das Register. Verbündet seit dem Schwur, aber misstrauisch. |
+| Montria (Diocese) | **Fürstbistum Mondrach** | Fürstbistum | 14 Provinzen | Gebirge, Frostgipfel, Bergwerke an der Westküste. Hier enden die Händlerwege aus Uldrun (Nebenquest „Händler aus der Tiefe“). Der **erste Abstieg** nach Uldrun. |
+
+### Hauptstädte (Azgaar-Burgen, Vorschlag)
+
+| Azgaar | Vorschlag | Rolle |
+|---|---|---|
+| Bulay (Bria, Startprovinz) | **Hallstein** | Wird zur Story-Stadt. Die Startprovinz heißt in der Karte künftig **Wendelauen**. |
+| Steresch (Malsken, Hafen) | **Sternhafen** | Königssitz, Hafen, Markt. |
+| Skipton (Stille Lande, Hafen) | **Hesmetsruh** | Mutterhaus des Ordens, das Große Register. |
+| Rebrechy (Mondrach, Hafen) | **Erzhalden** | Bischofsstadt über den alten Schächten. |
+
+❓ **Entscheidung:** Gefallen dir die Reichsnamen und Hauptstädte? Andere Namen nehme ich gern auf.
+Die übrigen ~85 Provinzen und Orte der offenen Reiche würde ich nach denselben Wortbausteinen umbenennen
+(siehe Abschnitt 6), nicht von Hand.
+
+---
+
+## 3. Die sieben verhüllten Reiche (Namen vor dem Bruch)
+
+| Name (alt) | Lage | Größe | Was das Archiv weiß **[Vorschlag]** |
+|---|---|---|---|
+| **Okumira** | ganzer Süden | 83 Provinzen | Das Herz des alten Krieges. Hier lenkte Vaelith die Ströme um; hier barsten die meisten Knoten. Die **Bruchlande**. Endspiel. |
+| **Cersia** | Osten | 53 Provinzen | Größtes Königreich vor dem Bruch, Verbündeter Uldruns. Seine Hauptstadt Vale hatte eine Station mitten im Palast. |
+| **Gimstia** | Nordosten | 21 Provinzen | Hafenreich. Seine Flotte brachte Uldrun-Kristall über das Meer. |
+| **Yeonewenia** | Nordosten, Küste | 10 Provinzen | Gelehrtenland. Viele Bücher im versunkenen Archiv stammen von dort. |
+| **Kagaika** | Südosten | 24 Provinzen | Grenzmark gegen Uldruns Hauptstollen. |
+| **Nanu**, **Totomi** | Südostküste | 7 und 6 Provinzen | Kleine Küstenstaaten. Nur in Liedern erhalten. |
+
+Reihenfolge der Entschleierung **[Vorschlag]**: zuerst ein kleines Reich nahe der Mitte (Yeonewenia) als Probe, dann
+Cersia und Gimstia, Okumira zuletzt.
+
+---
+
+## 4. Wie die Geschichte über die Karte läuft
+
+### Akt I – Das Vermächtnis (umgesetzt)
+Bleibt, wo er ist: **Wendelauen** in der Brannmark. Alle Gebiete (Hallstein, Wendelauen, Klangturm, Archiv,
+Glutschächte, stille Station) gelten als Orte dieser einen Provinz.
+
+### Akt II – Das gebrochene Geflecht **[Vorschlag, Grobriss]**
+Erster Akt mit Reisen über die Weltkarte. Drei Stränge, die man in beliebiger Reihenfolge spielt, dann ein Finale:
+
+1. **Die Siegelkarte (Stille Lande).** Prior Anselm geleitet den Helden nach Hesmetsruh. Im Großen Register liegt
+   Hesmets Siegelkarte: alle Knoten Aethelgards, versiegelte wie gebrochene. **Spielmechanisch schaltet das die
+   Knoten-Ebene der Weltkarte frei.** Nicht alle im Orden sind mit dem Schwur einverstanden.
+2. **Die Krone (Malsken).** In Sternhafen hat man gehört, dass Knoten wieder klingen. Der König will sie für Handel und
+   Verteidigung nutzen. Vaelith schweigt dazu, wie er geschworen hat. Der Held entscheidet, ob er der Krone hilft.
+3. **Die Händlerspur (Mondrach).** Die Kristallfassungen für „U.“ führen nach Erzhalden. In den Bergwerken arbeitet man
+   seit Generationen mit Leuten, die „von unten“ kommen, und spricht nicht darüber.
+4. **Finale: Der erste Schleier.** Am Grenzknoten zum ersten verhüllten Reich (Yeonewenia) klingen alle drei Stränge
+   zusammen. Der Schleier reißt auf. Gleichzeitig öffnet sich in Mondrach der Abstieg.
+
+### Akt III – Die verborgene Welt
+Durch den Abstieg in Erzhalden nach **Uldrun**. Die Suche nach Ulrek. (Wie in der Story-Bibel.)
+
+### Danach
+Jedes weitere verhüllte Reich ist ein eigenes Kapitel. Okumira, die Bruchlande, bleibt das Ziel am Ende.
+
+---
+
+## 5. Was jede Provinz trägt
+
+Heute ist jede Provinz dieselbe Wildnis mit Heiligtum, Außenposten, Steinbruch, Kapelle und Gehöft. **[Vorschlag]**:
+
+| Baustein | Heute | Künftig |
+|---|---|---|
+| Schrein | 12 Schreintypen aus ASHFALL („Schrein der Ersten Flamme“) | **Ein Knoten je Provinz**, versiegelt oder gebrochen. Ihn zum Klingen zu bringen ist der Fortschritt der Provinz und bringt den bisherigen Bonus. |
+| Hauptort | nicht betretbar | **Ort aus dem Generator** (Außenposten, Dorf, Stadt) mit Bewohnern und Diensten. |
+| Außenposten mit Kommandant | ja | bleibt, als Wache des jeweiligen Reiches (Ordenswache in den Stillen Landen, Bergmiliz in Mondrach). |
+| Aufträge | säubern, bergen, Kopfgeld | dazu **Ortsaufträge** aus Vorlagen (Vermisste, Lieferungen, Ulreks Notizen, Gerüchte aus Uldrun). |
+| Handgebaute Schauplätze | keine | Nur dort, wo die Hauptquest spielt (siehe unten). |
+
+### Ortsgrößen aus Azgaar
+Die Bevölkerungszahlen der Karte sind für ein Spiel zu groß (jede Burg hat 5.000–36.000). Wir nutzen sie nur
+**relativ**: die größten Orte eines Reiches werden Städte, die mittleren Dörfer, die kleinen Weiler und Lager.
+
+| Stufe | Anteil | Inhalt |
+|---|---|---|
+| Hauptstadt | 1 je Reich | Handgebaut, Story-Schauplatz. |
+| Stadt | ~10 % | Mauer, Markt, Burg oder Ordenshaus, 4–6 Händler. |
+| Dorf | ~50 % | Platz, Brunnen, 6–12 Häuser, Felder, Wirt, Älteste, 1–2 Händler. |
+| Weiler / Lager | ~40 % | 2–4 Hütten, ein Dienst, oft ein Auftrag. |
+
+### Handgebaute Schauplätze für Akt II **[Vorschlag]**
+1. Hesmetsruh, Mutterhaus und Großes Register (Stille Lande)
+2. Sternhafen, Königshof und Hafen (Malsken)
+3. Erzhalden und der erste Schacht (Mondrach)
+4. Der Grenzknoten am Schleier (Malsken, Ostgrenze)
+
+Alles andere entsteht aus dem Generator.
+
+---
+
+## 6. Begriffe und Namen
+
+### Biome (nur die Anzeigenamen ändern, die IDs bleiben)
+**[Vorschlag]** Die Namen stammen noch aus ASHFALL. „Glut“ heißt in Emberwild etwas Bestimmtes (sichtbares Geflecht)
+und sollte nicht jedes Biom färben.
+
+| ID | Heute | Vorschlag |
+|---|---|---|
+| coastal_waters | Küstengewässer | Küstenland |
+| scorched_wastes | Glut-Ödland | Dürrland |
+| barren_crags | Karge Felsen | Felsland |
+| grey_steppes | Graue Steppen | Steppe |
+| grey_fields | Asche-Felder | Auen |
+| ember_woods | Glut-Wälder | Glutwald *(bleibt: Wälder über starken Strömen)* |
+| dark_forest | Dunkelwald | Dunkelwald |
+| whispering_groves | Uralter Hain | Alter Hain |
+| moss_fens | Moosmoore | Moorland |
+| iron_taiga | Eisen-Taiga | Nadelwald |
+| cinder_tundra | Asche-Tundra | Tundra |
+| frost_peaks | Frostgipfel | Hochgebirge |
+| blight_fen | Seuchenmoor | Welkmoor *(nach dem „Welken“ der Wendelauen)* |
+
+Auch der Kartentitel „Aethelgard – Die Aschelande“ wird zu **„Aethelgard“**.
+
+### Wortbausteine für erzeugte Ortsnamen
+Damit 900 Orte nach Emberwild klingen, setzt der Generator Namen aus Bausteinen je Reich zusammen:
+
+- **Brannmark:** -hain, -au, -stein, -wend, -feld · Wendel-, Hall-, Grau-, Linden-, Moor-
+- **Malsken:** -hafen, -burg, -heim, -markt, -brück · Stern-, König-, Salz-, Weiß-, Hoch-
+- **Stille Lande:** -ruh, -wacht, -stille, -kloster · Still-, Schweig-, Hesmet-, Grau-, Kerzen-
+- **Mondrach:** -halden, -grub, -schacht, -fels, -kar · Erz-, Kupfer-, Frost-, Kristall-, Schwarz-
+
+Die Zuordnung ist pro Ort fest (aus der Azgaar-ID gesetzt), also immer derselbe Name.
+
+---
+
+## 7. Technische Umsetzung (Reihenfolge)
+
+1. **Namensschicht** `src/data/worldNames.js`: Reiche, Hauptstädte, Biome, Bausteine. Wird beim Laden über das
+   Manifest gelegt; `world_manifest.json` und `tools/compile_worldmap.js` bleiben unverändert, damit ein neuer
+   Azgaar-Export nichts überschreibt. Startprovinz heißt Wendelauen, ihre Burg Hallstein.
+2. **Knoten statt Schreine** in Manifest-Schicht und Provinz-Zone.
+3. **Dorf-Generator** auf Basis der Hallstein-Bauteile; zuerst nur die Stufe Dorf.
+4. **Ortsaufträge** als Vorlagen auf dem Baukasten von `quests/storyPropsData.js`.
+5. **Akt II** mit den vier handgebauten Schauplätzen.
+
+---
+
+## 8. Offene Entscheidungen
+
+- ❓ Reichsnamen und Hauptstädte (Abschnitt 2).
+- ❓ Verhüllte Reiche behalten ihre Azgaar-Namen als alte Namen: ja oder nein?
+- ❓ Grobriss Akt II: drei Stränge frei wählbar, oder fest nacheinander?
+- ❓ Darf der Held der Krone von Malsken helfen (Entscheidung mit Folgen), oder bleibt Akt II linear?

@@ -238,7 +238,8 @@ Flüche → Störungen im Geflecht).
 
 ## 8. Offen gebliebene Punkte (bewusst nicht festgelegt)
 
-- Wer genau die Versiegelung leitete und welche Namen die Königreiche vor dem Bruch trugen (für Akt II).
+- Welche Namen die Königreiche vor dem Bruch trugen: Vorschlag in `WELTKONZEPT_AETHELGARD.md` (Azgaar-Namen der
+  verhüllten Reiche). Die Versiegelung leitete Hesmet Stillwasser (siehe Abschnitt 4).
 - Ob der König von Uldrun noch lebt (Auflösung Akt III).
 - Die Science-Fantasy-Ausprägung in Uldrun im Detail (Architektur, Technik-Look) für die Asset-Phase.
 
