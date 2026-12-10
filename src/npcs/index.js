@@ -583,7 +583,7 @@ export class NpcSystem {
   _loadFigure(id) { return loadNpcFigure(id); }
 
   /** Zur Laufzeit erzeugte Figur (Dorfbewohner): Teil-Rig als Rückfall eintragen. */
-  register(id, rig = 'npcVillagerMan') { if (!NPC_RIGS[id]) NPC_RIGS[id] = rig; }
+  register(id, rig = 'npcVillagerMan', like = null) { if (!NPC_RIGS[id]) NPC_RIGS[id] = (like && NPC_RIGS[like]) || rig; }
 
   get(id) { return this.list.find((n) => n.id === id) || null; }
   pos(id) { const n = this.get(id); return n ? { x: n.pos.x, z: n.pos.z } : null; }
@@ -732,7 +732,9 @@ export class NpcSystem {
       if (p) n.face(p.pos.x, p.pos.z);
       G.events.emit('npc:interact', { id: n.id });
       G.audio?.play?.('world_npc_talk', { x: n.pos.x, z: n.pos.z });
-      if (G.dialogue && G.dialogue.open) G.dialogue.open(n.id, { npc: n });
+      const meta = NPCS[n.id];
+      if (meta?.onTalk) { try { meta.onTalk(n); } catch (e) { console.error('[npcs] talk', n.id, e); } }   // eigenes Fenster (Provinz-Kommandant)
+      else if (G.dialogue && G.dialogue.open) G.dialogue.open(n.id, { npc: n });
       else n.say(n.title, 3);
     } else if (t.obj && t.obj.onUse) {
       G.events.emit('npc:interact', { id: t.obj.id });

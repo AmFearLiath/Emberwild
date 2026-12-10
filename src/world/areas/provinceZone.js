@@ -17,12 +17,12 @@ import { G } from '../../core/G.js';
 import { NavGrid } from '../nav.js';
 import { SplatPainter, buildGround, buildGrass, buildSky, makeNoise2D, smoothstep } from '../terrain.js';
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB } from '../../worldsys/common.js';
-import { getProvinceCommander } from '../../quests/provinceQuests.js';
+import { getProvinceCommander } from '../../quests/provinceQuests.js?v=2';
 import { nameProvince, stateName } from '../../data/worldNames.js';
 import { provinceNode, setNodeState, nodeStateLabel } from '../../data/provinceNodes.js';
 import { buildNode, startSurge } from '../../quests/act2.js?v=8';
 import { buildVillage, roadGapIn } from '../village.js';
-import { spawnVillagers } from '../villageFolk.js';
+import { spawnVillagers, registerCommander } from '../villageFolk.js';
 
 const FIELDS_GLB = 'assets/models/env_fields.glb';
 const TAU = Math.PI * 2;
@@ -871,7 +871,8 @@ export default {
 
     if (G.npcs?.spawn) {
       try {
-        G.npcs.spawn(commander.rigId || 'varek', cmdX, cmdZ, Math.PI / 4, { mode: 'idle', noAI: true, parent: group }).then(npc => {
+        const cmdId = registerCommander(province, commander);   // eigene Figur, nicht die eines Hallsteiner Bewohners
+        G.npcs.spawn(cmdId, cmdX, cmdZ, F.camp.a, { mode: 'idle', noAI: true, parent: group }).then(npc => {
           if (npc) {
             commanderNpc = npc;
             if (npc.root?.userData) npc.root.userData.name = commander.name;

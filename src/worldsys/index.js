@@ -35,7 +35,7 @@ import { SettlementDispatch } from '../ui/settlementDispatch.js?v=79';
 import { MountPanel } from '../ui/mountPanel.js';
 import { TamingModal } from '../ui/tamingModal.js';
 import { AnimalInteractModal } from '../ui/animalInteractModal.js?v=97';
-import { provinceQuests } from '../quests/provinceQuests.js';
+import { provinceQuests } from '../quests/provinceQuests.js?v=2';
 import { buildingWorkshop } from '../workshop/buildingWorkshop.js';
 import { workshopUI } from '../workshop/workshopUI.js';
 import { buildingLibrary } from '../workshop/buildingLibrary.js';

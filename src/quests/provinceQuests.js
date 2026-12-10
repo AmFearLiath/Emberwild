@@ -108,7 +108,7 @@ export const PROVINCE_QUEST_DEFS = [
     id: 'ruins_champion',
     title: 'Kopfgeld: Verderbter Champion',
     icon: '💀',
-    desc: 'Ein uralter Wächter oder Elite-Champion streift durch die nördlichen Ruinen oder den Stolleneingang. Vernichtet ihn!',
+    desc: 'Ein verderbter Champion streift mit seinem Gefolge durch die Provinz. Folgt der Markierung und vernichtet ihn!',
     type: 'champion',
     target: 1,
     rewards: {
@@ -238,7 +238,41 @@ export class ProvinceQuestManager {
         G.quests.markers.dirty = true;
         G.events?.emit?.('quest:updated');
       }
+      if (id === 'province') setTimeout(() => this._ensureChampion(), 1500);
     });
+    // Kopfgeld angenommen: der Champion muss auch dastehen
+    G.events?.on?.('quest:updated', () => setTimeout(() => this._ensureChampion(), 300));
+  }
+
+  /** Lebender Champion (oder Elite/Boss) im Gebiet, sonst null. */
+  _livingChampion() {
+    return (G.monsters?.list || []).find((m) => m.alive && m.faction !== 'ally'
+      && (m.rank === 'champion' || m.rank === 'elite' || m.rank === 'boss')) || null;
+  }
+
+  /** Wo der Champion steht bzw. erscheint: sein Platz in der Provinz, sonst die Ruinen. */
+  _champSpot() {
+    const poi = G.world?.current?.built?.poiSpots;
+    return poi?.champ || poi?.ruins || { x: -6, z: -48 };
+  }
+
+  /**
+   * Bei aktivem Kopfgeld steht immer ein Champion in der Provinz. Er erscheint nur in gefährlichen Provinzen von
+   * selbst (spawns.js) und kann vor dem Annehmen schon gefallen sein; dann ruft das Kopfgeld einen neuen.
+   */
+  _ensureChampion() {
+    if (G.world?.id !== 'province' || G.state !== 'playing') return;
+    const prov = G.playerZone || G.character?.playerZone;
+    const M = G.monsters;
+    if (!prov || !M?.spawnElitePack) return;
+    const q = this.getProvinceQuestState(prov.id).ruins_champion;
+    if (!q || q.state !== 'active' || this._livingChampion()) return;
+    const s = this._champSpot();
+    const p = G.nav?.nearestWalkable?.(s.x, s.z, 0.8, 10) || s;
+    try {
+      M.spawnElitePack(p.x, p.z, { rank: 'champion', family: 'skeletons', level: Math.max(2, (prov.dangerLevel || 1) * 2 + 1) });
+    } catch (e) { console.warn('[provinceQuests] champion', e); }
+    if (G.quests?.markers) G.quests.markers.dirty = true;
   }
 
   /**
@@ -309,11 +343,14 @@ export class ProvinceQuestManager {
     // 4. Active Quest 3: Kopfgeld Champion (North Chapel Ruins / Clearing)
     const qChamp = pState.ruins_champion;
     if (qChamp && qChamp.state === 'active') {
+      // Marker auf den Champion selbst (er wandert), sonst auf seinen Platz
+      const ch = this._livingChampion();
+      const at = ch ? { x: ch.pos.x, z: ch.pos.z } : this._champSpot();
       out.push({
         questId: 'prov_ruins_champion',
-        x: ruinsPos.x,
-        z: ruinsPos.z,
-        r: 12,
+        x: at.x,
+        z: at.z,
+        r: ch ? 4 : 12,
         label: 'Kopfgeld: Verderbter Champion',
         kind: 'danger',
         focus: !focusChosen
@@ -356,7 +393,6 @@ export class ProvinceQuestManager {
     const cmdPos = poi?.commanderSpot || poi?.camp || { x: -36, z: 14 };
     const quarryPos = poi?.mine || { x: 42, z: -22 };
     const farmPos = poi?.farm || { x: -27, z: -30 };
-    const ruinsPos = poi?.ruins || { x: -6, z: -48 };
 
     for (const def of PROVINCE_QUEST_DEFS) {
       const q = pState[def.id];
@@ -370,7 +406,8 @@ export class ProvinceQuestManager {
       } else if (def.id === 'lost_supplies') {
         targetPos = farmPos;
       } else if (def.id === 'ruins_champion') {
-        targetPos = ruinsPos;
+        const ch = this._livingChampion();
+        targetPos = ch ? { x: ch.pos.x, z: ch.pos.z } : this._champSpot();
       }
 
       const dist = (targetPos && p) ? Math.round(Math.hypot(targetPos.x - p.pos.x, targetPos.z - p.pos.z)) : null;

@@ -182,7 +182,7 @@ export class UIManager {
   popups() {
     const list = [];
     for (const o of [this.travelModal, this.worldMap, this.animalInteractModal, this.mountPanel, this.tamingModal,
-      this.breedingPanel, G.buildingWindow, G.crisisModal, G.director?.victoryPopup]) {
+      this.breedingPanel, G.buildingWindow, G.crisisModal, G.director?.victoryPopup, G.provinceQuests]) {
       if (!o || typeof o.close !== 'function') continue;
       let open = false;
       try { open = typeof o.isOpen === 'function' ? !!o.isOpen() : !!o.isOpen; } catch (e) { open = false; }

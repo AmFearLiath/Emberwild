@@ -170,3 +170,33 @@ export async function spawnVillagers({ province, village, parent }) {
   }
   return ids;
 }
+
+const FEMALE_NAMES = new Set(['Astrid', 'Freja', 'Helga', 'Lyra', 'Sylvi', 'Elira', 'Morwen', 'Branka', 'Mara', 'Evelyn', 'Lorina']);
+
+/**
+ * Kommandant eines Provinz-Vorpostens als eigene Figur (cmd_p<Provinz>): eigener Name und Titel statt der Figur eines
+ * Hallsteiner Bewohners, Aussehen passend zum Geschlecht, Gespräch öffnet die Provinz-Aufträge. Gibt die Id zurück.
+ */
+export function registerCommander(province, cmd) {
+  const pid = province.id | 0;
+  const id = `cmd_p${pid}`;
+  const first = String(cmd.name || '').split(' ').pop();
+  const female = FEMALE_NAMES.has(first) || /in$/.test(String(cmd.rank || ''));
+  const isFemale = (k) => String(NPC_LOOKS[k]?.body || '').startsWith('female');
+  let base = cmd.rigId;
+  if (!NPC_LOOKS[base] || isFemale(base) !== female) base = female ? ['lyra', 'senna', 'brida'][pid % 3] : ['varek', 'torin', 'garrick'][pid % 3];
+  const r = hashRng(pid * 13 + 5);
+  const look = NPC_LOOKS[base];
+  if (look) {
+    const l = { ...look, tint: shift(look.tint, r, 0.2) };
+    if (look.hair) l.hair = { ...look.hair, color: shift(look.hair.color, r, 0.3) };
+    NPC_LOOKS[id] = l;
+  }
+  G.npcs?.register?.(id, 'npcCaptain', base);
+  NPCS[id] = {
+    id, name: cmd.name, title: cmd.rank || cmd.title || '', panel: null, idle: 'standing', voice: 'plain', portraitOf: base,
+    onTalk: () => G.provinceQuests?.open?.(province),
+  };
+  DIALOGUE[id] = [{ when: 'default', lines: [`${cmd.name}: „Haltet die Augen offen, Reisender!“`] }];
+  return id;
+}

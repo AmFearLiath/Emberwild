@@ -27,7 +27,7 @@ import { FX } from './render/fx/index.js';
 import { OcclusionCutout } from './render/occlusion.js';
 import { World } from './world/world.js';
 import { Player } from './entities/player.js';
-import { UIManager } from './ui/ui.js';
+import { UIManager } from './ui/ui.js?v=2';
 import { LoadingScreen } from './ui/loading.js';
 import { TitleScreen } from './ui/title.js';
 import { Intro } from './ui/intro.js';
@@ -51,13 +51,13 @@ import { installTalents } from './game/talents.js';
 import { installInventory } from './inventory/index.js';
 import { installRift } from './rift/index.js'; // G.rift: rift mode (src/rift/, area rift, src/ui/rift.js)
 import { installModes } from './modes/index.js'; // G.demo (F3) + G.companion (B): shared bot brain (src/modes/)
-import { installNpcs } from './npcs/index.js?v=82'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
+import { installNpcs } from './npcs/index.js?v=83'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
 import { installDialogue } from './ui/dialogue.js?v=2'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
 import { installProgression } from './quests/install.js?v=2'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
 import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes Ziel benutzen / aufheben
-import { installWorldsys } from './worldsys/index.js?v=141'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
+import { installWorldsys } from './worldsys/index.js?v=142'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
 import { catalog } from './core/catalog/index.js';
 import { SITES } from './data/sites.js';
 
@@ -162,7 +162,7 @@ async function boot() {
   G.world.register('belltower', () => import('./world/areas/belltower.js'), { name: 'The Chiming Tower', level: 1 });
   G.world.register('hollow', () => import('./world/areas/hollow.js'), { name: 'The Ember Shafts', level: 1 });
   G.world.register('ashthrone', () => import('./world/areas/ashthrone.js'), { name: 'The Silent Station', level: 1 });
-  G.world.register('province', () => import('./world/areas/provinceZone.js?v=4'), { name: 'Provinz-Zone', level: 1 });
+  G.world.register('province', () => import('./world/areas/provinceZone.js?v=5'), { name: 'Provinz-Zone', level: 1 });
   // Schauplätze der Wendelauen (Weltkonzept Ardun 6a): ein Gebiet je Eintrag in data/sites.js
   for (const [id, def] of Object.entries(SITES)) G.world.register(id, () => import('./world/areas/site.js').then((m) => ({ default: m.siteModule(id) })), { name: def.name, level: 1 });
   G.player = new Player();
