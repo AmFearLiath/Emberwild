@@ -35,7 +35,7 @@ import { CreateScreen } from './ui/create.js';
 import { getDefaultClassPortrait } from './items/itemIcons.js';
 import { SettingsPanel } from './ui/settingsPanel.js';
 import { PauseMenu } from './ui/pause.js';
-import { Hud } from './ui/hud.js?v=2';
+import { Hud } from './ui/hud.js?v=3';
 import { DevPanel } from './ui/devPanel.js?v=17';
 import { PhotoMode } from './ui/photo.js';
 import { installDevExtras } from './ui/devExtras.js';
@@ -53,7 +53,7 @@ import { installRift } from './rift/index.js'; // G.rift: rift mode (src/rift/, 
 import { installModes } from './modes/index.js'; // G.demo (F3) + G.companion (B): shared bot brain (src/modes/)
 import { installNpcs } from './npcs/index.js?v=81'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
 import { installDialogue } from './ui/dialogue.js'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
-import { installProgression } from './quests/install.js'; // G.quests, G.difficulty, quest log / tracker / markers, ending
+import { installProgression } from './quests/install.js?v=2'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
 import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes Ziel benutzen / aufheben

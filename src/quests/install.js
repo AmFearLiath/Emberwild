@@ -3,7 +3,7 @@
 import { G } from '../core/G.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 import { installDifficulty } from '../game/difficulty.js';
-import { installQuests } from './index.js';
+import { installQuests } from './index.js?v=2';
 import { DifficultyPanel } from '../ui/difficulty.js';
 import { QuestLog } from '../ui/quests.js';
 import { QuestTracker } from '../ui/questTracker.js';

@@ -11,6 +11,7 @@
 
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
+import { provinceNode } from '../data/provinceNodes.js';
 
 export class TravelModalUI {
   constructor() {
@@ -137,7 +138,7 @@ export class TravelModalUI {
       playerEssence,
       hasMount,
       mountName,
-      shrineCleansed: targetProvince.shrine?.state === 'cleansed'
+      shrineCleansed: provinceNode(targetProvince).state === 'ringing'
     });
 
     this.overlayEl.classList.remove('hidden');
@@ -177,8 +178,8 @@ export class TravelModalUI {
       {
         id: 'portal',
         icon: '✦',
-        title: 'Schrein-Resonanz (Portal-Sprung)',
-        sub: shrineCleansed ? 'Sofortige Teleportation zum geweihten Heiligtum' : 'Erfordert gereinigten Schrein oder Essenz-Bannkreis',
+        title: 'Knoten-Resonanz (Portal-Sprung)',
+        sub: shrineCleansed ? 'Sofort zum klingenden Knoten der Provinz' : 'Erfordert einen klingenden Knoten oder 1 Flammen-Essenz',
         costText: '1 Flammen-Essenz',
         costAffordable: playerEssence >= 1,
         badge: 'Sofort (0s)',
@@ -305,7 +306,7 @@ export class TravelModalUI {
       setTimeout(() => {
         G.ui?.banner?.(
           p.fullName || p.name,
-          `${p.stateName} · ${p.shrine?.name || 'Heiligtum der Region'}`
+          `${p.stateName} · ${provinceNode(p).name}`
         );
 
         G.ui?.toast?.(

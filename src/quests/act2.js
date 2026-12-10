@@ -583,7 +583,7 @@ export class FirstWater {
 function heroLevel() { return Math.max(1, G.character?.level || G.player?.level || 1); }
 
 /** Kristallsäule mit Steinsockel und Lichtring (Knoten des Geflechts). */
-function buildNode(root, x, z, name) {
+export function buildNode(root, x, z, name) {
   const group = new THREE.Group();
   group.name = name;
   group.position.set(x, 0, z);
@@ -607,7 +607,7 @@ function buildNode(root, x, z, name) {
 }
 
 /** Wellen von Verwerfungen um einen Punkt; onClear, wenn alle gefallen sind. Gibt eine Abbruch-Funktion zurück. */
-function startSurge(x, z, packId, mix, extras, onClear) {
+export function startSurge(x, z, packId, mix, extras, onClear) {
   const M = G.monsters;
   if (!M) { onClear(); return () => {}; }
   const lv = heroLevel();

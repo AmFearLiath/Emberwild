@@ -986,6 +986,18 @@ export default {
   "controls": {
     "lock_hint": "Click into the game to capture the mouse"
   },
+  "pnode": {
+    "state_ringing": "Ringing",
+    "state_broken": "Broken",
+    "state_sealed": "Sealed",
+    "attune": "Attune the shard [F]",
+    "need_shard": "Without a shard it stays silent",
+    "no_shard": "The crystal stays mute. Without a shard of the weave you cannot strike it.",
+    "surge_broken": "The broken node cries out. What was trapped inside breaks free!",
+    "warden": "Node Warden",
+    "rung_title": "The node rings",
+    "ringing_toast": "The node rings calmly. Its blessing holds in {name}: {bonus}"
+  },
   "uldrun": {
     "title": "Uldrun",
     "sub": "Station network beneath Ardun",

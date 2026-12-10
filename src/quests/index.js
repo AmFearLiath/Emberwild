@@ -16,7 +16,7 @@ import { ORDER } from '../engine/core/gameLoop.js';
 import { QUESTS, QUEST_BY_ID, QUEST_ITEMS } from '../data/text/quests.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
 import { NPCS } from '../data/text/dialogue.js';
-import { WorldQuests } from './worldQuests.js';
+import { WorldQuests } from './worldQuests.js?v=2';
 import { QuestMarkers, locate } from './markers.js';
 
 /** Boss / mini-boss ids that set a flag on death (contract flags). */

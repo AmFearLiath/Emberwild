@@ -293,7 +293,12 @@ Station betreten hat; weitere kommen über `character.uldrunStations`. Reisen im
 1. ✅ **Namensschicht** `src/data/worldNames.js`: Reiche, Hauptstädte, Biome, Bausteine. Wird beim Laden über das
    Manifest gelegt; `world_manifest.json` und `tools/compile_worldmap.js` bleiben unverändert, damit ein neuer
    Azgaar-Export nichts überschreibt. Startprovinz heißt Wendelauen, ihre Burg Hallstein.
-2. **Knoten statt Schreine** in Manifest-Schicht und Provinz-Zone.
+2. ✅ **Knoten statt Schreine** in Manifest-Schicht und Provinz-Zone. `src/data/provinceNodes.js` legt `p.node` über das
+   Schreinfeld des Manifests (Art, Name, Segen als Werte). Zustand je Provinz in `character.nodes`: versiegelt, gebrochen
+   (etwa jeder dritte) oder klingend. Mit Aleits Splitter angeschlagen, bricht eine Welle Verwerfungen aus; gebrochene
+   Knoten schicken dazu einen Knotenwächter. Danach klingt der Knoten, sein Segen gilt, solange der Held in der Provinz
+   ist, und die Knoten-Resonanz der Reisekarte springt zu ihm. Der Knoten der Wendelauen klingt mit Abschluss von
+   „Drei Ströme, ein Klang“.
 3. **Dorf-Generator** auf Basis der Hallstein-Bauteile; zuerst nur die Stufe Dorf.
 4. **Ortsaufträge** als Vorlagen auf dem Baukasten von `quests/storyPropsData.js`.
 5. **Akt II** mit den vier handgebauten Schauplätzen.

@@ -21,8 +21,8 @@ import { Nameplates } from './nameplates.js';
 import { BossBar } from './bossBar.js';
 import { MapSystem } from './map.js?v=2';
 import { Minimap } from './minimap.js?v=2';
-import { WorldMapUI } from './worldMap.js';
-import { TravelModalUI } from './travelModal.js';
+import { WorldMapUI } from './worldMap.js?v=2';
+import { TravelModalUI } from './travelModal.js?v=2';
 
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

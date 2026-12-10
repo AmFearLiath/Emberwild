@@ -16,6 +16,7 @@ import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
 import { realmTabs } from './uldrunMap.js';
 import { applyWorldNames, stateName } from '../data/worldNames.js';
+import { provinceNode, nodeStateLabel } from '../data/provinceNodes.js';
 
 export class WorldMapUI {
   constructor() {
@@ -581,8 +582,8 @@ export class WorldMapUI {
       this.tooltipEl.innerHTML = `
         <div class="wmt-name">${nearest.fullName}</div>
         <div class="wmt-state">${nearest.stateName} · ${nearest.biomeName}</div>
-        <div class="wmt-shrine ${nearest.shrine?.state || ''}">
-          <span>✦</span> ${nearest.shrine?.name || 'Schrein'}
+        <div class="wmt-shrine ${provinceNode(nearest).state === 'ringing' ? 'cleansed' : 'corrupted'}">
+          <span>✦</span> ${nearest.node.name} · ${nodeStateLabel(nearest.node.state)}
         </div>
         <div class="wmt-danger">Gefahr: ${'★'.repeat(nearest.dangerLevel)}${'☆'.repeat(5 - nearest.dangerLevel)} (Erforscht)</div>
       `;
@@ -617,12 +618,12 @@ export class WorldMapUI {
         </div>
       </div>
 
-      <div class="wmc-section-title">Schrein der Provinz</div>
+      <div class="wmc-section-title">Knoten der Provinz</div>
       <div class="wmc-shrine-box">
-        <div class="wmc-shrine-name">${p.shrine?.name || 'Uralter Schrein'}</div>
-        <div class="wmc-shrine-bonus">${p.shrine?.bonus || '+10% Macht'}</div>
-        <div style="font-size: 11px; color: ${p.shrine?.state === 'cleansed' ? '#92e078' : '#ff8866'}; margin-top: 4px;">
-          Status: ${p.shrine?.state === 'cleansed' ? 'Gereinigt (Schutzschild aktiv)' : 'Von Glut verdorben'}
+        <div class="wmc-shrine-name">${provinceNode(p).name}</div>
+        <div class="wmc-shrine-bonus">${p.node.bonus}</div>
+        <div style="font-size: 11px; color: ${p.node.state === 'ringing' ? '#bfe4ff' : p.node.state === 'broken' ? '#c890e0' : '#a8a090'}; margin-top: 4px;">
+          ${nodeStateLabel(p.node.state)}
         </div>
       </div>
 
@@ -809,11 +810,11 @@ export class WorldMapUI {
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Shrine Beacon Pulse
-        if (p.shrine?.state === 'cleansed') {
+        // klingender Knoten: kühler Puls um den Punkt
+        if ((p.node || provinceNode(p)).state === 'ringing') {
           ctx.beginPath();
           ctx.arc(px, py, 10 + Math.sin(now * 3 + p.id) * 3, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(255, 200, 100, 0.45)';
+          ctx.strokeStyle = 'rgba(191, 228, 255, 0.55)';
           ctx.lineWidth = 1;
           ctx.stroke();
         }

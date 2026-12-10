@@ -5,7 +5,7 @@
  * Generates an explorable 180×180m wilderness zone for any active province on Ardun:
  * - Biome-adaptive terrain, palette & atmosphere across all 13 macro biomes.
  * - Procedural sector placement deterministically seeded by province ID & geography.
- * - Central Provincial Sanctuary with floating heart crystal, guardian pillars & altar fire.
+ * - Central Provincial Sanctuary around the province's node (crystal of the weave), guardian pillars & braziers.
  * - Dynamic POIs: Outpost Camp with localized Commander NPC, Stone & Iron Quarry with dungeon entrance,
  *   ancient Chapel Ruins, and abandoned Farmstead.
  * - Border Waystone for returning to Emberwatch or planning next expeditions.
@@ -19,6 +19,8 @@ import { SplatPainter, buildGround, buildGrass, buildSky, makeNoise2D, smoothste
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB } from '../../worldsys/common.js';
 import { getProvinceCommander } from '../../quests/provinceQuests.js';
 import { nameProvince, stateName } from '../../data/worldNames.js';
+import { provinceNode, setNodeState, nodeStateLabel } from '../../data/provinceNodes.js';
+import { buildNode, startSurge } from '../../quests/act2.js?v=8';
 
 const FIELDS_GLB = 'assets/models/env_fields.glb';
 const TAU = Math.PI * 2;
@@ -189,10 +191,11 @@ export default {
       stateId: 1,
       biome: 'cinder_tundra',
       dangerLevel: 2,
-      shrine: { name: 'Schrein der Ersten Flamme von Bulay', state: 'cleansed', bonus: '+15% Feuer- & Waffenschaden' },
+      shrine: { type: 'flame' },
       resources: { timberCamps: 2, stoneQuarries: 3, ironMines: 2 }
     };
     nameProvince(province);   // Namensschicht, auch für Provinzen aus älteren Spielständen
+    const node = provinceNode(province);   // der Knoten der Provinz (ersetzt den Schrein der ersten Fassung)
     G.playerZone = province;
     if (G.character) {
       G.character.playerZone = province;
@@ -350,30 +353,31 @@ export default {
       }
     }
 
-    // 4.2 Altar Pedestal & Giant Sanctuary Arch
-    const shrineBase = cloneNode('shrine_base', PROPS_GLB);
-    if (shrineBase) {
-      shrineBase.scale.set(1.4, 1.3, 1.4);
-      shrineBase.position.set(0, 0, 0);
-      sanctuaryGroup.add(shrineBase);
-      nav.blockCircle(0, 0, 2.2);
+    // 4.2 Der Knoten der Provinz: Steinsockel, Kristall, Lichtring (wie die Knoten aus Akt II); gebrochen = schief
+    //     gesprungener Kristall mit Splittern am Boden
+    const nodeV = buildNode(sanctuaryGroup, 0, 0, 'provinceNode');
+    nodeV.group.scale.setScalar(1.35);
+    nav.blockCircle(0, 0, 1.4);
+    const shards = [];
+    if (node.state === 'broken') {
+      nodeV.crystal.rotation.z = 0.42;
+      for (let k = 0; k < 4; k++) {
+        const sh = new THREE.Mesh(new THREE.OctahedronGeometry(0.16 + (k % 2) * 0.06, 0), nodeV.crystal.material);
+        const a = k * 1.7 + 0.4;
+        sh.position.set(Math.cos(a) * 0.95, 0.12, Math.sin(a) * 0.95);
+        sh.rotation.set(a, a * 0.7, 0.9);
+        nodeV.group.add(sh); shards.push(sh);
+      }
     }
-
-    const arch = cloneNode('portal_ring', PROPS_GLB);
-    if (arch) {
-      arch.scale.set(1.25, 1.25, 1.25);
-      arch.position.set(0, 0, -0.4);
-      sanctuaryGroup.add(arch);
-      nav.blockCircle(0, -0.4, 1.8);
-    }
-
-    // 4.3 Floating Heart Crystal
-    let isCleansed = province.shrine?.state === 'cleansed';
-    const crystal = cloneNode('shrine_crystal', PROPS_GLB);
-    if (crystal) {
-      crystal.scale.set(1.5, 1.5, 1.5);
-      crystal.position.set(0, 2.0, 0);
-      sanctuaryGroup.add(crystal);
+    // gefesselt: zwei Steinreifen um den Kristall, die beim Klingen fallen
+    const bands = [];
+    if (node.state !== 'ringing') {
+      const bandMat = new THREE.MeshStandardMaterial({ color: 0x4a4843, roughness: 0.9 });
+      for (const [y, tilt] of [[1.25, 0.25], [1.75, -0.3]]) {
+        const b = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.07, 6, 18), bandMat);
+        b.position.y = y; b.rotation.set(Math.PI / 2 + tilt, 0, tilt);
+        nodeV.group.add(b); bands.push(b);
+      }
     }
 
     // 4.4 Four Carved Guardian Pillars around the Plaza
@@ -660,7 +664,7 @@ export default {
 
     // 12. Point Lights & Atmospheric Flames
     const lights = [
-      { x: 0, y: 2.5, z: 0, color: isCleansed ? 0xffd87a : 0xff4433, intensity: 26, dist: 32 },
+      { x: 0, y: 2.5, z: 0, color: node.state === 'ringing' ? 0xbfe4ff : 0x8a9ab8, intensity: node.state === 'ringing' ? 20 : 8, dist: 24 },
       { x: -3.2, y: 1.6, z: 3.5, color: 0xffaa44, intensity: 14, dist: 16 },
       { x: 3.2, y: 1.6, z: 3.5, color: 0xffaa44, intensity: 14, dist: 16 },
       { x: waystonePos.x + 2.5, y: 2.2, z: waystonePos.z + 1.2, color: 0xffaa44, intensity: 16, dist: 20 },
@@ -672,7 +676,6 @@ export default {
     ];
 
     const flames = [
-      { x: 0, y: 1.4, z: 0, scale: 1.5, hue: isCleansed ? 0.12 : 0.85 },
       { x: -3.2, y: 1.2, z: 3.5, scale: 0.9, hue: 0.08 },
       { x: 3.2, y: 1.2, z: 3.5, scale: 0.9, hue: 0.08 },
       { x: waystonePos.x + 2.5, y: 2.0, z: waystonePos.z + 1.2, scale: 0.85, hue: 0.08 },
@@ -681,90 +684,93 @@ export default {
       { x: ruinsPos.x + 3, y: 1.8, z: ruinsPos.z - 1, scale: 0.9, hue: 0.08 },
     ];
 
-    // 13. Interactive Shrine Crystal & State Visuals
-    let crystalTime = 0;
-    const crystalBaseY = 2.0;
-
+    // 13. Zustand des Knotens: versiegelt / gebrochen (matt), bebend (Verwerfungen), klingend (hell, Segen)
+    let nodeT = 0, surging = false, stopSurge = null, nodeLight = null;
+    const nodeBuffId = 'province_node';
+    const ringing = () => node.state === 'ringing';
+    const tr = (k, d, v) => { const s2 = G.t?.(k, v); return s2 && s2 !== k ? s2 : d; };
+    const nodeSub = () => (ringing()
+      ? `✦ ${nodeStateLabel('ringing')}: ${node.bonus}`
+      : (G.quests?.flag?.('aleitShard') ? tr('pnode.attune', 'Splitter anlegen [F]') : tr('pnode.need_shard', 'Ohne Splitter schweigt er')));
     const updateShrineVisuals = () => {
-      if (crystal) {
-        crystal.traverse((child) => {
-          if (child.isMesh && child.material) {
-            child.material = child.material.clone();
-            child.material.color = new THREE.Color(isCleansed ? 0xffd87a : 0xff4433);
-            if (child.material.emissive) {
-              child.material.emissive = new THREE.Color(isCleansed ? 0xffaa22 : 0xaa2211);
-              child.material.emissiveIntensity = isCleansed ? 0.8 : 0.5;
-            }
-          }
-        });
-      }
+      const m = nodeV.crystal.material;
+      m.emissiveIntensity = ringing() ? 1.8 : node.state === 'broken' ? 0.25 : 0.45;
+      m.emissive.setHex(node.state === 'broken' && !ringing() ? 0x7a5aa0 : 0x6ab8ff);
+      if (nodeLight) try { nodeLight.intensity = ringing() ? 10 : 3; } catch (e) { /* Licht schon fort */ }
     };
+    nodeLight = G.lights?.add?.({ x: 0, y: 2.4, z: 0, color: 0xbfe4ff, intensity: 3, distance: 10, flicker: 0.06, priority: 0.7 }) || null;
     updateShrineVisuals();
+    const applyNodeBuff = () => {
+      if (!ringing() || !G.stats?.addBuff) return;
+      G.stats.addBuff({ id: nodeBuffId, name: node.name, icon: 'fury', dur: 1e9, stats: { ...node.stats }, desc: node.bonus });
+    };
+    applyNodeBuff();
 
-    // 14. Register Interactive World Handles (Shrine Altar & Border Waystone)
+    // 14. Register Interactive World Handles (Knoten & Border Waystone)
     let shrineInteract = null;
     let waystoneInteract = null;
 
+    const ringNode = () => {
+      surging = false; stopSurge = null;
+      node.state = 'ringing';
+      setNodeState(province.id, 'ringing');
+      if (province.shrine) province.shrine.state = 'cleansed';   // ältere Anzeigen
+      const mp = G.ui?.worldMap?.manifest?.provinces?.find((pp) => pp.id === province.id);
+      if (mp) provinceNode(mp);
+      for (const b of bands) { b.parent?.remove(b); }
+      bands.length = 0;
+      nodeV.crystal.rotation.z = 0;
+      for (const sh of shards) sh.parent?.remove(sh);
+      updateShrineVisuals();
+      if (shrineInteract) { shrineInteract.sub = nodeSub(); shrineInteract.color = '#d8f0ff'; }
+      G.audio?.play?.('world_shrine_cleansed', { x: 0, z: 0 });
+      G.fx?.burst?.('beam_sparkle', 0, 2.0, 0, { count: 36, color: '#d8f0ff', light: false, scale: 1.2 });
+      G.fx?.ring?.(0, 0, 0xbfe4ff, 8.0, 1.2, { startRadius: 0.8, thickness: 0.4, intensity: 3.0 });
+      G.fx?.column?.(0, 0, { color: 0xbfe4ff, height: 14, dur: 1.6, radius: 1.2 });
+      applyNodeBuff();
+      G.ui?.banner?.(tr('pnode.rung_title', 'Der Knoten klingt'), `${province.name}: ${node.bonus}`);
+      G.events?.emit?.('node:rung', { provinceId: province.id, node });
+      G.save?.write?.('character');
+    };
+
     if (G.interact?.add) {
       shrineInteract = G.interact.add({
-        id: 'province_shrine_' + province.id,
+        id: 'province_node_' + province.id,
         x: 0,
         z: 0,
         r: 3.0,
-        y: 2.4,
-        label: province.shrine?.name || 'Schrein der Ersten Flamme',
-        sub: isCleansed ? '✦ Gereinigt (Flammenschutz aktiv)' : '✦ Klicke zum Reinigen des Schreins',
-        color: isCleansed ? '#ffd87a' : '#ff5533',
+        y: 2.8,
+        label: node.name,
+        sub: nodeSub(),
+        color: ringing() ? '#d8f0ff' : '#9fc4e0',
         onUse: () => {
-          if (!isCleansed) {
-            isCleansed = true;
-            if (province.shrine) province.shrine.state = 'cleansed';
-            if (G.playerZone?.shrine) G.playerZone.shrine.state = 'cleansed';
-
-            if (G.ui?.worldMap?.manifest?.provinces) {
-              const provInManifest = G.ui.worldMap.manifest.provinces.find(p => p.id === province.id);
-              if (provInManifest && provInManifest.shrine) {
-                provInManifest.shrine.state = 'cleansed';
-              }
-            }
-
-            updateShrineVisuals();
-
-            if (shrineInteract) {
-              shrineInteract.sub = '✦ Gereinigt (Flammenschutz aktiv)';
-              shrineInteract.color = '#ffd87a';
-            }
-
-            G.audio?.play?.('shrine_activate');
-            G.fx?.burst?.('holy', 0, 1.8, 0, { count: 32, color: 0xffd87a });
-            G.fx?.ring?.(0, 0, 0xffd87a, 7.0, 1.2, { startRadius: 0.8, thickness: 0.4, intensity: 3.5 });
-            G.fx?.column?.(0, 0, { color: 0xffd87a, height: 16, dur: 1.8, radius: 1.4 });
-
-            const p = G.player;
-            if (p) {
-              p.rot = Math.atan2(-p.pos.x, -p.pos.z);
-              p.lockMovement?.(0.5);
-              p.model?.play?.('CastOmni', { once: true, fade: 0.08 });
-              G.fx?.burst?.('holy', p.pos.x, 1.0, p.pos.z, { count: 20, color: 0xffd87a });
-            }
-
-            G.stats?.addBuff?.({
-              id: 'shrine_prov_' + province.id,
-              name: province.shrine?.name || 'Segen der Ersten Flamme',
-              icon: 'fury',
-              dur: 600,
-              stats: { physDmgPct: 15, fireDmgPct: 20 },
-              desc: province.shrine?.bonus || '+15% Kampfmacht'
-            });
-
-            G.ui?.banner?.(
-              'Schrein der Ersten Flamme gereinigt!',
-              `${province.name}: ${province.shrine?.bonus || '+15% Kampfmacht'}`
-            );
-          } else {
+          if (ringing()) {
             G.audio?.play?.('ui_click');
-            G.ui?.toast?.(`Der Schrein leuchtet in steter Flamme. ${province.shrine?.bonus || '+15% Macht'}`);
+            G.ui?.toast?.(tr('pnode.ringing_toast', `Der Knoten klingt ruhig. In ${province.name} gilt sein Segen: ${node.bonus}`, { name: province.name, bonus: node.bonus }), 3.5);
+            return;
           }
+          if (surging) { G.ui?.toast?.(tr('act2.surge_hold', 'Der Knoten bebt. Erst müssen die Verwerfungen fallen.'), 2.5); return; }
+          if (!G.quests?.flag?.('aleitShard')) {
+            G.ui?.toast?.(tr('pnode.no_shard', 'Der Kristall bleibt stumm. Ohne einen Splitter des Geflechts kannst du ihn nicht anschlagen.'), 3.5);
+            return;
+          }
+          // Splitter anlegen: lose Glut bricht aus, Verwerfungen formen sich; gebrochene Knoten wehren sich härter
+          surging = true;
+          nodeV.crystal.material.emissiveIntensity = 1.2;
+          G.audio?.play?.('world_shrine_cleansed', { x: 0, z: 0 });
+          G.fx?.column?.(0, 0, { color: 0xbfe4ff, height: 7, dur: 1.1, radius: 0.8 });
+          G.fx?.burst?.('ember', 0, 1.4, 0, { count: 30, scale: 0.8 });
+          G.cam?.shake?.(0.3, 0.6);
+          const p = G.player;
+          if (p) { p.rot = Math.atan2(-p.pos.x, -p.pos.z); p.lockMovement?.(0.5); p.model?.play?.('CastOmni', { once: true, fade: 0.08 }); }
+          const broken = node.state === 'broken';
+          const d = Math.max(1, Math.min(4, province.dangerLevel || 1));
+          G.ui?.toast?.(broken
+            ? tr('pnode.surge_broken', 'Der gebrochene Knoten schreit auf. Was in ihm gefangen war, bricht heraus!')
+            : tr('act2.surge', 'Der Knoten antwortet, und lose Glut bricht aus dem Boden!'), 3.5);
+          const mix = [{ type: 'ghoul', n: 3 + d }, { type: 'archer', n: 1 + (d >> 1) }, { type: d >= 3 ? 'knight' : 'shieldbearer', n: 1 }];
+          const extras = broken ? [{ type: 'knight', dx: 3.5, dz: 3.5, rank: 'rare', name: tr('pnode.warden', 'Knotenwächter') }] : [];
+          stopSurge = startSurge(0, 4.5, 'province_node_' + province.id, mix, extras, ringNode);
         }
       });
 
@@ -972,13 +978,17 @@ export default {
       splat,
       minimap: makeMinimap(splat, nav),
       update(dt, realDt) {
-        if (crystal) {
-          crystalTime += realDt * 1.5;
-          crystal.rotation.y += realDt * 0.8;
-          crystal.position.y = crystalBaseY + Math.sin(crystalTime) * 0.25;
-        }
+        nodeT += realDt;
+        const c = nodeV.crystal, on = ringing();
+        c.rotation.y += realDt * (on ? 1.1 : surging ? 2.6 : 0.25);
+        c.position.y = 1.5 + Math.sin(nodeT * (surging ? 5 : 1.4)) * (surging ? 0.12 : 0.05);
+        nodeV.ring.material.opacity = on ? 0.45 + 0.15 * Math.sin(nodeT * 2) : surging ? 0.3 + 0.3 * Math.abs(Math.sin(nodeT * 6)) : 0.18;
+        nodeV.ring.rotation.z += realDt * (on ? 0.6 : 0.12);
       },
       dispose() {
+        if (stopSurge) { stopSurge(); stopSurge = null; }
+        G.stats?.removeBuff?.(nodeBuffId);
+        if (nodeLight) try { nodeLight.remove?.(); } catch (e) { /* Lichter schon geleert */ }
         if (shrineInteract) G.interact?.remove?.(shrineInteract);
         if (waystoneInteract) G.interact?.remove?.(waystoneInteract);
         if (commanderInteract) G.interact?.remove?.(commanderInteract);

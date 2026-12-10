@@ -986,6 +986,18 @@ export default {
   "controls": {
     "lock_hint": "Klicke ins Spiel, um die Maus einzufangen"
   },
+  "pnode": {
+    "state_ringing": "Klingt",
+    "state_broken": "Gebrochen",
+    "state_sealed": "Versiegelt",
+    "attune": "Splitter anlegen [F]",
+    "need_shard": "Ohne Splitter schweigt er",
+    "no_shard": "Der Kristall bleibt stumm. Ohne einen Splitter des Geflechts kannst du ihn nicht anschlagen.",
+    "surge_broken": "Der gebrochene Knoten schreit auf. Was in ihm gefangen war, bricht heraus!",
+    "warden": "Knotenwächter",
+    "rung_title": "Der Knoten klingt",
+    "ringing_toast": "Der Knoten klingt ruhig. In {name} gilt sein Segen: {bonus}"
+  },
   "uldrun": {
     "title": "Uldrun",
     "sub": "Netzplan der Stationen unter Ardun",
