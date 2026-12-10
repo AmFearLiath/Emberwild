@@ -974,6 +974,23 @@ export default {
   "controls": {
     "lock_hint": "Klicke ins Spiel, um die Maus einzufangen"
   },
+  "travel": {
+    "signpost": "Wegweiser",
+    "signpost_sub": "Reisekarte",
+    "marker": "Reise nach {name}",
+    "map_sub": "Wähle einen bekannten Ort. Gereist wird zu Fuß, die Wege sind sicher.",
+    "here": "Du bist hier",
+    "go": "Hierher reisen",
+    "walk": "Nur zu Fuß erreichbar",
+    "unknown": "Diesen Weg kennst du noch nicht.",
+    "legend_travel": "Reiseziel",
+    "legend_walk": "nur zu Fuß",
+    "foes": "Nicht, solange Feinde in der Nähe sind.",
+    "legend_quest": "Questziel"
+  },
+  "regions": {
+    "wendelauen": "Die Wendelauen"
+  },
   "stations": {
     "discovered": "Station registriert: {name}",
     "sub_on": "Station · Reisen",

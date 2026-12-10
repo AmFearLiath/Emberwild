@@ -12,6 +12,8 @@ import { Destructibles } from './destructibles.js';
 import { Chests } from './chests.js';
 import { Shrines } from './shrines.js';
 import { Waypoints } from './waypoints.js';
+import { Signposts } from './signposts.js';
+import { RegionMapPanel } from '../ui/regionMap.js';
 import { Portal } from './portal.js';
 import { Weather } from './weather.js';
 import { NatureManager } from './nature.js';
@@ -44,6 +46,7 @@ export function installWorldsys(loop) {
   const chests = G.chests = new Chests();
   const shrines = G.shrines = new Shrines();
   const waypoints = G.waypoints = new Waypoints();
+  const signposts = G.signposts = new Signposts();
   const portal = G.portal = new Portal();
   const weather = G.weather = new Weather();
   const nature = new NatureManager();
@@ -68,6 +71,7 @@ export function installWorldsys(loop) {
   gathering.init();
   director.init();
   const panel = new WaypointPanel(); panel.init();
+  const regionPanel = new RegionMapPanel(); regionPanel.init();
   const crownPanel = new SettlementPanel(); crownPanel.init();
   const buildModeUI = new BuildModeUI(); buildModeUI.init();
   const breedingPanel = G.ui.breedingPanel = new BreedingPanel(); breedingPanel.init();
@@ -138,7 +142,7 @@ export function installWorldsys(loop) {
 
   // area lifecycle
   G.events.on('area:exit', () => {
-    interact.clear(); destructibles.clear(); chests.clear(); shrines.clear(); waypoints.clear(); portal.clear(); weather.onExit();
+    interact.clear(); destructibles.clear(); chests.clear(); shrines.clear(); waypoints.clear(); signposts.clear(); portal.clear(); weather.onExit();
     townStructures.clear();
     state.colliders.clear();
   });
@@ -150,6 +154,7 @@ export function installWorldsys(loop) {
     run('chests', () => chests.refreshUsed());
     run('shrines', () => shrines.refreshUsed());
     run('waypoints', () => waypoints.onEnter(built, payload));
+    run('signposts', () => signposts.onEnter(built).catch((e) => console.error('[worldsys] signposts.onEnter', e)));
     run('portal', () => { portal.clear(); portal.onEnter(built); });
     run('weather', () => weather.onEnter());
     if (G.world.current?.id === 'town') {

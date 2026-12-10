@@ -4,6 +4,7 @@
 // objective) plus a ground chevron at the hero's feet pointing toward it.
 import * as THREE from 'three';
 import { G } from '../core/G.js';
+import { firstStep, placeOf, DEPTH } from '../data/regions.js';
 
 /** Named quest locations → candidate zone / entrance ids in the area builds (DESIGN §10, quests.js header). */
 const ALIAS = {
@@ -48,34 +49,7 @@ export const QUEST_LOCATIONS = {
   alphaWolfSkull: { x: -68, z: 22, r: 4, label: 'Schädel des Alpha-Wolfs', area: 'greyfields' },
 };
 
-/** Area graph for routing a marker to an objective in another area. */
-const GRAPH = {
-  town: ['greyfields'],
-  greyfields: ['town', 'belltower', 'catacombs'],
-  belltower: ['greyfields'],
-  catacombs: ['greyfields', 'hollow'],
-  hollow: ['catacombs', 'ashthrone'],
-  ashthrone: ['hollow'],
-  rift: ['town'],
-};
-
-function nextHop(from, to) {
-  if (from === to) return to;
-  const prev = { [from]: null };
-  const queue = [from];
-  while (queue.length) {
-    const a = queue.shift();
-    for (const b of GRAPH[a] || []) {
-      if (b in prev) continue;
-      prev[b] = a;
-      if (b === to) { let n = b; while (prev[n] !== from) n = prev[n]; return n; }
-      queue.push(b);
-    }
-  }
-  return null;
-}
-
-const DEPTH = { town: 0, rift: 0, greyfields: 1, belltower: 2, catacombs: 2, hollow: 3, ashthrone: 4 };
+// Routing über Gebiete: Reisegraph aus src/data/regions.js (Eingänge zu Fuß, Wegweiser zwischen Reiseorten)
 const areaName = (id) => {
   const k = `areas.${id}`, t = G.t?.(k);
   return (t && t !== k ? t : null) || G.world?.registry?.get?.(id)?.name || id;
@@ -131,13 +105,22 @@ export function locate(target, area, level, quests) {
   const built = cur.built;
   const curLevel = cur.level || 1;
   if (area && (area !== cur.id || (level && level !== curLevel))) {
-    const hop = area === cur.id ? cur.id : nextHop(cur.id, area);
-    if (!hop) return null;
+    const step = area === cur.id ? { to: cur.id, via: 'walk' } : firstStep(cur.id, area);
+    if (!step) return null;
+    const hop = step.to;
+    const to = G.i18n?.locale === 'en' || G.settings?.get?.('language') === 'en' ? 'To' : 'Nach';
+    // per Wegweiser: Marker auf den Wegweiser dieses Gebiets („Reise nach …“, Ziel ist der Ort, nicht der Zwischenhalt)
+    if (step.via === 'travel') {
+      const sp = G.signposts?.here?.[0];
+      if (!sp) return null;
+      const dest = placeOf(area)?.travel ? area : hop;
+      const travelTo = G.t?.('travel.marker') && G.t('travel.marker') !== 'travel.marker' ? G.t('travel.marker') : (to === 'To' ? 'Travel to {name}' : 'Reise nach {name}');
+      return { x: sp.x, z: sp.z, r: 2, label: travelTo.replace('{name}', areaName(dest)), kind: 'entrance', route: true };
+    }
     let e = entranceTo(built, hop, cur.id, curLevel, area === cur.id ? level : null);
     // no direct exit on this level: take the stairs toward it (deeper areas: down, the surface: up)
     if (!e && hop !== cur.id) e = entranceTo(built, cur.id, cur.id, curLevel, (DEPTH[hop] ?? 0) > (DEPTH[cur.id] ?? 0) ? 99 : 0);
     if (!e) return null;
-    const to = G.i18n?.locale === 'en' || G.settings?.get?.('language') === 'en' ? 'To' : 'Nach';
     const label = hop === cur.id ? `${to} ${areaName(cur.id)} ${level ? `(${level})` : ''}`.trim() : `${to} ${areaName(hop)}`;
     return { x: e.x, z: e.z, r: e.r || 2, label, kind: 'entrance', route: true };
   }

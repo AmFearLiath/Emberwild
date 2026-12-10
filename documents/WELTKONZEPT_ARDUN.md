@@ -220,6 +220,16 @@ Kloster, Hain) statt sieben handgebauter Gebiete. Derselbe Baukasten trägt spä
   3. Liegt das Ziel woanders, zeigt der Marker zum nächsten Wegweiser („Reise nach …“), und auf Reise- und Weltkarte
      ist das Ziel markiert.
 
+**Stand 10.12.2026 (umgesetzt, Teil 1):** `src/data/regions.js` (Orte, Wege, Reisegraph), Wegweiser
+(`worldsys/signposts.js`) in Hallstein und am Tor der Wendelauen, Reisekarte der Provinz (`ui/regionMap.js`, Panel
+`regionMap`). Marker wählen zu Fuß oder „Reise nach …“ zum Wegweiser, je nachdem, was kürzer ist. Reisen nur zu
+betretenen oder von einer Quest genannten Orten und nicht mit Feinden in der Nähe. Offen: Ziele in anderen Provinzen
+(kommt mit der Weltkarte).
+
+**Uldrun-Karte aus Azgaar [Festlegung, 10.12.2026]:** Du erstellst in Azgaar eine vereinfachte Nachtkarte als
+Hintergrund. Darauf zeichnet das Spiel den Netzplan der Stationen. Lieferung als `.map`-Export nach
+`downloads/assets/uldrun.map` (siehe 6c).
+
 ## 6c. Die Karte von Uldrun **[Vorschlag, 10.12.2026]**
 
 Ja, Uldrun braucht eine eigene Karte, aber **keine zweite Azgaar-Karte**. Uldrun ist kein Kontinent, sondern ein

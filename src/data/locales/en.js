@@ -974,6 +974,23 @@ export default {
   "controls": {
     "lock_hint": "Click into the game to capture the mouse"
   },
+  "travel": {
+    "signpost": "Signpost",
+    "signpost_sub": "Travel map",
+    "marker": "Travel to {name}",
+    "map_sub": "Choose a place you know. You travel on foot; the roads are safe.",
+    "here": "You are here",
+    "go": "Travel here",
+    "walk": "Reachable on foot only",
+    "unknown": "You do not know that road yet.",
+    "legend_travel": "Destination",
+    "legend_walk": "on foot only",
+    "foes": "Not while enemies are close.",
+    "legend_quest": "Quest target"
+  },
+  "regions": {
+    "wendelauen": "The Wendelauen"
+  },
   "stations": {
     "discovered": "Station registered: {name}",
     "sub_on": "Station · travel",
