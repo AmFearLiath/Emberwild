@@ -9,7 +9,7 @@
 //   G.ui.map.current (AreaMap), exploredFraction(), revealAll() (debug)
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
-import { AreaMap, makeProjection, drawMarker, drawQuestMarker, drawRimPointer, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js';
+import { AreaMap, makeProjection, drawMarker, drawQuestMarker, drawRimPointer, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js?v=2';
 import { FONT_DISPLAY, FONT_BODY } from './hud/layout.js';
 
 const FALLBACK_KEY = (id, level) => {

@@ -116,10 +116,11 @@ export class WorldQuests {
     if (this.q.state('aleitsHint') !== 'done') this._spawnAleit().catch((e) => console.error('[quests] aleit', e));
     try { this._buildShrine(); } catch (e) { console.error('[quests] shrine', e); }
     const st = this.q.state('lostInGrey');
-    if (st !== 'done' && !this.q.flag('wrenFound')) this._spawnWren().catch((e) => console.error('[quests] wren', e));
+    // Gerettete/gesuchte Figuren erst, wenn ihre Quest angenommen ist (vorher stehen sie nicht schon draußen herum)
+    if (st === 'active' && !this.q.flag('wrenFound')) this._spawnWren().catch((e) => console.error('[quests] wren', e));
 
     const stVoran = this.q.state('trappedInTheCrypt');
-    if (stVoran !== 'done' && !this.q.flag('voranFound')) {
+    if (stVoran === 'active' && !this.q.flag('voranFound')) {
       this._spawnRescueNpc('voran', 'npcSmith', { x: -44, z: -52 }, 'Meister Voran', [
         'Voran: "Die Welklinge hatten mich umzingelt! Ich danke dir, Wanderer!"',
         'Voran: "Ich nehme mein Werkzeug und eile nach Hallstein zur Steinmetzgilde!"',
@@ -127,7 +128,7 @@ export class WorldQuests {
     }
 
     const stLyra = this.q.state('theForgottenGreenhouse');
-    if (stLyra !== 'done' && !this.q.flag('lyraFound')) {
+    if (stLyra === 'active' && !this.q.flag('lyraFound')) {
       this._spawnRescueNpc('lyra', 'npcHealer', { x: 38, z: -46 }, 'Lyra Nachtschatten', [
         'Lyra: "Meine seltenen Sporen sind gerettet! Du kommst aus Hallstein, nicht wahr?"',
         'Lyra: "Ich eile nach Hallstein! Ich bringe die Keime direkt in den Druiden-Hain!"',
@@ -135,7 +136,7 @@ export class WorldQuests {
     }
 
     const stTheron = this.q.state('theIronHound');
-    if (stTheron !== 'done' && !this.q.flag('theronFound')) {
+    if (stTheron === 'active' && !this.q.flag('theronFound')) {
       this._spawnRescueNpc('theron', 'npcCaptain', { x: -55, z: -35 }, 'Theron Eisenfaust', [
         'Theron: "Ha! Ein tapferer Kämpfer! Diese Glutbestien hier draußen sind wild, aber zähmbar!"',
         'Theron: "Wir sehen uns an den Stallungen in Hallstein. Wir züchten Reittiere von wahrer Größe!"',

@@ -125,6 +125,7 @@ export class Npc {
 
   /** Crossfade to a looping clip (unknown names fall back to Idle). */
   play(name, fade = 0.25) {
+    if (this.still) return;   // liegt (lieDown): kein anderer Clip mehr
     const a = this.actions[name] || this.actions.Idle;
     if (!a || a === this.current) return;
     a.reset(); a.enabled = true; a.setEffectiveWeight(1); a.setEffectiveTimeScale(1); a.play();
@@ -204,6 +205,7 @@ export class Npc {
 
   resumeRoutine() {
     if (this.disposed) return;   // Figur schon abgebaut (Gebietswechsel bei offenem Dialog)
+    if (this.still) { this.talking = false; this.hold = false; return; }   // liegt (lieDown): Pose halten
     this.talking = false;
     this.hold = false;
     this._blockedT = 0;

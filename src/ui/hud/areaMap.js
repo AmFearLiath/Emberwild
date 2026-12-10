@@ -128,11 +128,18 @@ export class AreaMap {
     const surf = nav.surface;
     // splat sampled on a coarser lattice (2 cells) for speed
     const sw = Math.ceil(w / 2), sh = Math.ceil(h / 2);
-    const sR = new Float32Array(sw * sh), sG = new Float32Array(sw * sh), sD = new Float32Array(sw * sh);
+    const sR = new Float32Array(sw * sh), sG = new Float32Array(sw * sh), sD = new Float32Array(sw * sh), sH = new Float32Array(sw * sh);
+    const lim = this.healLimit;   // laufende Heilwelle: nur bis zu ihrem Radius einfärben
     if (splat && typeof splat.sample === 'function') {
       for (let j = 0; j < sh; j++) for (let i = 0; i < sw; i++) {
         const s = splat.sample(this.ox + (i * 2 + 1) * cell, this.oz + (j * 2 + 1) * cell);
         const k = j * sw + i; sR[k] = s.road || 0; sG[k] = s.grass || 0; sD[k] = s.dirt || 0;
+        if (splat.healAt) {
+          const hx = this.ox + (i * 2 + 1) * cell, hz = this.oz + (j * 2 + 1) * cell;
+          let hv = splat.healAt(hx, hz);
+          if (hv && lim && Math.hypot(hx - lim.x, hz - lim.z) > lim.r) hv = lim.keep?.(hx, hz) || 0;
+          sH[k] = hv;
+        }
       }
     }
     for (let j = 0; j < h; j++) {
@@ -146,6 +153,9 @@ export class AreaMap {
           let r = 62, gg = 64, b = 66;
           const road = sR[sk], grass = sG[sk], dirt = sD[sk];
           r += road * 70 + dirt * 22 - grass * 6; gg += road * 60 + dirt * 12 + grass * 8; b += road * 40 + dirt * 0 - grass * 10;
+          // geläuterter Boden (Schreine): grün wie im Spiel, Wege behalten ihre Farbe
+          const hv = sH[sk] * (1 - Math.min(1, road * 1.4));
+          if (hv > 0) { r += (54 - r) * hv; gg += (96 - gg) * hv; b += (50 - b) * hv; }
           const sf = surf ? surf[k] : 0;
           if (sf === 4) { r = 40; gg = 70; b = 86; } // water
           // subtle checker grain so large open areas are not flat
@@ -164,6 +174,15 @@ export class AreaMap {
     }
     g.putImageData(img, 0, 0);
     return c;
+  }
+
+  /** Grundbild neu zeichnen (z. B. nachdem sich Boden an einem Schrein erholt hat). limit: {x, z, r, keep} */
+  refreshBase(limit = null) {
+    if (!this.ok) return;
+    this.healLimit = limit;
+    this.base = this._renderBase();
+    this.healLimit = null;
+    this.compDirty = true; this._compT = 0;
   }
 
   /** Reveal the fog around a world point; cheap when the hero stays in the same fog cell. */

@@ -2285,17 +2285,17 @@ export class DevPanel {
       el('button', {
         class: 'dev-qbtn ember',
         text: '🐎 Schimmel aufsitzen (Mount)',
-        onclick: () => G.animals?.toggleMount?.('horse_white'),
+        onclick: () => (G.animals?.activeMount ? G.animals.dismount() : G.animals?.spawnDevMount?.('horse_white')),
       }),
       el('button', {
         class: 'dev-qbtn',
         text: '🦌 Hirsch aufsitzen (Mount)',
-        onclick: () => G.animals?.toggleMount?.('stag'),
+        onclick: () => (G.animals?.activeMount ? G.animals.dismount() : G.animals?.spawnDevMount?.('stag')),
       }),
       el('button', {
         class: 'dev-qbtn',
         text: '🐂 Stier aufsitzen (Mount)',
-        onclick: () => G.animals?.toggleMount?.('bull'),
+        onclick: () => (G.animals?.activeMount ? G.animals.dismount() : G.animals?.spawnDevMount?.('bull')),
       }),
       el('button', {
         class: 'dev-qbtn',

@@ -129,6 +129,13 @@ export class SplatPainter {
     }
   }
 
+  /** Erholung des Bodens an einem Punkt (0..1). */
+  healAt(x, z) {
+    const i = Math.floor(this._px(x)), j = Math.floor(this._pz(z));
+    if (i < 0 || j < 0 || i >= this.res || j >= this.res) return 0;
+    return this.heal[j * this.res + i];
+  }
+
   sample(x, z) {
     const i = Math.floor(this._px(x)), j = Math.floor(this._pz(z));
     if (i < 0 || j < 0 || i >= this.res || j >= this.res) return { grass: 0, dirt: 0, road: 0 };

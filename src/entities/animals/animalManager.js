@@ -179,14 +179,14 @@ export class AnimalManager {
       if (ok) return;
     }
 
-    // Look for nearby rideable animal
+    // Ein eigenes, gezähmtes Reittier in der Nähe (z. B. gerade abgestiegen); wilde Tiere muss man erst fangen
     const p = G.player;
     if (!p) return;
 
     let nearest = null;
     let minDist = 4.5;
     for (const a of this.animals) {
-      if (!a.alive || !a.species.rideable) continue;
+      if (!a.alive || !a.species.rideable || !(a.isMount || a.isTamed)) continue;
       const d = Math.hypot(a.pos.x - p.pos.x, a.pos.z - p.pos.z);
       if (d < minDist) {
         minDist = d;
@@ -197,17 +197,34 @@ export class AnimalManager {
     if (nearest) {
       await this.mount(nearest);
     } else {
-      // Spawn a loyal mount right by the player
-      const mount = await this.spawn(preferredSpecies, p.pos.x - 1, p.pos.z - 1, {
-        tameness: 100,
-        isMount: true,
-        tier: 2,
-        rarity: 'rare',
-      });
-      if (mount) {
-        await this.mount(mount);
-      }
+      // Kein Reittier zur Hand: erst eines fangen oder züchten und im Stall als Reittier wählen (H)
+      G.ui?.toast?.(G.t?.('mount.none') && G.t('mount.none') !== 'mount.none' ? G.t('mount.none')
+        : 'Du hast noch kein Reittier. Fange oder züchte eines und wähle es im Stall als Reittier.', 3.5);
     }
+  }
+
+  /** Sandbox/Entwickler: ein Leihtier rufen, ohne Stall (devPanel). */
+  async spawnDevMount(preferredSpecies = 'horse_white') {
+    const p = G.player;
+    if (!p) return false;
+    if (this.activeMount) this.dismount();
+    this._dropSummonedMount();
+    const mount = await this.spawn(preferredSpecies, p.pos.x - 1, p.pos.z - 1, { tameness: 100, isMount: true, tier: 2, rarity: 'rare' });
+    if (!mount) return false;
+    this.summonedMount = { animal: mount, creatureId: null };
+    return this.mount(mount);
+  }
+
+  /** Das zuletzt gerufene Reittier verschwinden lassen (es soll nie zwei davon geben). */
+  _dropSummonedMount() {
+    const s = this.summonedMount;
+    this.summonedMount = null;
+    if (!s?.animal) return;
+    if (this.activeMount === s.animal) return;
+    const i = this.animals.indexOf(s.animal);
+    if (i < 0) return;                      // Gebiet gewechselt: das Tier ist schon fort
+    try { s.animal.destroy?.(); } catch (e) { /* schon fort */ }
+    this.animals.splice(i, 1);
   }
 
   // ------------------------------------------------------------------ SHARED SADDLEBAGS STORAGE
@@ -608,49 +625,18 @@ export class AnimalManager {
   // ------------------------------------------------------------------ CREATURE STABLES REGISTRY
   getStabledAnimals() {
     const c = G.character || (G.character = {});
-    if (!c.stables) {
-      c.stables = {
-        creatures: [
-          {
-            id: 'init_horse_1',
-            speciesId: 'horse_white',
-            name: 'Königs-Schimmel',
-            tier: 2,
-            rarity: 'rare',
-            tameness: 100,
-            genetics: { generation: 1, size: 1.0, speed: 1.05, strength: 1.0, stamina: 1.05, mutability: 0.25, mutations: [] },
-          },
-          {
-            id: 'init_stag_1',
-            speciesId: 'stag',
-            name: 'Waldhüter-Hirsch',
-            tier: 3,
-            rarity: 'legendary',
-            tameness: 100,
-            genetics: { generation: 1, size: 1.08, speed: 0.98, strength: 1.15, stamina: 1.1, mutability: 0.35, mutations: ['frost'] },
-          },
-          {
-            id: 'init_wolf_1',
-            speciesId: 'wolf',
-            name: 'Glut-Glutwolf',
-            tier: 2,
-            rarity: 'rare',
-            tameness: 100,
-            genetics: { generation: 1, size: 0.95, speed: 1.12, strength: 1.25, stamina: 0.95, mutability: 0.45, mutations: ['ember'] },
-          },
-          {
-            id: 'init_husky_1',
-            speciesId: 'husky',
-            name: 'Eiswacht-Husky',
-            tier: 1,
-            rarity: 'magic',
-            tameness: 100,
-            genetics: { generation: 1, size: 1.0, speed: 1.0, strength: 1.0, stamina: 1.1, mutability: 0.3, mutations: [] },
-          },
-        ],
-      };
+    // Der Stall beginnt leer: Tiere fängt oder züchtet man. Frühere Fassungen legten vier Starttiere hinein
+    // (init_horse_1 …), die Spielstände einmalig wieder herausnehmen.
+    if (!c.stables) c.stables = { creatures: [], noStarter: true };
+    const st = c.stables;
+    if (!Array.isArray(st.creatures)) st.creatures = [];
+    if (!st.noStarter) {
+      st.noStarter = true;
+      st.creatures = st.creatures.filter((x) => !String(x.id).startsWith('init_'));
+      if (String(st.selectedMountId || '').startsWith('init_')) st.selectedMountId = null;
+      if (String(st.selectedPetId || '').startsWith('init_')) st.selectedPetId = null;
     }
-    return c.stables.creatures;
+    return st.creatures;
   }
 
   breedStabled(parentAId, parentBId, useEssence = false) {
@@ -698,6 +684,14 @@ export class AnimalManager {
     if (this.activeMount) {
       this.dismount();
     }
+    // Schon gerufen (z. B. nur abgestiegen): dasselbe Tier wieder besteigen, wenn es nah genug steht
+    const prev = this.summonedMount;
+    if (prev?.creatureId === creatureId && prev.animal?.alive && this.animals.includes(prev.animal)
+      && Math.hypot(prev.animal.pos.x - p.pos.x, prev.animal.pos.z - p.pos.z) < 18) {
+      const ok = await this.mount(prev.animal);
+      if (ok) { this.setDesignatedMount(creatureId); return true; }
+    }
+    this._dropSummonedMount();
     const a = await this.spawn(c.speciesId, p.pos.x - 1, p.pos.z - 1, {
       name: c.name,
       tameness: 100,
@@ -707,6 +701,7 @@ export class AnimalManager {
       genetics: c.genetics,
     });
     if (a) {
+      this.summonedMount = { animal: a, creatureId };
       await this.mount(a);
       this.setDesignatedMount(creatureId);
       return true;
@@ -748,7 +743,9 @@ export class AnimalManager {
 
   getDesignatedMountId() {
     const c = G.character;
-    return c?.stables?.selectedMountId || 'init_horse_1';
+    if (!c) return null;
+    this.getStabledAnimals();
+    return c.stables?.selectedMountId || null;
   }
 
   setDesignatedMount(creatureId) {
@@ -768,7 +765,9 @@ export class AnimalManager {
 
   getDesignatedPetId() {
     const c = G.character;
-    return c?.stables?.selectedPetId || 'init_wolf_1';
+    if (!c) return null;
+    this.getStabledAnimals();
+    return c.stables?.selectedPetId || null;
   }
 
   async setDesignatedPet(creatureId) {

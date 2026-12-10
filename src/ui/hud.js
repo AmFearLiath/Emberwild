@@ -19,8 +19,8 @@ import { BuffBar } from './hud/buffs.js';
 import { StreakBanner } from './hud/streak.js';
 import { Nameplates } from './nameplates.js';
 import { BossBar } from './bossBar.js';
-import { MapSystem } from './map.js';
-import { Minimap } from './minimap.js';
+import { MapSystem } from './map.js?v=2';
+import { Minimap } from './minimap.js?v=2';
 import { WorldMapUI } from './worldMap.js';
 import { TravelModalUI } from './travelModal.js';
 

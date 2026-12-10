@@ -661,10 +661,14 @@ export class NatureManager {
       splat.healCircle(rec.x, rec.z, rec.radius, 0.35);
       if (animate) {
         // Welle zeigt den Fortschritt; die Textur trägt den Endstand, sobald die Welle durch ist
+        // schon geheilte Haine bleiben auf der Karte grün, während die neue Welle läuft
+        const done = this.groves.filter((g) => g.healed && g !== rec);
+        this._healedMask = (x, z) => (done.some((g) => Math.hypot(x - g.x, z - g.z) < g.radius) ? splat.healAt(x, z) : 0);
         this._healWave = { splat, x: rec.x, z: rec.z, r: rec.radius, t: 0, dur: 5.5 };
         splat.groundUniforms.uHealWave.value.set(rec.x, rec.z, 0, rec.radius * 0.35);
       } else {
         splat.updateTexture();
+        this._mapDirty = true;   // beim Betreten: Karte einmal neu zeichnen, wenn alle Haine stehen
       }
     } else this._buildMossFloor(rec, animate);
 
@@ -1129,6 +1133,8 @@ export class NatureManager {
       }
     }
 
+    if (this._mapDirty && G.ui?.map?.current) { this._mapDirty = false; G.ui.map.current.refreshBase(); }
+
     // Heilwelle über den Boden (langsam anlaufend, dann ausrollend)
     const hw = this._healWave;
     if (hw) {
@@ -1137,6 +1143,13 @@ export class NatureManager {
       const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       const u = hw.splat.groundUniforms?.uHealWave?.value;
       if (u) u.z = hw.r * e;
+      // Karte wächst mit: Fläche innerhalb der Welle (plus früher Geheiltes) neu einfärben, alle 0,4 s
+      hw.mapT = (hw.mapT || 0) - dt;
+      if (hw.mapT <= 0 || k >= 1) {
+        hw.mapT = 0.4;
+        const prev = this._healedMask;
+        G.ui?.map?.current?.refreshBase?.(k >= 1 ? null : { x: hw.x, z: hw.z, r: hw.r * e, keep: prev });
+      }
       if (k >= 1) {
         hw.splat.updateTexture();          // Endstand in der Textur; die Welle bleibt deckungsgleich stehen
         this._healWave = null;

@@ -4,7 +4,7 @@
 // Click it to open the full map (Tab).
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
-import { makeProjection, drawMarker, drawQuestMarker, drawRimPointer, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js';
+import { makeProjection, drawMarker, drawQuestMarker, drawRimPointer, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js?v=2';
 import { FONT_DISPLAY } from './hud/layout.js';
 import { CLOCK_SUN_SVG, CLOCK_MOON_SVG } from './crownIcons.js';
 

@@ -35,7 +35,7 @@ import { CreateScreen } from './ui/create.js';
 import { getDefaultClassPortrait } from './items/itemIcons.js';
 import { SettingsPanel } from './ui/settingsPanel.js';
 import { PauseMenu } from './ui/pause.js';
-import { Hud } from './ui/hud.js';
+import { Hud } from './ui/hud.js?v=2';
 import { DevPanel } from './ui/devPanel.js?v=17';
 import { PhotoMode } from './ui/photo.js';
 import { installDevExtras } from './ui/devExtras.js';
@@ -44,14 +44,14 @@ import { authManager } from './auth/authManager.js';
 import { authDialog } from './auth/authDialog.js';
 import { installCombat } from './combat/install.js';
 import { MonsterManager } from './entities/monsters/manager.js';
-import { AnimalManager } from './entities/animals/animalManager.js?v=18';
+import { AnimalManager } from './entities/animals/animalManager.js?v=19';
 import { installSkills } from './skills/index.js';
 import { installLoot } from './loot/index.js';
 import { installTalents } from './game/talents.js';
 import { installInventory } from './inventory/index.js';
 import { installRift } from './rift/index.js'; // G.rift: rift mode (src/rift/, area rift, src/ui/rift.js)
 import { installModes } from './modes/index.js'; // G.demo (F3) + G.companion (B): shared bot brain (src/modes/)
-import { installNpcs } from './npcs/index.js?v=80'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
+import { installNpcs } from './npcs/index.js?v=81'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
 import { installDialogue } from './ui/dialogue.js'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
 import { installProgression } from './quests/install.js'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
