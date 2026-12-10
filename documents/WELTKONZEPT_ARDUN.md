@@ -299,7 +299,15 @@ Station betreten hat; weitere kommen über `character.uldrunStations`. Reisen im
    Knoten schicken dazu einen Knotenwächter. Danach klingt der Knoten, sein Segen gilt, solange der Held in der Provinz
    ist, und die Knoten-Resonanz der Reisekarte springt zu ihm. Der Knoten der Wendelauen klingt mit Abschluss von
    „Drei Ströme, ein Klang“.
-3. **Dorf-Generator** auf Basis der Hallstein-Bauteile; zuerst nur die Stufe Dorf.
+3. ✅ **Dorf-Generator** auf Basis der Hallstein-Bauteile; zuerst nur die Stufe Dorf. `src/world/village.js` baut
+   den Hauptort jeder Provinz: Platz mit Brunnen und Marktstand, Hauptstraße mit Einfahrt zum Heiligtum, Seitengasse,
+   6–12 Häuser (Anzahl nach der Einwohnerzahl der Burg) mit Höfen, Gasthaus, Haus der Ältesten, ab neun Häusern eine
+   Schmiede, eingezäunte Felder mit Tor. `src/world/villageFolk.js` stellt Wirt (Rasten), Älteste, Krämerin (Handel),
+   Schmied und zwei Leute auf der Straße auf; ihre Zeilen kennen den Zustand des Provinz-Knotens.
+   **Regel: Wege bleiben frei.** Jede Straße ist ein Korridor, kein Stück darf ihn berühren; die Provinz-Zone prüft
+   nach dem Bau jeden Weg im Navigationsgitter (`built.roadCheck`). Dafür wurde auch die Provinz-Zone umgebaut: sie ist
+   größer (Radius 88 m), jeder Ort dreht seine Vorderseite zum Heiligtum, Wege enden vor den Orten, Bäume und Fackeln
+   halten Abstand zu den Wegen.
 4. **Ortsaufträge** als Vorlagen auf dem Baukasten von `quests/storyPropsData.js`.
 5. **Akt II** mit den vier handgebauten Schauplätzen.
 

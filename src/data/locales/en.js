@@ -496,6 +496,8 @@ export default {
     "gamble": "Gamble",
     "blacksmith": "Blacksmith",
     "heal": "Heal",
+    "rest": "Rest",
+    "rest_done": "A warm cup, an hour's quiet. You feel like yourself again.",
     "farewell": "Farewell",
     "quest_prefix": "Quest",
     "report_prefix": "Report",

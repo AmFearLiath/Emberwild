@@ -34,7 +34,7 @@ class LogCapture {
       events.on('settlement:resource_changed', (e) => this.log('RESOURCE', `${e.resKey}: ${e.delta > 0 ? '+' : ''}${e.delta} (${e.total})`, 'info'));
       events.on('daynight:phase_changed', (e) => this.log('WORLD', `Tagesphase gewechselt zu: ${e.phase.toUpperCase()} (${Math.floor(e.hour)}:00)`, 'sys'));
       events.on('area:loaded', (e) => this.log('WORLD', `Gebiet betreten: ${e.name || e.id}`, 'sys'));
-      events.on('quest:updated', (e) => this.log('QUEST', `Quest "${e.title || e.id}": ${e.state}`, 'info'));
+      events.on('quest:updated', (e) => { if (e) this.log('QUEST', `Quest "${e.title || e.id}": ${e.state}`, 'info'); });
       events.on('auth:login', (e) => {
         const u = e.user;
         const name = u.discord?.globalName || u.discord?.username || u.username;

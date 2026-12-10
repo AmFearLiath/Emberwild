@@ -239,7 +239,7 @@ export class DialoguePanel {
         out.push({ id: 'ask:' + q.id, label: `${qPrefix}: ${qTitle}`, cls: 'quest', title: getLocalizedQuestSummary(q), run: () => this._quest('ask', q) });
       }
     }
-    for (const [sid, defaultLabel] of SERVICES[id] || []) {
+    for (const [sid, defaultLabel] of SERVICES[id] || NPCS[id]?.services || []) {
       const label = G.t?.(`dialogue.${sid}`) || defaultLabel;
       out.push({ id: sid, label, cls: 'service', run: () => this._service(sid) });
     }
@@ -291,6 +291,21 @@ export class DialoguePanel {
     if (sid === 'trade') { if (has('merchant')) return open('merchant', { tab: 'buy' }); }
     else if (sid === 'gamble') { if (has('gamble')) return open('gamble'); if (has('merchant')) return open('merchant', { tab: 'gamble' }); }
     else if (sid === 'blacksmith') { if (has('blacksmith')) return open('blacksmith'); }
+    else if (sid === 'rest') {
+      // Rast im Gasthaus: Leben und Ressource voll, kostenlos
+      const p = G.player;
+      if (p) {
+        p.hp = p.maxHp;
+        if (p.resourceMax) p.resource = p.resourceMax;
+        G.fx?.burst?.('heal', p.pos.x, 1, p.pos.z, { count: 18 });
+        G.audio?.play?.('player_heal', { x: p.pos.x, z: p.pos.z });
+        G.events.emit('player:healed', { amount: p.maxHp, source: 'inn' });
+      }
+      const t = G.t?.('dialogue.rest_done');
+      this.lineEl.textContent = this.full = t && t !== 'dialogue.rest_done' ? t : 'Ein Becher Warmes, eine Stunde Ruhe. Du fühlst dich wieder wie du selbst.';
+      this.shown = this.full.length;
+      return;
+    }
     else if (sid === 'heal') {
       if (has('healer')) return open('healer');
       if (G.economy && typeof G.economy.heal === 'function') { G.economy.heal(); this.lineEl.textContent = this.full = 'There. The withering has less of you now.'; this.shown = this.full.length; return; }
@@ -356,7 +371,7 @@ export class DialoguePanel {
     const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
     for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,${140 + rnd() * 80 | 0},60,${0.05 + rnd() * 0.15})`; g.beginPath(); g.arc(rnd() * w, rnd() * h, 0.8 + rnd() * 1.8, 0, 7); g.fill(); }
 
-    const portraitSrc = getNpcPortrait(id);
+    const portraitSrc = getNpcPortrait(id) || (meta?.portraitOf ? getNpcPortrait(meta.portraitOf) : null);
     if (portraitSrc) {
       if (!this._npcImgCache) this._npcImgCache = new Map();
       let img = this._npcImgCache.get(portraitSrc);

@@ -51,8 +51,8 @@ import { installTalents } from './game/talents.js';
 import { installInventory } from './inventory/index.js';
 import { installRift } from './rift/index.js'; // G.rift: rift mode (src/rift/, area rift, src/ui/rift.js)
 import { installModes } from './modes/index.js'; // G.demo (F3) + G.companion (B): shared bot brain (src/modes/)
-import { installNpcs } from './npcs/index.js?v=81'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
-import { installDialogue } from './ui/dialogue.js'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
+import { installNpcs } from './npcs/index.js?v=82'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
+import { installDialogue } from './ui/dialogue.js?v=2'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
 import { installProgression } from './quests/install.js?v=2'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
@@ -162,7 +162,7 @@ async function boot() {
   G.world.register('belltower', () => import('./world/areas/belltower.js'), { name: 'The Chiming Tower', level: 1 });
   G.world.register('hollow', () => import('./world/areas/hollow.js'), { name: 'The Ember Shafts', level: 1 });
   G.world.register('ashthrone', () => import('./world/areas/ashthrone.js'), { name: 'The Silent Station', level: 1 });
-  G.world.register('province', () => import('./world/areas/provinceZone.js'), { name: 'Provinz-Zone', level: 1 });
+  G.world.register('province', () => import('./world/areas/provinceZone.js?v=4'), { name: 'Provinz-Zone', level: 1 });
   // Schauplätze der Wendelauen (Weltkonzept Ardun 6a): ein Gebiet je Eintrag in data/sites.js
   for (const [id, def] of Object.entries(SITES)) G.world.register(id, () => import('./world/areas/site.js').then((m) => ({ default: m.siteModule(id) })), { name: def.name, level: 1 });
   G.player = new Player();

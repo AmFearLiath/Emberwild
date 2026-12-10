@@ -582,6 +582,9 @@ export class NpcSystem {
    */
   _loadFigure(id) { return loadNpcFigure(id); }
 
+  /** Zur Laufzeit erzeugte Figur (Dorfbewohner): Teil-Rig als Rückfall eintragen. */
+  register(id, rig = 'npcVillagerMan') { if (!NPC_RIGS[id]) NPC_RIGS[id] = rig; }
+
   get(id) { return this.list.find((n) => n.id === id) || null; }
   pos(id) { const n = this.get(id); return n ? { x: n.pos.x, z: n.pos.z } : null; }
 

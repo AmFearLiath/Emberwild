@@ -21,6 +21,8 @@ import { getProvinceCommander } from '../../quests/provinceQuests.js';
 import { nameProvince, stateName } from '../../data/worldNames.js';
 import { provinceNode, setNodeState, nodeStateLabel } from '../../data/provinceNodes.js';
 import { buildNode, startSurge } from '../../quests/act2.js?v=8';
+import { buildVillage, roadGapIn } from '../village.js';
+import { spawnVillagers } from '../villageFolk.js';
 
 const FIELDS_GLB = 'assets/models/env_fields.glb';
 const TAU = Math.PI * 2;
@@ -218,16 +220,17 @@ export default {
       loadKit(TOWN_GLB),
     ]);
 
-    const SIZE = 180;
+    const SIZE = 210;
     const MIN = -SIZE / 2;
     const group = ctx.group;
     const rng = ctx.rng;
 
-    // 1. Navigation Grid & Playable Circular Boundary (Radius 58m)
+    // 1. Navigation Grid & Playable Circular Boundary (Radius 88 m: Platz für das Dorf)
     const nav = new NavGrid({ minX: MIN, minZ: MIN, maxX: -MIN, maxZ: -MIN, cell: 0.5 });
-    const BOUNDARY_R = 58;
+    const BOUNDARY_R = 88;
+    const VILLAGE_R = 60;   // Abstand des Dorfes vom Heiligtum
     const boundaryPts = [];
-    const NUM_PTS = 28;
+    const NUM_PTS = 44;
     for (let i = 0; i < NUM_PTS; i++) {
       const a = (i / NUM_PTS) * Math.PI * 2;
       boundaryPts.push({ x: Math.cos(a) * BOUNDARY_R, z: Math.sin(a) * BOUNDARY_R });
@@ -255,6 +258,24 @@ export default {
     const farmPos = { x: Math.round(Math.cos(aFarm) * rFarm), z: Math.round(Math.sin(aFarm) * rFarm) };
     const waystonePos = { x: Math.round(Math.cos(aWaystone) * rWaystone), z: Math.round(Math.sin(aWaystone) * rWaystone) };
     const champPos = { x: Math.round(Math.cos(baseAngle + Math.PI * 0.75) * 36), z: Math.round(Math.sin(baseAngle + Math.PI * 0.75) * 36) };
+    // Das Dorf (Hauptort der Provinz) liegt zwischen Gehöft und Holzfällerlager, weiter draußen
+    const aVillage = baseAngle + Math.PI * 1.75 + (rng.next() - 0.5) * 0.15;
+    const villagePos = { x: Math.round(Math.cos(aVillage) * VILLAGE_R), z: Math.round(Math.sin(aVillage) * VILLAGE_R) };
+
+    // Jeder Ort dreht seine Vorderseite (lokal +Z) zur Mitte: von dort kommt sein Weg, dort bleibt alles frei.
+    // F.x.at(lx, lz) → Weltpunkt, F.x.box/circle sperren das Navigationsgitter im gedrehten Rahmen.
+    const frame = (pos) => {
+      const a = Math.atan2(-pos.x, -pos.z), c = Math.cos(a), sn = Math.sin(a);
+      const at = (lx, lz) => ({ x: pos.x + lx * c + lz * sn, z: pos.z - lx * sn + lz * c });
+      return {
+        a, at,
+        box: (lx, lz, hw, hd, rot = 0) => { const w = at(lx, lz); nav.blockBox(w.x, w.z, hw, hd, rot + a); },
+        circle: (lx, lz, r) => { const w = at(lx, lz); nav.blockCircle(w.x, w.z, r); },
+      };
+    };
+    const F = { camp: frame(campPos), mine: frame(minePos), ruins: frame(ruinsPos), farm: frame(farmPos), waystone: frame(waystonePos) };
+
+    const villageLights = [];
 
     // 3. Terrain & Splat Painter with Dynamic Roads
     const splat = new SplatPainter(256, MIN, MIN, SIZE);
@@ -264,20 +285,46 @@ export default {
     splat.circle(2, 0, 0, 14, 0.95, 0.3);
     splat.circle(1, 0, 0, 18, 0.8, 0.4);
 
-    // Roads radiating outward from Sanctuary (0, 0) to each POI
-    const makeRoad = (dest, width = 3.6) => {
+    // Wege vom Heiligtum (0, 0) zu jedem Ort. Sie enden vor dem Ort (auf seinem freien Vorplatz), nie in einem Gebäude.
+    // roads merkt sich jeden Weg: Bäume, Fackeln und Dorf halten davon Abstand (roadGap), am Ende prüft
+    // checkRoads, dass jeder Weg begehbar geblieben ist.
+    const roads = [];
+    const makeRoad = (dest, width = 3.6, stop = 8) => {
+      const L = Math.hypot(dest.x, dest.z) || 1;
+      const end = { x: dest.x * (1 - stop / L), z: dest.z * (1 - stop / L) };
       const mid = {
-        x: dest.x * 0.5 + (rng.next() - 0.5) * 5,
-        z: dest.z * 0.5 + (rng.next() - 0.5) * 5
+        x: end.x * 0.5 + (rng.next() - 0.5) * 5,
+        z: end.z * 0.5 + (rng.next() - 0.5) * 5
       };
-      splat.polyline(2, [{ x: 0, z: 0 }, mid, dest], width, 1.2, 0.95);
+      // Beginn am Rand des Heiligtum-Platzes (r 9): innen steht der Knoten mit Säulen und Becken, der Platz ist frei
+      const eL = Math.hypot(end.x, end.z) || 1;
+      const pts = [{ x: (end.x / eL) * 9, z: (end.z / eL) * 9 }, mid, end];
+      splat.polyline(2, pts, width, 1.2, 0.95);
+      roads.push({ pts, w: width });
+      return pts;
     };
 
     makeRoad(campPos, 4.0);
     makeRoad(minePos, 4.0);
     makeRoad(ruinsPos, 3.6);
     makeRoad(farmPos, 3.6);
-    makeRoad(waystonePos, 4.2);
+    makeRoad(waystonePos, 4.2, 0);
+    const roadGap = (x, z) => roadGapIn(roads, x, z);
+
+    // Das Dorf: Weg vom Heiligtum bis zur Einfahrt, dann Straßen, Platz, Häuser, Felder (world/village.js)
+    const vLen = Math.hypot(villagePos.x, villagePos.z) || 1;
+    makeRoad({ x: villagePos.x * (1 - 27 / vLen), z: villagePos.z * (1 - 27 / vLen) }, 4.0, 0);
+    const pop = province.burg?.population || 8000;
+    const houses = 6 + Math.round(Math.max(0, Math.min(1, (Math.log10(pop) - 3.6) / 1.0)) * 6);
+    const awayFrom = [[0, 0, 22], [campPos.x, campPos.z, 16], [minePos.x, minePos.z, 17], [ruinsPos.x, ruinsPos.z, 16],
+      [farmPos.x, farmPos.z, 15], [waystonePos.x, waystonePos.z, 10], [champPos.x, champPos.z, 9]];
+    let village = null;
+    try {
+      village = buildVillage({
+        group, nav, splat, rng, center: villagePos, toward: { x: 0, z: 0 }, roads, houses, lights: villageLights,
+        free: (x, z) => Math.hypot(x, z) < BOUNDARY_R - 4 && awayFrom.every(([ax, az, ar]) => Math.hypot(x - ax, z - az) > ar),
+      });
+    } catch (e) { console.error('[province] village', e); }
 
     // Camps Dirt Cleared Circles
     splat.circle(1, campPos.x, campPos.z, 14, 0.9, 0.3);
@@ -294,6 +341,7 @@ export default {
       if (Math.hypot(x - minePos.x, z - minePos.z) < 12) return 0;
       if (Math.hypot(x - ruinsPos.x, z - ruinsPos.z) < 10) return 0;
       if (Math.hypot(x - farmPos.x, z - farmPos.z) < 10) return 0;
+      if (Math.hypot(x - villagePos.x, z - villagePos.z) < 20) return 0;
       const n = noise2D(x * 0.04, z * 0.04);
       return smoothstep(0.35, 0.7, n) * 0.85;
     });
@@ -306,7 +354,7 @@ export default {
       minX: MIN,
       minZ: MIN,
       size: SIZE,
-      segments: 140,
+      segments: 170,
       splat,
       height: heightFn,
       tints: pal.tints,
@@ -315,8 +363,8 @@ export default {
     group.add(ground);
 
     // Impassable Cliff Wall Ring along the outer perimeter
-    for (let i = 0; i < 34; i++) {
-      const a = (i / 34) * Math.PI * 2;
+    for (let i = 0; i < 52; i++) {
+      const a = (i / 52) * Math.PI * 2;
       const cx = Math.cos(a) * (BOUNDARY_R + 1.2);
       const cz = Math.sin(a) * (BOUNDARY_R + 1.2);
       const cliff = cloneNode(i % 2 === 0 ? 'cliff_rock_a' : 'cliff_rock_b', FIELDS_GLB);
@@ -420,6 +468,7 @@ export default {
     // 5. POI 1: Expeditions-Vorposten & Holzfäller-Camp (Timber Camp at campPos)
     const timberGroup = new THREE.Group();
     timberGroup.position.set(campPos.x, 0, campPos.z);
+    timberGroup.rotation.y = F.camp.a;   // Vorderseite (lokal +Z) zur Mitte, von dort kommt der Weg
     group.add(timberGroup);
 
     const cabin = cloneNode('house_b', TOWN_GLB) || cloneNode('farmhouse_ruin_a', FIELDS_GLB);
@@ -428,7 +477,7 @@ export default {
       cabin.position.set(0, 0, -4);
       cabin.rotation.y = 0.3;
       timberGroup.add(cabin);
-      nav.blockBox(campPos.x, campPos.z - 4, 4.6, 3.8, 0.3);
+      F.camp.box(0, -4, 4.6, 3.8, 0.3);
     }
 
     const workerHut = cloneNode('healer_hut', TOWN_GLB);
@@ -437,7 +486,7 @@ export default {
       workerHut.position.set(-8, 0, 2);
       workerHut.rotation.y = -0.4;
       timberGroup.add(workerHut);
-      nav.blockBox(campPos.x - 8, campPos.z + 2, 3.8, 3.2, -0.4);
+      F.camp.box(-8, 2, 3.8, 3.2, -0.4);
     }
 
     const watchtower = cloneNode('town_wall_tower', TOWN_GLB);
@@ -445,22 +494,22 @@ export default {
       watchtower.scale.set(0.85, 0.85, 0.85);
       watchtower.position.set(7, 0, 4);
       timberGroup.add(watchtower);
-      nav.blockBox(campPos.x + 7, campPos.z + 4, 2.4, 2.4, 0);
+      F.camp.box(7, 4, 2.4, 2.4, 0);
     }
 
     const campFire = cloneNode('campfire', TOWN_GLB);
     if (campFire) {
       campFire.position.set(0, 0, 2);
       timberGroup.add(campFire);
-      nav.blockCircle(campPos.x, campPos.z + 2, 1.4);
+      F.camp.circle(0, 2, 1.4);
     }
 
     const woodpile = cloneNode('woodpile', TOWN_GLB);
     if (woodpile) {
       woodpile.scale.set(1.3, 1.3, 1.3);
-      woodpile.position.set(-3, 0, 6);
+      woodpile.position.set(-4.5, 0, 6);
       timberGroup.add(woodpile);
-      nav.blockBox(campPos.x - 3, campPos.z + 6, 2.2, 1.6, 0);
+      F.camp.box(-4.5, 6, 1.1, 0.8, 0);
     }
 
     const barrels = cloneNode('barrels_stack', TOWN_GLB);
@@ -468,7 +517,7 @@ export default {
       barrels.scale.set(1.1, 1.1, 1.1);
       barrels.position.set(4, 0, -1);
       timberGroup.add(barrels);
-      nav.blockCircle(campPos.x + 4, campPos.z - 1, 1.6);
+      F.camp.circle(4, -1, 1.6);
     }
 
     for (let pz of [-8, 8]) {
@@ -477,13 +526,14 @@ export default {
         palisade.position.set(-12, 0, pz);
         palisade.rotation.y = Math.PI / 2;
         timberGroup.add(palisade);
-        nav.blockBox(campPos.x - 12, campPos.z + pz, 1.2, 3.2, 0);
+        F.camp.box(-12, pz, 1.2, 3.2, 0);
       }
     }
 
     // 6. POI 2: Steinbruch & Erzgrube (Stone & Iron Quarry at minePos)
     const quarryGroup = new THREE.Group();
     quarryGroup.position.set(minePos.x, 0, minePos.z);
+    quarryGroup.rotation.y = F.mine.a;   // Vorderseite (lokal +Z) zur Mitte, von dort kommt der Weg
     group.add(quarryGroup);
 
     // Mine Shaft Facade
@@ -493,9 +543,9 @@ export default {
       mineEntrance.position.set(2, 0, -6);
       mineEntrance.rotation.y = 0;
       quarryGroup.add(mineEntrance);
-      nav.blockBox(minePos.x + 4, minePos.z - 7.8, 5.2, 1.8, 0);
-      nav.blockBox(minePos.x + 1.8, minePos.z - 5.8, 1.2, 2.0, 0);
-      nav.blockBox(minePos.x + 6.2, minePos.z - 5.8, 1.2, 2.0, 0);
+      F.mine.box(4, -7.8, 5.2, 1.8, 0);
+      F.mine.box(1.8, -5.8, 1.2, 2.0, 0);
+      F.mine.box(6.2, -5.8, 1.2, 2.0, 0);
     }
 
     const brokenCart = cloneNode('cart_broken', FIELDS_GLB);
@@ -503,14 +553,14 @@ export default {
       brokenCart.position.set(-6, 0, 4);
       brokenCart.rotation.y = 0.6;
       quarryGroup.add(brokenCart);
-      nav.blockBox(minePos.x - 6, minePos.z + 4, 2.0, 1.5, 0.6);
+      F.mine.box(-6, 4, 2.0, 1.5, 0.6);
     }
 
     const crate = cloneNode('crate', PROPS_GLB);
     if (crate) {
       crate.position.set(6, 0, 2);
       quarryGroup.add(crate);
-      nav.blockCircle(minePos.x + 6, minePos.z + 2, 1.2);
+      F.mine.circle(6, 2, 1.2);
     }
 
     const quarryCliffsOffsets = [
@@ -527,13 +577,14 @@ export default {
         rock.position.set(c.dx, 0, c.dz);
         rock.rotation.y = c.rot;
         quarryGroup.add(rock);
-        nav.blockCircle(minePos.x + c.dx, minePos.z + c.dz, 2.4);
+        F.mine.circle(c.dx, c.dz, 2.4);
       }
     }
 
     // 7. POI 3: Verfallener Außenposten & Kapelle (Ruins at ruinsPos)
     const outpostGroup = new THREE.Group();
     outpostGroup.position.set(ruinsPos.x, 0, ruinsPos.z);
+    outpostGroup.rotation.y = F.ruins.a;   // Vorderseite (lokal +Z) zur Mitte, von dort kommt der Weg
     group.add(outpostGroup);
 
     const chapelTower = cloneNode('chapel_tower', FIELDS_GLB);
@@ -541,8 +592,7 @@ export default {
       chapelTower.scale.set(0.9, 0.9, 0.9);
       chapelTower.position.set(-6, 0, -7.2);
       outpostGroup.add(chapelTower);
-      nav.blockBox(ruinsPos.x - 6, ruinsPos.z, 7.5, 7.5, 0);
-      nav.blockCircle(ruinsPos.x - 6, ruinsPos.z, 4.2);
+      F.ruins.box(-6, 0, 3.3, 3.3, 0);   // Fußabdruck des Turms (Modell versetzt, kit footprint z +8 × 0.9)
     }
 
     const ruinWallN = cloneNode('ruin_wall_b', FIELDS_GLB);
@@ -550,7 +600,7 @@ export default {
       ruinWallN.position.set(4, 0, -2);
       ruinWallN.rotation.y = -0.3;
       outpostGroup.add(ruinWallN);
-      nav.blockBox(ruinsPos.x + 4, ruinsPos.z - 2, 4.2, 1.2, -0.3);
+      F.ruins.box(4, -2, 4.2, 1.2, -0.3);
     }
 
     const outpostChest = cloneNode('chest_normal', PROPS_GLB);
@@ -558,12 +608,13 @@ export default {
       outpostChest.position.set(3, 0, 1);
       outpostChest.rotation.y = 0.5;
       outpostGroup.add(outpostChest);
-      nav.blockCircle(ruinsPos.x + 3, ruinsPos.z + 1, 1.2);
+      F.ruins.circle(3, 1, 1.2);
     }
 
     // 8. POI 4: Verlassenes Gehöft (Farmstead Ruins at farmPos)
     const farmGroup = new THREE.Group();
     farmGroup.position.set(farmPos.x, 0, farmPos.z);
+    farmGroup.rotation.y = F.farm.a;   // Vorderseite (lokal +Z) zur Mitte, von dort kommt der Weg
     group.add(farmGroup);
 
     const farmhouse = cloneNode('farmhouse_ruin_a', FIELDS_GLB);
@@ -571,28 +622,28 @@ export default {
       farmhouse.scale.set(0.9, 0.9, 0.9);
       farmhouse.position.set(0, 0, 0);
       farmGroup.add(farmhouse);
-      nav.blockBox(farmPos.x, farmPos.z, 5.2, 4.2, 0);
+      F.farm.box(0, 0, 5.2, 4.2, 0);
     }
 
     const well = cloneNode('well_ruined', FIELDS_GLB);
     if (well) {
       well.position.set(5, 0, 4);
       farmGroup.add(well);
-      nav.blockCircle(farmPos.x + 5, farmPos.z + 4, 1.8);
+      F.farm.circle(5, 4, 1.8);
     }
 
     const scarecrow = cloneNode('scarecrow', FIELDS_GLB);
     if (scarecrow) {
       scarecrow.position.set(-6, 0, 5);
       farmGroup.add(scarecrow);
-      nav.blockCircle(farmPos.x - 6, farmPos.z + 5, 1.0);
+      F.farm.circle(-6, 5, 1.0);
     }
 
     const haystack = cloneNode('haystack', FIELDS_GLB);
     if (haystack) {
       haystack.position.set(-4, 0, -5);
       farmGroup.add(haystack);
-      nav.blockCircle(farmPos.x - 4, farmPos.z - 5, 2.2);
+      F.farm.circle(-4, -5, 2.2);
     }
 
     const supplyChest = cloneNode('chest_normal', PROPS_GLB);
@@ -600,51 +651,57 @@ export default {
       supplyChest.position.set(1, 0, 2);
       supplyChest.rotation.y = 0.8;
       farmGroup.add(supplyChest);
-      nav.blockCircle(farmPos.x + 1, farmPos.z + 2, 1.2);
+      F.farm.circle(1, 2, 1.2);
     }
 
     // 9. POI 5: Grenz-Wegstein & Ankunftspunkt (Waystone at waystonePos)
     const waypostGroup = new THREE.Group();
     waypostGroup.position.set(waystonePos.x, 0, waystonePos.z);
+    waypostGroup.rotation.y = F.waystone.a;   // Vorderseite (lokal +Z) zur Mitte, von dort kommt der Weg
     group.add(waypostGroup);
 
     const waypost = cloneNode('signpost', FIELDS_GLB) || cloneNode('wayside_shrine', FIELDS_GLB);
     if (waypost) {
       waypost.scale.set(1.3, 1.3, 1.3);
-      waypost.position.set(2.5, 0, 0);
+      waypost.position.set(3.6, 0, 0);
       waypostGroup.add(waypost);
-      nav.blockCircle(waystonePos.x + 2.5, waystonePos.z, 1.0);
+      F.waystone.circle(3.6, 0, 0.6);
     }
 
     const waypostTorch = cloneNode('torch_standing', PROPS_GLB);
     if (waypostTorch) {
-      waypostTorch.position.set(2.5, 0, 1.2);
+      waypostTorch.position.set(3.6, 0, 1.2);
       waypostGroup.add(waypostTorch);
     }
 
-    // 10. Standing Torches along Roads
-    const roadTorches = [
-      { x: campPos.x * 0.5, z: campPos.z * 0.5 },
-      { x: minePos.x * 0.5, z: minePos.z * 0.5 },
-      { x: ruinsPos.x * 0.5, z: ruinsPos.z * 0.5 },
-      { x: minePos.x + 2, z: minePos.z - 4 },
-      { x: ruinsPos.x + 3, z: ruinsPos.z - 1 }
-    ];
+    // 10. Fackeln am Wegrand (neben dem Weg, nie darauf): je Weg eine auf halber Strecke
+    const roadTorches = [];
+    for (const rd of roads.slice(0, 3)) {
+      const [a, m] = rd.pts;
+      const dx = m.x - a.x, dz = m.z - a.z, l = Math.hypot(dx, dz) || 1;
+      const side = rd.w / 2 + 1.1;
+      roadTorches.push({ x: m.x - (dz / l) * side, z: m.z + (dx / l) * side });
+    }
     for (const rt of roadTorches) {
       const roadTorch = cloneNode('torch_standing', PROPS_GLB);
       if (roadTorch) {
         roadTorch.position.set(rt.x, 0, rt.z);
         group.add(roadTorch);
+        nav.blockCircle(rt.x, rt.z, 0.35);
       }
     }
 
     // 11. Outer Trees & Natural Foliage in Periphery
     const treeTypes = ['tree_dead_a', 'tree_dead_b', 'tree_dead_c', 'tree_dead_d', 'tree_dead_e', 'tree_dead_f'];
-    for (let i = 0; i < 85; i++) {
-      const tx = (rng.next() - 0.5) * 160;
-      const tz = (rng.next() - 0.5) * 160;
-      // Keep clear of Sanctuary, POIs and roads
+    for (let i = 0; i < 170; i++) {
+      const tx = (rng.next() - 0.5) * 2 * (BOUNDARY_R - 2);
+      const tz = (rng.next() - 0.5) * 2 * (BOUNDARY_R - 2);
+      // Keep clear of Sanctuary, POIs, village and roads
+      if (Math.hypot(tx, tz) > BOUNDARY_R - 3) continue;
       if (Math.hypot(tx, tz) < 20) continue;
+      if (roadGap(tx, tz) < 2.2) continue;
+      if (village && village.covers(tx, tz, 3)) continue;
+      if (Math.hypot(tx - champPos.x, tz - champPos.z) < 8) continue;
       if (Math.hypot(tx - campPos.x, tz - campPos.z) < 18) continue;
       if (Math.hypot(tx - minePos.x, tz - minePos.z) < 18) continue;
       if (Math.hypot(tx - ruinsPos.x, tz - ruinsPos.z) < 16) continue;
@@ -667,21 +724,21 @@ export default {
       { x: 0, y: 2.5, z: 0, color: node.state === 'ringing' ? 0xbfe4ff : 0x8a9ab8, intensity: node.state === 'ringing' ? 20 : 8, dist: 24 },
       { x: -3.2, y: 1.6, z: 3.5, color: 0xffaa44, intensity: 14, dist: 16 },
       { x: 3.2, y: 1.6, z: 3.5, color: 0xffaa44, intensity: 14, dist: 16 },
-      { x: waystonePos.x + 2.5, y: 2.2, z: waystonePos.z + 1.2, color: 0xffaa44, intensity: 16, dist: 20 },
-      { x: campPos.x, y: 1.8, z: campPos.z + 2, color: 0xff8833, intensity: 20, dist: 24 },
-      { x: minePos.x + 2, y: 2.0, z: minePos.z - 4, color: 0xff9944, intensity: 18, dist: 22 },
-      { x: ruinsPos.x + 3, y: 2.0, z: ruinsPos.z - 1, color: 0xff7733, intensity: 16, dist: 20 },
-      { x: campPos.x * 0.5, y: 2.0, z: campPos.z * 0.5, color: 0xff9933, intensity: 14, dist: 18 },
-      { x: minePos.x * 0.5, y: 2.0, z: minePos.z * 0.5, color: 0xff9933, intensity: 14, dist: 18 },
+      { ...F.waystone.at(3.6, 1.2), y: 2.2, color: 0xffaa44, intensity: 16, dist: 20 },
+      { ...F.camp.at(0, 2), y: 1.8, color: 0xff8833, intensity: 20, dist: 24 },
+      { ...F.mine.at(2, -4), y: 2.0, color: 0xff9944, intensity: 18, dist: 22 },
+      { ...F.ruins.at(3, -1), y: 2.0, color: 0xff7733, intensity: 16, dist: 20 },
+      ...roadTorches.map((t) => ({ x: t.x, y: 2.0, z: t.z, color: 0xff9933, intensity: 14, dist: 18 })),
+      ...villageLights,
     ];
 
     const flames = [
       { x: -3.2, y: 1.2, z: 3.5, scale: 0.9, hue: 0.08 },
       { x: 3.2, y: 1.2, z: 3.5, scale: 0.9, hue: 0.08 },
-      { x: waystonePos.x + 2.5, y: 2.0, z: waystonePos.z + 1.2, scale: 0.85, hue: 0.08 },
-      { x: campPos.x, y: 0.6, z: campPos.z + 2, scale: 1.3, hue: 0.08 },
-      { x: minePos.x + 2, y: 1.8, z: minePos.z - 4, scale: 0.9, hue: 0.08 },
-      { x: ruinsPos.x + 3, y: 1.8, z: ruinsPos.z - 1, scale: 0.9, hue: 0.08 },
+      { ...F.waystone.at(3.6, 1.2), y: 2.0, scale: 0.85, hue: 0.08 },
+      { ...F.camp.at(0, 2), y: 0.6, scale: 1.3, hue: 0.08 },
+      { ...F.mine.at(2, -4), y: 1.8, scale: 0.9, hue: 0.08 },
+      { ...F.ruins.at(3, -1), y: 1.8, scale: 0.9, hue: 0.08 },
     ];
 
     // 13. Zustand des Knotens: versiegelt / gebrochen (matt), bebend (Verwerfungen), klingend (hell, Segen)
@@ -776,8 +833,7 @@ export default {
 
       waystoneInteract = G.interact.add({
         id: 'province_waystone_' + province.id,
-        x: waystonePos.x + 2.5,
-        z: waystonePos.z,
+        ...F.waystone.at(3.6, 0),
         r: 2.4,
         y: 2.0,
         label: 'Grenz-Station zur Zuflucht',
@@ -809,8 +865,7 @@ export default {
     }
 
     // 15. Unique Province Commander NPC & Dialog Handler
-    const cmdX = campPos.x + 4;
-    const cmdZ = campPos.z - 2;
+    const { x: cmdX, z: cmdZ } = F.camp.at(4, -2);
     let commanderNpc = null;
     let commanderInteract = null;
 
@@ -857,8 +912,7 @@ export default {
       // 16.1 Timber Camp Woodpile
       woodpileInteract = G.interact.add({
         id: 'res_wood_' + province.id,
-        x: campPos.x - 3,
-        z: campPos.z + 6,
+        ...F.camp.at(-4.5, 6),
         r: 2.6,
         y: 1.2,
         label: 'Holzstapel der Pioniere',
@@ -866,7 +920,7 @@ export default {
         color: '#d4a373',
         onUse: () => {
           G.audio?.play?.('world_break_wood');
-          G.fx?.debris?.('wood', campPos.x - 3, 1.0, campPos.z + 6, { count: 8, strength: 3 });
+          G.fx?.debris?.('wood', F.camp.at(-4.5, 6).x, 1.0, F.camp.at(-4.5, 6).z, { count: 8, strength: 3 });
           G.settlement?.addResources?.({ wood: 20 });
           G.progression?.addXp?.(40, { raw: true, reason: 'gather' });
           G.ui?.toast?.('🪵 +20 Bauholz für die Siedlung geborgen! (+40 XP)', 3.0);
@@ -876,8 +930,7 @@ export default {
       // 16.2 Quarry Ore Vein
       quarryInteract = G.interact.add({
         id: 'res_quarry_' + province.id,
-        x: minePos.x + 6,
-        z: minePos.z + 2,
+        ...F.mine.at(6, 2),
         r: 2.6,
         y: 1.2,
         label: 'Offene Erzader',
@@ -885,7 +938,7 @@ export default {
         color: '#90e0ef',
         onUse: () => {
           G.audio?.play?.('world_break_stone');
-          G.fx?.debris?.('stone', minePos.x + 6, 1.0, minePos.z + 2, { count: 10, strength: 3 });
+          G.fx?.debris?.('stone', F.mine.at(6, 2).x, 1.0, F.mine.at(6, 2).z, { count: 10, strength: 3 });
           G.settlement?.addResources?.({ stone: 25, iron: 5 });
           G.progression?.addXp?.(50, { raw: true, reason: 'gather' });
           G.ui?.toast?.('🪨 +25 Stein & ⛓️ +5 Roheisen abgebaut! (+50 XP)', 3.0);
@@ -895,8 +948,7 @@ export default {
       // 16.3 Lost Supplies Chest at Farmstead Ruins
       suppliesInteract = G.interact.add({
         id: 'lost_supplies_chest_' + province.id,
-        x: farmPos.x + 1,
-        z: farmPos.z + 2,
+        ...F.farm.at(1, 2),
         r: 2.5,
         y: 1.2,
         label: 'Verlorene Expeditionskiste',
@@ -904,7 +956,7 @@ export default {
         color: '#80ff80',
         onUse: () => {
           G.audio?.play?.('world_chest_open');
-          G.fx?.burst?.('gold', farmPos.x + 1, 1.0, farmPos.z + 2, { count: 20 });
+          G.fx?.burst?.('gold', F.farm.at(1, 2).x, 1.0, F.farm.at(1, 2).z, { count: 20 });
           G.events?.emit?.('province:chest_recovered');
           G.settlement?.addResources?.({ food: 25 });
           G.ui?.toast?.(`📦 Expeditions-Vorräte gesichert! Meldet euch bei ${commander.name}.`, 4.0);
@@ -914,8 +966,7 @@ export default {
       // 16.4 Mine Shaft Dungeon Descent (Catacombs)
       dungeonInteract = G.interact.add({
         id: 'province_dungeon_' + province.id,
-        x: minePos.x + 2,
-        z: minePos.z - 7.5,
+        ...F.mine.at(2, -7.5),
         r: 3.2,
         y: 1.5,
         label: 'Verfallener Minenstollen',
@@ -935,18 +986,37 @@ export default {
       });
     }
 
+    // 17. Dorfbewohner (world/villageFolk.js) und Wegprüfung: jeder Weg muss auf ganzer Länge begehbar sein
+    let villagerIds = [];
+    if (village) {
+      spawnVillagers({ province, village, parent: group }).then((ids) => { villagerIds = ids; })
+        .catch((e) => console.warn('[province] villagers', e));
+    }
+    nav.finalize();
+    const roadCheck = { samples: 0, blocked: [] };
+    for (const rd of roads) {
+      for (let k = 0; k < rd.pts.length - 1; k++) {
+        const a = rd.pts[k], b = rd.pts[k + 1], L = Math.hypot(b.x - a.x, b.z - a.z);
+        for (let t = 0; t <= L; t += 0.75) {
+          const x = a.x + (b.x - a.x) * t / L, z = a.z + (b.z - a.z) * t / L;
+          roadCheck.samples++;
+          if (!nav.isWalkable(x, z, 0.45)) roadCheck.blocked.push({ x: +x.toFixed(1), z: +z.toFixed(1) });
+        }
+      }
+    }
+    if (roadCheck.blocked.length) console.warn(`[province] ${roadCheck.blocked.length}/${roadCheck.samples} Wegpunkte blockiert`, roadCheck.blocked.slice(0, 8));
+
     return {
       nav,
-      spawn: { x: waystonePos.x, y: 0.2, z: waystonePos.z, rot: Math.atan2(-waystonePos.x, -waystonePos.z) },
+      spawn: { ...F.waystone.at(0, 0), y: 0.2, rot: F.waystone.a },
       entrances: [
         {
           id: 'catacombs',
           to: 'catacombs',
-          x: minePos.x + 2,
-          z: minePos.z - 7.5,
+          ...F.mine.at(2, -7.5),
           r: 2.2,
           isProvinceDungeon: true,
-          spawn: { x: minePos.x + 2, y: 0.2, z: minePos.z - 3.5, rot: 0 }
+          spawn: { ...F.mine.at(2, -3.5), y: 0.2, rot: F.mine.a }
         }
       ],
       zones: [
@@ -955,7 +1025,8 @@ export default {
         { id: 'ruins', x: ruinsPos.x, z: ruinsPos.z, r: 16, tags: ['ruins', 'chapel'] },
         { id: 'farm', x: farmPos.x, z: farmPos.z, r: 16, tags: ['farm'] },
         { id: 'waystone', x: waystonePos.x, z: waystonePos.z, r: 10, tags: ['waystone'] },
-        { id: 'champ', x: champPos.x, z: champPos.z, r: 12, tags: ['champion'] }
+        { id: 'champ', x: champPos.x, z: champPos.z, r: 12, tags: ['champion'] },
+        ...(village ? [{ id: 'village', x: villagePos.x, z: villagePos.z, r: 26, tags: ['village', 'safe'] }] : [])
       ],
       poiSpots: {
         camp: campPos,
@@ -964,9 +1035,13 @@ export default {
         farm: farmPos,
         waystone: waystonePos,
         champ: champPos,
+        village: villagePos,
         commanderSpot: { x: cmdX, z: cmdZ }
       },
       commander,
+      village,
+      roads,
+      roadCheck,
       lightSources: lights,
       flames,
       surfaceAt: (x, z) => {
@@ -997,6 +1072,7 @@ export default {
         if (suppliesInteract) G.interact?.remove?.(suppliesInteract);
         if (dungeonInteract) G.interact?.remove?.(dungeonInteract);
         if (commanderNpc && G.npcs?.remove) G.npcs.remove(commanderNpc.id);
+        for (const id of villagerIds) G.npcs?.remove?.(id);
       }
     };
   }
