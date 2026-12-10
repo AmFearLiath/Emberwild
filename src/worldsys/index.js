@@ -14,6 +14,7 @@ import { Shrines } from './shrines.js';
 import { Waypoints } from './waypoints.js';
 import { Signposts } from './signposts.js';
 import { RegionMapPanel } from '../ui/regionMap.js';
+import { UldrunMapPanel } from '../ui/uldrunMap.js';
 import { Portal } from './portal.js';
 import { Weather } from './weather.js';
 import { NatureManager } from './nature.js';
@@ -72,6 +73,7 @@ export function installWorldsys(loop) {
   director.init();
   const panel = new WaypointPanel(); panel.init();
   const regionPanel = new RegionMapPanel(); regionPanel.init();
+  const uldrunPanel = new UldrunMapPanel(); uldrunPanel.init();
   const crownPanel = new SettlementPanel(); crownPanel.init();
   const buildModeUI = new BuildModeUI(); buildModeUI.init();
   const breedingPanel = G.ui.breedingPanel = new BreedingPanel(); breedingPanel.init();

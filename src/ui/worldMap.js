@@ -14,6 +14,7 @@
 
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
+import { realmTabs } from './uldrunMap.js';
 
 export class WorldMapUI {
   constructor() {
@@ -317,6 +318,7 @@ export class WorldMapUI {
 
     const header = el('div', { class: 'wm-header' },
       el('div', { class: 'wm-title-box' }, this.titleEl, this.subTitleEl),
+      el('div', { class: 'wm-realm-tabs' }, ...realmTabs('ardun', 'wm-realm-tab')),
       this.statsPillEl,
       this.closeBtnEl
     );

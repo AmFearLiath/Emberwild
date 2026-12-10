@@ -237,7 +237,7 @@ betretenen oder von einer Quest genannten Orten und nicht mit Feinden in der Nä
 Hintergrund. Darauf zeichnet das Spiel den Netzplan der Stationen. Lieferung als `.map`-Export nach
 `downloads/assets/uldrun.map` (siehe 6c).
 
-## 6c. Die Karte von Uldrun **[Vorschlag, 10.12.2026]**
+## 6c. Die Karte von Uldrun **[Netzplan umgesetzt, 10.12.2026]**
 
 Ja, Uldrun braucht eine eigene Karte, aber **keine zweite Azgaar-Karte**. Uldrun ist kein Kontinent, sondern ein
 Hallen- und Stollensystem. Gereist wird dort über die **Stationen**, das alte Transportnetz (Story-Bibel, Abschnitt 2).
@@ -266,6 +266,17 @@ Bezirke für den Start **[Vorschlag]**:
 
 Dass die Königshallen unter der Brannmark liegen, erklärt, warum Ulrek Aleit in Wendelhain fand und warum die
 stille Station so nah an Hallstein liegt.
+
+**Stand der Umsetzung:** Grundlage ist die Azgaar-Nachtkarte `downloads/assets/uldrun.map` (5 Reiche = Bezirke,
+27 Burgen = Stationen, Wege = Linien). `tools/compile_uldrun.js` rendert daraus den Hintergrund
+`assets/maps/uldrun_night.jpg` ohne Azgaar-Namen und listet die Burgen als Vorlage. Stationen, Bezirke und 37 Linien
+stehen von Hand in `src/data/uldrunNetwork.js`, die Namen in den Locales (`uldrun.*`). Zuordnung der Reiche:
+Korakia → Erzhalden-Schacht, Romanica → Königshallen, Terra Seneca → Kristallschmieden, Terra Pargei → Tiefenwerke,
+Terra Horatii → stille Linien (alle Linien dorthin gebrochen). Linienarten: Hauptlinie (Azgaar-Straße), Stollen
+(Pfad), Strömungsbahn (Seeweg).
+Das Panel `uldrunMap` (`src/ui/uldrunMap.js`) zeigt den Plan, der Umschalter **Ardun / Uldrun** steht in beiden
+Karten. Registriert ist bisher nur **Wendelgrund**, die Station unter den Wendelauen, sobald der Held die stille
+Station betreten hat; weitere kommen über `character.uldrunStations`. Reisen im Netz folgt mit Akt III.
 
 ## 7. Technische Umsetzung (Reihenfolge)
 
