@@ -47,6 +47,7 @@ export class SplatPainter {
   constructor(res, minX, minZ, size) {
     this.res = res; this.minX = minX; this.minZ = minZ; this.size = size;
     this.data = new Float32Array(res * res * 3); // grass, dirt, road
+    this.heal = new Float32Array(res * res);     // Erholung des Bodens (geläuterte Schreine), Alpha der Textur
     this.pxPerM = res / size;
   }
 
@@ -111,6 +112,23 @@ export class SplatPainter {
   }
 
   /** Sample weights at a world point → {grass, dirt, road}. */
+  /** Erholten Boden eintragen (weiche Kreisfläche, max-blend); danach updateTexture(). */
+  healCircle(x, z, r, soft = 0.35) {
+    const { res, heal } = this;
+    const i0 = Math.max(0, Math.floor(this._px(x - r))), i1 = Math.min(res - 1, Math.ceil(this._px(x + r)));
+    const j0 = Math.max(0, Math.floor(this._pz(z - r))), j1 = Math.min(res - 1, Math.ceil(this._pz(z + r)));
+    for (let j = j0; j <= j1; j++) {
+      const wz = this.minZ + (j + 0.5) / this.pxPerM;
+      for (let i = i0; i <= i1; i++) {
+        const wx = this.minX + (i + 0.5) / this.pxPerM;
+        const d = Math.hypot(wx - x, wz - z) / r;
+        if (d > 1) continue;
+        const k = j * res + i;
+        heal[k] = Math.max(heal[k], 1 - smooth(1 - soft, 1, d));
+      }
+    }
+  }
+
   sample(x, z) {
     const i = Math.floor(this._px(x)), j = Math.floor(this._pz(z));
     if (i < 0 || j < 0 || i >= this.res || j >= this.res) return { grass: 0, dirt: 0, road: 0 };
@@ -125,7 +143,7 @@ export class SplatPainter {
     for (let p = 0; p < res * res; p++) {
       let g = data[p * 3], d = data[p * 3 + 1], r = data[p * 3 + 2];
       d = Math.min(d, 1 - r); g = Math.min(g, 1 - r - d);
-      bytes[p * 4] = Math.max(0, g) * 255; bytes[p * 4 + 1] = Math.max(0, d) * 255; bytes[p * 4 + 2] = r * 255; bytes[p * 4 + 3] = 255;
+      bytes[p * 4] = Math.max(0, g) * 255; bytes[p * 4 + 1] = Math.max(0, d) * 255; bytes[p * 4 + 2] = r * 255; bytes[p * 4 + 3] = this.heal[p] * 255;
     }
     const t = new THREE.DataTexture(bytes, res, res, THREE.RGBAFormat);
     t.colorSpace = THREE.NoColorSpace;
@@ -148,7 +166,7 @@ export class SplatPainter {
       bytes[p * 4] = Math.max(0, g) * 255;
       bytes[p * 4 + 1] = Math.max(0, d) * 255;
       bytes[p * 4 + 2] = r * 255;
-      bytes[p * 4 + 3] = 255;
+      bytes[p * 4 + 3] = this.heal[p] * 255;
     }
     this._texture.needsUpdate = true;
     return this._texture;
@@ -180,6 +198,8 @@ export function buildGround(opts) {
     uRoadN: { value: A.tex('groundRoadNormal') }, uDetailN: { value: A.tex('detailNormal') },
     uNoise: { value: A.tex('noise') },
     uTile: { value: 1 / (opts.tile ?? 4) },
+    // Heilwelle: (x, z, Radius, Breite der Front); Radius < 0 = keine Welle
+    uHealWave: { value: new THREE.Vector4(0, 0, -1, 6) },
     uTints: { value: [new THREE.Color(opts.tints?.ash ?? 0xffffff), new THREE.Color(opts.tints?.grass ?? 0xffffff), new THREE.Color(opts.tints?.dirt ?? 0xffffff), new THREE.Color(opts.tints?.road ?? 0xffffff)] },
   };
   mat.onBeforeCompile = (sh) => {
@@ -191,23 +211,35 @@ export function buildGround(opts) {
       .replace('#include <common>', `#include <common>
         varying vec3 vGWorld;
         uniform sampler2D uSplat, uAsh, uGrass, uDirt, uRoad, uRoadN, uDetailN, uNoise;
-        uniform vec2 uSplatMin; uniform float uSplatSize, uTile; uniform vec3 uTints[4];
+        uniform vec2 uSplatMin; uniform float uSplatSize, uTile; uniform vec3 uTints[4]; uniform vec4 uHealWave;
         vec4 gW;`)
       .replace('#include <map_fragment>', `
         vec2 wxz = vGWorld.xz;
-        vec3 sp = texture2D(uSplat, (wxz - uSplatMin) / uSplatSize).rgb;
+        vec4 spA = texture2D(uSplat, (wxz - uSplatMin) / uSplatSize);
+        vec3 sp = spA.rgb;
         float nA = texture2D(uNoise, wxz * 0.071).r;
         float nB = texture2D(uNoise, wxz * 0.23 + 0.37).r;
+        // Erholung: gespeicherter Wert (Alpha) oder die laufende Heilwelle mit ausgefranster Front
+        float vit = spA.a;
+        if (uHealWave.z >= 0.0) {
+          float dw = length(wxz - uHealWave.xy) + (nA - 0.5) * 9.0 + (nB - 0.5) * 3.0;
+          vit = max(vit, 1.0 - smoothstep(uHealWave.z - uHealWave.w, uHealWave.z, dw));
+        }
         // break up splat edges with noise (height-blend style)
         vec3 hb = sp + (vec3(nA, nB, nA * 0.5 + nB * 0.5) - 0.5) * vec3(0.55, 0.55, 0.32);
         hb = clamp((hb - 0.25) * 2.2, 0.0, 1.0) * step(0.02, sp);
         float wear = smoothstep(0.42, 0.78, texture2D(uNoise, wxz * 0.13 + 0.71).r);
         float wR = hb.b * (1.0 - wear * 0.55), wD = max(hb.g, wear * hb.b * 0.8) * (1.0 - wR), wG = hb.r * (1.0 - wR - wD);
         float wA = max(0.0, 1.0 - wR - wD - wG);
+        // erholter Boden: Asche wird Gras, Erde grünt zum Teil zu; Wege (wR) bleiben unberührt
+        float vg = vit * smoothstep(0.15, 0.85, vit + (nB - 0.5) * 0.5);
+        float toG = wA * vg + wD * vg * 0.55;
+        wG += toG; wA -= wA * vg; wD -= wD * vg * 0.55;
         vec2 tuv = wxz * uTile;
         vec2 tuv2 = wxz * uTile * 0.37 + vec2(0.31, 0.17);
         vec3 cA = mix(texture2D(uAsh, tuv).rgb, texture2D(uAsh, tuv2).rgb, 0.35) * uTints[0];
         vec3 cG = mix(texture2D(uGrass, tuv).rgb, texture2D(uGrass, tuv2).rgb, 0.3) * uTints[1];
+        cG *= mix(vec3(1.0), vec3(0.92, 1.16, 0.84) * (0.95 + nA * 0.2), vg);   // satteres, lebendiges Grün
         vec3 cD = texture2D(uDirt, tuv).rgb * uTints[2];
         vec3 cR = texture2D(uRoad, tuv * 0.9).rgb * uTints[3];
         vec3 gcol = cA * wA + cG * wG + cD * wD + cR * wR;
@@ -230,6 +262,8 @@ export function buildGround(opts) {
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = true;
   mesh.name = 'ground';
+  mesh.userData.groundUniforms = uniforms;
+  splat.groundUniforms = uniforms;
   mesh.matrixAutoUpdate = false;
   mesh.updateMatrix();
   return mesh;

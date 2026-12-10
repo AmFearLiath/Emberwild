@@ -107,11 +107,8 @@ export class QuestSystem {
   /** Requirement met: the quest is done or only its turn-in talk remains (never blocks the next step). */
   // erfüllt, wenn erledigt oder nur noch die Abgabe (das letzte Ziel, ein Gespräch) fehlt; ein Gespräch mitten in
   // der Quest (z. B. „Sprich mit der Gesandten“ als erstes Ziel) schaltet die Folgequest noch nicht frei
-  _reqMet(id) {
-    if (this.state(id) === 'done') return true;
-    const q = this.def(id), r = this.rec(id);
-    return this.ready(id) && !!q && !!r && r.step === q.objectives.length - 1;
-  }
+  /** Erst eine abgeschlossene (abgegebene) Quest schaltet Folgequests frei, nicht schon ihr Bericht-Schritt. */
+  _reqMet(id) { return this.state(id) === 'done'; }
 
   /** Unlock quests whose requirements are met (autoStart quests start at once). Returns newly opened ids. */
   refresh() {
@@ -323,6 +320,8 @@ export class QuestSystem {
           if (this._matches(o, evt)) hit = i;
         }
         if (hit < 0) continue;
+        // Hauptquests nimmt man beim Auftraggeber an, nicht im Vorbeigehen (Nebenquests dürfen gefunden werden)
+        if (r.state === 'available' && q.kind === 'main') continue;
         handled.add(q.id);
         if (r.state === 'available') this.accept(q.id, { silent: !!evt.quiet });
         const o = q.objectives[hit];

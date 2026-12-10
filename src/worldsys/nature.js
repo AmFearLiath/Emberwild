@@ -654,7 +654,25 @@ export class NatureManager {
    *    ferns, clover patches, and mushrooms across the sector.
    */
   async _buildLushGrove(rec, animate = true) {
-    // 1. Wide emerald-moss meadow ground layer covering the healed sector
+    // 1. Der Boden erholt sich selbst: Heilwert im Bodenshader (world/terrain.js), Asche wird Gras, Wege bleiben.
+    //    Beim Läutern als Welle vom Schrein aus, sonst sofort. Nur ohne Splat-Boden die alte Moosfläche.
+    const splat = G.world?.current?.built?.splat;
+    if (splat?.healCircle && splat.groundUniforms) {
+      splat.healCircle(rec.x, rec.z, rec.radius, 0.35);
+      if (animate) {
+        // Welle zeigt den Fortschritt; die Textur trägt den Endstand, sobald die Welle durch ist
+        this._healWave = { splat, x: rec.x, z: rec.z, r: rec.radius, t: 0, dur: 5.5 };
+        splat.groundUniforms.uHealWave.value.set(rec.x, rec.z, 0, rec.radius * 0.35);
+      } else {
+        splat.updateTexture();
+      }
+    } else this._buildMossFloor(rec, animate);
+
+    await this._buildLushGroveFlora(rec, animate);
+  }
+
+  /** Fallback für Gebiete ohne Splat-Boden: Moosfläche über dem geheilten Sektor. */
+  _buildMossFloor(rec, animate) {
     const mossSize = rec.radius * 1.95;
     const mossGeo = new THREE.PlaneGeometry(mossSize, mossSize).rotateX(-Math.PI / 2);
     const mossMat = new THREE.MeshBasicMaterial({
@@ -672,6 +690,9 @@ export class NatureManager {
       moss.scale.set(0.01, 0.01, 0.01);
       this.animating.push({ obj: moss, fromScale: 0.01, toScale: 1.0, t: 0, dur: 1.1, removeOnDone: false });
     }
+  }
+
+  async _buildLushGroveFlora(rec, animate) {
 
     // 2. Scan the map's baked `tree_dead_*` and `bush_dead_*` meshes within `rec.radius` (46–52m)
     //    and replace them 1:1 with living trees and flowering bushes!
@@ -1074,6 +1095,7 @@ export class NatureManager {
     this.groves = [];
     this.customProps = [];
     this.animating = [];
+    this._healWave = null;
   }
 
   update(dt) {
@@ -1104,6 +1126,20 @@ export class NatureManager {
           G.ui?.toast?.(`✨ Alle Schrein-Wächter von ${g.name} besiegt! Heilung beginnt...`, 3.0);
           this.healGrove(g.id);
         }
+      }
+    }
+
+    // Heilwelle über den Boden (langsam anlaufend, dann ausrollend)
+    const hw = this._healWave;
+    if (hw) {
+      hw.t += dt;
+      const k = Math.min(1, hw.t / hw.dur);
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const u = hw.splat.groundUniforms?.uHealWave?.value;
+      if (u) u.z = hw.r * e;
+      if (k >= 1) {
+        hw.splat.updateTexture();          // Endstand in der Textur; die Welle bleibt deckungsgleich stehen
+        this._healWave = null;
       }
     }
 

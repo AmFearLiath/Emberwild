@@ -59,7 +59,7 @@ export const QUESTS = [
   },
   {
     id: 'silentBell', kind: 'main', order: 2, title: 'The Tower That Rings Itself', giver: 'oda',
-    requires: ['ashAtTheGate'], autoStart: true,   // Maren schickt dich direkt weiter (kein zweites Annehmen)
+    requires: ['ashAtTheGate'], autoStart: false,   // erst bei Maren in Hallstein (sie erkennt Aleits Splitter)
     summary: 'Climb the Chiming Tower and bring the Timekeeper to rest.',
     description: 'Maren Lichtweg recognises your mother\'s shard at once. Aleit can only have meant one tower: the Chiming Tower at the north end of the Wendelauen. For weeks its bell has rung with no hand on the rope, and every stroke draws more of the withered. Follow the north road and find out who keeps the beat.',
     objectives: [
@@ -132,7 +132,7 @@ export const QUESTS = [
   // ── Akt II: Die vergessene Vergangenheit (quests/act2.js) ──────────────
   {
     id: 'firstBuilders', kind: 'main', order: 7, act: 1, title: 'Inscriptions of the First Builders', giver: 'oda',
-    requires: ['ashKing'], autoStart: true,
+    requires: ['ashKing'], autoStart: false,   // nach der Station erst heim zu Maren
     summary: 'Find the inscriptions of the first builders in Hallgrub Quarry and bring your copies to Gerlach.',
     description: 'The stranger at the station spoke of the first builders. Gerlach knows where their stone came from: the old Hallgrub quarry east of the Wendelauen, abandoned since the Breaking. Since the station woke, signs have surfaced on its walls that no one saw before.',
     objectives: [
@@ -341,7 +341,7 @@ export const QUESTS = [
   },
   {
     id: 'weepingShrine', kind: 'side', order: 8, title: 'The Weeping Stone', giver: 'hesk',
-    requires: ['ashAtTheGate'],
+    requires: ['whatSleeps'],
     summary: 'Calm the disturbed resonance site at the Ancestors\' Grove.',
     description: 'Old Gerlach swears the stone at the Ancestors\' Grove is weeping ember again, and witherlings come from everywhere to drink from it. Touch the stone, hold your ground and bring it to rest.',
     objectives: [
@@ -356,7 +356,7 @@ export const QUESTS = [
   },
   {
     id: 'nameInAsh', kind: 'side', order: 9, title: 'A Name in the Earth', giver: 'aldric',
-    requires: ['ashAtTheGate'],
+    requires: ['weepingShrine'],
     summary: 'Hunt the rare elite witherling Brakk Earth-Eater at the Ancestors\' Grove.',
     description: 'Brakk was the gravedigger at the Ancestors\' Grove until the ember withered him. Hedda Brunnhart\'s brother was the last to see him and never came back. Now Brakk eats his way through the soil of the grove. Hedda wants it to stop.',
     objectives: [
@@ -369,7 +369,7 @@ export const QUESTS = [
   },
   {
     id: 'trappedInTheCrypt', kind: 'side', order: 10, title: 'Der verschollene Steinmetz', giver: 'bram',
-    requires: ['ashAtTheGate'],
+    requires: ['silentBell'],
     summary: 'Rette Meister Voran aus den alten Grüften der Wendelauen.',
     description: 'Hauptmann Hagen berichtet, dass Meister Voran auf der Suche nach alten Fundamentsteinen in die Nähe der alten Gruft ging und von Welklingen eingeschlossen wurde. Finde ihn und bringe ihn sicher nach Hallstein zurück.',
     objectives: [
@@ -383,7 +383,7 @@ export const QUESTS = [
   },
   {
     id: 'theForgottenGreenhouse', kind: 'side', order: 11, title: 'Das vergessene Gewächshaus', giver: 'senna',
-    requires: ['ashAtTheGate'],
+    requires: ['whatSleeps'],
     summary: 'Rette Alchemistin Lyra im überwucherten Konservatorium der Wendelauen.',
     description: 'Senna sorgt sich um Lyra, eine fähige Erz-Alchemistin, die sich in den Ruinen des alten Klostergartens verschanzt hat, um seltene Sporenproben vor der Glutbrut zu bewahren.',
     objectives: [
@@ -397,7 +397,7 @@ export const QUESTS = [
   },
   {
     id: 'theIronHound', kind: 'side', order: 12, title: 'Die Jagd nach der Eisenbestie', giver: 'garrick',
-    requires: ['ashAtTheGate'],
+    requires: ['bounty_wolves_hunger'],
     summary: 'Finde Bestienmeister Theron in den östlichen Einöden der Wendelauen.',
     description: 'Garrick sucht Theron, einen erfahrenen Züchter und Fährtenleser, der einem gepanzerten Glut-Wolf nachgestellt ist. Stehe ihm bei und lade ihn in die königlichen Stallungen ein.',
     objectives: [
@@ -411,7 +411,7 @@ export const QUESTS = [
   },
   {
     id: 'kindleTheFlame', kind: 'side', order: 13, title: 'Die ewige Glut', giver: 'hesk',
-    requires: ['ashAtTheGate'],
+    requires: ['ashKing'],
     summary: 'Entfache die ewige Flamme der Runen-Schmiede mit Kaelen.',
     description: 'Dorfältester Gerlach erzählt von Akolyth Kaelen, der ein uraltes Ritual vorbereitet hat, um die Esse der Runenschmiede mit unvergänglicher Glut zu weihen.',
     objectives: [
@@ -425,7 +425,7 @@ export const QUESTS = [
   },
   {
     id: 'theAshHarvest', kind: 'side', order: 14, title: 'Die Rettung der Herbsternte', giver: 'gerwin',
-    requires: ['ashAtTheGate'],
+    requires: ['lostLivestock'],
     summary: 'Berge das uralte Saatgut aus den Ruinen der verlassenen Holloway-Farm.',
     description: 'Bauer Gerwin benötigt keimfähiges Ur-Saatgut, um die Getreidefelder der Ember-Farm zu bestellen. Auf der Holloway-Farm im Osten lagern die letzten Säcke, bewacht von Glutplünderern.',
     objectives: [
@@ -439,7 +439,7 @@ export const QUESTS = [
   },
   {
     id: 'lostLivestock', kind: 'side', order: 15, title: 'Das verlorene Vieh', giver: 'martha',
-    requires: ['ashAtTheGate'],
+    requires: ['silentBell'],
     summary: 'Spüre 3 verirrte Nutztiere in den Wendelauen auf und bringe sie heim.',
     description: 'Bäuerin Martha vermisst ihre wertvollen Schafe und Kühe, die bei einem Monsterüberfall in die Weiten der Wendelauen geflohen sind. Finde die Tiere und sichere sie.',
     objectives: [
@@ -452,7 +452,7 @@ export const QUESTS = [
   },
   {
     id: 'purifyTwelveGroves', kind: 'side', order: 16, title: 'Die Läuterung der Zwölf Haine', giver: 'senna',
-    requires: ['ashAtTheGate'],
+    requires: ['theForgottenGreenhouse'],
     summary: 'Befreie alle 12 uralten Schrein-Heiligtümer und begrüne das gesamte Land.',
     description: 'Hain-Hüterin Senna spürt die tiefen Wunden der Erde. Zwölf alte Schrein-Heiligtümer sind von der Glut korrumpiert. Bestehe die Läuterungsprüfungen der Wächter, um das gesamte Tal wieder aufblühen zu lassen.',
     objectives: [
@@ -465,7 +465,7 @@ export const QUESTS = [
   },
   {
     id: 'bounty_wolves_hunger', kind: 'side', order: 17, title: 'Die Jagd auf das Hunger-Rudel', giver: 'torin',
-    requires: [],
+    requires: ['silentBell'],
     summary: 'Spüre das hungrige Glutwolf-Rudel im Nordwesten der Wendelauen auf und erlege den Alpha-Wolf.',
     description: 'Hauptmann Torin berichtet von einem aggressiven Glutwolf-Rudel, das sich am Saum der Westweiden zusammenrottet. Reite aus, bezwinge den Alpha-Wolf und bringe Torin seinen Schädel als Beweis!',
     objectives: [
