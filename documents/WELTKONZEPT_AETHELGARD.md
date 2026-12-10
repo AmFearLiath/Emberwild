@@ -178,8 +178,52 @@ Die Zuordnung ist pro Ort fest (aus der Azgaar-ID gesetzt), also immer derselbe 
 
 ---
 
+## 6a. Akt I über die ganze Provinz Wendelauen **[Vorschlag, 10.12.2026]**
+
+Heute schickt die zweite Hälfte von Akt I den Spieler immer wieder an bekannte Orte: ins Archiv fünfmal (Kapitel
+beneathChapel, whatSleeps, firstBuilders, firstWater, threeNodes), in Klangturm und Glutschächte je zweimal, in die
+Wendelauen fast für jede Quest. Neu: Ab „Die ersten Erbauer“ führt jede Hauptquest an einen **neuen Ort** der Provinz.
+Erneute Besuche bleiben nur, wo sie erzählerisch etwas bedeuten (die Station, die der Orden verstummen lässt).
+
+| Kapitel | Heute | Künftig (neuer Ort) |
+|---|---|---|
+| Die ersten Erbauer | Erbauersteine im Archiv | **Steinbruch Hallgrub**: Bauhütte der Ersten, Werkzeichen aus Stein und Kristall |
+| Wo sich die Ströme kreuzen | Peilsteine in den Wendelauen | Peilsteine in den Wendelauen, das Siegel im **Ahnenhain** (eigenes Gebiet statt Teil der Wendelauen) |
+| Das erste Wasser | Quelle und Pult im Archiv | **Ulreks Klause am Wendelbach**: versteckte Werkstatt des Vaters |
+| Drei Ströme, ein Klang | Knoten in Klangturm, Archiv, Schächten | Drei neue Knotenorte: **Das Welkmoor** (wo das Welken begann), **Die Rabenklamm**, **Die Hügelgräber** |
+| Der im Kreuz der Ströme | Siegel in den Wendelauen | **Ahnenhain** |
+| Die Hüter der Stille | Stillsteine um den Ahnenhain | **Ordenshaus Stillfurt**: Brida's Vorposten, wo die Stillsteine geladen werden |
+| Die Station verstummt | stille Station | bleibt (bewusste Rückkehr) |
+| Ein Schwur am Siegel | Siegel | **Ahnenhain** (bewusste Rückkehr zum Ort der Befreiung) |
+
+Das sind **7 neue Orte**. Die Nebenquests, die heute alle in den Wendelauen spielen, verteilen sich mit darauf.
+
+**Wie man hinkommt:** Nicht jeder Ort bekommt einen Ausgang am Rand der Wendelauen. Stattdessen gibt es **Wegweiser**
+(in Hallstein, in den Wendelauen und an jedem neuen Ort) mit einer **Reisekarte der Provinz**. Ein Ort erscheint dort,
+sobald eine Quest ihn nennt oder man ihn betreten hat. Dieselbe Reisekarte wird später der Übergang zur Weltkarte.
+
+**Bestehende Spielstände:** Abgeschlossene Quests bleiben abgeschlossen. Die neuen Orte sieht man in einem neuen
+Durchgang, oder als Schauplätze der neuen Nebenquests.
+
+**Bauweise:** Ein **Schauplatz-Baukasten** (ein Gebietstyp mit Vorlagen: Steinbruch, Moor, Klamm, Gräberfeld, Klause,
+Kloster, Hain) statt sieben handgebauter Gebiete. Derselbe Baukasten trägt später die Orte anderer Provinzen.
+
+## 6b. Questmarker über mehrere Orte
+
+- **Heute:** Marker führen über Gebietsgrenzen und Ebenen hinweg (Eingang, Treppe), aber nur in einem fest
+  eingetragenen Graphen der sieben Akt-I-Gebiete (`quests/markers.js`, `GRAPH`). Gerade mit den Notizen getestet.
+- **Nicht vorhanden:** Ziele in einer anderen Provinz. Alle Provinzen teilen sich ein Gebiet (`province`), gereist wird
+  über die Weltkarte statt über Eingänge, und Quests kennen kein „Provinz X“.
+- **Nötig:**
+  1. Graph aus den registrierten Gebieten erzeugen statt von Hand.
+  2. Quest-Ziele dürfen eine Provinz (und einen Ort darin) nennen.
+  3. Liegt das Ziel woanders, zeigt der Marker zum nächsten Wegweiser („Reise nach …“), und auf Reise- und Weltkarte
+     ist das Ziel markiert.
+
 ## 7. Technische Umsetzung (Reihenfolge)
 
+0. **Wegweiser, Reisekarte, Marker über Orte und Provinzen** (6b) und **Schauplatz-Baukasten** (6a), dann Akt I
+   umverteilen. Danach:
 1. **Namensschicht** `src/data/worldNames.js`: Reiche, Hauptstädte, Biome, Bausteine. Wird beim Laden über das
    Manifest gelegt; `world_manifest.json` und `tools/compile_worldmap.js` bleiben unverändert, damit ein neuer
    Azgaar-Export nichts überschreibt. Startprovinz heißt Wendelauen, ihre Burg Hallstein.
@@ -191,6 +235,9 @@ Die Zuordnung ist pro Ort fest (aus der Azgaar-ID gesetzt), also immer derselbe 
 ---
 
 ## 8. Offene Entscheidungen
+
+**[Festlegung, 10.12.2026]** Reichsnamen, Hauptstädte, alte Namen der verhüllten Reiche und Grobriss Akt II wie
+vorgeschlagen. Der Name **Aethelgard** wird ersetzt (Name offen).
 
 - ❓ Reichsnamen und Hauptstädte (Abschnitt 2).
 - ❓ Verhüllte Reiche behalten ihre Azgaar-Namen als alte Namen: ja oder nein?
