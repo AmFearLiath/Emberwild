@@ -18,6 +18,7 @@ import { NavGrid } from '../nav.js';
 import { SplatPainter, buildGround, buildGrass, buildSky, makeNoise2D, smoothstep } from '../terrain.js';
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB } from '../../worldsys/common.js';
 import { getProvinceCommander } from '../../quests/provinceQuests.js';
+import { nameProvince, stateName } from '../../data/worldNames.js';
 
 const FIELDS_GLB = 'assets/models/env_fields.glb';
 const TAU = Math.PI * 2;
@@ -184,13 +185,14 @@ export default {
     const province = ctx.province || G.playerZone || G.character?.playerZone || {
       id: 1,
       name: 'Bulay',
-      fullName: 'Bulay Barony',
-      stateName: 'Bria',
+      form: 'Barony',
+      stateId: 1,
       biome: 'cinder_tundra',
       dangerLevel: 2,
       shrine: { name: 'Schrein der Ersten Flamme von Bulay', state: 'cleansed', bonus: '+15% Feuer- & Waffenschaden' },
       resources: { timberCamps: 2, stoneQuarries: 3, ironMines: 2 }
     };
+    nameProvince(province);   // Namensschicht, auch für Provinzen aus älteren Spielständen
     G.playerZone = province;
     if (G.character) {
       G.character.playerZone = province;
@@ -779,13 +781,13 @@ export default {
           G.audio?.play?.('teleport');
           if (G.ui?.worldMap?.startTravelTransition) {
             G.ui.worldMap.startTravelTransition(
-              { name: 'Hallstein', stateName: 'Bria', pole: [386, 150] },
+              { name: 'Hallstein', stateName: stateName(1, 'Brannmark'), pole: [386, 150] },
               'mount',
               () => {
                 G.playerZone = {
                   id: 1,
                   name: 'Hallstein',
-                  stateName: 'Bria',
+                  stateName: stateName(1, 'Brannmark'),
                   biome: 'cinder_tundra',
                   pole: [386, 150],
                   hub: 'Hallstein'

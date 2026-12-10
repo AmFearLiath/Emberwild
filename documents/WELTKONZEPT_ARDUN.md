@@ -176,6 +176,14 @@ Damit 900 Orte nach Emberwild klingen, setzt der Generator Namen aus Bausteinen 
 
 Die Zuordnung ist pro Ort fest (aus der Azgaar-ID gesetzt), also immer derselbe Name.
 
+**Stand der Umsetzung (10.12.2026):** `tools/build_world_names.js` erzeugt aus diesen Bausteinen (je Reich auf
+8 Endungen und 12–14 Anfänge erweitert, „König-“ als „Königs-“) die feste Tabelle `src/data/worldNamesTable.js`:
+90 Provinzen, 86 Burgen. Heißt eine Provinz wie ihre Burg, bleibt das so. Schon vergebene Namen (Hallstein,
+Hallgrub, Stillfurt, Wendelgrund …) werden nicht gezogen. `src/data/worldNames.js` legt Tabelle, Reichsnamen,
+Hauptstädte, übersetzte Staats- und Provinzformen („Grafschaft Lindenau“, „Königreich Cersia“) und die
+Biomnamen beim Laden über das Manifest; gespeicherte Provinzen (playerZone) bekommen die Namen beim Betreten.
+Die verhüllten Reiche und ihre Orte behalten ihre Azgaar-Namen.
+
 ---
 
 ## 6a. Akt I über die ganze Provinz Wendelauen **[umgesetzt bis auf den Ahnenhain, 10.12.2026]**
@@ -282,7 +290,7 @@ Station betreten hat; weitere kommen über `character.uldrunStations`. Reisen im
 
 0. **Wegweiser, Reisekarte, Marker über Orte und Provinzen** (6b) und **Schauplatz-Baukasten** (6a), dann Akt I
    umverteilen. Danach:
-1. **Namensschicht** `src/data/worldNames.js`: Reiche, Hauptstädte, Biome, Bausteine. Wird beim Laden über das
+1. ✅ **Namensschicht** `src/data/worldNames.js`: Reiche, Hauptstädte, Biome, Bausteine. Wird beim Laden über das
    Manifest gelegt; `world_manifest.json` und `tools/compile_worldmap.js` bleiben unverändert, damit ein neuer
    Azgaar-Export nichts überschreibt. Startprovinz heißt Wendelauen, ihre Burg Hallstein.
 2. **Knoten statt Schreine** in Manifest-Schicht und Provinz-Zone.

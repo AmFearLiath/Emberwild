@@ -15,6 +15,7 @@
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
 import { realmTabs } from './uldrunMap.js';
+import { applyWorldNames, stateName } from '../data/worldNames.js';
 
 export class WorldMapUI {
   constructor() {
@@ -56,7 +57,7 @@ export class WorldMapUI {
       try {
         const res = await fetch('./src/data/world_manifest.json?v=46');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        this.manifest = await res.json();
+        this.manifest = applyWorldNames(await res.json());
         this.activeProvinces = (this.manifest.provinces || []).filter(p => p.status === 'active');
         this._buildPathCache();
         this._bakeStaticMap();
@@ -85,7 +86,7 @@ export class WorldMapUI {
       rivers: this.manifest.vectors.rivers ? new Path2D(this.manifest.vectors.rivers) : null,
       states: (this.manifest.vectors.statesBody || []).map(s => ({
         stateId: s.stateId,
-        stateName: s.stateName,
+        stateName: stateName(s.stateId, s.stateName),
         active: s.active,
         fill: s.fill,
         path: new Path2D(s.d),

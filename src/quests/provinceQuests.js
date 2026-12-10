@@ -460,7 +460,7 @@ export class ProvinceQuestManager {
     this.currentProvince = province || G.playerZone || G.character?.playerZone || {
       id: 1,
       fullName: 'Grenzlande von Ardun',
-      stateName: 'Bria'
+      stateName: 'Brannmark'
     };
     this.isOpen = true;
     this.overlayEl.classList.remove('hidden');

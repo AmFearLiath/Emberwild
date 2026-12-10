@@ -97,7 +97,7 @@ export class TravelModalUI {
     // Get current player location
     const currentLoc = G.playerZone || {
       id: 1,
-      name: 'Bulay Barony',
+      name: 'Die Wendelauen',
       hub: 'Hallstein',
       pole: [386, 150]
     };
