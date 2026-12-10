@@ -192,7 +192,7 @@ Erneute Besuche bleiben nur, wo sie erzählerisch etwas bedeuten (die Station, d
 | Das erste Wasser | Quelle und Pult im Archiv | **Ulreks Klause am Wendelbach**: versteckte Werkstatt des Vaters |
 | Drei Ströme, ein Klang | Knoten in Klangturm, Archiv, Schächten | Drei neue Knotenorte: **Das Welkmoor** (wo das Welken begann), **Die Rabenklamm**, **Die Hügelgräber** |
 | Der im Kreuz der Ströme | Siegel in den Wendelauen | **Ahnenhain** |
-| Die Hüter der Stille | Stillsteine um den Ahnenhain | **Ordenshaus Stillfurt**: Brida's Vorposten, wo die Stillsteine geladen werden |
+| Die Hüter der Stille | Stillsteine um den Ahnenhain | **Ordenshaus Stillfurt**: Bridas Vorposten, wo die Stillsteine geladen werden |
 | Die Station verstummt | stille Station | bleibt (bewusste Rückkehr) |
 | Ein Schwur am Siegel | Siegel | **Ahnenhain** (bewusste Rückkehr zum Ort der Befreiung) |
 
