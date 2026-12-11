@@ -241,7 +241,7 @@ export class StoryProps {
 // ================================================================================================================
 // Verwerfungen um einen Punkt: nur feindliche Typen, fertig, sobald keiner mehr lebt.
 // ================================================================================================================
-function surge(x, z, packId, spec, onClear) {
+export function surge(x, z, packId, spec, onClear) {
   const M = G.monsters;
   if (!M) { onClear(); return () => {}; }
   const lv = heroLevel() + (spec.levelBonus || 0);
@@ -271,7 +271,7 @@ function surge(x, z, packId, spec, onClear) {
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, ...o });
 const add = (g, geo, m, x = 0, y = 0, z = 0) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = true; me.receiveShadow = true; g.add(me); return me; };
 
-const MAKE = {
+export const MAKE = {
   note() {
     const g = new THREE.Group();
     add(g, new THREE.BoxGeometry(0.9, 0.55, 0.6), mat(0x6f6c66), 0, 0.27, 0);

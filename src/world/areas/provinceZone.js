@@ -20,9 +20,10 @@ import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB } from '../../worldsys/common.j
 import { getProvinceCommander } from '../../quests/provinceQuests.js?v=2';
 import { nameProvince, stateName } from '../../data/worldNames.js';
 import { provinceNode, setNodeState, nodeStateLabel } from '../../data/provinceNodes.js';
-import { buildNode, startSurge } from '../../quests/act2.js?v=8';
+import { buildNode, startSurge } from '../../quests/act2.js?v=9';
 import { buildVillage, roadGapIn } from '../village.js';
-import { spawnVillagers, registerCommander } from '../villageFolk.js';
+import { spawnVillagers, registerCommander } from '../villageFolk.js?v=2';
+import { houseCount } from '../../data/villagers.js';
 
 const FIELDS_GLB = 'assets/models/env_fields.glb';
 const TAU = Math.PI * 2;
@@ -314,8 +315,7 @@ export default {
     // Das Dorf: Weg vom Heiligtum bis zur Einfahrt, dann Straßen, Platz, Häuser, Felder (world/village.js)
     const vLen = Math.hypot(villagePos.x, villagePos.z) || 1;
     makeRoad({ x: villagePos.x * (1 - 27 / vLen), z: villagePos.z * (1 - 27 / vLen) }, 4.0, 0);
-    const pop = province.burg?.population || 8000;
-    const houses = 6 + Math.round(Math.max(0, Math.min(1, (Math.log10(pop) - 3.6) / 1.0)) * 6);
+    const houses = houseCount(province);
     const awayFrom = [[0, 0, 22], [campPos.x, campPos.z, 16], [minePos.x, minePos.z, 17], [ruinsPos.x, ruinsPos.z, 16],
       [farmPos.x, farmPos.z, 15], [waystonePos.x, waystonePos.z, 10], [champPos.x, champPos.z, 9]];
     let village = null;
@@ -840,6 +840,11 @@ export default {
         sub: '✦ Nach Hallstein zurückkehren',
         color: '#ffd87a',
         onUse: () => {
+          if (G.sagas?.travelMenu?.(province.id, goHome)) return;   // Ziele laufender Erzählungen anbieten
+          goHome();
+        }
+      });
+      function goHome() {
           G.audio?.play?.('teleport');
           if (G.ui?.worldMap?.startTravelTransition) {
             G.ui.worldMap.startTravelTransition(
@@ -860,8 +865,7 @@ export default {
           } else {
             G.world.load('town');
           }
-        }
-      });
+      }
     }
 
     // 15. Unique Province Commander NPC & Dialog Handler

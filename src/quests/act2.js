@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { MONSTER_TYPES } from '../entities/monsters/types.js';
-import { StoryProps } from './storyProps.js?v=2';
+import { StoryProps } from './storyProps.js?v=3';
 
 const QUEST = 'firstBuilders';
 const STONE_AREA = 'hallgrub';

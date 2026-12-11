@@ -5,6 +5,8 @@ import { G } from '../core/G.js';
 import { el, loadCSS, clear } from './dom.js';
 import { QUESTS } from '../data/text/quests.js';
 import { NPCS } from '../data/text/dialogue.js';
+import { THREADS } from '../quests/sagas/threads.js';
+import { BONDS, MAX_ACTIVE } from '../quests/sagas/runtime.js';
 
 const getStateText = (st) => G.t?.(`quests_ui.state_${st}`) || ({ locked: 'Not yet known', available: 'Available', active: 'In progress', done: 'Completed' }[st] || st);
 const RARITY_TEXT = { magic: 'Magic', rare: 'Rare', legendary: 'Legendary', unique: 'Unique' };
@@ -16,7 +18,12 @@ export class QuestLog {
     this.listEl = el('div', { class: 'list scroll' });
     this.detailEl = el('div', { class: 'detail scroll' });
     this.diffEl = el('div', { class: 'diff' });
-    this.trackBtn = el('button', { class: 'btn small', text: G.t?.('quests_ui.track') || 'Track', onclick: () => { if (this.sel) { G.quests.track(this.sel); this.render(); } } });
+    this.trackBtn = el('button', { class: 'btn small', text: G.t?.('quests_ui.track') || 'Track', onclick: () => {
+      if (!this.sel) return;
+      if (G.sagas?.run(this.sel)) G.sagas.track(this.sel);
+      else { G.sagas?.track(null); G.quests.track(this.sel); }
+      this.render();
+    } });
     this.el = el('div', { id: 'quests' },
       el('div', { class: 'modal-backdrop', onclick: () => G.ui.close('quests') }),
       el('div', { class: 'box panel interactive' },
@@ -43,27 +50,92 @@ export class QuestLog {
   render() {
     const Q = G.quests;
     if (!Q || !G.character) return;
-    if (!this.sel || Q.state(this.sel) === 'locked') this.sel = (Q.focus() || QUESTS[0]).id;
+    const saga = this._isSaga(this.sel);
+    if (!this.sel || (!saga && Q.state(this.sel) === 'locked')) this.sel = G.sagas?.tracked || (Q.focus() || QUESTS[0]).id;
     clear(this.listEl);
+    this._sagaList(true);
     for (const kind of ['main', 'side']) {
       const grpTitle = kind === 'main' ? (G.t?.('quests_ui.main_quests') || 'Main Quests') : (G.t?.('quests_ui.side_quests') || 'Side Quests');
       this.listEl.appendChild(el('div', { class: 'grp', text: grpTitle }));
       for (const q of QUESTS.filter((x) => x.kind === kind)) {
         const st = Q.state(q.id);
-        const tracked = Q.focus()?.id === q.id && st === 'active';
+        const tracked = Q.focus()?.id === q.id && st === 'active' && !G.sagas?.tracked;
         const title = G.t?.(`quests.${q.id}.title`) || q.title;
         this.listEl.appendChild(el('div', { class: `q ${st}${this.sel === q.id ? ' sel' : ''}`, dataset: { quest: q.id },
           onclick: () => { if (st === 'locked') return; this.sel = q.id; this.render(); } },
         el('span', { class: 'ico' }), el('span', { text: st === 'locked' ? '???' : title }), tracked ? el('span', { class: 'trk', text: G.t?.('quests_ui.tracked') || 'Tracked' }) : null));
       }
     }
-    this._detail(this.sel);
+    this._sagaList(false);
+    if (this._isSaga(this.sel)) this._sagaDetail(this.sel);
+    else this._detail(this.sel);
     const t = G.difficulty?.tier;
     clear(this.diffEl);
     const diffLabel = G.t?.('quests_ui.difficulty') || 'Difficulty';
     const ipLabel = G.t?.('difficulty_ui.item_power') || 'item power';
     if (t) this.diffEl.append(`${diffLabel}: `, el('b', { text: t.name, style: `color:${t.color}` }), `  ·  ${ipLabel} ${G.difficulty.power()} / ${t.recommendedPower}`);
-    this.trackBtn.disabled = Q.state(this.sel) !== 'active' || Q.focus()?.id === this.sel;
+    this.trackBtn.disabled = this._isSaga(this.sel) ? !G.sagas.run(this.sel) || G.sagas.tracked === this.sel
+      : Q.state(this.sel) !== 'active' || (Q.focus()?.id === this.sel && !G.sagas?.tracked);
+  }
+
+  // ------------------------------------------------------------------------------------------ Erzählungen
+  _isSaga(id) { const d = G.sagas?.data; return !!(id && d && (id === 'sagaThreads' || d.active.some((s) => s.id === id) || d.log.some((l) => l.id === id))); }
+
+  /** Laufende Erzählungen stehen zuoberst, Bruchstücke und Beendetes hinter den Aufgaben. */
+  _sagaList(top) {
+    const d = G.sagas?.data;
+    if (!d) return;
+    const row = (id, cls, text, extra) => this.listEl.appendChild(el('div', { class: `q ${cls}${this.sel === id ? ' sel' : ''}`, dataset: { quest: id }, onclick: () => { this.sel = id; this.render(); } },
+      el('span', { class: 'ico' }), el('span', { text }), extra ? el('span', { class: 'trk', text: extra }) : null));
+    if (top ? !G.sagas.open : !d.frags.length && !d.log.length) return;
+    this.listEl.appendChild(el('div', { class: 'grp', text: top ? `${G.t?.('saga.log_title') || 'Erzählungen'} (${d.active.length}/${MAX_ACTIVE})` : (G.t?.('saga.log_past') || 'Vergangene Erzählungen') }));
+    if (top && !d.active.length) this.listEl.appendChild(el('div', { class: 'saga-hint', text: G.t?.('saga.log_empty') || 'In den Dörfern der Provinzen hat fast jeder etwas zu erzählen.' }));
+    if (top) for (const s of d.active) row(s.id, 'active', s.plan.title, G.sagas.tracked === s.id ? (G.t?.('quests_ui.tracked') || 'Verfolgt') : null);
+    if (top) return;
+    if (d.frags.length) row('sagaThreads', 'available', G.t?.('saga.threads') || 'Bruchstücke', `${d.frags.length}`);
+    for (const l of d.log.slice().reverse()) row(l.id, 'done', l.title);
+  }
+
+  _sagaDetail(id) {
+    const d = G.sagas.data, D = this.detailEl, h = (t) => D.appendChild(el('h3', { text: t }));
+    clear(D);
+    if (id === 'sagaThreads') {
+      D.append(el('h2', { text: G.t?.('saga.threads') || 'Bruchstücke' }), el('div', { class: 'desc', text: G.t?.('saga.threads_desc') || 'Was am Ende einer Erzählung übrig bleibt, gehört zu etwas Größerem.' }));
+      for (const [k, th] of Object.entries(THREADS)) {
+        const n = d.threads[k] || 0;
+        if (!n) continue;
+        h(`${th.title} (${n}/${th.fragments.length})`);
+        for (const [t, x] of th.fragments.slice(0, n)) D.appendChild(el('div', { class: 'saga-frag' }, el('b', { text: t }), el('span', { text: x })));
+      }
+      const b = Object.entries(BONDS).filter(([k]) => d.bonds[k]);
+      if (b.length) { h(G.t?.('saga.bonds') || 'Ansehen'); D.appendChild(el('div', { class: 'rw' }, ...b.map(([k, n]) => el('span', {}, el('b', { text: `${d.bonds[k] > 0 ? '+' : ''}${d.bonds[k]}` }), ` ${n}`)))); }
+      return;
+    }
+    const s = G.sagas.run(id), l = s ? null : d.log.find((x) => x.id === id);
+    const title = s ? s.plan.title : l.title, places = s ? s.plan.route.map((k) => s.plan.places[k].name) : l.places;
+    const at = s ? G.sagas.beat(s) : null;
+    D.append(el('h2', { text: title }),
+      el('div', { class: 'meta', text: `${G.t?.('saga.tale') || 'Erzählung'} · ${s ? `${s.plan.giver.name}, ${s.plan.giver.title}` : l.left ? (G.t?.('saga.left') || 'Aufgegeben') : getStateText('done')}` }),
+      el('div', { class: 'desc', text: (s ? s.plan.summary : l.summary) || '' }));
+    if (s) {
+      h(G.t?.('quests_ui.objectives') || 'Ziele');
+      for (const n of s.notes) D.appendChild(el('div', { class: 'obj done' }, el('span', { class: 'b' }), el('span', { text: n })));
+      const P = G.sagas.place(s, at);
+      D.appendChild(el('div', { class: 'obj cur' }, el('span', { class: 'b' }), el('span', { text: at.obj }), P && !G.sagas.here(s) ? el('span', { class: 'n', text: `(${P.full})` }) : null));
+    } else if (places?.length) D.appendChild(el('div', { class: 'saga-way', text: places.join(' → ') }));
+    const clues = s ? s.clues : l.clues;
+    if (clues?.length) { h(G.t?.('saga.clues') || 'Spuren'); for (const c of clues) D.appendChild(el('div', { class: 'saga-clue', text: c })); }
+    if (l?.notes?.length) { h(G.t?.('saga.course') || 'Verlauf'); for (const n of l.notes) D.appendChild(el('div', { class: 'obj done' }, el('span', { class: 'b' }), el('span', { text: n }))); }
+    if (l?.echo) D.appendChild(el('div', { class: 'done-text', text: `„${l.echo}“` }));
+    if (l?.reward) { h(G.t?.('quests_ui.rewards') || 'Belohnungen'); D.appendChild(el('div', { class: 'rw' }, el('span', { class: 'xp' }, el('b', { text: String(l.reward.xp) }), ` ${G.t?.('common.xp') || 'Erfahrung'}`), el('span', { class: 'gold' }, el('b', { text: String(l.reward.gold) }), ` ${G.t?.('common.gold') || 'Gold'}`))); }
+    if (s) {
+      let armed = false;
+      const btn = el('button', { class: 'btn small saga-drop', text: G.t?.('saga.abandon') || 'Aufgeben', onclick: () => {
+        if (!armed) { armed = true; btn.textContent = G.t?.('saga.abandon_sure') || 'Wirklich aufgeben?'; return; }
+        G.sagas.abandon(id); this.sel = null; this.render();
+      } });
+      D.appendChild(btn);
+    }
   }
 
   _detail(id) {

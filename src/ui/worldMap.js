@@ -15,7 +15,8 @@
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
 import { realmTabs } from './uldrunMap.js';
-import { applyWorldNames, stateName } from '../data/worldNames.js';
+import { stateName } from '../data/worldNames.js';
+import { loadWorld, currentZone } from '../data/worldIndex.js';
 import { provinceNode, nodeStateLabel } from '../data/provinceNodes.js';
 
 export class WorldMapUI {
@@ -56,9 +57,7 @@ export class WorldMapUI {
 
     this.loadingPromise = (async () => {
       try {
-        const res = await fetch('./src/data/world_manifest.json?v=46');
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        this.manifest = applyWorldNames(await res.json());
+        this.manifest = await loadWorld();
         this.activeProvinces = (this.manifest.provinces || []).filter(p => p.status === 'active');
         this._buildPathCache();
         this._bakeStaticMap();
@@ -585,6 +584,7 @@ export class WorldMapUI {
         <div class="wmt-shrine ${provinceNode(nearest).state === 'ringing' ? 'cleansed' : 'corrupted'}">
           <span>✦</span> ${nearest.node.name} · ${nodeStateLabel(nearest.node.state)}
         </div>
+        ${(G.sagas?.onMap?.().find((x) => x.pid === nearest.id)?.list || []).map((q) => `<div class="wmt-saga">❧ ${q.title}<br><span>${q.obj}</span></div>`).join('')}
         <div class="wmt-danger">Gefahr: ${'★'.repeat(nearest.dangerLevel)}${'☆'.repeat(5 - nearest.dangerLevel)} (Erforscht)</div>
       `;
       this.tooltipEl.classList.add('visible');
@@ -595,7 +595,7 @@ export class WorldMapUI {
 
   selectProvince(p) {
     this.selectedProvince = p;
-    const isCurrent = p.id === (G.playerZone?.id || 1);
+    const isCurrent = p.id === currentZone().id;
     const isActive = p.status === 'active';
 
     let btnText = 'Durch Glutsturm blockiert';
@@ -618,6 +618,7 @@ export class WorldMapUI {
         </div>
       </div>
 
+      ${(G.sagas?.onMap?.().find((x) => x.pid === p.id)?.list || []).map((q) => `<div class="wmt-saga">❧ ${q.title}<br><span>${q.obj}</span></div>`).join('')}
       <div class="wmc-section-title">Knoten der Provinz</div>
       <div class="wmc-shrine-box">
         <div class="wmc-shrine-name">${provinceNode(p).name}</div>
@@ -658,6 +659,13 @@ export class WorldMapUI {
 
     this.cardEl.classList.add('open');
     G.audio?.play?.('ui_click');
+  }
+
+  /** Karte auf eine Provinz richten (Ziele der Erzählungen). */
+  focusProvince(p) {
+    this.cam.zoom = Math.max(this.cam.zoom, 1.8);
+    this.cam.x = p.pole[0]; this.cam.y = p.pole[1];
+    this._clampCamera?.();
   }
 
   setPlannedRoute(targetProvince) {
@@ -767,7 +775,7 @@ export class WorldMapUI {
 
     // 1.5 Animated Expedition Route Line (when travel is being planned)
     if (this.plannedRouteTarget) {
-      const curLoc = G.playerZone?.pole || this.manifest?.meta?.starterCoordinates || [386, 150];
+      const curLoc = currentZone().pole || [386, 150];
       const targetPole = this.plannedRouteTarget.pole;
       const now = performance.now() * 0.003;
 
@@ -829,9 +837,32 @@ export class WorldMapUI {
       }
     }
 
+    // 2.5 Ziele laufender Erzählungen: Raute über der Provinz, die verfolgte mit gestricheltem Weg vom Standort
+    const pins = G.sagas?.onMap?.() || [];
+    if (pins.length && this.manifest) {
+      const at = currentZone().pole || [386, 150];
+      const now = performance.now() * 0.001, k = 1 / Math.max(0.8, Math.min(2.2, this.cam.zoom));
+      for (const pin of pins) {
+        const p = this._byId?.get(pin.pid) || (this._byId = new Map(this.manifest.provinces.map((q) => [q.id, q]))).get(pin.pid);
+        if (!p) continue;
+        const [x, y] = p.pole;
+        ctx.save();
+        if (pin.focus && (x !== at[0] || y !== at[1])) {
+          ctx.beginPath(); ctx.moveTo(at[0], at[1]); ctx.lineTo(x, y);
+          ctx.setLineDash([3 * k, 5 * k]); ctx.lineDashOffset = -now * 8 * k;
+          ctx.strokeStyle = 'rgba(255, 200, 110, 0.75)'; ctx.lineWidth = 1.6 * k; ctx.stroke(); ctx.setLineDash([]);
+        }
+        const yy = y - (16 + Math.sin(now * 2.4) * 2) * k, r = (pin.focus ? 8 : 6) * k;
+        ctx.beginPath(); ctx.moveTo(x, yy - r * 1.4); ctx.lineTo(x + r, yy); ctx.lineTo(x, yy + r * 1.4); ctx.lineTo(x - r, yy); ctx.closePath();
+        ctx.fillStyle = pin.focus ? '#ffb648' : '#c98a3a'; ctx.shadowColor = '#ff8a22'; ctx.shadowBlur = 10; ctx.fill();
+        ctx.shadowBlur = 0; ctx.strokeStyle = '#2a1608'; ctx.lineWidth = 1.2 * k; ctx.stroke();
+        ctx.restore();
+      }
+    }
+
     // 3. Draw Player Position Pin (Current Province Hub)
-    const curLoc = G.playerZone?.pole || this.manifest?.meta?.starterCoordinates || [386, 150];
-    const hubName = G.playerZone?.hub || G.playerZone?.name || 'Hallstein';
+    const curLoc = currentZone().pole || [386, 150];
+    const hubName = currentZone().hub || currentZone().burg?.name || currentZone().name;
     const [hx, hy] = curLoc;
 
     ctx.beginPath();

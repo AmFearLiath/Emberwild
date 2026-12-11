@@ -432,3 +432,13 @@ achtfach gezeichnet (Kamera, Sonnenschatten, 6 Seiten des Laternen-Punktlichts),
 - Die Akt-II–VI-Katalogquests (`ew_act2_*` …) können wie die alten Akt-I-Einträge nicht fortschreiten (nur Basis-Quests werden
   ausgewertet): Sie brauchen echte Ziele in der Welt, sobald die Gebiete dafür existieren.
 - Aleits Kopf: die Flechte des Orc-Haarteils wirkt etwas jung; eigenes älteres Gesicht/Haar wäre besser.
+
+## 18. Questgenerator „Erzählungen“ (11.12.2026, erledigt)
+
+Prozedurale, mehrteilige Aufträge der Provinzdörfer mit Fortsetzungen. Beschreibung und Technik: `WELTKONZEPT_ARDUN.md`, Abschnitt 6d.
+
+- Weltkarte und Reisefenster fragen jetzt `currentZone()` (`data/worldIndex.js`). Vorher hielten sie Hallstein nach einem Besuch in
+  einer Provinz noch für diese Provinz, und die Reise dorthin war gesperrt.
+- Reisen kostet jetzt wirklich Gold oder Essenz (vorher wurde nur eine Kopie belastet).
+
+**Als Nächstes:** automatische Tests, Geflechtsicht, Gegner und Bosse, Kampf E4, danach Akt II.

@@ -351,3 +351,12 @@
   text-shadow: 0 0 8px rgba(0,0,0,.9), 0 1px 2px #000;
 }
 
+
+/* Erzählungen (src/quests/sagas) */
+#quests .saga-hint { padding: 4px 12px 8px; font-style: italic; opacity: .6; font-size: 13px; line-height: 1.35; }
+#quests .saga-clue { padding: 3px 0 3px 16px; position: relative; line-height: 1.4; }
+#quests .saga-clue::before { content: '◆'; position: absolute; left: 0; top: 6px; font-size: 8px; color: #d8a24a; }
+#quests .saga-way { margin: 6px 0; color: #ffcf7a; }
+#quests .saga-frag { margin: 6px 0 10px; line-height: 1.45; }
+#quests .saga-frag b { display: block; color: #ffd77a; font-weight: 600; }
+#quests .saga-drop { margin-top: 18px; opacity: .75; }

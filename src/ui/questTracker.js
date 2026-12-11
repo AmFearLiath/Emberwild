@@ -72,6 +72,15 @@ export class QuestTracker {
       }
     }
 
+    // Erzählungen: die verfolgte zuoberst, die übrigen am Ende
+    if (G.sagas) {
+      const sr = G.sagas.rows().map((r) => ({ ...r, flash: this._flash.has(r.id) }));
+      const top = sr.filter((r) => r.focus);
+      if (top.length) for (const r of rows) r.focus = false;
+      rows.unshift(...top);
+      rows.push(...sr.filter((r) => !r.focus));
+    }
+
     const t = G.difficulty?.tier;
     const diff = t && t.index > 0 ? t : null;
     const sig = JSON.stringify(rows) + (diff ? diff.id : '');

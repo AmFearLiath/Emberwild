@@ -42,7 +42,7 @@ export class RegionMapPanel {
         this.titleEl,
         el('button', { class: 'panel-close', text: '×', onclick: () => G.ui.close('regionMap') }),
         this.subEl, this.mapEl, this.legendEl,
-        el('div', { class: 'rm-foot' }, el('button', { class: 'btn small', text: tt('ui.close', 'Schließen'), onclick: () => G.ui.close('regionMap') }))));
+        el('div', { class: 'rm-foot' }, el('button', { class: 'btn small', text: tt('saga.map', 'Weltkarte'), onclick: () => { G.ui.close('regionMap'); G.ui.worldMap?.open?.(); } }), el('button', { class: 'btn small', text: tt('ui.close', 'Schließen'), onclick: () => G.ui.close('regionMap') }))));
     G.ui.register('regionMap', { el: this.el, modal: true, pauses: false, onOpen: () => this.render() });
   }
 

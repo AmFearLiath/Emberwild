@@ -16,7 +16,7 @@ import { ORDER } from '../engine/core/gameLoop.js';
 import { QUESTS, QUEST_BY_ID, QUEST_ITEMS } from '../data/text/quests.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
 import { NPCS } from '../data/text/dialogue.js';
-import { WorldQuests } from './worldQuests.js?v=2';
+import { WorldQuests } from './worldQuests.js?v=3';
 import { QuestMarkers, locate } from './markers.js';
 
 /** Boss / mini-boss ids that set a flag on death (contract flags). */
@@ -523,6 +523,14 @@ export class QuestSystem {
       } catch (e) {
         console.warn('[quests] province targets err', e);
       }
+    }
+    // Erzählungen (src/quests/sagas): eine verfolgte Erzählung führt den Pfeil, sonst bleiben sie Nebenziele
+    if (G.sagas) {
+      try {
+        const st = G.sagas.targets();
+        if (st.some((t) => t.focus)) for (const t of out) t.focus = false;
+        out.push(...st);
+      } catch (e) { console.warn('[quests] sagas', e); }
     }
 
     return out;

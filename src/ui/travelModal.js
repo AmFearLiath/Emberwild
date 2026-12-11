@@ -10,6 +10,7 @@
  */
 
 import { G } from '../core/G.js';
+import { currentZone } from '../data/worldIndex.js';
 import { el, loadCSS } from './dom.js';
 import { provinceNode } from '../data/provinceNodes.js';
 
@@ -96,12 +97,7 @@ export class TravelModalUI {
     this.isOpenState = true;
 
     // Get current player location
-    const currentLoc = G.playerZone || {
-      id: 1,
-      name: 'Die Wendelauen',
-      hub: 'Hallstein',
-      pole: [386, 150]
-    };
+    const currentLoc = currentZone();
 
     // Calculate distance
     const startPole = currentLoc.pole || [386, 150];
@@ -254,20 +250,8 @@ export class TravelModalUI {
     if (!this.targetProvince) return;
     const p = this.targetProvince;
 
-    // Deduct cost
-    if (this.selectedMode === 'portal') {
-      if (G.settlement?.resources?.essence >= 1) {
-        G.settlement.resources.essence -= 1;
-      }
-    } else if (this.selectedMode === 'mount') {
-      if (G.settlement?.resources?.gold >= 10) {
-        G.settlement.resources.gold -= 10;
-      }
-    } else {
-      if (G.settlement?.resources?.gold >= 15) {
-        G.settlement.resources.gold -= 15;
-      }
-    }
+    // Kosten abziehen (settlement.resources ist nur eine Kopie, darum spendResources)
+    G.settlement?.spendResources?.(this.selectedMode === 'portal' ? { essence: 1 } : { gold: this.selectedMode === 'mount' ? 10 : 15 });
 
     this.close();
 

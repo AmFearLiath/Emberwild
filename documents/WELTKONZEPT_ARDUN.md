@@ -118,7 +118,7 @@ Heute ist jede Provinz dieselbe Wildnis mit Heiligtum, Außenposten, Steinbruch,
 | Schrein | 12 Schreintypen aus ASHFALL („Schrein der Ersten Flamme“) | **Ein Knoten je Provinz**, versiegelt oder gebrochen. Ihn zum Klingen zu bringen ist der Fortschritt der Provinz und bringt den bisherigen Bonus. |
 | Hauptort | nicht betretbar | **Ort aus dem Generator** (Außenposten, Dorf, Stadt) mit Bewohnern und Diensten. |
 | Außenposten mit Kommandant | ja | bleibt, als Wache des jeweiligen Reiches (Ordenswache in den Stillen Landen, Bergmiliz in Mondrach). |
-| Aufträge | säubern, bergen, Kopfgeld | dazu **Ortsaufträge** aus Vorlagen (Vermisste, Lieferungen, Ulreks Notizen, Gerüchte aus Uldrun). |
+| Aufträge | säubern, bergen, Kopfgeld | dazu **Ortsaufträge**: ✅ umgesetzt als „Erzählungen“ (Abschnitt 6d). |
 | Handgebaute Schauplätze | keine | Nur dort, wo die Hauptquest spielt (siehe unten). |
 
 ### Ortsgrößen aus Azgaar
@@ -241,6 +241,10 @@ Kloster, Hain) statt sieben handgebauter Gebiete. Derselbe Baukasten trägt spä
 betretenen oder von einer Quest genannten Orten und nicht mit Feinden in der Nähe. Offen: Ziele in anderen Provinzen
 (kommt mit der Weltkarte).
 
+**Stand 11.12.2026 (umgesetzt, Teil 2):** Ziele der Erzählungen liegen in beliebigen Provinzen. Der Marker führt dann zum
+Wegweiser oder zur Grenz-Station („Reise nach …“), die Weltkarte zeigt das Ziel mit Raute, Weg und Text, und die
+Grenz-Station bietet die Ziele direkt an. Die Hauptquests von Akt II können denselben Weg nutzen.
+
 **Uldrun-Karte aus Azgaar [Festlegung, 10.12.2026]:** Du erstellst in Azgaar eine vereinfachte Nachtkarte als
 Hintergrund. Darauf zeichnet das Spiel den Netzplan der Stationen. Lieferung als `.map`-Export nach
 `downloads/assets/uldrun.map` (siehe 6c).
@@ -286,6 +290,31 @@ Das Panel `uldrunMap` (`src/ui/uldrunMap.js`) zeigt den Plan, der Umschalter **A
 Karten. Registriert ist bisher nur **Wendelgrund**, die Station unter den Wendelauen, sobald der Held die stille
 Station betreten hat; weitere kommen über `character.uldrunStations`. Reisen im Netz folgt mit Akt III.
 
+## 6d. Erzählungen: prozedurale Ortsaufträge **[umgesetzt, 11.12.2026]**
+
+Jedes Dorf hat 2–3 Anliegen von verschiedenen Leuten. Daraus werden mehrteilige Erzählungen über mehrere Provinzen
+(A → B → C → B → A und ähnlich), mit Spuren, Begegnungen unterwegs, einer Wahrheit, die je Durchgang eine andere ist, und
+einer Entscheidung am Ende.
+
+- **11 Grundformen, je 2–4 Wahrheiten:** Verschollen, Fehde, Der letzte Posten, Einer zu viel (ab der stillen Station), Das
+  Register, Der Steinmetz, Das Dorf ohne Schlaf, Die Karawane, Das Lied, Der Reiter vom Schleier, Die Runde.
+- **2 Fortsetzungen:** Wiedersehen und Schuld. Wer eine Erzählung überlebt oder belogen wurde, meldet sich in einem späteren
+  Dorf wieder, mit Namen, Aussehen und Ausgang von damals.
+- **Weltbezug:** Reich, Biom, Knotenzustand, Nähe zum Schleier und Fortschritt der Hauptgeschichte bestimmen, was passiert.
+- **Folgen:** Ansehen (Dörfer, Orden, Krone, Uldrun), Nachhall in den Zeilen der Bewohner, Bruchstücke für fünf große
+  Fäden. Ein vollständiger Faden bringt einen legendären Gegenstand.
+- **Regeln:** ab Aleits Splitter, höchstens drei zugleich, Zehrgeld für den Weg bei der Annahme, jede darf aufgegeben werden.
+
+**Technik:** `src/quests/sagas/`: `generator.js` (Planer, ohne Spielzustand), `stage.js` (Besetzung, Orte, Grammatik), `arcs/`
+(Vorlagen), `encounters.js`, `threads.js`, `runtime.js` (`G.sagas`, Stand in `character.sagas`), `scene.js` (Schauplätze).
+Prüfen: `node tools/check_sagas.mjs` läuft alle Zweige in allen Provinzen ab, `node tools/check_sagas.mjs show <form>` gibt eine zum
+Lesen aus, `tools/saga_autoplay.js` spielt sie im laufenden Spiel durch. **Neue Form:** Vorlage in `arcs/` schreiben, in
+`ARCS` eintragen, Prüfung laufen lassen.
+
+**Offen:** Die Texte der Erzählungen gibt es nur auf Deutsch (Bedienung auch auf Englisch).
+
+---
+
 ## 7. Technische Umsetzung (Reihenfolge)
 
 0. **Wegweiser, Reisekarte, Marker über Orte und Provinzen** (6b) und **Schauplatz-Baukasten** (6a), dann Akt I
@@ -308,7 +337,7 @@ Station betreten hat; weitere kommen über `character.uldrunStations`. Reisen im
    nach dem Bau jeden Weg im Navigationsgitter (`built.roadCheck`). Dafür wurde auch die Provinz-Zone umgebaut: sie ist
    größer (Radius 88 m), jeder Ort dreht seine Vorderseite zum Heiligtum, Wege enden vor den Orten, Bäume und Fackeln
    halten Abstand zu den Wegen.
-4. **Ortsaufträge** als Vorlagen auf dem Baukasten von `quests/storyPropsData.js`.
+4. ✅ **Ortsaufträge** als prozedurale Erzählungen mit Fortsetzungen (Abschnitt 6d).
 5. **Akt II** mit den vier handgebauten Schauplätzen.
 
 ---

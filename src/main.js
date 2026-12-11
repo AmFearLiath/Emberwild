@@ -35,7 +35,7 @@ import { CreateScreen } from './ui/create.js';
 import { getDefaultClassPortrait } from './items/itemIcons.js';
 import { SettingsPanel } from './ui/settingsPanel.js';
 import { PauseMenu } from './ui/pause.js';
-import { Hud } from './ui/hud.js?v=3';
+import { Hud } from './ui/hud.js?v=5';
 import { DevPanel } from './ui/devPanel.js?v=17';
 import { PhotoMode } from './ui/photo.js';
 import { installDevExtras } from './ui/devExtras.js';
@@ -51,9 +51,9 @@ import { installTalents } from './game/talents.js';
 import { installInventory } from './inventory/index.js';
 import { installRift } from './rift/index.js'; // G.rift: rift mode (src/rift/, area rift, src/ui/rift.js)
 import { installModes } from './modes/index.js'; // G.demo (F3) + G.companion (B): shared bot brain (src/modes/)
-import { installNpcs } from './npcs/index.js?v=83'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
-import { installDialogue } from './ui/dialogue.js?v=2'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
-import { installProgression } from './quests/install.js?v=2'; // G.quests, G.difficulty, quest log / tracker / markers, ending
+import { installNpcs } from './npcs/index.js?v=84'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
+import { installDialogue } from './ui/dialogue.js?v=3'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
+import { installProgression } from './quests/install.js?v=3'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
 import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes Ziel benutzen / aufheben
@@ -162,7 +162,7 @@ async function boot() {
   G.world.register('belltower', () => import('./world/areas/belltower.js'), { name: 'The Chiming Tower', level: 1 });
   G.world.register('hollow', () => import('./world/areas/hollow.js'), { name: 'The Ember Shafts', level: 1 });
   G.world.register('ashthrone', () => import('./world/areas/ashthrone.js'), { name: 'The Silent Station', level: 1 });
-  G.world.register('province', () => import('./world/areas/provinceZone.js?v=5'), { name: 'Provinz-Zone', level: 1 });
+  G.world.register('province', () => import('./world/areas/provinceZone.js?v=6'), { name: 'Provinz-Zone', level: 1 });
   // Schauplätze der Wendelauen (Weltkonzept Ardun 6a): ein Gebiet je Eintrag in data/sites.js
   for (const [id, def] of Object.entries(SITES)) G.world.register(id, () => import('./world/areas/site.js').then((m) => ({ default: m.siteModule(id) })), { name: def.name, level: 1 });
   G.player = new Player();

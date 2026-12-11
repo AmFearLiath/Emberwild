@@ -7,19 +7,9 @@ import { G } from '../core/G.js';
 import { NPC_LOOKS } from '../engine/characters/characterKit.js';
 import { NPCS, DIALOGUE } from '../data/text/dialogue.js';
 import { nodeState } from '../data/provinceNodes.js';
+import { villager, elderRole, innName, villageName } from '../data/villagers.js';
 
 const lang = () => (G.i18n?.locale || G.lang || 'de').startsWith('en') ? 'en' : 'de';
-
-const MEN = ['Ansgar', 'Bertolt', 'Konrad', 'Dietmar', 'Eckhard', 'Falko', 'Gernot', 'Hartwig', 'Ivo', 'Jost', 'Lambert',
-  'Merten', 'Notker', 'Ortwin', 'Rutger', 'Sieghart', 'Thiemo', 'Ulfried', 'Volker', 'Wigand'];
-const WOMEN = ['Adelheid', 'Berthe', 'Clara', 'Dorothea', 'Edda', 'Frauke', 'Gisela', 'Hilde', 'Irmel', 'Jutta', 'Kunigund',
-  'Liesel', 'Mechthild', 'Notburga', 'Oda', 'Richenza', 'Swanhild', 'Trude', 'Walburga', 'Ysolde'];
-const SURNAMES = ['Ackermann', 'Brunnhof', 'Dornbach', 'Erlenkamp', 'Feldmark', 'Grauweid', 'Hagedorn', 'Kesselring',
-  'Lindmoor', 'Mühlstein', 'Nesselgrund', 'Ottersbach', 'Rabenau', 'Steinkamp', 'Tannhof', 'Weidenbach', 'Wolfsgrub'];
-const INNS = ['Zum Grauen Kessel', 'Zur Stillen Glut', 'Zum Lahmen Raben', 'Zur Alten Furt', 'Zum Krummen Pflug',
-  'Zur Letzten Laterne', 'Zum Schwarzen Hammel', 'Zur Wendeltreppe'];
-const INNS_EN = ['The Grey Kettle', 'The Quiet Ember', 'The Lame Raven', 'The Old Ford', 'The Crooked Plough',
-  'The Last Lantern', 'The Black Wether', 'The Winding Stair'];
 
 /** Rollen: Vorbild (Aussehen), Geschlecht, Dienste, Teil-Rig. */
 const ROLES = {
@@ -42,6 +32,33 @@ function shift(hex, r, amt = 0.28) {
   const ch = (v) => Math.max(0, Math.min(255, Math.round(v * (1 + (r() - 0.5) * amt * 2))));
   const R = ch((hex >> 16) & 255), Gc = ch((hex >> 8) & 255), B = ch(hex & 255);
   return (R << 16) | (Gc << 8) | B;
+}
+
+/**
+ * Eine Figur zur Laufzeit anmelden: Aussehen nach einem Hallsteiner Vorbild in leicht anderen Farben, Name, Titel,
+ * Dienste. Danach kann G.npcs.spawn(id, …) sie aufstellen. Auch für die Figuren der Erzählungen (quests/sagas).
+ */
+export function registerFigure({ id, name, title, base, rig = null, services = [] }, r = hashRng(id.length * 97 + id.charCodeAt(id.length - 1))) {
+  const look = NPC_LOOKS[base];
+  if (look) {
+    const l = { ...look, tint: shift(look.tint, r) };
+    if (look.hair) l.hair = { ...look.hair, color: shift(look.hair.color, r, 0.4) };
+    NPC_LOOKS[id] = l;
+  }
+  G.npcs?.register?.(id, rig || 'npcVillagerMan', rig ? null : base);
+  NPCS[id] = { id, name, title: title || '', panel: null, idle: 'standing', voice: 'plain', services, portraitOf: base };
+  return id;
+}
+
+/** Dorfbewohner anmelden, den das Dorf nicht selbst aufgestellt hat (Platz fehlt): für die Erzählungen. */
+export function registerVillager(province, role) {
+  const pid = province.id | 0, R = ROLES[role], v = villager(pid, role), en = lang() === 'en';
+  if (!R || NPCS[v.id]) return v.id;
+  const t = { innkeeper: ['Wirt', 'Innkeeper'], elder: ['Ältester', 'Elder'], elderF: ['Älteste', 'Elder'], merchant: ['Krämerin', 'Chandler'], smith: ['Dorfschmied', 'Village smith'] }[role] || ['', ''];
+  registerFigure({ id: v.id, name: v.name, title: t[en ? 1 : 0], base: R.base, rig: R.rig, services: R.services });
+  const c = { provinceId: pid, seed: pid + role.length, village: villageName(province), province: province.name, realm: province.stateName, nodeName: province.node?.name || 'Knoten', inn: innName(pid, en) };
+  DIALOGUE[v.id] = [{ when: 'default', get lines() { return [...(G.sagas?.echoes?.(pid, role) || []), ...linesFor(role, c)]; } }];
+  return v.id;
 }
 
 /** Zeilen je Rolle; als Getter, damit sie den Knoten-Zustand beim Öffnen lesen. */
@@ -80,7 +97,7 @@ function linesFor(role, ctx) {
       `In the heart of the province stands the ${node}. ${st === 'broken' ? 'Cracked since the Breaking. At night something moves inside it.' : 'Sealed with stone since the Breaking. My grandmother said it used to sing.'}`,
       'If you carry a shard of the weave, take it there. We have waited long enough.',
     ] : [
-      `Ich bin die Älteste von ${v}. Nicht die Klügste, aber die, die sich erinnert.`,
+      role === 'elder' ? `Ich bin der Älteste von ${v}. Nicht der Klügste, aber der, der sich erinnert.` : `Ich bin die Älteste von ${v}. Nicht die Klügste, aber die, die sich erinnert.`,
       `Mitten in der Provinz steht der ${node}. ${st === 'broken' ? 'Gesprungen seit dem Bruch. Nachts regt sich etwas darin.' : 'Mit Stein versiegelt seit dem Bruch. Meine Großmutter sagte, er habe früher gesungen.'}`,
       'Wenn du einen Splitter des Geflechts trägst, bring ihn dorthin. Wir haben lange genug gewartet.',
     ];
@@ -119,17 +136,16 @@ export async function spawnVillagers({ province, village, parent }) {
   const pid = province.id | 0;
   const r = hashRng(pid * 31 + 7);
   const L = lang();
-  const vName = province.burg?.name || province.hub || province.name;
+  const vName = villageName(province);
   const ctx = {
     provinceId: pid, seed: pid, village: vName, province: province.name, realm: province.stateName,
     nodeName: province.node?.name || (L === 'en' ? 'node' : 'Knoten'),
-    inn: (L === 'en' ? INNS_EN : INNS)[pid % INNS.length],
+    inn: innName(pid, L === 'en'),
   };
   const sp = village.spots;
-  const elderRole = r() < 0.5 ? 'elder' : 'elderF';
   const cast = [];
   if (sp.inn) cast.push(['innkeeper', sp.inn]);
-  if (sp.elder) cast.push([elderRole, sp.elder]);
+  if (sp.elder) cast.push([elderRole(pid), sp.elder]);
   if (sp.merchant) cast.push(['merchant', sp.merchant]);
   if (sp.smith) cast.push(['smith', sp.smith]);
   const w = sp.wander || [];
@@ -145,18 +161,9 @@ export async function spawnVillagers({ province, village, parent }) {
     const R = ROLES[role];
     const id = `vil${pid}_${role}`;
     if (!NPCS[id]) {
-      const first = (R.female ? WOMEN : MEN)[Math.floor(r() * 20)];
-      const last = SURNAMES[Math.floor(r() * SURNAMES.length)];
-      const base = NPC_LOOKS[R.base];
-      if (base) {
-        const look = { ...base, tint: shift(base.tint, r) };
-        if (base.hair) look.hair = { ...base.hair, color: shift(base.hair.color, r, 0.4) };
-        NPC_LOOKS[id] = look;
-      }
-      G.npcs.register(id, R.rig);
-      NPCS[id] = { id, name: `${first} ${last}`, title: titles[role], panel: null, idle: 'standing', voice: 'plain', services: R.services, portraitOf: R.base };
+      registerFigure({ id, name: villager(pid, role).name, title: titles[role], base: R.base, rig: R.rig, services: R.services }, r);
       const c = { ...ctx, seed: ctx.seed + role.length };
-      DIALOGUE[id] = [{ when: 'default', get lines() { return linesFor(role, c); } }];
+      DIALOGUE[id] = [{ when: 'default', get lines() { return [...(G.sagas?.echoes?.(pid, role) || []), ...linesFor(role, c)]; } }];
     }
     const face = spot.face || { x: village.plaza.x, z: village.plaza.z };
     const rot = Math.atan2(face.x - spot.x, face.z - spot.z);

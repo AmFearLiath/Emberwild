@@ -5,6 +5,9 @@
 // Economy panels are built in parallel (src/ui/economy/): opened by id when registered.
 //
 //   G.dialogue.open(npcId, {npc}) · close() · isOpen · npcId
+//   open(id, { script }) / script(s): geschriebene Szene mit eigenen Antworten (Erzählungen, src/quests/sagas):
+//     { pages: [Text], choices?: [{ id, label, title?, run(panel) }], onRead?() }. Antworten erscheinen auf der letzten
+//     Seite; mit offenen Antworten schließt die Tastatur das Fenster nicht.
 //   Events: 'dialogue:open' {id}, 'dialogue:close' {id}, 'npc:talk' {id} (all lines of the current set were read)
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
@@ -88,6 +91,7 @@ export class DialoguePanel {
       get page() { return api.idx + 1; },
       get totalPages() { return api.lines.length; },
       advance: () => api.advance(),
+      get panel() { return api; },
       prev: () => api.prev(),
       goto: (page) => api._show(page - 1),
       options: () => api._options().map((o) => ({ id: o.id, label: o.label })),
@@ -103,6 +107,7 @@ export class DialoguePanel {
       this.npc.talking = false;
       this.npc.resumeRoutine?.();
     }
+    this._script = null;
     this.npcId = npcId;
     this.npc = o.npc || G.npcs?.get?.(npcId) || null;
     if (this.npc) this.npc.talking = true;
@@ -125,6 +130,8 @@ export class DialoguePanel {
       this.lines = [...ct, ...this.lines.filter((l) => !ct.includes(l))];
       this._show(0);
     } else if (this.lines.join('|') !== before.join('|')) { this.lines = before.concat(this.lines.filter((l) => !before.includes(l))); this._show(0); }
+    const sc = o.script || (!finished.length && G.sagas?.scriptFor?.(npcId));
+    if (sc) this.script(sc);
     G.ui.open('dialogue');
     document.getElementById('ui')?.classList.add('dialogue-open');
     // lean the camera in a little while talking (restored on close unless the player zoomed meanwhile)
@@ -132,6 +139,18 @@ export class DialoguePanel {
     if (cam && cam.setZoom && this._zoomFrom == null) { this._zoomFrom = cam.zoomTarget; cam.setZoom(cam.zoomTarget - 3); this._zoomSet = cam.zoomTarget; }
     this._renderOptions();
     return true;
+  }
+
+  /** Geschriebene Szene zeigen (siehe Kopf). */
+  script(s) {
+    const list = (s.pages || []).filter(Boolean);
+    if (!list.length) { this.close(); return; }
+    this._script = s;
+    this.lines = list;
+    this._readAll = false;
+    this._openT = 0;
+    this._show(0);
+    this._renderOptions();
   }
 
   close() { G.ui.close('dialogue'); }
@@ -145,6 +164,7 @@ export class DialoguePanel {
       this.npc.resumeRoutine?.();
     }
     const id = this.npcId;
+    if (this._script) { this._script = null; this.npc = null; G.events.emit('dialogue:close', { id }); return; }
     if (id && this._readAll === false && this.lines.length && this.idx >= this.lines.length - 1 && this.shown >= this.full.length) this._finished();
     this.npc = null;
     G.events.emit('dialogue:close', { id });
@@ -153,7 +173,7 @@ export class DialoguePanel {
   _loadLines() {
     const states = {};
     for (const q of QUESTS) states[q.id] = questState(q.id);
-    this._sig = JSON.stringify(states);
+    this._sig = JSON.stringify(states) + (G.sagas?.sig || 0);
     this.lines = pickDialogue(this.npcId, states);
     if (!this.lines.length) this.lines = ['…'];
     this._readAll = false;
@@ -205,7 +225,7 @@ export class DialoguePanel {
   advance() {
     if (this.shown < this.full.length) { this.shown = this.full.length; this.lineEl.textContent = this.full; this._typed(); return; }
     if (this.idx < this.lines.length - 1) this._show(this.idx + 1);
-    else this._show(0);
+    else if (!this._script) this._show(0);
   }
 
   _typed() {
@@ -215,6 +235,12 @@ export class DialoguePanel {
 
   _finished() {
     this._readAll = true;
+    if (this._script) {
+      const s = this._script;
+      this._renderOptions();
+      if (s.onRead) { const f = s.onRead; s.onRead = null; f(); }
+      return;
+    }
     G.events.emit('npc:talk', { id: this.npcId });
     // a talk objective may have just completed: refresh the quest options
     setTimeout(() => { if (G.ui.isOpen('dialogue')) this._renderOptions(); }, 0);
@@ -223,6 +249,14 @@ export class DialoguePanel {
   // ------------------------------------------------------------------------------------------ options
   _options() {
     const id = this.npcId, out = [];
+    if (this._script) {
+      const s = this._script;
+      if (!this._readAll) out.push({ id: 'more', label: G.t?.('dialogue.more') || 'Weiter', cls: '', run: () => this.advance() });
+      else if (s.choices?.length) for (const c of s.choices) out.push({ id: c.id, label: c.label, title: c.title, cls: 'choice', run: () => c.run(this) });
+      else out.push({ id: 'bye', label: G.t?.('dialogue.close') || 'Schließen', cls: 'bye', run: () => this.close() });
+      return out;
+    }
+    for (const o of G.sagas?.optionsFor?.(id) || []) out.push({ id: o.id, label: o.label, title: o.title, cls: 'quest', run: () => o.run(this) });
     out.push({ id: 'talk', label: G.t?.('dialogue.talk') || 'Talk', cls: '', run: () => this.advance() });
     const Q = G.quests;
     const qPrefix = G.t?.('dialogue.quest_prefix') || 'Quest';
@@ -335,6 +369,7 @@ export class DialoguePanel {
     if (inp && this._openT > 0.25 && (inp.keyPressed('Space') || inp.keyPressed('Enter') || inp.pressed('interact'))) {
       inp.consume('dodge'); inp.consume('interact');
       const last = this.idx >= this.lines.length - 1 && this.shown >= this.full.length;
+      if (last && this._script?.choices?.length) return;   // eine Wahl trifft man mit einem Klick, nicht aus Versehen
       if (last) { this.close(); return; }
       this.advance();
     }
@@ -349,7 +384,7 @@ export class DialoguePanel {
       this._refreshT = 0.5;
       const states = {};
       for (const q of QUESTS) states[q.id] = questState(q.id);
-      const sig = JSON.stringify(states);
+      const sig = JSON.stringify(states) + (G.sagas?.sig || 0);
       if (sig !== this._sig) { this._sig = sig; this._renderOptions(); }
     }
     // walking away ends the conversation

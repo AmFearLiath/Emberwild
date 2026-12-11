@@ -806,6 +806,8 @@ export class NpcSystem {
   }
 
   _questMark(id) {
+    const saga = G.sagas?.markFor?.(id);
+    if (saga) return saga;
     const Q = G.quests;
     if (!Q || typeof Q.state !== 'function') return null;
     try {
