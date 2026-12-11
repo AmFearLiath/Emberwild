@@ -1,24 +1,24 @@
-// G.talents — passive talent trees (Brief #43, #44, #89; DESIGN §4 "Talents"; docs/contracts/pass3.md "G.talents").
-//   points()            unspent points = 1 per level from level 2 (+ debug bonus) − spent
-//   total() / spent()   points earned / spent
-//   rank(nodeId)        learned rank (0 = not learned)
-//   canLearn(nodeId)    → {ok, reason}: class, max rank, a free point, row gate (ROW_REQ points in the branch above the
-//                       node's row), prerequisite nodes (`requires`)
-//   learn(nodeId)       → bool; saves character.talents (debounced), emits 'talents:changed' → G.stats recomputes
-//                       (stat nodes via talentEffects, behaviour nodes add their mod to player.mods → G.skills.hasMod)
-//   respec()            → points refunded (free in this pass; pass 6 may add a gold cost: respecCost(level))
-//   state(nodeId)       'locked' | 'available' | 'learned' | 'maxed' (UI)
-//   tree(), branchPoints(branchId), gate(nodeId), effects(), mods(), nodeForMod(mod), modSources(mod), skillMods(id)
-// The allocation lives in the save character (`character.talents` = {nodeId: rank}); debug bonus points in
-// `character.talentBonus`. installTalents(loop) creates G.talents, the talent panel (N) + HUD badge, debug hooks and F2.
+// G.talents — das Resonanzgeflecht (Daten und Regeln: src/data/talents.js; Ansicht: src/ui/talents.js).
+//   points() · total() · spent()     freie / verdiente / gebundene Punkte (einer je Stufe ab Stufe 2, dazu Debug-Bonus)
+//   rank(id) · state(id) · gate(id)  Rang, 'locked' | 'available' | 'learned' | 'maxed' | 'sealed', was noch fehlt
+//   canLearn(id) → {ok, code, …} · reason(check) → Satz für den Spieler · learn(id) · canUnlearn(id) · unlearn(id)
+//   respec()                         alles lösen (Goldpreis: G.economy.respec)
+//   foreign(skillId) · foreignSkills()   Fähigkeiten anderer Pfade, die über Vaeliths Faden gelernt sind
+//   memories() → [{id, lit, …}] · memoryStats()   Erinnerungen aus der Geschichte (kostenlos, fließen in computeStats ein)
+//   nameOf(id) · tree() · branchPoints(id) · effects() · mods() · nodeForMod(mod) · modSources(mod) · skillMods(skillId)
+// Verteilung: character.talents = {id: Rang}, character.talentsV = Fassung des Baums (ältere werden erstattet).
+// Änderungen melden 'talents:changed' {reason, nodeId, rank, cls, points}.
 import { G } from '../core/G.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 import {
   talentTree, TALENT_BY_ID, pointsSpent, branchPoints, canLearn, canUnlearn, talentEffects, talentEffectText, nodeGate,
-  respecCost, TALENT_MOD_SKILL, ROW_REQ,
+  respecCost, TALENT_MOD_SKILL, TALENT_VERSION, ROW_REQ, MEMORIES, talentName, talentDesc, branchName,
 } from '../data/talents.js';
+import { THREADS } from '../quests/sagas/threads.js';
+import { installTalentMods } from '../combat/talentMods.js';
 import { talentPointsAt, MAX_LEVEL } from '../data/progression.js';
 import { LEGENDARY_MODS, LEGENDARIES } from '../data/items/legendaries.js';
+import { legendaryText } from '../data/text/legendaryMods.js';
 import { TalentPanel } from '../ui/talents.js';
 
 const SAVE_DELAY = 350;   // ms: learning several ranks quickly writes once
@@ -35,6 +35,9 @@ export class TalentSystem {
     // a character is loaded (new / continue): clean its allocation (unknown ids, ranks above max)
     G.events.on('area:enter', () => this._sync());
     G.events.on('state:changed', ({ to }) => { if (to === 'menu') this._charId = null; });
+    // die Geschichte lässt Erinnerungen aufleuchten
+    for (const ev of ['quest:completed', 'flag:changed', 'quest:updated']) G.events.on(ev, () => { this._memDirty = true; });
+    G.events.on('talents:changed', () => { G.minions?.rescale(); G.minions?.trim(); });
   }
 
   // ------------------------------------------------------------------------------------------------ queries
@@ -56,13 +59,62 @@ export class TalentSystem {
   rank(nodeId) { return this.alloc[nodeId] | 0; }
   node(nodeId) { return TALENT_BY_ID[nodeId] || null; }
   branchPoints(branchId) { return branchPoints(this.cls, this.alloc, branchId); }
-  gate(nodeId) { return nodeGate(this.cls, this.alloc, nodeId); }
+  gate(nodeId) { return nodeGate(this.cls, this.alloc, nodeId, this.story()); }
+  nameOf(id) { const n = this.node(id) || MEMORIES.find((m) => m.id === id); return n ? talentName(n) : id; }
+
+  /** Was die Geschichte freigibt. */
+  story() { return new Set(G.quests?.state?.('vaelithUnbound') === 'done' || this.storyOpen ? ['vaelith'] : []); }
+  /** Fremde Fähigkeiten, die der Held über Vaeliths Faden kennt. */
+  foreignSkills() { return talentEffects(this.cls, this.alloc).skills; }
+  foreign(skillId) { return this.foreignSkills().includes(skillId); }
+
+  // ------------------------------------------------------------------------------------------------ Erinnerungen
+  _lit(m) {
+    const n = m.need;
+    if (n.flag) return !!G.quests?.flag?.(n.flag);
+    if (n.quest) return G.quests?.state?.(n.quest) === 'done';
+    if (n.thread) return (G.sagas?.data?.threads?.[n.thread] || 0) >= THREADS[n.thread].fragments.length;
+    return false;
+  }
+  memories() { return MEMORIES.map((m) => ({ ...m, lit: this._lit(m), have: m.need.thread ? G.sagas?.data?.threads?.[m.need.thread] || 0 : 0, of: m.need.thread ? THREADS[m.need.thread].fragments.length : 0 })); }
+  memoryStats() {
+    const out = {};
+    for (const m of MEMORIES) if (this._lit(m)) for (const k in m.stats) out[k] = (out[k] || 0) + m.stats[k];
+    return out;
+  }
+  /** Neu erleuchtete Erinnerungen melden (gesammelt, höchstens einmal je Bild). */
+  update() {
+    if (!this._memDirty || !G.character || G.state === 'menu') return;
+    this._memDirty = false;
+    const lit = MEMORIES.filter((m) => this._lit(m)).map((m) => m.id);
+    const known = this._mem;
+    this._mem = new Set(lit);
+    if (!known || known.size === lit.length) return;
+    const fresh = lit.filter((id) => !known.has(id));
+    for (const id of fresh) { G.ui?.toast?.(G.t('talents.memoryLit', { name: this.nameOf(id) }), 4); G.audio?.play('ui_talent'); }
+    G.events.emit('talents:changed', { reason: 'memory', ids: fresh, cls: this.cls, points: this.points() });
+  }
 
   canLearn(nodeId) {
-    if (!G.character) return { ok: false, reason: 'No character.' };
-    return canLearn(this.cls, this.alloc, nodeId, this.level, this.total());
+    if (!G.character) return { ok: false, code: 'cls' };
+    return canLearn(this.cls, this.alloc, nodeId, this.level, this.total(), this.story());
   }
-  canUnlearn(nodeId) { return canUnlearn(this.cls, this.alloc, nodeId); }
+  canUnlearn(nodeId) { return canUnlearn(this.cls, this.alloc, nodeId, this.story()); }
+
+  /** Eine Prüfung als Satz. */
+  reason(chk) {
+    if (!chk || chk.ok) return '';
+    const t = (k, p) => G.t(`talents.why.${k}`, p) || k;
+    switch (chk.code) {
+      case 'row': return t('row', { n: chk.need - chk.have, branch: branchName(chk.branch) });
+      case 'cross': return t('cross', { need: chk.need, parts: chk.parts.map((p) => `${branchName(p.branch)} ${p.have}/${chk.need}`).join(', ') });
+      case 'node': return t('node', { names: chk.requires.map((r) => this.nameOf(r.id)).join(t('or')) });
+      case 'sealed': return t('sealed', { name: this.nameOf(chk.by) });
+      case 'total': return t('total', { need: chk.need, have: chk.have });
+      case 'holds': return t('holds', { name: this.nameOf(chk.node) });
+      default: return t(chk.code);
+    }
+  }
 
   /** UI state of a node. */
   state(nodeId) {
@@ -72,7 +124,7 @@ export class TalentSystem {
     if (r >= n.maxRank) return 'maxed';
     if (r > 0) return 'learned';
     const g = this.gate(nodeId);
-    return g && g.ok ? 'available' : 'locked';
+    return g && g.ok ? 'available' : g?.code === 'sealed' ? 'sealed' : 'locked';
   }
 
   /** Aggregate effects of the current allocation → {stats, mods}. */
@@ -100,8 +152,8 @@ export class TalentSystem {
     return {
       mod, skill: node ? node.skill : leg ? leg.skill : TALENT_MOD_SKILL[mod] || null,
       kind: node ? 'talent' : leg ? (leg.kind === 'skill' ? 'legendary' : 'generic') : 'other',
-      text: node ? node.desc : leg ? leg.text : mod,
-      talent: node ? { id: node.id, name: node.name, rank: this.rank(node.id), cls: node.cls } : null,
+      text: node ? talentDesc(node) : leg ? legendaryText(mod, leg.text) : mod,
+      talent: node ? { id: node.id, name: talentName(node), rank: this.rank(node.id), cls: node.cls } : null,
       legendaries: LEGENDARIES.filter((l) => l.mod === mod).map((l) => l.name),
       equipped, viaTalent, viaItem: equipped.length > 0,
       active: !!(p && p.mods && p.mods.has && p.mods.has(mod)),
@@ -111,7 +163,7 @@ export class TalentSystem {
   /** Every behaviour mod of a skill (talent first, then legendaries) with its sources. */
   skillMods(skillId) {
     const ids = [];
-    for (const n of Object.values(TALENT_BY_ID)) if (n.mod && n.skill === skillId && !ids.includes(n.mod)) ids.push(n.mod);
+    for (const n of Object.values(TALENT_BY_ID)) if (n.mod && n.skill === skillId && (n.cls === this.cls) && !ids.includes(n.mod)) ids.push(n.mod);
     for (const [mod, m] of Object.entries(LEGENDARY_MODS)) if (m.kind === 'skill' && m.skill === skillId && !ids.includes(mod)) ids.push(mod);
     return ids.map((m) => this.modSources(m));
   }
@@ -123,7 +175,7 @@ export class TalentSystem {
     if (!chk.ok) {
       this.counters.refused++;
       if (!opts.silent) G.audio?.play('ui_error');
-      this.lastRefusal = chk.reason;
+      this.lastRefusal = this.reason(chk);
       return false;
     }
     const a = this.alloc;
@@ -134,13 +186,14 @@ export class TalentSystem {
     return true;
   }
 
-  /** Remove one rank (used by tests / tools; refused when other nodes depend on it). */
+  /** Einen Rang zurücknehmen (abgelehnt, wenn andere Knoten daran hängen). */
   unlearn(nodeId) {
     const chk = this.canUnlearn(nodeId);
     if (!chk.ok) return false;
     const a = this.alloc;
     a[nodeId] = (a[nodeId] | 0) - 1;
     if (a[nodeId] <= 0) delete a[nodeId];
+    this._dropForeign();
     this._changed('unlearn', nodeId);
     return true;
   }
@@ -151,6 +204,7 @@ export class TalentSystem {
     if (!c) return 0;
     const n = this.spent();
     c.talents = {};
+    this._dropForeign();
     this.counters.respecs++;
     if (!opts.silent && n > 0) G.audio?.play('ui_confirm');
     this._changed('respec', null);
@@ -159,6 +213,12 @@ export class TalentSystem {
 
   /** Gold a respec would cost at Sister Oda once pass 6 charges for it (shown as information only). */
   respecCost() { return respecCost(this.level); }
+
+  /** Fremde Fähigkeiten, die nicht mehr gelernt sind, von der Leiste nehmen. */
+  _dropForeign() {
+    const S = G.skills;
+    if (S?.bar) S.bar.forEach((id, i) => { if (id && !S.usable(id)) S.assign(i, null); });
+  }
 
   _changed(reason, nodeId) {
     const rank = nodeId ? this.rank(nodeId) : 0;
@@ -178,6 +238,15 @@ export class TalentSystem {
     this._charId = c.id;
     const a = this.alloc;
     let dirty = false;
+    this._mem = null; this._memDirty = true;
+    if ((c.talentsV | 0) !== TALENT_VERSION) {   // Verteilung aus einer älteren Fassung: alles zurück, ohne Gold
+      const n = pointsSpent(a);
+      c.talents = {}; c.talentsV = TALENT_VERSION;
+      if (n > 0) setTimeout(() => G.ui?.toast?.(G.t('talents.rebuilt', { n }), 8), 2500);
+      G.events.emit('talents:changed', { reason: 'rebuilt', cls: c.cls, points: this.points() });
+      this._scheduleSave();
+      return;
+    }
     for (const id of Object.keys(a)) {
       const n = TALENT_BY_ID[id];
       const r = a[id] | 0;
@@ -198,9 +267,10 @@ export class TalentSystem {
     return this.points();
   }
 
-  /** Learn every rank of every node of the class (grants the bonus points it needs). Returns ranks learned. */
+  /** Alles lernen, was sich nicht ausschließt: je Strang ein Siegel (vergibt die nötigen Punkte). */
   learnAll() {
     const tree = this.tree();
+    this.storyOpen = true;
     const need = tree.nodes.reduce((s, n) => s + n.maxRank - this.rank(n.id), 0);
     if (need > this.points()) this.addBonus(need - this.points());
     let learned = 0;
@@ -231,6 +301,8 @@ export class TalentSystem {
 export function installTalents(loop = G.loop) {
   const sys = new TalentSystem();
   sys.init();
+  const mods = installTalentMods(G.combat);
+  loop.add('talentMods', ORDER.combat + 1, (dt) => { mods.update(dt); sys.update(); });
   const panel = new TalentPanel();
   panel.init();
   G.ui.talents = panel;
@@ -251,6 +323,11 @@ function installDebug(T) {
     /** Unlearn everything (free). Returns the refunded points. */
     respec() { return T.respec(); },
     talents() { return T.info(); },
+    /** Vaeliths Faden öffnen, ohne die Quest zu spielen (nur diese Sitzung). */
+    openVaelith(on = true) { T.storyOpen = !!on; G.events.emit('talents:changed', { reason: 'story', cls: T.cls, points: T.points() }); return [...T.story()]; },
+    memories() { return T.memories().map((m) => `${m.lit ? '★' : '·'} ${T.nameOf(m.id)}`); },
+    /** Auslösungen der Verhaltensknoten (Tests). */
+    talentProcs() { return { ...G.combat.talentState.procs }; },
     openTalents() { return G.ui.open('talents'); },
   });
 }

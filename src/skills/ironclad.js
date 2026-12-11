@@ -6,6 +6,7 @@ import { G } from '../core/G.js';
 import { defineSkill } from './skillSystem.js';
 import { IRONCLAD as T } from '../game/feel.js';
 import { LEGENDARY_MODS } from '../data/items/legendaries.js';
+import { TALENT_PARAMS } from '../data/talents.js';
 
 const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
@@ -465,7 +466,8 @@ defineSkill({
   },
 });
 
-function fissure(ctx, x0, z0, dx, dz, main) {
+/** Eine Bruchlinie. again: zweiter Aufbruch durch „Nachbeben“, mit diesem Anteil des Schadens. */
+function fissure(ctx, x0, z0, dx, dz, main, again = 0) {
   const E = T.earthsplitter;
   let len = E.length;
   // stop the fissure at walls
@@ -486,7 +488,7 @@ function fissure(ctx, x0, z0, dx, dz, main) {
     return front < len;
   });
   ctx.after(E.delay, () => {
-    const hits = G.combat.aoe(x0, z0, len, 'enemy', (t) => ctx.hit(E.pct, { knockback: 0.5, noHitStop: true, noShake: true, status: { stun: { dur: E.stun } }, origin: { x: t.pos.x - dz * 0.01, z: t.pos.z + dx * 0.01 } }), { line: { dirX: dx, dirZ: dz, length: len, width: E.width } });
+    const hits = G.combat.aoe(x0, z0, len, 'enemy', (t) => ctx.hit(E.pct * (again || 1), { knockback: 0.5, noHitStop: true, noShake: true, status: { stun: { dur: E.stun } }, origin: { x: t.pos.x - dz * 0.01, z: t.pos.z + dx * 0.01 } }), { line: { dirX: dx, dirZ: dz, length: len, width: E.width } });
     for (const t of hits) if (t.alive && !bossLike(t)) G.skills.motion.lift(t, E.lift, E.liftDur);
     // the eruption is the payoff: a wall of rock spikes along the WHOLE fissure (also where no enemy stands), stone
     // debris and a dust curtain, racing outward from the hero
@@ -499,6 +501,10 @@ function fissure(ctx, x0, z0, dx, dz, main) {
     const mx = x0 + dx * len * 0.5, mz = z0 + dz * len * 0.5;
     G.fx.lightFlash(mx, 1.0, mz, 0xff9a50, 15, len, 0.3);
     if (main) { play('skill_earthsplitter_erupt', mx, mz); skillFeel(hits, E.hitStop, E.shake); }
+    if (!again && ctx.has('faultEcho')) {
+      const F = TALENT_PARAMS.faultEcho;
+      ctx.after(Math.max(0, F.delay - E.delay), () => fissure(ctx, x0, z0, dx, dz, main, F.pct / 100));
+    }
   });
 }
 

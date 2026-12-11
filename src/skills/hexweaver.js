@@ -12,6 +12,7 @@ import { G } from '../core/G.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 import { defineSkill, SKILL_DEFS } from './skillSystem.js';
 import { LEGENDARY_MODS } from '../data/items/legendaries.js';
+import { TALENT_PARAMS } from '../data/talents.js';
 import { HexFx } from './hexFx.js';
 
 const DEG = Math.PI / 180;
@@ -568,7 +569,17 @@ function fireWall(ctx, pts, cx, cz, hitArea, nLights = 2, ringR = 0, eruptArea =
     if (emberT <= 0 && pts.length) { emberT = 0.12; const q = pts[(Math.random() * pts.length) | 0]; G.fx.burst('ember', q.x, 1.2, q.z, { count: 2, speed: 1.5, light: false }); }
     const fadeK = Math.max(0, Math.min(1, (W.dur - t) / 0.6));
     for (const l of lights) l.set({ intensity: 12 * fadeK * (0.85 + 0.15 * Math.sin(t * 17)) });
-    if (t >= W.dur) { end(); return false; }
+    if (t >= W.dur) {
+      end();
+      if (ctx.has('seamBurst')) {   // Nahtbruch: die Naht reißt auf ganzer Länge auf
+        const hits = hitArea(() => ctx.hit(TALENT_PARAMS.seamBurst.pct, { knockback: 1.6, noHitStop: true, noShake: true, status: burn(ctx, W.burnPct, W.burnDur), skillId: 'pyreLine' }));
+        for (let i = 0; i < pts.length; i += 2) { G.fx.burst('fire', pts[i].x, 0.6, pts[i].z, { count: 7, scale: 1.2, speed: 2.4, light: false }); G.fx.burst('ember', pts[i].x, 0.6, pts[i].z, { count: 5, speed: 3.5, light: false }); }
+        G.fx.lightFlash(cx, 1.5, cz, 0xff7a2a, 20, 13, 0.3);
+        play('skill_emberComet_impact', cx, cz, { vol: 0.7 });
+        spellFeel(hits, 0.05, W.shake, true);
+      }
+      return false;
+    }
     return true;
   }, { end });
 }

@@ -441,4 +441,26 @@ Prozedurale, mehrteilige Aufträge der Provinzdörfer mit Fortsetzungen. Beschre
   einer Provinz noch für diese Provinz, und die Reise dorthin war gesperrt.
 - Reisen kostet jetzt wirklich Gold oder Essenz (vorher wurde nur eine Kopie belastet).
 
+## 19. Resonanzgeflecht, Chronik und Gespräche (12.12.2026, erledigt)
+
+**Talente** (Inhalt: Story-Bibel §6)
+- Daten `data/talents.js` (37 Knoten, 73 Ränge je Pfad), Texte de/en `data/text/talents.js`, Logik `game/talents.js`.
+  29 Punkte auf Stufe 30. Ältere Verteilungen werden beim Laden ohne Kosten erstattet (`character.talentsV`).
+- 45 Verhaltensknoten: in den Fähigkeitsdateien und in `combat/talentMods.js` (Haken `preHitHooks`, `deathGuards`).
+- Oberfläche `ui/talents.js` + `ui/talents/weave.js`: Vollbild-Leinwand mit geflochtenen Fäden, Zoom und Verschieben.
+  Linksklick lernt, Rechtsklick nimmt eben Gelerntes zurück, „Geflecht lösen“ kostet Gold.
+- Fertigkeitenfenster (K) im gleichen Rahmen, mit fremden Fähigkeiten und Texten in beiden Sprachen.
+
+**Chronik** (J, `ui/quests.js`, Bilder `ui/journal/art.js`)
+- Kapitel Saga, Aufgaben, Erzählungen, Bruchstücke. Jede Aufgabe ist ein Knoten am Faden; daneben ein Pergamentblatt mit
+  getuschter Landschaft des Schauplatzes, Auftraggeber, Zielen, Reiseweg, Spuren und Belohnungen. Sprung auf die Karte.
+- Pfeiltasten wechseln Eintrag und Kapitel.
+
+**Gespräche** (`ui/dialogue.js`): Bogenfenster mit Bildnis, Seiten als Knoten, Zettel mit Ziel und Belohnung, sobald ein Gespräch
+eine Aufgabe vergibt oder abschließt. Bildnisse der Hallsteiner passen jetzt zu Alter und Beruf.
+
+**Prüfen**
+- `node tools/check_talents.mjs`: Aufbau, Texte, Regeln, Erreichbarkeit.
+- `tools/talent_probe.js` (Browser-Konsole, Testfigur): löst jeden Verhaltensknoten im Kampf aus.
+
 **Als Nächstes:** automatische Tests, Geflechtsicht, Gegner und Bosse, Kampf E4, danach Akt II.

@@ -52,8 +52,8 @@ import { installInventory } from './inventory/index.js';
 import { installRift } from './rift/index.js'; // G.rift: rift mode (src/rift/, area rift, src/ui/rift.js)
 import { installModes } from './modes/index.js'; // G.demo (F3) + G.companion (B): shared bot brain (src/modes/)
 import { installNpcs } from './npcs/index.js?v=84'; // G.npcs: townsfolk rigs, hover/click → dialogue (src/npcs/)
-import { installDialogue } from './ui/dialogue.js?v=3'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
-import { installProgression } from './quests/install.js?v=3'; // G.quests, G.difficulty, quest log / tracker / markers, ending
+import { installDialogue } from './ui/dialogue.js?v=4'; // panel 'dialogue' + G.dialogue (src/ui/dialogue.js)
+import { installProgression } from './quests/install.js?v=4'; // G.quests, G.difficulty, quest log / tracker / markers, ending
 import { installEconomy } from './ui/economy/index.js'; // G.economy + panels merchant / blacksmith / healer (src/game/economy.js, src/ui/economy/)
 import { installBosses } from './bosses/index.js'; // G.bosses: boss fights + rift guardians, debug.boss/guardian (src/bosses/)
 import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes Ziel benutzen / aufheben

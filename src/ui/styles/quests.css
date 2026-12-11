@@ -1,252 +1,179 @@
 /* ==========================================================================
-   Emberwild Quests & Quest Tracker Stylesheet
-   Controls #quests (Quest Log panel, key J) & #hud-quests (HUD overlay tracker)
+   Die Chronik (#quests, Taste J) und die Aufgabenanzeige am Rand (#hud-quests)
+   Bilder: src/ui/inventory/art.js (--tw-*), src/ui/journal/art.js (--jr-*)
    ========================================================================== */
 
-/* Quest Log Modal (J) */
-#quests {
-  position: absolute;
-  inset: 0;
-  z-index: 22;
-}
+#quests { --ink: #2c190b; --ink2: #5d3d20; --rust: #8c3510;
+  position: fixed; inset: 0; z-index: 9600; overflow: hidden; pointer-events: auto; user-select: none; color: var(--parch); animation: jrIn .26s ease-out;
+  background: radial-gradient(ellipse at 60% 40%, rgba(92,58,32,.35), rgba(0,0,0,0) 62%), radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.7)), var(--tw-leather) 0 0 / 256px 256px, #120d0a; }
+#quests.hidden { display: none; }
+@keyframes jrIn { from { opacity: 0; } }
+#quests .jr-frame { position: absolute; inset: 0; pointer-events: none; z-index: 3; border: 28px solid transparent; border-image: var(--tw-frame) 56 / 28px round; box-shadow: inset 0 0 60px rgba(0,0,0,.7); }
+#quests button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+#quests button:disabled { cursor: default; }
+#quests :is(.jr-list, .jr-page) { scrollbar-width: thin; scrollbar-color: #7a5532 transparent; }
 
-#quests .box {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) scale(var(--hud-s, 1));
-  width: 880px;
-  height: 600px;
-  display: flex;
-  flex-direction: column;
-}
+#quests .jr-head { position: absolute; left: 40px; right: 40px; top: 27px; height: 42px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 2; }
+#quests .jr-who { display: flex; flex-direction: column; line-height: 1.25; }
+#quests .jr-who b { font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: .06em; color: var(--parch-bright); }
+#quests .jr-who span { font-size: 13px; color: var(--parch-dim); }
+#quests .jr-title { display: flex; align-items: center; gap: 4px; }
+#quests .jr-title .plaque { height: 40px; min-width: 210px; padding: 0 34px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: solid transparent; border-width: 0 32px; border-image: var(--tw-plaque) 0 64 fill / 0 32px stretch;
+  font-family: var(--font-display); font-size: 16px; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; color: #f4e6c8; text-shadow: 0 0 14px rgba(255,140,60,.45), 0 2px 3px #000; }
+#quests .jr-title .fl { width: 96px; height: 14px; background: var(--tw-flourish) center / 100% 100% no-repeat; }
+#quests .jr-title .fl.l { transform: scaleX(-1); }
+#quests .jr-diff { justify-self: end; margin-right: 38px; text-align: right; line-height: 1.25; }
+#quests .jr-diff span { display: block; font-size: 12.5px; color: var(--parch-dim); }
+#quests .jr-diff b { font-family: var(--font-display); font-size: 14.5px; font-weight: 600; }
+#quests .jr-diff:hover span { color: var(--parch-bright); }
+#quests .jr-close { position: absolute; top: 26px; right: 26px; z-index: 4; text-align: center; padding: 0; border: 2px solid #7a5532; background: radial-gradient(circle at 40% 35%, #5a5550, #2a2724 60%, #121110); color: #e8cfa8; font-family: var(--font-display); font-size: 18px; line-height: 24px; }
 
-#quests .cols {
-  flex: 1;
-  display: flex;
-  min-height: 0;
-}
+#quests .jr-body { position: absolute; left: 34px; right: 34px; top: 78px; bottom: 34px; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 96px minmax(240px, 350px) minmax(0, 1fr); gap: 14px; }
 
-#quests .list {
-  width: 300px;
-  border-right: 1px solid rgba(255,200,150,.1);
-  padding: 10px 0;
-  overflow-y: auto;
-}
+/* Kapitel */
+#quests .jr-rail { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; align-items: center; }
+#quests .jr-chap { position: relative; width: 96px; text-align: center; color: #b79a74; }
+#quests .jr-chap i { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; margin: 0 auto 5px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #4a3626, #17100b 72%); box-shadow: 0 0 0 2px #1a110a, 0 0 0 4px #7d5430, 0 0 0 5px #20140b, 0 5px 12px rgba(0,0,0,.7); transition: box-shadow .15s; }
+#quests .jg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+#quests .jr-chap span { font-family: var(--font-display); font-size: 12.5px; letter-spacing: .03em; text-shadow: 0 1px 3px #000; }
+#quests .jr-chap:hover { color: #f0d8ae; }
+#quests .jr-chap.on { color: #ffe2ac; }
+#quests .jr-chap.on i { background: radial-gradient(circle at 42% 34%, #a8511c, #3a1608 74%); box-shadow: 0 0 0 2px #1a110a, 0 0 0 4px #d79a58, 0 0 0 5px #20140b, 0 0 22px rgba(255,140,50,.5); }
+#quests .jr-chap em { position: absolute; right: 13px; top: -5px; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; font-style: normal; font-family: var(--font-display); font-size: 12px; text-align: center; color: #2a1204; background: linear-gradient(180deg, #ffd48a, #d88a34); box-shadow: 0 0 0 2px #1a110a; }
 
-#quests .grp {
-  font-family: var(--font-display);
-  font-size: 12px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--parch-dim);
-  padding: 10px 18px 6px;
-}
+/* Faden der Einträge */
+#quests .jr-list { overflow-y: auto; min-height: 0; padding: 4px 8px 20px 2px; }
+#quests .jr-grp { font-family: var(--font-display); font-size: 13.5px; color: #d0ab78; padding: 12px 4px 7px 34px; text-shadow: 0 1px 2px #000; }
+#quests .jr-grp:first-child { padding-top: 4px; }
+#quests .jr-q { position: relative; display: flex; width: 100%; align-items: flex-start; gap: 12px; padding: 8px 10px 9px 8px !important; box-sizing: border-box; min-height: 42px; border-radius: 3px; }
+#quests .jr-q::before { content: ""; position: absolute; left: 17px; top: 19px; bottom: -19px; width: 2px; background: linear-gradient(180deg, #5a4128, #3c2b1c); }
+#quests .jr-q.end::before { display: none; }
+#quests .jr-q.lit::before { background: linear-gradient(180deg, #e39a4c, #b4652a); box-shadow: 0 0 7px rgba(255,140,60,.6); }
+#quests .jr-q .kn { position: relative; z-index: 1; flex: none; width: 13px; height: 13px; margin: 4px 1px 0 4px; transform: rotate(45deg); background: #1d140d; box-shadow: 0 0 0 2px #0d0805, 0 0 0 3.5px #6f4c2c; }
+#quests .jr-q.done .kn { background: linear-gradient(135deg, #e8b070, #8a4f22); }
+#quests .jr-q.active .kn { background: radial-gradient(circle, #fff0c8, #ff9a3a 60%, #b8460e); box-shadow: 0 0 0 2px #0d0805, 0 0 0 3.5px #e0a060, 0 0 16px 3px rgba(255,140,50,.75); }
+#quests .jr-q.available .kn { background: #3b2a14; box-shadow: 0 0 0 2px #0d0805, 0 0 0 3.5px #e8c86a, 0 0 10px rgba(232,200,106,.4); }
+#quests .jr-q.left .kn { background: #2a211a; }
+#quests .jr-q .tx { min-width: 0; flex: 1; }
+#quests .jr-q .tx b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 14.5px; line-height: 1.3; color: #e8d6b6; }
+#quests .jr-q .tx span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.3; color: #b39c7c; margin-top: 2px; }
+#quests .jr-q.done .tx b { color: #b8a284; }
+#quests .jr-q.locked .tx b { color: #6f5f4b; font-weight: 400; }
+#quests .jr-q:not(:disabled):hover { background: rgba(255,180,100,.07); }
+#quests .jr-q.sel { background: linear-gradient(90deg, rgba(214,118,42,.34), rgba(214,118,42,.06)); box-shadow: inset 0 0 0 1px rgba(224,152,84,.45); }
+#quests .jr-q.sel .tx b { color: #fff2d8; }
+#quests .jr-q.sel .tx span { color: #dcc29a; }
+#quests .jr-q .eye { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: #ffb45a; box-shadow: 0 0 10px #ff8a2a; }
+#quests .jr-none { font-size: 14.5px; font-style: italic; line-height: 1.4; color: #b39c7c; padding: 6px 10px 10px 34px; }
 
-#quests .q {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 18px;
-  cursor: pointer;
-  border-left: 3px solid transparent;
-  font-size: 14.5px;
-  color: var(--parch);
-}
+/* Blatt */
+#quests .jr-sheet { position: relative; min-width: 0; min-height: 0; border: 20px solid transparent; border-image: var(--jr-deckle) 40 / 20px stretch; background: var(--jr-paper) 0 0 / 384px 384px; background-clip: padding-box; filter: drop-shadow(0 12px 22px rgba(0,0,0,.75)); }
+#quests .jr-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 46px rgba(96,54,18,.16); }
+#quests .jr-page { position: absolute; inset: 0; overflow: hidden auto; color: var(--ink); padding: 0 34px 26px; font-size: 16.5px; line-height: 1.5; scrollbar-color: #a27a4a transparent !important; }
+#quests .jr-page.turn { animation: jrTurn .3s ease-out; }
+@keyframes jrTurn { from { opacity: 0; transform: translateX(14px); } }
+#quests .jr-vig { position: relative; height: 216px; margin: -14px -50px 14px; padding: 0 50px 20px; box-sizing: border-box; display: flex; align-items: flex-end; gap: 18px; background-position: right top; background-size: auto 100%; background-repeat: no-repeat; }
+#quests .jr-vig::after { content: ""; position: absolute; left: 50px; right: 50px; bottom: 4px; height: 1px; background: linear-gradient(90deg, rgba(92,54,22,.7), rgba(92,54,22,.15)); }
+#quests .jr-medal { flex: none; width: 92px; height: 92px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px #2a170a, 0 0 0 6px #a06a38, 0 0 0 7px #e0ac70, 0 0 0 9px #3a200e, 0 8px 16px rgba(40,18,4,.55); margin: 0 4px 8px 8px; }
+#quests .jr-medal canvas { width: 100%; height: 100%; display: block; }
+#quests .jr-hd { min-width: 0; max-width: 62%; text-shadow: 0 0 8px #d8c096, 0 0 14px #d8c096, 0 0 3px #d8c096; }
+#quests .jr-hd .kick { font-size: 14.5px; font-style: italic; color: var(--rust); }
+#quests .jr-hd h2 { margin: 1px 0 3px; font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1.14; letter-spacing: .01em; color: #26140a; text-wrap: balance; }
+#quests .jr-hd .giver { font-size: 15px; color: var(--ink2); }
+#quests .jr-seal { position: absolute; right: 54px; bottom: 16px; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-11deg); font-family: var(--font-display); font-size: 12px; line-height: 1.15; font-weight: 700; color: #ffd9b8; text-shadow: 0 1px 2px #4a0c04;
+  border-radius: 47% 53% 51% 49% / 52% 47% 53% 48%; background: radial-gradient(circle at 38% 30%, #d2492a, #94200e 58%, #5e1006); box-shadow: inset 0 0 0 7px rgba(70,10,2,.22), inset 0 0 0 9px rgba(255,170,130,.22), 0 4px 9px rgba(50,20,4,.6); }
+#quests .jr-seal.open { background: radial-gradient(circle at 38% 30%, #d8a548, #9a6a1c 58%, #5f3f0c); color: #fff2cf; text-shadow: 0 1px 2px #4a2c04; }
+#quests .jr-page p { margin: 0 0 12px; max-width: 70ch; }
+#quests .jr-page .lead::first-letter { font-family: var(--font-display); font-weight: 700; font-size: 3.1em; line-height: .82; float: left; padding: 5px 8px 0 0; color: var(--rust); }
+#quests .jr-page h3 { display: flex; align-items: center; gap: 12px; margin: 18px 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--rust); }
+#quests .jr-page h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(140,70,24,.55), rgba(140,70,24,0)); }
+#quests .jr-page .quote { font-style: italic; color: var(--ink2); border-left: 3px solid rgba(140,53,16,.55); padding-left: 14px; margin: 14px 0; }
+#quests .jr-page .foot { font-style: italic; color: var(--ink2); margin-top: 16px; }
 
-#quests .q:hover {
-  background: rgba(255,170,90,.06);
-}
+#quests .jr-step { position: relative; display: flex; gap: 15px; padding: 4px 0 7px; color: var(--ink2); }
+#quests .jr-step::before { content: ""; position: absolute; left: 8px; top: 16px; bottom: -11px; width: 2px; background: rgba(92,56,26,.4); }
+#quests .jr-step:last-child::before { display: none; }
+#quests .jr-step.done::before { background: var(--rust); }
+#quests .jr-step > i { flex: none; position: relative; z-index: 1; width: 12px; height: 12px; margin: 6px 0 0 3px; transform: rotate(45deg); background: #d4bc92; box-shadow: 0 0 0 2px #7c5630; }
+#quests .jr-step.done > i { background: var(--rust); box-shadow: 0 0 0 2px #5d240c; }
+#quests .jr-step.cur > i { background: radial-gradient(circle, #fff3cc, #ff8a2a 70%); box-shadow: 0 0 0 2px #7a2c08, 0 0 14px 4px rgba(240,110,20,.65); }
+#quests .jr-step.cur { color: #1f1007; font-weight: 600; }
+#quests .jr-step em { font-style: normal; font-weight: 700; color: var(--rust); margin-left: 9px; white-space: nowrap; }
+#quests .jr-step small { display: block; font-size: 14.5px; font-weight: 400; font-style: italic; color: var(--ink2); }
+#quests .jr-step .bar { width: 220px; max-width: 100%; height: 7px; margin: 5px 0 2px; border: 1px solid #7c5630; background: rgba(92,56,26,.2); }
+#quests .jr-step .bar i { display: block; height: 100%; background: linear-gradient(90deg, #a63f10, #ef8c32); }
 
-#quests .q.sel {
-  background: linear-gradient(90deg, rgba(255,138,42,.16), transparent);
-  border-left-color: var(--ember);
-  color: var(--parch-bright);
-}
+.jr-rws { display: flex; flex-wrap: wrap; gap: 10px; }
+.jr-rw { display: flex; align-items: center; gap: 10px; min-width: 112px; padding: 7px 14px 7px 9px; color: #e9d9bb; border: 1px solid #7d5430; background: linear-gradient(180deg, #37271a, #19110b); box-shadow: inset 0 0 0 2px #120b06, inset 0 0 0 3px rgba(224,172,112,.2), 0 3px 8px rgba(40,18,4,.5); }
+.jr-rw img { width: 30px; height: 30px; }
+.jr-rw > i { flex: none; width: 20px; height: 20px; margin: 0 5px; }
+.jr-rw .orb { border-radius: 50%; background: radial-gradient(circle at 36% 30%, #f0faff, #6aa8e8 45%, #1c3c78); box-shadow: 0 0 10px rgba(110,170,240,.65); }
+.jr-rw.npc .orb { background: radial-gradient(circle at 36% 30%, #fff2d0, #e89a44 45%, #7a3810); box-shadow: 0 0 10px rgba(240,150,70,.6); }
+.jr-rw .gem { transform: rotate(45deg) scale(.85); background: linear-gradient(135deg, #fff, var(--rc, #ffd24a) 40%, #3a2408); box-shadow: 0 0 11px var(--rc, #ffd24a); }
+.jr-rw .crate { border-radius: 2px; background: linear-gradient(135deg, #c79a64, #6b4522); box-shadow: inset 0 0 0 2px #3b2410, inset 0 9px 0 -7px #3b2410; }
+.jr-rw b { display: block; font-family: var(--font-display); font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--rc, #fbeed2); }
+.jr-rw span { display: block; font-size: 13px; line-height: 1.2; color: #bda584; }
+.jr-rw.gold b { color: #ffd474; } .jr-rw.xp b { color: #b4d6ff; }
+.jr-rw.r-magic { --rc: #8ab2ff; } .jr-rw.r-rare { --rc: #ffdf63; } .jr-rw.r-legendary { --rc: #ff9a45; } .jr-rw.r-unique { --rc: #d9a86c; }
 
-#quests .q.done {
-  color: var(--parch-dark);
-}
+#quests .jr-way { display: flex; margin: 4px 0 16px; }
+#quests .jr-way div { position: relative; flex: 1; min-width: 0; text-align: center; padding: 22px 4px 0; font-size: 14.5px; line-height: 1.2; color: var(--ink2); }
+#quests .jr-way i { position: absolute; left: 50%; top: 3px; width: 11px; height: 11px; margin-left: -6px; transform: rotate(45deg); background: #d4bc92; box-shadow: 0 0 0 2px #7c5630; z-index: 1; }
+#quests .jr-way div + div::before { content: ""; position: absolute; left: -50%; right: 50%; top: 8px; border-top: 2px dashed rgba(92,56,26,.6); }
+#quests .jr-way .done i { background: var(--rust); } #quests .jr-way .done + div::before { border-top: 2px solid var(--rust); }
+#quests .jr-way .cur { color: #1f1007; font-weight: 700; } #quests .jr-way .cur i { background: #ff9a3a; box-shadow: 0 0 0 2px #7a2c08, 0 0 12px 3px rgba(240,110,20,.65); }
+#quests .jr-clues div { position: relative; padding: 2px 0 6px 20px; }
+#quests .jr-clues div::before { content: ""; position: absolute; left: 4px; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: #2f7f90; box-shadow: 0 0 0 2px rgba(47,127,144,.3); }
+#quests .jr-frags > div { display: flex; gap: 16px; padding: 9px 0; opacity: .6; }
+#quests .jr-frags > div.on { opacity: 1; }
+#quests .jr-frags i { flex: none; width: 38px; height: 38px; line-height: 36px; text-align: center; font-style: normal; font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--ink2); border: 1px dashed #7c5630; clip-path: polygon(50% 0, 100% 30%, 84% 100%, 16% 100%, 0 30%); background: rgba(92,56,26,.16); }
+#quests .jr-frags .on i { color: #eafcff; background: linear-gradient(160deg, #5fb2c4, #1d5566); border: 0; line-height: 38px; }
+#quests .jr-frags b { font-family: var(--font-display); font-weight: 700; font-size: 16.5px; color: #26140a; }
+#quests .jr-frags p { margin: 2px 0 0; }
+#quests .jr-bonds > div { display: grid; grid-template-columns: 150px 1fr 40px; align-items: center; gap: 14px; padding: 9px 0; }
+#quests .jr-bonds b { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+#quests .jr-bonds .bar { position: relative; height: 12px; border: 1px solid #7c5630; background: rgba(92,56,26,.18); }
+#quests .jr-bonds .bar i { position: absolute; top: 0; bottom: 0; background: linear-gradient(180deg, #d98a3a, #8c4212); }
+#quests .jr-bonds .neg .bar i { background: linear-gradient(180deg, #6d4f86, #39254e); }
+#quests .jr-bonds .bar u { position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: #5d3d20; }
+#quests .jr-bonds em { font-style: normal; font-weight: 700; text-align: right; }
 
-#quests .q.locked {
-  color: #4d463d;
-  cursor: default;
-}
+#quests .jr-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+#quests .jr-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px 7px 12px; font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #f0dcb8; border: 1px solid #8a5c34; background: linear-gradient(180deg, #4a3322, #21160e); box-shadow: inset 0 1px 0 rgba(255,220,180,.2), 0 3px 8px rgba(40,18,4,.5); }
+#quests .jr-btn .jg { width: 18px; height: 18px; }
+#quests .jr-btn:not(:disabled):hover { color: #fff2d8; border-color: #ef9a4a; box-shadow: 0 0 12px rgba(240,120,30,.55), inset 0 1px 0 rgba(255,220,180,.25); }
+#quests .jr-btn:disabled { color: #c9ab80; background: linear-gradient(180deg, #5b3a1e, #3b2310); }
+#quests .jr-btn.drop { margin-left: auto; padding-left: 16px; color: #6a2410; background: none; border-color: rgba(120,50,20,.5); box-shadow: none; }
+#quests .jr-btn.drop.sure { color: #ffe2cc; background: linear-gradient(180deg, #a5341a, #651306); }
+#quests .jr-blank { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--ink2); font-style: italic; text-align: center; }
+#quests .jr-blank .jg { width: 64px; height: 64px; stroke-width: .8; }
 
-#quests .q .ico {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  transform: rotate(45deg);
-  border: 1.5px solid currentColor;
+@media (min-width: 1500px) and (min-height: 820px) {
+  #quests .jr-body { max-width: 1480px; grid-template-columns: 104px 380px minmax(0, 1fr); gap: 20px; }
+  #quests .jr-page { font-size: 18.5px; padding: 0 48px 32px; }
+  #quests .jr-vig { height: 262px; margin: -14px -64px 18px; padding: 0 64px 24px; }
+  #quests .jr-hd h2 { font-size: 33px; } #quests .jr-hd .giver, #quests .jr-hd .kick { font-size: 16.5px; }
+  #quests .jr-medal { width: 116px; height: 116px; }
+  #quests .jr-page h3 { font-size: 18px; }
+  #quests .jr-q .tx b { font-size: 16px; } #quests .jr-q .tx span { font-size: 15px; } #quests .jr-grp { font-size: 15px; }
+  #quests .jr-seal { width: 98px; height: 98px; font-size: 14px; right: 70px; }
 }
-
-#quests .q.active .ico {
-  background: var(--ember);
-  border-color: var(--ember-hot);
-  box-shadow: 0 0 8px var(--ember-glow);
-}
-
-#quests .q.available .ico {
-  border-color: #e8c86a;
-  background: rgba(232,200,106,.25);
-}
-
-#quests .q.done .ico {
-  background: #5b5347;
-  border-color: #5b5347;
-}
-
-#quests .q .trk {
-  margin-left: auto;
-  font-size: 10px;
-  letter-spacing: .14em;
-  color: var(--ember-hot);
-  text-transform: uppercase;
-}
-
-#quests .detail {
-  flex: 1;
-  padding: 18px 26px;
-  overflow-y: auto;
-}
-
-#quests .detail h2 {
-  margin: 0 0 2px;
-  font-family: var(--font-display);
-  font-weight: normal;
-  font-size: 24px;
-  letter-spacing: .08em;
-  color: var(--parch-bright);
-  text-shadow: 0 0 14px rgba(255,140,60,.25);
-}
-
-#quests .detail .meta {
-  font-size: 13px;
-  color: var(--parch-dim);
-  font-style: italic;
-  margin-bottom: 12px;
-}
-
-#quests .detail .desc {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--parch);
-  margin-bottom: 16px;
-}
-
-#quests .detail h3 {
-  font-family: var(--font-display);
-  font-weight: normal;
-  font-size: 13px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--ember-hot);
-  margin: 14px 0 8px;
-  border-bottom: 1px solid rgba(255,200,150,.1);
-  padding-bottom: 4px;
-}
-
-#quests .obj {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-  font-size: 14.5px;
-  padding: 3px 0;
-  color: var(--parch-dark);
-}
-
-#quests .obj .b {
-  width: 9px;
-  height: 9px;
-  flex: none;
-  border: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(1px);
-}
-
-#quests .obj.done {
-  color: #8f8574;
-  text-decoration: line-through;
-  text-decoration-color: rgba(143,133,116,.6);
-}
-
-#quests .obj.done .b {
-  background: #8f8574;
-}
-
-#quests .obj.cur {
-  color: var(--parch-bright);
-}
-
-#quests .obj.cur .b {
-  border-color: var(--ember);
-  background: var(--ember);
-  box-shadow: 0 0 6px var(--ember-glow);
-}
-
-#quests .obj .n {
-  color: var(--ember-hot);
-  margin-left: 4px;
-}
-
-#quests .rw {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 14px;
-}
-
-#quests .rw span b {
-  color: var(--parch-bright);
-  font-weight: normal;
-}
-
-#quests .rw .gold b {
-  color: #f0c560;
-}
-
-#quests .rw .xp b {
-  color: #9fc2ff;
-}
-
-#quests .done-text {
-  margin-top: 14px;
-  font-style: italic;
-  color: #b9ad94;
-  border-left: 2px solid var(--ember-deep);
-  padding-left: 10px;
-}
-
-#quests .foot {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 10px 16px;
-  border-top: 1px solid rgba(255,200,150,.1);
-}
-
-#quests .foot .diff {
-  margin-right: auto;
-  font-size: 13px;
-  color: var(--parch-dim);
-}
-
-#quests .foot .diff b {
-  font-weight: normal;
-}
-
-#quests .empty {
-  color: var(--parch-dim);
-  font-style: italic;
-  padding: 30px 0;
-  text-align: center;
+@media (max-width: 1100px) {
+  #quests .jr-body { grid-template-columns: 74px 232px minmax(0, 1fr); gap: 8px; left: 30px; right: 30px; }
+  #quests .jr-chap { width: 74px; } #quests .jr-chap i { width: 48px; height: 48px; } #quests .jr-chap em { right: 6px; } #quests .jr-chap span { font-size: 11.5px; }
+  #quests .jr-title .fl { display: none; }
+  #quests .jr-page { padding: 0 18px 20px; font-size: 16px; }
+  #quests .jr-vig { height: 196px; margin: -14px -34px 12px; padding: 0 36px 16px; gap: 12px; }
+  #quests .jr-vig::after { left: 34px; right: 34px; }
+  #quests .jr-hd { max-width: none; } #quests .jr-hd h2 { font-size: 22px; }
+  #quests .jr-medal { width: 72px; height: 72px; margin-left: 6px; }
+  #quests .jr-seal { right: 24px; bottom: auto; top: 14px; width: 70px; height: 70px; font-size: 10.5px; }
+  #quests .jr-bonds > div { grid-template-columns: 120px 1fr 32px; gap: 8px; }
 }
 
 /* ==========================================================================
-   HUD Quest Tracker (Top-Right under minimap)
+   Aufgabenanzeige (oben rechts unter der Minikarte): Knoten an einem Faden
    ========================================================================== */
-
 #hud-quests {
   position: absolute;
   right: 16px;
@@ -280,22 +207,13 @@
   margin-left: 6px;
 }
 
-#hud-quests .tq {
-  margin-bottom: 9px;
-  padding: 6px 10px 7px 12px;
-  background: linear-gradient(270deg, rgba(8,8,10,.62), rgba(8,8,10,0));
-  border-right: 2px solid rgba(160,130,100,.35);
-  transition: background .3s;
-}
-
-#hud-quests .tq.focus {
-  border-right-color: var(--ember);
-}
-
-#hud-quests .tq.flash {
-  background: linear-gradient(270deg, rgba(255,138,42,.38), rgba(255,138,42,0));
-}
-
+#hud-quests .tq { position: relative; margin-bottom: 7px; padding: 6px 24px 8px 14px; background: linear-gradient(270deg, rgba(14,9,6,.78), rgba(14,9,6,.42) 55%, rgba(14,9,6,0)); transition: background .3s; }
+#hud-quests .tq::before { content: ""; position: absolute; right: 8px; top: 12px; bottom: -14px; width: 2px; background: linear-gradient(180deg, #7d5430, #4a331f); }
+#hud-quests .tq:last-child::before { bottom: 6px; background: linear-gradient(180deg, #7d5430, transparent); }
+#hud-quests .tq::after { content: ""; position: absolute; right: 4px; top: 11px; width: 10px; height: 10px; transform: rotate(45deg); background: #2a1c11; box-shadow: 0 0 0 1px #0d0805, 0 0 0 2px #8a5f38; }
+#hud-quests .tq.focus { background: linear-gradient(270deg, rgba(64,32,12,.82), rgba(30,17,9,.5) 55%, rgba(14,9,6,0)); }
+#hud-quests .tq.focus::after { background: radial-gradient(circle, #fff0c8, #ff9a3a 60%, #b8460e); box-shadow: 0 0 0 1px #0d0805, 0 0 0 2px #e0a060, 0 0 12px 2px rgba(255,140,50,.75); }
+#hud-quests .tq.flash { background: linear-gradient(270deg, rgba(255,138,42,.45), rgba(255,138,42,0)); }
 #hud-quests .t {
   font-family: var(--font-display);
   font-size: 14px;
@@ -306,17 +224,6 @@
 
 #hud-quests .tq.focus .t {
   color: var(--ember-hot);
-}
-
-#hud-quests .tq.focus .t::after {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-left: 8px;
-  transform: rotate(45deg) translateY(-2px);
-  background: var(--ember);
-  box-shadow: 0 0 6px var(--ember-glow);
 }
 
 #hud-quests .o {
@@ -350,13 +257,3 @@
   text-transform: uppercase;
   text-shadow: 0 0 8px rgba(0,0,0,.9), 0 1px 2px #000;
 }
-
-
-/* Erzählungen (src/quests/sagas) */
-#quests .saga-hint { padding: 4px 12px 8px; font-style: italic; opacity: .6; font-size: 13px; line-height: 1.35; }
-#quests .saga-clue { padding: 3px 0 3px 16px; position: relative; line-height: 1.4; }
-#quests .saga-clue::before { content: '◆'; position: absolute; left: 0; top: 6px; font-size: 8px; color: #d8a24a; }
-#quests .saga-way { margin: 6px 0; color: #ffcf7a; }
-#quests .saga-frag { margin: 6px 0 10px; line-height: 1.45; }
-#quests .saga-frag b { display: block; color: #ffd77a; font-weight: 600; }
-#quests .saga-drop { margin-top: 18px; opacity: .75; }

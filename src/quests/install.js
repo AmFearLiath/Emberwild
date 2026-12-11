@@ -5,8 +5,8 @@ import { ORDER } from '../engine/core/gameLoop.js';
 import { installDifficulty } from '../game/difficulty.js';
 import { installQuests } from './index.js?v=3';
 import { DifficultyPanel } from '../ui/difficulty.js';
-import { QuestLog } from '../ui/quests.js?v=2';
-import { QuestTracker } from '../ui/questTracker.js?v=2';
+import { QuestLog } from '../ui/quests.js?v=3';
+import { QuestTracker } from '../ui/questTracker.js?v=3';
 import { Ending } from '../ui/ending.js';
 import { installSagas } from './sagas/runtime.js';
 

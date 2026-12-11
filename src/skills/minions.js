@@ -20,6 +20,9 @@ import { G } from '../core/G.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 import { MONSTER_TYPES } from '../entities/monsters/types.js';
 import { MONSTERS as FEEL_MON } from '../game/feel.js';
+import { TALENT_PARAMS } from '../data/talents.js';
+
+const WARRIORS = 8;   // gerufene Echos ohne Talente (GRAVE.bonewake.max)
 
 const TAU = Math.PI * 2;
 const _slide = { x: 0, z: 0, blocked: false };
@@ -131,6 +134,14 @@ export class MinionSystem {
   /** Live minion actors, optionally of one kind ('skeleton' | 'ashWarrior' | 'warriors' | 'golem' | 'mage' | 'legion'). */
   actors(kind) { const out = []; for (const e of this.list) if (valid(e) && (!kind || e.kind === kind || (kind === 'warriors' && (e.kind === 'skeleton' || e.kind === 'ashWarrior')))) out.push(e.m); return out; }
   count(kind) { let n = 0; for (const e of this.list) if (valid(e) && (!kind || e.kind === kind || (kind === 'warriors' && (e.kind === 'skeleton' || e.kind === 'ashWarrior')))) n++; return n; }
+  /** Wie viele gerufene Echos zugleich stehen dürfen (Talente „Großer Chor“ und „Einzelstimme“). */
+  warriorCap() {
+    const p = G.player;
+    if (G.skills?.hasMod(p, 'soloVoice')) return TALENT_PARAMS.soloVoice.max;
+    return WARRIORS + (G.skills?.hasMod(p, 'grandChoir') ? TALENT_PARAMS.grandChoir.more : 0);
+  }
+  /** Überzählige Echos verklingen (nach einer Änderung im Geflecht). */
+  trim() { const cap = this.warriorCap(); for (let n = this.count('warriors') - cap; n > 0; n--) { const o = this.oldest('warriors'); if (!o || !this.dismiss(o.m, 'collapse')) break; } }
   entryOf(m) { return this.list.find((e) => e.m === m && valid(e)) || null; }
   /** Oldest live entry of a kind (Bonewake replaces it at the cap). */
   oldest(kind) { let best = null; for (const e of this.list) if (valid(e) && (!kind || e.kind === kind || (kind === 'warriors' && (e.kind === 'skeleton' || e.kind === 'ashWarrior'))) && (!best || e.born < best.born)) best = e; return best; }
@@ -181,13 +192,14 @@ export class MinionSystem {
     const T = MINION[e.kind] || MINION.skeleton;
     const s = P.stats;
     const sc = G.combat && G.combat.scaling;
+    const solo = (e.kind === 'skeleton' || e.kind === 'ashWarrior') && G.skills?.hasMod(P, 'soloVoice') ? TALENT_PARAMS.soloVoice : null;
     const std = (sc && sc.monsterDmg ? sc.monsterDmg(P.level, 1) : 6 * (1 + 0.13 * (P.level - 1))) * (FEEL_MON.dmgMul || 1);
-    const life = Math.max(10, std * T.lifeHits * e.lifeMul * (1 + (s.minionLifePct || 0) / 100));
+    const life = Math.max(10, std * T.lifeHits * e.lifeMul * (solo ? 1 + solo.life / 100 : 1) * (1 + (s.minionLifePct || 0) / 100));
     const frac = fresh ? (hpFrac ?? 1) : Math.max(0.01, m.hp / Math.max(1, m.maxHp));
     m.maxHp = Math.round(life);
     m.hp = Math.max(1, Math.round(frac * m.maxHp));
     const avg = G.combat && G.combat.weaponAvg ? G.combat.weaponAvg(P, T.dmgPct) : ((s.dmgMin + s.dmgMax) / 2) * T.dmgPct / 100;
-    m.dmg = Math.max(0.5, avg * (s.dmgMult || 1) * e.dmgMul);
+    m.dmg = Math.max(0.5, avg * (s.dmgMult || 1) * e.dmgMul * (solo ? 1 + solo.dmg / 100 : 1));
     m.level = P.level;
   }
 

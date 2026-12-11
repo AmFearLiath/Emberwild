@@ -222,6 +222,19 @@ Das setzt Vaelith-Konzept 4.3 und 4.11 um, ohne künstliche Sperren.
 Fähigkeitsnamen werden beim Umbau der Fertigkeiten im Ton der Pfade neu vergeben (Untote → Echos, Knochen → Kristall,
 Flüche → Störungen im Geflecht).
 
+### Das Resonanzgeflecht (Talente, umgesetzt 12.12.2026)
+
+Der Held lernt keine Talente, er knüpft sein eigenes Stück Geflecht. In der Mitte liegt der Kern (Aleits Splitter), von dort
+laufen je Pfad drei **Stränge** nach außen: Glutwächter Kristallklinge, Siegelwall, Glutherz · Fadenweber Glut, Frost, Blitz ·
+Echorufer Kristall, Störung, Chor. Jeder Strang hat fünf Ringe; je mehr Punkte innen liegen, desto weiter klingt er an.
+
+- **Siegel** ganz außen: zwei je Strang. Wer das eine bricht, verschließt das andere.
+- **Kreuzknoten** zwischen zwei Strängen verbinden beide Spielweisen.
+- **Vaeliths Faden**: Erst nach Vaeliths Befreiung, dann lassen sich je vier Fähigkeiten der anderen Pfade erlernen und frei auf
+  die Leiste legen („vollständiges Potenzial“, erste Stufe).
+- **Erinnerungen** kosten nichts. Sie leuchten auf, wenn die Geschichte so weit ist (Splitter, Station, Erbauer, Knoten,
+  Vaelith, Ordenshaus) oder ein Faden der Bruchstücke vollendet wurde, und geben kleine dauerhafte Werte.
+
 ## 7. Sprache und Begriffe im Spiel
 
 | Alt (ASHFALL) | Neu |

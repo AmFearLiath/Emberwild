@@ -170,7 +170,7 @@ export function tooltipModel(item, o = {}) {
   }
   if (item.legendary) {
     out.legendary = {
-      text: item.legendary.describe, color: item.rarity === 'unique' ? RARITY_COLORS.unique : RARITY_COLORS.legendary,
+      mod: item.legendary.mod, text: item.legendary.describe, color: item.rarity === 'unique' ? RARITY_COLORS.unique : RARITY_COLORS.legendary,
       cls: item.legendary.cls ? CLASSES[item.legendary.cls].name : null, clsColor: item.legendary.cls ? CLASSES[item.legendary.cls].color : null,
       lore: item.legendary.lore || '',
     };

@@ -74,7 +74,7 @@ export class DifficultySystem {
     if (prev === id) return true;
     c.difficulty = id;
     G.events.emit('difficulty:changed', { id, prev });
-    G.ui?.toast?.(`Difficulty: ${t.name} — monsters ×${t.hpMult} life, ×${t.dmgMult} damage · +${t.mf}% magic find · item level +${t.ilvlBonus}`, 4.5);
+    G.ui?.toast?.(G.t?.('difficulty_ui.changed_toast', { name: t.name, hp: t.hpMult, dmg: t.dmgMult, mf: t.mf, il: t.ilvlBonus }) || `Difficulty: ${t.name}`, 4.5);
     G.save?.write?.('difficulty');
     if (opts.respawn !== false) this.respawnArea();
     return true;
@@ -103,7 +103,7 @@ export class DifficultySystem {
       c.unlockedDifficulty = t.id;
       G.events.emit('difficulty:unlocked', { id: t.id });
       if (!silent) {
-        G.ui?.toast?.(`New difficulty unlocked: ${t.name}. Choose it at the station or in the quest log (J).`, 5);
+        G.ui?.toast?.(G.t?.('difficulty_ui.unlocked_toast', { name: t.name }) || `New difficulty unlocked: ${t.name}.`, 5);
         G.audio?.music?.stinger?.('difficulty');
       }
       return t.id;

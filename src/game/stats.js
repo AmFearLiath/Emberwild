@@ -64,6 +64,7 @@ export function computeStats(input = {}) {
   addInto(t, growthAt(clsId, level));
   addInto(t, equipmentStats(equipment));
   addInto(t, tal.stats);
+  addInto(t, input.memories);   // Erinnerungen im Resonanzgeflecht (Geschichte, G.talents.memoryStats)
   const mods = new Set(tal.mods);
   for (const b of input.buffs || []) { addInto(t, b.stats); for (const m of b.mods || []) mods.add(m); }
   for (const it of Object.values(equipment)) if (it && it.legendary && it.legendary.mod) mods.add(it.legendary.mod);
@@ -187,7 +188,7 @@ export class StatsSystem {
       cls: p.cls, level: p.level,
       equipment: c ? c.equipment : {}, talents: c ? c.talents : {},
       starter: !(c && c.gearInit), // pass 3: once the inventory gave the class starter gear as real items, an empty slot is empty
-      buffs: this.buffs, extraMods: this.extraMods,
+      buffs: this.buffs, extraMods: this.extraMods, memories: G.talents ? G.talents.memoryStats() : null,
     });
     const oldMax = p.maxHp || s.maxHp;
     const frac = oldMax > 0 ? Math.max(0, Math.min(1, p.hp / oldMax)) : 1;

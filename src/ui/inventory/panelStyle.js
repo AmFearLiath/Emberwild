@@ -7,6 +7,14 @@ import { frameURL, leatherURL, plaqueURL, flourishURL } from './art.js';
 
 let injected = false;
 
+/** Rahmen, Leder, Titelschild und Ranke als CSS-Variablen für Fenster mit eigenem Stylesheet. */
+export function setArtVars() {
+  const R = document.documentElement.style;
+  if (R.getPropertyValue('--tw-frame')) return;
+  R.setProperty('--tw-frame', `url(${frameURL()})`); R.setProperty('--tw-leather', `url(${leatherURL()})`);
+  R.setProperty('--tw-plaque', `url(${plaqueURL()})`); R.setProperty('--tw-flourish', `url(${flourishURL()})`);
+}
+
 export function injectPanelCSS() {
   if (injected) return;
   injected = true;

@@ -138,25 +138,23 @@ export function getDefaultClassPortrait(cls) {
 }
 
 /**
- * Character portraits mapped to town NPCs.
+ * Character portraits mapped to town NPCs (passend zu Alter und Beruf; Kinder zeigt das Spiel als Figur).
  */
 export const NPC_PORTRAITS = {
-  aldric: 'assets/icons/portraits/characters/knight/Knight_1.png',
-  mirela: 'assets/icons/portraits/characters/elf/Elf_1.png',
-  oda: 'assets/icons/portraits/characters/human/Human_3.png',
-  bram: 'assets/icons/portraits/characters/knight/Knight_2.png',
-  tobin: 'assets/icons/portraits/characters/human/Human_5.png',
-  hesk: 'assets/icons/portraits/characters/dwarf/Dwarf_1.png',
-  lys: 'assets/icons/portraits/characters/elf/Elf_2.png',
-  wren: 'assets/icons/portraits/characters/human/Human_7.png',
+  aldric: 'assets/icons/portraits/characters/dwarf/Dwarf_8.png',
+  mirela: 'assets/icons/portraits/characters/dwarf/Dwarf_2.png',
+  oda: 'assets/icons/portraits/characters/dwarf/Dwarf_9.png',
+  bram: 'assets/icons/portraits/characters/human/Human_4.png',
+  tobin: 'assets/icons/portraits/characters/human/Human_2.png',
+  hesk: 'assets/icons/portraits/characters/human/Human_14.png',
   brann: 'assets/icons/portraits/characters/knight/Knight_4.png',
-  voran: 'assets/icons/portraits/characters/dwarf/Dwarf_2.png',
-  lyra: 'assets/icons/portraits/characters/elf/Elf_5.png',
-  theron: 'assets/icons/portraits/characters/human/Human_8.png',
-  kaelen: 'assets/icons/portraits/characters/knight/Knight_6.png',
+  voran: 'assets/icons/portraits/characters/dwarf/Dwarf_14.png',
+  lyra: 'assets/icons/portraits/characters/dwarf/Dwarf_3.png',
+  theron: 'assets/icons/portraits/characters/human/Human_11.png',
+  kaelen: 'assets/icons/portraits/characters/human/Human_15.png',
   alden: 'assets/icons/portraits/characters/human/Human_9.png',
   alara: 'assets/icons/portraits/characters/human/Human_10.png',
-  garrick: 'assets/icons/portraits/characters/knight/Knight_7.png',
+  garrick: 'assets/icons/portraits/characters/elf/Elf_2.png',
 };
 
 export function getNpcPortrait(id) {

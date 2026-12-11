@@ -38,7 +38,7 @@ export class Combat {
     this.player = new PlayerState(this);
     this.dummies = new Dummies(this);
     this.onHitHooks = [];
-    this.onKillHooks = [];
+    this.onKillHooks = []; this.preHitHooks = []; this.deathGuards = [];
     this.knocks = [];          // built-in knockback integrations {a, vx, vz, t}
     this.timers = [];          // after(s, fn) on gameplay time
     this.shielded = new Set(); // actors with an absorb shield
@@ -239,6 +239,12 @@ export class Combat {
     if (src && src.status instanceof StatusSet) amt *= src.status.dealtMul;
     if (target.status instanceof StatusSet) amt *= target.status.takenMul;
     let crit = hit.crit;
+    if (ps && this.preHitHooks.length) {   // Talente, die den Treffer selbst verändern: hook(ziel, treffer, mod {mul, crit}, element)
+      const mod = { mul: 1, crit: undefined };
+      for (const fn of this.preHitHooks) { try { fn(target, hit, mod, el); } catch (e) { console.error('[combat] preHit hook', e); } }
+      amt *= mod.mul;
+      if (mod.crit !== undefined && !dot) crit = mod.crit;
+    }
     if (crit === undefined) crit = !dot && !!ps && Math.random() < (ps.critChance || 0) / 100;
     if (crit) { amt *= 1 + ((ps ? ps.critDmg : 50) / 100); this.counters.crits++; }
     R.crit = !!crit;
@@ -263,6 +269,8 @@ export class Combat {
     R.amount = Math.max(0, amt);
     // ---------------------------------------------------------------- apply
     const before = target.hp;
+    // tödlicher Treffer gegen den Helden: ein Wächter (Talent „Letzte Mauer“) darf ihn abfangen
+    if (isPlayer && before - R.amount <= 0) for (const fn of this.deathGuards) { if (fn(hit, R)) { R.amount = Math.max(0, Math.min(R.amount, before - 1)); break; } }
     target.hp = before - R.amount;
     const killed = target.hp <= 0;
     R.killed = killed;
@@ -363,7 +371,8 @@ export class Combat {
     if (target === G.player) { this.player.die(hit); return; }
     const src = hit.source || null;
     const frozen = !!(target.status instanceof StatusSet && target.status.frozen) || !!target.frozen;
-    const info = { killer: src, element: el, overkill, frozen, skillId: hit.skillId, style: hit.deathStyle, dot: !!hit.isDot };
+    const burning = !!(target.status instanceof StatusSet && target.status.burning);
+    const info = { killer: src, element: el, overkill, frozen, burning, skillId: hit.skillId, style: hit.deathStyle, dot: !!hit.isDot };
     // corpse fling: the killing blow carries the body away from its origin (the monster manager throws / slides corpses;
     // hero kills get a minimum fling there, so a plain Sunder kill also sends the body flying, not just the 0.35 m nudge)
     if (!hit.isDot) {

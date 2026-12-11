@@ -7,7 +7,7 @@ import { NPCS } from '../data/text/dialogue.js';
 
 export class QuestTracker {
   init() {
-    loadCSS('quests', './src/ui/styles/quests.css');
+    loadCSS('quests', './src/ui/styles/quests.css?v=2');
     this.listEl = el('div');
     this.diffEl = el('span', { class: 'df' });
     this.hdTitle = el('span', { text: G.t?.('quests_ui.title') || 'Quests' });

@@ -516,9 +516,9 @@ export class Economy {
     const T = G.talents;
     if (!T || !G.character) return this._fail('No hero', true);
     const spent = typeof T.spent === 'function' ? T.spent() : 0;
-    if (!spent) return this._fail('You have no talents to unlearn');
+    if (!spent) return this._fail(G.t('talents.nothing'));
     const cost = this.respecCost();
-    if (cost > 0 && this.gold < cost) return this._fail(`Not enough gold — unlearning costs ${cost.toLocaleString('en-US')}`);
+    if (cost > 0 && this.gold < cost) return this._fail(G.t('talents.respecCost', { gold: cost, have: this.gold }));
     if (!this._pay(cost)) return this._fail('Not enough gold');
     const n = T.respec();
     this.state().respecs++;

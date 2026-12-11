@@ -8,6 +8,7 @@
 //   (also G.ui.itemTooltip.show / hide / visible)
 import { G } from '../../core/G.js';
 import { el, injectCSS } from '../dom.js';
+import { legendaryText } from '../../data/text/legendaryMods.js';
 import { tooltipModel, compareItems } from '../../items/tooltip.js';
 import { computeStats } from '../../game/stats.js';
 import { SLOT_LABELS } from '../../inventory/equipment.js';
@@ -100,7 +101,7 @@ function characterDelta(item, target) {
   const eq = { ...(c.equipment || {}) };
   for (const d of target.displaced) delete eq[d.slot];
   eq[target.slot] = item;
-  const input = { cls: p.cls, level: p.level, talents: c.talents || {}, buffs: G.stats ? G.stats.buffs : [], extraMods: G.stats ? G.stats.extraMods : [], starter: !c.gearInit };
+  const input = { cls: p.cls, level: p.level, talents: c.talents || {}, buffs: G.stats ? G.stats.buffs : [], extraMods: G.stats ? G.stats.extraMods : [], starter: !c.gearInit, memories: G.talents ? G.talents.memoryStats() : null };
   const now = computeStats({ ...input, equipment: c.equipment || {} });
   const next = computeStats({ ...input, equipment: eq });
   const avgRes = (s) => Object.values(s.resist).reduce((a, b) => a + b, 0) / 5;
@@ -131,7 +132,7 @@ function boxHTML(item, opts = {}) {
     for (const a of m.affixes) h += `<div class="itt-affix">${esc(a.text)}${a.range ? `<span class="rng">${esc(a.range)}</span>` : ''}</div>`;
   }
   if (m.legendary) {
-    h += `<div class="itt-sep"></div><div class="itt-leg">${esc(m.legendary.text)}</div>`;
+    h += `<div class="itt-sep"></div><div class="itt-leg">${esc(legendaryText(m.legendary.mod, m.legendary.text))}</div>`;
     if (m.legendary.cls) h += `<div class="itt-cls" style="color:${esc(m.legendary.clsColor)}">${esc(m.legendary.cls)} ${G.t?.('item.effect') || 'effect'}</div>`;
     if (m.legendary.lore) h += `<div class="itt-lore">“${esc(m.legendary.lore)}”</div>`;
   }

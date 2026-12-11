@@ -14,8 +14,9 @@
 // place toward the cursor, RMB and 1–4 = cast at the cursor (hovered enemy = target); holding a key repeats the skill.
 import { G } from '../core/G.js';
 import { keyboardMovement } from '../engine/camera/viewCamera.js';
-import { SKILLS, getClass } from '../data/classes.js';
+import { SKILLS, SKILL_BY_ID, getClass } from '../data/classes.js';
 import { INPUT, ATTACK, RANK } from '../game/feel.js';
+import { skillText } from '../ui/hud/skillText.js';
 import { Motion } from './motion.js';
 import { SkillFx } from './skillFx.js';
 
@@ -109,7 +110,7 @@ export class SkillSystem {
     const bar = this.bar;
     const cls = getClass(c.cls);
     if (bar.every((s) => !s)) (cls.defaultBar || []).forEach((id, i) => { if (id && this.defs.has(id)) bar[i] = id; });
-    for (let i = 0; i < 6; i++) if (bar[i] && (!this.defs.has(bar[i]) || this.defs.get(bar[i]).cls !== c.cls)) bar[i] = null;
+    for (let i = 0; i < 6; i++) if (bar[i] && (!this.defs.has(bar[i]) || !this.usable(bar[i]))) bar[i] = null;
     this.known = new Set(Array.isArray(c.skillsKnown) ? c.skillsKnown : []);
     this.syncUnlocks(false);
   }
@@ -129,10 +130,10 @@ export class SkillSystem {
     if (announce && fresh.length) {
       const names = fresh.map((id) => {
         const i = bar.indexOf(id);
-        return `${this.defs.get(id)?.name || id}${i >= 0 ? ` (${this._keyLabel(i)})` : ''}`;
+        return `${G.t?.(`skills.${id}.name`) || this.defs.get(id)?.name || id}${i >= 0 ? ` (${this._keyLabel(i)})` : ''}`;
       });
       const placed = fresh.every((id) => bar.includes(id));
-      G.ui?.toast?.(`New skill: ${names.join(', ')}${placed ? '' : ' — press K to place it on your bar'}`, 4.5);
+      G.ui?.toast?.(G.t?.(placed ? 'skills_ui.new_skill' : 'skills_ui.new_skill_k', { names: names.join(', ') }) || `New skill: ${names.join(', ')}`, 4.5);
       G.audio?.play('ui_skill_assign');
     }
   }
@@ -141,7 +142,7 @@ export class SkillSystem {
   assign(slot, id) {
     const bar = this.bar;
     if (slot < 0 || slot > 5) return false;
-    if (id && (!this.defs.has(id) || (G.character && this.defs.get(id).cls !== G.character.cls))) return false;
+    if (id && (!this.defs.has(id) || !this.usable(id))) return false;
     const prev = bar[slot];
     const at = id ? bar.indexOf(id) : -1;
     if (at >= 0 && at !== slot) bar[at] = prev;
@@ -152,9 +153,31 @@ export class SkillSystem {
     return true;
   }
 
+  /** Gehört die Fähigkeit zum Pfad des Helden, oder hat er sie über Vaeliths Faden gelernt? */
+  usable(id) {
+    const d = this.defs.get(id), c = G.character;
+    return !!d && (!c || d.cls === c.cls || !!G.talents?.foreign(id));
+  }
+
+  /** Alle Fähigkeiten des Helden: die seines Pfades und die fremden. */
+  available() {
+    const c = G.character;
+    const own = SKILLS[c?.cls] || [];
+    return G.talents ? own.concat(G.talents.foreignSkills().map((id) => SKILL_BY_ID[id]).filter(Boolean)) : own;
+  }
+
+  /** Abklingzeit verkürzen (Sekunden). Gibt zurück, wie viel es tatsächlich war. */
+  reduceCooldown(id, sec) {
+    const t = this.cds.get(id) || 0;
+    if (!(t > 0) || !(sec > 0)) return 0;
+    const cut = Math.min(t, sec);
+    this.cds.set(id, t - cut);
+    return cut;
+  }
+
   isUnlocked(id) {
     const d = this.defs.get(id);
-    return !!d && (G.player?.level || 1) >= d.unlockLevel;
+    return !!d && this.usable(id) && (G.player?.level || 1) >= d.unlockLevel;
   }
 
   /** Skill rank = 1 + "+x to skill" from gear / talents (stats.skillRanks). */
@@ -207,8 +230,13 @@ export class SkillSystem {
   /** Tooltip text with live numbers (HUD falls back to it). */
   describe(id) {
     const d = this.defs.get(id);
-    if (!d || typeof d.describe !== 'function') return '';
-    try { return d.describe(this._textCtx(d)); } catch (e) { return ''; }
+    if (!d) return '';
+    let live = '';
+    try { live = d.describe ? d.describe(this._textCtx(d)) : ''; } catch (e) { live = ''; }
+    const text = skillText(id);
+    if (!text) return live;
+    const dmg = /\d+–\d+/.exec(live);   // die Schadensspanne rechnet die Fähigkeit selbst aus
+    return dmg ? `${text} ${G.t?.('skills_ui.damage', { dmg: dmg[0] }) || `(${dmg[0]})`}` : text;
   }
 
   _textCtx(d) {
@@ -238,7 +266,7 @@ export class SkillSystem {
   _ready(def, interrupt = false) {
     const p = G.player;
     if (!p || !p.alive || G.state !== 'playing' || p.rolling) return false;
-    if (p.level < def.unlockLevel) return false;
+    if (p.level < def.unlockLevel || !this.usable(def.id)) return false;
     if ((this.cds.get(def.id) || 0) > 0) return false;
     if (this.act && !this.act.done && this.act.t < this.act.busyT && !(interrupt && this._canCancelInto(def, interrupt === 'fresh'))) return false;
     if (this.chan && this.chan.def === def) return false;
@@ -340,7 +368,7 @@ export class SkillSystem {
     this.counters.casts++;
     this.counters.byId[id] = (this.counters.byId[id] || 0) + 1;
     this.lastCast = { id, x: tx, z: tz, t: G.time.now };
-    G.events.emit('skill:cast', { skillId: id, caster: p, x: tx, z: tz });
+    G.events.emit('skill:cast', { skillId: id, caster: p, x: tx, z: tz, cost });
     try { def.cast?.(ctx); } catch (e) { console.error(`[skills] ${id}.cast`, e); }
     if (ctx.update && !def.channel) {
       act.update = ctx.update;

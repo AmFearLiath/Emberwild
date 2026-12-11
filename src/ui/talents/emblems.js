@@ -1,7 +1,8 @@
 // Talent node emblems (Brief #43): original canvas art drawn at runtime, no image files.
-//   nodeEmblem(node, px)   → cached canvas: stat nodes = round medallion with a glyph per node (data `glyph`),
-//                            behaviour nodes = hexagonal plate with the modified skill's icon + a sigil badge (data `sigil`)
-//   branchCrest(branch, px) → round crest for a branch header
+//   nodeEmblem(node, px)   → Grundknoten: rundes Medaillon mit Zeichen (`glyph`); Verhaltensknoten: Platte mit dem Symbol
+//                            der veränderten Fähigkeit oder eigenem Zeichen, dazu ein Siegel (`sigil`). Form nach Art:
+//                            mod = Sechseck, seal = Achteck, cross = Raute, foreign = Sechseck
+//   branchCrest(branch, px) → rundes Wappen eines Strangs (`crest`)
 //   emblemURL(...)          → data URL (for <img>)
 // All shapes are authored in a 100×100 space. Palettes follow the branch element (`element` in src/data/talents.js).
 import { getIcon } from '../icons.js';
@@ -13,12 +14,13 @@ const PAL = {
   fire: { bg0: '#6a1c08', bg1: '#120403', glow: '#ff6a1a', fill: ['#fff6c8', '#ffa22a', '#b8240a'], acc: '#ffd060' },
   frost: { bg0: '#123a62', bg1: '#030912', glow: '#7fd0ff', fill: ['#ffffff', '#a8e4ff', '#2b64a8'], acc: '#cff0ff' },
   storm: { bg0: '#2c2468', bg1: '#060518', glow: '#b9a8ff', fill: ['#ffffff', '#fff7a0', '#9a88ff'], acc: '#fff4a0' },
-  bone: { bg0: '#3c3524', bg1: '#0a0805', glow: '#ffe2a0', fill: ['#fffbee', '#d6caa6', '#5e5440'], acc: '#fff0c8' },
-  blight: { bg0: '#1e3a10', bg1: '#040a02', glow: '#9adf50', fill: ['#f0ffd0', '#9adf50', '#2a5a10'], acc: '#c8ff80' },
+  crystal: { bg0: '#164652', bg1: '#030c10', glow: '#8eeaff', fill: ['#ffffff', '#b4f0ff', '#2f7d95'], acc: '#d8faff' },
+  rift: { bg0: '#34205c', bg1: '#080414', glow: '#b98aff', fill: ['#fbf2ff', '#c79aff', '#4c2a90'], acc: '#e2c8ff' },
+  veil: { bg0: '#23204e', bg1: '#05040f', glow: '#d79aff', fill: ['#ffffff', '#d8b4ff', '#3f7f9a'], acc: '#9ff4e4' },
   spirit: { bg0: '#14443a', bg1: '#020a08', glow: '#5fe0b0', fill: ['#f2fff8', '#9fe0c8', '#2a6a54'], acc: '#b8ffe4' },
 };
 const STEEL = ['#fbf7ef', '#b4aea4', '#46423c'];
-const BONE = ['#fffbee', '#d6caa6', '#5e5440'];
+const HORN = ['#fffbee', '#d6caa6', '#5e5440'];
 const FIRE = ['#fff6c8', '#ffa22a', '#b8240a'];
 const BLOOD = ['#ffc8b8', '#d8302a', '#4a0604'];
 
@@ -57,6 +59,12 @@ function hexPath(cx, cy, r) {
   p.closePath();
   return p;
 }
+function octPath(cx, cy, r) {
+  const p = P();
+  for (let i = 0; i < 8; i++) { const a = (22.5 + 45 * i) * Math.PI / 180, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; if (i) p.lineTo(x, y); else p.moveTo(x, y); }
+  p.closePath();
+  return p;
+}
 function heartPath(cx, cy, s) {
   const p = P();
   p.moveTo(cx, cy + 26 * s);
@@ -75,28 +83,6 @@ function flamePath(x, y, h, w, lean = 0) {
   p.bezierCurveTo(x + w * 0.5 + lean * 0.2, y - h * 0.7, x + w * 0.2, y - h * 0.55, x + w * 0.85, y - h * 0.48);
   p.bezierCurveTo(x + w * 1.3, y - h * 0.25, x + w * 1.1, y - h * 0.05, x + w, y);
   p.quadraticCurveTo(x, y + w * 0.55, x - w, y);
-  p.closePath();
-  return p;
-}
-function skullPath(cx, cy, s = 1, open = 0) {
-  const l = P();
-  l.moveTo(-16, 4);
-  l.bezierCurveTo(-20, -8, -16, -22, 0, -23);
-  l.bezierCurveTo(16, -22, 20, -8, 16, 4);
-  l.lineTo(13, 9); l.lineTo(11, 12 + open); l.lineTo(9, 18 + open); l.lineTo(-9, 18 + open); l.lineTo(-11, 12 + open); l.lineTo(-13, 9);
-  l.closePath();
-  return place(l, cx, cy, 0, s);
-}
-function boneShard(len, w, seed = 1) {
-  const p = P();
-  const j = (i) => ((Math.sin(seed * 31.7 + i * 17.3) * 9999) % 1) * 0.5;
-  p.moveTo(-w * 1.6, 2);
-  p.bezierCurveTo(-w * 2.3, -2, -w * 1.6, -w * 2.2, -w * 0.8, -w * 1.6);
-  p.lineTo(-w * 0.75, -len * 0.55); p.lineTo(-w * (0.9 + j(1)), -len * 0.78); p.lineTo(-w * 0.2, -len * 0.86);
-  p.lineTo(w * 0.1, -len); p.lineTo(w * (0.55 + j(2)), -len * 0.84); p.lineTo(w * 0.25, -len * 0.76); p.lineTo(w * 0.85, -len * 0.62);
-  p.lineTo(w * 0.8, -w * 1.6);
-  p.bezierCurveTo(w * 1.6, -w * 2.2, w * 2.3, -2, w * 1.6, 2);
-  p.bezierCurveTo(w * 1.2, w * 1.4, -w * 1.2, w * 1.4, -w * 1.6, 2);
   p.closePath();
   return p;
 }
@@ -206,26 +192,16 @@ function streaks(ctx, list, color, w = 2) {
   }
   ctx.restore();
 }
-function skullHoles(ctx, cx, cy, s, eyeGlow) {
-  ctx.save();
-  ctx.translate(cx, cy); ctx.scale(s, s);
-  const e = P();
-  ellipse(e, -6.5, -5, 4.6, 4, -0.2); ellipse(e, 6.5, -5, 4.6, 4, 0.2);
-  poly(e, [0, 1, -2.4, 6, 2.4, 6]);
-  ctx.fillStyle = '#0a0606'; ctx.fill(e);
-  if (eyeGlow) {
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.shadowColor = eyeGlow; ctx.shadowBlur = 6 * K * s; ctx.fillStyle = eyeGlow;
-    ctx.beginPath(); ctx.arc(-6.5, -5, 1.7, 0, 7); ctx.arc(6.5, -5, 1.7, 0, 7); ctx.fill(); ctx.restore();
-  }
-  ctx.strokeStyle = 'rgba(20,14,10,0.85)'; ctx.lineWidth = 1.1;
-  ctx.beginPath(); ctx.moveTo(-8, 13); ctx.lineTo(8, 13);
-  for (let i = -6; i <= 6; i += 3) { ctx.moveTo(i, 10.5); ctx.lineTo(i, 17); }
-  ctx.stroke();
-  ctx.restore();
-}
 
 // ------------------------------------------------------------------------------------------------ glyphs (stat nodes)
 // fn(ctx, pal): draw into the 100×100 medallion; pal = PAL[element]
+/** Feine Facettenlinien auf einem Kristall. */
+function facet(ctx, ...lines) {
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.2; ctx.beginPath();
+  for (const l of lines) { ctx.moveTo(l[0], l[1]); for (let i = 2; i < l.length; i += 2) ctx.lineTo(l[i], l[i + 1]); }
+  ctx.stroke(); ctx.restore();
+}
+
 const GLYPH = {
   gauntlet(ctx, c) {
     // armoured fist striking: plated knuckles, thumb guard, flared cuff, impact streaks
@@ -253,15 +229,9 @@ const GLYPH = {
     sparkle(ctx, 54, 50, 6, c.acc);
   },
   cleave(ctx, c) {
-    // a cracked skull split by a blow, blood-red sparks
-    const sk = skullPath(52, 54, 1.25);
-    paint(ctx, sk, { fill: BONE, glow: c.glow, blur: 8 });
-    skullHoles(ctx, 52, 54, 1.25, null);
-    const crack = poly(P(), [56, 24, 50, 36, 57, 44, 49, 56, 54, 62], false);
-    strokePaint(ctx, crack, { w: 2.4, color: '#1a0a06', outline: false });
-    const blade = place(poly(P(), [-6, 0, 6, 0, 3, -30, -3, -30]), 60, 26, 28, 1);
-    paint(ctx, blade, { fill: STEEL, glow: c.glow, blur: 8 });
-    for (const [x, y, r] of [[30, 30, 3], [74, 40, 2.5], [34, 74, 2.2], [76, 70, 3]]) sparkle(ctx, x, y, r * 2.2, c.acc);
+    paint(ctx, place(swordPath(), 44, 62, 18, 0.98), { fill: STEEL, glow: c.glow, blur: 8 });
+    for (const [r, a] of [[14, 1], [23, 0.75], [32, 0.45]]) { const p = P(); p.arc(58, 26, r, -0.35, 1.35); ctx.save(); ctx.globalAlpha = a; strokePaint(ctx, p, { w: 3.2, color: c.acc, glow: c.glow, blur: 7, olw: 2 }); ctx.restore(); }
+    sparkle(ctx, 58, 24, 8, '#ffffff');
   },
   arcs(ctx, c) {
     // three widening sweep arcs from a single swing point
@@ -363,7 +333,7 @@ const GLYPH = {
   },
   fang(ctx, c) {
     const f = P(); f.moveTo(34, 20); f.quadraticCurveTo(66, 22, 68, 30); f.quadraticCurveTo(62, 56, 44, 82); f.quadraticCurveTo(46, 54, 34, 20); f.closePath();
-    paint(ctx, f, { fill: BONE, glow: c.glow, blur: 9 });
+    paint(ctx, f, { fill: HORN, glow: c.glow, blur: 9 });
     const drop = P(); drop.moveTo(58, 62); drop.quadraticCurveTo(66, 74, 62, 80); drop.quadraticCurveTo(56, 84, 54, 78); drop.quadraticCurveTo(54, 72, 58, 62); drop.closePath();
     paint(ctx, drop, { fill: BLOOD, glow: '#ff2a1a', blur: 8 });
     const d2 = P(); d2.moveTo(46, 72); d2.quadraticCurveTo(50, 78, 48, 82); d2.quadraticCurveTo(44, 84, 43, 80); d2.closePath();
@@ -373,7 +343,7 @@ const GLYPH = {
     // horned great helm: the unstoppable charge
     const hl = P(); hl.moveTo(36, 46); hl.bezierCurveTo(22, 44, 12, 30, 18, 14); hl.bezierCurveTo(22, 26, 30, 32, 40, 36); hl.closePath();
     const hr = P(); hr.moveTo(64, 46); hr.bezierCurveTo(78, 44, 88, 30, 82, 14); hr.bezierCurveTo(78, 26, 70, 32, 60, 36); hr.closePath();
-    paint(ctx, hl, { fill: BONE, glow: c.glow, blur: 7 }); paint(ctx, hr, { fill: BONE, glow: c.glow, blur: 7 });
+    paint(ctx, hl, { fill: HORN, glow: c.glow, blur: 7 }); paint(ctx, hr, { fill: HORN, glow: c.glow, blur: 7 });
     const helm = P(); helm.moveTo(32, 50); helm.bezierCurveTo(32, 30, 68, 30, 68, 50); helm.lineTo(66, 76); helm.quadraticCurveTo(50, 86, 34, 76); helm.closePath();
     paint(ctx, helm, { fill: c.fill, glow: c.glow, blur: 9 });
     const visor = P(); rrect(visor, 36, 52, 28, 5, 2); rrect(visor, 47.5, 52, 5, 22, 2);
@@ -485,44 +455,86 @@ const GLYPH = {
     const b = poly(P(), [52, 38, 44, 52, 50, 52, 46, 62, 58, 48, 52, 48, 56, 38]);
     paint(ctx, b, { fill: ['#ffffff', '#fff7a0', '#b8a0ff'], hi: false, lw: 1.4 });
   },
-  bonespike(ctx, c) {
-    glowBlob(ctx, 50, 60, 30, c.glow, 0.55);
-    for (const [x, deg, s] of [[34, -18, 0.7], [66, 18, 0.7]]) paint(ctx, place(boneShard(56, 6, x), x, 84, deg, s), { fill: BONE, hi: false });
-    paint(ctx, place(boneShard(66, 7.5, 3), 50, 86, 0, 1), { fill: BONE, glow: c.glow, blur: 9 });
-  },
-  skulleye(ctx, c) {
-    const sk = skullPath(50, 54, 1.35);
-    paint(ctx, sk, { fill: BONE, glow: c.glow, blur: 8 });
-    skullHoles(ctx, 50, 54, 1.35, null);
-    glowBlob(ctx, 59, 47, 9, c.glow, 0.95);
-    ctx.save(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(59, 47, 2.2, 0, 7); ctx.fill(); ctx.restore();
-    ctx.save(); ctx.strokeStyle = hexA(c.glow, 0.9); ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.arc(59, 47, 11, 0, 7); ctx.moveTo(59, 30); ctx.lineTo(59, 38); ctx.moveTo(59, 56); ctx.lineTo(59, 64); ctx.moveTo(42, 47); ctx.lineTo(50, 47); ctx.moveTo(68, 47); ctx.lineTo(76, 47); ctx.stroke();
-    ctx.restore();
-  },
-  splinters(ctx, c) {
-    glowBlob(ctx, 50, 56, 30, c.glow, 0.75);
-    for (const [deg, s] of [[-50, 0.8], [0, 0.95], [50, 0.8], [-110, 0.55], [110, 0.55]]) paint(ctx, place(boneShard(40, 5, deg + 9), 50, 58, deg, s), { fill: BONE, hi: false, glow: c.glow, blur: 5, glowAlpha: 0.6 });
-    const core = star(P(), 50, 58, 6, 9, 4);
-    addFill(ctx, core, '#ffffff', 0.9, 6, c.glow);
-  },
-  ribcage(ctx, c) {
-    const spine = P(); rrect(spine, 47, 14, 6, 72, 3);
-    paint(ctx, spine, { fill: BONE, glow: c.glow, blur: 8, hi: false });
-    for (let i = 0; i < 5; i++) {
-      const y = 24 + i * 11, w = 26 - Math.abs(i - 1.5) * 3;
-      const l = P(); l.moveTo(48, y); l.bezierCurveTo(48 - w * 0.6, y - 4, 50 - w, y + 4, 50 - w + 2, y + 12);
-      const r = P(); r.moveTo(52, y); r.bezierCurveTo(52 + w * 0.6, y - 4, 50 + w, y + 4, 50 + w - 2, y + 12);
-      strokePaint(ctx, l, { w: 3.6, color: BONE, olw: 2.4 }); strokePaint(ctx, r, { w: 3.6, color: BONE, olw: 2.4 });
-    }
-  },
   crown(ctx, c) {
     const p = P();
     poly(p, [22, 70, 22, 44, 32, 56, 38, 28, 46, 50, 50, 18, 54, 50, 62, 28, 68, 56, 78, 44, 78, 70]);
-    paint(ctx, p, { fill: BONE, glow: c.glow, blur: 10 });
+    paint(ctx, p, { fill: HORN, glow: c.glow, blur: 10 });
     const band = P(); rrect(band, 20, 66, 60, 12, 3);
     paint(ctx, band, { fill: ['#e8dcc0', '#a89a78', '#4a4232'], hi: false });
     for (const x of [32, 50, 68]) { glowBlob(ctx, x, 72, 6, c.glow, 0.9); ctx.save(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, 72, 2, 0, 7); ctx.fill(); ctx.restore(); }
+  },
+  // ── Kristall, Faden, Echo: die Zeichen des Resonanzgeflechts ──
+  crystal(ctx, c) {
+    const side = (x, y, deg, k) => { const l = poly(P(), [0, -30, 9, -18, 8, 14, 0, 20, -8, 14, -9, -18]); paint(ctx, place(l, x, y, deg, k), { fill: c.fill, glow: c.glow, blur: 6 }); };
+    side(31, 58, -26, 0.8); side(69, 58, 26, 0.8);
+    paint(ctx, poly(P(), [50, 12, 63, 30, 61, 72, 50, 86, 39, 72, 37, 30]), { fill: c.fill, glow: c.glow, blur: 11 });
+    facet(ctx, [50, 12, 50, 86], [37, 30, 50, 38, 63, 30], [39, 72, 50, 66, 61, 72]);
+    sparkle(ctx, 44, 26, 5);
+  },
+  shardfan(ctx, c) {
+    for (const [deg, k] of [[-42, 0.82], [42, 0.82], [-21, 0.95], [21, 0.95], [0, 1.1]]) {
+      const l = poly(P(), [0, -58, 7, -34, 4, 0, -4, 0, -7, -34]);
+      paint(ctx, place(l, 50, 82, deg, k), { fill: c.fill, glow: c.glow, blur: 6, lw: 2 });
+    }
+    glowBlob(ctx, 50, 82, 12, c.glow, 0.9);
+  },
+  forge(ctx, c) {
+    const h = P(); rrect(h, 24, 20, 52, 22, 4); rrect(h, 45, 42, 10, 44, 3);
+    paint(ctx, place(h, -19, 34, -32), { fill: STEEL, glow: c.glow, blur: 9 });
+    streaks(ctx, [[70, 66, 82, 60], [72, 74, 86, 76], [66, 80, 74, 90]], c.acc, 2.4);
+    sparkle(ctx, 66, 70, 8, c.acc);
+  },
+  spring(ctx, c) {
+    for (const [r, a] of [[34, 0.45], [24, 0.7], [14, 1]]) { ctx.save(); ctx.globalAlpha = a; strokePaint(ctx, ellipse(P(), 50, 70, r, r * 0.38), { w: 3, color: c.fill, glow: c.glow, blur: 6 }); ctx.restore(); }
+    const d = P(); d.moveTo(50, 14); d.bezierCurveTo(56, 30, 68, 38, 68, 50); d.bezierCurveTo(68, 62, 60, 68, 50, 68); d.bezierCurveTo(40, 68, 32, 62, 32, 50); d.bezierCurveTo(32, 38, 44, 30, 50, 14); d.closePath();
+    paint(ctx, d, { fill: c.fill, glow: c.glow, blur: 10 });
+    addFill(ctx, ellipse(P(), 43, 50, 4, 8, 0.3), '#ffffff', 0.7);
+  },
+  seal(ctx, c) {
+    const o = P(); for (let i = 0; i < 8; i++) { const a = (22.5 + i * 45) * Math.PI / 180, x = 50 + Math.cos(a) * 36, y = 50 + Math.sin(a) * 36; if (i) o.lineTo(x, y); else o.moveTo(x, y); } o.closePath();
+    paint(ctx, o, { fill: c.fill, glow: c.glow, blur: 10 });
+    strokePaint(ctx, circle(P(), 50, 50, 24), { w: 2.4, color: 'rgba(20,12,8,0.75)', outline: false });
+    const s = star(P(), 50, 50, 4, 20, 7); paint(ctx, s, { fill: c.fill, lw: 1.6 });
+    const cr = P(); cr.moveTo(58, 18); cr.lineTo(54, 32); cr.lineTo(62, 42); cr.lineTo(57, 52);
+    strokePaint(ctx, cr, { w: 1.6, color: c.acc, outline: 'rgba(10,6,5,0.8)', olw: 2, glow: c.glow, blur: 5 });
+  },
+  stone(ctx, c) {
+    paint(ctx, poly(P(), [34, 88, 28, 40, 38, 16, 60, 12, 72, 36, 68, 88]), { fill: ['#d8d4cc', '#8a847a', '#35312c'], glow: c.glow, blur: 9 });
+    const r = P(); r.moveTo(50, 30); r.lineTo(50, 70); r.moveTo(50, 40); r.lineTo(61, 32); r.moveTo(50, 50); r.lineTo(39, 42); r.moveTo(50, 60); r.lineTo(60, 53);
+    strokePaint(ctx, r, { w: 3, color: c.acc, glow: c.glow, blur: 8, olw: 2 });
+  },
+  fork(ctx, c) {
+    const f = P(); f.moveTo(38, 14); f.lineTo(38, 42); f.bezierCurveTo(38, 60, 62, 60, 62, 42); f.lineTo(62, 14); f.moveTo(50, 56); f.lineTo(50, 88);
+    strokePaint(ctx, f, { w: 7, color: STEEL, glow: c.glow, blur: 9, olw: 4 });
+    for (const [r, a] of [[12, 0.95], [20, 0.55]]) for (const k of [0, 1]) { const p = P(); p.arc(k ? 66 : 34, 28, r, k ? -0.8 : Math.PI - 0.8, k ? 0.8 : Math.PI + 0.8); ctx.save(); ctx.globalAlpha = a; strokePaint(ctx, p, { w: 2.6, color: c.acc, outline: false, glow: c.glow, blur: 6 }); ctx.restore(); }
+  },
+  weave(ctx, c) {
+    for (let i = 0; i < 3; i++) {
+      const p = P(), o = i * Math.PI * 2 / 3;
+      for (let t = 0; t <= 40; t++) { const y = 10 + t * 2, x = 50 + Math.sin(t / 40 * Math.PI * 3 + o) * 19; if (t) p.lineTo(x, y); else p.moveTo(x, y); }
+      strokePaint(ctx, p, { w: 4.4, color: i === 1 ? '#ffffff' : c.fill, glow: c.glow, blur: 7, olw: 3 });
+    }
+  },
+  knot(ctx, c) {
+    for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 3; strokePaint(ctx, circle(P(), 50 + Math.cos(a) * 15, 53 + Math.sin(a) * 15, 20), { w: 4.6, color: c.fill, glow: c.glow, blur: 8, olw: 3 }); }
+    glowBlob(ctx, 50, 53, 10, '#ffffff', 0.9);
+  },
+  rings(ctx, c) {
+    for (const [r, w, a] of [[34, 2, 0.5], [25, 3, 0.75], [16, 4, 1]]) { ctx.save(); ctx.globalAlpha = a; strokePaint(ctx, circle(P(), 50, 50, r), { w, color: c.fill, glow: c.glow, blur: 7, olw: 2.4 }); ctx.restore(); }
+    addFill(ctx, star(P(), 50, 50, 4, 11, 4), '#ffffff', 1, 8, c.glow);
+  },
+  veil(ctx, c) {
+    for (let i = 0; i < 4; i++) { const p = P(), x = 26 + i * 16; p.moveTo(x, 14); p.bezierCurveTo(x + 16, 34, x - 16, 60, x + 4, 88); strokePaint(ctx, p, { w: i % 2 ? 4.5 : 3, color: i % 2 ? c.fill : c.acc, glow: c.glow, blur: 8, olw: 2.4 }); }
+  },
+  choir(ctx, c) {
+    const bust = (x, y, k, f) => { const b = P(); b.arc(0, -16, 8.5, 0, Math.PI * 2); b.moveTo(-17, 18); b.bezierCurveTo(-17, -2, -8, -5, 0, -5); b.bezierCurveTo(8, -5, 17, -2, 17, 18); b.closePath(); paint(ctx, place(b, x, y, 0, k), { fill: f, glow: c.glow, blur: 7, lw: 2 }); };
+    bust(28, 52, 0.9, c.fill); bust(72, 52, 0.9, c.fill); bust(50, 62, 1.25, ['#ffffff', c.fill[1], c.fill[2]]);
+    for (const r of [34, 41]) { const p = P(); p.arc(50, 50, r, -Math.PI * 0.72, -Math.PI * 0.28); strokePaint(ctx, p, { w: 2, color: c.acc, outline: false, glow: c.glow, blur: 5 }); }
+  },
+  figure(ctx, c) {
+    const f = P(); f.arc(50, 27, 10, 0, Math.PI * 2); f.moveTo(28, 86); f.bezierCurveTo(30, 52, 36, 40, 50, 40); f.bezierCurveTo(64, 40, 70, 52, 72, 86); f.closePath();
+    paint(ctx, f, { fill: c.fill, glow: c.glow, blur: 12 });
+    addFill(ctx, star(P(), 50, 60, 4, 9, 3), '#ffffff', 1, 8, c.glow);
   },
   crescent(ctx, c) {
     const m = P(); m.arc(50, 50, 32, 0, Math.PI * 2);
@@ -542,65 +554,29 @@ const GLYPH = {
       strokePaint(ctx, w, { w: 2.2, color: c.acc, outline: false, glow: c.glow, blur: 6 });
     }
   },
-  jaw(ctx, c) {
-    const sk = skullPath(50, 46, 1.2, 0);
-    paint(ctx, sk, { fill: BONE, glow: c.glow, blur: 8 });
-    skullHoles(ctx, 50, 46, 1.2, c.glow);
-    const jaw = P(); jaw.moveTo(34, 70); jaw.lineTo(66, 70); jaw.lineTo(62, 84); jaw.lineTo(38, 84); jaw.closePath();
-    paint(ctx, jaw, { fill: BONE, hi: false });
-    ctx.save(); ctx.strokeStyle = 'rgba(20,14,10,0.85)'; ctx.lineWidth = 1.1;
-    for (let x = 40; x <= 60; x += 4) { ctx.beginPath(); ctx.moveTo(x, 70); ctx.lineTo(x, 76); ctx.stroke(); }
-    ctx.restore();
-    glowBlob(ctx, 50, 68, 8, c.glow, 0.7);
-  },
-  skullsword(ctx, c) {
-    paint(ctx, place(swordPath(), 50, 64, 0, 1.05), { fill: STEEL, glow: c.glow, blur: 8 });
-    const sk = skullPath(50, 44, 0.95);
-    paint(ctx, sk, { fill: BONE, hi: true });
-    skullHoles(ctx, 50, 44, 0.95, c.glow);
-  },
-  skullshield(ctx, c) {
-    const p = P();
-    p.moveTo(50, 14); p.lineTo(78, 22); p.lineTo(76, 50); p.quadraticCurveTo(72, 72, 50, 86); p.quadraticCurveTo(28, 72, 24, 50); p.lineTo(22, 22); p.closePath();
-    paint(ctx, p, { fill: c.fill, glow: c.glow, blur: 9 });
-    const sk = skullPath(50, 48, 0.9);
-    paint(ctx, sk, { fill: BONE, hi: false });
-    skullHoles(ctx, 50, 48, 0.9, c.glow);
-  },
-  urn(ctx, c) {
-    const u = P(); u.moveTo(38, 24); u.lineTo(62, 24); u.lineTo(60, 32); u.bezierCurveTo(78, 40, 80, 64, 64, 76); u.lineTo(66, 84); u.lineTo(34, 84); u.lineTo(36, 76); u.bezierCurveTo(20, 64, 22, 40, 40, 32); u.closePath();
-    paint(ctx, u, { fill: c.fill, glow: c.glow, blur: 9 });
-    const lid = P(); lid.moveTo(36, 24); lid.quadraticCurveTo(50, 8, 64, 24); lid.closePath();
-    paint(ctx, lid, { fill: BONE, hi: false });
-    const sk = skullPath(50, 54, 0.6);
-    paint(ctx, sk, { fill: BONE, hi: false, lw: 1.6 });
-    skullHoles(ctx, 50, 54, 0.6, c.glow);
-  },
-  coin(ctx, c) {
-    const o = circle(P(), 50, 50, 30);
-    paint(ctx, o, { fill: ['#fff4c8', '#d8b050', '#5a4010'], glow: c.glow, blur: 10 });
-    const rim = circle(P(), 50, 50, 24);
-    strokePaint(ctx, rim, { w: 1.4, color: 'rgba(60,40,10,0.8)', outline: false });
-    const sk = skullPath(50, 52, 0.8);
-    paint(ctx, sk, { fill: ['#fff8e0', '#c8a050', '#5a4010'], hi: false, lw: 1.4 });
-    skullHoles(ctx, 50, 52, 0.8, c.glow);
-  },
-  crook(ctx, c) {
-    const p = P(); p.moveTo(40, 88); p.lineTo(40, 34); p.bezierCurveTo(40, 14, 70, 12, 70, 30); p.bezierCurveTo(70, 40, 60, 42, 58, 36);
-    strokePaint(ctx, p, { w: 5, color: ['#e8d8b8', '#9a8460', '#3a3020'], glow: c.glow, blur: 8 });
-    // a small skull lantern hangs from the hook
-    ctx.save(); ctx.strokeStyle = 'rgba(200,190,170,0.8)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(58, 36); ctx.lineTo(58, 46); ctx.stroke(); ctx.restore();
-    glowBlob(ctx, 58, 56, 13, c.glow, 0.9);
-    const sk = skullPath(58, 58, 0.55);
-    paint(ctx, sk, { fill: BONE, hi: false, lw: 1.4 });
-    skullHoles(ctx, 58, 58, 0.55, '#ffffff');
-  },
 };
 
 // ------------------------------------------------------------------------------------------------ sigils (behaviour mods)
 // fn(ctx): drawn into a 100×100 badge in bright gold-white strokes.
 const SG = ['#ffffff', '#ffe6a8', '#c8862a'];
 const SIGIL = {
+  twin(ctx) {
+    strokePaint(ctx, circle(P(), 38, 50, 20), { w: 7, color: SG, olw: 4 });
+    ctx.save(); ctx.globalAlpha = 0.75; strokePaint(ctx, circle(P(), 62, 50, 20), { w: 7, color: SG, olw: 4 }); ctx.restore();
+  },
+  mirror(ctx) {
+    strokePaint(ctx, poly(P(), [50, 10, 50, 90], false), { w: 6, color: ['#ffffff', '#cfe0f6', '#6a88b0'], olw: 4 });
+    const a = P(); a.moveTo(88, 22); a.lineTo(58, 50); a.lineTo(88, 78); strokePaint(ctx, a, { w: 7, color: SG, olw: 4 });
+    const b = P(); b.moveTo(12, 34); b.lineTo(40, 50); b.lineTo(12, 66); strokePaint(ctx, b, { w: 5, color: ['#b09a78', '#7a6a50'], olw: 3 });
+  },
+  guard(ctx) {
+    const p = P(); p.moveTo(50, 10); p.lineTo(84, 22); p.bezierCurveTo(84, 60, 70, 80, 50, 92); p.bezierCurveTo(30, 80, 16, 60, 16, 22); p.closePath();
+    paint(ctx, p, { fill: SG, hi: false, lw: 2.5 });
+  },
+  burst(ctx) { paint(ctx, star(P(), 50, 50, 8, 42, 18), { fill: SG, hi: false, lw: 2.5 }); addFill(ctx, circle(P(), 50, 50, 9), '#ffffff', 1, 6, '#ffd080'); },
+  veil(ctx) {
+    for (const x of [30, 50, 70]) { const p = P(); p.moveTo(x, 12); p.bezierCurveTo(x + 16, 36, x - 16, 62, x, 88); strokePaint(ctx, p, { w: 7, color: ['#ffffff', '#d8b4ff', '#5f4aa0'], olw: 4 }); }
+  },
   wave(ctx) {
     for (let i = 0; i < 3; i++) { const p = P(); p.arc(26, 50, 16 + i * 16, -0.75, 0.75); strokePaint(ctx, p, { w: 7 - i, color: SG, olw: 4 }); }
     const d = circle(P(), 26, 50, 7); paint(ctx, d, { fill: SG, hi: false, lw: 2 });
@@ -729,7 +705,8 @@ function behaviourPlate(node, pal, size) {
   const ctx = c.getContext('2d');
   K = size / 100;
   ctx.scale(K, K);
-  const hex = hexPath(50, 50, 49);
+  const hex = node.kind === 'seal' ? octPath(50, 50, 49.5) : node.kind === 'cross' ? poly(P(), [50, 0, 100, 50, 50, 100, 0, 50]) : hexPath(50, 50, 49);
+  const inset = node.kind === 'cross' ? 16 : node.kind === 'seal' ? 9 : 7;
   ctx.save();
   ctx.clip(hex);
   ctx.fillStyle = rgrad(ctx, 46, 40, 4, 72, [pal.bg0, pal.bg1]);
@@ -737,13 +714,18 @@ function behaviourPlate(node, pal, size) {
   // the modified skill's own emblem (src/ui/icons.js art), slightly inset
   if (node.skill) {
     const ic = getIcon(node.skill, Math.round(size * 0.86));
-    ctx.drawImage(ic, 7, 7, 86, 86);
+    ctx.drawImage(ic, inset, inset, 100 - inset * 2, 100 - inset * 2);
+  } else {
+    noise(ctx, hashId(node.id), 0.09);
+    ctx.save(); ctx.translate(inset, inset); ctx.scale(1 - inset / 50, 1 - inset / 50);
+    try { (GLYPH[node.glyph] || GLYPH.seal)(ctx, pal); } catch (err) { console.error('[talents] emblem failed', node.id, err); }
+    ctx.restore();
   }
   ctx.fillStyle = rgrad(ctx, 50, 50, 26, 54, ['rgba(0,0,0,0)', 'rgba(0,0,0,0.65)']);
   ctx.fillRect(0, 0, 100, 100);
   ctx.restore();
   // sigil badge: what the talent does to the skill
-  const bx = 72, by = 72, br = 21;
+  const bx = node.kind === 'cross' ? 50 : 73, by = node.kind === 'cross' ? 84 : 75, br = node.kind === 'cross' ? 16 : 19;
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 4 * K;
   ctx.fillStyle = rgrad(ctx, bx - 4, by - 4, 2, br, ['#3a2a18', '#120c08']);
@@ -769,13 +751,12 @@ export function nodeEmblem(node, size = 128) {
   let c = cache.get(key);
   if (!c) {
     const pal = PAL[node.element] || PAL.ember;
-    c = node.mod ? behaviourPlate(node, pal, s) : medallion(node.id, pal, s, GLYPH[node.glyph] || GLYPH.gauntlet);
+    c = node.mod || node.grants ? behaviourPlate(node, pal, s) : medallion(node.id, pal, s, GLYPH[node.glyph] || GLYPH.gauntlet);
     cache.set(key, c);
   }
   return c;
 }
 
-const CREST_GLYPH = { might: 'gauntlet', bulwark: 'shield', fury: 'rageflame', pyromancy: 'flame', rime: 'snowflake', storm: 'bolt', bone: 'bonespike', blight: 'crescent', legion: 'skullsword' };
 /** Round crest of a branch (header art). */
 export function branchCrest(branch, size = 96) {
   const s = Math.max(16, Math.round(size));
@@ -783,7 +764,7 @@ export function branchCrest(branch, size = 96) {
   let c = cache.get(key);
   if (!c) {
     const pal = PAL[branch.element] || PAL.ember;
-    c = medallion('crest' + branch.id, pal, s, GLYPH[CREST_GLYPH[branch.id]] || GLYPH.gauntlet);
+    c = medallion('crest' + branch.id, pal, s, GLYPH[branch.crest] || GLYPH.gauntlet);
     cache.set(key, c);
   }
   return c;

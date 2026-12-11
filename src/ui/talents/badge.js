@@ -6,10 +6,10 @@ import { el, loadCSS } from '../dom.js';
 
 export class TalentBadge {
   init() {
-    loadCSS('talents-panel', './src/ui/styles/talents.css');
+    loadCSS('talents-panel', './src/ui/styles/talents.css?v=2');
     this.num = el('span', { class: 'n', text: '0' });
     this.key = el('span', { class: 'k', text: 'N' });
-    this.el = el('div', { id: 'talent-badge', class: 'interactive hidden', title: 'Unspent talent points', onclick: () => G.ui.open('talents') }, this.num, this.key);
+    this.el = el('div', { id: 'talent-badge', class: 'interactive hidden', onclick: () => G.ui.open('talents') }, this.num, this.key);
     this.el.dataset.sound = 'none';
     this.el.addEventListener('pointerenter', () => G.audio?.play('ui_hover'));
     this.el.addEventListener('click', () => G.audio?.play('ui_click'));
@@ -35,7 +35,7 @@ export class TalentBadge {
       this.last = n;
       this.num.textContent = String(n);
       this.el.classList.toggle('hidden', n <= 0);
-      this.el.title = `${n} unspent talent point${n === 1 ? '' : 's'} — click or press ${key}`;
+      this.el.title = G.t('talents.badge', { n, key });
     }
     if (pulse && n > 0) { this.el.classList.remove('pulse'); void this.el.offsetWidth; this.el.classList.add('pulse'); }
   }

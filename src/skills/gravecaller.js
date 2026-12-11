@@ -10,6 +10,7 @@ import { G } from '../core/G.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 import { defineSkill } from './skillSystem.js';
 import { LEGENDARY_MODS } from '../data/items/legendaries.js';
+import { TALENT_PARAMS } from '../data/talents.js';
 import { GraveFx, SIGIL } from './graveFx.js';
 import { installMinions } from './minions.js';
 
@@ -185,8 +186,23 @@ defineSkill({
       });
       wispTrail(pr, pierce ? 'grave_soul' : 'grave_wisp', pierce ? 0.03 : 0.05, pierce ? 0.8 : 0.55);
     }
+    if (ctx.has('shardChoir') && GC.counters.shardCasts % TALENT_PARAMS.shardChoir.every === 0) shardChoir(ctx);
   },
 });
+
+/** Splitterchor: die Echos werfen mit. */
+function shardChoir(ctx) {
+  const C = TALENT_PARAMS.shardChoir, S = GRAVE.boneShards;
+  const list = (G.minions?.actors() || []).filter((m) => Math.hypot(m.pos.x - ctx.x, m.pos.z - ctx.z) < S.range + 4).slice(0, C.echoes);
+  list.forEach((m, i) => ctx.after(0.04 * i, () => {
+    if (!m.alive) return;
+    const dx = ctx.x - m.pos.x, dz = ctx.z - m.pos.z, l = Math.hypot(dx, dz) || 1;
+    const pr = G.combat.projectiles.spawn({ owner: ctx.caster, faction: 'hero', pos: { x: m.pos.x + dx / l * 0.5, y: 1.2, z: m.pos.z + dz / l * 0.5 }, dir: { x: dx / l, z: dz / l }, speed: S.speed, range: S.range,
+      radius: S.radius, pierce: S.basePierce, visual: 'boneShard', scale: S.scale, sound: false, data: { gc: 'choir' }, hit: ctx.hit(C.pct, { knockback: 0.2, skillId: 'shardChoir', modProc: true }) });
+    wispTrail(pr, 'grave_soul', 0.05, 0.6);
+    greenFlare(m.pos.x, m.pos.z, { column: 0, scale: 0.5, lightOn: false });
+  }));
+}
 
 // ================================================================================================ Bonewake
 /** Corpse Bonewake would raise from (cursor first, then near the hero). */
@@ -250,7 +266,7 @@ function raiseSkeleton(ctx) {
   const isAsh = d.corpse && (d.corpse.kind === 'ash' || d.corpse.charred || d.corpse.style === 'ash' || d.corpse.style === 'embers');
   if (d.corpse) spendCorpse(d.corpse, false);
   // at the cap the oldest warrior (skeleton or ashWarrior) crumbles and the new one takes its place
-  while (M.count('warriors') >= B.max) {
+  while (M.count('warriors') >= M.warriorCap()) {
     const o = M.oldest('warriors');
     if (!o) break;
     G.fx.burst('bone', o.m.pos.x, 0.8, o.m.pos.z, { count: 10, light: false });
@@ -259,7 +275,8 @@ function raiseSkeleton(ctx) {
     GC.counters.replaced++;
   }
   const minionType = isAsh ? 'ashWarrior' : 'skeleton';
-  const m = M.raise(minionType, x, z, { kind: minionType });
+  const solo = G.skills.hasMod(G.player, 'soloVoice');
+  const m = M.raise(minionType, x, z, { kind: minionType, scale: solo ? TALENT_PARAMS.soloVoice.scale : 1 });
   if (m) {
     GC.counters.raised++;
     if (isAsh) {
@@ -427,10 +444,40 @@ defineSkill({
       });
       wispTrail(pr, 'grave_wisp', 0.03, 0.75);
     }
+    if (ctx.has('lanceEcho')) {   // Rückhall: vom Ende der Bahn zurück zum Echorufer
+      const E = TALENT_PARAMS.lanceEcho;
+      let far = L.range;
+      const dx = Math.sin(p.rot), dz = Math.cos(p.rot), x0 = p.pos.x, z0 = p.pos.z;
+      if (G.nav) for (let s = 1; s <= L.range; s += 0.5) if (!G.nav.isWalkable(x0 + dx * s, z0 + dz * s)) { far = Math.max(2, s - 0.5); break; }
+      ctx.after(E.delay + far / L.speed, () => {
+        const x = x0 + dx * far, z = z0 + dz * far, hx = ctx.caster.pos.x - x, hz = ctx.caster.pos.z - z, l = Math.hypot(hx, hz) || 1;
+        greenFlare(x, z, { column: 2.5, light: 8, scale: 0.8 });
+        const back = G.combat.projectiles.spawn({ owner: p, faction: 'hero', pos: { x, y: 1.25, z }, dir: { x: hx / l, z: hz / l }, speed: L.speed, range: Math.max(4, l), radius: L.radius, pierce: true,
+          visual: 'marrowLance', scale: L.scale * 0.85, sound: false, data: { gc: 'lanceEcho' }, hit: ctx.hit(L.pct * E.pct / 100, { knockback: 0.4, stagger: 0.2, noHitStop: true, skillId: 'marrowLance' }),
+          onHit: (t) => { playLimited('skill_marrowLance_impact', t.pos.x, t.pos.z, 0.06, { vol: 0.7 }); G.fx.burst('bone', t.pos.x, 1.1, t.pos.z, { count: 4, scale: 0.6, light: false }); } });
+        wispTrail(back, 'grave_soul', 0.03, 0.7);
+      });
+    }
   },
 });
 
 // ================================================================================================ Wilting Curse
+/** Für die Talente (src/combat/talentMods.js): stören, prüfen, Hülle verlängern. */
+export function disturb(m, dur, src) { return curse(m, dur, src); }
+export function disturbed() { return cursed; }
+export function feedShell(add, cap, lifePct) {
+  const p = G.player;
+  if (!shell.on || !p || p.shield !== shell.shieldRef) return false;
+  const more = Math.min(add, cap - (shell.extended || 0));
+  if (more > 0) {
+    shell.extended = (shell.extended || 0) + more; shell.until += more; p.shield.t += more;
+    const b = G.stats.buffs.find((x) => x.id === 'ossuaryShell');
+    if (b) { b.t += more; b.dur = Math.max(b.dur, b.t); }
+  }
+  p.shield.amount = Math.min(p.shield.max, p.shield.amount + p.maxHp * lifePct / 100);
+  return true;
+}
+
 /** Cursed enemies: actor → {id, until, ring (ground sigil handle)}. */
 const cursed = new Map();
 
@@ -608,6 +655,12 @@ defineSkill({
     shell.loop = G.audio?.loop ? G.audio.loop('skill_ossuaryShell_loop', { x: p.pos.x, z: p.pos.z, vol: 0.7 }) : null;
     G.stats.addBuff({ id: 'ossuaryShell', name: 'Ossuary Shell', icon: 'ossuaryShell', stats: {}, dur: S.dur, desc: `Bone armour: absorbs ${amt} damage` });
     GC.counters.shells++;
+    shell.extended = 0;
+    if (ctx.has('sharedShell')) {
+      const H = TALENT_PARAMS.sharedShell, list = G.minions?.actors() || [];
+      for (const m of list) { G.combat.heal(m, m.maxHp * H.heal / 100, { noNumber: true }); greenFlare(m.pos.x, m.pos.z, { column: 2, scale: 0.6, lightOn: false }); }
+      if (list.length) G.stats.addBuff({ id: 'sharedShell', name: G.talents?.nameOf('gc_geteilteHuelle') || 'Geteilte Hülle', icon: 'ossuaryShell', stats: { minionDmgPct: H.dmg }, dur: H.dur });
+    }
     const x = p.pos.x, z = p.pos.z;
     GC.fx.ribs.ring(x, z, { n: 9, r: 1.15, h: 1.5, hold: 0.25, close: 0.45 });
     GC.fx.sigils.add(x, z, { style: SIGIL.raise, r0: 0.5, r: 2.2, dur: 0.9, fadeOut: 0.5, intensity: 1.0 });

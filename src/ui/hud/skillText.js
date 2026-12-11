@@ -1,5 +1,6 @@
 // Player-facing skill descriptions (Resonanz-Pfade, Story-Bibel §6) for HUD tooltips (DESIGN §4). Used when the skill system does not provide its
 // own text (G.skills.describe(id) / barInfo entry `desc` win when present).
+import { G } from '../../core/G.js';
 
 export const SKILL_TEXT = {
   // Glutwächter
@@ -33,5 +34,38 @@ export const SKILL_TEXT = {
   dreadWail: 'Stoße einen Störschrei aus, der die Gegner um dich herum in Panik fliehen lässt.',
   paleLegion: 'Jeder Gefallene in weitem Umkreis kehrt für 15 Sekunden als Echo zurück.',
 };
+
+const SKILL_TEXT_EN = {
+  sunder: 'A heavy blow with a crystal-shod weapon that strikes everything in a wide arc before you. Builds Ember; critical hits hurl enemies back.',
+  bulwarkRush: 'Charge behind your shield to the target point, knocking enemies aside and stunning them.',
+  ironCyclone: 'Whirl with your weapon outstretched and tear apart everything around you. Drains Ember while held; you can move while whirling.',
+  skyfall: 'Leap to the target and slam into the ground. Enemies at the landing point take damage and are stunned.',
+  warCry: 'A roar that echoes through the Weave: hardens your armor, sharpens your blows, builds Ember and routs weak enemies.',
+  earthsplitter: 'Tear a faultline open before you. A heartbeat later it breaks beneath your enemies.',
+  chainHook: 'Hurl a glowing chain that drags the first enemy it hits to you.',
+  anvilDrop: 'Bring a seal of pure ember down on the target area. After a short delay it crushes everything below.',
+  wrathOfIron: 'For 10 seconds the legacy of Uldrun wakes in you: larger, faster, and every blow sends out a shockwave.',
+  cinderBolt: 'Throw a thread of ember that sets its target alight. Cheap to cast.',
+  rimeBurst: 'Release a weave of frost around you that chills enemies; enough cold freezes them solid.',
+  arcLash: 'Sparks leap from enemy to enemy, striking up to five targets and shocking them.',
+  veilStep: 'Step through a thread of the Weave and reappear at the cursor.',
+  pyreLine: 'Sew a wall of fire across your aim that burns everything standing in it.',
+  emberComet: 'Call down a burning comet. It lands after a moment, devastates a large area and leaves the ground burning.',
+  shardstorm: 'Unleash a cone of piercing ice shards.',
+  stormcall: 'Tie a storm node: for 6 seconds lightning strikes enemies around you at random.',
+  heavensBreak: 'Tear the sky open: twelve comets rain down on the target area.',
+  boneShards: 'Fire a fan of three echo shards. Every hit yields a little Essence.',
+  bonewake: 'Call the echo of a nearby fallen creature to fight at your side (up to 8).',
+  carrionBlast: 'The signatures of the fallen near the cursor break open and deal damage based on the life of the creature.',
+  marrowLance: 'Hurl a lance of condensed echo that pierces every enemy in its path.',
+  wiltingCurse: 'Disrupt the Weave in an area: enemies inside deal 30% less damage and take 15% more.',
+  ossuaryShell: 'Wrap yourself in a resonance shell that absorbs damage while circling shards strike nearby enemies.',
+  barrowGolem: 'Condense many echoes into a colossus that taunts and batters enemies.',
+  dreadWail: 'Let out a discordant wail that sends the enemies around you fleeing in panic.',
+  paleLegion: 'Every fallen creature in a wide radius returns as an echo for 15 seconds.',
+};
+
+/** Beschreibung einer Fähigkeit in der Sprache des Spielers. */
+export const skillText = (id) => (G.i18n?.getLocale?.() === 'en' ? SKILL_TEXT_EN : SKILL_TEXT)[id] || '';
 
 export const RESOURCE_NAMES = { rage: 'Glut', mana: 'Resonanz', essence: 'Essenz' };
