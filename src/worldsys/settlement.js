@@ -12,7 +12,7 @@ import { TOWN_WORKERS, WORKER_RANKS, PROMOTION_COSTS } from './settlementWorkers
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 import { SETTLEMENT_INCIDENTS, calculateDefenseScore, pickNextIncident, registerSettlementIncident, getIncidentText, MAJOR_CRISES, pickNextMajorCrisis, registerMajorCrisis, getMajorCrisisText, calculateMasterCrisisChance } from './settlementCrises.js?v=79';
 import { SETTLEMENT_MASTERPIECES, getMasterpieceForBuilding, getMasterpieceText, registerMasterpiece } from './settlementMasterpieces.js?v=79';
-import { buildConstructedPlot, putPiece } from './settlementPlots.js?v=28';
+import { buildConstructedPlot, putPiece } from './settlementPlots.js?v=29';
 import {
   ARMORY_TIERS,
   DEFENSE_DOCTRINES,
@@ -2384,8 +2384,17 @@ export class SettlementManager {
     const now = performance.now() * 0.001;
     for (const p of this.plots.values()) {
       if (p.crystalMesh) {
-        p.crystalMesh.position.y = (p.def.id === 'arcane_forge' ? 2.2 : 1.4) + Math.sin(now * 2.1 + p.def.x) * 0.14;
+        const baseY = p.crystalBaseY ?? (p.def.id === 'arcane_forge' ? 2.2 : 1.4);
+        p.crystalMesh.position.y = baseY + Math.sin(now * 2.1 + p.def.x) * 0.14;
         p.crystalMesh.rotation.y += dt * 0.9;
+      }
+      if (p.ringOuter) {
+        p.ringOuter.rotation.y += dt * 0.55;
+        p.ringOuter.rotation.z += dt * 0.22;
+      }
+      if (p.ringInner) {
+        p.ringInner.rotation.y -= dt * 0.82;
+        p.ringInner.rotation.x += dt * 0.34;
       }
     }
 

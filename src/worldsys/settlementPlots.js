@@ -23,6 +23,30 @@ export function putPiece(plotGroup, glbPath, pieceName, lx = 0, lz = 0, rot = 0,
   return node;
 }
 
+/** Helper to place a bespoke custom `.glb` building inside `plotGroup` in local coordinates. */
+export async function putCustomGLB(plotGroup, glbPath, lx = 0, lz = 0, rot = 0, scale = 1, ly = 0) {
+  if (!G.assets?.loadGLB) return null;
+  try {
+    const gltf = await G.assets.loadGLB(glbPath);
+    if (!gltf?.scene) return null;
+    const node = gltf.scene.clone(true);
+    node.position.set(lx, ly, lz);
+    node.rotation.y = rot;
+    if (scale !== 1) node.scale.setScalar(scale);
+    node.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+    plotGroup.add(node);
+    return node;
+  } catch (err) {
+    console.warn('[settlement] custom GLB failed:', glbPath, err);
+    return null;
+  }
+}
+
 /** Helper to place a nature `.gltf` asset inside `plotGroup` in local coordinates. */
 export async function putNature(plotGroup, assetId, lx, lz, scale = 1, rot = 0) {
   if (!G.nature) return null;
@@ -86,45 +110,50 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
       }
 
       case 'druid_sanctuary': {
-        putPiece(plotGroup, FIELDS_GLB, 'wayside_shrine', 0, -0.6, 0, 1.15);
-        await putNature(plotGroup, 'birch_1', -1.9, -1.2, 0.8);
-        await putNature(plotGroup, 'flowers_a', -1.2, 1.1, 1.1);
-        await putNature(plotGroup, 'flowers_b', 1.2, 1.0, 1.1);
-        await putNature(plotGroup, 'bush_flowers', 1.8, -0.8, 0.95);
+        const ghScale = level === 1 ? 0.84 : (level === 2 ? 0.94 : 1.04);
+        const gh = await putCustomGLB(plotGroup, 'assets/models/custom/building_druid_greenhouse.glb', 0, -0.35, 0, ghScale);
+        if (gh) {
+          const crystal = gh.getObjectByName('GreenhouseCrystal');
+          if (crystal) {
+            record.crystalMesh = crystal;
+            record.crystalBaseY = crystal.position.y;
+          }
+        }
+        await putNature(plotGroup, 'flowers_a', -2.6, 1.9, 1.15);
+        await putNature(plotGroup, 'flowers_b', 2.6, 1.9, 1.15);
+        await putNature(plotGroup, 'bush_flowers', 3.1, -0.8, 0.95);
         if (level >= 2) {
-          const crystal = putPiece(plotGroup, PROPS_GLB, 'shrine_crystal', 0, 0, 0, 1.25, 1.35);
-          record.crystalMesh = crystal;
-          await putNature(plotGroup, 'maple_1', 2.0, -1.4, 0.82);
-          await putNature(plotGroup, 'clover', 0, 1.2, 1.2);
-          await putNature(plotGroup, 'mushroom_gold', -1.6, 0.4, 1.15);
+          await putNature(plotGroup, 'birch_1', -3.4, -1.6, 0.82);
+          await putNature(plotGroup, 'clover', -1.4, 2.5, 1.2);
+          await putNature(plotGroup, 'mushroom_gold', 2.2, 2.2, 1.15);
+          await putCustomGLB(plotGroup, 'assets/models/custom/decor_herb_rack.glb', -2.9, 0.9, 0.5, 1.0);
         }
         if (level >= 3) {
-          putPiece(plotGroup, PROPS_GLB, 'portal_ring', 0, -0.6, 0, 0.95);
-          await putNature(plotGroup, 'oak_1', 0, -2.2, 0.85);
-          await putNature(plotGroup, 'fern', -2.1, 0.9, 1.2);
-          await putNature(plotGroup, 'fern', 2.1, 0.9, 1.2);
+          await putNature(plotGroup, 'maple_1', 3.5, -1.8, 0.85);
+          await putNature(plotGroup, 'fern', -2.8, 2.3, 1.2);
+          await putNature(plotGroup, 'fern', 2.8, 2.3, 1.2);
+          await putCustomGLB(plotGroup, 'assets/models/custom/decor_flower_planter.glb', 2.9, 1.0, -0.4, 1.0);
         }
         break;
       }
 
       case 'royal_stables': {
-        putPiece(plotGroup, TOWN_GLB, 'merchant_stall', 0, -1.8, Math.PI, 0.85);
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', -2.0, -1.8, 0, 0.95);
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', 2.0, -1.8, 0, 0.95);
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', -3.2, 0, Math.PI / 2, 0.95);
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', 3.2, 0, Math.PI / 2, 0.95);
-        putPiece(plotGroup, FIELDS_GLB, 'hay_bale', -1.8, -1.1, 0.4, 1.0);
-        putPiece(plotGroup, FIELDS_GLB, 'haystack', 2.0, -1.1, 0.2, 0.65);
+        const stScale = level === 1 ? 0.88 : (level === 2 ? 0.96 : 1.04);
+        await putCustomGLB(plotGroup, 'assets/models/custom/building_royal_stables.glb', 0, -1.65, 0, stScale);
+        // Offene Koppelzäune seitlich vom Vorhof, damit Tiere & Held freien Zugang haben
+        putPiece(plotGroup, TOWN_GLB, 'fence_town', -3.6, 0.7, Math.PI / 2, 0.95);
+        putPiece(plotGroup, TOWN_GLB, 'fence_town', 3.6, 0.7, Math.PI / 2, 0.95);
+        putPiece(plotGroup, FIELDS_GLB, 'hay_bale', -3.0, 1.8, 0.35, 0.95);
         if (level >= 2) {
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -2.8, 1.6, 0, 0.9);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 2.8, 1.6, 0, 0.9);
-          putPiece(plotGroup, TOWN_GLB, 'lamp_post', 0, 1.8, 0, 0.95);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -3.4, 2.3, 0, 0.92);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 3.4, 2.3, 0, 0.92);
+          putPiece(plotGroup, TOWN_GLB, 'lamp_post', 2.9, 2.1, 0, 0.95);
         }
         if (level >= 3) {
-          putPiece(plotGroup, PROPS_GLB, 'brazier', -2.6, 1.9, 0, 1.05);
-          putPiece(plotGroup, PROPS_GLB, 'brazier', 2.6, 1.9, 0, 1.05);
-          await putNature(plotGroup, 'birch_2', -3.4, -1.8, 0.75);
-          await putNature(plotGroup, 'maple_2', 3.4, -1.8, 0.75);
+          putPiece(plotGroup, PROPS_GLB, 'brazier', -3.1, 2.5, 0, 1.0);
+          putPiece(plotGroup, PROPS_GLB, 'brazier', 3.1, 2.5, 0, 1.0);
+          await putNature(plotGroup, 'birch_2', -4.2, -1.8, 0.78);
+          await putNature(plotGroup, 'maple_2', 4.2, -1.8, 0.78);
         }
         break;
       }
@@ -186,25 +215,27 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
       }
 
       case 'ember_monument': {
-        putPiece(plotGroup, PROPS_GLB, 'shrine_base', 0, 0, 0, 1.35);
-        const crystal = putPiece(plotGroup, PROPS_GLB, 'shrine_crystal', 0, 0, 0, 1.35, 1.4);
-        record.crystalMesh = crystal;
-        putPiece(plotGroup, PROPS_GLB, 'brazier', -1.9, 1.4, 0, 1.1);
-        putPiece(plotGroup, PROPS_GLB, 'brazier', 1.9, 1.4, 0, 1.1);
-        putPiece(plotGroup, TOWN_GLB, 'ground_cobble_patch', 0, 0, 0, 1.4);
+        putPiece(plotGroup, TOWN_GLB, 'ground_cobble_patch', 0, 0, 0, 1.55);
+        const monScale = level === 1 ? 0.86 : (level === 2 ? 0.95 : 1.05);
+        const mon = await putCustomGLB(plotGroup, 'assets/models/custom/building_order_monument.glb', 0, 0, 0, monScale);
+        if (mon) {
+          const crystal = mon.getObjectByName('MonumentCrystal');
+          if (crystal) {
+            record.crystalMesh = crystal;
+            record.crystalBaseY = crystal.position.y;
+          }
+          record.ringOuter = mon.getObjectByName('MonumentRingOuter') || null;
+          record.ringInner = mon.getObjectByName('MonumentRingInner') || null;
+        }
         if (level >= 2) {
-          putPiece(plotGroup, PROPS_GLB, 'portal_ring', 0, -0.4, 0, 1.1);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -2.4, -1.2, 0, 1.0);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 2.4, -1.2, 0, 1.0);
-          await putNature(plotGroup, 'flowers_a', -1.6, 0.2, 1.1);
-          await putNature(plotGroup, 'flowers_b', 1.6, 0.2, 1.1);
+          await putNature(plotGroup, 'flowers_a', -2.8, -1.8, 1.1);
+          await putNature(plotGroup, 'flowers_b', 2.8, -1.8, 1.1);
+          await putCustomGLB(plotGroup, 'assets/models/custom/decor_ornate_bench.glb', -3.1, -0.2, Math.PI / 2, 1.0);
+          await putCustomGLB(plotGroup, 'assets/models/custom/decor_ornate_bench.glb', 3.1, -0.2, -Math.PI / 2, 1.0);
         }
         if (level >= 3) {
-          putPiece(plotGroup, FIELDS_GLB, 'chapel_apse', 0, -1.2, 0, 0.62);
-          putPiece(plotGroup, PROPS_GLB, 'brazier', -1.9, -1.4, 0, 1.15);
-          putPiece(plotGroup, PROPS_GLB, 'brazier', 1.9, -1.4, 0, 1.15);
-          await putNature(plotGroup, 'birch_1', -2.8, -0.4, 0.8);
-          await putNature(plotGroup, 'maple_1', 2.8, -0.4, 0.8);
+          await putNature(plotGroup, 'birch_1', -3.6, 1.4, 0.82);
+          await putNature(plotGroup, 'maple_1', 3.6, 1.4, 0.82);
         }
         break;
       }
