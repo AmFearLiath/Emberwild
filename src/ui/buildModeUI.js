@@ -492,6 +492,8 @@ export class BuildModeUI {
     clear(this.sidebarTabsEl);
     for (const cat of availableCategories) {
       const isCatActive = bm.selectedCategory === cat.id;
+      const isUnlocked = G.unlocks ? G.unlocks.isCategoryUnlocked(cat.id) : true;
+      const unlockDef = !isUnlocked ? G.unlocks?.categoryDef?.(cat.id) : null;
       let count = BUILDING_BLUEPRINTS.filter(
         (b) => b.category === cat.id && (!b.allowedAreas || b.allowedAreas.includes(areaId))
       ).length;
@@ -501,11 +503,16 @@ export class BuildModeUI {
       const tabBtn = el(
         'button',
         {
-          class: `ew-build-cat-tab ${isCatActive ? 'active' : ''}`,
-          'data-tooltip-title': cat.name,
-          'data-tooltip-badge': `${count} Pläne`,
-          'data-tooltip-desc': cat.subtitle,
+          class: `ew-build-cat-tab ${isCatActive ? 'active' : ''}${isUnlocked ? '' : ' locked'}`,
+          style: isUnlocked ? undefined : 'opacity:0.48',
+          'data-tooltip-title': isUnlocked ? cat.name : `🔒 ${cat.name}`,
+          'data-tooltip-badge': isUnlocked ? `${count} Pläne` : 'Gesperrt',
+          'data-tooltip-desc': isUnlocked ? cat.subtitle : (unlockDef?.hint || 'Durch Quests freischaltbar.'),
           onclick: () => {
+            if (!isUnlocked) {
+              G.ui?.toast?.(unlockDef?.hint || `${cat.name} wird durch eine Quest freigeschaltet.`);
+              return;
+            }
             bm.setCategory(cat.id);
             this.render();
           },

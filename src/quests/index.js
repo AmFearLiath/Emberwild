@@ -258,6 +258,7 @@ export class QuestSystem {
         if (!this._quiet) setTimeout(() => G.sagas?._fragment?.(frag), 900);
       }
     }
+    if (!opts.noReward) G.unlocks?.grantForQuest?.(q.id, { silent: this._quiet });
     if (!this._quiet) {
       this._banner(G.t?.('quests_ui.complete') || 'Quest Complete', G.t?.(`quests.${q.id}.title`) || q.title);
       const p = G.player;

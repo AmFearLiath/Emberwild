@@ -11,6 +11,7 @@ import enDict from './data/locales/en.js';
 import { Settings } from './core/settings.js';
 import { Quality } from './core/quality.js';
 import { SaveSystem } from './core/save.js';
+import { UnlockSystem } from './core/unlocks.js';
 import { AssetLibrary } from './core/assets.js';
 import { Input } from './engine/input/inputSystem.js';
 import { GameLoop, ORDER } from './engine/core/gameLoop.js';
@@ -85,6 +86,7 @@ async function boot() {
   G.quality = new Quality();
   G.quality.init(params.get('quality'));
   G.save = new SaveSystem();
+  G.unlocks = new UnlockSystem();
   G.save.init();
   G.assets = new AssetLibrary();
   // Audio (ARCHITECTURE §14): the real synthesized AudioSystem. The AudioContext is created on the first
