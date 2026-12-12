@@ -861,6 +861,67 @@ export default {
         "report": "Speak with Vaelith in Hallstein"
       }
     },
+    "uldrunChorus": {
+      "title": "The Lamps of Uldrun",
+      "summary": "In Uldrun the halls stay bright because people sing in turns—yet three lamps at the outer threshold have flickered for twenty years.",
+      "description": "Step deeper into the Crystal Hall of Uldrun. Three resonance lamps stand dimmed along the outer ring because one voice has been missing for two decades. Attune all three lamps, weather the guardian surge, and listen to what answers from the smithies below.",
+      "completeText": "The lamps burn steady again—and a smith from Uldrun answered from behind the inner gate. Uldrun crystal-forging recipes are now yours.",
+      "objectives": {
+        "lamps": "Attune the three Crystal Lamps in the Crystal Hall of Uldrun",
+        "report": "Tell Vaelith what answered in the Crystal Hall"
+      }
+    },
+    "handUnderArdun": {
+      "title": "The Outline of a Hand",
+      "summary": "The last stone wall from this very year stands in a remote province of Mondrach—with fresh mortar, a larger thumbprint matching yours, and a Rift echoing nearby.",
+      "description": "Gerlach plotted every mason's hollow on his chart: one finger was missing. Travel to the assigned border province of Mondrach, inspect the stone with fresh mortar, then enter a Weave Rift via Hallstein's obelisk to free the trapped echo.",
+      "completeText": "Fresh mortar from this year—and the echo carried your father's cadence. Rift attunement is now unlocked.",
+      "objectives": {
+        "mortar": "Inspect the stone with fresh mortar in Mondrach (world map)",
+        "echo": "Enter a Weave Rift and free the trapped echo",
+        "report": "Bring the echo's words to Gerlach in Hallstein"
+      }
+    },
+    "tactmasterChoir": {
+      "title": "The Tactmaster of Malsken",
+      "summary": "The Crown's Tactmaster is attempting to strike a province node by force in Malsken—risking another vanished village.",
+      "description": "Tamsin's scouts bring urgent news from Malsken: royal resonance anchors have been driven around a province sanctuary. Travel to the threatened Malsken province, douse both anchors, and defeat the Tactmaster's Crystal Construct.",
+      "completeText": "Two anchors shattered and the village still stands on every map. The free provinces have granted Hallstein a Royal Charter.",
+      "objectives": {
+        "anchors": "Douse both resonance anchors in Malsken (world map)",
+        "report": "Report the province's rescue to Tamsin in Hallstein"
+      }
+    },
+    "kingBeneathStone": {
+      "title": "The King Beneath the Stone",
+      "summary": "At the northern lectern of the Crystal Hall lies the truth about King Ulrek of Uldrun—why he never returned, and what he holds back beneath the stone.",
+      "description": "Return to the Crystal Hall of Uldrun and breach the northern vault. Face the Deep Vault Seal Warden and read King Ulrek's final ledger—the plan written for a child of both worlds.",
+      "completeText": "King Ulrek did not vanish—he is holding the deepest seal until you are ready to share the weight. Uldrun's legacy stands open before you.",
+      "objectives": {
+        "lectern": "Defeat the Deep Vault Warden and read King Ulrek's lectern in Uldrun",
+        "report": "Speak with Vaelith in Hallstein"
+      }
+    },
+    "wildTamer": {
+      "title": "Tracks in the Weave",
+      "summary": "Wild mounts in Brannmark are leaving faint ember tracks where the weave touches the grass.",
+      "description": "Tamsin heard of a wild herd near a Brannmark province whose lead stallion carries pure ember in its hooves. Follow the track on the world map and bring word back to Hallstein.",
+      "completeText": "Wild mounts with ember in their blood—our stables will never be the same.",
+      "objectives": {
+        "track": "Inspect the ember track in Brannmark (world map)",
+        "report": "Return to Tamsin in Hallstein"
+      }
+    },
+    "riftSurvey": {
+      "title": "Ticking in the Rift",
+      "summary": "Gerlach built a crystal chronometer to measure how time bends inside a Weave Rift.",
+      "description": "Enter a Weave Rift from Hallstein's obelisk and activate Gerlach's chronometer inside. Return with the reading.",
+      "completeText": "It neither gained nor lost a second—it simply ticked louder. Just as the old sailors said.",
+      "objectives": {
+        "chrono": "Activate the Veil Chronometer inside a Weave Rift",
+        "report": "Bring the reading to Gerlach in Hallstein"
+      }
+    },
     "fatherNotes": {
       "title": "Ulrek's Scattered Notes",
       "summary": "Your father left more than one letter. Gerlach has found hints of five more notes signed \"U.\".",

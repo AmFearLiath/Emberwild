@@ -6,11 +6,14 @@ import { G } from '../core/G.js';
 import { loadWorld, world as worldManifest } from '../data/worldIndex.js';
 
 export const QUEST_ROUTE_SPECS = {
-  brokenWeave_1: { stateId: 1, minDanger: 1, preferBurg: true },  // Brannmark (erstes Dorf)
-  brokenWeave_2: { stateId: 1, minDanger: 2, preferBurg: true },  // Brannmark (zweite Provinz)
-  eightNames_1:  { stateId: 4, minDanger: 2, preferBurg: true },  // Stille Lande (Ordensprovinz)
-  crownListens_1:{ stateId: 3, minDanger: 2, preferBurg: true },  // Malsken (Kronprovinz)
-  beyondTheVeil_1:{ stateId: 6, minDanger: 3, preferBurg: true }, // Mondrach (Schleier-Rand)
+  brokenWeave_1:    { stateId: 1, minDanger: 1, preferBurg: true }, // Brannmark (erstes Dorf)
+  brokenWeave_2:    { stateId: 1, minDanger: 2, preferBurg: true }, // Brannmark (zweite Provinz)
+  eightNames_1:     { stateId: 4, minDanger: 2, preferBurg: true }, // Stille Lande (Ordensprovinz)
+  crownListens_1:   { stateId: 3, minDanger: 2, preferBurg: true }, // Malsken (Kronprovinz)
+  beyondTheVeil_1:  { stateId: 6, minDanger: 3, preferBurg: true }, // Mondrach (Schleier-Rand)
+  handUnderArdun_1: { stateId: 6, minDanger: 3, preferBurg: true }, // Mondrach (frischer Mörtel)
+  tactmasterChoir_1:{ stateId: 3, minDanger: 3, preferBurg: true }, // Malsken (bedrohte Provinz)
+  wildTamer_1:      { stateId: 1, minDanger: 1, preferBurg: true }, // Brannmark (Nebenquest Tierwelt)
 };
 
 function ensureStore() {

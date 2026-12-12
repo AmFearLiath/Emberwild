@@ -84,4 +84,39 @@ export const STORY_PROPS = [
   { id: 'uldrunThreshold', quest: 'songFromTheDeep', kind: 'crystal', area: 'uldrun',
     at: { x: 0, z: -8 }, label: 'Resonanzkern von Uldrun („U.“)', sub: 'story.touch', dialog: false,
     surge: { mix: [{ type: 'shieldbearerObsidian', n: 2 }, { type: 'knightMolten', n: 2 }, { type: 'archer', n: 3 }], toast: 'story.silent_one' }, color: 0x8fd8ff },
+
+  // ── Akt IV: Unter dem Stein (Uldrun, Ulreks Spur & Malskens Taktmeister) ───────────────────────────────────
+  { id: 'uldrunLamp1', quest: 'uldrunChorus', notify: 'uldrunLamp', kind: 'crystal', area: 'uldrun',
+    at: { x: -11, z: -4 }, label: 'Kristalllampe von Uldrun (West)', sub: 'story.touch', dialog: false, color: 0x7ad6ff },
+  { id: 'uldrunLamp2', quest: 'uldrunChorus', notify: 'uldrunLamp', kind: 'crystal', area: 'uldrun',
+    at: { x: 11, z: -4 }, label: 'Kristalllampe von Uldrun (Ost)', sub: 'story.touch', dialog: false,
+    surge: { mix: [{ type: 'shieldbearerObsidian', n: 2 }, { type: 'archer', n: 3 }], toast: 'story.silent_one' }, color: 0x7ad6ff },
+  { id: 'uldrunLamp3', quest: 'uldrunChorus', notify: 'uldrunLamp', kind: 'crystal', area: 'uldrun',
+    at: { x: 0, z: -13 }, label: 'Kristalllampe von Uldrun (Nord)', sub: 'story.touch', dialog: false,
+    surge: { mix: [{ type: 'knightMolten', n: 2 }, { type: 'golem', n: 1 }], toast: 'story.silent_one' }, color: 0xa6e8ff },
+
+  { id: 'freshMortarStone', quest: 'handUnderArdun', kind: 'stone', area: 'province', provinceKey: 'handUnderArdun_1',
+    at: { x: -9, z: -9 }, label: 'Letzter Stein mit frischem Mörtel', sub: 'story.touch', dialog: false, color: 0xffe4b8 },
+  { id: 'riftEcho', quest: 'handUnderArdun', kind: 'crystal', area: 'rift',
+    at: { room: 0 }, label: 'Gefangenes Echo im Geflechtriss', sub: 'story.touch', dialog: false,
+    surge: { mix: [{ type: 'ghoulCharred', n: 4 }, { type: 'imp', n: 4 }, { type: 'knight', n: 2 }], toast: 'story.cache_wake' }, color: 0xc894ff },
+
+  { id: 'tactmasterAnchor1', quest: 'tactmasterChoir', notify: 'tactmasterAnchor', kind: 'brazier', area: 'province', provinceKey: 'tactmasterChoir_1',
+    at: { x: 11, z: 6 }, label: 'Resonanz-Anker des Taktmeisters (Ost)', sub: 'story.douse', dialog: false,
+    surge: ORDER_GUARD(), color: 0xffb85c },
+  { id: 'tactmasterAnchor2', quest: 'tactmasterChoir', notify: 'tactmasterAnchor', kind: 'brazier', area: 'province', provinceKey: 'tactmasterChoir_1',
+    at: { x: -11, z: 6 }, label: 'Resonanz-Anker des Taktmeisters (West)', sub: 'story.douse', dialog: false,
+    surge: { mix: [{ type: 'knight', n: 2 }, { type: 'shieldbearerObsidian', n: 2 }],
+      extras: [{ type: 'knightMolten', dx: 0, dz: 5, rank: 'rare', name: 'Taktmeister-Wachwerk der Krone' }], toast: 'story.order_guard' }, color: 0xff944d },
+
+  { id: 'ulrekLectern', quest: 'kingBeneathStone', kind: 'note', area: 'uldrun',
+    at: { x: 0, z: -15 }, label: 'König Ulreks Pult (Tiefenkammer)', sub: 'story.touch', dialog: false,
+    surge: { mix: [{ type: 'shieldbearerObsidian', n: 2 }, { type: 'archer', n: 3 }],
+      extras: [{ type: 'golem', dx: 0, dz: 6, rank: 'rare', name: 'Siegelwächter der Tiefenkammer' }], toast: 'story.silent_one' }, color: 0x9fd8ff },
+
+  // ── Neue Nebenquests: Tierwelt & Geflechtriss ──────────────────────────────────────────────────────────────
+  { id: 'wildTrack', quest: 'wildTamer', kind: 'spark', area: 'province', provinceKey: 'wildTamer_1',
+    at: { x: 6, z: 11 }, label: 'Glutspur eines wilden Leithengstes', sub: 'story.touch', dialog: false, color: 0x9ae6b4 },
+  { id: 'riftChronometer', quest: 'riftSurvey', kind: 'crystal', area: 'rift',
+    at: { room: 0 }, label: 'Schleier-Chronometer (Zeitmessung)', sub: 'story.touch', dialog: false, color: 0xd8f0ff },
 ];

@@ -861,6 +861,67 @@ export default {
         "report": "Sprich mit Vaelith in Hallstein"
       }
     },
+    "uldrunChorus": {
+      "title": "Die Lampen von Uldrun",
+      "summary": "In Uldrun bleibt es hell, weil die Bewohner reihum singen – doch drei Kristalllampen an der äußeren Schwelle flackern seit zwanzig Jahren.",
+      "description": "Steige tiefer in die Kristallhalle von Uldrun hinab. Drei Resonanzlampen am äußeren Ring glimmen nur schwach, weil seit zwei Jahrzehnten genau eine Stimme fehlt. Stimme alle drei Lampen ein, bestehe die Tiefenwächter und lausche der Antwort aus den Schmieden darunter.",
+      "completeText": "Die Lampen brennen wieder ruhig – und hinter dem inneren Tor antwortete ein Tiefenschmied aus Uldrun. Die Uldrun-Kristallschmiede und ihre Tiefenrezepte stehen dir nun offen.",
+      "objectives": {
+        "lamps": "Stimme die drei Kristalllampen in der Kristallhalle von Uldrun ein",
+        "report": "Berichte Vaelith in Hallstein von der Antwort aus der Tiefe"
+      }
+    },
+    "handUnderArdun": {
+      "title": "Der Umriss einer Hand",
+      "summary": "In einer entlegenen Provinz von Mondrach steht die letzte Mauer aus diesem Jahr – mit frischem Mörtel, einem größeren Daumenabdruck mit deinen Linien und einem nahen Geflechtriss.",
+      "description": "Gerlach hat alle Mulden des Steinmetzen auf der Karte verbunden: Ein Finger fehlte noch. Reise in die zugewiesene Grenzprovinz von Mondrach, untersuche den Stein mit dem frischen Mörtel und betritt danach über Hallsteins Rissobelisk einen Geflechtriss, um das gefangene Echo zu befreien.",
+      "completeText": "Frischer Mörtel aus diesem Jahr – und das Echo trug denselben Takt wie dein Vater. Die Geflechtriss-Einstimmung ist nun freigeschaltet.",
+      "objectives": {
+        "mortar": "Untersuche den Stein mit frischem Mörtel in Mondrach (Weltkarte)",
+        "echo": "Betritt einen Geflechtriss und befreie das gefangene Echo",
+        "report": "Bring Gerlach in Hallstein die Worte des Echos"
+      }
+    },
+    "tactmasterChoir": {
+      "title": "Der Taktmeister von Malsken",
+      "summary": "Der Taktmeister der Krone versucht in Malsken, einen Provinzknoten gewaltsam anzuschlagen – ein ganzes Dorf droht von der Karte zu verschwinden.",
+      "description": "Tamsins Kundschafter bringen Eilnachricht aus Malsken: Königliche Resonanz-Anker wurden rund um das Heiligtum einer Provinz in den Boden getrieben. Reise in die bedrohte Provinz in Malsken, lösche beide Anker und bezwinge das Taktmeister-Wachwerk.",
+      "completeText": "Beide Anker sind zerbrochen und das Dorf steht noch auf jeder Karte. Die freien Provinzen verleihen Hallstein den Freibrief für Handel und Schutz.",
+      "objectives": {
+        "anchors": "Lösche beide Resonanz-Anker des Taktmeisters in Malsken (Weltkarte)",
+        "report": "Melde Tamsin in Hallstein die Rettung der Provinz"
+      }
+    },
+    "kingBeneathStone": {
+      "title": "Der König unter dem Stein",
+      "summary": "Am nördlichen Pult der Kristallhalle liegt die Wahrheit über König Ulrek von Uldrun – warum er nie zurückkehrte und was er unter dem Stein zurückhält.",
+      "description": "Kehre in die Kristallhalle von Uldrun zurück und brich das Siegel der Tiefenkammer. Stelle dich dem Siegelwächter und lies König Ulreks letztes Pultbuch – den Plan für ein Kind beider Welten.",
+      "completeText": "König Ulrek ist nicht verschwunden – er hält das tiefste Siegel, bis du bereit bist, die Last mit ihm zu teilen. Ulreks Vermächtnis steht dir nun offen.",
+      "objectives": {
+        "lectern": "Bezwinge den Siegelwächter und lies König Ulreks Pult in Uldrun",
+        "report": "Sprich mit Vaelith in Hallstein"
+      }
+    },
+    "wildTamer": {
+      "title": "Spuren im Geflecht",
+      "summary": "Wilde Reittiere in der Brannmark hinterlassen glimmende Hufspuren, wo das Geflecht das Gras berührt.",
+      "description": "Tamsin hörte von einer wilden Herde in einer Provinz der Brannmark, deren Leithengst reine Glut in den Hufen trägt. Folge der Spur auf der Weltkarte und bring Nachricht nach Hallstein.",
+      "completeText": "Wilde Reittiere mit Glut im Blut – unsere Stallungen werden nie wieder dieselben sein.",
+      "objectives": {
+        "track": "Untersuche die Glutspur in der Brannmark (Weltkarte)",
+        "report": "Kehr zu Tamsin nach Hallstein zurück"
+      }
+    },
+    "riftSurvey": {
+      "title": "Das Ticken im Riss",
+      "summary": "Gerlach hat ein Kristall-Chronometer gebaut, um zu messen, wie sich die Zeit in einem Geflechtriss verhält.",
+      "description": "Betritt über den Rissobelisk in Hallstein einen Geflechtriss und aktiviere darin Gerlachs Chronometer. Bring ihm das Messergebnis zurück.",
+      "completeText": "Es ging weder vor noch nach – es tickte nur lauter. Genau wie die alten Seeleute erzählten.",
+      "objectives": {
+        "chrono": "Aktiviere das Schleier-Chronometer in einem Geflechtriss",
+        "report": "Bring Gerlach in Hallstein die Messung"
+      }
+    },
     "fatherNotes": {
       "title": "Ulreks verstreute Notizen",
       "summary": "Dein Vater hat mehr als einen Brief hinterlassen. Gerlach hat Hinweise auf fünf weitere Notizen gefunden, gezeichnet „U.“.",

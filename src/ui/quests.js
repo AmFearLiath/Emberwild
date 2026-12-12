@@ -252,13 +252,16 @@ export class QuestLog {
     const area = (cur?.area !== 'town' && cur?.area) || away?.area || 'town';
     this._head({ area, title: qt(q), kicker: T(q.kind === 'main' ? 'kick_main' : 'kick_side'), who: giver, whoId: q.giver, seal: st === 'done' ? T('seal_done') : st === 'available' ? T('seal_open') : null, sealCls: st === 'available' ? 'open' : '' });
     const en = (G.i18n?.getLocale?.() || 'de') === 'en';
-    const ACT3_ROUTE = {
+    const PROVINCE_ROUTES = {
       brokenWeave: ['brokenWeave_1', 'brokenWeave_2'],
       eightNames: ['eightNames_1'],
       crownListens: ['crownListens_1'],
       beyondTheVeil: ['beyondTheVeil_1'],
+      handUnderArdun: ['handUnderArdun_1'],
+      tactmasterChoir: ['tactmasterChoir_1'],
+      wildTamer: ['wildTamer_1'],
     };
-    const routeKeys = ACT3_ROUTE[id];
+    const routeKeys = PROVINCE_ROUTES[id];
     const dynLoc = routeKeys && st === 'active'
       ? routeKeys.map((k) => questProvinceLabel(k)).filter(Boolean).join(' · ')
       : null;
