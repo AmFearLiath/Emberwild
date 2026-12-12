@@ -27,7 +27,22 @@ export class AssetLibrary {
     if (this.gltf.has(path)) return this.gltf.get(path);
     if (!this.has(path) && !opts.force) return Promise.reject(new Error(`asset not present: ${path}`));
     const once = () => new Promise((resolve, reject) => {
-      this.loader.load(path, (g) => { this.markShared(g.scene); resolve(g); }, undefined, reject);
+      this.loader.load(path, (g) => {
+        if (path.startsWith('assets/models/custom/') && g?.scene) {
+          g.scene.traverse((o) => {
+            if (!o.isMesh || !o.material) return;
+            const mats = Array.isArray(o.material) ? o.material : [o.material];
+            for (const m of mats) {
+              if (typeof m.emissiveIntensity === 'number' && m.emissiveIntensity > 1.0) {
+                // Sanfte Dämpfung verhindert überstrahlenden Bloom bei Laternen, Fenstern, Feuern & Kristallen
+                m.emissiveIntensity = 0.82 + Math.min(0.42, (m.emissiveIntensity - 1.0) * 0.12);
+              }
+            }
+          });
+        }
+        this.markShared(g.scene);
+        resolve(g);
+      }, undefined, reject);
     });
     // one retry: assets may be re-exported while the game runs (dev), a transient failure must not stick
     const p = once().catch(() => new Promise((r) => setTimeout(r, 250)).then(once));

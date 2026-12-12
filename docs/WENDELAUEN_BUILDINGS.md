@@ -42,15 +42,15 @@ Bevölkerungswachstum, Steuereinnahmen & lebendige Weiler-Atmosphäre.
 
 ---
 
-## Kategorie 4: Tierzucht, Gestüt & Bestiarium-Außenstellen *(Geplant)*
+## Kategorie 4: Tierzucht, Gestüt & Bestiarium-Außenstellen *(Abgeschlossen)*
 Verbindung zu Reittieren `[H]` und Gen-/Kreaturenforschung `[U]`.
 
 | Status | Gebäude | Blueprint-ID | GLB-Datei | Funktion & Boni |
 | :---: | :--- | :--- | :--- | :--- |
-| [ ] | **Große Reittier- & Pferdekoppel** | `prov_mount_paddock_lg` | `prov_mount_paddock_lg.glb` | Großes Gehege mit Unterstand & Hindernissen; +Reittier-Bindung & Tempo |
-| [ ] | **Wildtier-Forschungsstation (Bestiarium)** | `prov_bestiary_outpost` | `prov_bestiary_outpost.glb` | Beobachtungsturm & Proben-Labor; +Bestiarium-EP & Proben |
-| [ ] | **Schaf- & Rinderweide mit Hirtenhütte** | `prov_livestock_pasture` | `prov_livestock_pasture.glb` | Hirtenhütte, Futterraufe & Weidezaun; +14 Nahrung, +8 Gold |
-| [ ] | **Falknerei & Späher-Voliere** | `prov_falconry_tower` | `prov_falconry_tower.glb` | Holzturm mit Sitzstangen; +10 Wehrkraft, +Karten-Aufklärung |
+| [x] | **Große Reittier- & Pferdekoppel** | `prov_mount_paddock_lg` | `prov_mount_paddock_lg.glb` | Großes Gehege mit Unterstand & Hindernissen; +Reittier-Bindung & Tempo |
+| [x] | **Wildtier-Forschungsstation (Bestiarium)** | `prov_bestiary_outpost` | `prov_bestiary_outpost.glb` | Beobachtungsturm & Proben-Labor; +Bestiarium-EP & Proben |
+| [x] | **Schaf- & Rinderweide mit Hirtenhütte** | `prov_livestock_pasture` | `prov_livestock_pasture.glb` | Hirtenhütte, Futterraufe & Weidezaun; +14 Nahrung, +8 Gold |
+| [x] | **Falknerei & Späher-Voliere** | `prov_falconry_tower` | `prov_falconry_tower.glb` | Holzturm mit Sitzstangen; +10 Wehrkraft, +Karten-Aufklärung |
 
 ---
 

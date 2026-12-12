@@ -3047,6 +3047,95 @@ export const BUILDING_BLUEPRINTS = [
       { glb: 'assets/models/custom/prov_village_well.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
     ],
   },
+  // ---------------------------------------------------------------------------
+  // WENDELAUEN PROVINZ-GEBÄUDE — KATEGORIE 4: TIERZUCHT, GESTÜT & BESTIARIUM
+  // ---------------------------------------------------------------------------
+  {
+    id: 'prov_mount_paddock_lg',
+    name: 'Große Reittier- & Pferdekoppel',
+    subtitle: 'Weitläufiges Gehege mit Unterstand, Sprunghindernis & Tränke',
+    category: 'husbandry',
+    svg: BLUEPRINT_SVGS.mount_paddock,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 55, stone: 25, gold: 75 },
+    footprint: { radius: 3.8, colliderRadius: 1.9 },
+    workSteps: 3,
+    stats: {
+      production: { gold: 10 },
+      heroBuff: { moveSpeedPct: 6 },
+      bonusLabel: '+6% Reittempo · +Reittier-Bindung · +10 Gold',
+    },
+    desc: 'Großzügige Reittierkoppel mit überdachtem Holzunterstand, Trainings-Sprunghindernis, Steintränke und frischem Heu.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_mount_paddock_lg.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_bestiary_outpost',
+    name: 'Wildtier-Forschungsstation (Bestiarium)',
+    subtitle: 'Beobachtungsturm, Proben-Labor, Glaskolben & Futterstelle',
+    category: 'husbandry',
+    svg: BLUEPRINT_SVGS.herbalist,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 50, stone: 30, essence: 15, gold: 90 },
+    footprint: { radius: 3.5, colliderRadius: 1.8 },
+    workSteps: 3,
+    stats: {
+      production: { essence: 12, gold: 8 },
+      bonusLabel: '+12 Essenz · +Bestiarium-EP & Gen-Proben',
+    },
+    desc: 'Außenposten der Bestiarium-Forschung mit Beobachtungsturm samt Fernrohr, Proben-Werkbank, leuchtenden Essenz-Kolben und Wildtier-Futterstelle.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_bestiary_outpost.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_livestock_pasture',
+    name: 'Schaf- & Rinderweide mit Hirtenhütte',
+    subtitle: 'Hirtenhütte, überdachte Futterraufe, Weidezaun & Wollballen',
+    category: 'husbandry',
+    svg: BLUEPRINT_SVGS.sheep_pen,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 45, stone: 20, gold: 60 },
+    footprint: { radius: 3.7, colliderRadius: 1.9 },
+    workSteps: 3,
+    stats: {
+      production: { food: 14, gold: 8 },
+      bonusLabel: '+14 Nahrung · +8 Gold (Wolle & Milch)',
+    },
+    desc: 'Idyllische Viehweide mit kleiner strohgedeckter Hirtenhütte, überdachter Heuraufe, Weidezaun und gestapelten Wollballen.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_livestock_pasture.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_falconry_tower',
+    name: 'Falknerei & Späher-Voliere',
+    subtitle: 'Achteckiger Turm mit offener Voliere, Sitzstangen & Späherbanner',
+    category: 'husbandry',
+    svg: BLUEPRINT_SVGS.watchtower,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 45, stone: 40, gold: 85 },
+    footprint: { radius: 2.8, colliderRadius: 1.4 },
+    workSteps: 3,
+    stats: {
+      defense: 10,
+      production: { gold: 6 },
+      bonusLabel: '+10 Wehrkraft · +Karten-Aufklärung & Frühwarnung',
+    },
+    desc: 'Hoher Falknereiturm mit offener Balkon-Voliere, Sitzstangen für Jagdfalken, Falkner-Blöcken und wehendem Späherbanner.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_falconry_tower.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
 ];
 
 /**

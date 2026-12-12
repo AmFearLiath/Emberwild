@@ -188,7 +188,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
         coreMesh.material = coreMesh.material.clone();
         coreMesh.material.color?.setHex(hex);
         coreMesh.material.emissive?.setHex(hex);
-        coreMesh.material.emissiveIntensity = 2.6;
+        coreMesh.material.emissiveIntensity = 1.15;
       }
       if (lightRef?.light) lightRef.light.color?.setHex?.(hex);
     };

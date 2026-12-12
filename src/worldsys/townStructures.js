@@ -29,8 +29,8 @@ export const TOWN_STRUCTURE_DEFS = [
       { node: 'woodpile', lx: -4.6, ly: 0, lz: -4.1, rot: 0.7 },
     ],
     lights: [
-      { lx: 0, ly: 1.9, lz: 0, color: 0xffa24a, intensity: 48, distance: 22, flicker: 0.2 },
-      { lx: 0, ly: 0.9, lz: 0, color: 0xff7a2a, intensity: 12, distance: 6, flicker: 0.4 },
+      { lx: 0, ly: 1.9, lz: 0, color: 0xffa24a, intensity: 26, distance: 20, flicker: 0.16 },
+      { lx: 0, ly: 0.9, lz: 0, color: 0xff7a2a, intensity: 8, distance: 6, flicker: 0.25 },
     ],
     flames: [
       { lx: 0, ly: 0.35, lz: 0, scale: 1.15 },

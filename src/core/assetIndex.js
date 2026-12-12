@@ -250,5 +250,9 @@ export const ASSET_INDEX = [
   'assets/models/custom/prov_manor_house.glb',
   'assets/models/custom/prov_roadside_inn.glb',
   'assets/models/custom/prov_village_well.glb',
+  'assets/models/custom/prov_mount_paddock_lg.glb',
+  'assets/models/custom/prov_bestiary_outpost.glb',
+  'assets/models/custom/prov_livestock_pasture.glb',
+  'assets/models/custom/prov_falconry_tower.glb',
   'src/data/text/tips.js',
 ];
