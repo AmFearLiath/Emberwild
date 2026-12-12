@@ -484,8 +484,13 @@ export class BuildModeUI {
       (cat) => !cat.allowedAreas || cat.allowedAreas.includes(areaId)
     );
 
-    if (!availableCategories.some((c) => c.id === bm.selectedCategory) && availableCategories.length > 0) {
-      bm.selectedCategory = availableCategories[0].id;
+    const firstUnlocked = availableCategories.find((c) => !G.unlocks || G.unlocks.isCategoryUnlocked(c.id));
+    if (
+      (!availableCategories.some((c) => c.id === bm.selectedCategory)
+        || (G.unlocks && !G.unlocks.isCategoryUnlocked(bm.selectedCategory)))
+      && firstUnlocked
+    ) {
+      bm.selectedCategory = firstUnlocked.id;
     }
 
     // 1. Render Tabs above the cards (Pure Icons with Gothic Tooltips)

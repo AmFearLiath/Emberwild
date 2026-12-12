@@ -148,7 +148,18 @@ export function buildVillage(o) {
     return true;
   };
 
-  const tintHex = prof.palette?.tint || null;
+  const tintColor = prof.palette?.tint ? new THREE.Color(prof.palette.tint) : null;
+  const matCache = new Map();
+  const getTintedMat = (mt) => {
+    if (!mt || !tintColor) return mt;
+    let cached = matCache.get(mt);
+    if (!cached) {
+      cached = mt.clone();
+      cached.color?.multiply?.(tintColor);
+      matCache.set(mt, cached);
+    }
+    return cached;
+  };
   const lanternHex = prof.lanternColor || 0xffb764;
   /** Stück setzen (prüft nicht), Nav sperren, Fußabdruck merken. */
   const place = (id, x, z, rot, { scale = 1, block = true } = {}) => {
@@ -162,13 +173,8 @@ export function buildVillage(o) {
       if (!m.isMesh) return;
       m.castShadow = true;
       m.receiveShadow = true;
-      if (tintHex && m.material && f.kit === TOWN_GLB && (id.startsWith('house_') || id === 'forge' || id === 'healer_hut')) {
-        if (Array.isArray(m.material)) {
-          m.material = m.material.map((mt) => { const c = mt.clone(); c.color?.multiply?.(new THREE.Color(tintHex)); return c; });
-        } else {
-          m.material = m.material.clone();
-          m.material.color?.multiply?.(new THREE.Color(tintHex));
-        }
+      if (tintColor && m.material && f.kit === TOWN_GLB && (id.startsWith('house_') || id === 'forge' || id === 'healer_hut')) {
+        m.material = Array.isArray(m.material) ? m.material.map(getTintedMat) : getTintedMat(m.material);
       }
     });
     village.add(n);

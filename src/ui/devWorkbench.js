@@ -225,6 +225,27 @@ const PLAY_PRESETS = [
     },
   },
   {
+    id: 'act4_ulrek',
+    title: 'Akt IV · König unter dem Stein',
+    sub: 'Stufe 28 · Uldrun offen · Ulreks Pult aktiv',
+    run: () => {
+      G.debug?.setLevel?.(28);
+      ['aleitsHint', 'ashAtTheGate', 'silentBell', 'beneathChapel', 'whatSleeps', 'intoHollow', 'ashKing',
+        'firstBuilders', 'crossingStreams', 'firstWater', 'threeNodes', 'vaelithUnbound', 'orderOfSilence', 'silentStation', 'oathAtTheSeal',
+        'brokenWeave', 'eightNames', 'crownListens', 'beyondTheVeil', 'songFromTheDeep',
+        'uldrunChorus', 'handUnderArdun', 'tactmasterChoir',
+      ].forEach((q) => {
+        if (G.quests?.rec?.(q)) G.quests.rec(q).state = 'done';
+        G.unlocks?.grantForQuest?.(q, { silent: true });
+      });
+      G.quests?.refresh?.();
+      G.debug?.openVaelith?.(true);
+      G.character && (G.character.gold = Math.max(G.character.gold || 0, 22000));
+      G.debug?.teleport?.('uldrun');
+      G.ui?.toast?.('Szenario: Akt IV · König unter dem Stein (Stufe 28)');
+    },
+  },
+  {
     id: 'endgame_max',
     title: 'Endgame · Voll-Ausbau',
     sub: 'Stufe 30 · Alle Talente · Legendäres Set · +25.000 Gold',
@@ -274,6 +295,7 @@ export class DevWorkbench {
       update: (dt) => this.update(dt),
       onOpen: () => {
         this._refreshDynamicViews();
+        this._refreshUnlocksAndRoutes?.();
       },
       onClose: () => {
         hideItemTooltip();
@@ -810,6 +832,7 @@ export class DevWorkbench {
       }
     };
     renderRouteRow();
+    this._refreshUnlocksAndRoutes = () => { renderUnlockChips(); renderRouteRow(); };
 
     pane.appendChild(el('div', { class: 'wb-card' },
       el('div', { class: 'wb-card-hdr' },

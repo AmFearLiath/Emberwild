@@ -235,6 +235,18 @@ export const DIALOGUE = {
     ] },
   ],
   vaelith: [
+    { when: { kingBeneathStone: 'done' }, lines: [
+      'König Ulrek von Uldrun. Vierhundert Jahre lang habe ich mich gefragt, ob noch jemand unter dem Stein den Mut hat, eine Tür nicht nur zuzuschlagen, sondern offen zu halten.',
+      'Er trägt das tiefste Siegel allein, bis du bereit bist. Und diesmal steigen wir nicht im Krieg hinab, sondern mit einem Namen und einem Versprechen.',
+    ] },
+    { when: { kingBeneathStone: 'active' }, lines: [
+      'Hinter den drei Lampen der Kristallhalle liegt die Tiefenkammer – und darin das Pult deines Vaters. Der Siegelwächter dort kennt nur einen Befehl: niemanden vorbeizulassen, der nicht beide Welten in sich trägt.',
+      'Geh hinab. Lies, was Ulrek für dich hinterlassen hat.',
+    ] },
+    { when: { uldrunChorus: 'active' }, lines: [
+      'In Uldrun brennen die Lampen nicht mit Öl, sondern mit Gesang. Reihum, Tag und Nacht. Seit zwanzig Jahren fehlt an der äußeren Schwelle ein Takt – und drei Lampen flackern.',
+      'Stimme sie in der Kristallhalle ein. Wenn jemand da unten noch wach ist, wird er es hören.',
+    ] },
     { when: { songFromTheDeep: 'done' }, lines: [
       'Der Grundton unter Hallstein hat sich verändert. Er klingt nicht mehr wie ein Echo – er antwortet.',
       'In der Kristallhalle von Uldrun war der Mörtel noch jung, und dein Takt hat die Schwelle geschlossen. Wenn du hinabsteigst, um Ulrek zu suchen, gehe ich mit dir – als Zeuge, nicht als Herr.',
@@ -585,6 +597,13 @@ export const DIALOGUE = {
   ],
 
   mirela: [
+    { when: { tactmasterChoir: 'done' }, lines: [
+      'Zwei Anker zerbrochen, das Taktmeister-Wachwerk in Trümmern, und die ganze Provinz jubelt Hallstein zu. Weißt du, was ein Freibrief der freien Provinzen wert ist? Mehr als jede Truhe in Malsken.',
+    ] },
+    { when: { tactmasterChoir: 'active' }, lines: [
+      'Keine Zeit für Scherze. Der Taktmeister von Malsken hat Resonanz-Anker um ein Provinzdorf geschlagen. Wenn er sie gleichzeitig zündet, verschwindet der Ort wie damals – spurlos.',
+      'Reite los, lösche beide Anker und zerlege sein Wachwerk, bevor der Chor einsetzt.',
+    ] },
     { when: { crownListens: 'done' }, lines: [
       'Ein zweiter Stuhl aus Kristall neben dem Thron von Malsken – und dein Name in der Lehne. Da hilft kein Würfelspiel mehr, da hilft nur Vorsprung.',
       'Meine Karawanen fahren ab heute in deine Provinz-Außenposten, und im Hof stehen Stallungen für deine besten Reittiere bereit.',
@@ -651,6 +670,13 @@ export const DIALOGUE = {
   ],
 
   hesk: [
+    { when: { handUnderArdun: 'done' }, lines: [
+      'Frischer Mörtel aus diesem Jahr… und ein Echo im Geflechtriss, das deinen Takt sang. Ulrek war hier, vor wenigen Monden. Und er hat die Tür einen Spalt breit offengelassen.',
+    ] },
+    { when: { handUnderArdun: 'active' }, lines: [
+      'Ich habe jede Mulde des Steinmetzen auf meiner großen Karte verbunden – es fehlt genau der Daumen. In Mondrach steht der letzte Stein, mit frischem Mörtel. Und dahinter reißt ein Geflechtriss auf.',
+      'Sieh dir den Stein an und folge dem Echo durch unseren Rissobelisk.',
+    ] },
     { when: { beyondTheVeil: 'done' }, lines: [
       'Die Naht in Mondrach ist geschlossen, doch ich vergesse das Ticken der Uhren nicht. Als wollte die Zeit sichergehen, dass man sie noch hört.',
       'Unsere Wehrmeister haben deine Pläne aus der Grenzfestung übernommen: Mauern, Wachtürme und die Meister-Rezepte der Schmiede sind nun freigegeben.',

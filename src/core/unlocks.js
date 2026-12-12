@@ -103,6 +103,26 @@ export const UNLOCK_DEFS = {
     name: 'Zugang zur Kristallhalle von Uldrun',
     hint: 'Freigeschaltet durch „Das Lied aus der Tiefe“.',
   },
+  feat_uldrun_forge: {
+    id: 'feat_uldrun_forge', kind: 'feature', quest: 'uldrunChorus',
+    name: 'Uldrun-Kristallschmiede & Tiefenrezepte',
+    hint: 'Freigeschaltet durch „Die Lampen von Uldrun“ (Akt IV).',
+  },
+  feat_rift_attunement: {
+    id: 'feat_rift_attunement', kind: 'feature', quest: 'handUnderArdun',
+    name: 'Geflechtriss-Einstimmung & Echo-Resonanz',
+    hint: 'Freigeschaltet durch „Der Umriss einer Hand“ (Akt IV).',
+  },
+  feat_royal_charter: {
+    id: 'feat_royal_charter', kind: 'feature', quest: 'tactmasterChoir',
+    name: 'Freibrief der Provinzen (Handel & Schutz)',
+    hint: 'Freigeschaltet durch „Der Taktmeister von Malsken“ (Akt IV).',
+  },
+  feat_ulrek_legacy: {
+    id: 'feat_ulrek_legacy', kind: 'feature', quest: 'kingBeneathStone',
+    name: 'Ulreks Vermächtnis (Meisterstufe Uldrun)',
+    hint: 'Freigeschaltet durch „Der König unter dem Stein“ (Akt IV).',
+  },
 };
 
 const CAT_TO_UNLOCK = Object.fromEntries(
