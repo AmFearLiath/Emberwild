@@ -210,6 +210,7 @@ export const ASSET_INDEX = [
   'assets/outfits/models/Ranger_Female.gltf',
   'assets/outfits/models/Ranger_Male.gltf',
   'assets/models/custom/monument_resonanzhalle.glb',
+  'assets/models/custom/cathedral_wendelauen.glb',
   'assets/models/custom/prop_hearth_campfire.glb',
   'assets/models/custom/wall_hallstein_walkable.glb',
   'assets/models/custom/gate_hallstein.glb',

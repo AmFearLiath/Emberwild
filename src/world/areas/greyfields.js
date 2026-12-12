@@ -270,37 +270,37 @@ export default {
     }
     for (const [x, z] of [[-78, -46], [-44, -75], [-57, -45], [-79, -74]]) kit.place('deadTree', x, z, { height: rng.range(6, 9) });
     kit.place('waypointStone', -30, -37, { rot: PI / 2 });
-    await ctx.progress(0.5, 'Errichte die Resonanzhalle…');
+    await ctx.progress(0.5, 'Errichte die Große Kathedrale der Wendelauen…');
 
-    // Neues Haupt-Monument in den Wendelauen (Blender-GLB): Die Resonanzhalle der Ersten Erbauer
+    // Gigantische gotische Kathedrale der Wendelauen (Blender-GLB mit eigenen PBR-Texturen)
     let chapelRec = null;
     let monumentBell = null;
     let monumentCore = null;
     let monumentTime = 0;
     try {
-      const mGltf = await G.assets.loadGLB('assets/models/custom/monument_resonanzhalle.glb');
+      const mGltf = await G.assets.loadGLB('assets/models/custom/cathedral_wendelauen.glb');
       if (mGltf?.scene) {
         const mon = mGltf.scene.clone(true);
-        mon.name = 'monument_resonanzhalle';
+        mon.name = 'cathedral_wendelauen';
         mon.position.set(CHAPEL.x, 0, CHAPEL.z);
-        mon.scale.setScalar(1.08);
+        mon.scale.setScalar(1.0);
         mon.traverse((m) => {
           if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
           if (m.name === 'ResonanceBell') monumentBell = m;
           if (m.name === 'CrystalCore') monumentCore = m;
         });
         group.add(mon);
-        nav.blockBox(CHAPEL.x, CHAPEL.z, 7.6, 9.6, 0);
-        chapelRec = { tags: { entrance: { x: CHAPEL.x, z: CHAPEL.z + 11.4 } } };
-        kit.addFlame({ x: CHAPEL.x - 4.1, y: 2.05, z: CHAPEL.z + 9.9, scale: 1.15 });
-        kit.addFlame({ x: CHAPEL.x + 4.1, y: 2.05, z: CHAPEL.z + 9.9, scale: 1.15 });
-        kit.addLight({ x: CHAPEL.x - 4.1, y: 3.0, z: CHAPEL.z + 9.9, color: 0xffa855, intensity: 32, distance: 15, flicker: 0.12 });
-        kit.addLight({ x: CHAPEL.x + 4.1, y: 3.0, z: CHAPEL.z + 9.9, color: 0xffa855, intensity: 32, distance: 15, flicker: 0.12 });
-        kit.addLight({ x: CHAPEL.x, y: 9.8, z: CHAPEL.z + 8.6, color: 0x7ad8ff, intensity: 26, distance: 15, flicker: 0.04 });
+        nav.blockBox(CHAPEL.x, CHAPEL.z, 8.2, 11.2, 0);
+        chapelRec = { tags: { entrance: { x: CHAPEL.x, z: CHAPEL.z + 13.8 } } };
+        kit.addFlame({ x: CHAPEL.x - 4.4, y: 2.15, z: CHAPEL.z + 12.6, scale: 1.05 });
+        kit.addFlame({ x: CHAPEL.x + 4.4, y: 2.15, z: CHAPEL.z + 12.6, scale: 1.05 });
+        kit.addLight({ x: CHAPEL.x - 4.4, y: 3.1, z: CHAPEL.z + 12.6, color: 0xffa855, intensity: 18, distance: 14, flicker: 0.10 });
+        kit.addLight({ x: CHAPEL.x + 4.4, y: 3.1, z: CHAPEL.z + 12.6, color: 0xffa855, intensity: 18, distance: 14, flicker: 0.10 });
+        kit.addLight({ x: CHAPEL.x, y: 13.6, z: CHAPEL.z + 12.2, color: 0xdcb97a, intensity: 16, distance: 16, flicker: 0.03 });
       }
-    } catch (e) { console.warn('[greyfields] monument_resonanzhalle fallback', e); }
+    } catch (e) { console.warn('[greyfields] cathedral_wendelauen fallback', e); }
     if (!chapelRec) chapelRec = kit.place('chapel', CHAPEL.x, CHAPEL.z, { rot: 0 });
-    keepOut.push({ x: CHAPEL.x, z: CHAPEL.z, r: 10.5 }, { x: CHAPEL.x, z: CHAPEL.z + 10, r: 5.5 });
+    keepOut.push({ x: CHAPEL.x, z: CHAPEL.z, r: 12.5 }, { x: CHAPEL.x, z: CHAPEL.z + 12.0, r: 6.0 });
     const cryptRec = kit.place('cryptStairs', -4, -101, { rot: 0 });
     kit.place('brazier', -24.2, -84.2, { scale: 1.1 });
     kit.place('brazier', -15.8, -84.2, { scale: 1.1 });
