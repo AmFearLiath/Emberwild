@@ -28,14 +28,14 @@ export class AssetLibrary {
     if (!this.has(path) && !opts.force) return Promise.reject(new Error(`asset not present: ${path}`));
     const once = () => new Promise((resolve, reject) => {
       this.loader.load(path, (g) => {
-        if (path.startsWith('assets/models/custom/') && g?.scene) {
+        if ((path.startsWith('assets/models/custom/') || path === 'assets/models/env_town.glb' || path === 'assets/models/env_props.glb') && g?.scene) {
           g.scene.traverse((o) => {
             if (!o.isMesh || !o.material) return;
             const mats = Array.isArray(o.material) ? o.material : [o.material];
             for (const m of mats) {
-              if (typeof m.emissiveIntensity === 'number' && m.emissiveIntensity > 1.0) {
-                // Sanfte Dämpfung verhindert überstrahlenden Bloom bei Laternen, Fenstern, Feuern & Kristallen
-                m.emissiveIntensity = 0.82 + Math.min(0.42, (m.emissiveIntensity - 1.0) * 0.12);
+              if (typeof m.emissiveIntensity === 'number' && m.emissiveIntensity > 0.95) {
+                // Sanfte Dämpfung verhindert überstrahlenden Bloom bei Laternen, Ständen, Fenstern, Feuern & Kristallen
+                m.emissiveIntensity = 0.78 + Math.min(0.30, (m.emissiveIntensity - 0.95) * 0.10);
               }
             }
           });

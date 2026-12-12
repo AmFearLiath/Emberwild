@@ -29,13 +29,13 @@ export const TOWN_STRUCTURE_DEFS = [
       { node: 'woodpile', lx: -4.6, ly: 0, lz: -4.1, rot: 0.7 },
     ],
     lights: [
-      { lx: 0, ly: 1.9, lz: 0, color: 0xffa24a, intensity: 26, distance: 20, flicker: 0.16 },
-      { lx: 0, ly: 0.9, lz: 0, color: 0xff7a2a, intensity: 8, distance: 6, flicker: 0.25 },
+      { lx: 0, ly: 1.9, lz: 0, color: 0xffa24a, intensity: 18, distance: 18, flicker: 0.14 },
+      { lx: 0, ly: 0.9, lz: 0, color: 0xff7a2a, intensity: 6, distance: 5.5, flicker: 0.22 },
     ],
     flames: [
-      { lx: 0, ly: 0.35, lz: 0, scale: 1.15 },
-      { lx: 0.32, ly: 0.3, lz: -0.22, scale: 0.75 },
-      { lx: -0.28, ly: 0.3, lz: 0.26, scale: 0.7 },
+      { lx: 0, ly: 0.35, lz: 0, scale: 0.82 },
+      { lx: 0.28, ly: 0.3, lz: -0.20, scale: 0.55 },
+      { lx: -0.24, ly: 0.3, lz: 0.22, scale: 0.52 },
     ],
     emitters: [
       { type: 'smoke', lx: 0, ly: 1.4, lz: 0, opts: { rate: 2.2, radius: 0.4, scale: 1.1 } },

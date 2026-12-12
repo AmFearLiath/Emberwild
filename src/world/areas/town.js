@@ -43,7 +43,7 @@ export default {
     skyMoonDir: [-0.62, 0.36, -0.7],
     exposure: 1.0,
     grading: { exposure: 1.06, contrast: 1.15, saturation: 0.86, lift: [0.006, 0.006, 0.009], gamma: [0.99, 1.0, 1.01], gain: [1.01, 0.995, 0.98], tint: 0xfff4ea, vignette: 0.44, grain: 0.045 },
-    bloom: { strength: 0.72, radius: 0.45, threshold: 0.85 },
+    bloom: { strength: 0.28, radius: 0.32, threshold: 1.05 },
     heroLight: { intensity: 24, offsetY: 4.8 },   // atmos: the default 36 @ 4 m blew the awnings near Bram out under bloom
     // kein Ascheregen mehr (Glutstaub gibt es nur in Verwerfungsgebieten): nur ein paar Funken und Pollen in der Luft
     ash: { density: 0.12, color: 0xd8d2c0, opacity: 0.45, wind: [0.5, 0, 0.2], fall: 0.25, size: 0.9, flutter: 0.8, emberDensity: 0.22, emberColor: 0xff9a40 },
