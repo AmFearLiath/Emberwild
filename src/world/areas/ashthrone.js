@@ -367,8 +367,26 @@ export default {
           }
         }
       },
-      dispose() { offBoss(); offRespawn(); },
+      dispose() { offBoss(); offRespawn(); try { uldrunGate?.remove?.(); } catch (e) {} },
     };
+    const uldrunGate = G.interact?.add?.({
+      id: 'ashthrone_to_uldrun',
+      x: 0, z: -12.5, r: 2.6, y: 1.5,
+      label: 'Abstieg nach Uldrun (Kristallhalle)',
+      sub: 'Schwelle betreten [F]',
+      color: '#8fd8ff',
+      onUse: () => {
+        const can = G.quests?.state?.('beyondTheVeil') === 'done'
+          || G.quests?.state?.('songFromTheDeep') === 'active'
+          || G.quests?.state?.('songFromTheDeep') === 'done'
+          || G.unlocks?.has?.('feat_uldrun_access');
+        if (!can) {
+          G.ui?.toast?.('Die Schwelle nach Uldrun ist noch versiegelt. Folge den Fäden über Ardun.');
+          return;
+        }
+        G.world?.load?.('uldrun', { from: 'ashthrone' });
+      },
+    });
     return built;
   },
 };

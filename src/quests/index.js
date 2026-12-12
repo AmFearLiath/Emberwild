@@ -19,6 +19,7 @@ import { NPCS } from '../data/text/dialogue.js';
 import { WorldQuests } from './worldQuests.js?v=3';
 import { QuestMarkers, locate } from './markers.js';
 import { nextFragment } from './sagas/threads.js';
+import { ensureAllAct3Targets } from './worldRouter.js';
 
 /** Boss / mini-boss ids that set a flag on death (contract flags). */
 export const BOSS_IDS = ['bellWarden', 'motherDrowned', 'varkhul', 'siltAbbot', 'slagjaw', 'harrowgast'];
@@ -58,7 +59,10 @@ export class QuestSystem {
     on('state:changed', ({ to }) => {
       if (to === 'menu' || to === 'create') { this.world.exit(); this.markers.hide(); }
       // ein neuer Held betritt das Gebiet, bevor G.character gesetzt ist (area:enter kam zu früh): beim Spielstart nachholen
-      else if (to === 'playing' && G.character && G.world?.id && this.world.area !== G.world.id) this._onAreaEnter(G.world.id, G.world.current?.level || 1);
+      else if (to === 'playing' && G.character) {
+        ensureAllAct3Targets().catch(() => {});
+        if (G.world?.id && this.world.area !== G.world.id) this._onAreaEnter(G.world.id, G.world.current?.level || 1);
+      }
     });
     G.save.addWriter((c) => { this._ensure(c); });
     this._installDebug();
@@ -258,6 +262,7 @@ export class QuestSystem {
         if (!this._quiet) setTimeout(() => G.sagas?._fragment?.(frag), 900);
       }
     }
+    if (!opts.noReward) G.unlocks?.grantForQuest?.(q.id, { silent: this._quiet });
     if (!this._quiet) {
       this._banner(G.t?.('quests_ui.complete') || 'Quest Complete', G.t?.(`quests.${q.id}.title`) || q.title);
       const p = G.player;

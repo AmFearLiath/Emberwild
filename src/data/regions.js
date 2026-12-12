@@ -22,6 +22,7 @@ export const REGIONS = {
       { id: 'catacombs', area: 'catacombs', map: [52, 20], travel: false, parent: 'greyfields', kind: 'crypt' },
       { id: 'hollow', area: 'hollow', map: [66, 14], travel: false, parent: 'catacombs', kind: 'shaft' },
       { id: 'ashthrone', area: 'ashthrone', map: [78, 8], travel: false, parent: 'hollow', kind: 'station' },
+      { id: 'uldrun', area: 'uldrun', map: [90, 4], travel: false, parent: 'ashthrone', kind: 'station' },
       // Schauplätze (data/sites.js, world/areas/site.js)
       { id: 'hallgrub', area: 'hallgrub', map: [82, 44], travel: true, kind: 'quarry', signpost: { landmark: 'signpost' } },
       { id: 'klause', area: 'klause', map: [20, 64], travel: true, kind: 'hermitage', signpost: { landmark: 'signpost' } },
@@ -30,12 +31,12 @@ export const REGIONS = {
       { id: 'huegelgraeber', area: 'huegelgraeber', map: [24, 12], travel: true, kind: 'barrows', signpost: { landmark: 'signpost' } },
       { id: 'stillfurt', area: 'stillfurt', map: [80, 74], travel: true, kind: 'abbey', signpost: { landmark: 'signpost' } },
     ],
-    links: [['town', 'greyfields'], ['greyfields', 'belltower'], ['greyfields', 'catacombs'], ['catacombs', 'hollow'], ['hollow', 'ashthrone']],
+    links: [['town', 'greyfields'], ['greyfields', 'belltower'], ['greyfields', 'catacombs'], ['catacombs', 'hollow'], ['hollow', 'ashthrone'], ['ashthrone', 'uldrun']],
   },
 };
 
 /** Tiefe für Treppen-Routing (tiefer = höhere Zahl). */
-export const DEPTH = { town: 0, rift: 0, greyfields: 1, belltower: 2, catacombs: 2, hollow: 3, ashthrone: 4 };
+export const DEPTH = { town: 0, rift: 0, greyfields: 1, belltower: 2, catacombs: 2, hollow: 3, ashthrone: 4, uldrun: 5 };
 
 const _placeByArea = new Map();
 for (const r of Object.values(REGIONS)) for (const p of r.places) _placeByArea.set(p.area, { ...p, region: r.id });

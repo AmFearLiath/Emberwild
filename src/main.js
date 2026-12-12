@@ -11,6 +11,7 @@ import enDict from './data/locales/en.js';
 import { Settings } from './core/settings.js';
 import { Quality } from './core/quality.js';
 import { SaveSystem } from './core/save.js';
+import { UnlockSystem } from './core/unlocks.js';
 import { AssetLibrary } from './core/assets.js';
 import { Input } from './engine/input/inputSystem.js';
 import { GameLoop, ORDER } from './engine/core/gameLoop.js';
@@ -85,6 +86,7 @@ async function boot() {
   G.quality = new Quality();
   G.quality.init(params.get('quality'));
   G.save = new SaveSystem();
+  G.unlocks = new UnlockSystem();
   G.save.init();
   G.assets = new AssetLibrary();
   // Audio (ARCHITECTURE §14): the real synthesized AudioSystem. The AudioContext is created on the first
@@ -163,6 +165,7 @@ async function boot() {
   G.world.register('belltower', () => import('./world/areas/belltower.js'), { name: 'The Chiming Tower', level: 1 });
   G.world.register('hollow', () => import('./world/areas/hollow.js'), { name: 'The Ember Shafts', level: 1 });
   G.world.register('ashthrone', () => import('./world/areas/ashthrone.js'), { name: 'The Silent Station', level: 1 });
+  G.world.register('uldrun', () => import('./world/areas/uldrun.js'), { name: 'Kristallhalle von Uldrun', level: 1 });
   G.world.register('province', () => import('./world/areas/provinceZone.js?v=6'), { name: 'Provinz-Zone', level: 1 });
   // Schauplätze der Wendelauen (Weltkonzept Ardun 6a): ein Gebiet je Eintrag in data/sites.js
   for (const [id, def] of Object.entries(SITES)) G.world.register(id, () => import('./world/areas/site.js').then((m) => ({ default: m.siteModule(id) })), { name: def.name, level: 1 });

@@ -131,6 +131,7 @@ const QUICK_AREAS = [
   { id: 'catacombs',  name: 'The Sunken Archive',   sub: 'Akt II · Dungeon (3 Ebenen)',                icon: 'bonewake',     color: '#86c4d8', levels: [1, 2, 3] },
   { id: 'hollow',     name: 'The Ember Shafts',      sub: 'Akt III · Vulkan-Schlucht (2 Ebenen)',       icon: 'cinderBolt',   color: '#ff8a48', levels: [1, 2] },
   { id: 'ashthrone',  name: 'The Silent Station',          sub: 'Finale · Boss-Arena (Ystra)',              icon: 'heavensBreak', color: '#ff5a46' },
+  { id: 'uldrun',     name: 'Kristallhalle von Uldrun',    sub: 'Akt III · Schwelle unter dem Stein',       icon: 'heavensBreak', color: '#8fd8ff' },
   { id: 'rift',       name: 'The Rift (Endgame)',      sub: 'Prozeduraler Endgame-Dungeon',               icon: 'soulDrain',    color: '#c48aff' },
 ];
 
@@ -2031,6 +2032,26 @@ export class DevPanel {
       grid.appendChild(card);
     }
     pane.appendChild(grid);
+    pane.appendChild(el('div', { class: 'dev-quick-strip', style: 'margin-bottom: 10px; border-color: rgba(143, 216, 255, 0.45);' },
+      el('span', { style: 'font-family: var(--font-display); font-size: 11px; color: #8fd8ff; letter-spacing: 0.1em; text-transform: uppercase; width: 100%;' },
+        '🔓 Freischaltungen (Baugebiete, Kategorien, Rezepte) & Uldrun:'
+      ),
+      el('button', {
+        class: 'dev-btn main',
+        text: 'Alle Freischaltungen AN (Admin)',
+        onclick: () => { G.unlocks?.setAll?.(true); G.ui?.toast?.('Alle Baugebiete, Kategorien & Rezepte freigeschaltet'); },
+      }),
+      el('button', {
+        class: 'dev-btn',
+        text: 'Admin-Freischaltung AUS',
+        onclick: () => { G.unlocks?.setAll?.(false); G.ui?.toast?.('Normale Quest-Freischaltungen aktiv'); },
+      }),
+      el('button', {
+        class: 'dev-btn',
+        text: 'Nach Uldrun teleportieren',
+        onclick: () => G.debug?.teleport?.('uldrun'),
+      }),
+    ));
     this._buildNatureQuickBar(pane);
   }
 

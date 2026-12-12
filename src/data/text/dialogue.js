@@ -235,6 +235,25 @@ export const DIALOGUE = {
     ] },
   ],
   vaelith: [
+    { when: { songFromTheDeep: 'done' }, lines: [
+      'Der Grundton unter Hallstein hat sich verändert. Er klingt nicht mehr wie ein Echo – er antwortet.',
+      'In der Kristallhalle von Uldrun war der Mörtel noch jung, und dein Takt hat die Schwelle geschlossen. Wenn du hinabsteigst, um Ulrek zu suchen, gehe ich mit dir – als Zeuge, nicht als Herr.',
+    ] },
+    { when: { songFromTheDeep: 'active' }, lines: [
+      'Unter der stillen Station liegt die erste Kammer Uldruns offen: die Kristallhalle.',
+      'Zwanzig Jahre lang fehlte im Gesang unter dem Stein genau ein Takt. Geh hinab, berühre den Resonanzkern mit dem Zeichen „U.“ – und hör dir an, ob der Gesang deinen Namen kennt.',
+    ] },
+    { when: { beyondTheVeil: 'active' }, lines: [
+      'Gerlach hat recht: In Mondrach wird der Schleier dünn. Er riecht dort nicht nach Nebel, sondern wie ein warmes Zimmer, aus dem eben noch jemand gegangen ist.',
+      'Siegel die Naht, ehe die Lichter auf der anderen Seite herausfinden, auf welcher Seite der Tür wir stehen.',
+    ] },
+    { when: { crownListens: 'active' }, lines: [
+      'Malsken prägt keine Münzen aus Güte. Wer zuhört, wo die Knoten klingen, will den Takt selbst schlagen – und ein Taktmeister am Hof hat es einmal mit dreien zugleich versucht. Das Dorf steht auf keiner Karte mehr.',
+    ] },
+    { when: { brokenWeave: 'active' }, lines: [
+      'Hallstein klingt, doch die äußeren Provinzen der Brannmark liegen stumm wie taube Glocken.',
+      'In zwei fernen Dörfern fehlen in alten Mauern einzelne Steine auf Brusthöhe. Dein Splitter passt in jede dieser Mulden. Geh und verbinde die Linie auf der Karte.',
+    ] },
     { when: { pimSparks: 'active' }, lines: [
       'Pim schickt dich mit Funken in der Hand? Dann muss ich wohl antworten.',
       'Warum Funken leuchten: Weil ein Strom, der aus dem Geflecht tritt, nicht weiß, wohin. Ein Funke ist ein Stück von mir, das sich verlaufen hat.',
@@ -423,6 +442,14 @@ export const DIALOGUE = {
     ] },
   ],
   oda: [
+    { when: { eightNames: 'done' }, lines: [
+      'Acht Namen. Aleits Großmutter hat ihr Leben lang geschwiegen, damit dieses eine Blatt nie nach Malsken fällt.',
+      'Jetzt gehörst du nicht mehr nur zu Wendelhain. Meine Kräutertische, die Elixier-Rezepte und die alten Heiligtümer stehen dir von nun an offen.',
+    ] },
+    { when: { eightNames: 'active' }, lines: [
+      'Eine herausgeschnittene Seite aus Hesmet Stillwassers erstem Register… Wenn Kaelen sie dir anvertraut, dann ist sie in den Stillen Landen gut verborgen.',
+      'Bring sie mir, sobald du das Reliquiar geöffnet hast. Ich kenne jede Handschrift deiner Mutterlinie.',
+    ] },
     { when: { oathAtTheSeal: 'done' }, lines: [
       'Ein Stein, der klingt, wenn er lügt. Ich glaube, es ist das erste Mal seit vierhundert Jahren, dass Oberwelt, Orden und Geflecht am selben Feuer gesessen haben.',
       'Ruh dich aus, Kind. Uldrun wartet seit vierhundert Jahren. Es wartet auch noch einen Abend.',
@@ -558,6 +585,14 @@ export const DIALOGUE = {
   ],
 
   mirela: [
+    { when: { crownListens: 'done' }, lines: [
+      'Ein zweiter Stuhl aus Kristall neben dem Thron von Malsken – und dein Name in der Lehne. Da hilft kein Würfelspiel mehr, da hilft nur Vorsprung.',
+      'Meine Karawanen fahren ab heute in deine Provinz-Außenposten, und im Hof stehen Stallungen für deine besten Reittiere bereit.',
+    ] },
+    { when: { crownListens: 'active' }, lines: [
+      'Siehst du diese Silbermünzen? Kalt wie Brunnenwasser, frisch aus Malsken. Überall, wo ein Knoten zu klingen beginnt, tauchen sie eine Woche später auf.',
+      'Ein Kurier des Taktmeisters hat seine Truhe in Malsken zurückgelassen. Hol mir das Hauptbuch – ich will wissen, wie viel ihm unsere Glut wert ist.',
+    ] },
     { when: { deepTraders: 'done' }, lines: [
       'Uldrun handelt noch. Weißt du, was das heißt? Neue Waren, neue Preise, neue Wetten. Und ein Vater, der Kristallfassungen bestellt. Für wen wohl?',
     ] },
@@ -616,6 +651,14 @@ export const DIALOGUE = {
   ],
 
   hesk: [
+    { when: { beyondTheVeil: 'done' }, lines: [
+      'Die Naht in Mondrach ist geschlossen, doch ich vergesse das Ticken der Uhren nicht. Als wollte die Zeit sichergehen, dass man sie noch hört.',
+      'Unsere Wehrmeister haben deine Pläne aus der Grenzfestung übernommen: Mauern, Wachtürme und die Meister-Rezepte der Schmiede sind nun freigegeben.',
+    ] },
+    { when: { beyondTheVeil: 'active' }, lines: [
+      'In Mondrach, wo drei klingende Knoten nahe genug beieinanderliegen, wird der Schleier dünn.',
+      'Auf alten Karten von Yeonewenia steht dieselbe Frage wie in unseren Büchern: Wer hat ihn gezogen? Such die Naht in Mondrach, bevor sie aufreißt.',
+    ] },
     { when: { orderOfSilence: 'active' }, lines: [
       'Stillsteine. Ich habe von ihnen gelesen. Der Orden stellt sie dort auf, wo die Ströme zu laut werden. Sie dämpfen, wie eine Hand auf einer Glocke.',
       'In Stillfurt? Dort laden sie Stillsteine, seit es den Orden gibt. Sie wollen Vaelith zurück in den Schlaf drücken. Die Steine werden bewacht sein: alte Wachwerke, die der Orden gelehrt hat zu gehorchen.',
@@ -895,6 +938,13 @@ export const DIALOGUE = {
   ],
 
   kaelen: [
+    { when: { eightNames: 'done' }, lines: [
+      'Jetzt weißt du, warum auf den neueren Abschriften nur noch sieben Gründerinnen standen. Die achte hat euch beide gerettet, lange bevor ich meine Akte schloss.',
+    ] },
+    { when: { eightNames: 'active' }, lines: [
+      'Anselm hat Wort gehalten und ein altes Ordensarchiv in den Stillen Landen genannt. Dort liegt ein versiegeltes Reliquiar mit der herausgeschnittenen achten Zeile.',
+      'Hol das Blatt und zeig es Maren – niemand in Hallstein kennt Aleits Familie so gut wie sie.',
+    ] },
     { when: { kaelenRegister: 'done' }, lines: [
       'Ich habe die Glut in der Schmiede jeden Tag gehütet, als könnte ich damit wiedergutmachen, was der Orden mit all den anderen Kindern getan hat.',
       'Du lebst. Du bist frei. Für ein Leben ist das genug Wahrheit.',
