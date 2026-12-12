@@ -811,6 +811,56 @@ export default {
         "report": "Erzähl Maren von dem Schwur"
       }
     },
+    "brokenWeave": {
+      "title": "Das gebrochene Geflecht",
+      "summary": "Hallsteins drei Knoten klingen, doch ferne Provinzen schweigen. In alten Mauern hinterließ ein Steinmetz mit grauen Augen Mulden genau für deinen Splitter.",
+      "description": "Vaelith spürt Risse in den äußeren Provinzen – und eine Spur von Steinmauern in Ardun, in denen immer ein einzelner Stein fehlt. Eine dieser Mulden liegt in den Wendelauen, eine zweite nahe der stillen Station.",
+      "completeText": "Jede Mulde zieht eine Steinlinie zur selben Hand. Jemand bereitet diesen Weg schon länger vor, als wir dachten.",
+      "objectives": {
+        "hollow": "Untersuche die Mulden des Steinmetzen (Wendelauen & stille Station)",
+        "report": "Berichte Vaelith von deinem Fund"
+      }
+    },
+    "crownListens": {
+      "title": "Die Krone hört zu",
+      "summary": "Kalte, frisch geprägte Münzen aus Malsken tauchen überall auf, wo ein Knoten klingt. Tamsin hat die Spur einer Kuriertruhe nach Stillfurt verfolgt.",
+      "description": "Am Hof von Malsken bezahlt jemand fürs Zuhören – und steckt rote Nadeln in jeden klingenden Knoten. Tamsin hörte, dass ein Kurier sein Hauptbuch beim Ordenshaus Stillfurt verborgen hat.",
+      "completeText": "Ein Kristallstuhl neben dem Thron, warmgehalten für jemanden, der zustimmt, alle Knoten zugleich anzuschlagen. Jetzt wissen wir, wer noch zuhört.",
+      "objectives": {
+        "ledger": "Birg das Hauptbuch des Kuriers aus Malsken beim Ordenshaus Stillfurt",
+        "report": "Bring Vaelith das Hauptbuch"
+      }
+    },
+    "eightNames": {
+      "title": "Die achte Frau im Register",
+      "summary": "Die älteste Abschrift des Ordensregisters nannte acht Gründerinnen, nicht sieben. Der achte Name wurde herausgeschnitten und in Stillfurt verwahrt.",
+      "description": "Kaelen erinnert sich an ein versiegeltes Reliquiar beim Ordenshaus Stillfurt, in dem herausgeschnittene Seiten des ersten Registers lagen. Maren ahnt, dass der achte Name deine eigene Herkunft berührt.",
+      "completeText": "Aleits Großmutter sprach nie vom Orden. Jetzt weiß ich, warum sie es war, die neben Wendelhain schrieb: ‚Nicht suchen. Auf meine Verantwortung.‘",
+      "objectives": {
+        "strip": "Birg den herausgeschnittenen Registerstreifen beim Ordenshaus Stillfurt",
+        "report": "Zeig Maren die Seite"
+      }
+    },
+    "beyondTheVeil": {
+      "title": "Nähte im Schleier",
+      "summary": "Wo klingende Knoten nahe beieinanderliegen, wird der Schleier dünn und trocken. Gerlach hat tief in den Glutschächten eine warme Naht geortet.",
+      "description": "Uhren ticken an der Naht lauter, und auf der anderen Seite bewegen sich Lichter – sie winken nicht, sie suchen. Untersuche die Naht auf der zweiten Ebene der Glutschächte.",
+      "completeText": "Der Schleier ist keine Mauer. Er ist ein angehaltener Atem seit vierhundert Jahren – und irgendwer wartet darauf, loslassen zu dürfen.",
+      "objectives": {
+        "seam": "Untersuche die Naht im Schleier in den Glutschächten (Ebene 2)",
+        "report": "Berichte Vaelith, was sich hinter dem Schleier bewegt"
+      }
+    },
+    "songFromTheDeep": {
+      "title": "Das Lied aus der Tiefe",
+      "summary": "Unter der stillen Station hat der ununterbrochene Gesang Uldruns eine zwanzig Jahre alte Lücke – und dein eigenes Summen passt genau in den fehlenden Takt.",
+      "description": "In der stillen Station antwortet ein frischer Siegelstein mit dem Zeichen ‚U.‘ deinem Splitter. Stimme die Schwelle nach Uldrun ein und bereite den Abstieg vor.",
+      "completeText": "Die Schwelle kennt deinen Takt, und der Stein darunter trägt noch Ulreks Abdruck. Wenn du bereit bist hinabzusteigen, wartet Uldrun.",
+      "objectives": {
+        "threshold": "Stimme die Schwelle nach Uldrun in der stillen Station ein",
+        "report": "Sprich mit Vaelith in Hallstein"
+      }
+    },
     "fatherNotes": {
       "title": "Ulreks verstreute Notizen",
       "summary": "Dein Vater hat mehr als einen Brief hinterlassen. Gerlach hat Hinweise auf fünf weitere Notizen gefunden, gezeichnet „U.“.",

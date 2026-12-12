@@ -365,6 +365,15 @@ export const ANIMAL_TIERS = {
     armorBonus: 45,
     desc: 'Gewaltige Ahnengestalt mit uralter Ausdauer und leuchtenden Runen.',
   },
+  5: {
+    tier: 5,
+    name: 'Tier V: Einzigartiges Tier',
+    shortName: 'Tier V',
+    speedBonus: 0.68,
+    staminaBonus: 100,
+    armorBonus: 75,
+    desc: 'Einzigartiges Wesen mit besonderen Eigenschaften und maximalen Werten.',
+  },
 };
 
 /**

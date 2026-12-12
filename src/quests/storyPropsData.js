@@ -65,4 +65,21 @@ export const STORY_PROPS = [
   { id: 'pimSpark1', quest: 'pimSparks', notify: 'pimSpark', kind: 'spark', area: 'town', at: { x: -21.2, z: 25.4 }, label: 'Glutfunke am Brunnen', sub: 'story.catch' },
   { id: 'pimSpark2', quest: 'pimSparks', notify: 'pimSpark', kind: 'spark', area: 'town', at: { x: -18.2, z: 3.4 }, label: 'Glutfunke an der Schmiede', sub: 'story.catch' },
   { id: 'pimSpark3', quest: 'pimSparks', notify: 'pimSpark', kind: 'spark', area: 'town', at: { structure: 'town_rift_obelisk', dx: 2.2, dz: -1.6 }, label: 'Glutfunke am Rissobelisk', sub: 'story.catch' },
+
+  // ── Akt III: Das gebrochene Geflecht & Die fünf Fäden ──────────────────────────────────────────────────────
+  { id: 'masonHollow1', quest: 'brokenWeave', notify: 'masonHollow', kind: 'stone', area: 'greyfields', at: { x: -42, z: 48 },
+    label: 'Mulde des Steinmetzen (Wendelauen)', sub: 'story.touch', dialog: false, color: 0xffe4b8 },
+  { id: 'masonHollow2', quest: 'brokenWeave', notify: 'masonHollow', kind: 'crystal', area: 'ashthrone', at: { x: -8, z: -4 },
+    label: 'Mulde des Steinmetzen (Stille Station)', sub: 'story.touch', dialog: false, color: 0xbfe4ff },
+  { id: 'malskenLedger', quest: 'crownListens', kind: 'cache', area: 'stillfurt', at: { spot: 'stone2' },
+    label: 'Kuriertruhe aus Malsken', sub: 'story.open', dialog: false, surge: ORDER_GUARD(), color: 0xffd27d },
+  { id: 'eighthNameStrip', quest: 'eightNames', kind: 'page', area: 'stillfurt', at: { spot: 'register' },
+    label: 'Herausgeschnittene Registerseite', sub: 'story.touch', dialog: false,
+    surge: { mix: [{ type: 'knight', n: 2 }, { type: 'shieldbearer', n: 2 }, { type: 'archer', n: 2 }], toast: 'story.order_guard' }, color: 0xdfe6ff },
+  { id: 'veilSeam', quest: 'beyondTheVeil', kind: 'crystal', area: 'hollow', level: 2, at: { room: 0 },
+    label: 'Naht im Schleier', sub: 'story.touch', dialog: false,
+    surge: { mix: [{ type: 'knightMolten', n: 2 }, { type: 'burrowerMagma', n: 2 }, { type: 'ghoulCharred', n: 4 }], toast: 'story.cache_wake' }, color: 0xd8f0ff },
+  { id: 'uldrunThreshold', quest: 'songFromTheDeep', kind: 'crystal', area: 'ashthrone', at: { x: 0, z: -8 },
+    label: 'Schwelle nach Uldrun („U.“)', sub: 'story.touch', dialog: false,
+    surge: { mix: [{ type: 'shieldbearerObsidian', n: 2 }, { type: 'knightMolten', n: 2 }, { type: 'archer', n: 3 }], toast: 'story.silent_one' }, color: 0x8fd8ff },
 ];

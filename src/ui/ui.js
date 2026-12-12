@@ -223,7 +223,16 @@ export class UIManager {
     // Leertaste blendet Banner und Meldungen aus (das Ausweichen bleibt erhalten)
     if (G.state === 'playing' && inp.keyPressed('Space') && !this.stack.length) this.dismissNotices();
     // F2 dev panel only in game (not over the title, intro, loading or character creation); always closable
-    if (inp.pressed('dev') && this.panels.has('dev') && (this.isOpen('dev') || ['playing', 'paused', 'dead'].includes(G.state))) this.toggle('dev');
+    if (inp.pressed('dev') && (this.panels.has('devWorkbench') || this.panels.has('dev'))) {
+      if (this.isOpen('devWorkbench')) this.close('devWorkbench');
+      else if (this.isOpen('dev')) this.close('dev');
+      else if (['playing', 'paused', 'dead'].includes(G.state)) {
+        let pref = 'devWorkbench';
+        try { if (localStorage.getItem('emberwild.f2panel') === 'classic') pref = 'dev'; } catch { /* ignore */ }
+        if (inp.shift) pref = pref === 'devWorkbench' ? 'dev' : 'devWorkbench';
+        this.open(this.panels.has(pref) ? pref : 'dev');
+      }
+    }
     if (this._bannerT > 0) { this._bannerT -= realDt; if (this._bannerT <= 0) this.bannerEl.classList.remove('show'); }
     for (const p of this.panels.values()) if (p.update && this.isOpen(p.id)) p.update(realDt);
     this.overlay.draw();

@@ -93,12 +93,28 @@ export function buildVillage(o) {
   village.name = 'village';
   group.add(village);
 
-  // ---------------------------------------------------------------- Straßen und Platz
+  // ---------------------------------------------------------------- Straßen und Platz (je nach Siedlungsprofil)
+  const prof = o.profile || {};
+  const layout = prof.layout || 'crossroads';
   const side = rng.next() < 0.5 ? -1 : 1;            // Seite der Gasse
-  const PLAZA_R = 7;
+  const PLAZA_R = layout === 'ring' ? 8.8 : layout === 'fortified' ? 8.0 : 7;
   const main = [W(27, 0), W(13, rnd(-1.5, 1.5)), W(0, 0), W(-11, rnd(-1.5, 1.5)), W(-21, rnd(-2, 2))];
-  const lane = [W(0, 0), W(rnd(-1, 1), side * 9), W(rnd(-2, 2), side * 19)];
-  const streets = [{ pts: main, w: 4.0 }, { pts: lane, w: 3.2 }];
+  let streets;
+  if (layout === 'ring') {
+    const ringPts = [];
+    for (let i = 0; i <= 8; i++) {
+      const a = (i / 8) * TAU;
+      ringPts.push(W(Math.cos(a) * 14, Math.sin(a) * 14));
+    }
+    streets = [{ pts: main, w: 4.0 }, { pts: ringPts, w: 3.1 }];
+  } else if (layout === 'twin_lane') {
+    const laneA = [W(4, 0), W(2, side * 10), W(-12, side * 11)];
+    const laneB = [W(-2, 0), W(-3, -side * 10), W(-14, -side * 10)];
+    streets = [{ pts: main, w: 4.0 }, { pts: laneA, w: 3.1 }, { pts: laneB, w: 3.1 }];
+  } else {
+    const lane = [W(0, 0), W(rnd(-1, 1), side * 9), W(rnd(-2, 2), side * 19)];
+    streets = [{ pts: main, w: 4.0 }, { pts: lane, w: 3.2 }];
+  }
   for (const s of streets) { splat.polyline(2, s.pts, s.w, 1.0, 0.95); roads.push(s); }
   splat.circle(2, C.x, C.z, PLAZA_R + 0.5, 0.9, 0.35);
   splat.circle(1, C.x, C.z, 24, 0.55, 0.5);           // festgetretener Boden im Ort
@@ -132,6 +148,8 @@ export function buildVillage(o) {
     return true;
   };
 
+  const tintHex = prof.palette?.tint || null;
+  const lanternHex = prof.lanternColor || 0xffb764;
   /** Stück setzen (prüft nicht), Nav sperren, Fußabdruck merken. */
   const place = (id, x, z, rot, { scale = 1, block = true } = {}) => {
     const f = FOOT[id];
@@ -140,7 +158,19 @@ export function buildVillage(o) {
     n.position.set(x, 0, z);
     n.rotation.y = rot;
     n.scale.setScalar(scale);
-    n.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    n.traverse((m) => {
+      if (!m.isMesh) return;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      if (tintHex && m.material && f.kit === TOWN_GLB && (id.startsWith('house_') || id === 'forge' || id === 'healer_hut')) {
+        if (Array.isArray(m.material)) {
+          m.material = m.material.map((mt) => { const c = mt.clone(); c.color?.multiply?.(new THREE.Color(tintHex)); return c; });
+        } else {
+          m.material = m.material.clone();
+          m.material.color?.multiply?.(new THREE.Color(tintHex));
+        }
+      }
+    });
     village.add(n);
     const c = Math.cos(rot), s = Math.sin(rot), ox = f.ox || 0, oz = f.oz || 0;
     const cx = x + ox * c + oz * s, cz = z - ox * s + oz * c;
@@ -163,7 +193,8 @@ export function buildVillage(o) {
     spots.merchant = { ...m, face: { x: C.x, z: C.z } };
     rects.push({ x: m.x, z: m.z, c: 1, s: 0, hw: 0.8, hd: 0.8 });
   }
-  for (const [u, v] of [[-5.6, side * 5.2], [5.8, side * 5.0]]) {
+  const bannerSpots = [[-5.6, side * 5.2], [5.8, side * 5.0], [-6.2, -side * 5.4], [6.2, -side * 5.2]].slice(0, prof.bannerCount || 2);
+  for (const [u, v] of bannerSpots) {
     const b = W(u, v);
     if (fits('banner_pole', b.x, b.z, 0, { pad: 0.2, gap: 0.8, plaza: true })) place('banner_pole', b.x, b.z, yawOf(C.x - b.x, C.z - b.z));
   }
@@ -173,12 +204,12 @@ export function buildVillage(o) {
     n.scale.set(1.7, 1, 1.7); n.rotation.y = k * 1.1; n.position.set(C.x, 0.02 + k * 0.005, C.z);
     village.add(n);
   }
-  lights.push({ x: C.x, y: 3.2, z: C.z, color: 0xffb764, intensity: 12, dist: 16 });
+  lights.push({ x: C.x, y: 3.2, z: C.z, color: lanternHex, intensity: 12, dist: 16 });
 
   // ---------------------------------------------------------------- Häuser entlang der Straßen
-  const want = Math.max(6, Math.min(12, o.houses | 0 || 8));
+  const want = Math.max(6, Math.min(13, prof.houses | 0 || o.houses | 0 || 8));
   const special = ['house_c', 'house_b'];               // Gasthaus, Haus der Ältesten (nahe am Platz)
-  if (want >= 9) special.push('forge');
+  if (want >= 9 || layout === 'fortified') special.push('forge');
   const pool = ['house_a', 'house_a', 'house_b', 'house_a', 'house_b', 'healer_hut'];
   const buildings = [];
 
@@ -256,7 +287,7 @@ export function buildVillage(o) {
     const b = roles.inn, c = Math.cos(b.rot), s = Math.sin(b.rot);
     const p = { x: b.x + (b.w / 2 + 1.4) * c, z: b.z - (b.w / 2 + 1.4) * s };
     tryPlace('barrels_stack', p.x, p.z, b.rot + Math.PI / 2, { pad: 0.3, gap: 0.8 });
-    lights.push({ x: b.door.x, y: 2.6, z: b.door.z, color: 0xffa24a, intensity: 14, dist: 12 });
+    lights.push({ x: b.door.x, y: 2.6, z: b.door.z, color: lanternHex, intensity: 14, dist: 12 });
     spots.inn = { x: b.door.x, z: b.door.z, face: { x: b.door.x - b.nx, z: b.door.z - b.nz } };
   }
   if (roles.smithy) {

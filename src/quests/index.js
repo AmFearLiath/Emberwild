@@ -18,6 +18,7 @@ import { questCatalogue } from '../core/catalog/questCatalogue.js';
 import { NPCS } from '../data/text/dialogue.js';
 import { WorldQuests } from './worldQuests.js?v=3';
 import { QuestMarkers, locate } from './markers.js';
+import { nextFragment } from './sagas/threads.js';
 
 /** Boss / mini-boss ids that set a flag on death (contract flags). */
 export const BOSS_IDS = ['bellWarden', 'motherDrowned', 'varkhul', 'siltAbbot', 'slagjaw', 'harrowgast'];
@@ -248,6 +249,15 @@ export class QuestSystem {
     const r = this.rec(q.id);
     r.state = 'done'; r.step = q.objectives.length; r.count = 0;
     if (!opts.noReward) this._reward(q);
+    if (!opts.noReward && q.thread && G.sagas?.data) {
+      const sd = G.sagas.data;
+      const frag = nextFragment(sd.threads, q.thread);
+      if (frag) {
+        sd.threads[frag.thread] = frag.n;
+        sd.frags.push({ thread: frag.thread, n: frag.n });
+        if (!this._quiet) setTimeout(() => G.sagas?._fragment?.(frag), 900);
+      }
+    }
     if (!this._quiet) {
       this._banner(G.t?.('quests_ui.complete') || 'Quest Complete', G.t?.(`quests.${q.id}.title`) || q.title);
       const p = G.player;

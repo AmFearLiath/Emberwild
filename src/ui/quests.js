@@ -8,6 +8,9 @@ import { QUESTS } from '../data/text/quests.js';
 import { NPCS } from '../data/text/dialogue.js';
 import { THREADS } from '../quests/sagas/threads.js';
 import { BONDS, MAX_ACTIVE } from '../quests/sagas/runtime.js';
+import { PACK_BY_ID } from '../quests/packs/index.js';
+import { provinceById } from '../data/worldIndex.js';
+import { placeOf } from '../data/regions.js';
 import { injectPanelCSS, setArtVars } from './inventory/panelStyle.js';
 import { coinURL } from './inventory/art.js';
 import { parchmentURL, deckleURL, vignetteURL, drawPortrait, glyph } from './journal/art.js';
@@ -192,6 +195,44 @@ export class QuestLog {
   }
   _h(t) { this.pageEl.appendChild(el('h3', {}, el('span', { text: t }))); }
   _text(t, cls = 'lead') { if (t) this.pageEl.appendChild(el('p', { class: cls, text: t })); }
+  /** Dorf- oder Stadtname auf der Weltkarte (keine Dungeon- oder Unterortsnamen). */
+  _mapPlace({ area, pid, anywhere } = {}) {
+    const en = (G.i18n?.getLocale?.() || 'de') === 'en';
+    if (anywhere) return { name: en ? 'Anywhere in the world' : 'Überall in der Welt', detail: '' };
+    let provId = pid ? +pid : 0;
+    if (!provId && area) {
+      if (area === 'province') {
+        const pz = G.playerZone || G.character?.playerZone;
+        if (pz) {
+          const town = pz.burg?.name || pz.name;
+          const detail = [pz.name && pz.name !== town ? pz.name : '', pz.stateName || ''].filter(Boolean).join(' · ');
+          return { name: town, detail };
+        }
+      } else if (placeOf(area) || area === 'rift') {
+        provId = 1;
+      }
+    }
+    if (provId) {
+      const p = provinceById(provId);
+      if (p) {
+        const town = p.burg?.name || p.name;
+        const detail = [p.name && p.name !== town ? p.name : '', p.stateName || ''].filter(Boolean).join(' · ');
+        return { name: town, detail };
+      }
+      if (provId === 1) return { name: 'Hallstein', detail: 'Wendelauen · Brannmark' };
+    }
+    return null;
+  }
+  _loc(info, label) {
+    if (!info?.name) return;
+    const en = (G.i18n?.getLocale?.() || 'de') === 'en';
+    this.pageEl.appendChild(el('div', { class: 'jr-loc' },
+      glyph('map'),
+      el('div', { class: 'jr-loc-tx' },
+        el('span', { text: `${label || (en ? 'Target location' : 'Zielort')}:` }),
+        el('b', { text: info.name }),
+        info.detail ? el('em', { text: `(${info.detail})` }) : null)));
+  }
   /** Ziele am senkrechten Faden: [{text, st: done|cur|'' , n, where}] */
   _steps(list) {
     this.pageEl.appendChild(el('div', { class: 'jr-steps' }, ...list.map((o) => el('div', { class: `jr-step ${o.st}` }, el('i'),
@@ -209,6 +250,9 @@ export class QuestLog {
     const away = q.objectives.filter((o) => o.area && o.area !== 'town').pop();
     const area = (cur?.area !== 'town' && cur?.area) || away?.area || 'town';
     this._head({ area, title: qt(q), kicker: T(q.kind === 'main' ? 'kick_main' : 'kick_side'), who: giver, whoId: q.giver, seal: st === 'done' ? T('seal_done') : st === 'available' ? T('seal_open') : null, sealCls: st === 'available' ? 'open' : '' });
+    const en = (G.i18n?.getLocale?.() || 'de') === 'en';
+    const locArea = st === 'active' ? (cur?.area || area) : st === 'available' ? (q.area || 'town') : area;
+    this._loc(this._mapPlace({ area: locArea, level: cur?.level }), st === 'done' ? (en ? 'Last area' : 'Letzter Ort') : (en ? 'Target location' : 'Zielort'));
     this._text(G.t?.(`quests.${id}.description`) || q.description);
     this._h(T('objectives'));
     const steps = [];
@@ -232,7 +276,10 @@ export class QuestLog {
   /** Questakte: gegangener Weg, Spuren, Entscheidungen, Ausgang (Daten: G.packs.journal). */
   _pack(q) {
     const Q = G.quests, id = q.id, j = G.packs.journal(id), st = Q.state(id), rec = Q.rec(id) || {}, giver = NPCS[q.giver], cur = j.cur;
+    const pack = PACK_BY_ID[id], en = (G.i18n?.getLocale?.() || 'de') === 'en';
     this._head({ area: cur?.area || q.area, title: j.title, kicker: j.chapter || T(q.kind === 'main' ? 'kick_main' : 'kick_side'), who: giver, whoId: giver ? q.giver : null, seal: st === 'done' ? T('seal_done') : st === 'available' ? T('seal_open') : null, sealCls: st === 'available' ? 'open' : '' });
+    const locSpec = st === 'active' && cur ? cur : st === 'available' && pack?.start === 'find' && pack.find ? { area: pack.find.area, pid: pack.find.province } : { area: cur?.area || q.area || 'town' };
+    this._loc(this._mapPlace(locSpec), st === 'done' ? (en ? 'Last area' : 'Letzter Ort') : (en ? 'Target location' : 'Zielort'));
     this._text(j.description);
     this._h(st === 'done' ? S('course', 'Verlauf') : T('objectives'));
     const steps = j.steps.map((text) => ({ st: 'done', text }));
@@ -263,6 +310,8 @@ export class QuestLog {
     const cmd = G.playerZone?.name || G.character?.playerZone?.name || '', done = r.prov.n && !/\d/.test(r.prov.n);
     const [a, b] = (/(\d+)\s*\/\s*(\d+)/.exec(r.prov.n || '') || []).slice(1).map(Number);
     this._head({ area: 'province', title: r.title, kicker: T('kick_prov', { name: cmd }) });
+    const pz = G.playerZone || G.character?.playerZone;
+    if (pz) this._loc(this._mapPlace({ area: 'province' }));
     this._h(T('objectives'));
     this._steps([{ st: 'cur', text: r.prov.text, n: done ? r.prov.n : b ? `${a} / ${b}` : '', bar: b ? Math.min(1, a / b) : null }]);
     this._acts(this._btn(T('on_map'), 'map', () => { G.ui.close('quests'); G.ui.map?.open?.(); }));
@@ -283,6 +332,10 @@ export class QuestLog {
       this.pageEl.appendChild(el('div', { class: 'jr-way' }, ...names.map((n, i) => el('div', { class: i < here || !s ? 'done' : i === here ? 'cur' : '' }, el('i'), el('span', { text: n })))));
     }
     this._text(s ? s.plan.summary : l.summary);
+    if (s && at) {
+      const loc = at.pid ? this._mapPlace({ pid: at.pid }) : (P ? { name: P.name, detail: P.prov || '' } : null);
+      this._loc(loc);
+    }
     if (s) {
       this._h(T('objectives'));
       this._steps([...s.notes.map((n) => ({ st: 'done', text: n })), { st: 'cur', text: at.obj, where: P && !G.sagas.here(s) ? P.full : '' }]);

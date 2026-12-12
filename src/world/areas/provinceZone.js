@@ -24,6 +24,7 @@ import { buildNode, startSurge } from '../../quests/act2.js?v=9';
 import { buildVillage, roadGapIn } from '../village.js';
 import { spawnVillagers, registerCommander } from '../villageFolk.js?v=2';
 import { houseCount } from '../../data/villagers.js';
+import { ensureProvinceProfile, provinceTierLabel } from '../provinceProfile.js';
 
 const FIELDS_GLB = 'assets/models/env_fields.glb';
 const TAU = Math.PI * 2;
@@ -198,6 +199,8 @@ export default {
       resources: { timberCamps: 2, stoneQuarries: 3, ironMines: 2 }
     };
     nameProvince(province);   // Namensschicht, auch für Provinzen aus älteren Spielständen
+    const profile = ensureProvinceProfile(province);
+    province.profile = profile;
     const node = provinceNode(province);   // der Knoten der Provinz (ersetzt den Schrein der ersten Fassung)
     G.playerZone = province;
     if (G.character) {
@@ -209,8 +212,9 @@ export default {
     const commander = getProvinceCommander(province);
     province.commander = commander;
 
+    const lang = (G.i18n?.locale || G.lang || 'de').startsWith('en') ? 'en' : 'de';
     this.name = province.fullName || province.name;
-    this.subtitle = `${province.stateName} · Gefahr: ${'★'.repeat(province.dangerLevel || 1)}`;
+    this.subtitle = `${province.stateName} · ${provinceTierLabel(profile, lang)} · Gefahr: ${'★'.repeat(province.dangerLevel || 1)}`;
     const pal = BIOME_PALETTES[province.biome] || BIOME_PALETTES.default;
     this.palette = pal;
 
@@ -315,13 +319,13 @@ export default {
     // Das Dorf: Weg vom Heiligtum bis zur Einfahrt, dann Straßen, Platz, Häuser, Felder (world/village.js)
     const vLen = Math.hypot(villagePos.x, villagePos.z) || 1;
     makeRoad({ x: villagePos.x * (1 - 27 / vLen), z: villagePos.z * (1 - 27 / vLen) }, 4.0, 0);
-    const houses = houseCount(province);
+    const houses = profile.houses || houseCount(province);
     const awayFrom = [[0, 0, 22], [campPos.x, campPos.z, 16], [minePos.x, minePos.z, 17], [ruinsPos.x, ruinsPos.z, 16],
       [farmPos.x, farmPos.z, 15], [waystonePos.x, waystonePos.z, 10], [champPos.x, champPos.z, 9]];
     let village = null;
     try {
       village = buildVillage({
-        group, nav, splat, rng, center: villagePos, toward: { x: 0, z: 0 }, roads, houses, lights: villageLights,
+        group, nav, splat, rng, center: villagePos, toward: { x: 0, z: 0 }, roads, houses, lights: villageLights, profile,
         free: (x, z) => Math.hypot(x, z) < BOUNDARY_R - 4 && awayFrom.every(([ax, az, ar]) => Math.hypot(x - ax, z - az) > ar),
       });
     } catch (e) { console.error('[province] village', e); }

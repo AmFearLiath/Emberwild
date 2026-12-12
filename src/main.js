@@ -37,6 +37,7 @@ import { SettingsPanel } from './ui/settingsPanel.js';
 import { PauseMenu } from './ui/pause.js';
 import { Hud } from './ui/hud.js?v=5';
 import { DevPanel } from './ui/devPanel.js?v=17';
+import { DevWorkbench } from './ui/devWorkbench.js';
 import { PhotoMode } from './ui/photo.js';
 import { installDevExtras } from './ui/devExtras.js';
 import { AdminDashboard } from './admin/adminDashboard.js';
@@ -178,6 +179,7 @@ async function boot() {
   const pause = new PauseMenu(); pause.init();
   const hud = new Hud(); hud.init();
   const dev = new DevPanel(); dev.init();
+  const devWorkbench = new DevWorkbench(dev); devWorkbench.init();
   const photo = new PhotoMode(); photo.init();
   G.ui.title = title; G.ui.intro = intro; G.ui.create = create; G.ui.hud = hud; G.ui.photo = photo;
 

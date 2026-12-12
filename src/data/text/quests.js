@@ -251,6 +251,72 @@ export const QUESTS = [
     turnIn: 'oda',
     completeText: 'An oath before witnesses. Aleit would have liked that. She never trusted anything that was said in the dark.',
   },
+  // ── Act III: Die verborgene Welt & Die fünf Fäden ────────────────────────
+  {
+    id: 'brokenWeave', kind: 'main', order: 15, act: 3, thread: 'stein', title: 'The Broken Weave', giver: 'vaelith',
+    requires: ['oathAtTheSeal'], autoStart: true,
+    summary: 'Hallstein\'s three nodes ring, yet distant provinces stay silent. In walls built before the Breaking, a mason with grey eyes left hollows sized for your shard.',
+    description: 'Vaelith senses fractures across the outer provinces — and a pattern of stone walls in Ardun where a single brick was always left missing. One such hollow lies in the Wendelauen, another near the Silent Station.',
+    objectives: [
+      { id: 'hollow', type: 'interact', target: 'masonHollow', count: 2, text: 'Inspect the mason\'s hollows (Wendelauen & Silent Station)' },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Report your findings to Vaelith', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 18000, gold: 2500 },
+    turnIn: 'vaelith',
+    completeText: 'Every hollow leads a line of stone toward the same hand. Someone has been preparing this road for longer than we thought.',
+  },
+  {
+    id: 'crownListens', kind: 'main', order: 16, act: 3, thread: 'krone', title: 'The Crown Listens', giver: 'mirela',
+    requires: ['brokenWeave'], autoStart: true,
+    summary: 'Cold, newly minted coins from Malsken appear wherever a node begins to ring. Tamsin traced a courier\'s chest to Stillford.',
+    description: 'Someone at the court of Malsken is paying for silence — and mapping every ringing node in red pins. Tamsin heard a courier hid his ledger near Stillford Priory.',
+    objectives: [
+      { id: 'ledger', type: 'interact', target: 'malskenLedger', count: 1, area: 'stillfurt', text: 'Recover the Malsken courier\'s ledger at Stillford Priory', marker: { area: 'stillfurt', target: 'malskenLedger' } },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Bring the ledger to Vaelith', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 20000, gold: 2800 },
+    turnIn: 'vaelith',
+    completeText: 'A crystal chair beside the throne, kept warm for someone who agrees to strike every node at once. Now we know who else is listening.',
+  },
+  {
+    id: 'eightNames', kind: 'main', order: 17, act: 3, thread: 'orden', title: 'The Eighth Name', giver: 'kaelen',
+    requires: ['crownListens'], autoStart: true,
+    summary: 'The oldest copy of the Order\'s register had eight founders, not seven. The eighth name was cut out and locked away in Stillford.',
+    description: 'Kaelen remembers a sealed reliquary beneath Stillford Priory where the Order kept pages removed from the first register. Maren suspects that eighth name touches your own bloodline.',
+    objectives: [
+      { id: 'strip', type: 'interact', target: 'eighthNameStrip', count: 1, area: 'stillfurt', text: 'Recover the cut register page at Stillford Priory', marker: { area: 'stillfurt', target: 'eighthNameStrip' } },
+      { id: 'report', type: 'talk', target: 'oda', count: 1, area: 'town', text: 'Show the page to Maren', marker: { area: 'town', target: 'oda' } },
+    ],
+    rewards: { xp: 22000, gold: 3200, item: { rarity: 'rare', slot: 'amulet' } },
+    turnIn: 'oda',
+    completeText: 'Aleit\'s grandmother never spoke of the Order. Now I know why she was the one who wrote "do not search" beside Wendelhain.',
+  },
+  {
+    id: 'beyondTheVeil', kind: 'main', order: 18, act: 3, thread: 'schleier', title: 'Seams in the Veil', giver: 'hesk',
+    requires: ['eightNames'], autoStart: true,
+    summary: 'Where ringing nodes cluster, the Veil grows thin and dry. Gerlach detected a warm seam deep in the Ember Shafts.',
+    description: 'Clocks tick louder near the seam, and lights move on the far side — not beckoning, searching. Inspect the seam on the second level of the Ember Shafts.',
+    objectives: [
+      { id: 'seam', type: 'interact', target: 'veilSeam', count: 1, area: 'hollow', level: 2, text: 'Inspect the Veil seam in the Ember Shafts (level 2)', marker: { area: 'hollow', target: 'veilSeam', level: 2 } },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Tell Vaelith what moved beyond the Veil', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 24000, gold: 3600 },
+    turnIn: 'vaelith',
+    completeText: 'The Veil is not a wall. It is a breath held for four hundred years — and something on the other side is waiting to exhale.',
+  },
+  {
+    id: 'songFromTheDeep', kind: 'main', order: 19, act: 3, thread: 'tiefe', title: 'The Song from the Deep', giver: 'vaelith',
+    requires: ['beyondTheVeil'], autoStart: true,
+    summary: 'Beneath the Silent Station, Uldrun\'s unbroken song has a twenty-year gap — and your own hum fits the missing bar.',
+    description: 'At the Silent Station, a fresh seal stone bearing "U." answers the crystal shard. Attune the Uldrun threshold and prepare for the descent.',
+    objectives: [
+      { id: 'threshold', type: 'interact', target: 'uldrunThreshold', count: 1, area: 'ashthrone', text: 'Attune the Uldrun threshold at the Silent Station', marker: { area: 'ashthrone', target: 'uldrunThreshold' } },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Speak with Vaelith at Hallstein', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 28000, gold: 4500, item: { rarity: 'legendary', slot: 'helm' } },
+    turnIn: 'vaelith',
+    completeText: 'The threshold knows your cadence, and the stone below still carries Ulrek\'s mark. When you are ready to descend, Uldrun is waiting.',
+  },
   // ── side quests ─────────────────────────────────────────────────────────
   {
     id: 'fatherNotes', kind: 'side', title: 'Ulrek\'s Scattered Notes', giver: 'hesk', requires: ['firstWater'],

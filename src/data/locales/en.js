@@ -811,6 +811,56 @@ export default {
         "report": "Tell Maren about the oath"
       }
     },
+    "brokenWeave": {
+      "title": "The Broken Weave",
+      "summary": "Hallstein's three nodes ring, yet distant provinces stay silent. In walls built before the Breaking, a mason with grey eyes left hollows sized for your shard.",
+      "description": "Vaelith senses fractures across the outer provinces — and a pattern of stone walls in Ardun where a single brick was always left missing. One such hollow lies in the Wendelauen, another near the Silent Station.",
+      "completeText": "Every hollow leads a line of stone toward the same hand. Someone has been preparing this road for longer than we thought.",
+      "objectives": {
+        "hollow": "Inspect the mason's hollows (Wendelauen & Silent Station)",
+        "report": "Report your findings to Vaelith"
+      }
+    },
+    "crownListens": {
+      "title": "The Crown Listens",
+      "summary": "Cold, newly minted coins from Malsken appear wherever a node begins to ring. Tamsin traced a courier's chest to Stillford.",
+      "description": "Someone at the court of Malsken is paying for silence — and mapping every ringing node in red pins. Tamsin heard a courier hid his ledger near Stillford Priory.",
+      "completeText": "A crystal chair beside the throne, kept warm for someone who agrees to strike every node at once. Now we know who else is listening.",
+      "objectives": {
+        "ledger": "Recover the Malsken courier's ledger at Stillford Priory",
+        "report": "Bring the ledger to Vaelith"
+      }
+    },
+    "eightNames": {
+      "title": "The Eighth Name",
+      "summary": "The oldest copy of the Order's register had eight founders, not seven. The eighth name was cut out and locked away in Stillford.",
+      "description": "Kaelen remembers a sealed reliquary beneath Stillford Priory where the Order kept pages removed from the first register. Maren suspects that eighth name touches your own bloodline.",
+      "completeText": "Aleit's grandmother never spoke of the Order. Now I know why she was the one who wrote \"do not search\" beside Wendelhain.",
+      "objectives": {
+        "strip": "Recover the cut register page at Stillford Priory",
+        "report": "Show the page to Maren"
+      }
+    },
+    "beyondTheVeil": {
+      "title": "Seams in the Veil",
+      "summary": "Where ringing nodes cluster, the Veil grows thin and dry. Gerlach detected a warm seam deep in the Ember Shafts.",
+      "description": "Clocks tick louder near the seam, and lights move on the far side — not beckoning, searching. Inspect the seam on the second level of the Ember Shafts.",
+      "completeText": "The Veil is not a wall. It is a breath held for four hundred years — and something on the other side is waiting to exhale.",
+      "objectives": {
+        "seam": "Inspect the Veil seam in the Ember Shafts (level 2)",
+        "report": "Tell Vaelith what moved beyond the Veil"
+      }
+    },
+    "songFromTheDeep": {
+      "title": "The Song from the Deep",
+      "summary": "Beneath the Silent Station, Uldrun's unbroken song has a twenty-year gap — and your own hum fits the missing bar.",
+      "description": "At the Silent Station, a fresh seal stone bearing \"U.\" answers the crystal shard. Attune the Uldrun threshold and prepare for the descent.",
+      "completeText": "The threshold knows your cadence, and the stone below still carries Ulrek's mark. When you are ready to descend, Uldrun is waiting.",
+      "objectives": {
+        "threshold": "Attune the Uldrun threshold at the Silent Station",
+        "report": "Speak with Vaelith at Hallstein"
+      }
+    },
     "fatherNotes": {
       "title": "Ulrek's Scattered Notes",
       "summary": "Your father left more than one letter. Gerlach has found hints of five more notes signed \"U.\".",

@@ -89,6 +89,12 @@
 #quests .jr-page h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(140,70,24,.55), rgba(140,70,24,0)); }
 #quests .jr-page .quote { font-style: italic; color: var(--ink2); border-left: 3px solid rgba(140,53,16,.55); padding-left: 14px; margin: 14px 0; }
 #quests .jr-page .foot { font-style: italic; color: var(--ink2); margin-top: 16px; }
+#quests .jr-loc { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 8px 14px; border: 1px solid rgba(125,84,48,.45); border-radius: 3px; background: linear-gradient(90deg, rgba(140,86,38,.14), rgba(140,86,38,.04)); color: var(--ink); }
+#quests .jr-loc .jg { width: 18px; height: 18px; flex: none; color: var(--rust); }
+#quests .jr-loc-tx { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.3; }
+#quests .jr-loc-tx span { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink2); }
+#quests .jr-loc-tx b { font-family: var(--font-display); font-weight: 700; color: #26140a; }
+#quests .jr-loc-tx em { font-style: normal; font-size: 13.5px; color: var(--ink2); }
 
 #quests .jr-step { position: relative; display: flex; gap: 15px; padding: 4px 0 7px; color: var(--ink2); }
 #quests .jr-step::before { content: ""; position: absolute; left: 8px; top: 16px; bottom: -11px; width: 2px; background: rgba(92,56,26,.4); }
