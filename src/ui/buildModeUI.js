@@ -1,5 +1,6 @@
 // Ornate Dark-Fantasy UI Sidebar & Full-Width Header for the 3D Building System ("Zitadelle & Weiler").
 import { G } from '../core/G.js';
+import { GROUND_TILE_STYLES } from '../worldsys/groundTiles.js';
 import { el, loadCSS, clear } from './dom.js';
 import {
   CROWN_MEDALLION_SVG,
@@ -686,22 +687,28 @@ export class BuildModeUI {
     }
     paletteEl.appendChild(sizeRow);
 
-    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', style: 'margin-top: 14px;', text: 'Platzierbare Bodenplatten (8 Stile)' }));
-    paletteEl.appendChild(
-      el(
-        'button',
+    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', style: 'margin-top: 14px;', text: 'Spezial-Terrain & Bodenbeläge (8)' }));
+    for (const st of Object.values(GROUND_TILE_STYLES)) {
+      const isSelected = bm.selectedBrushType === st.id;
+      const brushBtn = el(
+        'div',
         {
-          class: 'ew-build-path-size-btn',
-          style: 'width: 100%; justify-content: center; padding: 8px 10px;',
+          class: `ew-build-path-item ${isSelected ? 'active' : ''}`,
           onclick: () => {
-            bm.setPathPaintMode(false);
-            this.activeCategory = 'decor';
+            bm.setPathBrush(st.id, bm.pathBrushRadius);
             this.render();
           },
         },
-        el('span', { text: 'Pflaster-, Holz-, Moos- & Mosaik-Platten öffnen' })
-      )
-    );
+        el('div', { class: 'ew-build-path-indicator', style: `background: ${st.colorHex};` }),
+        el(
+          'div',
+          { class: 'ew-build-path-details' },
+          el('div', { class: 'ew-build-path-name', text: st.name }),
+          el('div', { class: 'ew-build-path-sub', text: st.sub })
+        )
+      );
+      paletteEl.appendChild(brushBtn);
+    }
 
     paletteEl.appendChild(
       el(

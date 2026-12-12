@@ -3,7 +3,6 @@
 import * as THREE from 'three';
 import { cloneNode, PROPS_GLB, TOWN_GLB } from './common.js';
 import { buildCustomBlueprintMeshes } from '../workshop/buildingAssembly.js';
-import { createGroundTileMesh, GROUND_TILE_STYLES } from './groundTiles.js';
 
 export const FIELDS_GLB = 'assets/models/env_fields.glb';
 
@@ -2733,28 +2732,6 @@ export const BUILDING_BLUEPRINTS = [
       { glb: 'assets/props/models/FarmCrate_Empty.gltf', node: 'FarmCrate_Empty', lx: 0.7, lz: 0.3, rot: -0.15, scale: 1.15 },
     ],
   },
-  // ---------------------------------------------------------------------------
-  // PLATZIERBARE BODENTEXTUREN & PFLASTERBELÄGE (8 prozedurale Stile, begehbar)
-  // ---------------------------------------------------------------------------
-  ...Object.values(GROUND_TILE_STYLES).map((st) => ({
-    id: `ground_tile_${st.id}`,
-    name: st.name,
-    subtitle: 'Bodenbelag & Pflaster (begehbar)',
-    category: 'decor',
-    svg: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4" fill="${st.colorHex}" stroke="#f0ca78" stroke-width="1.8"/><path d="M4 16h24M16 4v24" stroke="rgba(18,14,10,0.45)" stroke-width="1.4"/></svg>`,
-    allowedAreas: ['town', 'greyfields', 'province'],
-    cost: st.id === 'timber_deck' ? { wood: 4 } : (st.id === 'wildflower_meadow' ? { essence: 2 } : { stone: 4 }),
-    footprint: { radius: 2.0, colliderRadius: 0, isPurelyWalkable: true },
-    workSteps: 1,
-    stats: { bonusLabel: 'Begehbarer Bodenbelag (4,4 × 4,4 m)' },
-    desc: `${st.sub}. Frei platzierbar, drehbar und nahtlos mit weichen Rändern kombinierbar.`,
-    foundationScale: 0,
-    isGroundTile: true,
-    groundTileStyle: st.id,
-    groundTileSize: 4.4,
-    unlock: { type: 'free' },
-    pieces: [],
-  })),
 ];
 
 /**
@@ -2956,12 +2933,6 @@ export function buildBlueprintMeshes(blueprint, targetGroup, { includeLight = tr
       pointLight: null,
       componentNodes: res?.componentNodes || new Map(),
     };
-  }
-
-  if (blueprint.groundTileStyle) {
-    const tileMesh = createGroundTileMesh(blueprint.groundTileStyle, blueprint.groundTileSize || 4.4, 0.032);
-    targetGroup.add(tileMesh);
-    return { crystalMesh: null, pointLight: null };
   }
 
   if (includeFoundation && blueprint.foundationScale && blueprint.foundationScale > 0) {

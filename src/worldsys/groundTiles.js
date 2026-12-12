@@ -1,7 +1,6 @@
-// Prozedurale 512x512 Bodenbeläge & Pflaster-Texturen für Emberwild (Hallstein & Weiler).
-// Erzeugt gecachte Canvas-Texturen (Albedo + Bump + weiche Randmaske) für:
-//  1. Platzierbare Bodenplatten im Baumenü (8 Stile)
-//  2. Automatische, harmonisch-zufällige Verteilung passend zu den Hallstein-Vierteln.
+// Prozedurale Terrain-Bodentexturen für den "Wegebau & Pfade"-Editor in Emberwild.
+// Zeichnet 8 nahtlos gekachelte 512x512 Bodentexturen direkt auf ein welt-ausgerichtetes
+// Terrain-Overlay (1 einziges Mesh, 1 Draw-Call, weiche Pinselränder, Undo/Redo & Savegame-kompatibel).
 import * as THREE from 'three';
 
 export const GROUND_TILE_STYLES = {
@@ -10,53 +9,64 @@ export const GROUND_TILE_STYLES = {
     name: 'Königliches Kopfsteinpflaster',
     sub: 'Fächerförmiges Naturstein-Pflaster mit dunklen Fugen',
     colorHex: '#a89f91',
+    ringHex: 0xc2b8a3,
   },
   flagstone: {
     id: 'flagstone',
     name: 'Burg-Steinplatten',
     sub: 'Große behauene Quaderplatten für Burghöfe & Plätze',
     colorHex: '#8f897e',
+    ringHex: 0xa8a296,
   },
   moss_stone: {
     id: 'moss_stone',
     name: 'Bemooster Gartenweg',
     sub: 'Verwitterte Trittsteine in sattem Moos & Klee',
     colorHex: '#567848',
+    ringHex: 0x6ea358,
   },
   timber_deck: {
     id: 'timber_deck',
     name: 'Holzbohlen & Steg',
     sub: 'Gealterte Eichenbohlen mit Eisennägeln für Terrassen & Stände',
     colorHex: '#7d5a3b',
+    ringHex: 0xa87c52,
   },
   gravel_courtyard: {
     id: 'gravel_courtyard',
     name: 'Kies- & Hofbelag',
     sub: 'Feiner heller Flusskies für Gestüt, Wege & Werkhöfe',
     colorHex: '#b3a48b',
+    ringHex: 0xcfc0a4,
   },
   herringbone_brick: {
     id: 'herringbone_brick',
     name: 'Fischgrät-Ziegelpflaster',
     sub: 'Warme gebrannte Tonziegel im klassischen Fischgrätmuster',
     colorHex: '#9e563e',
+    ringHex: 0xc47256,
   },
   rune_mosaic: {
     id: 'rune_mosaic',
     name: 'Ordens-Runenmosaik',
     sub: 'Dunkler Basalt mit eingelegten Bronze- & Gold-Ornamenten',
     colorHex: '#c89b44',
+    ringHex: 0xe6b95c,
   },
   wildflower_meadow: {
     id: 'wildflower_meadow',
     name: 'Blühende Kräuterwiese',
     sub: 'Saftiges Wiesengras mit goldenen & violetten Heilblüten',
     colorHex: '#5fa04a',
+    ringHex: 0x76c45c,
   },
 };
 
-const _matCache = new Map();
-let _alphaMaskTex = null;
+export function isCustomGroundBrush(type) {
+  return !!(type && GROUND_TILE_STYLES[type]);
+}
+
+const _tileCanvasCache = new Map();
 
 function _hash(x, y, seed = 1) {
   let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041)) | 0;
@@ -64,125 +74,80 @@ function _hash(x, y, seed = 1) {
   return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
 }
 
-function _getFeatherAlphaMask() {
-  if (_alphaMaskTex) return _alphaMaskTex;
-  const S = 256;
-  const c = document.createElement('canvas');
-  c.width = S;
-  c.height = S;
-  const ctx = c.getContext('2d');
-  const img = ctx.createImageData(S, S);
-  for (let y = 0; y < S; y++) {
-    for (let x = 0; x < S; x++) {
-      const nx = (x / (S - 1)) * 2 - 1;
-      const ny = (y / (S - 1)) * 2 - 1;
-      // Superellipse (abgerundetes Quadrat) + leichte organische Kante
-      const wobble = (_hash(x >> 3, y >> 3, 91) - 0.5) * 0.08;
-      const dist = Math.pow(Math.pow(Math.abs(nx), 4) + Math.pow(Math.abs(ny), 4), 0.25) + wobble;
-      const a = Math.max(0, Math.min(1, (1.0 - dist) / 0.18));
-      const v = Math.round(a * 255);
-      const idx = (y * S + x) * 4;
-      img.data[idx] = v;
-      img.data[idx + 1] = v;
-      img.data[idx + 2] = v;
-      img.data[idx + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  _alphaMaskTex = new THREE.CanvasTexture(c);
-  _alphaMaskTex.needsUpdate = true;
-  return _alphaMaskTex;
-}
+function _getTileCanvas(styleId) {
+  const key = GROUND_TILE_STYLES[styleId] ? styleId : 'royal_cobble';
+  if (_tileCanvasCache.has(key)) return _tileCanvasCache.get(key);
 
-function _buildTextures(styleId) {
-  const S = 512;
+  const S = 128; // Kachelgröße im 1024x1024 Terrain-Canvas (~8–12 Wiederholungen nahtlos über die Karte)
   const cCol = document.createElement('canvas');
-  cCol.width = S; cCol.height = S;
+  cCol.width = S;
+  cCol.height = S;
   const ctx = cCol.getContext('2d');
 
-  const cBump = document.createElement('canvas');
-  cBump.width = S; cBump.height = S;
-  const bctx = cBump.getContext('2d');
-
-  const fillNoise = (targetCtx, count, minR, maxR, colorFn) => {
+  const fillNoise = (count, minR, maxR, colorFn) => {
     for (let i = 0; i < count; i++) {
-      const rx = _hash(i, 1, styleId.length * 17) * S;
-      const ry = _hash(i, 2, styleId.length * 31) * S;
+      const rx = _hash(i, 1, key.length * 17) * S;
+      const ry = _hash(i, 2, key.length * 31) * S;
       const r = minR + _hash(i, 3, 7) * (maxR - minR);
-      targetCtx.fillStyle = colorFn(i, _hash(i, 4, 13));
-      targetCtx.beginPath();
-      targetCtx.arc(rx, ry, r, 0, Math.PI * 2);
-      targetCtx.fill();
+      ctx.fillStyle = colorFn(i, _hash(i, 4, 13));
+      ctx.beginPath();
+      ctx.arc(rx, ry, r, 0, Math.PI * 2);
+      ctx.fill();
     }
   };
 
-  if (styleId === 'royal_cobble') {
+  if (key === 'royal_cobble') {
     ctx.fillStyle = '#3d3934';
     ctx.fillRect(0, 0, S, S);
-    bctx.fillStyle = '#222222';
-    bctx.fillRect(0, 0, S, S);
-    const rows = 10, cols = 8;
+    const rows = 8, cols = 6;
     const rh = S / rows, cw = S / cols;
     for (let r = 0; r < rows; r++) {
       const shift = (r % 2) * (cw * 0.5);
       for (let c = -1; c <= cols; c++) {
         const h = _hash(c + 10, r + 10, 101);
-        const x = c * cw + shift + 4;
-        const y = r * rh + 4;
-        const w = cw - 8, hh = rh - 8;
-        const lum = Math.round(130 + h * 46);
+        const x = c * cw + shift + 1.4;
+        const y = r * rh + 1.4;
+        const w = cw - 2.8, hh = rh - 2.8;
+        const lum = Math.round(128 + h * 48);
         const warm = Math.round(h * 14);
         ctx.fillStyle = `rgb(${lum + warm}, ${lum + Math.round(warm * 0.6)}, ${lum - 8})`;
         ctx.beginPath();
-        ctx.roundRect(x, y, w, hh, 10);
+        ctx.roundRect(x, y, w, hh, 3.5);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,248,230,0.12)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        bctx.fillStyle = `rgb(${180 + Math.round(h * 55)}, ${180 + Math.round(h * 55)}, ${180 + Math.round(h * 55)})`;
-        bctx.beginPath();
-        bctx.roundRect(x, y, w, hh, 10);
-        bctx.fill();
       }
     }
-    fillNoise(ctx, 180, 2, 7, (_, t) => t > 0.72 ? 'rgba(65,98,52,0.22)' : 'rgba(20,18,16,0.09)');
-  } else if (styleId === 'flagstone') {
+    fillNoise(60, 1, 2.5, (_, t) => t > 0.7 ? 'rgba(65,98,52,0.24)' : 'rgba(20,18,16,0.10)');
+  } else if (key === 'flagstone') {
     ctx.fillStyle = '#383531';
     ctx.fillRect(0, 0, S, S);
-    bctx.fillStyle = '#282828';
-    bctx.fillRect(0, 0, S, S);
-    const rows = 5;
+    const rows = 4;
     const rh = S / rows;
     for (let r = 0; r < rows; r++) {
-      let cx = -(r % 2) * 52;
+      let cx = -(r % 2) * 16;
       let idx = 0;
-      while (cx < S + 60) {
+      while (cx < S + 20) {
         const h = _hash(idx + 5, r + 3, 202);
-        const w = 96 + Math.round(h * 68);
+        const w = 26 + Math.round(h * 18);
         const base = Math.round(122 + h * 42);
         ctx.fillStyle = `rgb(${base + 6}, ${base + 2}, ${base - 6})`;
-        ctx.fillRect(cx + 4, r * rh + 4, w - 8, rh - 8);
+        ctx.fillRect(cx + 1.5, r * rh + 1.5, w - 3, rh - 3);
         ctx.strokeStyle = 'rgba(255,250,235,0.14)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(cx + 6, r * rh + 6, w - 12, rh - 12);
-        bctx.fillStyle = `rgb(${195 + Math.round(h * 45)}, ${195 + Math.round(h * 45)}, ${195 + Math.round(h * 45)})`;
-        bctx.fillRect(cx + 4, r * rh + 4, w - 8, rh - 8);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(cx + 2, r * rh + 2, w - 4, rh - 4);
         cx += w;
         idx++;
       }
     }
-    fillNoise(ctx, 260, 2, 9, (_, t) => t > 0.5 ? 'rgba(255,250,235,0.05)' : 'rgba(25,22,19,0.08)');
-  } else if (styleId === 'moss_stone') {
+    fillNoise(70, 1, 3, (_, t) => t > 0.5 ? 'rgba(255,250,235,0.06)' : 'rgba(25,22,19,0.09)');
+  } else if (key === 'moss_stone') {
     ctx.fillStyle = '#3e5e32';
     ctx.fillRect(0, 0, S, S);
-    bctx.fillStyle = '#555555';
-    bctx.fillRect(0, 0, S, S);
-    fillNoise(ctx, 320, 6, 22, (_, t) => t > 0.5 ? 'rgba(84,126,56,0.35)' : 'rgba(38,68,28,0.35)');
-    for (let i = 0; i < 24; i++) {
+    fillNoise(90, 2, 7, (_, t) => t > 0.5 ? 'rgba(84,126,56,0.38)' : 'rgba(38,68,28,0.38)');
+    for (let i = 0; i < 16; i++) {
       const h = _hash(i, 7, 303);
-      const gx = (i % 5) * 102 + 48 + (_hash(i, 1, 303) - 0.5) * 38;
-      const gy = Math.floor(i / 5) * 102 + 48 + (_hash(i, 2, 303) - 0.5) * 38;
-      const rx = 28 + h * 24, ry = 22 + _hash(i, 3, 303) * 20;
+      const gx = (i % 4) * 32 + 16 + (_hash(i, 1, 303) - 0.5) * 10;
+      const gy = Math.floor(i / 4) * 32 + 16 + (_hash(i, 2, 303) - 0.5) * 10;
+      const rx = 8 + h * 6, ry = 6 + _hash(i, 3, 303) * 5;
       const rot = _hash(i, 4, 303) * Math.PI;
       const lum = Math.round(126 + h * 40);
       ctx.save();
@@ -193,69 +158,47 @@ function _buildTextures(styleId) {
       ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
-      bctx.save();
-      bctx.translate(gx, gy);
-      bctx.rotate(rot);
-      bctx.fillStyle = '#e0e0e0';
-      bctx.beginPath();
-      bctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-      bctx.fill();
-      bctx.restore();
     }
-    fillNoise(ctx, 90, 2, 4, (_, t) => t > 0.65 ? 'rgba(240,224,132,0.55)' : 'rgba(130,190,95,0.45)');
-  } else if (styleId === 'timber_deck') {
+    fillNoise(35, 0.8, 1.8, (_, t) => t > 0.65 ? 'rgba(240,224,132,0.55)' : 'rgba(130,190,95,0.45)');
+  } else if (key === 'timber_deck') {
     ctx.fillStyle = '#2d1c10';
     ctx.fillRect(0, 0, S, S);
-    bctx.fillStyle = '#1e1e1e';
-    bctx.fillRect(0, 0, S, S);
-    const planks = 8;
+    const planks = 6;
     const pw = S / planks;
     for (let p = 0; p < planks; p++) {
       const h = _hash(p, 9, 404);
       const r = Math.round(108 + h * 34), g = Math.round(74 + h * 24), b = Math.round(46 + h * 16);
       ctx.fillStyle = `rgb(${r},${g},${b})`;
-      ctx.fillRect(p * pw + 3, 0, pw - 6, S);
-      bctx.fillStyle = `rgb(${185 + Math.round(h * 40)},${185 + Math.round(h * 40)},${185 + Math.round(h * 40)})`;
-      bctx.fillRect(p * pw + 3, 0, pw - 6, S);
-      // Holzmaserung
-      ctx.strokeStyle = 'rgba(35,18,8,0.18)';
-      ctx.lineWidth = 2;
-      for (let gLine = 0; gLine < 6; gLine++) {
-        const lx = p * pw + 8 + gLine * ((pw - 16) / 6);
+      ctx.fillRect(p * pw + 1, 0, pw - 2, S);
+      ctx.strokeStyle = 'rgba(35,18,8,0.20)';
+      ctx.lineWidth = 1;
+      for (let gLine = 0; gLine < 4; gLine++) {
+        const lx = p * pw + 3 + gLine * ((pw - 6) / 4);
         ctx.beginPath();
         ctx.moveTo(lx, 0);
-        ctx.lineTo(lx + (_hash(p, gLine, 405) - 0.5) * 6, S);
+        ctx.lineTo(lx + (_hash(p, gLine, 405) - 0.5) * 2, S);
         ctx.stroke();
       }
-      // Querfuge + Eisennägel
-      const splitY = Math.round(120 + _hash(p, 3, 409) * 270);
+      const splitY = Math.round(28 + _hash(p, 3, 409) * 72);
       ctx.fillStyle = '#26170d';
-      ctx.fillRect(p * pw + 2, splitY, pw - 4, 4);
+      ctx.fillRect(p * pw + 1, splitY, pw - 2, 1.5);
       ctx.fillStyle = '#2a2c30';
-      for (const ny of [splitY - 12, splitY + 14]) {
-        ctx.beginPath(); ctx.arc(p * pw + 14, ny, 3.5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc((p + 1) * pw - 14, ny, 3.5, 0, Math.PI * 2); ctx.fill();
+      for (const ny of [splitY - 4, splitY + 5]) {
+        ctx.beginPath(); ctx.arc(p * pw + 4.5, ny, 1.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc((p + 1) * pw - 4.5, ny, 1.2, 0, Math.PI * 2); ctx.fill();
       }
     }
-  } else if (styleId === 'gravel_courtyard') {
+  } else if (key === 'gravel_courtyard') {
     ctx.fillStyle = '#9c8f79';
     ctx.fillRect(0, 0, S, S);
-    bctx.fillStyle = '#808080';
-    bctx.fillRect(0, 0, S, S);
-    fillNoise(ctx, 1100, 2, 7, (i, t) => {
-      const l = Math.round(120 + t * 72);
+    fillNoise(360, 0.8, 2.4, (_, t) => {
+      const l = Math.round(118 + t * 76);
       return `rgb(${l + 8}, ${l + 2}, ${l - 12})`;
     });
-    fillNoise(bctx, 900, 2, 6, (_, t) => {
-      const l = Math.round(90 + t * 140);
-      return `rgb(${l},${l},${l})`;
-    });
-  } else if (styleId === 'herringbone_brick') {
+  } else if (key === 'herringbone_brick') {
     ctx.fillStyle = '#47362e';
     ctx.fillRect(0, 0, S, S);
-    bctx.fillStyle = '#252525';
-    bctx.fillRect(0, 0, S, S);
-    const step = 32;
+    const step = 16;
     for (let y = -step; y < S + step; y += step) {
       for (let x = -step; x < S + step; x += step) {
         const ix = Math.floor(x / step), iy = Math.floor(y / step);
@@ -263,153 +206,216 @@ function _buildTextures(styleId) {
         const h = _hash(ix + 20, iy + 20, 606);
         const r = Math.round(145 + h * 42), g = Math.round(78 + h * 26), b = Math.round(54 + h * 18);
         ctx.fillStyle = `rgb(${r},${g},${b})`;
-        bctx.fillStyle = `rgb(${195 + Math.round(h * 45)},${195 + Math.round(h * 45)},${195 + Math.round(h * 45)})`;
-        if (horiz) {
-          ctx.fillRect(x + 2, y + 2, step * 2 - 4, step - 4);
-          bctx.fillRect(x + 2, y + 2, step * 2 - 4, step - 4);
-        } else {
-          ctx.fillRect(x + 2, y + 2, step - 4, step * 2 - 4);
-          bctx.fillRect(x + 2, y + 2, step - 4, step * 2 - 4);
-        }
+        if (horiz) ctx.fillRect(x + 1, y + 1, step * 2 - 2, step - 2);
+        else ctx.fillRect(x + 1, y + 1, step - 2, step * 2 - 2);
       }
     }
-    fillNoise(ctx, 220, 2, 6, (_, t) => t > 0.5 ? 'rgba(255,235,210,0.06)' : 'rgba(20,12,8,0.09)');
-  } else if (styleId === 'rune_mosaic') {
+    fillNoise(65, 1, 2.2, (_, t) => t > 0.5 ? 'rgba(255,235,210,0.07)' : 'rgba(20,12,8,0.10)');
+  } else if (key === 'rune_mosaic') {
     ctx.fillStyle = '#2b2c32';
     ctx.fillRect(0, 0, S, S);
-    bctx.fillStyle = '#404040';
-    bctx.fillRect(0, 0, S, S);
-    // Basalt-Kacheln
-    const g = 64;
+    const g = 32;
     for (let y = 0; y < S; y += g) {
       for (let x = 0; x < S; x += g) {
         const h = _hash(x, y, 707);
         const l = Math.round(54 + h * 24);
         ctx.fillStyle = `rgb(${l},${l + 1},${l + 5})`;
-        ctx.fillRect(x + 3, y + 3, g - 6, g - 6);
-        bctx.fillStyle = '#c8c8c8';
-        bctx.fillRect(x + 3, y + 3, g - 6, g - 6);
+        ctx.fillRect(x + 1.2, y + 1.2, g - 2.4, g - 2.4);
       }
     }
-    // Gold-Bronze Ordens-Intarsien (Kreis + Raute + Ecken)
     ctx.strokeStyle = '#d4a348';
-    ctx.lineWidth = 8;
-    ctx.strokeRect(24, 24, S - 48, S - 48);
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(8, 8, S - 16, S - 16);
     ctx.beginPath();
-    ctx.arc(S / 2, S / 2, 148, 0, Math.PI * 2);
+    ctx.arc(S / 2, S / 2, 38, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(S / 2, 56); ctx.lineTo(S - 56, S / 2); ctx.lineTo(S / 2, S - 56); ctx.lineTo(56, S / 2); ctx.closePath();
+    ctx.moveTo(S / 2, 16); ctx.lineTo(S - 16, S / 2); ctx.lineTo(S / 2, S - 16); ctx.lineTo(16, S / 2); ctx.closePath();
     ctx.stroke();
-    bctx.strokeStyle = '#ffffff';
-    bctx.lineWidth = 8;
-    bctx.beginPath();
-    bctx.arc(S / 2, S / 2, 148, 0, Math.PI * 2);
-    bctx.stroke();
   } else {
     // wildflower_meadow
     ctx.fillStyle = '#436e34';
     ctx.fillRect(0, 0, S, S);
-    bctx.fillStyle = '#707070';
-    bctx.fillRect(0, 0, S, S);
-    fillNoise(ctx, 650, 4, 16, (_, t) => t > 0.5 ? 'rgba(92,142,58,0.45)' : 'rgba(46,84,34,0.45)');
+    fillNoise(200, 1.5, 5, (_, t) => t > 0.5 ? 'rgba(92,142,58,0.45)' : 'rgba(46,84,34,0.45)');
     const flowerCols = ['#f7d968', '#fff5d8', '#b894f5', '#f2a460'];
-    for (let i = 0; i < 85; i++) {
+    for (let i = 0; i < 36; i++) {
       const fx = _hash(i, 5, 808) * S;
       const fy = _hash(i, 6, 808) * S;
       ctx.fillStyle = flowerCols[i % flowerCols.length];
       ctx.beginPath();
-      ctx.arc(fx, fy, 3.2 + _hash(i, 7, 808) * 3.2, 0, Math.PI * 2);
+      ctx.arc(fx, fy, 1.2 + _hash(i, 7, 808) * 1.4, 0, Math.PI * 2);
       ctx.fill();
     }
-    fillNoise(bctx, 400, 3, 9, (_, t) => { const l = Math.round(90 + t * 120); return `rgb(${l},${l},${l})`; });
   }
 
-  const map = new THREE.CanvasTexture(cCol);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.wrapS = map.wrapT = THREE.RepeatWrapping;
-  map.anisotropy = 4;
-
-  const bumpMap = new THREE.CanvasTexture(cBump);
-  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
-
-  return { map, bumpMap };
-}
-
-export function getGroundTileMaterial(styleId) {
-  const key = GROUND_TILE_STYLES[styleId] ? styleId : 'royal_cobble';
-  if (_matCache.has(key)) return _matCache.get(key);
-  const { map, bumpMap } = _buildTextures(key);
-  const mat = new THREE.MeshStandardMaterial({
-    map,
-    bumpMap,
-    bumpScale: 0.08,
-    alphaMap: _getFeatherAlphaMask(),
-    transparent: true,
-    roughness: key === 'rune_mosaic' ? 0.55 : 0.88,
-    metalness: key === 'rune_mosaic' ? 0.25 : 0.02,
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-    polygonOffsetUnits: -1,
-    depthWrite: false,
-  });
-  _matCache.set(key, mat);
-  return mat;
+  _tileCanvasCache.set(key, cCol);
+  return cCol;
 }
 
 /**
- * Erzeugt ein begehbares, sauber geerdetes 3D-Bodenbelags-Mesh (kein Z-Fighting).
+ * Welt-ausgerichtete Terrain-Zeichenebene für die 8 neuen Bodentexturen im Wegebau-Editor.
+ * Hängt direkt am `splat`-Objekt (`splat._customOverlay`), sodass sie automatisch pro Gebiet
+ * mit dem Terrain erzeugt, bemalt, radiert, gespeichert und beim Gebietswechsel aufgeräumt wird.
  */
-export function createGroundTileMesh(styleId, size = 4.4, yOffset = 0.03) {
-  const geo = new THREE.PlaneGeometry(size, size);
-  geo.rotateX(-Math.PI / 2);
-  const mat = getGroundTileMaterial(styleId);
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.name = `GroundTile_${styleId}`;
-  mesh.position.y = yOffset;
-  mesh.receiveShadow = true;
-  mesh.castShadow = false;
-  mesh.renderOrder = 1;
-  return mesh;
+export class TerrainPaintOverlay {
+  constructor(splat, parentGroup, heightFn = null) {
+    this.splat = splat;
+    this.minX = splat.minX;
+    this.minZ = splat.minZ;
+    this.size = splat.size;
+    this.res = 1024;
+
+    this.canvas = document.createElement('canvas');
+    this.canvas.width = this.res;
+    this.canvas.height = this.res;
+    this.ctx = this.canvas.getContext('2d');
+
+    this._stampCanvas = document.createElement('canvas');
+    this._stampCanvas.width = 256;
+    this._stampCanvas.height = 256;
+    this._stampCtx = this._stampCanvas.getContext('2d');
+    this._patterns = new Map();
+
+    this.tex = new THREE.CanvasTexture(this.canvas);
+    this.tex.colorSpace = THREE.SRGBColorSpace;
+    this.tex.anisotropy = 4;
+
+    const segs = heightFn ? 96 : 1;
+    const geo = new THREE.PlaneGeometry(this.size, this.size, segs, segs);
+    geo.rotateX(-Math.PI / 2);
+    geo.translate(this.minX + this.size / 2, 0, this.minZ + this.size / 2);
+    if (heightFn) {
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        pos.setY(i, heightFn(pos.getX(i), pos.getZ(i)) + 0.024);
+      }
+      geo.computeVertexNormals();
+    } else {
+      geo.translate(0, 0.024, 0);
+    }
+
+    const mat = new THREE.MeshStandardMaterial({
+      map: this.tex,
+      transparent: true,
+      roughness: 0.88,
+      metalness: 0.04,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    });
+
+    this.mesh = new THREE.Mesh(geo, mat);
+    this.mesh.name = 'terrain_custom_paint_overlay';
+    this.mesh.receiveShadow = true;
+    this.mesh.castShadow = false;
+    this.mesh.renderOrder = 1;
+    if (parentGroup) parentGroup.add(this.mesh);
+  }
+
+  _worldToPx(x, z) {
+    const u = (x - this.minX) / this.size;
+    const v = (z - this.minZ) / this.size;
+    return [u * this.res, v * this.res];
+  }
+
+  _getPattern(styleId) {
+    if (this._patterns.has(styleId)) return this._patterns.get(styleId);
+    const pat = this.ctx.createPattern(_getTileCanvas(styleId), 'repeat');
+    this._patterns.set(styleId, pat);
+    return pat;
+  }
+
+  paint(x, z, radius, styleId) {
+    if (!GROUND_TILE_STYLES[styleId]) return;
+    const [cx, cy] = this._worldToPx(x, z);
+    const rPx = Math.max(4, (radius / this.size) * this.res);
+    const pad = Math.ceil(rPx + 2);
+    const dim = Math.min(256, pad * 2);
+    const sc = this._stampCanvas;
+    if (sc.width < dim || sc.height < dim) {
+      sc.width = Math.max(256, dim);
+      sc.height = Math.max(256, dim);
+    }
+    const sctx = this._stampCtx;
+    sctx.clearRect(0, 0, dim, dim);
+
+    // 1. Weicher radialer Pinsel-Alpha-Kern
+    const half = dim / 2;
+    const grad = sctx.createRadialGradient(half, half, rPx * 0.45, half, half, rPx);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.78, 'rgba(255,255,255,0.92)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.fillStyle = grad;
+    sctx.beginPath();
+    sctx.arc(half, half, rPx, 0, Math.PI * 2);
+    sctx.fill();
+
+    // 2. Welt-ausgerichtete, nahtlose Kacheltextur in die Maske stempeln
+    sctx.globalCompositeOperation = 'source-in';
+    sctx.save();
+    sctx.translate(half - cx, half - cy);
+    sctx.fillStyle = this._getPattern(styleId);
+    sctx.fillRect(cx - half, cy - half, dim, dim);
+    sctx.restore();
+
+    // 3. Auf das Terrain-Overlay übertragen
+    this.ctx.globalCompositeOperation = 'source-over';
+    this.ctx.drawImage(sc, 0, 0, dim, dim, cx - half, cy - half, dim, dim);
+    this.tex.needsUpdate = true;
+  }
+
+  erase(x, z, radius) {
+    const [cx, cy] = this._worldToPx(x, z);
+    const rPx = Math.max(4, (radius / this.size) * this.res);
+    this.ctx.save();
+    this.ctx.globalCompositeOperation = 'destination-out';
+    const grad = this.ctx.createRadialGradient(cx, cy, rPx * 0.45, cx, cy, rPx);
+    grad.addColorStop(0, 'rgba(0,0,0,1)');
+    grad.addColorStop(0.8, 'rgba(0,0,0,0.85)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    this.ctx.fillStyle = grad;
+    this.ctx.beginPath();
+    this.ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+    this.ctx.fill();
+    this.ctx.restore();
+    this.tex.needsUpdate = true;
+  }
+
+  clear() {
+    this.ctx.clearRect(0, 0, this.res, this.res);
+    this.tex.needsUpdate = true;
+  }
+
+  rebuildFromStrokes(strokes = []) {
+    this.clear();
+    for (const st of strokes) {
+      const r = st.radius || 2.5;
+      if (isCustomGroundBrush(st.type)) {
+        this.paint(st.x, st.z, r, st.type);
+      } else {
+        this.erase(st.x, st.z, r);
+      }
+    }
+  }
+
+  dispose() {
+    if (this.mesh?.parent) this.mesh.parent.remove(this.mesh);
+    this.mesh?.geometry?.dispose?.();
+    this.mesh?.material?.dispose?.();
+    this.tex?.dispose?.();
+  }
 }
 
-/**
- * Verteilt automatisch harmonische, leicht zufällig variierte Bodentexturen in Hallstein
- * passend zu den jeweiligen Vierteln (Markt, Taverne, Heilerin, Brunnen, Gestüt, Ordensplatz).
- */
-export function spawnAutoHallsteinGroundPatches(group) {
-  const presets = [
-    // Markt & Taverne: Holzbohlen & Fischgrät-Ziegel
-    { style: 'timber_deck', x: 12.6, z: 5.8, size: 4.8, rot: 0.3 },
-    { style: 'herringbone_brick', x: 4.5, z: -6.5, size: 5.2, rot: 0.1 },
-    { style: 'herringbone_brick', x: -5.2, z: -6.2, size: 4.8, rot: -0.15 },
-    // Quellbrunnen & Ordensplatz: Burg-Steinplatten & Runenmosaik
-    { style: 'flagstone', x: 8.8, z: 12.8, size: 5.4, rot: 0.2 },
-    { style: 'rune_mosaic', x: 0.0, z: 26.0, size: 6.2, rot: 0.0 },
-    { style: 'rune_mosaic', x: 4.5, z: 14.0, size: 4.6, rot: 0.0 },
-    // Heilerin & Druiden-Garten: Bemooster Gartenweg & Kräuterwiese
-    { style: 'moss_stone', x: 15.6, z: -16.8, size: 5.0, rot: -0.4 },
-    { style: 'moss_stone', x: 22.8, z: -19.2, size: 5.2, rot: -0.78 },
-    { style: 'wildflower_meadow', x: 19.5, z: -13.5, size: 5.4, rot: 0.5 },
-    { style: 'wildflower_meadow', x: -11.5, z: 12.5, size: 5.0, rot: -0.3 },
-    // Königliches Gestüt & Marktkarren: Kies- & Hofbelag
-    { style: 'gravel_courtyard', x: 28.5, z: 12.5, size: 6.0, rot: 0.0 },
-    { style: 'gravel_courtyard', x: 21.8, z: -2.5, size: 4.6, rot: 0.4 },
-    // Torplatz & Hauptweg: Königliches Kopfsteinpflaster
-    { style: 'royal_cobble', x: 0.0, z: -26.0, size: 5.8, rot: 0.0 },
-    { style: 'royal_cobble', x: 0.0, z: -18.0, size: 5.6, rot: 0.05 },
-  ];
-
-  const created = [];
-  for (let i = 0; i < presets.length; i++) {
-    const p = presets[i];
-    const jitterRot = (_hash(i, 11, 909) - 0.5) * 0.14;
-    const m = createGroundTileMesh(p.style, p.size, 0.026 + (i % 3) * 0.002);
-    m.position.set(p.x, m.position.y, p.z);
-    m.rotation.y = p.rot + jitterRot;
-    group.add(m);
-    created.push(m);
+export function ensureTerrainPaintOverlay(splat, parentGroup, heightFn = null) {
+  if (!splat) return null;
+  if (splat._customOverlay && splat._customOverlay.mesh?.parent) {
+    return splat._customOverlay;
   }
-  return created;
+  const host = parentGroup || splat._groundMesh?.parent || null;
+  if (!host) return null;
+  splat._customOverlay = new TerrainPaintOverlay(splat, host, heightFn || splat._heightFn || null);
+  return splat._customOverlay;
 }

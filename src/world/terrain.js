@@ -271,6 +271,8 @@ export function buildGround(opts) {
   mesh.name = 'ground';
   mesh.userData.groundUniforms = uniforms;
   splat.groundUniforms = uniforms;
+  splat._groundMesh = mesh;
+  splat._heightFn = opts.height || null;
   mesh.matrixAutoUpdate = false;
   mesh.updateMatrix();
   return mesh;

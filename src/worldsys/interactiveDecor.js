@@ -4,7 +4,6 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { loadNpcFigure } from '../npcs/index.js';
-import { spawnAutoHallsteinGroundPatches } from './groundTiles.js';
 
 const PATHS = {
   wind_vane: 'assets/models/custom/decor_wind_vane.glb',
@@ -31,7 +30,6 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   const handles = [];
   const lights = [];
   const anims = [];
-  const groundPatches = spawnAutoHallsteinGroundPatches(group);
   let time = 0;
 
   const load = async (key) => {
@@ -479,10 +477,6 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     dispose() {
       for (const h of handles) h?.remove?.();
       for (const l of lights) l?.remove?.();
-      for (const gp of groundPatches) {
-        gp?.parent?.remove?.(gp);
-        gp?.geometry?.dispose?.();
-      }
       if (idleArchMesh) {
         idleArchMesh.parent?.remove?.(idleArchMesh);
         idleArchMesh.geometry?.dispose?.();

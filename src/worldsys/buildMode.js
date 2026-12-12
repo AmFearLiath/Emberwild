@@ -31,6 +31,7 @@ import {
 import { preloadKits } from './common.js';
 import { buildingLibrary } from '../workshop/buildingLibrary.js';
 import { BUILDING_DEFS } from './settlement.js?v=137';
+import { GROUND_TILE_STYLES, isCustomGroundBrush, ensureTerrainPaintOverlay } from './groundTiles.js';
 import { getClaimBoundaryRadius, isPointInProtectedZone } from '../data/worldProgression.js';
 
 const TAU = Math.PI * 2;
@@ -235,11 +236,15 @@ export class BuildModeManager {
                 splat.data.set(nextData);
                 splat.updateTexture();
                 this._addStrokePointsToSave(areaId, strokePts, brushType, brushRadius);
+                const sRedo = G.settlement?.getState ? G.settlement.getState() : G.character?.settlement;
+                ensureTerrainPaintOverlay(splat)?.rebuildFromStrokes(sRedo?.paintedGround?.[areaId] || []);
               },
               undo: () => {
                 splat.data.set(prevData);
                 splat.updateTexture();
                 this._removeStrokePointsFromSave(areaId, strokePts);
+                const sUndo = G.settlement?.getState ? G.settlement.getState() : G.character?.settlement;
+                ensureTerrainPaintOverlay(splat)?.rebuildFromStrokes(sUndo?.paintedGround?.[areaId] || []);
               },
             });
             this._strokeStartSplatData = null;
@@ -714,6 +719,7 @@ export class BuildModeManager {
   }
 
   _getBrushName(type) {
+    if (GROUND_TILE_STYLES[type]) return GROUND_TILE_STYLES[type].name;
     switch (type) {
       case 'cobblestone': return 'Kopfsteinpflaster';
       case 'dirt': return 'Trampelpfad (Erde)';
@@ -725,6 +731,7 @@ export class BuildModeManager {
   }
 
   _getBrushColor(type) {
+    if (GROUND_TILE_STYLES[type]) return GROUND_TILE_STYLES[type].ringHex || 0xf0ca78;
     switch (type) {
       case 'cobblestone': return 0xf0ca78;
       case 'dirt': return 0xb58245;
@@ -763,34 +770,39 @@ export class BuildModeManager {
 
     const r = this.pathBrushRadius || 2.5;
     const type = this.selectedBrushType || 'cobblestone';
+    const overlay = ensureTerrainPaintOverlay(splat);
 
-    if (type === 'cobblestone') {
-      splat.circle(2, x, z, r, 1.0, 0.45, 'max');
-    } else if (type === 'dirt') {
-      splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
-      splat.circle(1, x, z, r, 1.0, 0.45, 'max');
-    } else if (type === 'grass') {
-      splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
-      splat.circle(1, x, z, r, 0.9, 0.45, 'sub');
-      splat.circle(0, x, z, r, 1.0, 0.45, 'max');
-    } else if (type === 'auto_mix') {
-      // Natürlicher, zufällig variierter Mix aus Pflasterkern, Erdrand und frischen Gras-Akzenten
-      const jx = (Math.random() - 0.5) * r * 0.45;
-      const jz = (Math.random() - 0.5) * r * 0.45;
-      splat.circle(1, x + jx, z + jz, r * 1.05, 0.72, 0.55, 'max');
-      if (Math.random() < 0.65) {
-        splat.circle(2, x - jx * 0.6, z - jz * 0.6, r * 0.62, 0.85, 0.50, 'max');
+    if (isCustomGroundBrush(type)) {
+      overlay?.paint(x, z, r, type);
+    } else {
+      overlay?.erase(x, z, r);
+      if (type === 'cobblestone') {
+        splat.circle(2, x, z, r, 1.0, 0.45, 'max');
+      } else if (type === 'dirt') {
+        splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
+        splat.circle(1, x, z, r, 1.0, 0.45, 'max');
+      } else if (type === 'grass') {
+        splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
+        splat.circle(1, x, z, r, 0.9, 0.45, 'sub');
+        splat.circle(0, x, z, r, 1.0, 0.45, 'max');
+      } else if (type === 'auto_mix') {
+        // Natürlicher, zufällig variierter Mix aus Pflasterkern, Erdrand und frischen Gras-Akzenten
+        const jx = (Math.random() - 0.5) * r * 0.45;
+        const jz = (Math.random() - 0.5) * r * 0.45;
+        splat.circle(1, x + jx, z + jz, r * 1.05, 0.72, 0.55, 'max');
+        if (Math.random() < 0.65) {
+          splat.circle(2, x - jx * 0.6, z - jz * 0.6, r * 0.62, 0.85, 0.50, 'max');
+        }
+        if (Math.random() < 0.55) {
+          splat.circle(0, x + jz * 0.8, z - jx * 0.8, r * 0.72, 0.65, 0.60, 'max');
+        }
+      } else if (type === 'ash') {
+        splat.circle(2, x, z, r, 1.0, 0.45, 'sub');
+        splat.circle(1, x, z, r, 1.0, 0.45, 'sub');
+        splat.circle(0, x, z, r, 1.0, 0.45, 'sub');
       }
-      if (Math.random() < 0.55) {
-        splat.circle(0, x + jz * 0.8, z - jx * 0.8, r * 0.72, 0.65, 0.60, 'max');
-      }
-    } else if (type === 'ash') {
-      splat.circle(2, x, z, r, 1.0, 0.45, 'sub');
-      splat.circle(1, x, z, r, 1.0, 0.45, 'sub');
-      splat.circle(0, x, z, r, 1.0, 0.45, 'sub');
+      splat.updateTexture();
     }
-
-    splat.updateTexture();
 
     // Record stroke in savegame
     const s = G.settlement?.getState ? G.settlement.getState() : (G.character ? (G.character.settlement ||= {}) : {});
@@ -1053,21 +1065,33 @@ export class BuildModeManager {
     const strokes = s?.paintedGround?.[areaId];
     if (!strokes || !Array.isArray(strokes) || strokes.length === 0) return;
 
+    const hasCustom = strokes.some((st) => isCustomGroundBrush(st.type));
+    const overlay = hasCustom ? ensureTerrainPaintOverlay(splat) : null;
+    if (overlay) overlay.clear();
+
     for (const st of strokes) {
       const r = st.radius || 2.5;
-      if (st.type === 'cobblestone') {
-        splat.circle(2, st.x, st.z, r, 1.0, 0.45, 'max');
-      } else if (st.type === 'dirt') {
-        splat.circle(2, st.x, st.z, r, 0.9, 0.45, 'sub');
-        splat.circle(1, st.x, st.z, r, 1.0, 0.45, 'max');
-      } else if (st.type === 'grass') {
-        splat.circle(2, st.x, st.z, r, 0.9, 0.45, 'sub');
-        splat.circle(1, st.x, st.z, r, 0.9, 0.45, 'sub');
-        splat.circle(0, st.x, st.z, r, 1.0, 0.45, 'max');
-      } else if (st.type === 'ash') {
-        splat.circle(2, st.x, st.z, r, 1.0, 0.45, 'sub');
-        splat.circle(1, st.x, st.z, r, 1.0, 0.45, 'sub');
-        splat.circle(0, st.x, st.z, r, 1.0, 0.45, 'sub');
+      if (isCustomGroundBrush(st.type)) {
+        overlay?.paint(st.x, st.z, r, st.type);
+      } else {
+        overlay?.erase(st.x, st.z, r);
+        if (st.type === 'cobblestone') {
+          splat.circle(2, st.x, st.z, r, 1.0, 0.45, 'max');
+        } else if (st.type === 'dirt') {
+          splat.circle(2, st.x, st.z, r, 0.9, 0.45, 'sub');
+          splat.circle(1, st.x, st.z, r, 1.0, 0.45, 'max');
+        } else if (st.type === 'grass') {
+          splat.circle(2, st.x, st.z, r, 0.9, 0.45, 'sub');
+          splat.circle(1, st.x, st.z, r, 0.9, 0.45, 'sub');
+          splat.circle(0, st.x, st.z, r, 1.0, 0.45, 'max');
+        } else if (st.type === 'auto_mix') {
+          splat.circle(1, st.x, st.z, r * 1.0, 0.72, 0.55, 'max');
+          splat.circle(2, st.x, st.z, r * 0.6, 0.80, 0.50, 'max');
+        } else if (st.type === 'ash') {
+          splat.circle(2, st.x, st.z, r, 1.0, 0.45, 'sub');
+          splat.circle(1, st.x, st.z, r, 1.0, 0.45, 'sub');
+          splat.circle(0, st.x, st.z, r, 1.0, 0.45, 'sub');
+        }
       }
     }
     splat.updateTexture();
