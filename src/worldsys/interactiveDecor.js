@@ -1,0 +1,268 @@
+// Benutzbare & bewegliche Dekorationsobjekte (Blender-GLBs in assets/models/custom/)
+// sowie begehbare Mauer-Patrouillen für Hallstein.
+// Kapselt Laden, Animation (update), Interaktion (G.interact) und sauberes Aufräumen (dispose).
+import * as THREE from 'three';
+import { G } from '../core/G.js';
+import { loadNpcFigure } from '../npcs/index.js';
+
+const PATHS = {
+  wind_vane: 'assets/models/custom/decor_wind_vane.glb',
+  bell_stand: 'assets/models/custom/decor_bell_stand.glb',
+  grindstone: 'assets/models/custom/decor_grindstone.glb',
+  lantern: 'assets/models/custom/decor_resonance_lantern.glb',
+};
+
+/**
+ * Erzeugt die benutzbaren & beweglichen Dekorationsobjekte in Hallstein.
+ * Rückgabe: { update(dt, realDt), dispose() }
+ */
+export async function spawnHallsteinInteractiveDecor(group, nav) {
+  const handles = [];
+  const lights = [];
+  const anims = [];
+  let time = 0;
+
+  const load = async (key) => {
+    try {
+      const gltf = await G.assets.loadGLB(PATHS[key]);
+      return gltf?.scene ? gltf.scene.clone(true) : null;
+    } catch (e) {
+      console.warn(`[interactiveDecor] ${key}`, e);
+      return null;
+    }
+  };
+
+  const prep = (obj, x, z, rot = 0, scale = 1, blockR = 0.65) => {
+    obj.position.set(x, 0, z);
+    obj.rotation.y = rot;
+    obj.scale.setScalar(scale);
+    obj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    group.add(obj);
+    if (nav && blockR > 0) nav.blockCircle(x, z, blockR);
+    return obj;
+  };
+
+  // 1. Bewegliche Resonanz-Wetterfahne am Torplatz
+  const vane = await load('wind_vane');
+  if (vane) {
+    prep(vane, 7.6, -29.5, 0, 1.0, 0.55);
+    const spinner = vane.getObjectByName('VaneSpinner');
+    let gust = 0;
+    anims.push((dt) => {
+      if (!spinner) return;
+      gust = Math.max(0, gust - dt * 1.4);
+      spinner.rotation.y = Math.sin(time * 0.65) * 0.55 + Math.cos(time * 0.27) * 0.35 + gust * 2.4;
+    });
+    const h = G.interact?.add?.({
+      id: 'decor_wind_vane', x: 7.6, z: -29.5, r: 2.0, y: 1.6,
+      label: 'Resonanz-Wetterfahne', sub: 'Wind prüfen [F]', color: '#9fd8ff', object: vane,
+      onUse: () => {
+        gust = 1.6;
+        G.fx?.burst?.('beam_sparkle', 7.6, 3.6, -29.5, { count: 14, color: '#9fd8ff', light: false });
+        G.ui?.toast?.('Ein trockener Wind weht vom westlichen Schleier herüber.');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  // 2. Benutzbare Hallsteiner Dorfglocke am Marktplatz (physikalisches Pendel)
+  const bellStand = await load('bell_stand');
+  if (bellStand) {
+    prep(bellStand, -8.5, -6.5, 0.35, 1.0, 0.85);
+    const bell = bellStand.getObjectByName('SwingingBell');
+    let angle = 0, vel = 0;
+    anims.push((dt) => {
+      if (!bell) return;
+      const acc = -16.0 * angle - 1.35 * vel;
+      vel += acc * dt;
+      angle += vel * dt;
+      bell.rotation.x = angle;
+    });
+    const h = G.interact?.add?.({
+      id: 'decor_bell_stand', x: -8.5, z: -6.5, r: 2.2, y: 1.6,
+      label: 'Hallsteiner Dorfglocke', sub: 'Läuten [F]', color: '#ffd27d', object: bellStand,
+      onUse: () => {
+        vel += 3.8;
+        G.audio?.play?.('world_shrine_cleansed', { x: -8.5, z: -6.5 });
+        G.fx?.burst?.('beam_sparkle', -8.5, 1.8, -6.5, { count: 18, color: '#ffd27d', light: false });
+        G.ui?.toast?.('Ein klarer Bronzeklang hallt über den Burghof von Hallstein.');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  // 3. Benutzbarer Schleifstein neben Heddas Schmiede (Schwungrad + Funken)
+  const grind = await load('grindstone');
+  if (grind) {
+    prep(grind, -19.5, 4.2, -0.4, 1.0, 0.7);
+    const wheel = grind.getObjectByName('GrindWheel');
+    let spin = 0;
+    anims.push((dt) => {
+      if (!wheel || spin <= 0.01) return;
+      wheel.rotation.z -= spin * dt;
+      spin = Math.max(0, spin - dt * 2.2);
+      if (spin > 2.5 && Math.random() < dt * 12) {
+        G.fx?.burst?.('ember', -19.5, 1.25, 4.2, { count: 4 });
+      }
+    });
+    const h = G.interact?.add?.({
+      id: 'decor_grindstone', x: -19.5, z: 4.2, r: 2.1, y: 1.1,
+      label: 'Schleifstein der Schmiede', sub: 'Waffe schärfen [F]', color: '#ffaa55', object: grind,
+      onUse: () => {
+        spin = 11.0;
+        G.audio?.play?.('item_equip', { x: -19.5, z: 4.2 });
+        G.fx?.burst?.('ember', -19.5, 1.3, 4.2, { count: 16 });
+        G.ui?.toast?.('Funken stieben – deine Klinge ist geschärft!');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  // 4. Zwei umschaltbare Resonanz-Laternen (Ardun-Feuer <-> Uldrun-Kristall)
+  const lanternSpots = [
+    { id: 'decor_lantern_plaza', x: 6.2, z: -1.8, rot: -2.4, mode: 'ember' },
+    { id: 'decor_lantern_healer', x: 13.8, z: -16.2, rot: -0.9, mode: 'crystal' },
+  ];
+  for (const sp of lanternSpots) {
+    const lant = await load('lantern');
+    if (!lant) continue;
+    prep(lant, sp.x, sp.z, sp.rot, 1.0, 0.45);
+    const cage = lant.getObjectByName('LanternCage');
+    const coreMesh = lant.getObjectByName('Lantern_Core');
+    let mode = sp.mode;
+    const applyCore = () => {
+      const hex = mode === 'ember' ? 0xff9a38 : 0x6cd0ff;
+      if (coreMesh?.material) {
+        coreMesh.material = coreMesh.material.clone();
+        coreMesh.material.color?.setHex(hex);
+        coreMesh.material.emissive?.setHex(hex);
+        coreMesh.material.emissiveIntensity = 2.6;
+      }
+      if (lightRef?.light) lightRef.light.color?.setHex?.(hex);
+    };
+    const lightRef = G.lights?.add?.({
+      x: sp.x, y: 2.5, z: sp.z,
+      color: mode === 'ember' ? 0xff9a38 : 0x6cd0ff,
+      intensity: 15, distance: 10, flicker: 0.08, priority: 0.5,
+    }) || null;
+    if (lightRef) lights.push(lightRef);
+    applyCore();
+
+    let swayBoost = 0;
+    anims.push((dt) => {
+      if (!cage) return;
+      swayBoost = Math.max(0, swayBoost - dt * 1.2);
+      cage.rotation.z = Math.sin(time * 1.6 + sp.x) * (0.045 + swayBoost * 0.22);
+    });
+    const h = G.interact?.add?.({
+      id: sp.id, x: sp.x, z: sp.z, r: 2.0, y: 1.6,
+      label: 'Resonanz-Laterne', sub: 'Licht wechseln [F]', color: '#ffd27d', object: lant,
+      onUse: () => {
+        mode = mode === 'ember' ? 'crystal' : 'ember';
+        swayBoost = 1.0;
+        applyCore();
+        G.fx?.burst?.('beam_sparkle', sp.x, 2.4, sp.z, { count: 12, color: mode === 'ember' ? '#ffaa44' : '#7ad8ff', light: false });
+        G.ui?.toast?.(mode === 'ember' ? 'Laterne: Warmes Ardun-Feuer' : 'Laterne: Kühles Uldrun-Kristalllicht');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  return {
+    update(dt, realDt) {
+      const d = Math.min(0.05, realDt || dt || 0.016);
+      time += d;
+      for (const fn of anims) fn(d);
+    },
+    dispose() {
+      for (const h of handles) h?.remove?.();
+      for (const l of lights) l?.remove?.();
+    },
+  };
+}
+
+/**
+ * Erzeugt begehbare Burgmauer-Segmente (wall_hallstein_walkable.glb) entlang einer Linie
+ * und zwei patrouillierende Wachen oben auf dem Wehrgang (y = 2.75 m).
+ */
+export async function buildWalkableHallsteinWalls(group, H) {
+  const walkers = [];
+  let loaded = false;
+  try {
+    const gltf = await G.assets.loadGLB('assets/models/custom/wall_hallstein_walkable.glb');
+    if (gltf?.scene) {
+      loaded = true;
+      const placeRun = (x1, z1, x2, z2, rotY) => {
+        const len = Math.hypot(x2 - x1, z2 - z1);
+        const count = Math.max(1, Math.round(len / 4.0));
+        const dx = (x2 - x1) / count;
+        const dz = (z2 - z1) / count;
+        const sx = (len / count) / 4.0;
+        for (let i = 0; i < count; i++) {
+          const seg = gltf.scene.clone(true);
+          seg.position.set(x1 + dx * (i + 0.5), 0, z1 + dz * (i + 0.5));
+          seg.rotation.y = rotY;
+          seg.scale.set(sx, 1, 1);
+          seg.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+          group.add(seg);
+        }
+      };
+      // Nordmauer links & rechts vom Torhaus
+      placeRun(-H + 2, -H, -4.2, -H, 0);
+      placeRun(4.2, -H, H - 2, -H, 0);
+      // Westmauer entlang x = -H
+      placeRun(-H, -H + 2, -H, H - 2, Math.PI / 2);
+
+      // Zwei patrouillierende Hallstein-Wachen oben auf dem Wehrgang (y = 2.75 m)
+      const routes = [
+        { a: { x: -36, z: -H + 0.1 }, b: { x: -8, z: -H + 0.1 }, speed: 1.35, t: 0.2, dir: 1 },
+        { a: { x: -H + 0.1, z: -34 }, b: { x: -H + 0.1, z: 32 }, speed: 1.25, t: 0.5, dir: 1 },
+      ];
+      for (const r of routes) {
+        let fig = null;
+        try {
+          const loadedNpc = await loadNpcFigure?.('bram');
+          if (loadedNpc?.root) fig = loadedNpc.root;
+        } catch (e) {}
+        if (!fig) {
+          fig = new THREE.Group();
+          const body = new THREE.Mesh(
+            new THREE.CapsuleGeometry(0.28, 0.95, 4, 8),
+            new THREE.MeshStandardMaterial({ color: 0x3b4454, roughness: 0.75 })
+          );
+          body.position.y = 0.85;
+          const head = new THREE.Mesh(
+            new THREE.SphereGeometry(0.22, 8, 8),
+            new THREE.MeshStandardMaterial({ color: 0xd9b89c, roughness: 0.7 })
+          );
+          head.position.y = 1.55;
+          fig.add(body, head);
+        }
+        fig.position.set(r.a.x, 2.75, r.a.z);
+        group.add(fig);
+        walkers.push({ fig, ...r, dist: Math.hypot(r.b.x - r.a.x, r.b.z - r.a.z) || 1, phase: Math.random() * 6 });
+      }
+    }
+  } catch (e) {
+    console.warn('[town] walkable wall fallback', e);
+  }
+
+  return {
+    loaded,
+    update(dt) {
+      const d = Math.min(0.05, dt || 0.016);
+      for (const w of walkers) {
+        w.t += (w.speed / w.dist) * d * w.dir;
+        if (w.t >= 1) { w.t = 1; w.dir = -1; }
+        else if (w.t <= 0) { w.t = 0; w.dir = 1; }
+        const x = w.a.x + (w.b.x - w.a.x) * w.t;
+        const z = w.a.z + (w.b.z - w.a.z) * w.t;
+        w.phase += d * 6.5;
+        w.fig.position.set(x, 2.75 + Math.abs(Math.sin(w.phase)) * 0.05, z);
+        const dx = (w.b.x - w.a.x) * w.dir;
+        const dz = (w.b.z - w.a.z) * w.dir;
+        w.fig.rotation.y = Math.atan2(dx, dz);
+      }
+    },
+  };
+}

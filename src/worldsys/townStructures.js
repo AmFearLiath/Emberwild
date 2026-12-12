@@ -21,7 +21,7 @@ export const TOWN_STRUCTURE_DEFS = [
     radius: 4.4,
     colliderRadius: 0.95, // Central fire pit only — keeps benches (r=3.6m) and warming POIs (r=2.4m) clear!
     pieces: [
-      { node: 'campfire', lx: 0, ly: 0, lz: 0, rot: 0 },
+      { node: 'campfire', customGlb: 'assets/models/custom/prop_hearth_campfire.glb', lx: 0, ly: 0, lz: 0, rot: 0 },
       { node: 'bench', lx: -0.2, ly: 0, lz: -3.6, rot: 0 },
       { node: 'bench', lx: -3.7, ly: 0, lz: 0.6, rot: PI / 2 },
       { node: 'bench', lx: 1.4, ly: 0, lz: 3.7, rot: PI + 0.3 },
@@ -766,8 +766,29 @@ export class TownStructuresManager {
     const flames = [];
     const emitters = [];
 
-    // 1. Pieces
+    // 1. Pieces (unterstützt auch direkte customGlb-Modelle aus Blender)
     for (const p of def.pieces || []) {
+      if (p.customGlb && G.assets?.loadGLB) {
+        G.assets.loadGLB(p.customGlb).then((gltf) => {
+          if (!gltf?.scene || !group.parent) return;
+          const node = gltf.scene.clone(true);
+          node.position.set(p.lx || 0, p.ly || 0, p.lz || 0);
+          node.rotation.y = p.rot || 0;
+          if (p.scale && p.scale !== 1) node.scale.setScalar(p.scale);
+          node.traverse((o) => {
+            if (o.isMesh) {
+              o.castShadow = true;
+              o.receiveShadow = true;
+              o.userData.townStructureId = id;
+            }
+          });
+          group.add(node);
+        }).catch(() => {
+          const fallback = cloneNode(p.node, TOWN_GLB);
+          if (fallback && group.parent) group.add(fallback);
+        });
+        continue;
+      }
       const glbPath = p.glb || TOWN_GLB;
       const node = cloneNode(p.node, glbPath) || cloneNode(p.node, FIELDS_GLB) || cloneNode(p.node, PROPS_GLB);
       if (node) {

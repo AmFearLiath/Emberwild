@@ -9,6 +9,7 @@ import { NavGrid } from '../nav.js';
 import { PropKit, loadEnvLibrary } from '../props.js';
 import { SplatPainter, buildGround, buildSky, makeNoise2D, smoothstep } from '../terrain.js';
 import { TOWN_KITS, makeTownPlacer, clonePiece, kitLight, TOWN_COLORS } from './townKit.js';
+import { spawnHallsteinInteractiveDecor, buildWalkableHallsteinWalls } from '../../worldsys/interactiveDecor.js';
 import { G } from '../../core/G.js';
 
 const PI = Math.PI;
@@ -97,13 +98,14 @@ export default {
     const emit = [];   // smoke / ember emitters (created after the build)
     await ctx.progress(0.25, 'Raising the walls…');
 
-    // ---------------------------------------------------------------- walls
-    // north: stone curtain + the gatehouse (front +Z = town side)
+    // ---------------------------------------------------------------- walls (neue begehbare Burgmauer + Wachen)
     const gate = T.put('town_gate', 0, -H, { rot: 0 });
-    T.line('town_wall_straight', -H + 2, -H, -4, -H, 0);
-    T.line('town_wall_straight', 4, -H, H - 2, -H, 0);
-    // west: stone curtain, town side facing +X
-    T.line('town_wall_straight', -H, -H + 2, -H, H - 2, PI / 2);
+    const wallSystem = await buildWalkableHallsteinWalls(group, H);
+    if (!wallSystem.loaded) {
+      T.line('town_wall_straight', -H + 2, -H, -4, -H, 0);
+      T.line('town_wall_straight', 4, -H, H - 2, -H, 0);
+      T.line('town_wall_straight', -H, -H + 2, -H, H - 2, PI / 2);
+    }
     // east + south (camera side): low palisade so the hero stays visible near the edge
     T.line('palisade_straight', H, -H + 2.5, H, H - 1, -PI / 2);
     T.line('palisade_straight', -H + 2.5, H, H - 1, H, PI);
@@ -194,6 +196,7 @@ export default {
     group.add(ground);
     const sky = buildSky({ horizon: this.palette.fog, zenith: 0x07090f, moonDir: this.palette.skyMoonDir, moonColor: 0xdfe6ff });
     group.add(sky);
+    const decorSystem = await spawnHallsteinInteractiveDecor(group, nav);
     nav.finalize();
 
     // ---------------------------------------------------------------- NPCs (G.npcs, src/npcs/)
@@ -292,6 +295,8 @@ export default {
             if (forge) { const f = forge.anchor('fire'); if (f) fireLoops.push(G.audio.loop('status_burn_loop', { x: f.x, z: f.z, vol: 0.35, fadeIn: 1.5 })); }
           } catch (e) { /* audio is optional */ }
         }
+        wallSystem.update(dt);
+        decorSystem.update(dt, realDt);
         // stash lid: opens while the stash panel is open, closes after
         const lid = getLid();
         if (lid) {
@@ -299,7 +304,7 @@ export default {
           if (lidT > 0 || want) { lidT = Math.max(0, Math.min(1, lidT + (want ? 3 : -2.5) * realDt)); lid.rotation.x = -1.9 * (lidT * lidT * (3 - 2 * lidT)); }
         }
       },
-      dispose() { offStash(); for (const e of emitters) e?.remove?.(); emitters = []; for (const l of fireLoops || []) { try { l?.stop?.(0.3); } catch (e) { /* */ } } fireLoops = null; },
+      dispose() { offStash(); decorSystem.dispose(); for (const e of emitters) e?.remove?.(); emitters = []; for (const l of fireLoops || []) { try { l?.stop?.(0.3); } catch (e) { /* */ } } fireLoops = null; },
     };
   },
 };

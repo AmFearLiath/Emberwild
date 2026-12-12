@@ -270,11 +270,37 @@ export default {
     }
     for (const [x, z] of [[-78, -46], [-44, -75], [-57, -45], [-79, -74]]) kit.place('deadTree', x, z, { height: rng.range(6, 9) });
     kit.place('waypointStone', -30, -37, { rot: PI / 2 });
-    await ctx.progress(0.5, 'Raising the chapel…');
+    await ctx.progress(0.5, 'Errichte die Resonanzhalle…');
 
-    // chapel + yard
-    const chapelRec = kit.place('chapel', CHAPEL.x, CHAPEL.z, { rot: 0 });
-    keepOut.push({ x: CHAPEL.x, z: CHAPEL.z, r: 9 }, { x: CHAPEL.x, z: CHAPEL.z + 9, r: 5 });
+    // Neues Haupt-Monument in den Wendelauen (Blender-GLB): Die Resonanzhalle der Ersten Erbauer
+    let chapelRec = null;
+    let monumentBell = null;
+    let monumentCore = null;
+    let monumentTime = 0;
+    try {
+      const mGltf = await G.assets.loadGLB('assets/models/custom/monument_resonanzhalle.glb');
+      if (mGltf?.scene) {
+        const mon = mGltf.scene.clone(true);
+        mon.name = 'monument_resonanzhalle';
+        mon.position.set(CHAPEL.x, 0, CHAPEL.z);
+        mon.scale.setScalar(1.08);
+        mon.traverse((m) => {
+          if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
+          if (m.name === 'ResonanceBell') monumentBell = m;
+          if (m.name === 'CrystalCore') monumentCore = m;
+        });
+        group.add(mon);
+        nav.blockCircle(CHAPEL.x, CHAPEL.z, 7.6);
+        chapelRec = { tags: { entrance: { x: CHAPEL.x, z: CHAPEL.z + 9.2 } } };
+        kit.addFlame({ x: CHAPEL.x - 3.65, y: 1.95, z: CHAPEL.z + 7.75, scale: 1.15 });
+        kit.addFlame({ x: CHAPEL.x + 3.65, y: 1.95, z: CHAPEL.z + 7.75, scale: 1.15 });
+        kit.addLight({ x: CHAPEL.x - 3.65, y: 2.9, z: CHAPEL.z + 7.75, color: 0xffa855, intensity: 32, distance: 15, flicker: 0.12 });
+        kit.addLight({ x: CHAPEL.x + 3.65, y: 2.9, z: CHAPEL.z + 7.75, color: 0xffa855, intensity: 32, distance: 15, flicker: 0.12 });
+        kit.addLight({ x: CHAPEL.x, y: 5.5, z: CHAPEL.z, color: 0x7ad8ff, intensity: 36, distance: 18, flicker: 0.04 });
+      }
+    } catch (e) { console.warn('[greyfields] monument_resonanzhalle fallback', e); }
+    if (!chapelRec) chapelRec = kit.place('chapel', CHAPEL.x, CHAPEL.z, { rot: 0 });
+    keepOut.push({ x: CHAPEL.x, z: CHAPEL.z, r: 10.5 }, { x: CHAPEL.x, z: CHAPEL.z + 10, r: 5.5 });
     const cryptRec = kit.place('cryptStairs', -4, -101, { rot: 0 });
     kit.place('brazier', -24.2, -84.2, { scale: 1.1 });
     kit.place('brazier', -15.8, -84.2, { scale: 1.1 });
@@ -457,7 +483,17 @@ export default {
       splat,
       minimap,
       stats,
-      update(dt, realDt) { grass.userData.update(realDt); },
+      update(dt, realDt) {
+        grass.userData.update(realDt);
+        monumentTime += realDt;
+        if (monumentCore) {
+          monumentCore.rotation.y += realDt * 0.45;
+          monumentCore.position.y = 4.4 + Math.sin(monumentTime * 1.4) * 0.14;
+        }
+        if (monumentBell) {
+          monumentBell.rotation.z = Math.sin(monumentTime * 0.9) * 0.055;
+        }
+      },
       dispose() { offQ(); offHg(); },
     };
   },
