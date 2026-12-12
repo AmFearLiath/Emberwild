@@ -2,6 +2,7 @@
 // Transforms static NPCs in Emberwatch into autonomous agents with jobs, needs (energy, warmth, hunger, social),
 // contextual speech bubbles, NPC-to-NPC conversations, and reactive comments on the player's world healing.
 import { G } from '../core/G.js';
+import { rules } from '../core/rules.js';
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 
 // Named Points of Interest (POIs) across Emberwatch (town) — calibrated to exact 3D prop positions in town.js
@@ -756,8 +757,8 @@ export const TIME_PHASES = [
 export class VillageClock {
   constructor() {
     this.phaseIndex = 0;
-    this.phaseDuration = 95; // 95 seconds per time-of-day phase
-    this.phaseTimer = 95;
+    this.phaseDuration = rules.tagesabschnitt; // seconds per time-of-day phase (core/rules.js)
+    this.phaseTimer = this.phaseDuration;
     this.day = 1;
     this.productionTimer = 45; // Passive town tribute every 45 seconds in town
     this.socialTimer = 14;

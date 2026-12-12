@@ -31,6 +31,8 @@
 //
 // Quest states used by dialogue: 'locked' | 'available' | 'active' | 'done'.
 
+import { PACK_QUESTS } from '../../quests/packs/index.js';
+
 export const QUESTS = [
   {
     // Prolog (Story-Bibel §4 „Ablauf Akt I“ 1–2, Grundlagen §5.4): ein neues Spiel beginnt an Aleits Kräuterhütte in Wendelhain
@@ -479,6 +481,9 @@ export const QUESTS = [
     completeText: 'Der Alpha-Wolf ist gefallen! Die Weiden von Hallstein sind gerettet und die Garnison schöpft neuen Mut.',
   },
 ];
+
+// Questakten (src/quests/packs/akten, Regeln: documents/questsystem/QUEST_HANDBUCH.md): laufen über G.packs
+QUESTS.push(...PACK_QUESTS);
 
 /** The rare elite hunted in "A Name in Ash" (monster system spawns it on catacombs L1). */
 export const NAMED_ELITES = {

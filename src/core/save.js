@@ -8,6 +8,7 @@ export { SAVE_KEY };
 export const IDB_SAVE_KEY = 'emberwild_save_v1';
 export const SAVE_VERSION = 1;
 const AUTOSAVE_INTERVAL = 30;
+const RESETS_BEFORE = Date.UTC(2026, 11, 9);      // ältere Helden brauchen die Rücksetzungen in migrate()
 
 export const CLASSES = ['ironclad', 'hexweaver', 'gravecaller'];
 
@@ -199,8 +200,11 @@ export class SaveSystem {
       out.unlockedBlueprints = Array.isArray(c.unlockedBlueprints) ? c.unlockedBlueprints : [];
       out.customBlueprints = Array.isArray(c.customBlueprints) ? c.customBlueprints : [];
 
+      // Die einmaligen Rücksetzungen gelten nur alten Helden. Früher trafen sie auch jeden neuen Helden beim ersten
+      // Laden und löschten ihm den Questfortschritt.
+      const fresh = (c.created || 0) >= RESETS_BEFORE;
       // One-time reset for bounty quests so players can experience the new 3D threat hunts fresh
-      if (!out.flags?._bounty_wolves_reset_v1) {
+      if (!fresh && !out.flags?._bounty_wolves_reset_v1) {
         if (!out.flags) out.flags = {};
         out.flags._bounty_wolves_reset_v1 = true;
         delete out.flags['alphaAshWolfSlain'];
@@ -219,7 +223,7 @@ export class SaveSystem {
       }
 
       // One-time Global Quest System Lore & Engine Migration Reset (Phase 2.23)
-      if (!out.flags?._global_quest_lore_reset_v2) {
+      if (!fresh && !out.flags?._global_quest_lore_reset_v2) {
         if (!out.flags) out.flags = {};
         out.flags._global_quest_lore_reset_v2 = true;
         // Reset all quest states to start fresh with new lore, NPCs, and rewards

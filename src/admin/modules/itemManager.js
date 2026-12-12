@@ -190,7 +190,7 @@ export class AdminItemManagerModule {
     col.innerHTML = `
       <div class="ew-admin-card-header quest-cat-header-row" style="padding: 10px 14px;">
         <div class="card-title" style="font-size:12.5px; display:flex; align-items:center; gap:6px;">
-          <span>📦 Item-Verzeichnis</span>
+          <span>Item-Verzeichnis</span>
           <span class="ew-admin-badge" style="font-size:10px;">${filtered.length}</span>
         </div>
       </div>
@@ -245,12 +245,12 @@ export class AdminItemManagerModule {
     col.innerHTML = `
       <div class="ew-admin-card-header quest-cat-header-row" style="padding: 12px 18px;">
         <div class="card-title" style="display:flex;align-items:center;gap:8px;">
-          <span>${this.isNewItem ? '✨ Neuer Gegenstand' : `✏️ Item bearbeiten: ${escapeHtml(it.name)}`}</span>
+          <span>${this.isNewItem ? 'Neuer Gegenstand' : `Item bearbeiten: ${escapeHtml(it.name)}`}</span>
           <span class="ew-admin-badge" style="color:${rarityDef.color};border-color:${rarityDef.color};">${rarityDef.label}</span>
         </div>
         <div style="margin-left:auto;display:flex;gap:8px;">
           ${!this.isNewItem ? `<button class="ew-admin-btn ew-admin-btn-secondary" id="btn-delete-item" style="color:#f87171;">Löschen</button>` : ''}
-          <button class="ew-admin-btn ew-admin-btn-primary" id="btn-save-item">💾 Speichern</button>
+          <button class="ew-admin-btn ew-admin-btn-primary" id="btn-save-item">Speichern</button>
         </div>
       </div>
 
@@ -262,7 +262,7 @@ export class AdminItemManagerModule {
               ${it.image ? `<img src="${it.image}" id="item-img-tag" />` : `<span style="font-size:36px;" id="item-glyph-tag">${it.icon || '📦'}</span>`}
             </div>
             <div style="display:flex;gap:6px;width:100%;margin-top:8px;">
-              <button class="ew-admin-btn ew-admin-btn-secondary ew-admin-btn-small" id="btn-open-asset-picker" style="flex:1;">🎨 Asset wählen</button>
+              <button class="ew-admin-btn ew-admin-btn-secondary ew-admin-btn-small" id="btn-open-asset-picker" style="flex:1;">Asset wählen</button>
             </div>
           </div>
 
@@ -294,7 +294,7 @@ export class AdminItemManagerModule {
 
         <!-- Lore & Verknüpfungen (Lore, NPCs, Quests, Zivilisation) -->
         <div class="item-sec-box">
-          <div class="item-sec-title">📖 Lore, Geschichte & Verknüpfungen</div>
+          <div class="item-sec-title">Lore, Geschichte & Verknüpfungen</div>
           <div class="form-grid">
             <div class="form-field" style="grid-column: span 2;">
               <label>Hintergrundgeschichte & Lore-Beschreibung</label>
@@ -333,7 +333,7 @@ export class AdminItemManagerModule {
 
         <!-- Kampfwerte, Affixe, Verzauberungen & Effekte -->
         <div class="item-sec-box">
-          <div class="item-sec-title">⚔️ Werte, Attribute, Buffs & Verzauberungen</div>
+          <div class="item-sec-title">Werte, Attribute, Buffs & Verzauberungen</div>
           <div class="form-grid">
             <div class="form-field">
               <label>Basis-Schaden (Min - Max)</label>
@@ -367,7 +367,7 @@ export class AdminItemManagerModule {
         <!-- Asset Picker Drawer / Dialog (Hidden by Default) -->
         <div id="asset-picker-modal" style="display:none;" class="asset-picker-drawer">
           <div class="asset-picker-header">
-            <b>🎨 Asset aus der Emberwild-Bibliothek wählen</b>
+            <b>Asset aus der Emberwild-Bibliothek wählen</b>
             <button class="ew-admin-btn-icon" id="btn-close-asset-picker">✕</button>
           </div>
           <div class="asset-grid-scroll">

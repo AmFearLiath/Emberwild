@@ -13,35 +13,35 @@ import { questCatalogue } from '../../core/catalog/questCatalogue.js';
 import { G } from '../../core/G.js';
 
 export const NPC_JOBS = [
-  { id: 'guard_captain', label: '🛡️ Wachkommandant / Soldat' },
-  { id: 'blacksmith', label: '⚒️ Schmied / Waffenmeister' },
-  { id: 'healer', label: '🌿 Heiler / Ordenspriester' },
-  { id: 'merchant', label: '💰 Fernhändler / Schankwirt' },
-  { id: 'stonemason', label: '🧱 Steinmetz / Baumeister' },
-  { id: 'miner', label: '⛏️ Bergmann / Erzschürfer' },
-  { id: 'gatherer', label: '🍄 Kräuter- & Pilz-Sammler' },
-  { id: 'woodcutter', label: '🪓 Holzfäller & Zimmermann' },
-  { id: 'chronicler', label: '📜 Chronist / Glockenhüter' },
-  { id: 'farmer', label: '🌾 Bauer / Viehhirt' },
-  { id: 'elder', label: '👴 Dorfältester / Weiser' },
-  { id: 'beastmaster', label: '🐺 Bestienmeister / Tierpfleger' },
+  { id: 'guard_captain', label: 'Wachkommandant / Soldat' },
+  { id: 'blacksmith', label: 'Schmied / Waffenmeister' },
+  { id: 'healer', label: 'Heiler / Ordenspriester' },
+  { id: 'merchant', label: 'Fernhändler / Schankwirt' },
+  { id: 'stonemason', label: 'Steinmetz / Baumeister' },
+  { id: 'miner', label: 'Bergmann / Erzschürfer' },
+  { id: 'gatherer', label: 'Kräuter- & Pilz-Sammler' },
+  { id: 'woodcutter', label: 'Holzfäller & Zimmermann' },
+  { id: 'chronicler', label: 'Chronist / Glockenhüter' },
+  { id: 'farmer', label: 'Bauer / Viehhirt' },
+  { id: 'elder', label: 'Dorfältester / Weiser' },
+  { id: 'beastmaster', label: 'Bestienmeister / Tierpfleger' },
 ];
 
 export const ALT_SPOT_TYPES = [
-  { id: 'anvil', label: '⚒️ Amboss (Schmiedearbeit)' },
-  { id: 'grindstone', label: '🪨 Schleifstein (Klingen schärfen)' },
-  { id: 'water_tub', label: '💧 Löschtrog / Brunnen' },
-  { id: 'bush', label: '🌿 Beeren- & Kräuterbusch' },
-  { id: 'tree', label: '🌲 Flüster-Baum / Holzstapel' },
-  { id: 'stone_block', label: '🧱 Quaderstein behauen' },
-  { id: 'inspection', label: '🔍 Bauwerks-Inspektion' },
-  { id: 'campfire', label: '🔥 Lagerfeuer (Aufwärmen)' },
-  { id: 'bench', label: '🪵 Sitzbank (Ausruhen)' },
-  { id: 'chest', label: '📦 Lagertruhe / Vorräte prüfen' },
-  { id: 'candles', label: '🕯️ Weihekerzen / Gebet' },
-  { id: 'bookshelf', label: '📚 Bücherregal / Pergamente' },
-  { id: 'bell', label: '🔔 Glockenseil' },
-  { id: 'ore_vein', label: '⛏️ Erzader in Wand' },
+  { id: 'anvil', label: 'Amboss (Schmiedearbeit)' },
+  { id: 'grindstone', label: 'Schleifstein (Klingen schärfen)' },
+  { id: 'water_tub', label: 'Löschtrog / Brunnen' },
+  { id: 'bush', label: 'Beeren- & Kräuterbusch' },
+  { id: 'tree', label: 'Flüster-Baum / Holzstapel' },
+  { id: 'stone_block', label: 'Quaderstein behauen' },
+  { id: 'inspection', label: 'Bauwerks-Inspektion' },
+  { id: 'campfire', label: 'Lagerfeuer (Aufwärmen)' },
+  { id: 'bench', label: 'Sitzbank (Ausruhen)' },
+  { id: 'chest', label: 'Lagertruhe / Vorräte prüfen' },
+  { id: 'candles', label: 'Weihekerzen / Gebet' },
+  { id: 'bookshelf', label: 'Bücherregal / Pergamente' },
+  { id: 'bell', label: 'Glockenseil' },
+  { id: 'ore_vein', label: 'Erzader in Wand' },
 ];
 
 export class AdminNpcEditorModule {
@@ -121,7 +121,7 @@ export class AdminNpcEditorModule {
         </div>
       </div>
       <div class="ew-admin-sec-actions">
-        <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-export-npcs">📥 Katalog JSON</button>
+        <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-export-npcs">Katalog JSON</button>
         <button class="ew-admin-btn ew-admin-btn-primary" id="btn-new-npc">+ Neuer NPC</button>
       </div>
     `;
@@ -139,10 +139,10 @@ export class AdminNpcEditorModule {
         </div>
         <select class="ew-admin-select ew-admin-select-compact" id="npc-filter-civ">
           <option value="all" ${this.filterCiv === 'all' ? 'selected' : ''}>Alle Reiche / Fraktionen</option>
-          <option value="crown" ${this.filterCiv === 'crown' ? 'selected' : ''}>👑 Krone von Hallstein (Oberwelt)</option>
-          <option value="unterwelt" ${this.filterCiv === 'unterwelt' ? 'selected' : ''}>🔥 Schlund von Kaelor (Unterwelt)</option>
-          <option value="vaelith" ${this.filterCiv === 'vaelith' ? 'selected' : ''}>✨ Vaelith-Geflecht</option>
-          <option value="both" ${this.filterCiv === 'both' ? 'selected' : ''}>🤝 Beide Reiche (Neutral)</option>
+          <option value="crown" ${this.filterCiv === 'crown' ? 'selected' : ''}>Krone von Hallstein (Oberwelt)</option>
+          <option value="unterwelt" ${this.filterCiv === 'unterwelt' ? 'selected' : ''}>Schlund von Kaelor (Unterwelt)</option>
+          <option value="vaelith" ${this.filterCiv === 'vaelith' ? 'selected' : ''}>Vaelith-Geflecht</option>
+          <option value="both" ${this.filterCiv === 'both' ? 'selected' : ''}>Beide Reiche (Neutral)</option>
         </select>
         <select class="ew-admin-select ew-admin-select-compact" id="npc-filter-job">
           <option value="all" ${this.filterJob === 'all' ? 'selected' : ''}>Alle Berufe</option>
@@ -211,8 +211,8 @@ export class AdminNpcEditorModule {
             </div>
             <div class="npc-item-title">${escapeHtml(npc.title || jobDef.label)}</div>
             <div class="npc-item-tags-row">
-              <span class="npc-tag-job">${jobDef.label.split(' ')[0]} ${escapeHtml(npc.jobTitle || '')}</span>
-              ${linkedQuests.length > 0 ? `<span class="npc-tag-quest" title="${linkedQuests.length} verknüpfte Quests">📜 ${linkedQuests.length} Quests</span>` : ''}
+              <span class="npc-tag-job">${escapeHtml(npc.jobTitle || '')}</span>
+              ${linkedQuests.length > 0 ? `<span class="npc-tag-quest" title="${linkedQuests.length} verknüpfte Quests">${linkedQuests.length} Quests</span>` : ''}
             </div>
           </div>
         </div>
@@ -221,7 +221,7 @@ export class AdminNpcEditorModule {
 
     return `
       <div class="ew-admin-card-header">
-        <div class="card-title">👥 NPC-Verzeichnis (${npcs.length})</div>
+        <div class="card-title">NPC-Verzeichnis (${npcs.length})</div>
       </div>
       <div class="npc-list-scroll">
         ${itemsHtml || '<div style="padding:20px;text-align:center;color:var(--ew-text-muted);">Keine passenden Charaktere gefunden.</div>'}
@@ -247,27 +247,27 @@ export class AdminNpcEditorModule {
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <button class="ew-admin-btn ew-admin-btn-secondary small" id="btn-delete-npc" style="color:#f87171;" title="Charakter entfernen">🗑️ Löschen</button>
-          <button class="ew-admin-btn ew-admin-btn-primary" id="btn-save-npc">💾 NPC speichern</button>
+          <button class="ew-admin-btn ew-admin-btn-secondary small" id="btn-delete-npc" style="color:#f87171;" title="Charakter entfernen">Löschen</button>
+          <button class="ew-admin-btn ew-admin-btn-primary" id="btn-save-npc">NPC speichern</button>
         </div>
       </div>
 
       <!-- Tab Bar -->
       <div class="quest-section-tabs-compact npc-tabs-row">
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'general' ? 'active' : ''}" data-npc-tab="general">
-          👤 1. Stammdaten & Identität
+          1. Stammdaten & Identität
         </button>
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'job' ? 'active' : ''}" data-npc-tab="job">
-          ⚒️ 2. Beruf, Job & Barks
+          2. Beruf, Job & Barks
         </button>
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'spots' ? 'active' : ''}" data-npc-tab="spots">
-          📍 3. Spawn, Arbeit & Alternativ-Plätze (${(n.altSpots || []).length})
+          3. Spawn, Arbeit & Alternativ-Plätze (${(n.altSpots || []).length})
         </button>
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'quests' ? 'active' : ''}" data-npc-tab="quests">
-          📜 4. Verknüpfte Quests (${linkedQuests.length})
+          4. Verknüpfte Quests (${linkedQuests.length})
         </button>
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'mentions' ? 'active' : ''}" data-npc-tab="mentions">
-          ✨ 5. Dynamische Erwähnungen & Text-Tags
+          5. Dynamische Erwähnungen & Text-Tags
         </button>
       </div>
 
@@ -275,8 +275,8 @@ export class AdminNpcEditorModule {
         <!-- TAB 1: STAMMDATEN & IDENTITÄT -->
         ${this.activeTab === 'general' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">👤 Charakter-Identität & Lore-Hintergrund</div>
-            <div class="quest-sec-hint">💡 Lege Name, Alter, Geschlecht, Zivilisation und Geschichte fest. Wenn du den Namen hier anpasst, wird er über <code>{npc:${n.id}:name}</code> automatisch in allen Quests synchronisiert!</div>
+            <div class="quest-sec-title">Charakter-Identität & Lore-Hintergrund</div>
+            <div class="quest-sec-hint">Lege Name, Alter, Geschlecht, Zivilisation und Geschichte fest. Wenn du den Namen hier anpasst, wird er über <code>{npc:${n.id}:name}</code> automatisch in allen Quests synchronisiert!</div>
           </div>
 
           <div class="config-grid">
@@ -307,10 +307,10 @@ export class AdminNpcEditorModule {
             <div class="config-field">
               <div class="config-field-label"><span>Zivilisation / Reichszugehörigkeit</span></div>
               <select class="ew-admin-select" id="npcf-civ">
-                <option value="crown" ${n.civilization === 'crown' ? 'selected' : ''}>👑 Krone von Emberwatch (Oberwelt)</option>
-                <option value="unterwelt" ${n.civilization === 'unterwelt' ? 'selected' : ''}>🔥 Schlund von Kaelor (Unterwelt)</option>
-                <option value="vaelith" ${n.civilization === 'vaelith' ? 'selected' : ''}>✨ Vaelith-Geflecht (Uralte Haine)</option>
-                <option value="both" ${n.civilization === 'both' ? 'selected' : ''}>🤝 Beide Reiche (Neutraler Wanderer)</option>
+                <option value="crown" ${n.civilization === 'crown' ? 'selected' : ''}>Krone von Emberwatch (Oberwelt)</option>
+                <option value="unterwelt" ${n.civilization === 'unterwelt' ? 'selected' : ''}>Schlund von Kaelor (Unterwelt)</option>
+                <option value="vaelith" ${n.civilization === 'vaelith' ? 'selected' : ''}>Vaelith-Geflecht (Uralte Haine)</option>
+                <option value="both" ${n.civilization === 'both' ? 'selected' : ''}>Beide Reiche (Neutraler Wanderer)</option>
               </select>
             </div>
 
@@ -336,8 +336,8 @@ export class AdminNpcEditorModule {
         <!-- TAB 2: BERUF, JOB & BARK-DIALOGE -->
         ${this.activeTab === 'job' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">⚒️ Beruf, Arbeitsmodus & Vorbeigeh-Ausrufe (Barks)</div>
-            <div class="quest-sec-hint">💡 Barks sind spontane, kurze Sätze, die der Charakter spricht, wenn ein Spieler in seine Nähe tritt.</div>
+            <div class="quest-sec-title">Beruf, Arbeitsmodus & Vorbeigeh-Ausrufe (Barks)</div>
+            <div class="quest-sec-hint">Barks sind spontane, kurze Sätze, die der Charakter spricht, wenn ein Spieler in seine Nähe tritt.</div>
           </div>
 
           <div class="config-grid">
@@ -385,8 +385,8 @@ export class AdminNpcEditorModule {
         <!-- TAB 3: SPOTS & ALTERNATIVE PLÄTZE -->
         ${this.activeTab === 'spots' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">📍 Koordinaten für Spawn, Despawn, Arbeitsplatz & Alternativ-Plätze</div>
-            <div class="quest-sec-hint">💡 NPCs wechseln im Tagesablauf zwischen ihrem primären Arbeitsplatz und den Alternativplätzen (z.B. vom Amboss zum Schleifstein, zur Bank zum Ausruhen oder zum Lagerfeuer).</div>
+            <div class="quest-sec-title">Koordinaten für Spawn, Despawn, Arbeitsplatz & Alternativ-Plätze</div>
+            <div class="quest-sec-hint">NPCs wechseln im Tagesablauf zwischen ihrem primären Arbeitsplatz und den Alternativplätzen (z.B. vom Amboss zum Schleifstein, zur Bank zum Ausruhen oder zum Lagerfeuer).</div>
           </div>
 
           <div class="config-grid">
@@ -438,7 +438,6 @@ export class AdminNpcEditorModule {
                 const typeDef = ALT_SPOT_TYPES.find((t) => t.id === spot.type) || ALT_SPOT_TYPES[0];
                 return `
                   <div class="alt-spot-item-card" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(12,17,25,0.7);border:1px solid rgba(222,180,100,0.2);border-radius:6px;">
-                    <span style="font-size:16px;">${typeDef.label.split(' ')[0]}</span>
                     <input type="text" class="ew-admin-input alt-name-input" data-alt-idx="${idx}" value="${escapeHtml(spot.name || typeDef.label)}" style="flex:2;" placeholder="Name des Platzes" />
                     <input type="number" class="ew-admin-input alt-x-input" data-alt-idx="${idx}" value="${spot.x ?? 0}" step="0.5" placeholder="X" style="width:70px;" />
                     <input type="number" class="ew-admin-input alt-z-input" data-alt-idx="${idx}" value="${spot.z ?? 0}" step="0.5" placeholder="Z" style="width:70px;" />
@@ -455,8 +454,8 @@ export class AdminNpcEditorModule {
         <!-- TAB 4: VERKNÜPFTE QUESTS & SCHNELLSPRUNG -->
         ${this.activeTab === 'quests' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">📜 Quest-Beteiligungen & Schnell-Sprung</div>
-            <div class="quest-sec-hint">💡 Hier siehst du alle Quests, an denen <b>${escapeHtml(n.name)}</b> als Questgeber, Abgabe-Ziel oder Missions-Ziel beteiligt ist. Mit einem Klick auf <b>„Zu Quest springen“</b> öffnet sich die Quest sofort im Editor!</div>
+            <div class="quest-sec-title">Quest-Beteiligungen & Schnell-Sprung</div>
+            <div class="quest-sec-hint">Hier siehst du alle Quests, an denen <b>${escapeHtml(n.name)}</b> als Questgeber, Abgabe-Ziel oder Missions-Ziel beteiligt ist. Mit einem Klick auf <b>„Zu Quest springen“</b> öffnet sich die Quest sofort im Editor!</div>
           </div>
 
           <div class="linked-quests-cards-list" style="display:flex;flex-direction:column;gap:8px;">
@@ -475,7 +474,7 @@ export class AdminNpcEditorModule {
                     </div>
                   </div>
                   <button class="ew-admin-btn ew-admin-btn-primary small btn-jump-to-quest" data-jump-quest-id="${escapeHtml(q.id)}">
-                    📜 Zu Quest springen ➔
+                    Zu Quest springen ➔
                   </button>
                 </div>
               `;
@@ -491,9 +490,9 @@ export class AdminNpcEditorModule {
         <!-- TAB 5: DYNAMISCHE ERWÄHNUNGEN & TEXT-TAGS -->
         ${this.activeTab === 'mentions' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">✨ Dynamische Text-Erwähnung & Platzhalter-System</div>
+            <div class="quest-sec-title">Dynamische Text-Erwähnung & Platzhalter-System</div>
             <div class="quest-sec-hint">
-              💡 Um Questtexte, Dialoge und Item-Beschreibungen konsistent zu halten, kannst du überall dynamische Tags verwenden. 
+              Um Questtexte, Dialoge und Item-Beschreibungen konsistent zu halten, kannst du überall dynamische Tags verwenden. 
               Wenn du den Namen oder den Job von <b>${escapeHtml(n.name)}</b> änderst, passen sich alle Quests automatisch an!
             </div>
           </div>
@@ -503,16 +502,16 @@ export class AdminNpcEditorModule {
               <div class="config-field-label"><span>Verfügbare dynamische Tags für ${escapeHtml(n.id)}</span></div>
               <div style="display:flex;flex-direction:column;gap:6px;font-family:monospace;font-size:12px;">
                 <div style="padding:6px;background:rgba(0,0,0,0.3);border-radius:4px;">
-                  <b style="color:#f5cd70;">{npc:${n.id}:name}</b> ➔ <span>${escapeHtml(n.name)}</span>
+                  <b style="color:#f5cd70;">{npc:${n.id}:name}</b> <span>${escapeHtml(n.name)}</span>
                 </div>
                 <div style="padding:6px;background:rgba(0,0,0,0.3);border-radius:4px;">
-                  <b style="color:#f5cd70;">{npc:${n.id}:title}</b> ➔ <span>${escapeHtml(n.title)}</span>
+                  <b style="color:#f5cd70;">{npc:${n.id}:title}</b> <span>${escapeHtml(n.title)}</span>
                 </div>
                 <div style="padding:6px;background:rgba(0,0,0,0.3);border-radius:4px;">
-                  <b style="color:#f5cd70;">{npc:${n.id}:job}</b> ➔ <span>${escapeHtml(n.jobTitle)}</span>
+                  <b style="color:#f5cd70;">{npc:${n.id}:job}</b> <span>${escapeHtml(n.jobTitle)}</span>
                 </div>
                 <div style="padding:6px;background:rgba(0,0,0,0.3);border-radius:4px;">
-                  <b style="color:#f5cd70;">{npc:${n.id}:area}</b> ➔ <span>${escapeHtml(n.workSpot?.label || 'Kapelle')}</span>
+                  <b style="color:#f5cd70;">{npc:${n.id}:area}</b> <span>${escapeHtml(n.workSpot?.label || 'Kapelle')}</span>
                 </div>
               </div>
             </div>
@@ -587,7 +586,7 @@ export class AdminNpcEditorModule {
       this.selectedNpcId = cleanId;
       this._initDraft();
       this.render();
-      G.ui?.toast?.(`👤 Charakter "${name}" angelegt!`, 3.0);
+      G.ui?.toast?.(`Charakter "${name}" angelegt!`, 3.0);
     });
 
     // 4. Save NPC Button
@@ -624,7 +623,7 @@ export class AdminNpcEditorModule {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      G.ui?.toast?.('📥 NPC-Katalog exportiert.', 3.0);
+      G.ui?.toast?.('NPC-Katalog exportiert.', 3.0);
     });
 
     // 7. Tabs
@@ -684,12 +683,7 @@ export class AdminNpcEditorModule {
       btn.addEventListener('click', () => {
         const questId = btn.getAttribute('data-jump-quest-id');
         if (questId && this.dashboard) {
-          this.dashboard.switchTab('quests');
-          const questMod = this.dashboard.modules.get('quests');
-          if (questMod) {
-            questMod.selectQuest(questId);
-            G.ui?.toast?.(`📜 Zur Quest "${questId}" gewechselt!`, 2.5);
-          }
+          this.dashboard.go(questCatalogue.get(questId)?.pack ? 'akten' : 'grundquests', questId);
         }
       });
     });

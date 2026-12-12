@@ -81,6 +81,7 @@ export default {
     "chap_tales": "Tales",
     "chap_side": "Tasks",
     "chap_main": "Saga",
+    "choices": "Decisions",
     "new_quest": "New quest: {title}",
     "complete": "Quest Complete",
     "title": "Chronicle",

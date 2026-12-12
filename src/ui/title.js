@@ -185,7 +185,7 @@ export class TitleScreen {
     m.appendChild(item(G.t?.('menu.new_game') || 'New Game', null, () => this.onNewGame?.(), 'title-new'));
     m.appendChild(item('Building Workshop', 'Architektur & Bauplan-Studio', () => this.onWorkshop?.(), 'title-workshop'));
     if (G.auth?.isAdmin?.() || G.auth?.hasPermission?.('canAccessAdmin')) {
-      m.appendChild(item('Herrschafts-Panel', 'Admin- & Server-Verwaltung (F9)', () => G.admin?.toggle(true), 'title-admin'));
+      m.appendChild(item('Verwaltung', 'Quests, Welt, Konten und Spielregeln (F9)', () => G.admin?.toggle(true), 'title-admin'));
     }
     m.appendChild(item(G.t?.('menu.settings') || 'Settings', null, () => G.ui.open('settings'), 'title-settings'));
     m.appendChild(item(G.t?.('menu.credits') || 'Credits', null, () => G.ui.open('credits'), 'title-credits'));

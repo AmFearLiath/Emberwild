@@ -484,7 +484,7 @@ export class NpcSystem {
       if (c?.villageClock) {
         this.clock.day = c.villageClock.day || 1;
         this.clock.phaseIndex = c.villageClock.phaseIndex || 0;
-        this.clock.phaseTimer = c.villageClock.phaseTimer ?? 95;
+        this.clock.phaseTimer = Math.min(this.clock.phaseDuration, c.villageClock.phaseTimer ?? 95);
       }
     });
 
@@ -806,7 +806,7 @@ export class NpcSystem {
   }
 
   _questMark(id) {
-    const saga = G.sagas?.markFor?.(id);
+    const saga = G.packs?.markFor?.(id) || G.sagas?.markFor?.(id);
     if (saga) return saga;
     const Q = G.quests;
     if (!Q || typeof Q.state !== 'function') return null;

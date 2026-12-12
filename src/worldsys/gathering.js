@@ -3,6 +3,7 @@
 // physics-simulated rolling 3D loot drops, magnetic vacuum collection, and central warehouse routing.
 import * as THREE from 'three';
 import { G } from '../core/G.js';
+import { rules } from '../core/rules.js';
 import {
   GATHERING_TOOLS,
   RESOURCE_NODES,
@@ -85,7 +86,7 @@ export class GatheringManager {
     }
 
     const multiplier = sweetSpot ? GATHERING_MECHANICS.sweetSpot.multiplierDamage : 1.0;
-    const dmg = Math.round(tool.damagePerHit * multiplier);
+    const dmg = Math.round(tool.damagePerHit * multiplier * rules.abbau);
     node.hp = Math.max(0, node.hp - dmg);
 
     // Audio & FX reactions
@@ -120,7 +121,7 @@ export class GatheringManager {
 
     if (destroyed) {
       node.isHarvested = true;
-      node.respawnTimer = def.respawnSeconds || 240;
+      node.respawnTimer = (def.respawnSeconds || 240) * rules.nachwachsen;
       if (node.root) {
         node.root.visible = false;
       }

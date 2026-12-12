@@ -6,6 +6,7 @@ import { applyDeathWear } from '../inventory/durability.js';
 import { SHAKE, HITSTOP, HERO } from './tuning.js';
 import { getClass } from '../data/classes.js';
 import { deathGoldLoss } from '../data/progression.js';
+import { rules } from '../core/rules.js';
 
 /** Hurt feedback gates: chip = fraction of max life below which a hit gets no screen flash / shake; every = s between them. */
 const HURT = { chip: 0.03, every: 0.38 };
@@ -93,7 +94,7 @@ export class PlayerState {
     const c = G.character;
     let lost = 0;
     if (c) {
-      lost = deathGoldLoss(c.gold || 0);
+      lost = deathGoldLoss(c.gold || 0, rules.goldverlust);
       c.gold = Math.max(0, (c.gold || 0) - lost);
       c.stats.deaths = (c.stats.deaths || 0) + 1;
     }

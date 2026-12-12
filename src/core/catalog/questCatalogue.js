@@ -9,6 +9,11 @@
 
 import { QUESTS as BASE_QUESTS, QUEST_BY_ID as BASE_QUEST_BY_ID } from '../../data/text/quests.js';
 import { i18n, t } from '../i18n.js';
+import { PACKS, PACK_QUESTS } from '../../quests/packs/index.js';
+import { dictionary } from '../../quests/packs/compile.js';
+
+// Texte der Questakten liegen in den Akten selbst, nicht in den Sprachdateien
+for (const q of PACKS) for (const loc of ['de', 'en']) i18n.register(loc, dictionary(q, loc));
 
 /**
  * Canonical Story Acts from emberwild-grundlagen.md:
@@ -189,6 +194,8 @@ export class QuestCatalogue {
 
     this._initializeBaseCatalog();
     this._loadCustomQuestsFromStorage();
+    // Questakten gelten immer so, wie sie im Code stehen: alte Kopien im Browser dürfen sie nicht überdecken
+    for (const q of PACK_QUESTS) { this._registry.delete(q.id); this.registerQuest(q); }
   }
 
   _initializeBaseCatalog() {
@@ -327,6 +334,7 @@ export class QuestCatalogue {
       },
       worldChanges: Array.isArray(questDef.worldChanges) ? [...questDef.worldChanges] : (existing.worldChanges || []),
       completeText: questDef.completeText || existing.completeText || '',
+      pack: !!questDef.pack,
       ending: Boolean(questDef.ending ?? existing.ending),
       replayAllowed: questDef.replayAllowed !== undefined ? Boolean(questDef.replayAllowed) : (existing.replayAllowed !== undefined ? existing.replayAllowed : true),
       lastModified: questDef.lastModified || existing.lastModified || null,

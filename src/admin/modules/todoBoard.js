@@ -626,23 +626,16 @@ export class AdminTodoModule {
     header.className = 'ew-todo-header-bar';
     header.innerHTML = `
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span style="font-size:22px;">📋</span>
-          <div>
-            <div style="font-size:15px;font-weight:700;color:#f5cd70;font-family:var(--ew-font-title, serif);">AUFGABEN-, IDEEN- & KONZEPT-BOARD</div>
-            <div style="font-size:11.5px;color:#a89f91;">Zentrales Management für Spielmechaniken, 3D-Tools, Web-Gimmicks & Roadmaps</div>
-          </div>
-        </div>
         <div class="ew-todo-stats-row">
           <div class="ew-todo-stat-pill">Gesamt: <b>${totalCount}</b></div>
           <div class="ew-todo-stat-pill">In Arbeit: <b style="color:#ff9900;">${inProgressCount}</b></div>
           <div class="ew-todo-stat-pill">Erledigt: <b style="color:#6fcf97;">${doneCount}</b></div>
-          <div class="ew-todo-stat-pill">👑 Meisterwerke: <b style="color:#ffd700;">${masterpieces}</b></div>
+          <div class="ew-todo-stat-pill">Meisterwerke: <b style="color:#ffd700;">${masterpieces}</b></div>
         </div>
       </div>
 
       <div class="ew-todo-controls">
-        <input type="text" class="ew-todo-input" id="todo-search-input" placeholder="🔍 Suche (Titel, Tag, Idee)..." value="${this.searchQuery}" style="width:190px;">
+        <input type="text" class="ew-todo-input" id="todo-search-input" placeholder="Suche (Titel, Tag, Idee)..." value="${this.searchQuery}" style="width:190px;">
         
         <select class="ew-todo-select" id="todo-category-select">
           ${CATEGORIES.map((c) => `<option value="${c.id}" ${this.categoryFilter === c.id ? 'selected' : ''}>${c.icon} ${c.label}</option>`).join('')}
@@ -654,8 +647,8 @@ export class AdminTodoModule {
         </select>
 
         <div class="ew-todo-view-toggle">
-          <button class="ew-todo-view-btn ${this.activeView === 'kanban' ? 'active' : ''}" data-view="kanban">📊 Board</button>
-          <button class="ew-todo-view-btn ${this.activeView === 'list' ? 'active' : ''}" data-view="list">📑 Liste</button>
+          <button class="ew-todo-view-btn ${this.activeView === 'kanban' ? 'active' : ''}" data-view="kanban">Board</button>
+          <button class="ew-todo-view-btn ${this.activeView === 'list' ? 'active' : ''}" data-view="list">Liste</button>
         </div>
 
         <button class="ew-admin-btn ew-admin-btn-primary" id="btn-create-todo" style="padding:6px 14px;font-size:12px;">
@@ -925,7 +918,7 @@ export class AdminTodoModule {
     modal.innerHTML = `
       <div class="ew-todo-modal-box">
         <div class="ew-todo-modal-title">
-          <span>${item.id ? '✏️ Aufgabe / Konzept bearbeiten' : '✨ Neue Idee / Aufgabe erfassen'}</span>
+          <span>${item.id ? 'Aufgabe / Konzept bearbeiten' : 'Neue Idee / Aufgabe erfassen'}</span>
           <button class="ew-admin-btn-icon" id="btn-close-todo-modal" style="font-size:16px;">✕</button>
         </div>
 
@@ -981,11 +974,11 @@ export class AdminTodoModule {
 
         <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;">
           <div>
-            ${item.id ? `<button class="ew-admin-btn ew-admin-btn-danger" id="btn-modal-delete-todo" style="padding:6px 14px;font-size:12px;">🗑️ Löschen</button>` : ''}
+            ${item.id ? `<button class="ew-admin-btn ew-admin-btn-danger" id="btn-modal-delete-todo" style="padding:6px 14px;font-size:12px;">Löschen</button>` : ''}
           </div>
           <div style="display:flex;gap:10px;">
             <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-modal-cancel" style="padding:6px 14px;font-size:12px;">Abbrechen</button>
-            <button class="ew-admin-btn ew-admin-btn-primary" id="btn-modal-save" style="padding:6px 18px;font-size:12px;">💾 Speichern</button>
+            <button class="ew-admin-btn ew-admin-btn-primary" id="btn-modal-save" style="padding:6px 18px;font-size:12px;">Speichern</button>
           </div>
         </div>
       </div>
@@ -1079,7 +1072,7 @@ export class AdminTodoModule {
         await this.deleteTodo(item.id);
         closeModal();
         G.audio?.play?.('ui_close');
-        G.ui?.toast?.('🗑️ Aufgabe gelöscht.', 2.5);
+        G.ui?.toast?.('Aufgabe gelöscht.', 2.5);
         this.render();
       }
     });

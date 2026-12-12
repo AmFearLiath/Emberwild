@@ -15,7 +15,7 @@ export function normalize(q) {
   let place = {};
   const steps = (q.steps || []).map((src, i) => {
     const s = { ...src };
-    const flow = s.kind === 'end' || s.kind === 'branch';
+    const flow = s.anywhere || ['end', 'branch', 'deed', 'wait'].includes(s.kind);   // ohne eigenen Ort: gilt überall
     if (s.area) place = { area: s.area, level: s.level };
     else if (s.province) place = { province: s.province };
     else if (!flow) Object.assign(s, place);
@@ -46,10 +46,11 @@ export function rewardOf(q) {
 export function toQuest(q) {
   const first = q.steps.find((s) => s.area);
   return {
-    id: q.id, pack: true, kind: q.kind, act: q.act || 1, order: q.order ?? 500, title: q.title.en, giver: figureId(q.id, q.giver),
-    requires: needs(q.when), autoStart: q.start === 'auto', summary: q.summary.en, description: q.description.en,
+    id: q.id, pack: true, kind: q.kind, act: q.act || 1, order: q.order ?? 500, title: q.title.en, title_de: q.title.de, title_en: q.title.en, giver: figureId(q.id, q.giver),
+    requires: needs(q.when), autoStart: q.start === 'auto', summary: q.summary.en, summary_de: q.summary.de, summary_en: q.summary.en,
+    description: q.description.en, description_de: q.description.de, description_en: q.description.en,
     area: first?.area || 'town', minLevel: q.level, recommendedLevel: q.level, questline: q.chapter?.de,
-    objectives: q.steps.filter((s) => s.obj).map((s) => ({ id: s.id, type: 'pack', target: '', count: countOf(s), area: s.area, level: s.level || 1, text: s.obj.en })),
+    objectives: q.steps.filter((s) => s.obj).map((s) => ({ id: s.id, type: 'pack', target: '', count: countOf(s), area: s.area, level: s.level || 1, text: s.obj.en, text_de: s.obj.de, text_en: s.obj.en })),
     rewards: rewardOf(q), turnIn: null, completeText: '',
   };
 }

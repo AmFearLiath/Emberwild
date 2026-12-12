@@ -19,7 +19,7 @@ const files = [
   'src/ui/hud/layout.js',
   'src/ui/hud/frame.js',
   'src/ui/hud/skillbar.js',
-  'src/admin/modules/backupManager.js',
+  'src/admin/pages/sicherung.js',
   'src/admin/modules/todoBoard.js',
   'src/admin/adminDashboard.js'
 ];

@@ -22,12 +22,15 @@ import { npcCatalogue } from '../../core/catalog/npcCatalogue.js';
 import { UI_ICONS } from '../../ui/uiKit.js';
 import { G } from '../../core/G.js';
 
+/** Questakten (quests/packs) haben ihre eigene Seite und stehen in Dateien: hier nur die Grundquests. */
+const baseQuests = () => questCatalogue.getAll().filter((q) => !q.pack);
+
 export const QUEST_KINDS = [
-  { id: 'main', label: '👑 Hauptquest (Chronik)', color: '#f5cd70' },
-  { id: 'side', label: '📜 Nebenquest (Grenzland)', color: '#38bdf8' },
-  { id: 'dungeon', label: '💀 Dungeon- & Archiv-Quest', color: '#c084fc' },
-  { id: 'settlement', label: '🏰 Siedlungs- & Provinz-Auftrag', color: '#4ade80' },
-  { id: 'guild', label: '⚔️ Gilden- & Kopfgeld-Jagd', color: '#fb923c' },
+  { id: 'main', label: 'Hauptquest (Chronik)', color: '#f5cd70' },
+  { id: 'side', label: 'Nebenquest (Grenzland)', color: '#38bdf8' },
+  { id: 'dungeon', label: 'Dungeon- & Archiv-Quest', color: '#c084fc' },
+  { id: 'settlement', label: 'Siedlungs- & Provinz-Auftrag', color: '#4ade80' },
+  { id: 'guild', label: 'Gilden- & Kopfgeld-Jagd', color: '#fb923c' },
 ];
 
 export const QUEST_AREAS = [
@@ -52,21 +55,21 @@ export const QUEST_NPCS = [
 ];
 
 export const OBJECTIVE_TYPES = [
-  { id: 'kill', label: '⚔️ Gegner / Boss besiegen (kill)', hint: 'Erfordert das Töten einer bestimmten Anzahl eines Monster- oder Boss-Typs.' },
-  { id: 'collect', label: '🎒 Gegenstand sammeln / bergen (collect)', hint: 'Spieler muss ein bestimmtes Item oder Relikt im Inventar besitzen oder aufheben.' },
-  { id: 'interact', label: '🖐️ Objekt / Schrein untersuchen (interact)', hint: 'Interaktion mit einer Truhe, einem Altar, Schalter oder Runenstein in der Welt.' },
-  { id: 'talk', label: '💬 Mit NPC sprechen (talk)', hint: 'Dialog mit einem bestimmten Charakter in einer Siedlung oder Wildnis führen.' },
-  { id: 'reach', label: '🧭 Ort / Dungeon-Ebene erreichen (reach)', hint: 'Betreten einer bestimmten Zone, Koordinate oder Dungeon-Tiefe.' },
-  { id: 'build', label: '🏗️ Bauwerk errichten (build)', hint: 'Platzieren eines bestimmten Gebäudes im Siedlungs- oder Burgen-Baumodus.' },
-  { id: 'clear', label: '🔥 Gebiet / Nest säubern (clear)', hint: 'Alle Gegner einer markierten Zone oder Dungeon-Kammer vernichten.' },
+  { id: 'kill', label: 'Gegner / Boss besiegen (kill)', hint: 'Erfordert das Töten einer bestimmten Anzahl eines Monster- oder Boss-Typs.' },
+  { id: 'collect', label: 'Gegenstand sammeln / bergen (collect)', hint: 'Spieler muss ein bestimmtes Item oder Relikt im Inventar besitzen oder aufheben.' },
+  { id: 'interact', label: 'Objekt / Schrein untersuchen (interact)', hint: 'Interaktion mit einer Truhe, einem Altar, Schalter oder Runenstein in der Welt.' },
+  { id: 'talk', label: 'Mit NPC sprechen (talk)', hint: 'Dialog mit einem bestimmten Charakter in einer Siedlung oder Wildnis führen.' },
+  { id: 'reach', label: 'Ort / Dungeon-Ebene erreichen (reach)', hint: 'Betreten einer bestimmten Zone, Koordinate oder Dungeon-Tiefe.' },
+  { id: 'build', label: 'Bauwerk errichten (build)', hint: 'Platzieren eines bestimmten Gebäudes im Siedlungs- oder Burgen-Baumodus.' },
+  { id: 'clear', label: 'Gebiet / Nest säubern (clear)', hint: 'Alle Gegner einer markierten Zone oder Dungeon-Kammer vernichten.' },
 ];
 
 export const UNLOCK_TRIGGER_TYPES = [
-  { id: 'npc_talk', label: '💬 Gespräch mit Questgeber-NPC (Standard)' },
-  { id: 'auto', label: '⚡ Automatischer Start nach Abschluss der Vorbedingungen' },
-  { id: 'area_enter', label: '🧭 Betreten des Zielgebiets / Dungeons' },
-  { id: 'item_inspect', label: '🗝️ Fund oder Benutzung eines Schlüssel-Gegenstands' },
-  { id: 'vaelith_resonance', label: '✨ Erreichen einer Vaelith-Resonanzstufe am Schrein' },
+  { id: 'npc_talk', label: 'Gespräch mit Questgeber-NPC (Standard)' },
+  { id: 'auto', label: 'Automatischer Start nach Abschluss der Vorbedingungen' },
+  { id: 'area_enter', label: 'Betreten des Zielgebiets / Dungeons' },
+  { id: 'item_inspect', label: 'Fund oder Benutzung eines Schlüssel-Gegenstands' },
+  { id: 'vaelith_resonance', label: 'Erreichen einer Vaelith-Resonanzstufe am Schrein' },
 ];
 
 export class AdminQuestEditorModule {
@@ -107,7 +110,7 @@ export class AdminQuestEditorModule {
 
   mount(containerEl) {
     this.container = containerEl;
-    const all = questCatalogue.getAll();
+    const all = baseQuests();
     if (!this.selectedQuestId && all.length > 0) {
       this._selectQuestForEdit(all[0].id);
     } else if (this.selectedQuestId) {
@@ -120,6 +123,12 @@ export class AdminQuestEditorModule {
     this.container = null;
   }
 
+  /** Sprung von außen (Verlauf, Figuren, Suche). */
+  openQuest(id) {
+    this._selectQuestForEdit(id);
+    this.render();
+  }
+
   _selectQuestForEdit(questId) {
     const q = questCatalogue.get(questId);
     if (!q) return;
@@ -129,7 +138,7 @@ export class AdminQuestEditorModule {
   }
 
   _createNewQuestDraft() {
-    const nextNum = questCatalogue.getAll().length + 1;
+    const nextNum = baseQuests().length + 1;
     const newId = `ew_custom_quest_${nextNum}`;
     this.selectedQuestId = newId;
     this.isNewQuest = true;
@@ -218,10 +227,10 @@ export class AdminQuestEditorModule {
       <div class="ew-admin-sec-actions">
         <div class="backup-filter-pills" style="margin-right: 8px;">
           <button class="backup-pill ${this.viewMode === 'editor' ? 'active' : ''}" id="btn-view-editor">
-            🛠️ Detail-Editor & Stammbaum
+            Detail-Editor & Stammbaum
           </button>
           <button class="backup-pill ${this.viewMode === 'board' ? 'active' : ''}" id="btn-view-board">
-            🕸️ Visuelles Quest-Board (Node-Graph)
+            Visuelles Quest-Board (Node-Graph)
           </button>
         </div>
         <button class="ew-admin-btn ew-admin-btn-primary" id="btn-new-quest">
@@ -229,7 +238,7 @@ export class AdminQuestEditorModule {
           <span>Neue Quest anlegen</span>
         </button>
         <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-export-quests">
-          <span>📥 Katalog JSON</span>
+          <span>Katalog JSON</span>
         </button>
       </div>
     `;
@@ -256,20 +265,20 @@ export class AdminQuestEditorModule {
         </select>
         <select class="ew-admin-select ew-admin-select-compact" id="quest-filter-civ">
           <option value="all" ${this.filterCiv === 'all' ? 'selected' : ''}>Alle Zivilisationen</option>
-          <option value="oberwelt" ${this.filterCiv === 'oberwelt' ? 'selected' : ''}>☀️ Oberwelt</option>
-          <option value="unterwelt" ${this.filterCiv === 'unterwelt' ? 'selected' : ''}>🔥 Unterwelt</option>
-          <option value="vaelith" ${this.filterCiv === 'vaelith' ? 'selected' : ''}>✨ Vaelith</option>
-          <option value="both" ${this.filterCiv === 'both' ? 'selected' : ''}>🤝 Beide Reiche</option>
+          <option value="oberwelt" ${this.filterCiv === 'oberwelt' ? 'selected' : ''}>Oberwelt</option>
+          <option value="unterwelt" ${this.filterCiv === 'unterwelt' ? 'selected' : ''}>Unterwelt</option>
+          <option value="vaelith" ${this.filterCiv === 'vaelith' ? 'selected' : ''}>Vaelith</option>
+          <option value="both" ${this.filterCiv === 'both' ? 'selected' : ''}>Beide Reiche</option>
         </select>
-        <span class="ew-admin-count-pill ew-admin-count-pill-compact" id="quest-total-pill">${questCatalogue.getAll().length} Quests</span>
+        <span class="ew-admin-count-pill ew-admin-count-pill-compact" id="quest-total-pill">${baseQuests().length} Quests</span>
 
         <!-- Dynamic Layout Maximizers: Hide/Show Sidebars for Maximum Working Space -->
         <div class="backup-filter-pills" style="margin-left:auto;display:flex;gap:4px;">
           <button class="backup-pill ${this.showSidebar ? 'active' : ''}" id="btn-toggle-sidebar" title="Quest-Katalog links ein-/ausblenden für maximale Formularbreite">
-            ${this.showSidebar ? '◀ 📚 Katalog' : '▶ 📚 Katalog'}
+            ${this.showSidebar ? '◀ Katalog' : '▶ Katalog'}
           </button>
           <button class="backup-pill ${this.showInspector ? 'active' : ''}" id="btn-toggle-inspector" title="Live-Prüfung rechts ein-/ausblenden für maximale Formularbreite">
-            ${this.showInspector ? '🔍 Prüfung ▶' : '🔍 Prüfung ◀'}
+            ${this.showInspector ? 'Prüfung ▶' : 'Prüfung ◀'}
           </button>
         </div>
       </div>
@@ -302,13 +311,14 @@ export class AdminQuestEditorModule {
 
   _getFilteredQuests() {
     return questCatalogue.getAll((q) => {
+      if (q.pack) return false;
       if (this.filterAct !== 'all' && String(q.act) !== String(this.filterAct)) return false;
       if (this.filterKind !== 'all' && q.kind !== this.filterKind) return false;
       if (this.filterCiv !== 'all' && q.civilization !== this.filterCiv) return false;
       if (this.searchQuery) {
         const s = this.searchQuery.toLowerCase();
         const matchId = q.id.toLowerCase().includes(s);
-        const matchTitle = (q.title || '').toLowerCase().includes(s);
+        const matchTitle = `${q.title} ${questCatalogue.getTitle(q)}`.toLowerCase().includes(s);
         const matchLine = (q.questline || '').toLowerCase().includes(s);
         const matchGiver = (q.giver || '').toLowerCase().includes(s);
         const matchArea = (q.area || '').toLowerCase().includes(s);
@@ -325,11 +335,11 @@ export class AdminQuestEditorModule {
   _buildQuestTreeStructure(quests) {
     // Top-Level Categories
     const categories = [
-      { id: 'cat_main', label: '👑 Hauptquests (Chronik)', icon: '👑', filter: (q) => q.kind === 'main' },
-      { id: 'cat_side', label: '📜 Nebenquests (Grenzland)', icon: '📜', filter: (q) => q.kind === 'side' },
-      { id: 'cat_dungeon', label: '💀 Dungeons & Archiv', icon: '💀', filter: (q) => q.kind === 'dungeon' },
-      { id: 'cat_settlement', label: '🏰 Siedlung & Provinz', icon: '🏰', filter: (q) => q.kind === 'settlement' },
-      { id: 'cat_guild', label: '⚔️ Gilde & Kopfgelder', icon: '⚔️', filter: (q) => q.kind === 'guild' },
+      { id: 'cat_main', label: 'Hauptquests (Chronik)', icon: '👑', filter: (q) => q.kind === 'main' },
+      { id: 'cat_side', label: 'Nebenquests (Grenzland)', icon: '📜', filter: (q) => q.kind === 'side' },
+      { id: 'cat_dungeon', label: 'Dungeons & Archiv', icon: '💀', filter: (q) => q.kind === 'dungeon' },
+      { id: 'cat_settlement', label: 'Siedlung & Provinz', icon: '🏰', filter: (q) => q.kind === 'settlement' },
+      { id: 'cat_guild', label: 'Gilde & Kopfgelder', icon: '⚔️', filter: (q) => q.kind === 'guild' },
     ];
 
     const tree = [];
@@ -411,7 +421,7 @@ export class AdminQuestEditorModule {
       leftCol.innerHTML = `
         <div class="ew-admin-card-header quest-cat-header-row" style="padding: 10px 14px; gap: 8px; flex-wrap: wrap;">
           <div class="card-title" style="font-size:12.5px; display:flex; align-items:center; gap:6px;">
-            <span>📚 Quest-Katalog</span>
+            <span>Quest-Katalog</span>
             <span class="ew-admin-badge" style="font-size:10px; padding:1px 6px;">${filtered.length}</span>
           </div>
           <div style="display:flex; gap:5px; margin-left:auto; align-items:center;">
@@ -419,10 +429,10 @@ export class AdminQuestEditorModule {
               <span>+ Neu</span>
             </button>
             <button class="ew-admin-btn ew-admin-btn-secondary ew-admin-btn-small" id="btn-duplicate-quest" title="Aktuell ausgewählte Quest als neue Vorlage duplizieren" style="padding: 3px 8px; font-size: 11px;">
-              <span>📋 Kopieren</span>
+              <span>Kopieren</span>
             </button>
             <button class="ew-admin-btn ew-admin-btn-secondary ew-admin-btn-small" id="btn-toggle-all-tree" title="Alle Verzeichnisse auf- oder zuklappen" style="padding: 3px 8px; font-size: 11px;">
-              <span>📁 Alle</span>
+              <span>Alle</span>
             </button>
           </div>
         </div>
@@ -458,7 +468,7 @@ export class AdminQuestEditorModule {
                             <div class="quest-tree-file-item ${isSelected ? 'active' : ''}" data-quest-id="${escapeHtml(item.id)}">
                               <div class="tree-file-line">
                                 <span class="tree-file-glyph">📄</span>
-                                <b class="tree-file-title">${escapeHtml(item.title)}</b>
+                                <b class="tree-file-title">${escapeHtml(questCatalogue.getTitle(item))}</b>
                                 <span class="tree-file-lvl">St.${item.minLevel || 1}</span>
                               </div>
                               <div class="tree-file-meta">
@@ -491,7 +501,7 @@ export class AdminQuestEditorModule {
           <div style="font-size:15px;color:#f3ead8;font-weight:600;margin-bottom:6px;">Keine Quest ausgewählt</div>
           <p style="font-size:12.5px;max-width:420px;margin:0 auto 18px;line-height:1.5;">Wähle links im Quest-Katalog eine Mission zum Bearbeiten aus oder erstelle einen neuen Quest-Eintrag für Emberwild.</p>
           <button class="ew-admin-btn ew-admin-btn-primary" id="btn-empty-new-quest" style="padding:8px 18px;font-size:13px;">
-            ✨ Neue Quest erstellen
+            Neue Quest erstellen
           </button>
         </div>
       `;
@@ -520,7 +530,7 @@ export class AdminQuestEditorModule {
       <div class="ew-admin-card-header quest-form-sticky-header">
         <div>
           <div class="card-title" style="display:flex;align-items:center;gap:8px;">
-            <span>${this.isNewQuest ? '✨ Neue Quest erstellen' : `✏️ Quest bearbeiten: ${escapeHtml(q.title)}`}</span>
+            <span>${this.isNewQuest ? 'Neue Quest erstellen' : `Quest bearbeiten: ${escapeHtml(questCatalogue.getTitle(q))}`}</span>
             ${q.lastModified ? `<span class="ew-admin-badge" style="font-size:10px;background:rgba(245,205,112,0.15);color:#ffe49e;border:1px solid rgba(245,205,112,0.3);">Bearbeitet · Replay aktiv</span>` : ''}
           </div>
           <div style="font-size: 11.5px; color: var(--ew-text-secondary); margin-top: 2px;">
@@ -530,18 +540,18 @@ export class AdminQuestEditorModule {
         <div style="display: flex; gap: 8px;">
           ${!this.isNewQuest ? `
             <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-request-delete-quest" style="color:#ff8888;border-color:rgba(255,100,100,0.35);">
-              🗑️ Löschen...
+              Löschen...
             </button>
           ` : ''}
           <button class="ew-admin-btn ew-admin-btn-primary" id="btn-request-save-quest">
-            💾 Prüfen & Speichern
+            Prüfen & Speichern
           </button>
         </div>
       </div>
 
       <!-- Replay & Update Hint Banner -->
       <div class="quest-replay-notice-banner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;background:rgba(245,205,112,0.06);border-bottom:1px solid rgba(245,205,112,0.18);font-size:11.5px;color:#e6dfd5;">
-        <span>🔄 <b>Spieler-Replay:</b> Nach Bearbeitung können Spieler diese Quest dezent erneut annehmen und spielen.</span>
+        <span><b>Spieler-Replay:</b> Nach Bearbeitung können Spieler diese Quest dezent erneut annehmen und spielen.</span>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;color:#ffe49e;">
           <input type="checkbox" id="qf-replay-allowed" ${q.replayAllowed !== false ? 'checked' : ''} />
           <span>Erneutes Spielen erlauben</span>
@@ -564,7 +574,7 @@ export class AdminQuestEditorModule {
           <div class="quest-sec-banner">
             <div class="quest-sec-title">1. Stammdaten, Questreihe & Stufen-Einordnung</div>
             <div class="quest-sec-hint">
-              💡 <b>Architekten-Hinweis:</b> Hier legst du fest, zu welcher großen <b>Questreihe</b> und welchem <b>Story-Akt</b> die Quest gehört. Die Mindeststufe steuert, ab wann der Spieler die Quest annehmen kann; die empfohlene Stufe färbt die Schwierigkeitsanzeige im Quest-Log (Grün / Gelb / Rot).
+              <b>Architekten-Hinweis:</b> Hier legst du fest, zu welcher großen <b>Questreihe</b> und welchem <b>Story-Akt</b> die Quest gehört. Die Mindeststufe steuert, ab wann der Spieler die Quest annehmen kann; die empfohlene Stufe färbt die Schwierigkeitsanzeige im Quest-Log (Grün / Gelb / Rot).
             </div>
           </div>
           <div class="config-grid">
@@ -602,10 +612,10 @@ export class AdminQuestEditorModule {
             <div class="config-field">
               <div class="config-field-label"><span>Zivilisation & Kulturkreis</span></div>
               <select class="ew-admin-select" id="qf-civ">
-                <option value="oberwelt" ${q.civilization === 'oberwelt' ? 'selected' : ''}>☀️ Oberwelt (Sonnenglanz / Hallstein)</option>
-                <option value="unterwelt" ${q.civilization === 'unterwelt' ? 'selected' : ''}>🔥 Unterwelt (Tiefenglut / Kaelor)</option>
-                <option value="vaelith" ${q.civilization === 'vaelith' ? 'selected' : ''}>✨ Vaelith-Geflecht (Uralte Resonanz)</option>
-                <option value="both" ${q.civilization === 'both' ? 'selected' : ''}>🤝 Vereinte Reiche (Ober- & Unterwelt)</option>
+                <option value="oberwelt" ${q.civilization === 'oberwelt' ? 'selected' : ''}>Oberwelt (Sonnenglanz / Hallstein)</option>
+                <option value="unterwelt" ${q.civilization === 'unterwelt' ? 'selected' : ''}>Unterwelt (Tiefenglut / Kaelor)</option>
+                <option value="vaelith" ${q.civilization === 'vaelith' ? 'selected' : ''}>Vaelith-Geflecht (Uralte Resonanz)</option>
+                <option value="both" ${q.civilization === 'both' ? 'selected' : ''}>Vereinte Reiche (Ober- & Unterwelt)</option>
               </select>
               <div class="config-field-hint">Steuert das Lore-Banner und die Fraktions-Zugehörigkeit.</div>
             </div>
@@ -623,15 +633,15 @@ export class AdminQuestEditorModule {
               <div class="config-field-label">
                 <span>Questgeber-NPC (Start) & Abgabe-NPC (Ziel)</span>
                 <button class="ew-admin-btn ew-admin-btn-small" id="btn-jump-to-giver-npc" data-npc-id="${escapeHtml(q.giver || 'bram')}" title="Diesen Charakter im NPC-Architekten ansehen und bearbeiten">
-                  👤 Zu NPC [${escapeHtml(q.giver || 'bram')}] ➔
+                  Zu NPC [${escapeHtml(q.giver || 'bram')}] ➔
                 </button>
               </div>
               <div style="display:flex; gap:8px;">
                 <select class="ew-admin-select" id="qf-giver" style="flex:1;">
-                  ${allNpcs.map((n) => `<option value="${n.id}" ${q.giver === n.id ? 'selected' : ''}>Start: 👤 ${escapeHtml(n.name)} (${escapeHtml(n.jobTitle || n.id)})</option>`).join('')}
+                  ${allNpcs.map((n) => `<option value="${n.id}" ${q.giver === n.id ? 'selected' : ''}>Start: ${escapeHtml(n.name)} (${escapeHtml(n.jobTitle || n.id)})</option>`).join('')}
                 </select>
                 <select class="ew-admin-select" id="qf-turnin" style="flex:1;">
-                  ${allNpcs.map((n) => `<option value="${n.id}" ${(q.turnIn || q.giver) === n.id ? 'selected' : ''}>Abgabe: 👤 ${escapeHtml(n.name)} (${escapeHtml(n.jobTitle || n.id)})</option>`).join('')}
+                  ${allNpcs.map((n) => `<option value="${n.id}" ${(q.turnIn || q.giver) === n.id ? 'selected' : ''}>Abgabe: ${escapeHtml(n.name)} (${escapeHtml(n.jobTitle || n.id)})</option>`).join('')}
                 </select>
               </div>
               <div class="config-field-hint">Dynamisch verknüpft mit dem Seelenregister. Nutze in Texten <code>{npc:${q.giver || 'bram'}:name}</code>, um Namen überall synchron zu halten.</div>
@@ -652,7 +662,7 @@ export class AdminQuestEditorModule {
           <div class="quest-sec-banner">
             <div class="quest-sec-title">2. Freischalt-Bedingungen & Quest-Verbindungen (Prerequisites)</div>
             <div class="quest-sec-hint">
-              💡 <b>Architekten-Hinweis:</b> Hier definierst du exakt, <b>wie diese Quest freigeschaltet wird</b> und welche <b>Vorgänger-Quests</b> zuvor abgeschlossen sein müssen. Der Konsequenz-Prüfer rechts überwacht dabei in Echtzeit, dass keine Endlosschleifen entstehen.
+              <b>Architekten-Hinweis:</b> Hier definierst du exakt, <b>wie diese Quest freigeschaltet wird</b> und welche <b>Vorgänger-Quests</b> zuvor abgeschlossen sein müssen. Der Konsequenz-Prüfer rechts überwacht dabei in Echtzeit, dass keine Endlosschleifen entstehen.
             </div>
           </div>
 
@@ -684,7 +694,7 @@ export class AdminQuestEditorModule {
             <div style="display:flex; gap:8px; margin-top:6px;">
               <select class="ew-admin-select" id="qf-add-req-select" style="flex:1;">
                 <option value="">+ Vorgänger-Quest aus Katalog auswählen und verknüpfen...</option>
-                ${allOtherQuests.map((oq) => `<option value="${escapeHtml(oq.id)}">[Akt ${oq.act || 1} · St.${oq.minLevel || 1}] ${escapeHtml(oq.title)} (${escapeHtml(oq.id)})</option>`).join('')}
+                ${allOtherQuests.map((oq) => `<option value="${escapeHtml(oq.id)}">[Akt ${oq.act || 1} · St.${oq.minLevel || 1}] ${escapeHtml(questCatalogue.getTitle(oq))} (${escapeHtml(oq.id)})</option>`).join('')}
               </select>
               <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-add-req-quest">+ Verknüpfen</button>
             </div>
@@ -694,7 +704,7 @@ export class AdminQuestEditorModule {
                 const rq = questCatalogue.get(reqId);
                 return `
                   <div class="linked-quest-pill">
-                    <span>⬅️ <b>${escapeHtml(rq ? rq.title : reqId)}</b> <code>(${escapeHtml(reqId)})</code></span>
+                    <span><b>${escapeHtml(rq ? questCatalogue.getTitle(rq) : reqId)}</b> <code>(${escapeHtml(reqId)})</code></span>
                     <button class="btn-remove-req" data-req-id="${escapeHtml(reqId)}" title="Verknüpfung lösen">✕</button>
                   </div>
                 `;
@@ -708,37 +718,37 @@ export class AdminQuestEditorModule {
           <div class="quest-sec-banner">
             <div class="quest-sec-title">3. Erzählung, Quest-Log & Mehrsprachigkeit (DE / EN)</div>
             <div class="quest-sec-hint">
-              💡 <b>Architekten-Hinweis:</b> Alle Texte werden sowohl auf Deutsch als auch auf Englisch gepflegt, damit die mehrsprachige Engine (i18n) nahtlos umschalten kann.
+              <b>Architekten-Hinweis:</b> Alle Texte werden sowohl auf Deutsch als auch auf Englisch gepflegt, damit die mehrsprachige Engine (i18n) nahtlos umschalten kann.
             </div>
           </div>
 
           <div class="config-grid">
             <div class="config-field">
-              <div class="config-field-label"><span>🇩🇪 Quest-Titel (Deutsch)</span></div>
+              <div class="config-field-label"><span>Quest-Titel (Deutsch)</span></div>
               <input type="text" class="ew-admin-input" id="qf-title-de" value="${escapeHtml(q.title_de || q.title || '')}" />
             </div>
             <div class="config-field">
-              <div class="config-field-label"><span>🇬🇧 Quest Title (Englisch)</span></div>
+              <div class="config-field-label"><span>Quest Title (Englisch)</span></div>
               <input type="text" class="ew-admin-input" id="qf-title-en" value="${escapeHtml(q.title_en || '')}" placeholder="English translation of title..." />
             </div>
 
             <div class="config-field">
-              <div class="config-field-label"><span>🇩🇪 Kurzfassung (HUD & Tracker)</span></div>
+              <div class="config-field-label"><span>Kurzfassung (HUD & Tracker)</span></div>
               <input type="text" class="ew-admin-input" id="qf-summary-de" value="${escapeHtml(q.summary_de || q.summary || '')}" />
             </div>
             <div class="config-field">
-              <div class="config-field-label"><span>🇬🇧 Short Summary (English HUD)</span></div>
+              <div class="config-field-label"><span>Short Summary (English HUD)</span></div>
               <input type="text" class="ew-admin-input" id="qf-summary-en" value="${escapeHtml(q.summary_en || '')}" placeholder="Short HUD objective summary..." />
             </div>
           </div>
 
           <div class="config-field" style="margin-top: 12px;">
-            <div class="config-field-label"><span>🇩🇪 Ausführliche Quest-Beschreibung & Hintergrundgeschichte (Tagebuch)</span></div>
+            <div class="config-field-label"><span>Ausführliche Quest-Beschreibung & Hintergrundgeschichte (Tagebuch)</span></div>
             <textarea class="ew-admin-input" id="qf-desc-de" rows="3" style="width:100%;resize:vertical;">${escapeHtml(q.description_de || q.description || '')}</textarea>
           </div>
 
           <div class="config-field" style="margin-top: 12px;">
-            <div class="config-field-label"><span>💬 Abschluss-Dialog bei Quest-Abgabe (Turn-In Text)</span></div>
+            <div class="config-field-label"><span>Abschluss-Dialog bei Quest-Abgabe (Turn-In Text)</span></div>
             <textarea class="ew-admin-input" id="qf-complete-text" rows="2" style="width:100%;resize:vertical;">${escapeHtml(q.completeText || '')}</textarea>
           </div>
         </div>
@@ -748,7 +758,7 @@ export class AdminQuestEditorModule {
           <div class="quest-sec-banner">
             <div class="quest-sec-title">4. Aufgaben & Schritte zum Abschließen (Objectives)</div>
             <div class="quest-sec-hint">
-              💡 <b>Architekten-Hinweis:</b> Jede Quest besteht aus einem oder mehreren Zielen. Wähle den passenden Aufgabentyp (z.B. <code>kill</code> für Monster/Bosse, <code>collect</code> für Gegenstände, <code>interact</code> für Schreine/Truhen) und gib die Ziel-ID sowie die benötigte Anzahl an.
+              <b>Architekten-Hinweis:</b> Jede Quest besteht aus einem oder mehreren Zielen. Wähle den passenden Aufgabentyp (z.B. <code>kill</code> für Monster/Bosse, <code>collect</code> für Gegenstände, <code>interact</code> für Schreine/Truhen) und gib die Ziel-ID sowie die benötigte Anzahl an.
             </div>
           </div>
 
@@ -757,7 +767,7 @@ export class AdminQuestEditorModule {
               <div class="quest-objective-card" data-obj-idx="${idx}">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                   <b style="color:var(--ew-gold-light);font-size:12px;">Aufgabenschritt #${idx + 1} (ID: <code>${escapeHtml(obj.id || `step_${idx + 1}`)}</code>)</b>
-                  <button class="ew-admin-btn ew-admin-btn-small btn-remove-obj" data-obj-idx="${idx}" style="color:#ff8888;">🗑️ Schritt entfernen</button>
+                  <button class="ew-admin-btn ew-admin-btn-small btn-remove-obj" data-obj-idx="${idx}" style="color:#ff8888;">Schritt entfernen</button>
                 </div>
                 <div class="config-grid">
                   <div class="config-field">
@@ -797,7 +807,7 @@ export class AdminQuestEditorModule {
           <div class="quest-sec-banner">
             <div class="quest-sec-title">5. Belohnungen, Gegenstände & Welt-Freischaltungen</div>
             <div class="quest-sec-hint">
-              💡 <b>Architekten-Hinweis:</b> Hier legst du fest, <b>was diese Quest bei Abschluss freischaltet</b> und belohnt: Erfahrungspunkte, Gold, Items aus dem Katalog, Vaelith-Resonanz sowie dauerhafte Welt-Ereignisse (wie das Öffnen von Toren, Dungeons oder neuen Bauplänen).
+              <b>Architekten-Hinweis:</b> Hier legst du fest, <b>was diese Quest bei Abschluss freischaltet</b> und belohnt: Erfahrungspunkte, Gold, Items aus dem Katalog, Vaelith-Resonanz sowie dauerhafte Welt-Ereignisse (wie das Öffnen von Toren, Dungeons oder neuen Bauplänen).
             </div>
           </div>
 
@@ -858,8 +868,8 @@ export class AdminQuestEditorModule {
       ? 'highlight-red'
       : (report.severity === 'warning' ? 'highlight-gold' : 'highlight-green');
     const statusText = report.severity === 'critical'
-      ? '🛑 Konflikt'
-      : (report.severity === 'warning' ? '⚠️ Prüfen' : '✓ Valide');
+      ? 'Konflikt'
+      : (report.severity === 'warning' ? 'Prüfen' : '✓ Valide');
 
     return `
       <div class="ew-admin-card-header" style="padding:10px 14px;">
@@ -883,10 +893,10 @@ export class AdminQuestEditorModule {
             </div>
             <!-- Custom Tooltip -->
             <div class="ew-tooltip-box">
-              <div class="ew-tt-title">⚡ Konsequenz-Wächter Details</div>
-              ${report.errors.map((e) => `<div class="ew-tt-err">🛑 ${escapeHtml(e)}</div>`).join('')}
-              ${report.warnings.map((w) => `<div class="ew-tt-warn">⚠️ ${escapeHtml(w)}</div>`).join('')}
-              ${report.consequences.map((c) => `<div class="ew-tt-info">ℹ️ ${escapeHtml(c)}</div>`).join('')}
+              <div class="ew-tt-title">Konsequenz-Wächter Details</div>
+              ${report.errors.map((e) => `<div class="ew-tt-err">${escapeHtml(e)}</div>`).join('')}
+              ${report.warnings.map((w) => `<div class="ew-tt-warn">${escapeHtml(w)}</div>`).join('')}
+              ${report.consequences.map((c) => `<div class="ew-tt-info">${escapeHtml(c)}</div>`).join('')}
             </div>
           </div>
 
@@ -898,11 +908,11 @@ export class AdminQuestEditorModule {
               <small>Stufe ${q.minLevel || 1}+</small>
             </div>
             <div class="ew-tooltip-box">
-              <div class="ew-tt-title">🔓 Freischalt-Kette (Vorfahren)</div>
+              <div class="ew-tt-title">Freischalt-Kette (Vorfahren)</div>
               <div><b>Auslöser:</b> ${UNLOCK_TRIGGER_TYPES.find((t) => t.id === (q.unlockTrigger?.type || 'npc_talk'))?.label || 'NPC-Gespräch'}</div>
-              <div><b>Start-NPC:</b> 👤 ${escapeHtml(q.giver || 'bram')} in ${escapeHtml(q.area || 'greyfields')}</div>
+              <div><b>Start-NPC:</b> ${escapeHtml(q.giver || 'bram')} in ${escapeHtml(q.area || 'greyfields')}</div>
               <div style="margin-top:4px;border-top:1px solid rgba(255,255,255,0.1);padding-top:4px;">
-                ${ancestors.length === 0 ? '🌟 Start-Quest (Wurzel) ohne Vorbedingungen' : ancestors.map((a, i) => `${i + 1}. ${escapeHtml(a.title)} (${escapeHtml(a.id)})`).join('<br>')}
+                ${ancestors.length === 0 ? 'Start-Quest (Wurzel) ohne Vorbedingungen' : ancestors.map((a, i) => `${i + 1}. ${escapeHtml(questCatalogue.getTitle(a))} (${escapeHtml(a.id)})`).join('<br>')}
               </div>
             </div>
           </div>
@@ -915,9 +925,9 @@ export class AdminQuestEditorModule {
               <small>${allFollowups.length} Nachfolger gesamt</small>
             </div>
             <div class="ew-tooltip-box">
-              <div class="ew-tt-title">🚀 Freigeschaltete Nachfolger</div>
+              <div class="ew-tt-title">Freigeschaltete Nachfolger</div>
               <div><b>Direkt nach dieser Quest:</b></div>
-              ${directUnlocks.length === 0 ? '🏁 Endpunkt der Reihe' : directUnlocks.map((f) => `➔ ${escapeHtml(f.title)} (${escapeHtml(f.id)})`).join('<br>')}
+              ${directUnlocks.length === 0 ? 'Endpunkt der Reihe' : directUnlocks.map((f) => `${escapeHtml(questCatalogue.getTitle(f))} (${escapeHtml(f.id)})`).join('<br>')}
               ${allFollowups.length > directUnlocks.length ? `<div style="margin-top:4px;font-size:10px;opacity:0.8;">+ ${allFollowups.length - directUnlocks.length} weitere nachgelagerte Quests</div>` : ''}
             </div>
           </div>
@@ -930,9 +940,9 @@ export class AdminQuestEditorModule {
               <small>${q.rewards?.gold || 0} Gold · ${q.rewards?.xp || 0} XP</small>
             </div>
             <div class="ew-tooltip-box">
-              <div class="ew-tt-title">🌍 Welt-Effekte & Belohnungen</div>
+              <div class="ew-tt-title">Welt-Effekte & Belohnungen</div>
               <div><b>Welt-Flags:</b> ${(q.worldChanges || []).length > 0 ? escapeHtml(q.worldChanges.join(', ')) : 'Keine'}</div>
-              <div><b>Item:</b> ${q.rewards?.item ? `🎁 ${escapeHtml(q.rewards.item.name || q.rewards.item.id)}` : 'Kein festes Item'}</div>
+              <div><b>Item:</b> ${q.rewards?.item ? `${escapeHtml(q.rewards.item.name || q.rewards.item.id)}` : 'Kein festes Item'}</div>
               <div><b>Resonanz:</b> +${q.rewards?.vaelithResonance || 0} Vaelith</div>
             </div>
           </div>
@@ -948,17 +958,17 @@ export class AdminQuestEditorModule {
             ${ancestors.map((anc) => `
               <div class="flow-node ancestor" data-jump-quest="${escapeHtml(anc.id)}" title="Zu Vorgänger-Quest springen">
                 <span class="node-bullet">⬅️</span>
-                <span class="node-title">${escapeHtml(anc.title)}</span>
+                <span class="node-title">${escapeHtml(questCatalogue.getTitle(anc))}</span>
               </div>
             `).join('')}
             <div class="flow-node active">
               <span class="node-bullet">🎯</span>
-              <span class="node-title">${escapeHtml(q.title)} <small>(Aktiv)</small></span>
+              <span class="node-title">${escapeHtml(questCatalogue.getTitle(q))} <small>(Aktiv)</small></span>
             </div>
             ${directUnlocks.map((fu) => `
               <div class="flow-node followup" data-jump-quest="${escapeHtml(fu.id)}" title="Zu Folge-Quest springen">
                 <span class="node-bullet">➔</span>
-                <span class="node-title">${escapeHtml(fu.title)}</span>
+                <span class="node-title">${escapeHtml(questCatalogue.getTitle(fu))}</span>
               </div>
             `).join('')}
           </div>
@@ -982,26 +992,26 @@ export class AdminQuestEditorModule {
     boardContainer.innerHTML = `
       <div class="ew-admin-card-header">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <div class="card-title">🕸️ Interaktives Quest-Board & Beziehungs-Netzwerk</div>
+          <div class="card-title">Interaktives Quest-Board & Beziehungs-Netzwerk</div>
           <div class="backup-filter-pills">
             <span style="font-size:11.5px;color:var(--ew-text-muted);margin-right:4px;">Gruppieren nach:</span>
-            <button class="backup-pill ${this.boardGroupBy === 'act' ? 'active' : ''}" data-groupby="act">📚 Story-Akten (I–VI)</button>
-            <button class="backup-pill ${this.boardGroupBy === 'kind' ? 'active' : ''}" data-groupby="kind">🏷️ Kategorien</button>
-            <button class="backup-pill ${this.boardGroupBy === 'level' ? 'active' : ''}" data-groupby="level">⚔️ Stufen / Leveln</button>
-            <button class="backup-pill ${this.boardGroupBy === 'civilization' ? 'active' : ''}" data-groupby="civilization">🌍 Zivilisationen</button>
+            <button class="backup-pill ${this.boardGroupBy === 'act' ? 'active' : ''}" data-groupby="act">Story-Akten (I–VI)</button>
+            <button class="backup-pill ${this.boardGroupBy === 'kind' ? 'active' : ''}" data-groupby="kind">Kategorien</button>
+            <button class="backup-pill ${this.boardGroupBy === 'level' ? 'active' : ''}" data-groupby="level">Stufen / Leveln</button>
+            <button class="backup-pill ${this.boardGroupBy === 'civilization' ? 'active' : ''}" data-groupby="civilization">Zivilisationen</button>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
           <button class="ew-admin-btn ${this.boardLinkMode ? 'ew-admin-btn-primary' : 'ew-admin-btn-secondary'} small" id="btn-toggle-board-link">
             ${this.boardLinkMode
-              ? (this.boardLinkSourceId ? `🔗 Ziel-Quest wählen (Start: ${this.boardLinkSourceId})...` : '🔗 Verknüpfungs-Modus AKTIV (1. Vorgänger klicken)')
-              : '🔗 Quests am Board miteinander verknüpfen'}
+              ? (this.boardLinkSourceId ? `Ziel-Quest wählen (Start: ${this.boardLinkSourceId})...` : 'Verknüpfungs-Modus AKTIV (1. Vorgänger klicken)')
+              : 'Quests am Board miteinander verknüpfen'}
           </button>
         </div>
       </div>
 
       <div class="quest-board-legend">
-        <span>💡 <b>Board-Steuerung:</b> Klicke auf eine Quest-Karte, um ihren gesamten <b>Vorfahren-Pfad (Gold)</b> und <b>Freischalt-Baum (Grün)</b> hervorzuheben. Doppelklick öffnet die Quest im Detail-Editor. Im <b>Verknüpfungs-Modus</b> klickst du nacheinander zwei Quests an, um sie zu verbinden oder zu trennen.</span>
+        <span><b>Board-Steuerung:</b> Klicke auf eine Quest-Karte, um ihren gesamten <b>Vorfahren-Pfad (Gold)</b> und <b>Freischalt-Baum (Grün)</b> hervorzuheben. Doppelklick öffnet die Quest im Detail-Editor. Im <b>Verknüpfungs-Modus</b> klickst du nacheinander zwei Quests an, um sie zu verbinden oder zu trennen.</span>
       </div>
 
       <div class="quest-board-viewport" id="quest-board-viewport">
@@ -1010,7 +1020,7 @@ export class AdminQuestEditorModule {
           ${columns.map((col) => `
             <div class="quest-board-column" data-col-id="${escapeHtml(col.id)}">
               <div class="quest-board-col-header">
-                <div class="col-title">${escapeHtml(col.title)}</div>
+                <div class="col-title">${escapeHtml(questCatalogue.getTitle(col))}</div>
                 <span class="col-count">${col.quests.length} Quests</span>
               </div>
               <div class="quest-board-col-body">
@@ -1057,10 +1067,10 @@ export class AdminQuestEditorModule {
     }
     if (this.boardGroupBy === 'civilization') {
       const civs = [
-        { id: 'oberwelt', title: '☀️ Oberwelt (Sonnenglanz)' },
-        { id: 'unterwelt', title: '🔥 Unterwelt (Tiefenglut)' },
-        { id: 'vaelith', title: '✨ Vaelith-Geflecht' },
-        { id: 'both', title: '🤝 Vereinte Reiche' },
+        { id: 'oberwelt', title: 'Oberwelt (Sonnenglanz)' },
+        { id: 'unterwelt', title: 'Unterwelt (Tiefenglut)' },
+        { id: 'vaelith', title: 'Vaelith-Geflecht' },
+        { id: 'both', title: 'Vereinte Reiche' },
       ];
       return civs.map((c) => ({
         id: c.id,
@@ -1095,24 +1105,24 @@ export class AdminQuestEditorModule {
            id="board-node-${escapeHtml(q.id)}"
            data-board-quest-id="${escapeHtml(q.id)}">
         <div class="board-node-header" style="border-left: 3px solid ${kindDef.color};">
-          <span class="board-node-title">${escapeHtml(q.title)}</span>
+          <span class="board-node-title">${escapeHtml(questCatalogue.getTitle(q))}</span>
           <span class="board-node-lvl">St.${q.minLevel || 1}</span>
         </div>
         <div class="board-node-meta">
-          <span>📚 ${escapeHtml(q.questline || 'Questreihe')}</span>
-          <span>📍 ${escapeHtml(q.area || 'greyfields')}</span>
+          <span>${escapeHtml(q.questline || 'Questreihe')}</span>
+          <span>${escapeHtml(q.area || 'greyfields')}</span>
         </div>
         <div class="board-node-summary">${escapeHtml(q.summary || '')}</div>
         <div class="board-node-ports">
           <span class="port-in" title="Vorbedingungen: ${(q.requires || []).join(', ') || 'Keine'}">
-            ⬅️ ${(q.requires || []).length} Vorbed.
+            ${(q.requires || []).length} Vorbed.
           </span>
           <span class="port-out" title="Schaltet frei: ${unlocks.map((u) => u.title).join(', ') || 'Keine'}">
             ${unlocks.length} Folge ➡️
           </span>
         </div>
         <div class="board-node-actions">
-          <button class="ew-admin-btn ew-admin-btn-small btn-board-edit" data-quest-id="${escapeHtml(q.id)}">✏️ Im Editor öffnen</button>
+          <button class="ew-admin-btn ew-admin-btn-small btn-board-edit" data-quest-id="${escapeHtml(q.id)}">Im Editor öffnen</button>
         </div>
       </div>
     `;
@@ -1198,7 +1208,7 @@ export class AdminQuestEditorModule {
       <div class="ew-admin-card quest-consequence-modal">
         <div class="ew-admin-card-header">
           <div class="card-title">
-            ${isDelete ? `🗑️ Konsequenz-Prüfung vor dem Löschen: "${escapeHtml(this.draftQuest?.title)}"` : `💾 Konsequenz-Prüfung vor dem Speichern: "${escapeHtml(this.draftQuest?.title)}"`}
+            ${isDelete ? `Konsequenz-Prüfung vor dem Löschen: "${escapeHtml(this.draftQuest?.title)}"` : `Konsequenz-Prüfung vor dem Speichern: "${escapeHtml(this.draftQuest?.title)}"`}
           </div>
           <span class="card-badge ${report.canProceed ? 'highlight-gold' : 'highlight-red'}">
             ${report.canProceed ? 'Bestätigung erforderlich' : 'Speichern blockiert'}
@@ -1211,25 +1221,25 @@ export class AdminQuestEditorModule {
 
           ${report.errors.length > 0 ? `
             <div class="consequence-list errors" style="margin-bottom:12px;">
-              ${report.errors.map((e) => `<div class="conseq-item error">🛑 ${escapeHtml(e)}</div>`).join('')}
+              ${report.errors.map((e) => `<div class="conseq-item error">${escapeHtml(e)}</div>`).join('')}
             </div>
           ` : ''}
 
           ${report.warnings.length > 0 ? `
             <div class="consequence-list warnings" style="margin-bottom:12px;">
-              ${report.warnings.map((w) => `<div class="conseq-item warning">⚠️ ${escapeHtml(w)}</div>`).join('')}
+              ${report.warnings.map((w) => `<div class="conseq-item warning">${escapeHtml(w)}</div>`).join('')}
             </div>
           ` : ''}
 
           <div class="consequence-list infos">
-            ${report.consequences.map((c) => `<div class="conseq-item info">ℹ️ ${escapeHtml(c)}</div>`).join('')}
+            ${report.consequences.map((c) => `<div class="conseq-item info">${escapeHtml(c)}</div>`).join('')}
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
             <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-cancel-consequence">Abbrechen & weiter bearbeiten</button>
             ${report.canProceed ? `
               <button class="ew-admin-btn ew-admin-btn-primary" id="btn-confirm-consequence" style="${isDelete ? 'background:#b91c1c;border-color:#f87171;' : ''}">
-                ${isDelete ? '🗑️ Konsequenzen akzeptieren & endgültig löschen' : '✓ Konsequenzen bestätigen & jetzt speichern'}
+                ${isDelete ? 'Konsequenzen akzeptieren & endgültig löschen' : '✓ Konsequenzen bestätigen & jetzt speichern'}
               </button>
             ` : ''}
           </div>
@@ -1259,7 +1269,7 @@ export class AdminQuestEditorModule {
       this._createNewQuestDraft();
       this.viewMode = 'editor';
       this.render();
-      G.ui?.toast?.('✨ Neuer Quest-Entwurf angelegt.', 2.5);
+      G.ui?.toast?.('Neuer Quest-Entwurf angelegt.', 2.5);
     };
     root.querySelector('#btn-new-quest')?.addEventListener('click', onNewQuest);
     root.querySelector('#btn-cat-new-quest')?.addEventListener('click', onNewQuest);
@@ -1275,18 +1285,18 @@ export class AdminQuestEditorModule {
       this.selectedQuestId = copy.id;
       this.isNewQuest = true;
       this.render();
-      G.ui?.toast?.('📋 Quest als neuer Entwurf dupliziert.', 2.5);
+      G.ui?.toast?.('Quest als neuer Entwurf dupliziert.', 2.5);
     });
 
     root.querySelector('#btn-export-quests')?.addEventListener('click', () => {
-      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(questCatalogue.getAll(), null, 2));
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(baseQuests(), null, 2));
       const a = document.createElement('a');
       a.setAttribute('href', dataStr);
       a.setAttribute('download', `Emberwild_QuestCatalogue_${Date.now()}.json`);
       document.body.appendChild(a);
       a.click();
       a.remove();
-      G.ui?.toast?.('📥 Gesamter Quest-Katalog als JSON exportiert.', 3.0);
+      G.ui?.toast?.('Gesamter Quest-Katalog als JSON exportiert.', 3.0);
     });
 
     // Filters
@@ -1325,11 +1335,7 @@ export class AdminQuestEditorModule {
     root.querySelector('#btn-jump-to-giver-npc')?.addEventListener('click', (e) => {
       const npcId = e.currentTarget.getAttribute('data-npc-id');
       if (npcId && this.dashboard) {
-        this.dashboard.switchTab('npcs');
-        const npcMod = this.dashboard.modules.get('npcs');
-        if (npcMod?.selectNpc) {
-          npcMod.selectNpc(npcId);
-        }
+        this.dashboard.go('figuren', npcId);
       }
     });
 
@@ -1447,17 +1453,17 @@ export class AdminQuestEditorModule {
             const alreadyLinked = targetQuest?.requires?.includes(this.boardLinkSourceId);
             if (alreadyLinked) {
               questCatalogue.unlinkQuests(this.boardLinkSourceId, clickedId);
-              G.ui?.toast?.(`🔗 Verknüpfung getrennt: ${this.boardLinkSourceId} ↛ ${clickedId}`, 3.0);
+              G.ui?.toast?.(`Verknüpfung getrennt: ${this.boardLinkSourceId} ↛ ${clickedId}`, 3.0);
             } else {
               // Check cycle before linking
               const testDraft = JSON.parse(JSON.stringify(targetQuest));
               testDraft.requires = [...(testDraft.requires || []), this.boardLinkSourceId];
               const rep = questCatalogue.analyzeConsequences(testDraft, 'save');
               if (!rep.canProceed) {
-                G.ui?.toast?.(`🛑 Verknüpfung abgelehnt: ${rep.errors[0]}`, 4.0);
+                G.ui?.toast?.(`Verknüpfung abgelehnt: ${rep.errors[0]}`, 4.0);
               } else {
                 questCatalogue.linkQuests(this.boardLinkSourceId, clickedId);
-                G.ui?.toast?.(`🔗 Quests verknüpft: "${this.boardLinkSourceId}" schaltet nun "${clickedId}" frei!`, 3.5);
+                G.ui?.toast?.(`Quests verknüpft: "${this.boardLinkSourceId}" schaltet nun "${clickedId}" frei!`, 3.5);
               }
             }
             this.boardLinkSourceId = null;
@@ -1520,7 +1526,7 @@ export class AdminQuestEditorModule {
         const delTitle = this.draftQuest.title;
         questCatalogue.deleteQuest(this.draftQuest.id, true);
         this.pendingAction = null;
-        const remaining = questCatalogue.getAll();
+        const remaining = baseQuests();
         if (remaining.length > 0) {
           this._selectQuestForEdit(remaining[0].id);
         } else {
@@ -1528,7 +1534,7 @@ export class AdminQuestEditorModule {
           this.draftQuest = null;
         }
         G.audio?.play?.('ui_close');
-        G.ui?.toast?.(`🗑️ Quest "${delTitle}" gelöscht und Folge-Ketten bereinigt.`, 3.5);
+        G.ui?.toast?.(`Quest "${delTitle}" gelöscht und Folge-Ketten bereinigt.`, 3.5);
         this.render();
       }
     });

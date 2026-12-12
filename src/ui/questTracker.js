@@ -57,7 +57,7 @@ export class QuestTracker {
       const title = G.t?.(`quests.${q.id}.title`) || q.title;
       const giverName = NPCS[q.giver]?.name || 'the quest giver';
       const text = o ? (G.t?.(`quests.${q.id}.objectives.${o.id}`) || o.text) : (G.t?.('quests_ui.speak_to', { name: giverName }) || `Speak to ${giverName} in Hallstein`);
-      const n = o && (o.count || 1) > 1 ? `${r.count || 0}/${o.count}` : '';
+      const n = G.packs?.badge(q.id) || (o && (o.count || 1) > 1 ? `${r.count || 0}/${o.count}` : '');
       const t = targets.find((x) => x.questId === q.id);
       const d = t && p ? Math.round(Math.hypot(t.x - p.pos.x, t.z - p.pos.z)) : null;
       return { id: q.id, title, text, n, d: d != null && d > 4 ? `${d} m` : '', focus: focus && focus.id === q.id, flash: this._flash.has(q.id) };

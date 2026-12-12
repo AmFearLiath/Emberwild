@@ -1,0 +1,40 @@
+// __ID__: <ein Satz, worum es wirklich geht>
+// Kern: <Wer will was, und warum gelingt es ohne den Helden nicht?>
+// Wahrheit: <Was stellt sich heraus? Woran kann man es vorher merken?>
+// Entscheidung: <Was wählt der Held, und was kostet beides?>
+import { defineQuest, L } from '../define.js';
+
+export default defineQuest({
+  id: '__ID__', kind: 'side', size: 'mittel', chapter: L('', ''),
+  when: 'quest:silentBell & level>=4',
+  giver: 'elise',
+  title: L('', ''),
+  summary: L('', ''),
+  description: L('', ''),
+
+  offer: {
+    say: [L('', '')],
+    accept: L('', ''),
+    later: L('', ''),
+    thanks: [L('', '')],
+  },
+
+  figures: {
+    // bote: { name: L('', ''), title: L('', ''), look: 'kael', nod: L('', '') },
+  },
+
+  steps: [
+    { id: 'anfang', kind: 'search', area: 'greyfields', at: 'road', obj: L('', ''), finds: [
+      { prop: 'tracks', label: L('', ''), text: L('', ''), clue: L('', '') },
+    ] },
+    { id: 'wahl', kind: 'talk', area: 'town', who: 'elise', obj: L('', ''), say: [L('', '')], choices: [
+      { id: 'a', label: L('', ''), set: 'wegA', next: 'ende', say: [L('', '')] },
+      { id: 'b', label: L('', ''), set: 'wegB', next: 'ende', say: [L('', '')] },
+    ] },
+    { id: 'ende', kind: 'end', title: L('', ''), text: L('', ''), do: [{ bond: { volk: 1 } }] },
+  ],
+
+  echo: [
+    { who: 'elise', if: 'wegA', say: L('', '') },
+  ],
+});

@@ -15,7 +15,7 @@ export const COND_KINDS = {
   level: 'Stufe des Helden (level>=8)',
   class: 'Klasse: ironclad, hexweaver, gravecaller (class:ironclad)',
   bond: 'Ansehen −10 bis 10 bei volk, orden, krone, tiefe (bond:orden>=2)',
-  thread: 'gefundene Bruchstücke eines Fadens (thread:kinder>=2)',
+  thread: 'gefundene Bruchstücke eines Fadens (thread:tiefe>=2)',
   tale: 'wie oft eine Erzählung gespielt wurde (tale:fehde>=1)',
   node: 'Zustand eines Provinzknotens (node:4=ringing)',
   gold: 'Gold bei sich (gold>=50)',

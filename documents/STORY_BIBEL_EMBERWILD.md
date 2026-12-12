@@ -172,6 +172,10 @@ Kaelen schloss als junger Novize die Akte des Helden mit „Nicht auffindbar“ 
 | `morvelPages` Morvels letzte Seiten | Gerlach | Morvel bat seine Schülerin Nereth, das Archiv zu fluten, damit es Plünderer übersteht. |
 | `pimSparks` Pims drei Fragen | Pim | Drei Glutfunken im Dorf, drei Antworten Vaeliths (Funken, Angst, Alter). |
 | `heddasTest` Heddas Probe | Hedda | 20 Glutwelklinge mit ihrer Siegelstein-Klinge. |
+| `wenzelsLampe` Wenzels Lampe (Questakte) | Elise | Seit die Glocke schweigt, zündet niemand mehr die Lampe am Torhügel an. Der alte Wenzel sucht seinen dritten Schlag. Drei Ausgänge. |
+| `derLetzteBrief` Der letzte Brief (Questakte) | Fundstück | Ein Brief aus der Nacht des Sturms. Ruven fiel am Tor, weil er für einen Gestolperten umkehrte: für den Helden. Zwei Ausgänge. |
+
+Weitere Questakten: `src/quests/packs/akten/`, Regeln in `questsystem/QUEST_HANDBUCH.md`.
 
 ## 5. Gegner: Verwerfungen und Wächter
 

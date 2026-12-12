@@ -384,6 +384,10 @@ export class Sagas {
       e.list.push({ title: s.plan.title, obj: b.obj });
       if (s.id === this.tracked) e.focus = true;
     }
+    for (const e of G.packs?.onMap?.() || []) {
+      const have = pins.get(e.pid);
+      if (have) { have.list.push(...e.list); have.focus ||= e.focus; } else pins.set(e.pid, e);
+    }
     return [...pins.values()];
   }
 
@@ -391,6 +395,7 @@ export class Sagas {
   travelMenu(pid, goHome) {
     const to = new Map();
     for (const s of this.data.active) { const b = this.beat(s); if (b.pid && b.pid !== +pid) to.set(b.pid, { name: this.place(s, b).name, title: s.plan.title }); }
+    for (const e of G.packs?.onMap?.() || []) if (e.pid !== +pid) to.set(e.pid, { name: provinceById(e.pid)?.name || '', title: e.list[0].title });
     if (!to.size || !G.dialogue?.open) return false;
     const map = async (id) => { const W = G.ui?.worldMap; await W?.open?.(); const p = id && W?.manifest?.provinces?.find((x) => x.id === id); if (p) { W.focusProvince?.(p); W.selectProvince(p); } };
     this._narrate(T('station', 'Grenz-Station'), T('station_sub', 'Die Straße wartet'), [T('station_text', 'Der Stein summt unter deiner Hand. Wohin?')], {

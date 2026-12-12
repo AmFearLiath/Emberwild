@@ -463,4 +463,19 @@ eine Aufgabe vergibt oder abschließt. Bildnisse der Hallsteiner passen jetzt zu
 - `node tools/check_talents.mjs`: Aufbau, Texte, Regeln, Erreichbarkeit.
 - `tools/talent_probe.js` (Browser-Konsole, Testfigur): löst jeden Verhaltensknoten im Kampf aus.
 
+## 20. Questakten und neue Verwaltung (12.12.2026, erledigt)
+
+**Questakten** (Regeln: `questsystem/QUEST_HANDBUCH.md`)
+- Eine Quest ist eine Datei in `src/quests/packs/akten/`: Texte de/en, Abschnitte, Antworten mit Folgen, Bedingungen, Ausgänge.
+  Neue Quests brauchen keinen Programmcode und können von einem anderen Agenten geschrieben werden.
+- `node tools/quest.mjs` legt an, prüft alle Wege, zeigt das Drehbuch. `tools/quest_autoplay.js` spielt Akten im Browser durch.
+- Erste Akten: „Wenzels Lampe“ und „Der letzte Brief“.
+
+**Verwaltung** (F9, `admin.html`; Aufbau: `verwaltung/ADMIN_HANDBUCH.md`)
+- Vier Bereiche plus Übersicht, Sprungsuche mit Strg + K, jede Seite eine Datei und eine Zeile im Verzeichnis.
+- Neu: Questakten mit Ablaufbild und Prüfung, Verlauf, Erzählungen, Weltverzeichnis, Spielregeln, Protokoll, Sicherungen.
+- Entfernt: erfundene Servermesswerte, rund 35 Einstellungen ohne Wirkung und eine vorgetäuschte Sicherungsliste.
+
+**Behoben:** Neue Helden verloren beim ersten Laden ihren Questfortschritt (`core/save.js`, einmalige Rücksetzung traf auch sie).
+
 **Als Nächstes:** automatische Tests, Geflechtsicht, Gegner und Bosse, Kampf E4, danach Akt II.

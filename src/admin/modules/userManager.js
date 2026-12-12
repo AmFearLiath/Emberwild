@@ -118,17 +118,17 @@ export class AdminUserModule {
         </div>
         <select class="ew-admin-select ew-admin-select-compact" id="filter-role-select">
           <option value="all" ${this.filterRole === 'all' ? 'selected' : ''}>${_t('admin.users.filter_all_roles', 'Alle Rollen')}</option>
-          <option value="admin" ${this.filterRole === 'admin' ? 'selected' : ''}>👑 ${_t('admin.users.filter_admins', 'Administratoren')}</option>
-          <option value="editor" ${this.filterRole === 'editor' ? 'selected' : ''}>📐 ${_t('admin.users.filter_editors', 'Editoren / Architekten')}</option>
-          <option value="builder" ${this.filterRole === 'builder' ? 'selected' : ''}>🏰 ${_t('admin.users.filter_builders', 'Baumeister / Builder')}</option>
-          <option value="moderator" ${this.filterRole === 'moderator' ? 'selected' : ''}>🛡️ ${_t('admin.users.filter_moderators', 'Moderatoren')}</option>
-          <option value="player" ${this.filterRole === 'player' ? 'selected' : ''}>⚔️ ${_t('admin.users.filter_players', 'Spieler')}</option>
+          <option value="admin" ${this.filterRole === 'admin' ? 'selected' : ''}>${_t('admin.users.filter_admins', 'Administratoren')}</option>
+          <option value="editor" ${this.filterRole === 'editor' ? 'selected' : ''}>${_t('admin.users.filter_editors', 'Editoren / Architekten')}</option>
+          <option value="builder" ${this.filterRole === 'builder' ? 'selected' : ''}>${_t('admin.users.filter_builders', 'Baumeister / Builder')}</option>
+          <option value="moderator" ${this.filterRole === 'moderator' ? 'selected' : ''}>${_t('admin.users.filter_moderators', 'Moderatoren')}</option>
+          <option value="player" ${this.filterRole === 'player' ? 'selected' : ''}>${_t('admin.users.filter_players', 'Spieler')}</option>
         </select>
         <select class="ew-admin-select ew-admin-select-compact" id="filter-status-select">
           <option value="all" ${this.filterStatus === 'all' ? 'selected' : ''}>${_t('admin.users.filter_all_status', 'Alle Status')}</option>
-          <option value="active" ${this.filterStatus === 'active' ? 'selected' : ''}>🟢 ${_t('admin.users.filter_active', 'Aktiv')}</option>
-          <option value="warned" ${this.filterStatus === 'warned' ? 'selected' : ''}>🟡 ${_t('admin.users.filter_warned', 'Verwarnt')}</option>
-          <option value="banned" ${this.filterStatus === 'banned' ? 'selected' : ''}>🔴 ${_t('admin.users.filter_banned', 'Gesperrt (Bann)')}</option>
+          <option value="active" ${this.filterStatus === 'active' ? 'selected' : ''}>${_t('admin.users.filter_active', 'Aktiv')}</option>
+          <option value="warned" ${this.filterStatus === 'warned' ? 'selected' : ''}>${_t('admin.users.filter_warned', 'Verwarnt')}</option>
+          <option value="banned" ${this.filterStatus === 'banned' ? 'selected' : ''}>${_t('admin.users.filter_banned', 'Gesperrt (Bann)')}</option>
         </select>
         <span class="ew-admin-count-pill ew-admin-count-pill-compact" id="user-count-display">Lade Benutzer...</span>
         <button class="ew-admin-btn ew-admin-btn-primary small" id="btn-create-user" style="margin-left:auto;white-space:nowrap;">
@@ -315,7 +315,7 @@ export class AdminUserModule {
   _formatStatus(status) {
     switch (status) {
       case 'active': return `● ${_t('admin.users.filter_active', 'Aktiv')}`;
-      case 'warned': return `⚠ ${_t('admin.users.filter_warned', 'Verwarnt')}`;
+      case 'warned': return `${_t('admin.users.filter_warned', 'Verwarnt')}`;
       case 'banned': return `✕ ${_t('admin.users.filter_banned', 'Gesperrt')}`;
       default: return status;
     }
@@ -386,7 +386,7 @@ export class AdminUserModule {
 
     const charOptions = this.userCharacters.map((c) => `
       <option value="${c.id}" ${c.id === this.selectedCharId ? 'selected' : ''}>
-        ⚔️ ${c.name || 'Wanderer'} (Stufe ${c.level || 1} ${c.cls || 'Krieger'}) · ${(c.gold || 0).toLocaleString()} Gold
+        ${c.name || 'Wanderer'} (Stufe ${c.level || 1} ${c.cls || 'Krieger'}) · ${(c.gold || 0).toLocaleString()} Gold
       </option>
     `).join('');
 
@@ -429,33 +429,33 @@ export class AdminUserModule {
       <!-- 2. PROMINENT FULL-WIDTH TAB BAR (COMPACT FIT) -->
       <div class="user-detail-tabs-bar user-detail-tabs-bar-compact">
         <button class="user-detail-tab user-detail-tab-compact ${this.activeEditTab === 'account' ? 'active' : ''}" data-tab="account">
-          <span>👤 ${_t('admin.users.tab_account', 'Account')}</span>
+          <span>${_t('admin.users.tab_account', 'Account')}</span>
           <span class="user-detail-tab-badge">${this._formatRole(u.role)}</span>
         </button>
         <button class="user-detail-tab user-detail-tab-compact ${this.activeEditTab === 'character' ? 'active' : ''}" data-tab="character">
-          <span>⚔️ ${_t('admin.users.tab_character', 'Held')}</span>
+          <span>${_t('admin.users.tab_character', 'Held')}</span>
           <span class="user-detail-tab-badge">St.${char.level || 1}</span>
         </button>
         <button class="user-detail-tab user-detail-tab-compact ${this.activeEditTab === 'inventory' ? 'active' : ''}" data-tab="inventory">
-          <span>🛡️ ${_t('admin.users.tab_inventory', 'Inventar')}</span>
+          <span>${_t('admin.users.tab_inventory', 'Inventar')}</span>
           <span class="user-detail-tab-badge">${(char.inventory || []).length}</span>
         </button>
         <button class="user-detail-tab user-detail-tab-compact ${this.activeEditTab === 'spawner' ? 'active' : ''}" data-tab="spawner">
-          <span>🎁 ${_t('admin.users.tab_spawner', 'Item-Tresor')}</span>
+          <span>${_t('admin.users.tab_spawner', 'Item-Tresor')}</span>
         </button>
         <button class="user-detail-tab user-detail-tab-compact ${this.activeEditTab === 'quests' ? 'active' : ''}" data-tab="quests">
-          <span>📜 ${_t('admin.users.tab_quests', 'Quests')}</span>
+          <span>${_t('admin.users.tab_quests', 'Quests')}</span>
           <span class="user-detail-tab-badge">${this._countActiveQuests(char)}</span>
         </button>
         <button class="user-detail-tab user-detail-tab-compact ${this.activeEditTab === 'security' ? 'active' : ''}" data-tab="security">
-          <span>🛡️ ${_t('admin.users.tab_security', 'Sicherheit')}</span>
+          <span>${_t('admin.users.tab_security', 'Sicherheit')}</span>
           <span class="user-detail-tab-badge ${totalAlerts > 0 ? 'badge-alert' : ''}">${totalAlerts}</span>
         </button>
         <button class="user-detail-tab user-detail-tab-compact ${this.activeEditTab === 'permissions' ? 'active' : ''}" data-tab="permissions">
-          <span>🔑 ${_t('admin.users.tab_permissions', 'Rechte')}</span>
+          <span>${_t('admin.users.tab_permissions', 'Rechte')}</span>
         </button>
         <button class="user-detail-tab user-detail-tab-compact ${this.activeEditTab === 'sanctions' ? 'active' : ''}" data-tab="sanctions">
-          <span>⚖️ ${_t('admin.users.tab_sanctions', 'Sanktionen')}</span>
+          <span>${_t('admin.users.tab_sanctions', 'Sanktionen')}</span>
         </button>
       </div>
 
@@ -565,7 +565,7 @@ export class AdminUserModule {
         <!-- User Metadata Card -->
         <div class="admin-section-card">
           <div class="admin-section-title">
-            <span>👤 Konto-Stammdaten & Identität</span>
+            <span>Konto-Stammdaten & Identität</span>
             <span class="role-pill ${u.role}">${this._formatRole(u.role)}</span>
           </div>
           <div class="form-grid">
@@ -607,7 +607,7 @@ export class AdminUserModule {
           <!-- Discord Card -->
           <div class="admin-section-card">
             <div class="admin-section-title">
-              <span>🎮 Discord OAuth2 Verknüpfung</span>
+              <span>Discord OAuth2 Verknüpfung</span>
               ${u.discord?.connected ? `<span class="badge-discord connected">Verbunden</span>` : `<span class="badge-discord disconnected">Getrennt</span>`}
             </div>
             ${u.discord?.connected ? `
@@ -632,7 +632,7 @@ export class AdminUserModule {
           <!-- Characters Summary List -->
           <div class="admin-section-card">
             <div class="admin-section-title">
-              <span>⚔️ Angelegte Helden (${chars.length})</span>
+              <span>Angelegte Helden (${chars.length})</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 8px;">
               ${chars.map((c) => `
@@ -692,7 +692,7 @@ export class AdminUserModule {
         <div class="admin-split-layout">
           <!-- Card 1: Identität & Stufe -->
           <div class="admin-section-card">
-            <div class="admin-section-title"><span>⚔️ Identität & Stufenaufstieg</span></div>
+            <div class="admin-section-title"><span>Identität & Stufenaufstieg</span></div>
             <div class="form-grid">
               <div class="form-field">
                 <label>Heldenname</label>
@@ -719,7 +719,7 @@ export class AdminUserModule {
 
           <!-- Card 2: Lebenskraft & Vitalwerte -->
           <div class="admin-section-card">
-            <div class="admin-section-title"><span>❤️ Lebenskraft & Kampfwerte</span></div>
+            <div class="admin-section-title"><span>Lebenskraft & Kampfwerte</span></div>
             <div class="form-grid">
               <div class="form-field">
                 <label>Aktuelle Lebenskraft (HP)</label>
@@ -742,7 +742,7 @@ export class AdminUserModule {
 
           <!-- Card 3: Wirtschaft & Rohstoffe -->
           <div class="admin-section-card">
-            <div class="admin-section-title"><span>💰 Wirtschaft, Währungen & Rohstoffe</span></div>
+            <div class="admin-section-title"><span>Wirtschaft, Währungen & Rohstoffe</span></div>
             <div class="form-grid">
               <div class="form-field">
                 <label>Gold-Guthaben</label>
@@ -776,7 +776,7 @@ export class AdminUserModule {
 
           <!-- Card 4: Aufenthaltsort & Welt-Koordinate -->
           <div class="admin-section-card">
-            <div class="admin-section-title"><span>🗺️ Aufenthaltsort & Koordinate</span></div>
+            <div class="admin-section-title"><span>Aufenthaltsort & Koordinate</span></div>
             <div class="form-grid">
               <div class="form-field">
                 <label>Aktuelle Zone / Gebiet</label>
@@ -807,7 +807,7 @@ export class AdminUserModule {
               </div>
             </div>
             <button class="ew-admin-btn ew-admin-btn-secondary" id="btn-tp-town" style="margin-top: 12px; width: 100%;">
-              🏛️ Helden sofort sicher nach Hallstein teleportieren
+              Helden sofort sicher nach Hallstein teleportieren
             </button>
           </div>
         </div>
@@ -848,7 +848,7 @@ export class AdminUserModule {
           <!-- Paper-Doll Ausrüstung -->
           <div class="admin-section-card">
             <div class="admin-section-title">
-              <span>🛡️ Angelegte Ausrüstung (11 Slots)</span>
+              <span>Angelegte Ausrüstung (11 Slots)</span>
               <button class="ew-admin-btn ew-admin-btn-secondary btn-strip-all" style="padding: 3px 8px; font-size: 11px;">Alles ablegen</button>
             </div>
             <div class="paperdoll-grid">
@@ -877,7 +877,7 @@ export class AdminUserModule {
           <!-- Rucksack Inventar -->
           <div class="admin-section-card">
             <div class="admin-section-title">
-              <span>🎒 Rucksack-Inventar (${inv.length} Gegenstände)</span>
+              <span>Rucksack-Inventar (${inv.length} Gegenstände)</span>
               <div style="display: flex; gap: 6px;">
                 <button class="ew-admin-btn ew-admin-btn-secondary btn-sort-inv" style="padding: 3px 8px; font-size: 11px;">Sortieren</button>
                 <button class="ew-admin-btn ew-admin-btn-secondary btn-repair-all" style="padding: 3px 8px; font-size: 11px;">Alles reparieren</button>
@@ -980,13 +980,13 @@ export class AdminUserModule {
               <!-- Actions for this item -->
               <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px;">
                 <button class="ew-admin-btn ew-admin-btn-primary btn-save-inspected-item" style="flex: 1;">
-                  💾 Item im Inventar aktualisieren
+                  Item im Inventar aktualisieren
                 </button>
                 <button class="ew-admin-btn ew-admin-btn-secondary btn-duplicate-item">
-                  📋 Duplizieren
+                  Duplizieren
                 </button>
                 <button class="ew-admin-btn ew-admin-btn-danger btn-delete-item">
-                  🗑️ Item löschen
+                  Item löschen
                 </button>
               </div>
             </div>
@@ -1190,14 +1190,14 @@ export class AdminUserModule {
   _renderSpawnerTab(content, u, c) {
     const categories = [
       { id: 'all', label: 'Alle Kategorien' },
-      { id: 'weapon', label: '⚔️ Waffen' },
-      { id: 'armor', label: '🛡️ Rüstung' },
-      { id: 'jewelry', label: '💍 Schmuck' },
-      { id: 'consumable', label: '🧪 Tränke & Schriftrollen' },
-      { id: 'material', label: '🪵 Rohstoffe & Materialien' },
-      { id: 'currency', label: '🪙 Währungen & Energie' },
-      { id: 'buff', label: '✨ Buffs & Resonanzen' },
-      { id: 'lore', label: '👑 Lore-Relikte & Artefakte' },
+      { id: 'weapon', label: 'Waffen' },
+      { id: 'armor', label: 'Rüstung' },
+      { id: 'jewelry', label: 'Schmuck' },
+      { id: 'consumable', label: 'Tränke & Schriftrollen' },
+      { id: 'material', label: 'Rohstoffe & Materialien' },
+      { id: 'currency', label: 'Währungen & Energie' },
+      { id: 'buff', label: 'Buffs & Resonanzen' },
+      { id: 'lore', label: 'Lore-Relikte & Artefakte' },
     ];
 
     const allCatalogItems = itemCatalogue.getAll((item) => {
@@ -1218,23 +1218,23 @@ export class AdminUserModule {
         <!-- 1. Quick 1-Click Cheat Presets -->
         <div class="admin-section-card">
           <div class="admin-section-title">
-            <span>⚡ Schnellausrüstung & Cheat-Vorlagen (1-Klick)</span>
+            <span>Schnellausrüstung & Cheat-Vorlagen (1-Klick)</span>
           </div>
           <div class="spawner-presets-grid">
             <button class="spawner-preset-btn btn-preset-fullset">
-              <b>⚔️ Vollständiges Legendäres Set (iLvl 50)</b>
+              <b>Vollständiges Legendäres Set (iLvl 50)</b>
               <span>11-teiliges Set aus Waffe, Schild, Rüstung, Ringen & Amulett</span>
             </button>
             <button class="spawner-preset-btn btn-preset-gold">
-              <b>💰 Schatzmeister-Tresor</b>
+              <b>Schatzmeister-Tresor</b>
               <span>+100.000 Gold, +1.000 aller Rohstoffe (Oberwelt & Unterwelt)</span>
             </button>
             <button class="spawner-preset-btn btn-preset-alchemy">
-              <b>🧪 Alchemie-Vorratslager</b>
+              <b>Alchemie-Vorratslager</b>
               <span>+25 Heiltränke, +25 Elixiere & +25 Stadtportal-Schriftrollen</span>
             </button>
             <button class="spawner-preset-btn btn-preset-uniques">
-              <b>🌟 5 Einzigartige (Unique) Artefakte</b>
+              <b>5 Einzigartige (Unique) Artefakte</b>
               <span>Generiert 5 seltene Vaelith-Relikte im Rucksack</span>
             </button>
           </div>
@@ -1243,7 +1243,7 @@ export class AdminUserModule {
         <!-- 2. Universal Catalogue Browser -->
         <div class="admin-section-card">
           <div class="admin-section-title">
-            <span>📚 Universeller Emberwild-Katalog (${allCatalogItems.length} erfasste Gegenstände & Ressourcen)</span>
+            <span>Universeller Emberwild-Katalog (${allCatalogItems.length} erfasste Gegenstände & Ressourcen)</span>
           </div>
 
           <!-- Filter Toolbar -->
@@ -1301,11 +1301,11 @@ export class AdminUserModule {
                   </div>
                   <div class="catalog-card-actions">
                     <button class="ew-admin-btn ew-admin-btn-primary btn-give-item" data-item-id="${item.id}" style="padding: 5px 9px; font-size: 11px; flex: 1;">
-                      🎒 ${_t('admin.users.spawner_give_inventory', 'Ins Inventar')}
+                      ${_t('admin.users.spawner_give_inventory', 'Ins Inventar')}
                     </button>
                     ${item.slot || item.category === 'buff' ? `
                       <button class="ew-admin-btn ew-admin-btn-secondary btn-equip-item" data-item-id="${item.id}" style="padding: 5px 9px; font-size: 11px;">
-                        ⚡ ${_t('admin.users.spawner_equip_buff', item.category === 'buff' ? 'Aktivieren' : 'Anlegen')}
+                        ${_t('admin.users.spawner_equip_buff', item.category === 'buff' ? 'Aktivieren' : 'Anlegen')}
                       </button>
                     ` : ''}
                   </div>
@@ -1318,7 +1318,7 @@ export class AdminUserModule {
         <!-- 3. Custom Item Generator -->
         <div class="admin-section-card">
           <div class="admin-section-title">
-            <span>🎁 Maßgeschneiderte prozedurale Generierung</span>
+            <span>Maßgeschneiderte prozedurale Generierung</span>
           </div>
           <div class="form-grid">
             <div class="form-field">
@@ -1557,7 +1557,7 @@ export class AdminUserModule {
               <option value="vaelith" ${this.questCivFilter === 'vaelith' ? 'selected' : ''}>Vaelith-Geflecht</option>
             </select>
             <button class="ew-admin-btn ew-admin-btn-secondary btn-complete-all-quests" style="font-size: 12px; padding: 5px 10px;">
-              🏆 Alle Hauptquests abschließen
+              Alle Hauptquests abschließen
             </button>
           </div>
         </div>
@@ -1584,7 +1584,7 @@ export class AdminUserModule {
                     const qTitle = questCatalogue.getTitle(q);
                     const qCiv = questCatalogue.getCivilizationName(q.civilization);
                     const actDef = STORY_ACTS.find((a) => a.id === q.act);
-                    const actTitle = q.act ? questCatalogue.getActTitle(q.act) : (q.kind === 'main' ? '⭐ Hauptquest' : '📜 Nebenquest');
+                    const actTitle = q.act ? questCatalogue.getActTitle(q.act) : (q.kind === 'main' ? 'Hauptquest' : 'Nebenquest');
                     return `
                       <tr class="quest-table-row ${isSelected ? 'selected' : ''}" data-qid="${q.id}" style="cursor: pointer; ${isSelected ? 'background: rgba(245, 205, 112, 0.12);' : ''}">
                         <td>
@@ -1634,7 +1634,7 @@ export class AdminUserModule {
                 <div class="dep-chain-box">
                   <div style="display: flex; align-items: center; justify-content: space-between;">
                     <b style="font-size: 11.5px; color: var(--ew-gold-light); text-transform: uppercase;">
-                      🔗 ${_t('admin.users.quest_inspector_prereqs', 'Voraussetzungen (Ahnengalerie / Vorfahren)')}
+                      ${_t('admin.users.quest_inspector_prereqs', 'Voraussetzungen (Ahnengalerie / Vorfahren)')}
                     </b>
                     <span style="font-size: 11px; color: var(--ew-text-muted);">${prereqChain.length} Vorläufer</span>
                   </div>
@@ -1661,7 +1661,7 @@ export class AdminUserModule {
                 <div class="dep-chain-box">
                   <div style="display: flex; align-items: center; justify-content: space-between;">
                     <b style="font-size: 11.5px; color: var(--ew-gold-light); text-transform: uppercase;">
-                      🔓 ${_t('admin.users.quest_inspector_unlocks', 'Schaltet frei (Nachfolger)')}
+                      ${_t('admin.users.quest_inspector_unlocks', 'Schaltet frei (Nachfolger)')}
                     </b>
                     <span style="font-size: 11px; color: var(--ew-text-muted);">${directFollowups.length} Quests</span>
                   </div>
@@ -1682,14 +1682,14 @@ export class AdminUserModule {
                 <div style="background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 6px; font-size: 12px;">
                   <b style="color: var(--ew-gold-light);">${_t('admin.users.quest_inspector_rewards', 'Belohnungen bei Abschluss')}</b>
                   <div style="display: flex; gap: 14px; margin-top: 6px; flex-wrap: wrap;">
-                    ${selectedQuest.rewards?.xp ? `<div>⭐ <b>${selectedQuest.rewards.xp}</b> XP</div>` : ''}
-                    ${selectedQuest.rewards?.gold ? `<div>🪙 <b>${selectedQuest.rewards.gold}</b> Gold</div>` : ''}
-                    ${selectedQuest.rewards?.vaelithResonance ? `<div>⚡ <b>+${selectedQuest.rewards.vaelithResonance}</b> Vaelith-Resonanz</div>` : ''}
-                    ${selectedQuest.rewards?.item ? `<div>🎁 Item: <b>${selectedQuest.rewards.item.name || selectedQuest.rewards.item.rarity}</b></div>` : ''}
+                    ${selectedQuest.rewards?.xp ? `<div><b>${selectedQuest.rewards.xp}</b> XP</div>` : ''}
+                    ${selectedQuest.rewards?.gold ? `<div><b>${selectedQuest.rewards.gold}</b> Gold</div>` : ''}
+                    ${selectedQuest.rewards?.vaelithResonance ? `<div><b>+${selectedQuest.rewards.vaelithResonance}</b> Vaelith-Resonanz</div>` : ''}
+                    ${selectedQuest.rewards?.item ? `<div>Item: <b>${selectedQuest.rewards.item.name || selectedQuest.rewards.item.rarity}</b></div>` : ''}
                   </div>
                   ${selectedQuest.worldChanges?.length > 0 ? `
                     <div style="margin-top: 6px; font-size: 11px; color: #88e0a0;">
-                      🌍 ${_t('admin.users.quest_inspector_world_changes', 'Weltstatus & Geflecht-Einfluss')}: <code>${selectedQuest.worldChanges.join(', ')}</code>
+                      ${_t('admin.users.quest_inspector_world_changes', 'Weltstatus & Geflecht-Einfluss')}: <code>${selectedQuest.worldChanges.join(', ')}</code>
                     </div>
                   ` : ''}
                 </div>
@@ -1700,10 +1700,10 @@ export class AdminUserModule {
                     ✓ Sofort abschließen
                   </button>
                   <button class="ew-admin-btn ew-admin-btn-secondary btn-q-advance" data-qid="${selectedQuest.id}" style="color: #ffd54a;">
-                    ⏭ Schritt +1
+                    Schritt +1
                   </button>
                   <button class="ew-admin-btn ew-admin-btn-secondary btn-q-start" data-qid="${selectedQuest.id}">
-                    ▶ Aktivieren
+                    Aktivieren
                   </button>
                   <button class="ew-admin-btn ew-admin-btn-danger btn-q-reset" data-qid="${selectedQuest.id}">
                     ↺ Zurücksetzen
@@ -1837,7 +1837,7 @@ export class AdminUserModule {
           <!-- Left: Cheatversuche -->
           <div class="admin-section-card">
             <div class="admin-section-title">
-              <span>🚨 Detektierte Cheatversuche (${cheats.length})</span>
+              <span>Detektierte Cheatversuche (${cheats.length})</span>
             </div>
             <div style="max-height: 420px; overflow-y: auto;">
               ${cheats.length === 0 ? `<div style="padding: 20px; text-align: center; color: var(--ew-text-muted);">Keine Cheatversuche registriert. Der Spieler verhält sich unauffällig.</div>` : ''}
@@ -1859,7 +1859,7 @@ export class AdminUserModule {
           <!-- Right: Verursachte Fehler -->
           <div class="admin-section-card">
             <div class="admin-section-title">
-              <span>⚠️ Verursachte Fehler & Stacktraces (${errors.length})</span>
+              <span>Verursachte Fehler & Stacktraces (${errors.length})</span>
             </div>
             <div style="max-height: 420px; overflow-y: auto;">
               ${errors.length === 0 ? `<div style="padding: 20px; text-align: center; color: var(--ew-text-muted);">Keine Laufzeitfehler bei diesem Benutzer aufgetreten.</div>` : ''}

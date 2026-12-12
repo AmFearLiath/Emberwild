@@ -118,7 +118,7 @@ export class QuestLog {
       out.push({ id: q.id, st, group, locked: st === 'locked', title: st === 'locked' ? T('hidden') : qt(q), tracked: act && focus === q.id,
         sub: act ? (o && (G.t?.(`quests.${q.id}.objectives.${o.id}`) || o.text)) : st === 'available' ? NPCS[q.giver]?.name : '' });
     };
-    if (chap === 'main') for (const q of QUESTS.filter((x) => x.kind === 'main').sort((a, b) => a.order - b.order)) quest(q, T(q.order < PART_TWO ? 'part_one' : 'part_two'));
+    if (chap === 'main') for (const q of QUESTS.filter((x) => x.kind === 'main').sort((a, b) => a.order - b.order)) { if (q.pack && Q.state(q.id) === 'locked') continue; quest(q, G.packs?.chapter(q.id) || T(q.order < PART_TWO ? 'part_one' : 'part_two')); }
     if (chap === 'side') {
       let prov = [];
       try { prov = G.world?.id === 'province' ? G.provinceQuests?.getActiveRows?.() || [] : []; } catch (e) { prov = []; }
@@ -204,6 +204,7 @@ export class QuestLog {
   _quest(id) {
     const Q = G.quests, q = QUESTS.find((x) => x.id === id);
     if (!q) return;
+    if (q.pack) { this._pack(q); return; }
     const st = Q.state(id), step = Q.stepOf(id), rec = Q.rec(id) || {}, giver = NPCS[q.giver], cur = st === 'active' ? Q.objective(id) : null;
     const away = q.objectives.filter((o) => o.area && o.area !== 'town').pop();
     const area = (cur?.area !== 'town' && cur?.area) || away?.area || 'town';
@@ -226,6 +227,36 @@ export class QuestLog {
     if (st === 'active') this._acts(
       this._btn(T(tracked ? 'tracked' : 'track'), 'quest', () => { G.sagas?.track(null); Q.track(id); this.render(); }, { off: tracked }),
       this._btn(T('on_map'), 'map', () => { G.sagas?.track(null); Q.track(id); G.ui.close('quests'); G.ui.map?.open?.(); }));
+  }
+
+  /** Questakte: gegangener Weg, Spuren, Entscheidungen, Ausgang (Daten: G.packs.journal). */
+  _pack(q) {
+    const Q = G.quests, id = q.id, j = G.packs.journal(id), st = Q.state(id), rec = Q.rec(id) || {}, giver = NPCS[q.giver], cur = j.cur;
+    this._head({ area: cur?.area || q.area, title: j.title, kicker: j.chapter || T(q.kind === 'main' ? 'kick_main' : 'kick_side'), who: giver, whoId: giver ? q.giver : null, seal: st === 'done' ? T('seal_done') : st === 'available' ? T('seal_open') : null, sealCls: st === 'available' ? 'open' : '' });
+    this._text(j.description);
+    this._h(st === 'done' ? S('course', 'Verlauf') : T('objectives'));
+    const steps = j.steps.map((text) => ({ st: 'done', text }));
+    if (st === 'available') steps.push({ st: 'cur', text: giver ? T('speak_or_go', { name: giver.name }) : T('begin_quest') });
+    if (cur) {
+      const need = Q.objective(id)?.count || 1, n = rec.count || 0, away = cur.pid ? G.packs.placeName(cur) : cur.area && cur.area !== G.world?.id ? G.t?.(`areas.${cur.area}`) : '';
+      steps.push({ st: 'cur', text: cur.obj || j.title, n: need > 1 ? `${n} / ${need}` : '', bar: need > 1 ? Math.min(1, n / need) : null, where: away });
+    }
+    this._steps(steps);
+    if (j.hint) this._text(j.hint, 'foot');
+    if (j.clues.length) { this._h(S('clues', 'Spuren')); this.pageEl.appendChild(el('div', { class: 'jr-clues' }, ...j.clues.map((c) => el('div', { text: c })))); }
+    if (j.notes.length) { this._h(T('choices')); this.pageEl.appendChild(el('div', { class: 'jr-clues' }, ...j.notes.map((c) => el('div', { text: c })))); }
+    if (st === 'done' && j.end?.text) this._text(j.end.text, 'quote');
+    if (q.rewards) { this._h(T('rewards')); this.pageEl.appendChild(rewardCards(q.rewards)); }
+    if (st !== 'active') return;
+    const tracked = Q.focus()?.id === id && !G.sagas?.tracked;
+    let armed = false;
+    const drop = j.abandon ? this._btn(S('abandon', 'Aufgeben'), null, () => {
+      if (!armed) { armed = true; drop.lastChild.textContent = S('abandon_sure', 'Wirklich aufgeben?'); drop.classList.add('sure'); return; }
+      G.packs.abandon(id); this.render(true);
+    }, { cls: 'drop' }) : null;
+    this._acts(
+      this._btn(T(tracked ? 'tracked' : 'track'), 'quest', () => { G.sagas?.track(null); Q.track(id); this.render(); }, { off: tracked }),
+      this._btn(T('on_map'), 'map', () => { G.sagas?.track(null); Q.track(id); G.ui.close('quests'); if (cur?.pid && cur.pid !== G.packs.pid) this._provinceMap(cur.pid); else G.ui.map?.open?.(); }), drop);
   }
 
   _province(r) {
@@ -275,9 +306,12 @@ export class QuestLog {
     G.sagas.track(s.id);
     G.ui.close('quests');
     if (G.sagas.here(s)) { G.ui.map?.open?.(); return; }
+    this._provinceMap(at.pid);
+  }
+  async _provinceMap(pid) {
     const W = G.ui.worldMap;
     await W?.open?.();
-    const p = W?.manifest?.provinces?.find((x) => x.id === at.pid);
+    const p = W?.manifest?.provinces?.find((x) => x.id === pid);
     if (p) { W.focusProvince?.(p); W.selectProvince(p); }
   }
 

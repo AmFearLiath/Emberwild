@@ -58,7 +58,7 @@ export const DESTRUCTIBLE = { goldChance: 0.12, goldMult: 0.5, itemChance: 0.03,
 export function goldAmount(level, mult, rng, goldFind = 0, difficulty = 'normal') {
   const d = getDifficulty(difficulty);
   const base = (4 + Math.max(1, level) * 1.6) * randFloat(rng, 0.7, 1.3);
-  return Math.max(1, Math.round(base * mult * d.goldMult * (1 + Math.max(0, goldFind) / 100)));
+  return Math.max(1, Math.round(base * mult * d.goldMult * Math.max(0.1, 1 + goldFind / 100)));
 }
 
 function ctxFrom(o) {

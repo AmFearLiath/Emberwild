@@ -118,6 +118,9 @@ export class SagaScene {
   }
 
   // ------------------------------------------------------------------------------------------------ Aufbau
+  /** Gefahrenstufe 1–4: Stärke der Gegnergruppen. */
+  danger() { return Math.max(1, Math.min(4, (G.playerZone || G.character?.playerZone)?.dangerLevel || 1)); }
+
   /** Gleicht die Szene mit dem Stand ab: bauen, was gebraucht wird, abbauen, was vorbei ist. */
   refresh() {
     const S = this.s;
@@ -201,9 +204,9 @@ export class SagaScene {
   }
 
   _foes(L, f, tag, done, { x, z, boss = null } = {}) {
-    const d = Math.max(1, Math.min(4, (G.playerZone || G.character?.playerZone)?.dangerLevel || 1));
+    const d = this.danger();
     const packs = Math.max(1, f.n || 1);
-    const mix = (THEMES[f.theme] || THEMES.welk)(d).map((e) => ({ ...e, n: Math.round(e.n * (packs > 1 ? 1.6 : 1)) }));
+    const mix = f.mix ? f.mix.map((e) => ({ ...e })) : (THEMES[f.theme] || THEMES.welk)(d).map((e) => ({ ...e, n: Math.round(e.n * (packs > 1 ? 1.6 : 1)) }));
     const extras = boss ? [{ type: boss.type, dx: 3, dz: 3, rank: 'rare', name: boss.name }] : [];
     L.fighting = true;
     G.cam?.shake?.(0.25, 0.5);

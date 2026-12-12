@@ -4,6 +4,7 @@
 // Level-up: full heal, +1 talent point on the character (character.talentPoints), stats recompute, 'player:levelup'
 // (from player.setLevel), pillar of light + rings + particles; the 'player_levelup' sound comes from the audio hooks.
 import { G } from '../core/G.js';
+import { rules } from '../core/rules.js';
 import { XP_TABLE, xpToNext, MAX_LEVEL, talentPointsAt } from '../data/progression.js';
 import { pointsSpent } from '../data/talents.js';
 import { getDifficulty } from '../data/difficulty.js';
@@ -44,7 +45,7 @@ export class Progression {
   addXp(n, opts = {}) {
     const c = G.character, p = G.player;
     if (!c || !p || !(n > 0) || p.level >= MAX_LEVEL) return 0;
-    let amt = n * (opts.raw ? 1 : 1 + ((p.stats && p.stats.xpPct) || 0) / 100);
+    let amt = n * (opts.raw ? 1 : (1 + ((p.stats && p.stats.xpPct) || 0) / 100) * rules.erfahrung);
     amt = Math.max(1, Math.round(amt));
     c.xp = Math.max(c.xp || 0, XP_TABLE[p.level] || 0) + amt;
     G.events.emit('player:xp', { amount: amt, total: c.xp, reason: opts.reason || 'kill' });

@@ -695,7 +695,7 @@ export class AuthDialog {
             ${isAdmin ? `
               <button class="popover-action-item" id="btn-popover-admin">
                 <span style="font-size: 13px;">👑</span>
-                <span>Herrschafts-Panel (F9)</span>
+                <span>Verwaltung (F9)</span>
               </button>
             ` : ''}
             <button class="popover-action-item danger" id="btn-popover-logout">

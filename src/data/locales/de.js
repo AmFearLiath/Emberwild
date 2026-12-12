@@ -81,6 +81,7 @@ export default {
     "chap_tales": "Erzählungen",
     "chap_side": "Aufgaben",
     "chap_main": "Saga",
+    "choices": "Entscheidungen",
     "new_quest": "Neue Aufgabe: {title}",
     "complete": "Aufgabe vollendet",
     "title": "Chronik",

@@ -1,3 +1,6 @@
+> **Überholt (12.12.2026).** Es gilt das [Quest-Handbuch](QUEST_HANDBUCH.md). Dieser Entwurf (Schema v2, JSON) und `questbeispiele/`
+> wurden nie vom Spiel ausgewertet und bleiben nur als Ideensammlung liegen.
+
 # Importanweisung – Emberwild Quest Schema v2
 
 ## 1. Quest Definition

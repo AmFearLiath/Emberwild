@@ -114,7 +114,7 @@ export function streakBanner(count) {
   return { text: `${KILL_STREAK.label} ×${count}`, scale: tier.scale, color: tier.color };
 }
 
-/** Gold lost on death (DESIGN §9): 10 % of carried gold. */
-export function deathGoldLoss(gold) {
-  return Math.floor(Math.max(0, gold) * 0.1);
+/** Gold lost on death (DESIGN §9): 10 % of carried gold unless the game rules (core/rules.js) say otherwise. */
+export function deathGoldLoss(gold, percent = 10) {
+  return Math.floor(Math.max(0, gold) * percent / 100);
 }

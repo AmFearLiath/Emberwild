@@ -63,6 +63,18 @@ Vollständige Konzeption für das interaktive 3D-Bausystem, Zitadelle vs. Dorf, 
 
 ---
 
+## 📜 Quests, Geschichte und Verwaltung
+
+| Dokument | Thema |
+| :--- | :--- |
+| **[`STORY_BIBEL_EMBERWILD.md`](STORY_BIBEL_EMBERWILD.md)** | Welt, Figuren, Ablauf der Geschichte. Verbindlich. |
+| **[`WELTKONZEPT_ARDUN.md`](WELTKONZEPT_ARDUN.md)** | Karte, Reiche, Knoten, Dörfer, prozedurale Erzählungen. |
+| **[`questsystem/QUEST_HANDBUCH.md`](questsystem/QUEST_HANDBUCH.md)** | Quests schreiben: Regeln, Format, Prüfung, Arbeitsauftrag für Agenten. Verbindlich. |
+| **[`verwaltung/ADMIN_HANDBUCH.md`](verwaltung/ADMIN_HANDBUCH.md)** | Verwaltungsoberfläche: Aufbau und neue Module. |
+| **[`ENTWICKLUNGSPLAN_EMBERWILD.md`](ENTWICKLUNGSPLAN_EMBERWILD.md)** | Stand und nächste Schritte. |
+
+---
+
 ## 🏔️ 5. Zukunftskonzepte (Post-Bausystem)
 Konzepte für zukünftige Entwicklungsphasen nach Fertigstellung des Bausystems:
 

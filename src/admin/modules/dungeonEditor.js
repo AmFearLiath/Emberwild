@@ -40,7 +40,7 @@ import { DungeonPlaytestController } from './dungeonPlaytestEngine.js';
 export const DUNGEON_SETTINGS = {
   catacombs: {
     id: 'catacombs',
-    name: '💀 Das versunkene Archiv (Gruft & Krypta)',
+    name: 'Das versunkene Archiv (Gruft & Krypta)',
     subtitle: 'Feuchter Schieferstein, türkis-grüner Nebel, Kerzenschein und dunkle Wasserbecken.',
     fogColor: '#081514',
     fogDensity: 0.022,
@@ -56,7 +56,7 @@ export const DUNGEON_SETTINGS = {
   },
   hellmaw: {
     id: 'hellmaw',
-    name: '🔥 Glutschacht & Unterwelt (Abyssal Netherworld)',
+    name: 'Glutschacht & Unterwelt (Abyssal Netherworld)',
     subtitle: 'Schwarzer Basalt, glühende Magma-Adern, brodelnde Lava-Gräben und Glutstürme.',
     fogColor: '#1a0505',
     fogDensity: 0.026,
@@ -72,7 +72,7 @@ export const DUNGEON_SETTINGS = {
   },
   vaelith_sanctum: {
     id: 'vaelith_sanctum',
-    name: '✨ Vaelith-Tiefensanktuarium (Resonanz-Tempel)',
+    name: 'Vaelith-Tiefensanktuarium (Resonanz-Tempel)',
     subtitle: 'Polierter Tiefenmarmor, leuchtende Leylinien-Runen und gold-türkise Ätherenergie.',
     fogColor: '#071220',
     fogDensity: 0.018,
@@ -88,7 +88,7 @@ export const DUNGEON_SETTINGS = {
   },
   blood_crypt: {
     id: 'blood_crypt',
-    name: '🩸 Karmesin-Opfergruft (Blutkathedrale)',
+    name: 'Karmesin-Opfergruft (Blutkathedrale)',
     subtitle: 'Dunkler Ritualstein, rote Fackeln, verrostete Eisengitter und alte Sarkophage.',
     fogColor: '#16060b',
     fogDensity: 0.024,
@@ -263,28 +263,28 @@ export const DUNGEON_CREATURES = [
   { id: 'shieldbearer', name: 'Gruft-Schildträger (Bollwerk)', role: 'monster', defaultCount: 2, defaultHpMult: 2.5, defaultDmgMult: 1.0 },
   { id: 'hellhound', name: 'Glutschacht-Bluthund (Schnell)', role: 'monster', defaultCount: 5, defaultHpMult: 1.1, defaultDmgMult: 1.35 },
   { id: 'ashDemon', name: 'Glut-Dämon der Unterwelt', role: 'monster', defaultCount: 3, defaultHpMult: 1.8, defaultDmgMult: 1.6 },
-  { id: 'siltAbbot', name: '👹 Der Schlamm-Abt (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 5.0, defaultDmgMult: 2.2 },
-  { id: 'hellWardenMalakor', name: '👹 Höllenwächter Malakor (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 6.5, defaultDmgMult: 2.5 },
-  { id: 'cryptExecutioner', name: '👹 Krypta-Scharfrichter Vorn (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 5.5, defaultDmgMult: 2.4 },
-  { id: 'motherDrowned', name: '👑 Mutter der Versunkenen Tiefen (Endboss)', role: 'boss', defaultCount: 1, defaultHpMult: 15.0, defaultDmgMult: 3.5 },
-  { id: 'archdemonIgnis', name: '👑 Erzdämon Ignis der Weltenbrenner (Endboss)', role: 'boss', defaultCount: 1, defaultHpMult: 20.0, defaultDmgMult: 4.2 },
+  { id: 'siltAbbot', name: 'Der Schlamm-Abt (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 5.0, defaultDmgMult: 2.2 },
+  { id: 'hellWardenMalakor', name: 'Höllenwächter Malakor (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 6.5, defaultDmgMult: 2.5 },
+  { id: 'cryptExecutioner', name: 'Krypta-Scharfrichter Vorn (Halbboss)', role: 'miniboss', defaultCount: 1, defaultHpMult: 5.5, defaultDmgMult: 2.4 },
+  { id: 'motherDrowned', name: 'Mutter der Versunkenen Tiefen (Endboss)', role: 'boss', defaultCount: 1, defaultHpMult: 15.0, defaultDmgMult: 3.5 },
+  { id: 'archdemonIgnis', name: 'Erzdämon Ignis der Weltenbrenner (Endboss)', role: 'boss', defaultCount: 1, defaultHpMult: 20.0, defaultDmgMult: 4.2 },
 ];
 
 export const ELITE_AFFIXES = [
-  { id: 'fire_enchanted', label: '🔥 Feuerverzaubert' },
-  { id: 'vampiric', label: '🩸 Vampirisch (Lebensraub)' },
-  { id: 'armored', label: '🛡️ Schwer gepanzert' },
-  { id: 'frenzied', label: '⚡ Rasend (+Tempo)' },
-  { id: 'frost_aura', label: '❄️ Unterkühlende Aura' },
-  { id: 'summoner', label: '💀 Beschwörer' },
+  { id: 'fire_enchanted', label: 'Feuerverzaubert' },
+  { id: 'vampiric', label: 'Vampirisch (Lebensraub)' },
+  { id: 'armored', label: 'Schwer gepanzert' },
+  { id: 'frenzied', label: 'Rasend (+Tempo)' },
+  { id: 'frost_aura', label: 'Unterkühlende Aura' },
+  { id: 'summoner', label: 'Beschwörer' },
 ];
 
 export const PORTAL_CONDITIONS = [
-  { id: 'immediate', label: '🟢 Sofort sichtbar & jederzeit aktiv' },
-  { id: 'boss_defeated', label: '👑 Erscheint erst, wenn der Ebenen-Boss besiegt wurde' },
-  { id: 'miniboss_defeated', label: '👹 Erscheint erst, wenn ein Halbboss / Wächter erledigt wurde' },
-  { id: 'all_monsters_cleared', label: '⚔️ Erscheint erst, wenn alle Gegner der Ebene besiegt wurden' },
-  { id: 'secret_switch', label: '⚙️ Erscheint erst nach Aktivierung eines Geheimverstecks / Altars' },
+  { id: 'immediate', label: 'Sofort sichtbar & jederzeit aktiv' },
+  { id: 'boss_defeated', label: 'Erscheint erst, wenn der Ebenen-Boss besiegt wurde' },
+  { id: 'miniboss_defeated', label: 'Erscheint erst, wenn ein Halbboss / Wächter erledigt wurde' },
+  { id: 'all_monsters_cleared', label: 'Erscheint erst, wenn alle Gegner der Ebene besiegt wurden' },
+  { id: 'secret_switch', label: 'Erscheint erst nach Aktivierung eines Geheimverstecks / Altars' },
 ];
 
 // ============================================================================
@@ -451,7 +451,7 @@ export class AdminDungeonEditorModule {
         e.preventDefault();
         this.placementRotation = (this.placementRotation + 90) % 360;
         const rotBtn = this.container.querySelector('#btn-rotate-brush');
-        if (rotBtn) rotBtn.innerHTML = `🔄 R: ${this.placementRotation}°`;
+        if (rotBtn) rotBtn.innerHTML = `R: ${this.placementRotation}°`;
         this._update3DGhostPreview();
       } else if (e.code === 'KeyB') {
         e.preventDefault();
@@ -851,9 +851,9 @@ export class AdminDungeonEditorModule {
     topBar.className = 'ew-workshop-top-bar dng-studio-top-bar';
     topBar.innerHTML = `
       <div class="ew-ws-top-left" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="ew-ws-title">🏰 3D DUNGEON-DESIGNER</span>
+        <span class="ew-ws-title">3D DUNGEON-DESIGNER</span>
         <select class="ew-admin-select ew-admin-select-compact" id="dng-select-preset" style="min-width:185px;">
-          ${this.dungeons.map((dn) => `<option value="${escapeHtml(dn.id)}" ${dn.id === d.id ? 'selected' : ''}>🏰 ${escapeHtml(dn.name)} (${dn.floors.length} Eb.)</option>`).join('')}
+          ${this.dungeons.map((dn) => `<option value="${escapeHtml(dn.id)}" ${dn.id === d.id ? 'selected' : ''}>${escapeHtml(dn.name)} (${dn.floors.length} Eb.)</option>`).join('')}
         </select>
         <input type="text" class="ew-admin-input ew-admin-input-compact" id="dng-name-input" value="${escapeHtml(d.name)}" style="width:165px;" title="Dungeon-Name" />
         <select class="ew-admin-select ew-admin-select-compact" id="dng-setting-select" style="width:170px;">
@@ -863,26 +863,26 @@ export class AdminDungeonEditorModule {
 
       <div class="ew-ws-top-center" style="display:flex;align-items:center;gap:6px;">
         <button class="ew-ws-btn" id="btn-expand-map-8" title="Kartenrahmen in alle Richtungen erweitern">
-          ➕ Rahmen +8m (${floor.gridW * 2}×${floor.gridH * 2}m)
+          Rahmen +8m (${floor.gridW * 2}×${floor.gridH * 2}m)
         </button>
         <button class="ew-ws-btn" id="btn-rotate-brush" title="Aktuelles Bauteil / Raum-Blueprint um 90° drehen (Taste R)">
-          🔄 R: ${this.placementRotation}°
+          R: ${this.placementRotation}°
         </button>
         <button class="ew-ws-btn ${this.showMini2D ? 'primary' : ''}" id="btn-toggle-mini2d" title="2D-Architekten-Grundriss ein-/ausblenden">
-          📐 Grundriss
+          Grundriss
         </button>
         <span class="ew-admin-count-pill" style="border-color:${validation.valid ? 'rgba(74,222,128,0.4)' : 'rgba(248,113,113,0.5)'};color:${validation.valid ? '#4ade80' : '#f87171'};">
-          ${validation.valid ? '✓ Logik OK' : `⚠️ ${validation.issues.length} Warnung`}
+          ${validation.valid ? '✓ Logik OK' : `${validation.issues.length} Warnung`}
         </span>
       </div>
 
       <div class="ew-ws-top-right" style="display:flex;align-items:center;gap:6px;">
         <button class="ew-ws-btn ${this.playtest.active ? 'danger' : 'primary'}" id="btn-toggle-playtest" style="font-weight:700;padding:6px 14px;border-width:2px;">
-          ${this.playtest.active ? '⏹️ LIVE-TEST BEENDEN [Esc]' : '▶️ DUNGEON LIVE TESTEN'}
+          ${this.playtest.active ? 'LIVE-TEST BEENDEN [Esc]' : 'DUNGEON LIVE TESTEN'}
         </button>
         <button class="ew-ws-btn" id="btn-new-dungeon">+ Neu</button>
-        <button class="ew-ws-btn" id="btn-export-dungeon">📥 JSON</button>
-        <button class="ew-ws-btn primary" id="btn-save-dungeon">💾 Speichern</button>
+        <button class="ew-ws-btn" id="btn-export-dungeon">JSON</button>
+        <button class="ew-ws-btn primary" id="btn-save-dungeon">Speichern</button>
       </div>
     `;
     root.appendChild(topBar);
@@ -897,9 +897,9 @@ export class AdminDungeonEditorModule {
       <!-- Top-Center Active Brush & 3D Controls Banner -->
       <div class="dng-3d-hud-pill">
         ${this.playtest.active ? `
-          <span>🎮 <b>LIVE-PLAYTEST AKTIV:</b> <b>WASD</b> Bewegen · <b>Leertaste / Linksklick</b> Angreifen & Mauern einreißen · <b>[E]</b> Tür / Truhe / Schalter / Portal</span>
+          <span><b>LIVE-PLAYTEST AKTIV:</b> <b>WASD</b> Bewegen · <b>Leertaste / Linksklick</b> Angreifen & Mauern einreißen · <b>[E]</b> Tür / Truhe / Schalter / Portal</span>
         ` : `
-          <span>🎯 Aktiv: <b style="color:var(--ew-gold-bright);">${escapeHtml(activeBrushItem?.name || 'Radierer')}</b> (${escapeHtml(activeBrushItem?.footprint || '2×2m')})</span>
+          <span>Aktiv: <b style="color:var(--ew-gold-bright);">${escapeHtml(activeBrushItem?.name || 'Radierer')}</b> (${escapeHtml(activeBrushItem?.footprint || '2×2m')})</span>
           <span style="opacity:0.65;">|</span>
           <span><b>Linksklick in 3D:</b> Platzieren · <b>Rechtsklick:</b> Inspizieren · <b>Maus ziehen:</b> 3D-Kamera · <b>[R]</b> Drehen · <b>[B]</b> Baumenü</span>
         `}
@@ -912,9 +912,9 @@ export class AdminDungeonEditorModule {
       ${!this.playtest.active ? `
         <div class="ew-workshop-sidebar left ew-ws-inspector dng-floating-inspector">
           <div class="ew-ws-inspector-tabs">
-            <button class="ew-ws-insp-tab ${this.inspectorTab === 'object' ? 'active' : ''}" data-dng-tab="object">🎯 1. Objekt & Loot</button>
-            <button class="ew-ws-insp-tab ${this.inspectorTab === 'rooms' ? 'active' : ''}" data-dng-tab="rooms">🏗️ 2. Räume & Karte</button>
-            <button class="ew-ws-insp-tab ${this.inspectorTab === 'textures' ? 'active' : ''}" data-dng-tab="textures">🎨 3. Setting & PBR</button>
+            <button class="ew-ws-insp-tab ${this.inspectorTab === 'object' ? 'active' : ''}" data-dng-tab="object">1. Objekt & Loot</button>
+            <button class="ew-ws-insp-tab ${this.inspectorTab === 'rooms' ? 'active' : ''}" data-dng-tab="rooms">2. Räume & Karte</button>
+            <button class="ew-ws-insp-tab ${this.inspectorTab === 'textures' ? 'active' : ''}" data-dng-tab="textures">3. Setting & PBR</button>
           </div>
           <div class="ew-ws-inspector-body dng-inspector-scroll">
             ${this._buildStudioInspectorContent(d, floor, settingDef, validation)}
@@ -925,7 +925,7 @@ export class AdminDungeonEditorModule {
       <!-- Floating Right Multi-Floor Elevator & Mini-2D Map Overlay -->
       <div class="dng-right-floating-stack">
         <div class="ew-ws-floor-widget dng-floor-widget">
-          <div class="ew-ws-floor-header">⏬ EBENEN (${d.floors.length})</div>
+          <div class="ew-ws-floor-header">EBENEN (${d.floors.length})</div>
           <div class="ew-ws-floor-list">
             ${d.floors.map((fl, idx) => `
               <button class="ew-ws-floor-btn ${idx === this.activeFloorIndex ? 'active' : ''}" data-floor-idx="${idx}">
@@ -982,31 +982,31 @@ export class AdminDungeonEditorModule {
         <div class="dng-pt-row">
           <div class="dng-pt-hp-box">
             <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;">
-              <b>🛡️ Dungeon-Tester (Held)</b>
+              <b>Dungeon-Tester (Held)</b>
               <span>${pt.heroHp} / ${pt.heroMaxHp} HP</span>
             </div>
             <div class="dng-pt-hp-bar"><div class="dng-pt-hp-fill" style="width:${hpPct}%;"></div></div>
           </div>
 
           <div class="dng-pt-stat">
-            <span>🗝️ Schlüsselbund</span>
+            <span>Schlüsselbund</span>
             <b>${keysArr.length > 0 ? keysArr.map((k) => escapeHtml(k)).join(', ') : 'Keine Schlüssel'}</b>
           </div>
 
           <div class="dng-pt-stat">
-            <span>💰 Beute & Gold</span>
+            <span>Beute & Gold</span>
             <b>${pt.collectedGold} Gold · ${pt.collectedLoot.length} Items</b>
           </div>
 
           <div class="dng-pt-stat">
-            <span>👹 Verbleibende Gegner</span>
+            <span>Verbleibende Gegner</span>
             <b>${aliveEnemies} aktiv</b>
           </div>
 
           <div class="dng-pt-actions">
-            <button class="ew-ws-btn primary" id="btn-pt-attack">⚔️ Schlag [Space]</button>
-            <button class="ew-ws-btn" id="btn-pt-interact">🖐️ Interagieren [E]</button>
-            <button class="ew-ws-btn danger" id="btn-pt-stop">⏹️ Beenden</button>
+            <button class="ew-ws-btn primary" id="btn-pt-attack">Schlag [Space]</button>
+            <button class="ew-ws-btn" id="btn-pt-interact">Interagieren [E]</button>
+            <button class="ew-ws-btn danger" id="btn-pt-stop">Beenden</button>
           </div>
         </div>
         <div class="dng-pt-status-msg" id="dng-playtest-status">${escapeHtml(pt.statusMessage)}</div>
@@ -1041,7 +1041,7 @@ export class AdminDungeonEditorModule {
     return `
       <div class="dng-mini-2d-card">
         <div class="dng-mini-2d-header">
-          <span>📐 2D-Grundriss (${floor.gridW}×${floor.gridH})</span>
+          <span>2D-Grundriss (${floor.gridW}×${floor.gridH})</span>
           <small>Klick: Platzieren · Rechtsklick: Auswahl</small>
         </div>
         <div class="dng-mini-2d-grid" style="grid-template-columns: repeat(${floor.gridW}, 20px);">
@@ -1094,17 +1094,17 @@ export class AdminDungeonEditorModule {
 
   _buildVisualCatalogModalHTML() {
     const categories = [
-      { id: 'all', label: '🌟 Alle Assets' },
-      { id: 'blueprints', label: '📐 Raum- & Gang-Blueprints' },
-      { id: 'walls', label: '🧱 Wände & Säulen' },
-      { id: 'floors', label: '⬛ Böden & Lava' },
-      { id: 'doors', label: '🔐 Türen & Tore' },
-      { id: 'breakables', label: '💥 Einreißbar' },
-      { id: 'secrets', label: '💎 Geheimnisse' },
-      { id: 'triggers', label: '⚡ Auslöser & Fallen' },
-      { id: 'decor', label: '📦 Truhen & Deko' },
-      { id: 'spawners', label: '👹 Monster- & Boss-Spawner' },
-      { id: 'portals', label: '🌀 Teleportpunkte' },
+      { id: 'all', label: 'Alle Assets' },
+      { id: 'blueprints', label: 'Raum- & Gang-Blueprints' },
+      { id: 'walls', label: 'Wände & Säulen' },
+      { id: 'floors', label: 'Böden & Lava' },
+      { id: 'doors', label: 'Türen & Tore' },
+      { id: 'breakables', label: 'Einreißbar' },
+      { id: 'secrets', label: 'Geheimnisse' },
+      { id: 'triggers', label: 'Auslöser & Fallen' },
+      { id: 'decor', label: 'Truhen & Deko' },
+      { id: 'spawners', label: 'Monster- & Boss-Spawner' },
+      { id: 'portals', label: 'Teleportpunkte' },
     ];
 
     const q = this.catalogSearch.trim().toLowerCase();
@@ -1140,10 +1140,10 @@ export class AdminDungeonEditorModule {
             <div class="ew-ws-cat-desc">${escapeHtml(it.desc)}</div>
             <div class="ew-ws-cat-actions">
               <button class="ew-ws-btn primary small" data-cat-use="${escapeHtml(it.id)}">
-                🎯 In 3D platzieren
+                In 3D platzieren
               </button>
               <button class="ew-ws-btn small" data-cat-pin="${escapeHtml(it.id)}" title="In die untere Schnellzugriffs-Leiste legen">
-                ${inBar ? '★ In Leiste' : '+ In Leiste'}
+                ${inBar ? 'In Leiste' : '+ In Leiste'}
               </button>
             </div>
           </div>
@@ -1156,11 +1156,11 @@ export class AdminDungeonEditorModule {
         <div class="ew-ws-catalog-modal">
           <div class="ew-ws-catalog-header">
             <div>
-              <h3>🏰 DUNGEON-BAUMENÜ & 3D-ASSET-KATALOG</h3>
+              <h3>DUNGEON-BAUMENÜ & 3D-ASSET-KATALOG</h3>
               <p>Wähle Raum-Blueprints, Wände, verschlossene Türen, Truhen, Geheimverstecke, Auslöser, Spawner oder Portale mit direkter 3D-Vorschau.</p>
             </div>
             <div style="display:flex;align-items:center;gap:10px;">
-              <input type="text" class="ew-admin-input" id="dng-cat-search" placeholder="🔍 Asset, Raum, Falle oder Boss suchen..." value="${escapeHtml(this.catalogSearch)}" style="width:260px;" />
+              <input type="text" class="ew-admin-input" id="dng-cat-search" placeholder="Asset, Raum, Falle oder Boss suchen..." value="${escapeHtml(this.catalogSearch)}" style="width:260px;" />
               <button class="ew-ws-btn danger" id="btn-close-dng-catalog">✕ Schließen [B]</button>
             </div>
           </div>
@@ -1185,24 +1185,24 @@ export class AdminDungeonEditorModule {
     if (this.inspectorTab === 'rooms') {
       return `
         <div class="quest-sec-banner">
-          <div class="quest-sec-title">🏗️ Karte & Räume dynamisch erweitern</div>
-          <div class="quest-sec-hint">💡 Erweitere den Kartenrahmen frei in jede Himmelsrichtung oder wähle komplette Raum- & Gang-Blueprints zum direkten Stempeln im 3D-Editor.</div>
+          <div class="quest-sec-title">Karte & Räume dynamisch erweitern</div>
+          <div class="quest-sec-hint">Erweitere den Kartenrahmen frei in jede Himmelsrichtung oder wähle komplette Raum- & Gang-Blueprints zum direkten Stempeln im 3D-Editor.</div>
         </div>
 
         <div class="config-field">
           <div class="config-field-label"><span>Aktuelle Ebenen-Größe</span><b>${floor.gridW}×${floor.gridH} Zellen (${floor.gridW * 2}×${floor.gridH * 2}m)</b></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
-            <button class="ew-ws-btn" data-expand-dir="north">⬆️ Norden +8m</button>
-            <button class="ew-ws-btn" data-expand-dir="south">⬇️ Süden +8m</button>
-            <button class="ew-ws-btn" data-expand-dir="west">⬅️ Westen +8m</button>
-            <button class="ew-ws-btn" data-expand-dir="east">➡️ Osten +8m</button>
+            <button class="ew-ws-btn" data-expand-dir="north">Norden +8m</button>
+            <button class="ew-ws-btn" data-expand-dir="south">Süden +8m</button>
+            <button class="ew-ws-btn" data-expand-dir="west">Westen +8m</button>
+            <button class="ew-ws-btn" data-expand-dir="east">Osten +8m</button>
           </div>
           <button class="ew-ws-btn primary" data-expand-dir="all" style="width:100%;margin-top:6px;">
-            ➕ Gesamten Kartenrahmen rundum vergrößern (+8m)
+            Gesamten Kartenrahmen rundum vergrößern (+8m)
           </button>
         </div>
 
-        <div class="quest-sec-title" style="margin:14px 0 8px 0;">📐 Raum- & Gang-Blueprints (Direkt-Auswahl)</div>
+        <div class="quest-sec-title" style="margin:14px 0 8px 0;">Raum- & Gang-Blueprints (Direkt-Auswahl)</div>
         <div class="dng-blueprint-stamp-list">
           ${DUNGEON_ROOM_BLUEPRINTS.map((bp) => `
             <div class="dng-bp-card ${this.selectedBrushId === bp.id ? 'active' : ''}" data-brush-id="${escapeHtml(bp.id)}">
@@ -1221,8 +1221,8 @@ export class AdminDungeonEditorModule {
       const tc = d.textureConfig || {};
       return `
         <div class="quest-sec-banner">
-          <div class="quest-sec-title">🎨 Engine PBR-Textur & Atmosphären-Tuner</div>
-          <div class="quest-sec-hint">💡 Alle Änderungen an Boden-/Wand-Texturen, Verwitterung und Magma-Glut werden sofort live in der 3D-Szene berechnet.</div>
+          <div class="quest-sec-title">Engine PBR-Textur & Atmosphären-Tuner</div>
+          <div class="quest-sec-hint">Alle Änderungen an Boden-/Wand-Texturen, Verwitterung und Magma-Glut werden sofort live in der 3D-Szene berechnet.</div>
         </div>
 
         <div class="config-field">
@@ -1277,7 +1277,7 @@ export class AdminDungeonEditorModule {
     return `
       ${this._buildRightInspectorHTML(floor)}
       <div class="dungeon-validation-bar" style="margin-top:12px;border-radius:8px;">
-        ${validation.issues.map((iss) => `<div class="val-chip error" style="margin-bottom:4px;">⚠️ ${escapeHtml(iss)}</div>`).join('')}
+        ${validation.issues.map((iss) => `<div class="val-chip error" style="margin-bottom:4px;">${escapeHtml(iss)}</div>`).join('')}
         ${validation.notices.map((not) => `<div class="val-chip ok" style="margin-bottom:4px;">✓ ${escapeHtml(not)}</div>`).join('')}
       </div>
     `;
@@ -1314,8 +1314,8 @@ export class AdminDungeonEditorModule {
         <!-- 1. LOCKED DOOR INSPECTOR -->
         ${obj?.type === 'door_locked' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">🔐 Verschlossene Tür (Schlüssel-Konfiguration)</div>
-            <div class="quest-sec-hint">💡 Bestimme die Schlüssel-ID, die der Spieler besitzen muss. Du kannst dieselbe Schlüssel-ID bei einem Halbboss-Spawner oder Geheimversteck eintragen!</div>
+            <div class="quest-sec-title">Verschlossene Tür (Schlüssel-Konfiguration)</div>
+            <div class="quest-sec-hint">Bestimme die Schlüssel-ID, die der Spieler besitzen muss. Du kannst dieselbe Schlüssel-ID bei einem Halbboss-Spawner oder Geheimversteck eintragen!</div>
           </div>
           <div class="config-field">
             <div class="config-field-label"><span>Benötigte Schlüssel-ID</span></div>
@@ -1337,16 +1337,16 @@ export class AdminDungeonEditorModule {
         <!-- 1B. TRIGGERS / SWITCHES / TRAPS INSPECTOR -->
         ${obj?.category === 'triggers' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">⚡ Auslöser, Schalter & Fallen</div>
-            <div class="quest-sec-hint">💡 Bestimme, was passiert, wenn der Spieler die Bodenplatte betritt oder den Wandschalter im Live-Test mit [E] betätigt.</div>
+            <div class="quest-sec-title">Auslöser, Schalter & Fallen</div>
+            <div class="quest-sec-hint">Bestimme, was passiert, wenn der Spieler die Bodenplatte betritt oder den Wandschalter im Live-Test mit [E] betätigt.</div>
           </div>
           <div class="config-field">
             <div class="config-field-label"><span>Ausgelöste Aktion</span></div>
             <select class="ew-admin-select" id="insp-trigger-action">
-              <option value="unlock_doors" ${obj.triggerConfig?.targetAction === 'unlock_doors' ? 'selected' : ''}>🔓 Verschlossene Tore & Siegel entriegeln</option>
-              <option value="reveal_secret" ${obj.triggerConfig?.targetAction === 'reveal_secret' ? 'selected' : ''}>💎 Geheimverstecke & Illusionswände enthüllen</option>
-              <option value="activate_portal" ${obj.triggerConfig?.targetAction === 'activate_portal' ? 'selected' : ''}>🌀 Teleportpunkt sofort aktivieren</option>
-              <option value="spike_damage" ${obj.triggerConfig?.targetAction === 'spike_damage' ? 'selected' : ''}>🩸 Fallenschaden auslösen (Stachelfalle)</option>
+              <option value="unlock_doors" ${obj.triggerConfig?.targetAction === 'unlock_doors' ? 'selected' : ''}>Verschlossene Tore & Siegel entriegeln</option>
+              <option value="reveal_secret" ${obj.triggerConfig?.targetAction === 'reveal_secret' ? 'selected' : ''}>Geheimverstecke & Illusionswände enthüllen</option>
+              <option value="activate_portal" ${obj.triggerConfig?.targetAction === 'activate_portal' ? 'selected' : ''}>Teleportpunkt sofort aktivieren</option>
+              <option value="spike_damage" ${obj.triggerConfig?.targetAction === 'spike_damage' ? 'selected' : ''}>Fallenschaden auslösen (Stachelfalle)</option>
             </select>
           </div>
         ` : ''}
@@ -1354,8 +1354,8 @@ export class AdminDungeonEditorModule {
         <!-- 2. BREAKABLE WALL / DOOR INSPECTOR -->
         ${obj?.category === 'breakables' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">💥 Einreißbare Wand / Tür</div>
-            <div class="quest-sec-hint">💡 Spieler können diese Barriere im Live-Test mit Angriffen durchbrechen, um versteckte Kammern freizulegen.</div>
+            <div class="quest-sec-title">Einreißbare Wand / Tür</div>
+            <div class="quest-sec-hint">Spieler können diese Barriere im Live-Test mit Angriffen durchbrechen, um versteckte Kammern freizulegen.</div>
           </div>
           <div class="config-field">
             <div class="config-field-label">
@@ -1381,8 +1381,8 @@ export class AdminDungeonEditorModule {
         <!-- 3. SECRET STASH INSPECTOR -->
         ${obj?.category === 'secrets' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">💎 Geheimversteck & Entdeckung</div>
-            <div class="quest-sec-hint">💡 Konfiguriere, wie der Spieler dieses Versteck aufspürt.</div>
+            <div class="quest-sec-title">Geheimversteck & Entdeckung</div>
+            <div class="quest-sec-hint">Konfiguriere, wie der Spieler dieses Versteck aufspürt.</div>
           </div>
           <div class="config-field">
             <div class="config-field-label"><span>Entdeckungs-Mechanismus</span></div>
@@ -1398,8 +1398,8 @@ export class AdminDungeonEditorModule {
         <!-- 4. MONSTER / MINIBOSS / BOSS SPAWNER INSPECTOR -->
         ${obj?.category === 'spawners' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">👹 Spawner: Anzahl, Stärke & Schlüssel-Drop</div>
-            <div class="quest-sec-hint">💡 Stelle Kreaturentyp, Gruppengröße, Stufen-Skalierung, Lebens-/Schadens-Faktor und optionale Schlüssel-Drops ein.</div>
+            <div class="quest-sec-title">Spawner: Anzahl, Stärke & Schlüssel-Drop</div>
+            <div class="quest-sec-hint">Stelle Kreaturentyp, Gruppengröße, Stufen-Skalierung, Lebens-/Schadens-Faktor und optionale Schlüssel-Drops ein.</div>
           </div>
 
           <div class="config-field">
@@ -1453,18 +1453,18 @@ export class AdminDungeonEditorModule {
         <!-- 6. TELEPORTER / PORTAL INSPECTOR -->
         ${obj?.category === 'portals' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">🌀 Teleportpunkt & Erscheinungs-Bedingung</div>
-            <div class="quest-sec-hint">💡 Lege fest, wohin dieser Teleportpunkt führt und ob er erst erscheint, nachdem eine Aufgabe (z.B. Boss-Sieg oder Säuberung der Ebene) erfüllt wurde!</div>
+            <div class="quest-sec-title">Teleportpunkt & Erscheinungs-Bedingung</div>
+            <div class="quest-sec-hint">Lege fest, wohin dieser Teleportpunkt führt und ob er erst erscheint, nachdem eine Aufgabe (z.B. Boss-Sieg oder Säuberung der Ebene) erfüllt wurde!</div>
           </div>
 
           <div class="config-field">
             <div class="config-field-label"><span>Zielort des Teleporters</span></div>
             <select class="ew-admin-select" id="insp-portal-dest">
-              <option value="next_floor" ${obj.portalConfig?.targetDestination?.includes('floor') ? 'selected' : ''}>⏬ Nächste Dungeon-Ebene (+1)</option>
-              <option value="prev_floor">⏫ Vorherige Dungeon-Ebene (-1)</option>
-              <option value="greyfields_chapel" ${obj.portalConfig?.targetDestination === 'greyfields_chapel' ? 'selected' : ''}>☀️ Nach draußen: Graue Felder (Kapelle)</option>
-              <option value="town_emberwatch">🏰 Nach draußen: Feste Emberwatch</option>
-              <option value="underworld_kaelor">🔥 Unterwelt-Metropole Kaelor</option>
+              <option value="next_floor" ${obj.portalConfig?.targetDestination?.includes('floor') ? 'selected' : ''}>Nächste Dungeon-Ebene (+1)</option>
+              <option value="prev_floor">Vorherige Dungeon-Ebene (-1)</option>
+              <option value="greyfields_chapel" ${obj.portalConfig?.targetDestination === 'greyfields_chapel' ? 'selected' : ''}>Nach draußen: Graue Felder (Kapelle)</option>
+              <option value="town_emberwatch">Nach draußen: Feste Emberwatch</option>
+              <option value="underworld_kaelor">Unterwelt-Metropole Kaelor</option>
             </select>
           </div>
 
@@ -1500,10 +1500,10 @@ export class AdminDungeonEditorModule {
     return `
       <div class="dungeon-loot-config-box" style="margin-top:14px;">
         <div class="quest-sec-banner">
-          <div class="quest-sec-title">🎁 Loot-Konfigurator (Zufallsgenerator vs. Manuell)</div>
+          <div class="quest-sec-title">Loot-Konfigurator (Zufallsgenerator vs. Manuell)</div>
           <div class="backup-filter-pills" style="margin-top:6px;">
-            <button class="backup-pill ${lc.mode === 'random' ? 'active' : ''}" id="btn-loot-mode-random">🎲 Zufallsgenerator</button>
-            <button class="backup-pill ${lc.mode === 'manual' ? 'active' : ''}" id="btn-loot-mode-manual">🎯 Manuelle Loot-Tabelle</button>
+            <button class="backup-pill ${lc.mode === 'random' ? 'active' : ''}" id="btn-loot-mode-random">Zufallsgenerator</button>
+            <button class="backup-pill ${lc.mode === 'manual' ? 'active' : ''}" id="btn-loot-mode-manual">Manuelle Loot-Tabelle</button>
           </div>
         </div>
 
@@ -1527,17 +1527,17 @@ export class AdminDungeonEditorModule {
           <div class="config-field" style="margin-top:8px;">
             <div class="config-field-label"><span>Mindest-Seltenheit (Rarity)</span></div>
             <select class="ew-admin-select" id="insp-loot-rarity">
-              <option value="common" ${lc.minRarity === 'common' ? 'selected' : ''}>⚪ Gewöhnlich (Common+)</option>
-              <option value="uncommon" ${lc.minRarity === 'uncommon' ? 'selected' : ''}>🟢 Ungewöhnlich (Uncommon+)</option>
-              <option value="rare" ${lc.minRarity === 'rare' ? 'selected' : ''}>🔵 Selten (Rare+)</option>
-              <option value="epic" ${lc.minRarity === 'epic' ? 'selected' : ''}>🟣 Episch (Epic+)</option>
-              <option value="legendary" ${lc.minRarity === 'legendary' ? 'selected' : ''}>🟠 Legendär (Legendary)</option>
+              <option value="common" ${lc.minRarity === 'common' ? 'selected' : ''}>Gewöhnlich (Common+)</option>
+              <option value="uncommon" ${lc.minRarity === 'uncommon' ? 'selected' : ''}>Ungewöhnlich (Uncommon+)</option>
+              <option value="rare" ${lc.minRarity === 'rare' ? 'selected' : ''}>Selten (Rare+)</option>
+              <option value="epic" ${lc.minRarity === 'epic' ? 'selected' : ''}>Episch (Epic+)</option>
+              <option value="legendary" ${lc.minRarity === 'legendary' ? 'selected' : ''}>Legendär (Legendary)</option>
             </select>
           </div>
 
           <div style="margin-top:10px;">
             <button class="ew-admin-btn ew-admin-btn-secondary small" id="btn-roll-test-loot" style="width:100%;">
-              🎲 Zufalls-Loot jetzt Probe-Auswürfeln
+              Zufalls-Loot jetzt Probe-Auswürfeln
             </button>
             ${this.lastTestLootResult ? `
               <div class="test-loot-preview-box">
@@ -1557,7 +1557,7 @@ export class AdminDungeonEditorModule {
             <div class="linked-quests-pill-list" style="margin-top:8px;">
               ${(lc.manualItems || []).map((m, idx) => `
                 <div class="linked-quest-pill">
-                  <span>🎁 <b>${escapeHtml(m.name || m.itemId)}</b> (${m.chance || 100}%)</span>
+                  <span><b>${escapeHtml(m.name || m.itemId)}</b> (${m.chance || 100}%)</span>
                   <button class="btn-remove-manual-loot" data-ml-idx="${idx}">✕</button>
                 </div>
               `).join('')}
@@ -1967,7 +1967,7 @@ export class AdminDungeonEditorModule {
       this.activeFloorIndex = 0;
       this._saveDungeonsLibrary();
       this.render();
-      G.ui?.toast?.(`🏰 Neuer Dungeon "${name}" angelegt!`, 3.0);
+      G.ui?.toast?.(`Neuer Dungeon "${name}" angelegt!`, 3.0);
     });
 
     root.querySelector('#btn-save-dungeon')?.addEventListener('click', () => {
@@ -1984,7 +1984,7 @@ export class AdminDungeonEditorModule {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      G.ui?.toast?.('📥 Dungeon-Blaupause als JSON exportiert.', 3.0);
+      G.ui?.toast?.('Dungeon-Blaupause als JSON exportiert.', 3.0);
     });
 
     // Live 3D Playtest Toggle
@@ -2010,13 +2010,13 @@ export class AdminDungeonEditorModule {
         d.textureConfig.emissiveIntensity = newSet === 'hellmaw' ? 1.1 : (newSet === 'vaelith_sanctum' ? 0.65 : 0.0);
       }
       this.render();
-      G.ui?.toast?.(`🔥 Dungeon-Setting umgestellt auf: ${preset?.name || newSet}`, 2.5);
+      G.ui?.toast?.(`Dungeon-Setting umgestellt auf: ${preset?.name || newSet}`, 2.5);
     });
 
     root.querySelector('#btn-expand-map-8')?.addEventListener('click', () => {
       this.expandFloorBounds(floor, 'all', 2);
       this.render();
-      G.ui?.toast?.(`🗺️ Kartenrahmen erweitert auf ${floor.gridW * 2}×${floor.gridH * 2}m!`, 2.5);
+      G.ui?.toast?.(`Kartenrahmen erweitert auf ${floor.gridW * 2}×${floor.gridH * 2}m!`, 2.5);
     });
 
     root.querySelectorAll('[data-expand-dir]').forEach((btn) => {
@@ -2024,7 +2024,7 @@ export class AdminDungeonEditorModule {
         const dir = btn.getAttribute('data-expand-dir') || 'all';
         this.expandFloorBounds(floor, dir, 4);
         this.render();
-        G.ui?.toast?.(`🗺️ Dungeon-Rahmen (${dir}) erweitert auf ${floor.gridW * 2}×${floor.gridH * 2}m!`, 2.5);
+        G.ui?.toast?.(`Dungeon-Rahmen (${dir}) erweitert auf ${floor.gridW * 2}×${floor.gridH * 2}m!`, 2.5);
       });
     });
 
@@ -2052,7 +2052,7 @@ export class AdminDungeonEditorModule {
       d.floors.push(this._createStarterFloor(nextNum, `Ebene ${nextNum}: Tiefe Kammer`, d.setting));
       this.activeFloorIndex = d.floors.length - 1;
       this.render();
-      G.ui?.toast?.(`⏬ Ebene ${nextNum} hinzugefügt.`, 2.5);
+      G.ui?.toast?.(`Ebene ${nextNum} hinzugefügt.`, 2.5);
     });
 
     // Left 3-Tab Studio Inspector Switcher
@@ -2204,7 +2204,7 @@ export class AdminDungeonEditorModule {
     if (item.category === 'blueprints') {
       const [gx, gz] = key.split(',').map(Number);
       applyRoomBlueprintStamp(floor, item.id, gx, gz, this.placementRotation);
-      G.ui?.toast?.(`📐 ${item.name} bei [${gx}, ${gz}] in 3D platziert!`, 2.2);
+      G.ui?.toast?.(`${item.name} bei [${gx}, ${gz}] in 3D platziert!`, 2.2);
       return;
     }
 

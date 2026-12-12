@@ -129,6 +129,7 @@ export class QuestSystem {
       if (r && r.state === 'available' && q.autoStart) { this.accept(q.id, { silent: !!this._quiet }); continue; }
       if (!r || r.state !== 'locked') continue;
       if (Array.isArray(q.requires) && !q.requires.every((id) => this._reqMet(id))) continue;
+      if (q.pack && !G.packs?.open(q.id)) continue;      // Bedingung „when“ der Questakte
       r.state = 'available';
       opened.push(q.id);
       if (q.autoStart) this.accept(q.id, { silent: q.order === 1 || !!this._quiet });
@@ -158,6 +159,7 @@ export class QuestSystem {
     const q = this.def(id), r = this.rec(id);
     if (!q || !r || r.state === 'done' || r.state === 'active') return false;
     r.state = 'active'; r.step = 0; r.count = 0;
+    if (q.pack) G.packs?.begin(id);
     if (!opts.silent) {
       const t = G.t?.(`quests.${q.id}.title`) || q.title;
       G.ui?.toast?.(G.t?.('quests_ui.new_quest', { title: t }) || `New quest: ${t}`, 3.5);
@@ -175,6 +177,7 @@ export class QuestSystem {
     const q = this.def(id), r = this.rec(id);
     if (!q || !r || r.state === 'done') return false;
     if (r.state !== 'active') this.accept(id, { silent: true });
+    if (q.pack) { G.debug?.packs?.skip(id); return true; }
     let target = r.step + 1;
     if (typeof step === 'number') target = step + 1;
     else if (typeof step === 'string') { const i = q.objectives?.findIndex((o) => o.id === step); if (i >= 0) target = i + 1; }
@@ -310,7 +313,7 @@ export class QuestSystem {
     for (let pass = 0; pass < 4; pass++) {
       let changed = false;
       for (const q of QUESTS) {
-        if (handled.has(q.id) || (evt.only && !evt.only.includes(q.id))) continue;
+        if (q.pack || handled.has(q.id) || (evt.only && !evt.only.includes(q.id))) continue;
         const r = d[q.id];
         if (r.state !== 'active' && r.state !== 'available') continue;
         let hit = -1;
@@ -432,9 +435,9 @@ export class QuestSystem {
   // ------------------------------------------------------------------------------------------------ npcs
   forNpc(npcId) {
     return {
-      available: QUESTS.filter((q) => q.giver === npcId && this.state(q.id) === 'available'),
+      available: QUESTS.filter((q) => !q.pack && q.giver === npcId && this.state(q.id) === 'available'),
       ready: QUESTS.filter((q) => this.ready(q.id) && this.objective(q.id).target === npcId),
-      active: QUESTS.filter((q) => q.giver === npcId && this.state(q.id) === 'active'),
+      active: QUESTS.filter((q) => !q.pack && q.giver === npcId && this.state(q.id) === 'active'),
     };
   }
 
@@ -442,7 +445,7 @@ export class QuestSystem {
   offer(npcId) {
     this.refresh();
     const out = [];
-    for (const q of QUESTS) if (q.giver === npcId && this.state(q.id) === 'available' && this.accept(q.id)) out.push(q);
+    for (const q of QUESTS) if (!q.pack && q.giver === npcId && this.state(q.id) === 'available' && this.accept(q.id)) out.push(q);
     return out;
   }
 
@@ -497,7 +500,7 @@ export class QuestSystem {
     const list = [...this.active(), ...this.available().filter((q) => q.kind === 'main' || inTown)];
     for (const q of list) {
       // Katalog-Entwürfe (Akt II+) haben noch keine Spielinhalte: kein Marker auf ihren Gebern (Maren blieb sonst markiert)
-      if (!QUEST_BY_ID[q.id]) continue;
+      if (!QUEST_BY_ID[q.id] || q.pack) continue;         // Questakten melden ihre Ziele unten selbst
       const st = this.state(q.id);
       let obj = st === 'active' ? this.objective(q.id) : null;
       let marker = obj ? (obj.marker || (obj.target ? { area: obj.area, target: obj.target } : null)) : { area: 'town', target: q.giver };
@@ -524,6 +527,7 @@ export class QuestSystem {
         console.warn('[quests] province targets err', e);
       }
     }
+    if (G.packs) { try { out.push(...G.packs.targets()); } catch (e) { console.warn('[quests] packs', e); } }
     // Erzählungen (src/quests/sagas): eine verfolgte Erzählung führt den Pfeil, sonst bleiben sie Nebenziele
     if (G.sagas) {
       try {
@@ -612,6 +616,7 @@ export class QuestSystem {
     const p = G.player, cur = G.world.current;
     if (!p || !cur) return;
     for (const q of [...this.active(), ...this.available()]) {
+      if (q.pack) continue;
       const r = this.rec(q.id);
       for (let i = r.step; i < q.objectives.length; i++) {
         const o = q.objectives[i];

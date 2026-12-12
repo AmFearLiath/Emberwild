@@ -18,6 +18,7 @@ import { G } from '../core/G.js';
 import { DropRenderer } from './dropRender.js';
 import { LootLabels } from './labels.js';
 import { addToInventory, addGold } from './inventoryBridge.js';
+import { rules } from '../core/rules.js';
 import {
   RARITY_ORDER, RARITY_HEX, RARITY_RIM, RARITY_DISC, GOLD_HEX, itemParts, itemScale, itemThick, goldModel, hexToRgb, isEventRarity,
 } from './visuals.js';
@@ -106,7 +107,7 @@ export class LootSystem {
   // ------------------------------------------------------------------ kills → drops
   _rollCtx() {
     const p = G.player, s = (p && p.stats) || {};
-    return { difficulty: G.character?.difficulty || 'normal', magicFind: s.magicFind || 0, goldFind: s.goldFind || 0, cls: p?.cls };
+    return { difficulty: G.character?.difficulty || 'normal', magicFind: s.magicFind || 0, goldFind: (100 + (s.goldFind || 0)) * rules.gold - 100, cls: p?.cls };
   }
 
   _onKill(e) {
@@ -121,7 +122,7 @@ export class LootSystem {
     if (e.firstHorde) this._horde = { x: pos.x, z: pos.z, level };
     this.counters.kills++;
     // the first-minute horde showers loot (DESIGN §14 "loot pops"): × LOOT.firstHordeItems item chance per ghoul
-    const ctx = { rank, level, ...this._rollCtx(), itemChanceMult: e.firstHorde ? LOOT.firstHordeItems : 1 };
+    const ctx = { rank, level, ...this._rollCtx(), itemChanceMult: (e.firstHorde ? LOOT.firstHordeItems : 1) * rules.beute };
     const drops = G.items.rollDrops(ctx);
     for (let i = 1; i < this.rollsPerKill; i++) drops.push(...G.items.rollDrops(ctx));
     if (this.forceNext.length) { for (const item of this.forceNext) drops.push({ kind: 'item', item }); this.forceNext.length = 0; }

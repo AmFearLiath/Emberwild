@@ -1,359 +1,177 @@
-/**
- * Emberwild Admin Suite & Governance Dashboard.
- * Master administrative backoffice adhering 100% to Emberwild's visual standards.
- * Features:
- *  - Versioned File System & Data Backup Manager
- *  - Detailed User & Account Management (Roles, Attributes, Permissions, Sanctions)
- *  - Server Settings & Dual-Engine Toggle (Legacy vs. Ember)
- *  - Live Event Console & Debugger
- */
-
-import { UI_ICONS, attachTooltip } from '../ui/uiKit.js';
-import { AdminTodoModule } from './modules/todoBoard.js';
-import { AdminBackupModule } from './modules/backupManager.js';
-import { AdminUserModule } from './modules/userManager.js';
-import { AdminLiveDashboardModule } from './modules/liveDashboard.js';
-import { AdminServerConfigModule } from './modules/serverConfig.js';
-import { AdminQuestEditorModule } from './modules/questEditor.js';
-import { AdminNpcEditorModule } from './modules/npcEditor.js';
-import { AdminItemManagerModule } from './modules/itemManager.js';
-import { AdminDungeonEditorModule } from './modules/dungeonEditor.js';
-import { authManager } from '../auth/authManager.js';
-import { verifyEngineState } from '../engine/verification.js';
+// Verwaltung (F9 im Spiel, admin.html ohne Spiel): Rahmen mit Seitenleiste, Kopf, Suche und Seiten.
+// Was es gibt, steht in registry.js; Bausteine in kit.js; Aussehen in ui/styles/admin.css.
+// Neue Seite anlegen: documents/verwaltung/ADMIN_HANDBUCH.md
+//
+//   G.admin.toggle(an?) · .go('akten', 'wenzelsLampe') · .open · .isStandalone      switchTab(alterName) gibt es weiter
 import { G } from '../core/G.js';
+import { authManager } from '../auth/authManager.js';
+import { loadCSS } from '../ui/dom.js';
+import { GROUPS, PAGES, PAGE, ALIAS, SOURCES } from './registry.js';
+import { startLog } from './log.js';
+import { el, add, clear, icon, button, empty, ask } from './kit.js';
+
+const ROLES = { admin: 'Leitung', editor: 'Gestaltung', builder: 'Baumeister', moderator: 'Moderation', player: 'Spieler' };
 
 export class AdminDashboard {
   constructor() {
     this.open = false;
-    this.container = null;
-    this.activeTab = 'dashboard';
-    this.modules = new Map();
-    this.statusTimer = null;
     this.isStandalone = false;
+    this.root = null;
+    this.page = null;            // { id, mod, el }
+    this.mods = new Map();       // id → geladenes Seitenmodul
   }
 
-  init(options = {}) {
-    this.isStandalone = !!options.standalone;
-    this._injectStyles();
-    this._createDOM();
-    this._initModules();
-    this._bindGlobalKeybinds();
-    if (this.isStandalone) {
+  init({ standalone = false } = {}) {
+    this.isStandalone = standalone;
+    startLog();
+    window.addEventListener('keydown', (e) => this._key(e), true);
+    if (standalone) {
+      window.addEventListener('hashchange', () => this._fromHash());
       this.toggle(true);
     }
   }
 
-  _injectStyles() {
-    if (!document.getElementById('ew-workshop-studio-styles')) {
-      const wsLink = document.createElement('link');
-      wsLink.id = 'ew-workshop-studio-styles';
-      wsLink.rel = 'stylesheet';
-      wsLink.href = 'src/ui/styles/workshop.css?v=175';
-      document.head.appendChild(wsLink);
-    }
-    if (document.getElementById('ew-admin-dashboard-styles')) return;
-    const link = document.createElement('link');
-    link.id = 'ew-admin-dashboard-styles';
-    link.rel = 'stylesheet';
-    link.href = 'src/ui/styles/adminDashboard.css?v=176';
-    document.head.appendChild(link);
+  /** Öffnen und schließen. Ohne Spiel gibt es kein Schließen, nur den Weg zum Spiel. */
+  toggle(force) {
+    const next = force ?? !this.open;
+    if (next === this.open) return;
+    if (!next && this.isStandalone) return;
+    if (next && !authManager.isAdmin() && !authManager.isEditor()) { G.ui?.toast?.('Die Verwaltung ist Konten mit Leitungs- oder Gestaltungsrechten vorbehalten.', 3); return; }
+    this.open = next;
+    if (next) {
+      this._build();
+      this.root.hidden = false;
+      if (this.isStandalone && location.hash.length > 1) this._fromHash(); else this.go(this.page?.id || 'uebersicht', null, true);
+    } else { this._leave(); this.root.hidden = true; }
+    G.audio?.play?.(next ? 'ui_open' : 'ui_close');
   }
 
-  _createDOM() {
-    if (this.container) return;
+  // ------------------------------------------------------------------------------------------------ Rahmen
+  _build() {
+    if (this.root) { this._nav(); return; }
+    loadCSS('admin-module', 'src/ui/styles/adminDashboard.css?v=182');
+    loadCSS('admin-werkstatt', 'src/ui/styles/workshop.css?v=178');
+    loadCSS('admin', 'src/ui/styles/admin.css?v=2');      // zuletzt: überschreibt die älteren
+    this.nav = el('nav', { class: 'adm-nav', attrs: { 'aria-label': 'Bereiche' } });
+    this.head = el('header', { class: 'adm-head' });
+    this.body = el('main', { class: 'adm-main' });
+    this.root = el('div', { class: 'adm', hidden: true },
+      el('aside', { class: 'adm-side' },
+        el('div', { class: 'adm-brand' }, el('b', { text: 'Emberwild' }), el('span', { text: 'Verwaltung' })),
+        el('button', { class: 'adm-find', type: 'button', onclick: () => this.palette() }, icon('search'), el('span', { text: 'Suchen' }), el('kbd', { text: 'Strg K' })),
+        this.nav,
+        this.who = el('div', { class: 'adm-who' })),
+      el('div', { class: 'adm-col' }, this.head, this.body));
+    document.body.append(this.root);
+    this._nav();
+  }
 
-    const overlay = document.createElement('div');
-    overlay.className = 'ew-admin-overlay';
-    overlay.id = 'admin-dashboard-overlay';
-    overlay.style.display = 'none';
+  _nav() {
+    clear(this.nav);
+    for (const g of GROUPS) {
+      const list = PAGES.filter((p) => p.group === g.id && (!p.when || p.when()));
+      if (!list.length) continue;
+      add(this.nav, g.title && el('h2', { text: g.title }), list.map((p) => el('button', { type: 'button', class: 'adm-link', dataset: { id: p.id }, onclick: () => this.go(p.id) }, icon(p.icon), el('span', { text: p.title }))));
+    }
+    const u = authManager.getCurrentUser(), name = u?.discord?.globalName || u?.username || 'Niemand';
+    clear(this.who);
+    add(this.who, el('button', { type: 'button', class: 'adm-user', title: 'Namen ändern', onclick: () => this._rename(u) }, el('i', { text: name[0].toUpperCase() }), el('span', {}, el('b', { text: name }), el('small', { text: ROLES[u?.role] || 'Gast' }))),
+      this.isStandalone ? el('a', { class: 'adm-btn', href: 'index.html' }, icon('play'), el('span', { text: 'Zum Spiel' })) : button('Zurück ins Spiel', () => this.toggle(false), { icon: 'play' }));
+  }
 
-    overlay.innerHTML = `
-      <div class="ew-admin-window full-screen">
-        <!-- Fixed Header -->
-        <div class="ew-admin-header">
-          <div class="ew-admin-branding">
-            <div class="ew-admin-crest-icon">${UI_ICONS.shield || '🛡️'}</div>
-            <div>
-              <div class="ew-admin-title">EMBERWILD · HERRSCHAFTS- & ADMIN-SUITE</div>
-              <div class="ew-admin-subtitle" id="admin-header-subtitle">Zentrales Steuerzentrum · Vollflächiges System-Dashboard</div>
-            </div>
-          </div>
+  async _rename(u) {
+    if (!u) return;
+    const n = await ask('Benutzernamen ändern', 'Unter diesem Namen erscheinst du in Verwaltung und Protokoll.', { input: u.username, yes: 'Speichern' });
+    if (!n || n === u.username) return;
+    u.username = n; authManager._saveUsers?.(); authManager._saveSession?.();
+    G.events?.emit?.('user:updated', u); this._nav(); this._mark();
+  }
 
-          <div class="ew-admin-header-center"></div>
+  // ------------------------------------------------------------------------------------------------ Seiten
+  _fromHash() {
+    const [id, ...rest] = decodeURIComponent(location.hash.slice(1)).split('/');
+    this.go(PAGE[id] ? id : 'uebersicht', rest.join('/') || null, true);
+  }
+  _leave() { if (!this.page) return; try { this.page.off?.(); this.page.mod?.unmount?.(); } catch (e) { console.error('[verwaltung]', e); } this.page.mod = null; }
+  _mark() { for (const b of this.nav.querySelectorAll('.adm-link')) { const on = b.dataset.id === this.page?.id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } }
 
-          <div class="ew-admin-header-actions">
-            <a href="index.html" class="ew-admin-btn ew-admin-btn-secondary" id="btn-launch-game" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 12px; margin-right: 8px; color: #ffe49e; border-color: rgba(245, 205, 112, 0.4);">
-              <span>🎮 Spiel starten</span>
-            </a>
-            <div class="admin-clock-badge" id="admin-live-clock">--:--:--</div>
-            <button class="ew-admin-btn-icon" id="btn-close-admin-panel" title="Schließen (Esc / F9)">${UI_ICONS.close || '✕'}</button>
-          </div>
-        </div>
+  /** Seite öffnen; param geht an die Seite (ctx.param oder open(param), wenn sie schon offen ist). */
+  async go(id, param = null, replace = false) {
+    const p = PAGE[ALIAS[id] || id];
+    if (!p) return;
+    if (p.run) { p.run(); return; }
+    if (!this.open) { this.toggle(true); if (!this.open) return; }
+    if (this.page?.id === p.id && this.page.mod && param != null && this.page.mod.open) { this.page.mod.open(param); this.address(param); return; }
+    this._leave();
+    const run = this.page = { id: p.id, mod: null };
+    this._mark();
+    this.root.classList.remove('nav-open');
+    const acts = el('div', { class: 'adm-acts' });
+    clear(this.head);
+    add(this.head, button('', () => this.root.classList.toggle('nav-open'), { icon: 'menu', title: 'Bereiche', quiet: true }), el('div', { class: 'adm-ttl' }, el('h1', { text: p.title }), el('p', { text: p.sub || '' })), acts,
+      !this.isStandalone && button('', () => this.toggle(false), { icon: 'close', title: 'Schließen (Esc)', quiet: true }));
+    clear(this.body);
+    const host = el('div', { class: `adm-page adm-p-${p.id}` });
+    this.body.append(host); this.body.scrollTop = 0;
+    this.address(param, replace);
+    try {
+      let mod = this.mods.get(p.id);
+      if (!mod) { host.append(el('div', { class: 'adm-wait', text: 'Lädt …' })); mod = (await p.load()).default; this.mods.set(p.id, mod); if (this.page !== run) return; clear(host); }
+      run.mod = mod;
+      // Was mount() zurückgibt, wird beim Verlassen aufgerufen
+      const off = await mod.mount(host, { shell: this, param, go: (...a) => this.go(...a), actions: (...k) => { clear(acts); add(acts, ...k); }, address: (x) => this.address(x, true), ingame: !!G.world?.current?.built });
+      if (typeof off === 'function') { if (this.page === run) run.off = off; else off(); }
+    } catch (e) {
+      console.error(`[verwaltung] ${p.id}`, e);
+      clear(host); host.append(empty('Diese Seite ließ sich nicht öffnen', e.message, button('Noch einmal versuchen', () => { this.mods.delete(p.id); this.page = null; this.go(p.id, param); })));
+    }
+  }
+  /** Adresse mitführen (nur admin.html), damit man eine Stelle verlinken kann. */
+  address(param = null, replace = false) {
+    if (!this.isStandalone || !this.page) return;
+    const h = `#${this.page.id}${param ? `/${encodeURIComponent(param)}` : ''}`;
+    if (location.hash !== h) history[replace ? 'replaceState' : 'pushState'](null, '', h);
+  }
+  /** Frühere Schnittstelle. */
+  switchTab(id) { return this.go(id); }
 
-        <!-- Main Body: Fixed Left Sidebar + Viewport -->
-        <div class="ew-admin-body-layout">
-          <!-- Fixed Left Sidebar -->
-          <div class="ew-admin-sidebar">
-            <div class="ew-sidebar-menu">
-              <button class="ew-sidebar-item active" data-tab="dashboard">
-                <span class="side-icon">📊</span>
-                <span class="side-label">Live-Dashboard & Logs</span>
-              </button>
-              <button class="ew-sidebar-item" data-tab="todos">
-                <span class="side-icon">📋</span>
-                <span class="side-label">Aufgaben & Ideen-Board</span>
-              </button>
-              <button class="ew-sidebar-item" data-tab="backup">
-                <span class="side-icon">${UI_ICONS.save || '💾'}</span>
-                <span class="side-label">Datensicherung & Backups</span>
-              </button>
-              <button class="ew-sidebar-item" data-tab="users">
-                <span class="side-icon">${UI_ICONS.users || '👥'}</span>
-                <span class="side-label">Benutzerverwaltung & Spieler</span>
-              </button>
-              <button class="ew-sidebar-item" data-tab="server">
-                <span class="side-icon">${UI_ICONS.gear || '⚙️'}</span>
-                <span class="side-label">Server & Engine-Konfiguration</span>
-              </button>
-              <button class="ew-sidebar-item" data-tab="quests">
-                <span class="side-icon">📜</span>
-                <span class="side-label">Quest-Editor & Story-Board</span>
-              </button>
-              <button class="ew-sidebar-item" data-tab="npcs">
-                <span class="side-icon">👤</span>
-                <span class="side-label">NPC- & Seelen-Architekt</span>
-              </button>
-              <button class="ew-sidebar-item" data-tab="items">
-                <span class="side-icon">📦</span>
-                <span class="side-label">Item-Manager & Relikte</span>
-              </button>
-              <button class="ew-sidebar-item" data-tab="dungeons">
-                <span class="side-icon">🏰</span>
-                <span class="side-label">Dungeon-Editor & 3D-Studio</span>
-              </button>
-            </div>
+  // ------------------------------------------------------------------------------------------------ Suche und Tasten
+  _key(e) {
+    if (e.key === 'F9' || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a')) { e.preventDefault(); this.toggle(); return; }
+    if (!this.open) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); e.stopImmediatePropagation(); this.palette(); return; }
+    if (e.key !== 'Escape' || this.root.querySelector('dialog[open]')) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const drawer = this.root.querySelector('#user-edit-drawer');
+    if (drawer && getComputedStyle(drawer).display !== 'none') drawer.style.display = 'none'; else this.toggle(false);
+  }
 
-            <!-- Sidebar User Session Footer -->
-            <div class="ew-sidebar-footer">
-              <div class="sidebar-user-pill" id="sidebar-user-pill-btn" style="cursor: pointer;" title="Klicken, um Benutzernamen zu ändern">
-                <div class="sidebar-user-avatar" id="sidebar-user-avatar">A</div>
-                <div class="sidebar-user-meta">
-                  <div class="sidebar-user-name" id="sidebar-user-name">Admin</div>
-                  <div class="sidebar-user-role" id="sidebar-user-role">Herrscher</div>
-                </div>
-                <span style="font-size: 11px; color: var(--ew-gold-main); margin-left: auto;">✏️</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Main Scrollable Content Viewport -->
-          <div class="ew-admin-content-viewport" id="admin-viewport"></div>
-        </div>
-
-        <!-- Fixed Footer Status Bar -->
-        <div class="ew-admin-footer">
-          <div class="footer-left-stats" id="admin-footer-left">
-            <span style="display:inline-flex;align-items:center;gap:6px;">
-              <span class="admin-engine-status-pill" id="admin-engine-status-pill" style="font-size:11px;padding:2px 8px;">EmberEngine v2.0</span>
-            </span>
-            <span>·</span>
-            <span>Welt: <b id="footer-world-name">Hallstein</b></span>
-            <span>·</span>
-            <span>Entitäten: <b id="footer-stat-entities">0</b></span>
-            <span>·</span>
-            <span>VRAM: <b id="footer-stat-geoms">0</b> Geometrien</span>
-            <span>·</span>
-            <span>Draw Calls: <b id="footer-stat-calls">0</b></span>
-          </div>
-          <div class="footer-right-hints">
-            <span>Tasten: <b>F9 / ESC</b> Schließen · <b>F2</b> Overlay</span>
-            <span>·</span>
-            <span class="ew-admin-badge live-indicator" id="admin-tick-badge" style="font-size:11px;padding:2px 8px;margin-left:6px;">● 60Hz FIXED KERNEL</span>
-          </div>
-        </div>
-      </div>
-    `;
-
-    document.body.appendChild(overlay);
-    this.container = overlay;
-
-    // Header close button
-    overlay.querySelector('#btn-close-admin-panel')?.addEventListener('click', () => this.toggle(false));
-
-    // Navigation tab switching
-    overlay.querySelectorAll('.ew-sidebar-item').forEach((tabBtn) => {
-      tabBtn.addEventListener('click', () => {
-        const tab = tabBtn.getAttribute('data-tab');
-        this.switchTab(tab);
-      });
+  /** Sprungsuche über alle Seiten und Einträge (registry.js SOURCES). */
+  async palette() {
+    if (this.root.querySelector('.adm-pal')) return;
+    const all = PAGES.filter((p) => !p.when || p.when()).map((p) => ({ kind: 'Seite', title: p.title, sub: p.sub, words: p.words, go: [p.id] }));
+    const list = el('div', { class: 'hits' }), inp = el('input', { class: 'adm-input', placeholder: 'Seite, Quest, Figur oder Gegenstand', attrs: { 'aria-label': 'Suchen' } });
+    const d = el('dialog', { class: 'adm-dialog adm-pal' }, inp, list);
+    let hits = [], at = 0;
+    const draw = () => {
+      const q = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const rank = (x) => { const t = x.title.toLowerCase(), w = `${t} ${x.go[1] || ''} ${x.words || ''}`.toLowerCase(); return q.every((s) => w.includes(s)) ? (t.startsWith(q[0] || '') ? 0 : t.includes(q[0] || '') ? 1 : 2) : 9; };
+      hits = (q.length ? all.map((x) => [rank(x), x]).filter(([r]) => r < 9).sort((a, b) => a[0] - b[0]).map(([, x]) => x) : all.filter((x) => x.kind === 'Seite')).slice(0, 40);
+      at = Math.min(at, Math.max(0, hits.length - 1));
+      clear(list);
+      hits.forEach((x, i) => list.append(el('button', { type: 'button', class: i === at ? 'on' : '', onclick: () => { d.close(); this.go(...x.go); } }, el('b', { text: x.title }), el('span', { text: x.sub || '' }), el('em', { text: x.kind }))));
+      if (!hits.length) list.append(el('p', { text: 'Nichts gefunden.' }));
+      list.children[at]?.scrollIntoView?.({ block: 'nearest' });
+    };
+    inp.addEventListener('input', () => { at = 0; draw(); });
+    d.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % (hits.length || 1); draw(); } else if (e.key === 'Enter' && hits[at]) { e.preventDefault(); d.close(); this.go(...hits[at].go); }
     });
-
-    // Sidebar user rename action
-    overlay.querySelector('#sidebar-user-pill-btn')?.addEventListener('click', () => {
-      const cur = authManager.getCurrentUser();
-      const currentName = cur?.username || 'Admin';
-      const newName = prompt('Benutzernamen ändern (z. B. Liath):', currentName);
-      if (newName && newName.trim() && newName.trim() !== currentName) {
-        const trimmed = newName.trim();
-        if (cur) {
-          cur.username = trimmed;
-          authManager._saveUsers?.();
-          authManager._saveSession?.();
-          this._updateHeaderAndFooter();
-          G.events?.emit?.('user:updated', cur);
-          G.ui?.toast?.(`Benutzername erfolgreich zu "${trimmed}" geändert!`, 3.0);
-        }
-      }
-    });
-  }
-
-  _initModules() {
-    this.modules.set('dashboard', new AdminLiveDashboardModule(this));
-    this.modules.set('todos', new AdminTodoModule(this));
-    this.modules.set('backup', new AdminBackupModule(this));
-    this.modules.set('users', new AdminUserModule(this));
-    this.modules.set('server', new AdminServerConfigModule(this));
-    this.modules.set('quests', new AdminQuestEditorModule(this));
-    this.modules.set('npcs', new AdminNpcEditorModule(this));
-    this.modules.set('items', new AdminItemManagerModule(this));
-    this.modules.set('dungeons', new AdminDungeonEditorModule(this));
-  }
-
-  _bindGlobalKeybinds() {
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'F9' || (e.ctrlKey && e.shiftKey && e.key === 'A')) {
-        e.preventDefault();
-        this.toggle();
-      } else if (e.key === 'Escape' && this.open) {
-        const drawer = this.container?.querySelector('#user-edit-drawer');
-        if (drawer && drawer.style.display !== 'none') {
-          drawer.style.display = 'none';
-        } else {
-          this.toggle(false);
-        }
-      }
-    });
-  }
-
-  toggle(forceState) {
-    const nextState = forceState !== undefined ? forceState : !this.open;
-    if (!nextState && this.isStandalone) {
-      window.location.href = 'index.html';
-      return;
-    }
-    if (nextState && !authManager.isAdmin() && !authManager.isEditor() && !authManager.hasPermission('canAccessAdmin')) {
-      G.ui?.toast?.('Zugriff verweigert: Herrschafts- & Creator-Suite ist Administratoren und Architekten vorbehalten.', 3.0);
-      return;
-    }
-
-    this.open = nextState;
-    if (this.container) {
-      this.container.style.display = this.open ? 'flex' : 'none';
-      if (this.open) {
-        G.audio?.play?.('ui_open');
-        this._updateHeaderAndFooter();
-        this._startStatusTimer();
-        this.switchTab(this.activeTab);
-      } else {
-        G.audio?.play?.('ui_close');
-        this._stopStatusTimer();
-        if (this.modules.has(this.activeTab)) {
-          this.modules.get(this.activeTab).unmount?.();
-        }
-      }
-    }
-  }
-
-  _startStatusTimer() {
-    this._stopStatusTimer();
-    this.statusTimer = setInterval(() => {
-      if (this.open) this._updateHeaderAndFooter();
-    }, 1000);
-  }
-
-  _stopStatusTimer() {
-    if (this.statusTimer) {
-      clearInterval(this.statusTimer);
-      this.statusTimer = null;
-    }
-  }
-
-  _updateHeaderAndFooter() {
-    if (!this.container) return;
-
-    // Live clock
-    const clockEl = this.container.querySelector('#admin-live-clock');
-    if (clockEl) {
-      clockEl.textContent = new Date().toLocaleTimeString('de-DE');
-    }
-
-    // Engine pill
-    const ver = verifyEngineState();
-    const pill = this.container.querySelector('#admin-engine-status-pill');
-    if (pill) {
-      pill.textContent = `${ver.engineName} ${ver.engineVersion} ${ver.mismatch ? '⚠️ Mismatch' : '✓'}`;
-      pill.style.borderColor = ver.mismatch ? '#f87171' : (ver.isCleanRoom ? '#4ade80' : '#f5cd70');
-      pill.style.color = ver.mismatch ? '#f87171' : (ver.isCleanRoom ? '#4ade80' : '#ffe49e');
-    }
-
-    // User in sidebar
-    const curUser = authManager.getCurrentUser();
-    const sideName = this.container.querySelector('#sidebar-user-name');
-    const sideRole = this.container.querySelector('#sidebar-user-role');
-    const sideAvatar = this.container.querySelector('#sidebar-user-avatar');
-    if (curUser) {
-      if (sideName) sideName.textContent = curUser.discord?.globalName || curUser.username;
-      if (sideRole) sideRole.textContent = curUser.role === 'admin' ? 'Herrscher' : 'Abenteurer';
-      if (sideAvatar) {
-        if (curUser.discord?.avatar) {
-          sideAvatar.innerHTML = `<img src="${curUser.discord.avatar}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" />`;
-        } else {
-          sideAvatar.textContent = (curUser.username || 'A')[0].toUpperCase();
-        }
-      }
-    }
-
-    // Footer telemetry stats
-    const fWorld = this.container.querySelector('#footer-world-name');
-    const fGeoms = this.container.querySelector('#footer-stat-geoms');
-    const fCalls = this.container.querySelector('#footer-stat-calls');
-    const fEntities = this.container.querySelector('#footer-stat-entities');
-
-    if (fWorld) {
-      fWorld.textContent = G.world?.id || G.world?.area?.name || 'Hallstein';
-    }
-    const rInfo = G.renderer?.info;
-    if (rInfo) {
-      if (fGeoms) fGeoms.textContent = `${rInfo.memory?.geometries || 0}`;
-      if (fCalls) fCalls.textContent = `${rInfo.render?.calls || 0}`;
-    }
-    if (fEntities) {
-      const monCount = G.monsters?.list?.length || 0;
-      const npcCount = G.npcs?.list?.length || 0;
-      fEntities.textContent = `${monCount + npcCount} (${monCount} M / ${npcCount} NPC)`;
-    }
-  }
-
-  switchTab(tabKey) {
-    if (this.modules.has(this.activeTab) && this.activeTab !== tabKey) {
-      this.modules.get(this.activeTab).unmount?.();
-    }
-
-    this.activeTab = tabKey;
-    const viewport = this.container?.querySelector('#admin-viewport');
-    if (!viewport) return;
-
-    // Highlight active sidebar item
-    this.container.querySelectorAll('.ew-sidebar-item').forEach((btn) => {
-      const isMatch = btn.getAttribute('data-tab') === tabKey;
-      btn.classList.toggle('active', isMatch);
-    });
-
-    viewport.innerHTML = '';
-
-    if (this.modules.has(tabKey)) {
-      this.modules.get(tabKey).mount(viewport);
-    }
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    this.root.append(d); d.showModal(); inp.focus(); draw();
+    for (const s of SOURCES) s().then((l) => { all.push(...l); if (d.open && inp.value) draw(); }).catch((e) => console.error('[verwaltung] Suche', e));
   }
 }
 

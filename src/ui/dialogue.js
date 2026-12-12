@@ -14,7 +14,7 @@ import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
 import { drawPortrait, glyph, parchmentURL, deckleURL } from './journal/art.js';
 import { injectPanelCSS, setArtVars } from './inventory/panelStyle.js';
-import { rewardCards } from './quests.js?v=3';
+import { rewardCards } from './quests.js?v=4';
 import { NPCS, pickDialogue } from '../data/text/dialogue.js';
 import { QUESTS } from '../data/text/quests.js';
 
@@ -55,7 +55,7 @@ function questState(id) {
 
 export class DialoguePanel {
   init() {
-    loadCSS('dialogue', './src/ui/styles/dialogue.css?v=2');
+    loadCSS('dialogue', './src/ui/styles/dialogue.css?v=3');
     injectPanelCSS(); setArtVars();
     this.portrait = el('canvas', { class: 'dlg-portrait', width: 224, height: 272 });
     this.nameEl = el('div', { class: 'dlg-name' });
@@ -102,7 +102,7 @@ export class DialoguePanel {
       prev: () => api.prev(),
       goto: (page) => api._show(page - 1),
       options: () => api._options().map((o) => ({ id: o.id, label: o.label })),
-      choose: (id) => { const o = api._options().find((x) => x.id === id); if (o) { o.run(); return true; } return false; },
+      choose: (id) => { const o = api._options().find((x) => x.id === id); if (o && !o.off) { o.run(); return true; } return false; },
     };
   }
 
@@ -142,7 +142,7 @@ export class DialoguePanel {
       this.lines = [...ct, ...this.lines.filter((l) => !ct.includes(l))];
       this._show(0);
     } else if (this.lines.join('|') !== before.join('|')) { this.lines = before.concat(this.lines.filter((l) => !before.includes(l))); this._show(0); }
-    const sc = o.script || (!finished.length && G.sagas?.scriptFor?.(npcId));
+    const sc = o.script || (!finished.length && (G.packs?.scriptFor(npcId) || G.sagas?.scriptFor?.(npcId)));
     if (sc) this.script(sc);
     G.ui.open('dialogue');
     document.getElementById('ui')?.classList.add('dialogue-open');
@@ -204,8 +204,8 @@ export class DialoguePanel {
   _loadLines() {
     const states = {};
     for (const q of QUESTS) states[q.id] = questState(q.id);
-    this._sig = JSON.stringify(states) + (G.sagas?.sig || 0);
-    this.lines = pickDialogue(this.npcId, states);
+    this._sig = JSON.stringify(states) + (G.sagas?.sig || 0) + '/' + (G.packs?.sig || 0);
+    this.lines = [...pickDialogue(this.npcId, states), ...(G.packs?.echoes(this.npcId) || [])];
     if (!this.lines.length) this.lines = ['…'];
     this._readAll = false;
     this._show(0);
@@ -285,16 +285,17 @@ export class DialoguePanel {
     if (this._script) {
       const s = this._script;
       if (!this._readAll) out.push({ id: 'more', label: G.t?.('dialogue.more') || 'Weiter', cls: '', run: () => this.advance() });
-      else if (s.choices?.length) for (const c of s.choices) out.push({ id: c.id, label: c.label, title: c.title, cls: 'choice', run: () => c.run(this) });
+      else if (s.choices?.length) for (const c of s.choices) out.push({ id: c.id, label: c.label, title: c.title, cls: c.off ? 'choice off' : 'choice', off: c.off, run: () => c.run(this) });
       else out.push({ id: 'bye', label: G.t?.('dialogue.close') || 'Schließen', cls: 'bye', run: () => this.close() });
       return out;
     }
-    for (const o of G.sagas?.optionsFor?.(id) || []) out.push({ id: o.id, label: o.label, title: o.title, cls: 'quest', run: () => o.run(this) });
+    for (const o of [...(G.packs?.optionsFor(id) || []), ...(G.sagas?.optionsFor?.(id) || [])]) out.push({ id: o.id, label: o.label, title: o.title, cls: 'quest', run: () => o.run(this) });
     out.push({ id: 'talk', label: G.t?.('dialogue.talk') || 'Talk', cls: '', run: () => this.advance() });
     const Q = G.quests;
     const qPrefix = G.t?.('dialogue.quest_prefix') || 'Quest';
     const repPrefix = G.t?.('dialogue.report_prefix') || 'Report';
     for (const q of QUESTS) {
+      if (q.pack) continue;
       const st = questState(q.id);
       const qTitle = getLocalizedQuestTitle(q);
       if (q.giver === id && st === 'available') {
@@ -317,8 +318,8 @@ export class DialoguePanel {
   _renderOptions() {
     this.optsEl.textContent = '';
     for (const o of this._options()) {
-      const g = /^turnin/.test(o.id) ? 'report' : /^(accept|ask|saga)/.test(o.id) ? 'quest' : /^to\d|^map/.test(o.id) ? 'travel' : { talk: 'talk', more: 'more', bye: 'bye', trade: 'trade', gamble: 'gamble', blacksmith: 'blacksmith', heal: 'heal', rest: 'rest' }[o.id];
-      const b = el('button', { class: `dlg-opt ${o.cls}`, dataset: { opt: o.id }, onclick: (e) => { e.stopPropagation(); o.run(); } }, g ? glyph(g) : el('i', { class: 'kn' }), el('span', { text: o.label.replace(/^! /, '') }));
+      const g = /^turnin/.test(o.id) ? 'report' : /^(accept|ask|saga|pack)/.test(o.id) ? 'quest' : /^to\d|^map/.test(o.id) ? 'travel' : { talk: 'talk', more: 'more', bye: 'bye', trade: 'trade', gamble: 'gamble', blacksmith: 'blacksmith', heal: 'heal', rest: 'rest' }[o.id];
+      const b = el('button', { class: `dlg-opt ${o.cls}`, disabled: !!o.off, dataset: { opt: o.id }, onclick: (e) => { e.stopPropagation(); o.run(); } }, g ? glyph(g) : el('i', { class: 'kn' }), el('span', { text: o.label.replace(/^! /, '') }));
       if (o.title) b.title = o.title;
       this.optsEl.appendChild(b);
     }
@@ -420,7 +421,7 @@ export class DialoguePanel {
       this._refreshT = 0.5;
       const states = {};
       for (const q of QUESTS) states[q.id] = questState(q.id);
-      const sig = JSON.stringify(states) + (G.sagas?.sig || 0);
+      const sig = JSON.stringify(states) + (G.sagas?.sig || 0) + '/' + (G.packs?.sig || 0);
       if (sig !== this._sig) { this._sig = sig; this._renderOptions(); }
     }
     // walking away ends the conversation

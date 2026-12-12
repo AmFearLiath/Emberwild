@@ -24,7 +24,7 @@ export const THREADS = {
     ['Für den Chor', '„Glut, lebend, doppelt.“ Auf den Rechnungen steht nicht, wofür. Aber jede trägt denselben Vermerk: „Für den Chor.“'],
     ['Der leere Stuhl', 'Neben dem Thron von Malsken steht ein zweiter, aus Kristall. Er ist nicht für den König. Man hält ihn warm und wartet, dass sich jemand setzt, der zugestimmt hat. In die Lehne ist schon ein Name geritzt. Deiner.'],
   ] },
-  schleier: { title: 'Hinter dem Schleier', slot: 'cloak', fragments: [
+  schleier: { title: 'Hinter dem Schleier', slot: 'shoulders', fragments: [
     ['Der Rand', 'Der Schleier ist kein Nebel. Nebel ist nass. Der Schleier ist trocken und warm und riecht, wie ein Zimmer riecht, in dem gerade noch jemand war.'],
     ['Die Uhren', 'Uhren gehen am Schleier nicht nach und nicht vor. Sie ticken lauter. Als wollte die Zeit sichergehen, dass man sie noch hört.'],
     ['Wer ihn zog', 'Niemand in Ardun hat den Schleier gezogen. Alle Aufzeichnungen fragen: Wer hat uns das angetan? Auf der Innenseite eines Sattels aus Yeonewenia steht dieselbe Frage.'],

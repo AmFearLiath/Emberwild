@@ -16,7 +16,7 @@ const txt = () => endingFor(G.i18n?.getLocale?.() || 'de', KIND);
 /** Letzte Hauptquest des bisherigen Inhalts: nach ihr kommt der Abspann (rückt mit neuen Kapiteln automatisch nach). */
 export function finaleQuestId() {
   let best = null;
-  for (const q of QUESTS) if (q.kind === 'main' && typeof q.order === 'number' && (!best || q.order > best.order)) best = q;
+  for (const q of QUESTS) if (q.kind === 'main' && !q.pack && typeof q.order === 'number' && (!best || q.order > best.order)) best = q;
   return best ? best.id : null;
 }
 import { getDifficulty } from '../data/difficulty.js';
