@@ -38,6 +38,56 @@ const SWIRL_FRAG = /* glsl */`
     gl_FragColor = vec4(col * (0.9 + arms * 0.6), edge * (0.78 + 0.22 * n));
   }`;
 
+const ARCH_FRAG = /* glsl */`
+  uniform float uTime; uniform float uOpen; uniform vec3 uA; uniform vec3 uB;
+  varying vec2 vUv;
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+  float fbm(vec2 p) {
+    float v = 0.0, a = 0.5;
+    for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.05 + vec2(1.7, 3.1); a *= 0.5; }
+    return v;
+  }
+  void main() {
+    // Exakte Torbogen-Maske (passend zu portal_travel_gate.glb: Breite 2.36m, Höhe 3.56m, Bogen ab y=0.67)
+    vec2 p = vec2((vUv.x - 0.5) * 2.0, vUv.y);
+    float archCenterY = 0.65;
+    float archR = 1.0;
+    float d;
+    if (p.y > archCenterY) {
+      vec2 q = vec2(p.x, (p.y - archCenterY) / (1.0 - archCenterY));
+      d = length(q) - archR;
+    } else {
+      d = max(abs(p.x) - 1.0, -p.y);
+    }
+    // Sanftes Öffnen von innen nach außen
+    float maskEdge = mix(-0.95, 0.0, uOpen);
+    if (d > maskEdge) discard;
+    float inside = smoothstep(maskEdge, maskEdge - 0.10, d);
+    float rim = smoothstep(maskEdge - 0.16, maskEdge - 0.02, d) * inside;
+
+    // Aufsteigende Geflecht-Schleier & sanfter Wirbel im Zentrum
+    vec2 center = vec2(p.x, (p.y - 0.48) * 1.35);
+    float r = length(center);
+    float ang = atan(center.y, center.x);
+    float swirl = ang + uTime * 1.15 + 2.2 / (r + 0.35);
+    float w1 = fbm(vec2(p.x * 2.4 + sin(uTime * 0.5 + p.y * 3.0) * 0.35, p.y * 3.6 - uTime * 0.85));
+    float w2 = fbm(vec2(swirl * 1.25, r * 4.2 - uTime * 0.9));
+    float ribbons = smoothstep(0.28, 0.82, w1 * 0.55 + w2 * 0.65);
+
+    // Funkelnde aufsteigende Glut-/Sternenfunken
+    vec2 spGrid = vec2(p.x * 11.0, p.y * 16.0 - uTime * 2.4);
+    float spark = smoothstep(0.94, 0.995, noise(spGrid)) * (0.6 + 0.4 * sin(uTime * 6.0 + p.y * 12.0));
+
+    vec3 col = mix(uB, uA, ribbons);
+    col += mix(uA, vec3(1.0, 0.92, 0.72), 0.55) * smoothstep(0.62, 0.0, r) * 0.65;
+    col += mix(uA, vec3(1.0, 0.88, 0.62), 0.4) * rim * 1.9;
+    col += vec3(1.0, 0.92, 0.75) * spark * 1.6;
+    float alpha = inside * (0.72 + 0.24 * ribbons + 0.25 * rim) * smoothstep(0.0, 0.14, p.y);
+    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.96));
+  }`;
+
 export class Portal {
   constructor() {
     this.field = null;     // portal object in the field
@@ -55,25 +105,49 @@ export class Portal {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
     g.rotation.y = rot;
-    const ring = cloneNode('portal_ring');
-    if (ring) g.add(ring);
-    const node = kitNode('portal_ring');
-    const ex = (node && node.userData) || {};
-    const c = (ex.anchors && ex.anchors.center) || [0, 1.75, 0];
-    const rad = ex.portal_radius || 1.1;
-    const mat = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uOpen: { value: 0 }, uA: { value: new THREE.Color(opts.colorA ?? 0xff9a3a) }, uB: { value: new THREE.Color(opts.colorB ?? 0x2a0c3a) } },
-      vertexShader: SWIRL_VERT, fragmentShader: SWIRL_FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
-    });
-    const disc = new THREE.Mesh(new THREE.PlaneGeometry(rad * 2, rad * 2), mat);
-    disc.position.set(c[0], c[1], c[2]);
-    disc.renderOrder = 3;
-    g.add(disc);
+    const inArch = Boolean(opts.inArch);
+    let mat, disc;
+    if (inArch) {
+      // Kein altes portal_ring-Modell in Hallstein — stattdessen passgenauer Torbogen-Energieschleier!
+      mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uOpen: { value: 0 },
+          uA: { value: new THREE.Color(opts.colorA ?? 0x70c8ff) },
+          uB: { value: new THREE.Color(opts.colorB ?? 0x101c3a) },
+        },
+        vertexShader: SWIRL_VERT,
+        fragmentShader: ARCH_FRAG,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        toneMapped: false,
+      });
+      disc = new THREE.Mesh(new THREE.PlaneGeometry(2.34, 3.54), mat);
+      disc.position.set(0, 2.24, 0);
+      disc.renderOrder = 3;
+      g.add(disc);
+    } else {
+      const ring = cloneNode('portal_ring');
+      if (ring) g.add(ring);
+      const node = kitNode('portal_ring');
+      const ex = (node && node.userData) || {};
+      const c = (ex.anchors && ex.anchors.center) || [0, 1.75, 0];
+      const rad = ex.portal_radius || 1.1;
+      mat = new THREE.ShaderMaterial({
+        uniforms: { uTime: { value: 0 }, uOpen: { value: 0 }, uA: { value: new THREE.Color(opts.colorA ?? 0xff9a3a) }, uB: { value: new THREE.Color(opts.colorB ?? 0x2a0c3a) } },
+        vertexShader: SWIRL_VERT, fragmentShader: SWIRL_FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+      });
+      disc = new THREE.Mesh(new THREE.PlaneGeometry(rad * 2, rad * 2), mat);
+      disc.position.set(c[0], c[1], c[2]);
+      disc.renderOrder = 3;
+      g.add(disc);
+    }
     root().add(g);
     const P = {
       g, disc, mat, x, z, rot, t: 0, open: 0, armed: false, opts,
-      colliders: [-1.45, 1.45].map((lx) => addCollider(x + Math.cos(rot) * lx, z - Math.sin(rot) * lx, 0.5)),
-      light: G.lights ? G.lights.add({ x, y: 1.8, z, color: opts.light ?? 0xff8a3a, intensity: 14, distance: 9, flicker: 0.08, priority: 0.6 }) : null,
+      colliders: inArch ? [] : [-1.45, 1.45].map((lx) => addCollider(x + Math.cos(rot) * lx, z - Math.sin(rot) * lx, 0.5)),
+      light: G.lights ? G.lights.add({ x, y: 2.2, z, color: opts.light ?? 0xff8a3a, intensity: 16, distance: 10, flicker: 0.08, priority: 0.6 }) : null,
       loop: G.audio?.loop ? G.audio.loop('world_portal_loop', { x, z }) : null,
       handle: null,
     };
@@ -252,9 +326,11 @@ export class Portal {
     if (!s) return;
     if (cur.id === 'town') {
       const spot = this._townSpot(built);
-      const rot = this._faceCamera(spot.x, spot.z);
+      const tPortal = G.townStructures?.getStructureDef?.('town_portal');
+      const hasArch = Boolean(tPortal);
+      const rot = hasArch ? (tPortal.rot || 0) : this._faceCamera(spot.x, spot.z);
       const name = (G.t?.(`areas.${s.area}`) || G.world.registry.get(s.area)?.name || s.area) + (s.level > 1 && s.area !== 'greyfields' ? ` — ${G.t?.('common.level') || 'Level'} ${s.level}` : '');
-      this.back = this._make(spot.x, spot.z, rot, { kind: 'back', label: 'Portal', sub: 'Back to ' + name, colorA: 0x6ab8ff, colorB: 0x0c1a3a, light: 0x7ab8ff });
+      this.back = this._make(spot.x, spot.z, rot, { kind: 'back', inArch: hasArch, label: 'Portal', sub: 'Zurück nach ' + name, colorA: 0x6ec8ff, colorB: 0x161238, light: 0x7ab8ff });
       if (arr && arr.kind === 'town') {
         const p = G.player;
         const tx = spot.x + Math.sin(rot) * 2.6, tz = spot.z + Math.cos(rot) * 2.6;

@@ -317,14 +317,61 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     if (h) handles.push(h);
   }
 
-  // 15. Live-Animation für die neuen Blender-Portale (Reiseportal, Geflechtriss-Obelisk, Station-Obelisk)
+  // 15. Live-Animation für die neuen Blender-Portale (passgenauer Glut-Torbogen-Schleier + Rift + Station)
+  let idleArchMesh = null;
+  let idleArchMat = null;
+  const ensureIdleArch = (tp) => {
+    const oldVortex = tp.getObjectByName('PortalVortex');
+    if (oldVortex) oldVortex.visible = false;
+    if (idleArchMesh) return;
+    idleArchMat = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `
+        uniform float uTime;
+        varying vec2 vUv;
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+          return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+        void main(){
+          vec2 p = vec2((vUv.x - 0.5) * 2.0, vUv.y);
+          float ay = 0.65;
+          float d = p.y > ay ? length(vec2(p.x, (p.y - ay) / (1.0 - ay))) - 1.0 : max(abs(p.x) - 1.0, -p.y);
+          if (d > 0.0) discard;
+          float inside = smoothstep(0.0, -0.10, d);
+          float rim = smoothstep(-0.14, -0.02, d) * inside;
+          float n1 = noise(vec2(p.x * 3.0 + sin(uTime * 0.6 + p.y * 4.0) * 0.3, p.y * 4.2 - uTime * 0.75));
+          float n2 = noise(vec2(p.x * 6.0 - uTime * 0.4, p.y * 7.0 - uTime * 1.1));
+          float veil = smoothstep(0.25, 0.85, n1 * 0.65 + n2 * 0.5);
+          float spark = smoothstep(0.95, 0.995, noise(vec2(p.x * 12.0, p.y * 16.0 - uTime * 2.0)));
+          vec3 col = mix(vec3(0.22, 0.08, 0.04), vec3(1.0, 0.58, 0.18), veil);
+          col += vec3(1.0, 0.84, 0.50) * rim * 1.65 + vec3(1.0, 0.92, 0.72) * spark * 1.4;
+          float a = inside * (0.42 + 0.30 * veil + 0.35 * rim) * smoothstep(0.0, 0.14, p.y);
+          gl_FragColor = vec4(col, clamp(a, 0.0, 0.88));
+        }`,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    });
+    idleArchMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.34, 3.54), idleArchMat);
+    idleArchMesh.name = 'ArchPortalIdleCurtain';
+    idleArchMesh.position.set(0, 2.24, 0);
+    idleArchMesh.renderOrder = 2;
+    tp.add(idleArchMesh);
+  };
+
   anims.push((dt) => {
     const insts = G.townStructures?.instances;
     if (!insts) return;
     const tp = insts.get('town_portal')?.group;
     if (tp) {
-      const v = tp.getObjectByName('PortalVortex');
-      if (v) { v.rotation.z += dt * 0.9; v.scale.setScalar(0.96 + Math.sin(time * 2.4) * 0.04); }
+      ensureIdleArch(tp);
+      if (idleArchMesh) {
+        // Wenn das aktive Rückkehr-Portal (G.portal.back) offen ist, übernimmt dessen kräftiger blauer Torbogen-Schleier
+        idleArchMesh.visible = !G.portal?.back;
+        if (idleArchMat) idleArchMat.uniforms.uTime.value = time;
+      }
     }
     const rp = insts.get('town_rift_obelisk')?.group;
     if (rp) {
@@ -351,6 +398,15 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     dispose() {
       for (const h of handles) h?.remove?.();
       for (const l of lights) l?.remove?.();
+      if (idleArchMesh) {
+        idleArchMesh.parent?.remove?.(idleArchMesh);
+        idleArchMesh.geometry?.dispose?.();
+        idleArchMesh = null;
+      }
+      if (idleArchMat) {
+        idleArchMat.dispose?.();
+        idleArchMat = null;
+      }
     },
   };
 }
