@@ -28,19 +28,61 @@ export const MOTIF = [
  * intensity layers and selected ornaments remain procedurally generated, creating a hybrid score.
  *
  * motifNotes: [scale degree | null (rest), beats].
- * sequence: indexes into THEMES[id].prog, one index per 8-bar phrase.
+ * prog: this location's own chord progressions (four chord changes per 8-bar phrase).
+ * sequence: indexes into this location's prog, one index per 8-bar phrase.
+ * motifEvery: replay the location's composed lead motif every N bars.
  */
 export const AREA_COMPOSITIONS = {
-  title: { name: 'The First Resonance', sequence: [0, 1, 2, 1], motifVoice: 'bell', motifNotes: [[0, 2], [2, 1], [4, 1], [3, 2], [2, 2], [0, 3], [null, 1], [4, 2], [3, 1], [2, 1], [0, 4]] },
-  town: { name: 'Hearthlight', sequence: [0, 1, 0, 2], motifVoice: 'flute', motifNotes: [[0, 1], [2, 1], [4, 2], [2, 1], [1, 1], [0, 2], [null, 2], [3, 1], [4, 1], [2, 2], [0, 2]] },
-  greyfields: { name: 'Where the Wind Remembers', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifNotes: [[0, 2], [1, 1], [3, 2], [2, 1], [0, 3], [null, 1], [-1, 2], [1, 1], [0, 4]] },
-  belltower: { name: 'The Hollow Bell', sequence: [0, 1, 2, 1], motifVoice: 'bell', motifNotes: [[0, 3], [null, 1], [3, 1], [2, 1], [0, 3], [null, 2], [-1, 2], [0, 4]] },
-  catacombs: { name: 'Below the Last Light', sequence: [0, 1, 2, 0], motifVoice: 'flute', motifNotes: [[0, 2], [-1, 1], [0, 1], [3, 2], [2, 2], [null, 2], [-2, 2], [-1, 1], [0, 4]] },
-  cistern: { name: 'The Drowned Archive', sequence: [2, 0, 1, 0], motifVoice: 'bell', motifNotes: [[0, 2], [2, 1], [3, 2], [2, 1], [null, 2], [-1, 2], [0, 3], [2, 1], [0, 4]] },
-  hollow: { name: 'Ember Beneath the Stone', sequence: [0, 1, 2, 1], motifVoice: 'bell', motifNotes: [[0, 1], [1, 1], [4, 2], [3, 1], [1, 2], [0, 1], [null, 1], [-1, 2], [0, 4]] },
-  ashthrone: { name: 'Crown of Cinders', sequence: [0, 1, 2, 1], motifVoice: 'flute', motifNotes: [[0, 2], [1, 1], [4, 1], [3, 2], [1, 2], [null, 1], [-1, 1], [0, 4]] },
-  rift: { name: 'The Unmaking', sequence: [0, 1, 2, 1], motifVoice: 'bell', motifNotes: [[0, 1], [2, 1], [4, 1], [6, 2], [4, 1], [2, 1], [0, 2], [null, 1], [-2, 2], [0, 3]] },
-  ending: { name: 'A World Reawakened', sequence: [0, 1, 2, 1], motifVoice: 'flute', motifNotes: [[0, 2], [2, 1], [4, 2], [5, 1], [4, 2], [2, 2], [0, 3], [null, 1], [3, 2], [4, 4]] },
+  title: {
+    name: 'The First Resonance', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.82,
+    prog: [[0, 5, 2, 6], [3, 0, 5, 1], [0, 3, 6, 2], [5, 1, 4, 0]],
+    motifNotes: [[0, 2], [2, 1], [4, 1], [3, 2], [2, 2], [0, 3], [null, 1], [4, 2], [3, 1], [2, 1], [0, 4]],
+  },
+  town: {
+    name: 'Hearthlight', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.48,
+    prog: [[0, 3, 4, 0], [2, 5, 1, 4], [0, 4, 3, 5], [6, 2, 0, 3]],
+    motifNotes: [[0, 1], [2, 1], [4, 2], [2, 1], [1, 1], [0, 2], [null, 2], [3, 1], [4, 1], [2, 2], [0, 2]],
+  },
+  greyfields: {
+    name: 'Where the Wind Remembers', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.58,
+    prog: [[0, 1, 5, 0], [3, 6, 1, 5], [0, 5, 3, 1], [6, 0, 4, 1]],
+    motifNotes: [[0, 2], [1, 1], [3, 2], [2, 1], [0, 3], [null, 1], [-1, 2], [1, 1], [0, 4]],
+  },
+  belltower: {
+    name: 'The Hollow Bell', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.9,
+    prog: [[0, 6, 5, 6], [3, 1, 6, 4], [0, 5, 2, 6], [4, 6, 1, 0]],
+    motifNotes: [[0, 3], [null, 1], [3, 1], [2, 1], [0, 3], [null, 2], [-1, 2], [0, 4]],
+  },
+  catacombs: {
+    name: 'Below the Last Light', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.52,
+    prog: [[0, 5, 0, 4], [3, 1, 5, 0], [0, 3, 6, 1], [5, 0, 4, 1]],
+    motifNotes: [[0, 2], [-1, 1], [0, 1], [3, 2], [2, 2], [null, 2], [-2, 2], [-1, 1], [0, 4]],
+  },
+  cistern: {
+    name: 'The Drowned Archive', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.64,
+    prog: [[2, 0, 1, 0], [5, 3, 0, 4], [1, 6, 2, 0], [4, 1, 5, 0]],
+    motifNotes: [[0, 2], [2, 1], [3, 2], [2, 1], [null, 2], [-1, 2], [0, 3], [2, 1], [0, 4]],
+  },
+  hollow: {
+    name: 'Ember Beneath the Stone', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.58,
+    prog: [[0, 1, 0, 1], [4, 6, 1, 0], [0, 5, 2, 1], [3, 0, 6, 1]],
+    motifNotes: [[0, 1], [1, 1], [4, 2], [3, 1], [1, 2], [0, 1], [null, 1], [-1, 2], [0, 4]],
+  },
+  ashthrone: {
+    name: 'Crown of Cinders', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.58,
+    prog: [[0, 1, 0, 6], [4, 1, 5, 1], [0, 6, 3, 1], [5, 0, 2, 6]],
+    motifNotes: [[0, 2], [1, 1], [4, 1], [3, 2], [1, 2], [null, 1], [-1, 1], [0, 4]],
+  },
+  rift: {
+    name: 'The Unmaking', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.7,
+    prog: [[0, 1, 2, 1], [4, 2, 0, 3], [0, 5, 2, 6], [3, 1, 4, 0]],
+    motifNotes: [[0, 1], [2, 1], [4, 1], [6, 2], [4, 1], [2, 1], [0, 2], [null, 1], [-2, 2], [0, 3]],
+  },
+  ending: {
+    name: 'A World Reawakened', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.78,
+    prog: [[0, 4, 5, 3], [2, 3, 4, 0], [5, 1, 0, 4], [3, 4, 0, 5]],
+    motifNotes: [[0, 2], [2, 1], [4, 2], [5, 1], [4, 2], [2, 2], [0, 3], [null, 1], [3, 2], [4, 4]],
+  },
 };
 
 // 16-step percussion patterns: [low, mid, hi, rim] per density tier.
@@ -226,8 +268,9 @@ class Theme {
     if (I > 0.52) this._aggr(b, t, beat, I);
     // ---- boss layer extras
     if (e.bossPhase) this._boss(b, t, beat);
-    // ---- melody / motif
-    if (d.motif === 'full' && b % (d.motifEvery || 8) === 0) this._motif(t, beat, (b / (d.motifEvery || 8)) % 2);
+    // ---- composed area lead: a complete, recognizable motif on a fixed 8-bar cycle.
+    // Sparse fragments are retained only for legacy themes without a full composition.
+    if (d.motif === 'full' && b % (d.motifEvery || 8) === 0) this._motif(t, beat, 0);
     else if (d.motif === 'frag' && b % 8 === 4 && I < 0.55 && this.rng() < 0.45) this._fragment(t, beat);
     if (d.pluck && I < 0.7) this._pluck(b, t, beat);
   }
@@ -368,24 +411,27 @@ class Theme {
     for (const [dg, beats] of (d.motifNotes || MOTIF)) {
       if (dg !== null) {
         const m = d.root + 24 + this.deg(dg);
-        if (alt || d.motifVoice === 'flute') this._flute(tt, m, beats * beat * 0.95, 0.4);
-        else e.buf('mus_bell_a4', this.layers.base, tt, { vol: 1.0, rate: Math.pow(2, (m - 69) / 12) });
+        const level = d.motifLevel ?? 0.4;
+        if (d.motifVoice === 'flute') this._flute(tt, m, beats * beat * 0.95, level);
+        else e.buf('mus_bell_a4', this.layers.base, tt, { vol: level * 1.35, rate: Math.pow(2, (m - 69) / 12) });
       }
       tt += beats * beat;
     }
   }
 
   _fragment(t, beat) {
-    // 3–5 consecutive motif notes, transposed into this area's mode, soft and distant
+    // Short, quiet callback to the area's composed lead motif.
     const d = this.def, e = this.e, R = this.rng;
     const motif = d.motifNotes || MOTIF;
-    const start = Math.floor(R() * Math.max(1, motif.length - 4)), n = Math.min(motif.length - start, 3 + Math.floor(R() * 3));
+    const start = Math.floor(R() * Math.max(1, motif.length - 4));
+    const n = Math.min(motif.length - start, 3 + Math.floor(R() * 3));
     let tt = t;
     for (let i = start; i < start + n; i++) {
       const [dg, beats] = motif[i];
       if (dg !== null) {
         const m = d.root + 24 + this.deg(dg);
-        e.buf('mus_bell_a4', this.layers.base, tt, { vol: 0.55, rate: Math.pow(2, (m - 69) / 12) });
+        if (d.motifVoice === 'flute') this._flute(tt, m, beats * beat * 0.82, (d.motifLevel ?? 0.4) * 0.55);
+        else e.buf('mus_bell_a4', this.layers.base, tt, { vol: (d.motifLevel ?? 0.4) * 0.7, rate: Math.pow(2, (m - 69) / 12) });
       }
       tt += beats * beat;
     }
