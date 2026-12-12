@@ -6,11 +6,14 @@ import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS } from '../entities/anima
 import { MOUNT_SLOTS, getMountEquipmentItem, getMountEquipmentStats, MOUNT_EQUIPMENT_CATALOG } from '../entities/animals/mountEquipment.js';
 import { showItemTooltip, hideItemTooltip } from './inventory/tooltipView.js';
 import { getItemIcon } from '../items/itemIcons.js';
+import { injectPanelCSS, setArtVars } from './inventory/panelStyle.js';
 
 
 export class MountPanel {
   constructor() {
-    loadCSS('mount-panel', './src/ui/styles/mountPanel.css');
+    injectPanelCSS();
+    setArtVars();
+    loadCSS('mount-panel', './src/ui/styles/mountPanel.css?v=2');
     this.animal = null;
     this._build();
   }
@@ -18,21 +21,27 @@ export class MountPanel {
   _build() {
     this.modalEl = el('div', { class: 'mount-modal' });
 
-    // Header
+    // Header (im Bronze-Plaketten-Stil von Chronik & Resonanzgeflecht)
     const closeBtn = el('button', {
       class: 'mount-close-btn',
-      text: '✕',
+      title: 'Schließen [Esc]',
+      text: '×',
       onclick: () => this.close(),
     });
-    this.headerTitleEl = el('h2', {}, '🐎 Reittier & Satteltaschen');
-    this.headerSubEl = el('span', {}, 'Hallstein Stallungen · Reitkunst & permanenter Speicher');
+    this.headerTitleEl = el('div', { class: 'plaque' }, 'Reittier & Satteltaschen');
+    this.headerSubEl = el('span', {}, 'Reitkunst & permanenter Speicher');
 
     const header = el('div', { class: 'mount-header' },
-      el('div', { class: 'mount-header-title' },
-        this.headerTitleEl,
+      el('div', { class: 'mount-header-left' },
+        el('b', {}, 'Hallstein Stallungen'),
         this.headerSubEl
       ),
-      closeBtn
+      el('div', { class: 'mount-plaque-wrap' },
+        el('div', { class: 'fl l' }),
+        this.headerTitleEl,
+        el('div', { class: 'fl' })
+      ),
+      el('div', { class: 'mount-header-right' }, closeBtn)
     );
 
     // Columns

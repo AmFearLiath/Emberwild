@@ -4,6 +4,7 @@ import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
 import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS } from '../entities/animals/defs.js';
 import { MUTATION_DEFS } from '../entities/animals/genetics.js';
+import { injectPanelCSS, setArtVars } from './inventory/panelStyle.js';
 
 function getSpeciesIcon(speciesId) {
   if (!speciesId) return '🐾';
@@ -34,7 +35,9 @@ export class BreedingPanel {
   }
 
   init() {
-    loadCSS('breeding-panel', './src/ui/styles/breedingPanel.css?v=154');
+    injectPanelCSS();
+    setArtVars();
+    loadCSS('breeding-panel', './src/ui/styles/breedingPanel.css?v=155');
     this._buildDOM();
     G.ui?.register?.('breeding', {
       el: this.el,
@@ -83,11 +86,16 @@ export class BreedingPanel {
 
     this.modalBox = el('div', { class: 'breeding-modal interactive' });
 
-    // Header
+    // Header (im Bronze-Plaketten-Stil von Chronik & Resonanzgeflecht)
     const head = el('div', { class: 'breeding-header' }, [
-      el('div', { class: 'breeding-header-title' }, [
-        el('h2', {}, '🧬 Bestiarium & Zucht-Station'),
-        el('span', {}, 'Hallstein Gestüt · Mendelsche Genetik, Zucht & Ur-Mutationen'),
+      el('div', { class: 'breeding-header-left' }, [
+        el('b', {}, 'Hallstein Gestüt'),
+        el('span', {}, 'Genetik, Zucht & Ur-Mutationen'),
+      ]),
+      el('div', { class: 'breeding-plaque-wrap' }, [
+        el('div', { class: 'fl l' }),
+        el('div', { class: 'plaque' }, 'Bestiarium & Zucht'),
+        el('div', { class: 'fl' }),
       ]),
       el('div', { class: 'breeding-header-right' }, [
         (this.capPill = el('div', { class: 'breeding-capacity-pill' }, 'Stall: 0 / 16')),
@@ -95,7 +103,7 @@ export class BreedingPanel {
           class: 'breeding-close-btn',
           title: 'Schließen [Esc]',
           onclick: () => this.close(),
-        }, '✕'),
+        }, '×'),
       ]),
     ]);
 
