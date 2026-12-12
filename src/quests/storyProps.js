@@ -9,6 +9,7 @@ import { G } from '../core/G.js';
 import { MONSTER_TYPES } from '../entities/monsters/types.js';
 import { QUEST_BY_ID } from '../data/text/quests.js';
 import { STORY_PROPS } from './storyPropsData.js';
+import { matchesCurrentProvince } from './worldRouter.js';
 
 const heroLevel = () => Math.max(1, G.character?.level || G.player?.level || 1);
 const doneFlag = (p) => `sp_${p.id}`;
@@ -36,6 +37,7 @@ export class StoryProps {
   /** Soll das Objekt gerade in der Welt stehen? */
   wanted(p) {
     if (p.area !== this.area || (p.level || 1) !== (this.level || 1)) return false;
+    if (p.provinceKey && !matchesCurrentProvince(p.provinceKey)) return false;
     if (this.q.state(p.quest) !== 'active') return false;
     const r = this.q.rec(p.quest);
     const i = this.objIndex(p);
