@@ -1,419 +1,664 @@
-# ASHFALL
+# Vaelith – The Fractured Veil
 
-An original, browser-based 3D isometric dark-fantasy action RPG. A fallen kingdom under a slow rain of grey ash,
-hordes of the dead, loot bursting out of every enemy, and a demon king at the bottom of the world.
+**Vaelith** is an evolving fantasy action-RPG and world-building project. This repository contains the browser-based game, the Vaelith web portal, its interactive world archive, a standalone 3D building studio, procedural world and settlement systems, and the supporting development tools.
 
-You pick one of three classes, fight through the Grey Fields, a bell tower, three levels of drowned catacombs, two
-levels of lava caves and the Ash Throne, beat three story bosses and three mini-bosses, see the ending, and then go on
-in harder difficulty tiers and timed rifts. The town of Emberwatch has a blacksmith, a merchant who also runs a gambling
-table, a healer, a shared stash, waypoints and quests.
+The project is built around a connected world: an inhabited surface, a hidden underworld, and the living magical network that links both realms. The player explores the world, discovers its history, restores damaged resonance nodes, meets its inhabitants, and gradually changes the state of the regions.
 
-Built with plain ES modules and three.js r186 (vendored in `vendor/three/`). There is no bundler, nothing to install,
-and the game makes no network requests while it runs. Every model, texture, sound, piece of music and line of text
-was made for this project.
-
-## Requirements
-
-- **Google Chrome** (current desktop version) with hardware acceleration turned on. Other Chromium browsers work too.
-- **Python 3**, used only by `start.sh` as a static file server. Any static file server works.
-- A GPU. Use the *Low* preset for integrated graphics and *Medium* or *High* for dedicated cards (Settings → Graphics).
-  On the development machine, 150 monsters on screen at *Medium* ran at 60 fps (about 280–300 draw calls, 4–5 ms CPU per frame).
-- Keyboard and mouse. Sound starts on your first click or key press, because browsers block autoplay.
-
-## Start
-
-```sh
-./start.sh
-```
-
-Then open **http://localhost:8000** in **Chrome**. To use another port, run `PORT=9000 ./start.sh`.
-The script runs `python3 -m http.server` on 127.0.0.1 from the repository folder. Nothing is downloaded or built.
-
-From the title screen: **Continue** resumes your last hero, **Choose Hero** appears once you have more than one
-saved hero (Play / Delete), and **New Game** plays the narrated intro and then opens character creation. On that
-screen you pick a class card, type a name (Enter confirms) and can drag the preview hero to turn it. **Settings** and
-**Credits** are also on the title screen. The game saves automatically to the browser's localStorage (`ashfall.v1`):
-every 30 s, on every area change and level-up, after a boss kill, and when you quit to the title.
-
-## Controls
-
-These are the defaults from `src/core/settings.js` (`ACTIONS`). You can rebind every one of them in
-**Settings → Controls**. Click a binding, then press a key, or click the glowing box with the mouse button you want.
-If the key already belongs to another action, the two actions swap keys. No key has two jobs by default.
-
-| Action | Default |
-|---|---|
-| Move / skill slot 1 (basic attack) | **Left mouse button.** Click the ground to walk there. Hold it to keep walking toward the cursor. Click or hold on an enemy to walk into range and keep attacking with the slot-1 skill. |
-| Stand still / attack in place | Hold **Left Shift**. With LMB the hero swings at the cursor without moving. |
-| Skill slot 2 | **Right mouse button.** Casts at the cursor; hold to repeat. |
-| Skill slots 3–6 | **1 · 2 · 3 · 4.** Cast at the cursor; hold to repeat. Iron Cyclone (Ironclad) spins for as long as the key is held. |
-| Dodge roll (short invulnerability, cancels a wind-up that has not landed yet) | **Space.** Rolls along your current path, otherwise toward the cursor. |
-| Health potion | **Q**, or click the potion slot on the HUD |
-| Town portal (uses a scroll; the count sits next to the potion) | **T**, or click the scroll icon. Inside a rift, press T twice within 3 s to abandon the run. |
-| Inventory (bag + paper doll) | **I** |
-| Character (stats sheet + paper doll) | **C** |
-| Skills panel (put any unlocked skill in any slot) | **K**, or click a slot on the skill bar |
-| Talents | **N** |
-| Quest log | **J** |
-| Area map overlay (the game keeps running) | **Tab** |
-| Show every item label on the ground and every townsperson's name | Hold **Alt** (left or right) |
-| Loot filter (hide common items; also in Settings → Gameplay) | **Z** |
-| Pause menu / close the top panel / skip the intro or the ending | **Esc** |
-| Companion on / off | **B** |
-| Photo mode | **P** |
-| Demo mode (the AI plays and the camera orbits) | **F3** |
-| Developer panel (in game only) | **F2** |
-| Zoom | Mouse wheel |
-| Keyboard movement (optional) | **W A S D**, relative to the camera. Turn on *WASD movement* in Settings → Gameplay first. |
-
-**Mouse actions in the world**
-- Pick up an item: left-click its label or the item itself and the hero walks there. Gold, health orbs (only while
-  you are hurt) and potion flasks (up to the 8-potion cap) are collected by walking over them. Waypoints are
-  discovered by walking up to them.
-- Talk to a townsperson or use the stash chest, a waypoint stone, the rift obelisk, a shrine, a chest, a portal or a
-  cracked wall: left-click it and the hero walks there and uses it. Hovering outlines the object and shows its name.
-- Barrels, crates, urns, bone piles, fences and the cracked walls that hide secret rooms in the catacombs break when
-  you hit them with attacks. A cracked wall takes two hits.
-
-**Dialogue.** Click the text box to continue. The options are *Talk*, *Quest: …* (accept a quest or ask about it
-again), *Report: …* (hand a quest in), the NPC's services (*Trade*, *Gamble*, *Blacksmith*, *Heal*) and *Farewell*.
-
-**Inventory.** Drag items between the bag and the paper doll, or right-click to equip / unequip. Drag an item outside
-the panel to drop it on the ground. Ctrl-click (or Shift-click) moves an item between the bag and the stash. Hold
-Shift over an item to compare it side by side with what you are wearing. A green ▲ on a ground label or bag icon
-marks an upgrade over your worn item by item power. The tooltip shows the real change to your damage, armour and life.
-At the merchant, right-click or drag a bag item onto the stall to sell it. At the blacksmith, right-click or drag
-it onto the forge.
-
-**Intro.** Esc, Space, Enter or a click skips it. **Ending.** Esc skips each part (narration, credits). A click also
-skips the credits.
-
-**Photo mode (P).** W A S D or the arrow keys fly, Q / E go down / up, and Shift flies faster. Hold a mouse button
-and drag to look; the wheel sets the fly speed. Auto focus is on when you enter: the focus follows the hero while he
-is near the middle of the frame, and the ground at the screen centre otherwise. `[` `]` set the focus distance by
-hand, F focuses on the screen centre, G turns auto focus back on, `-` and `=` change the blur, H hides the panel, and
-P or Esc exits. The panel also has focus / aperture / fly-speed sliders, DOF on/off and *Focus hero*. The game is
-frozen and the HUD hidden while it is open.
-
-**Demo mode (F3).** H shows or hides the HUD. F3 or Esc gives you control back.
-
-## The game
-
-### Journey
-
-1. **The Grey Fields.** A new hero arrives at the gate of Emberwatch just as the first-minute ghoul horde comes
-   out of the ash. The gate stays shut while the dead are on you. Beyond it are farms, the Marrow farmhouse, a
-   graveyard, the reaper **Harrowgast** in the east field (a mini-boss), the Fields Road and Graveyard waypoints,
-   and the chapel in the north.
-2. **Emberwatch.** The hub town, reached through the gate (see below).
-3. **The Bell Tower.** Enter by the chapel's tower door. Boss: **the Bell Warden**. Until he falls, the catacomb
-   stairs stay sealed and a toast tells you why.
-4. **The Drowned Catacombs.** Three seeded levels. Each level has two secret rooms behind cracked walls. On level 2
-   there is a waypoint, and **the Silt Abbot** (mini-boss) holds the key to the deep stair. Level 3 ends in the
-   cistern arena. Boss: **the Mother of the Drowned**, who floods the arena.
-5. **The Burning Hollow.** After the Mother dies a passage opens. Two seeded lava-cave levels follow, with a
-   waypoint on level 1. **Slagjaw** (mini-boss) guards the throne gate on level 2.
-6. **The Ash Throne.** Final boss: **Varkhul, the Ash King**. His floor breaks away in phase 2 and the lava rises
-   in phase 3.
-7. The **ending** has narration, credits and a card with your stats. Afterwards you are back in Emberwatch with the
-   next difficulty tier unlocked, and you can keep playing.
-
-The dungeon levels are generated from the seed, so the same seed always builds the same layout.
-
-**Bosses.** Each boss has an intro and a boss bar with phase ticks. Its attacks are telegraphed and timed to the
-animation, and a dodge roll passes through them. Every phase brings new attacks, a banner and another music layer,
-plus adds. A boss dies in slow motion and bursts into loot. If you die, the boss resets to the top of its current
-phase. A story boss only fights while you are in its arena. Mini-bosses stay dead once slain.
-
-**Death.** The ash takes 10 % of the gold you carry and your gear loses durability. Choose *Rise at checkpoint* (the
-last waypoint or area entry) or *Return to town*.
-
-### Emberwatch (town services)
-
-- **Aldric Venn, blacksmith.** *Salvage* turns items into scrap, dust and embers; bulk buttons salvage every common,
-  magic or rare item and never touch ▲ upgrades. *Repair* fixes one item or everything for gold. *Temper* rerolls
-  one chosen affix of a magic, rare or legendary item for gold and materials.
-- **Mirela Sorn, merchant and gambler.** *Wares*: health potions (+1 to the belt, up to 8), town portal scrolls
-  (you start with 3) and a small rotating stock. You sell by right-click or drag. *Buy-back*: your recently sold
-  items. *Gamble*: pick a slot and pay, and an unknown item is revealed.
-- **Sister Oda, healer.** Restores life, refills the potion belt (the first refill is free) and resets your talents
-  for gold. She gives main quests 2–6.
-- **Captain Bram Holt** at the gate gives the first main quest. **Tobin**, **Old Hesk** and Aldric each give a side
-  quest. **Lys** lives in the town too, and **Wren** joins once you rescue her. Every townsperson speaks in subtitled
-  dialogue with a live portrait.
-- **Stash chest.** Shared by all your heroes, with several tabs.
-- **Waypoint stone.** Travel to every waypoint you have found. Its panel also has the difficulty selector.
-- **Rift obelisk (violet).** Opens a rift.
-
-### World
-
-- Waypoints and a town portal that works both ways: it takes you back to the exact spot you left.
-- Breakable props with physics debris. Normal, ornate and cursed chests; a cursed chest springs an ambush first.
-- Shrines with timed blessings: Grey Wind (speed), Red Bell (damage), Tithe (gold and magic find), Last Watch
-  (invulnerable), Kindling (cooldowns and resource).
-- Weather in the Grey Fields cycles between ash fall, rain and thunderstorms with lightning.
-- Health orbs and potion flasks drop from enemies. Kills within 2.5 s of each other build a kill streak that pays
-  bonus XP.
-
-### Quests
-
-There are six main quests, from *Ash at the Gate* to *The Ash King*, and three side quests: *Lost in the Grey*
-(find Wren in the Marrow farmhouse), *The Weeping Shrine* (survive three waves in the graveyard) and *A Name in Ash*
-(slay the rare elite Morrow Grimtallow). The tracker under the minimap shows the current objective. The minimap, the
-Tab map, an ember marker in the world and a chevron at your feet all point to it. J opens the quest log. Townsfolk
-marked **!** have work for you; those marked **?** want your report.
-
-### Difficulty
-
-| Tier | Unlocks with |
-|---|---|
-| Normal | always |
-| Nightmare | slay the Bell Warden, reach level 10, or wear gear of item power 90 |
-| Torment I | slay the Mother of the Drowned and reach level 18 (or item power 230) |
-| Torment II | Torment I, then level 24 (or item power 330) |
-| Torment III | Torment II, then level 28 (or item power 420) |
-
-You pick the tier at the waypoint stone, in the quest log or in the pause menu. Higher tiers give monsters more life
-and damage, and give you more magic find, item level, gold and XP. Each tier shows the item power it is tuned for
-next to yours, so better gear leads to a harder tier and better loot. The level cap is 30.
-
-### Rifts (endgame)
-
-The obelisk in Emberwatch opens a random seeded dungeon in one of three tilesets (Drowned Crypt, Bone Choir,
-Obsidian Abyss). Its level is your level, plus a bonus on higher difficulty tiers. You get a 10:00 timer and a
-progress bar that fills with kills; champions, rares and mini-bosses count more. At 100 % the rift guardian appears:
-the Ninefold Maw, the Grieving Colossus or the Ashen Hierophant. Slay it for a loot explosion and a portal home. If
-the timer runs out, the rift collapses and throws you out.
-
-### Companion and demo
-
-**B** calls a companion: a second hero of another class (named, with its own life bar) who fights at your side,
-catches up when left behind, gets back up after falling and never takes your loot. The setting is remembered between
-sessions. **F3** starts demo mode: an AI plays your hero (it finds packs, uses your skills, dodges, drinks potions and
-loots) while the camera flies slow orbits for trailer footage.
-
-### Atmosphere and audio
-
-Every area has its own palette, fog, colour grading, bloom, ambient particles and lighting:
-- Emberwatch and the Grey Fields: a cold grey-ash night with firelight.
-- The bell tower: moonlit violet stone.
-- The catacombs: teal-green wet stone with candle niches.
-- The Hollow: ember-red haze and lava.
-- The Ash Throne: a burning sky.
-- The rifts: a violet void.
-
-The hero carries a light. Torches, braziers, candles and spells light the scene in real time and cast shadows.
-
-All sound is synthesized at runtime:
-- a procedural score for each area that grows with the size of the fight and steps up through the boss phases;
-- ambience beds: wind and crows, campfire, drips, cistern water, rumbling lava, rift whispers, rain and thunder;
-- footsteps on stone, grass, dirt, water and ash;
-- a sound for every skill, hit, monster family and death style;
-- loot sounds by rarity, and UI, NPC and boss sounds.
-
-## The three classes
-
-Each class has nine skills that unlock between levels 1 and 20. A new skill goes into the first free bar slot, and
-K places any unlocked skill in any slot. Talents (N) change how skills behave; you get one point per level from
-level 2. Some legendary items change a skill.
-
-| Class | Resource | Plays like | Skills (unlock level) |
-|---|---|---|---|
-| **Ironclad** | Rage: builds when you hit and get hit, fades out of combat | armoured juggernaut with shield and steel, wades in | Sunder 1 · Bulwark Rush 2 · Iron Cyclone 4 (hold) · Skyfall 6 · Iron Roar 8 · Earthsplitter 11 · Chain Hook 14 · Anvil Drop 17 · Wrath of Iron 20 |
-| **Hexweaver** | Mana: regenerates all the time | glass cannon: fire, frost and lightning from range; Rime Burst and Veil Step to escape | Cinder Bolt 1 · Rime Burst 2 · Arc Lash 4 · Veil Step 6 · Pyre Line 8 · Ember Comet 11 · Shardstorm 14 · Stormcall 17 · Heaven's Break 20 |
-| **Gravecaller** | Essence: gained from kills near you, never fades | general of the dead: raises skeletons from corpses, explodes the dead, curses the living | Bone Shards 1 · Bonewake 1 (needs a corpse) · Carrion Blast 4 · Marrow Lance 6 · Wilting Curse 8 · Ossuary Shell 11 · Barrow Golem 14 · Dread Wail 17 · Pale Legion 20 |
-
-Elements and status effects:
-- Fire burns, and fire kills crumble to ash.
-- Frost chills and then freezes, and frozen kills shatter.
-- Lightning shocks: the target takes 25 % more damage.
-- Shadow weakens.
-
-The Gravecaller's skeletons (up to 8) and golem follow in formation, step out of your way, fight whatever is near
-you, and come with you to the next area and the next session. A key pressed during a cast is remembered for a moment,
-and a dodge roll cancels a wind-up that has not landed yet.
-
-## Settings
-
-- **Graphics.** Quality preset, Show FPS, Screen shake, Brightness (60–160 %, lifts dark scenes such as rifts and
-  the Hollow) and Render scale (50–100 % of the preset's resolution, for weak GPUs). All of these apply without a
-  reload. The presets:
-
-  | | Low | Medium | High |
-  |---|---|---|---|
-  | Pixel ratio | 1×, at 85 % render scale | up to 1.5× | up to 2× |
-  | Antialiasing | none | MSAA 4× | MSAA 4× |
-  | Sun shadow map | 1024 | 2048 | 4096 |
-  | Bloom, film grain, depth of field | off | on | on |
-  | Dynamic lights | 4 | 8 | 12 |
-  | Shadow-casting point lights | 0 | 1 | 3 |
-  | Particles and grass | fewer | more | the most |
-
-- **Audio.** Volume for Master, Music, Effects, Ambience and Interface.
-- **Gameplay.** WASD movement, damage numbers, loot filter.
-- **Controls.** Rebinding for every action, plus a reset button.
-
-Settings are stored separately from saves (localStorage `ashfall.settings`).
-
-## Developer tools
-
-- **F2, developer panel** (in game). Shows fps and a graph, and has quality, teleport (every area and waypoint), god
-  mode and set level. It also has sections for Combat, Monsters (spawn packs, kill all), Skills, Talents,
-  Hexweaver, Gravecaller, Loot, Inventory, Equipment, Economy, NPCs, Quests, Difficulty, Bosses, Rift, World
-  (chests, shrines, weather, portal, waypoints), Modes, HUD, Audio and FX.
-- **F3, demo mode**, and **P, photo mode** (see Controls).
-- **URL parameters** for testing and recording, for example
-  `http://localhost:8000/?autostart=1&nointro=1&cls=ironclad&seed=1234&quality=medium`:
-
-  | Parameter | Effect |
-  |---|---|
-  | `autostart=1` | skip the title and start a new character right away |
-  | `nointro=1` | skip the narrated intro |
-  | `cls=ironclad\|hexweaver\|gravecaller` | class for `autostart` |
-  | `name=…` | hero name for `autostart` |
-  | `seed=…` | world / dungeon seed (default `1337`) |
-  | `quality=low\|medium\|high` | preset for this session (not saved) |
-  | `area=greyfields\|town\|belltower\|catacombs\|hollow\|ashthrone` | start area (title backdrop and `autostart`) |
-  | `level=n` | floor of a multi-level area (catacombs 1–3, hollow 1–2) |
-  | `nomonsters=1` | an empty world (no spawns) |
-  | `weather=ash\|rain\|storm` | force the Grey Fields weather (no cycle) |
-
-  Diagnostic switches used by the tests: `envkit=0` (procedural props instead of the GLB kits), `cutout=0` (no
-  occluder dissolve), `warmup=0` / `hexwarm=0` / `invwarm=0` (skip shader warm-ups), `fxgallery=1`, `mondebris=fx`.
-- **Console** (`ASHFALL.debug`):
-  - travel and setup: `teleport('catacombs', {level: 3})`, `teleport({x, z})`, `god(true)`, `setLevel(20)`,
-    `setQuality('high')`, `give({slot: 'weapon', rarity: 'legendary'})` (generates the item into the bag)
-  - inspection: `fps()` (fps, CPU ms, draw calls), `audio()`, `info()`
-  - fights: `spawnPack('mixed', 150)`, `killAll()`, `boss('varkhul')`, `guardian('ninefoldMaw')`, `startRift()`
-  - quests and progress: `quest(id, state)`, `quests()`, `flag(k, v)`, `difficulty('nightmare')`, `unlockAll()`,
-    `ending()`
-  - other systems: `talkTo('oda')`, `demo()`, `companion()`, `worldsys.weather('storm')`,
-    plus `catacombs.*` and `hollow.*` while those areas are loaded.
-
-## Tests (dev only)
-
-The tests need Node 22 (`export PATH=~/.nvm/versions/node/v22.21.1/bin:$PATH`), and Playwright is installed in
-`tools/`. Run everything from `tools/`. Every browser test drives real headless Chrome with the GPU and fails on any
-console error. Screenshots and JSON reports go to `tools/test/out/<test>/`.
-
-```sh
-cd tools
-node test/acceptance.mjs           # FINAL ACCEPTANCE (Brief #119, items 1-10): 3 classes x 30-pack with >= 4 skills,
-                                   # 150 monsters > 30 fps, legendary drop changes a skill, equip changes the model,
-                                   # 3 bosses with phases, salvage/sell/buy/gamble, portal + waypoints, rift + guardian,
-                                   # save survives reload, Low/Medium/High + sound. Report: out/acceptance/report.json
-                                   #   --only 1,2,5   --quick (fights only the Bell Warden)   --own   --jobs n
-node test/smoke.mjs                # boot, title, gameplay in Low/Medium/High, movement, dodge, UI, rebinding, save, fps
-node test/smoke.mjs --quick        # Medium only
-node test/pass2.mjs                # combat: first horde by real mouse input, 30-pack with >= 4 skills, every skill, input
-                                   # paths (Shift+LMB, buffering, dodge cancel), death mid-channel, 150/300 monsters
-node test/pass3.mjs                # loot loop: drops, labels, pickup, drag to paper doll, model change, legendary, filter
-node test/pass4.mjs                # classes: creation, level 1->20 unlocks, horde, every skill/mod/talent, 30-pack per class
-node test/journey.mjs              # full playthrough on the real areas: horde -> town -> bell tower -> catacombs -> cistern
-                                   # -> hollow -> Slagjaw -> Ash Throne -> Varkhul -> ending -> town
-                                   #   --from <stage> --to <stage> --cls <class>  (stages: start town chapel warden portal
-                                   #   cat1 cat2 cat3 mother hollow1 hollow2 throne ending)
-node test/townflow.mjs             # town by real clicks: economy, stash, difficulty, quests, portal + waypoints, rift,
-                                   # demo, companion, death, reload -> Continue   (--only econ,rift,...  --cls=  --quality=)
-node test/audio-tour.mjs           # music + ambience per area, footsteps, fight intensity, boss phases, 0 unknown sound ids
-node test/audio-check.mjs          # every sound id rendered, stress, suspend/resume, offline music renders
-node test/integration.mjs          # items API, loading-screen tips, equip visuals, env-kit instancing
-node --test test/unit/             # item generation, loot tables, names, blacksmith, data modules (Node only)
-```
-
-Per-system checks:
-
-```sh
-node test/town/town.mjs            # Emberwatch NPCs, dialogue, services, stash, gate, death -> town
-node test/economy/economy.mjs      # merchant / blacksmith / gambling / healer
-node test/worldsys/check.mjs       # destructibles, chests, shrines, waypoints, portal, weather
-node test/catacombs/check.mjs      # determinism, reachability, hidden rooms, Silt Abbot, cistern arena, stairs
-node test/catacombs/gen_unit.mjs   # dungeon generator (Node only)
-node test/hollow/flow.mjs          # chapel lock -> bell tower -> back; Slagjaw -> gate -> Ash Throne
-node test/bosses/bosses.mjs        # boss intro, bar, music, phases, respawn reset, slow-mo death, loot, guardian
-node test/bosses/defeat.mjs bellWarden   # a bot fights a boss at the area level (bellWarden | motherDrowned | varkhul)
-node test/progression/all.mjs      # quests, side quests, difficulty tiers, ending, quest UI
-node test/rift/rift.mjs            # rift run: obelisk -> timer -> progress -> guardian -> loot -> portal home
-node test/modes/modes.mjs          # demo mode, companion, photo mode
-node test/atmo/gallery.mjs         # every area at Low / Medium / High: screenshots, luminance, draw calls
-node test/atmo/perf150.mjs         # 150 monsters in the Grey Fields, catacombs, hollow and a storm (fps, calls, CPU)
-node test/hud-check.mjs            # every HUD state at 1600x900 and 1280x720
-node test/balance/sim.mjs          # loot economy vs monster curves (Node only)
-node test/view-asset.mjs assets/models/hero_ironclad.glb --cells "Idle@0,Run@0.5"   # GLB contact sheet
-```
-
-## Project structure
-
-```
-index.html            entry point (import map, #game canvas, #overlay2d canvas, #ui DOM layer)
-start.sh              single start command
-src/main.js           boot: creates systems, frame order, game flow, area registry, window.ASHFALL debug API
-src/core/             G (global context), loop, events, input, rng, settings, save, assets, procedural textures,
-                      quality presets, spatial hash, pool
-src/render/           engine, camera rig, light pool, post-processing, occlusion cutout, fx/ (particles, ash, flames,
-                      telegraphs, decals, beams, debris, damage numbers, mist)
-src/world/            area manager, nav grid (A*, flow field), props (procedural + instanced env-kit GLB pieces),
-                      terrain, spawns, areas/ (town, greyfields, belltower, catacombs, hollow, ashthrone, rift + kits),
-                      dungeon/ (seeded rooms-and-corridors generator + kit dressing, shared by catacombs and rifts)
-src/worldsys/         waypoints, town portal, interaction, destructibles, chests, shrines, weather
-src/entities/         player + player model, monsters/ (instanced rendering, AI, elites, death styles)
-src/combat/           damage, statuses, projectiles, telegraphs, health orbs, scaling
-src/skills/           the 27 class skills, minions, skill bar input, skills panel
-src/bosses/           Bell Warden, Mother of the Drowned, Varkhul, rift guardians (clip-timed moves, phases)
-src/npcs/             Emberwatch townsfolk: rigs with idle animations, hover names, click -> walk -> dialogue
-src/quests/           quests (main + side), markers, world quest objects
-src/rift/, src/modes/ rifts; demo mode + companion (shared bot brain)
-src/loot/, src/items/, src/inventory/   drops, ground loot, item generation, bag / paper doll / stash
-src/game/             stats, progression, talents, potions, economy, difficulty, kill streaks, feel
-src/ui/               title, intro, creation, loading, settings, pause, HUD, dialogue, economy panels, quests, map,
-                      photo mode, ending, developer panel
-src/audio/            synthesized audio: sound recipes rendered by workers, mixer, procedural music, ambience, hooks
-src/data/             classes, talents, items, difficulty, economy, shrines, text (dialogue, quests, lore, tips, ending)
-assets/               generated GLB models: heroes, equipment, monster / boss / NPC rigs, environment kits
-vendor/three/         three.js r186
-tools/                dev only, never loaded by the game: Playwright tests (tools/test), Blender scripts (tools/blender)
-docs/                 BRIEF.md (spec), DESIGN.md, ARCHITECTURE.md (code contract), ASSETS.md, AUDIO.md,
-                      contracts/ (per-pass interfaces), PASSLOG.md (what each pass built and verified)
-```
-
-## Status
-
-The game was built in passes; `docs/PASSLOG.md` records what each pass built and verified, and `docs/REPORT.md` is the
-final report (what was built, acceptance results, simplifications, known issues).
-- Pass 1: engine, camera, lighting, post-processing, input, saves, settings, menus, movement, the Grey Fields and the
-  synthesized audio.
-- Pass 2: combat, 17 monster types (12 enemy types, 3 mini-bosses, 2 minion types) with AI, elites and death styles,
-  the first-minute horde, the Ironclad and the HUD.
-- Pass 3: loot, inventory, stash, talents, the Hexweaver and the Gravecaller.
-- Pass 4: class balance and feel.
-- Passes 5–9 (one compressed pass): Emberwatch with NPCs and dialogue, the economy, the world systems (waypoints,
-  portals, destructibles, chests, shrines, weather), the bell tower, the catacombs, the Burning Hollow and the Ash
-  Throne with three bosses and three mini-bosses, quests and difficulty tiers, rifts, demo mode and the companion,
-  the ending, and the atmosphere, audio and performance pass.
-
-All code, models, textures, music and text are original and were made for this project.
+> **Project status:** Active development. The browser version is a playable development build. Features, content, balance, and interfaces may change as the project evolves. The repository also contains systems and tools that are still being developed and should not automatically be interpreted as finished player-facing features.
 
 ---
 
-## 📚 Konzepte & Dokumentation (Singleplayer & Multiplayer)
+## Contents
 
-Im Verzeichnis [`documents/`](file:///f:/Emberwild/documents/) sind alle weiterführenden Spieldesign- und Architekturkonzepte strukturiert hinterlegt:
+- [Project at a glance](#project-at-a-glance)
+- [Repository components](#repository-components)
+- [Run locally](#run-locally)
+- [Optional application server](#optional-application-server)
+- [Browser game](#browser-game)
+- [Vaelith portal](#vaelith-portal)
+- [World and procedural generation](#world-and-procedural-generation)
+- [Quests and narrative systems](#quests-and-narrative-systems)
+- [Building studio](#building-studio)
+- [Game systems](#game-systems)
+- [Development and validation tools](#development-and-validation-tools)
+- [Project structure](#project-structure)
+- [Technical overview](#technical-overview)
+- [Configuration and data](#configuration-and-data)
+- [Documentation](#documentation)
+- [Development principles](#development-principles)
 
-### 📂 [`documents/singleplayer/`](file:///f:/Emberwild/documents/singleplayer/) — Kern-Architektur & Singleplayer
-- **`01_ARCHITEKTUR_ANALYSE.md`**: Codebase-Audit, Three.js-Rendering, ECS/Entity-System, Game-Loop.
-- **`02_ERWEITERBARKEIT_KERNBEREICHE.md`**: Modulare Schnittstellen für Combat, Skills, Quests, Loot und Audio.
-- **`03_FEATURE_UND_MECHANIK_VORSCHLAEGE.md`**: Nekromantie, Aschekrieger, Resonanzen, Crafting & Zucht.
-- **`04_KONZEPT_FUSION_ASHFALL_UND_LIVING_KINGDOM.md`**: Die Krone (Siedlungsbau), 12 Schreine, Reiten & AI-Krisen-Direktor.
-- **`05_ASSET_INTEGRATION_UND_PIPELINE.md`**: Pipeline für Quaternius Farm- & Wildtiere, Synty-Rüstungen und Icons.
+---
 
-### 🌐 [`documents/multiplayer/`](file:///f:/Emberwild/documents/multiplayer/) — MMO, Territorien & Welten-Architektur
-- **`00_UEBERSICHT_UND_MASTERPLAN.md`**: Gesamtübersicht, Kernphilosophie (Solo vs. Clan), Makro-zu-Mikro-Schleife.
-- **`01_WELTKARTE_UND_ZONEN_ARCHITEKTUR.md`**: Azgaar-Pipeline, Kontinental-Raster, physische Reiserouten, 2.5D-Zonenwechsel.
-- **`02_GILDEN_CLANS_UND_TERRITORIEN.md`**: Bünde der Flamme, Ränge, Gilden-Schatzkammer, Bannsteine, der Friedliche Solo-Weg.
-- **`03_DIPLOMATIE_HANDEL_UND_UNTERSTUETZUNG.md`**: Friedenspakte, Allianzen, Flammen-Portale, Handelskarawanen & Basar.
-- **`04_KAMPF_BELAGERUNGEN_UND_GVG.md`**: Dreistufige Schrein-Belagerungen, Kriegsfenster (kein Offline-Raiding), PvP-Karma.
-- **`05_SERVER_EVENTS_UND_WELTBOSSE.md`**: Weltereignisse: The Great Cinderfall, Titan Ignis, Konklave der Ersten Flamme.
-- **`06_PERFORMANZ_NETZWERK_UND_CODE_STRUKTUR.md`**: Authoritativer Server-Cluster (20 Hz), Prediction & Interpolation, Sharding, 60 FPS.
-- **`07_LEVELDESIGN_GENERIERUNG_UND_DEV_EDITOR.md`**: Deterministisch-hybride Generierung, On-Demand Lifecycle, In-Game Dev-Map-Editor.
-- **`08_ENTSCHEIDUNGSFRAGEN_UND_WEICHENSTELLUNGEN.md`**: Strategische Weichenstellungen: Welttopologie, Servermodell, Territoriumskosten, PvP-Regeln & Roadmap.
+## Project at a glance
 
+| Area | Description |
+|---|---|
+| Project | Vaelith – The Fractured Veil |
+| Repository | [AmFearLiath/Emberwild](https://github.com/AmFearLiath/Emberwild) |
+| Game technology | JavaScript ES modules, Three.js and WebGL |
+| Portal | HTML, CSS and JavaScript ES modules |
+| Rendering library | Three.js r186, stored locally in `vendor/three/` |
+| World data | Procedural and authored data, including an Azgaar-derived world manifest |
+| Languages | German and English in the portal and game localization |
+| Local preview | Python 3 static development server |
+| Optional backend | Node.js server with built-in Node modules |
+| Current configuration | Development build; see `config.json` |
+
+The repository name is retained as its GitHub identity. The project and player-facing experience are presented as **Vaelith – The Fractured Veil**.
+
+## Repository components
+
+The repository currently contains four closely related parts:
+
+### 1. Browser game
+
+The interactive 3D game is served from `play.html` and bootstrapped by `src/main.js`.
+
+Its systems include:
+
+- A Three.js rendering and game runtime.
+- Player characters, creatures, NPCs and world interactions.
+- Combat, skills, talents, items, equipment, loot and progression.
+- Quests, dialogue, narrative events and character state.
+- Procedural outdoor regions, settlements and dungeons.
+- Day/night progression, weather, lighting, atmosphere and audio.
+- Inventory, economy, crafting-related interactions and other game interfaces.
+- Developer and administration interfaces.
+
+### 2. Vaelith web portal
+
+The repository root page, `index.html`, opens the Vaelith portal.
+
+The portal provides:
+
+- **The Awakening** – the introductory presentation and narrative entry point.
+- **The World** – an interactive overview of the realms and regions.
+- **The Archives** – a searchable knowledge archive connected to game catalogues.
+- **The Architect** – the embedded 3D building studio.
+- **The Sanctuary** – the player/account area and game entry point.
+- German and English localization.
+- Multiple visual themes and optional portal sound and atmosphere effects.
+
+Portal navigation uses hash-based routes, for example `#/archives` and `#/architect`.
+
+### 3. The Architect – 3D building studio
+
+The building studio can run inside the portal without starting the main game loop.
+
+It includes systems for:
+
+- Modular building components and part registries.
+- Multi-storey structures and configurable floor heights.
+- Component placement, transforms, rotation and snapping.
+- Architectural styles, material palettes and tinting.
+- Blueprint metadata, bounds, statistics and validation.
+- Blueprint serialization and shareable export.
+- Demo access and permission-aware saving.
+
+The studio is designed as a reusable tool rather than a single in-game construction screen.
+
+### 4. Optional application server
+
+`server/vaelith-server.mjs` provides the Node.js application server.
+
+The server is responsible for capabilities such as:
+
+- Serving approved public application files.
+- Discord OAuth2 authorization-code login.
+- Optional local accounts and server-side password hashing.
+- Session cookies and request protection.
+- Role- and permission-based access.
+- Portal configuration and editorial data.
+- Blueprint persistence.
+- A secured bot API.
+
+The local static preview and the application server are separate ways of running the repository. Use the application server when you need its server-backed features.
+
+---
+
+## Run locally
+
+### Requirements
+
+For the browser game and portal:
+
+- A current desktop version of Chrome or another modern Chromium-based browser.
+- WebGL support and hardware acceleration enabled.
+- Python 3 for the included local development server.
+
+For the optional application server:
+
+- Node.js 18 or newer.
+- A configured `.env` file for integrations that require secrets.
+
+For the development scripts:
+
+- Node.js 22 is recommended.
+- Individual tools may have additional requirements; check the relevant script before running it.
+
+### Start on Windows
+
+Run:
+
+```bat
+start.bat
+```
+
+The script starts the local development server on port `8000` and opens the portal in the browser.
+
+### Start on Linux or macOS
+
+From the repository root:
+
+```bash
+chmod +x start.sh
+./start.sh
+```
+
+The included server listens on `127.0.0.1:8000`.
+
+To use another port:
+
+```bash
+PORT=9000 ./start.sh
+```
+
+Then open:
+
+- Portal: [http://localhost:8000/](http://localhost:8000/)
+- Game directly: [http://localhost:8000/play.html](http://localhost:8000/play.html)
+- Administration interface: [http://localhost:8000/admin.html](http://localhost:8000/admin.html)
+
+Replace `8000` with the selected port if you changed it.
+
+The local preview server is implemented in `tools/serve.py`. It applies cache rules intended for development: code and data files are revalidated, while larger static assets may be cached.
+
+### No frontend build step
+
+The browser application uses native JavaScript ES modules and an import map. Three.js is loaded from the repository's local `vendor/three/` directory.
+
+There is no frontend bundling step required to launch the local preview.
+
+---
+
+## Optional application server
+
+The Node.js server adds backend functionality that the static preview server does not provide.
+
+Start it from the repository root:
+
+```bash
+node server/vaelith-server.mjs
+```
+
+By default, the server uses port `8000` and binds to `127.0.0.1`. Its configuration can be supplied through environment variables and the repository's `config.json`.
+
+### Environment configuration
+
+Start with the example file:
+
+```bash
+cp .env.example .env
+```
+
+On Windows, copy `.env.example` to `.env` using Explorer or:
+
+```bat
+copy .env.example .env
+```
+
+Configure only the integrations you intend to use. The example file documents the available Discord, server, and database-related environment variables.
+
+**Security rules:**
+
+- Never commit `.env` or real credentials.
+- Never expose client secrets, bot tokens, database passwords or API keys to browser code.
+- Do not place secret-bearing files in a publicly served directory.
+- Use HTTPS and a correctly configured public origin when deploying outside localhost.
+- Review role assignments, registration policy, Discord settings and game-access policy before exposing a deployment publicly.
+
+The server source documents its routes, storage layer, session handling and permission model. The current storage implementation uses JSON files under `server/data/`; the database configuration should not be interpreted as proof that a MySQL-backed storage adapter is already active.
+
+---
+
+## Browser game
+
+The browser game is launched from `play.html`. The main bootstrap is `src/main.js`.
+
+The game is a 3D action-RPG set in the world of Vaelith. Its development build brings together exploration, combat, character progression, regional content, quests and world interaction.
+
+### Current system areas
+
+- **Characters and progression:** player setup, character state, levels, attributes and progression.
+- **Combat:** damage handling, status effects, projectiles, attack telegraphs and combat feedback.
+- **Skills and talents:** class skill systems, skill assignment, talent progression and the Resonance Weave interface.
+- **Creatures and NPCs:** creature management, AI, villagers, named characters and dialogue.
+- **Items and equipment:** item catalogues, item generation, inventory, equipment, drops and rewards.
+- **Quests:** authored quests, generated narrative offers, objectives, choices, conditions and follow-up stories.
+- **World interaction:** interactable objects, waypoints, regional nodes, portals and other world systems.
+- **Atmosphere:** day/night cycle, weather, biome palettes, lighting, particles and synthesized audio.
+- **Developer support:** in-game diagnostics, debug controls and development-oriented interfaces.
+
+The exact content and availability of individual systems can change between development revisions.
+
+### Save data
+
+The game uses its save system and browser storage for local development. Browser storage is tied to the browser profile and origin. Clearing site data or changing the origin can make local saves unavailable.
+
+Do not treat local browser saves as a substitute for server-side backups.
+
+---
+
+## Vaelith portal
+
+The portal is the default entry point at `index.html`.
+
+Its main controller is `src/portal/vaelithPortal.js`. Related modules handle localization, themes, soundscape, weather effects, world-zone presentation, the archive and the building studio.
+
+### Portal themes
+
+The theme engine currently defines:
+
+- **The Veil** – atmospheric, mystical and immersive.
+- **The Archive** – calm, readable and information-oriented.
+- **The Resonance** – energetic and focused on the magical network.
+- **The Ancient** – monumental, archaic and architectural.
+
+### The Archives
+
+The archive reads from the game's catalogues and presents information such as:
+
+- Items and materials.
+- Equipment and recipes.
+- Quests and chronicles.
+- NPCs and creatures.
+- Skills, magic and effects.
+- Buildings and construction components.
+- World and lore information.
+
+Editorial annotations are designed to complement authoritative game data without overwriting the underlying catalogues.
+
+### The Sanctuary
+
+The player area connects portal identity and account information with the game entry flow. Available account functionality depends on whether the optional application server is running and configured.
+
+---
+
+## World and procedural generation
+
+The world systems combine authored world data with deterministic and on-demand generation.
+
+### World map and regions
+
+The world data is represented in the game data layer, including `src/data/world_manifest.json` and related index and naming modules.
+
+The current world concept distinguishes:
+
+- **Ardun**, the surface world.
+- **Uldrun**, the world beneath the surface.
+- The magical network and its resonance nodes, which connect regions and influence their state.
+- Open and veiled regions with different levels of access and knowledge.
+
+The world-zone presentation is handled separately from the runtime generation of explorable game areas.
+
+### Provincial zones
+
+`src/world/areas/provinceZone.js` builds explorable provincial environments using province data and biome-specific configuration.
+
+The generator includes systems for:
+
+- Biome-dependent terrain and atmosphere.
+- Seeded placement of points of interest.
+- A central resonance-node area.
+- Resource and exploration locations.
+- Roads, navigation data and local landmarks.
+- Settlement placement and inhabitants.
+- Danger-scaled encounters and regional state.
+
+### Villages and settlements
+
+`src/world/village.js` contains the village layout generator.
+
+The layout logic considers:
+
+- A central square and local street network.
+- Building footprints and clearances.
+- Road corridors that must remain unobstructed.
+- Houses, yards and service buildings.
+- Market and community locations.
+- Fields, props and lighting.
+- Navigation checks for generated paths.
+
+The goal is to create settlements that remain readable and traversable, rather than scattering decorative objects without regard for their function.
+
+### Terrain and environment
+
+`src/world/terrain.js` provides shared terrain helpers, including seeded noise, polygon distance functions, splat painting and ground/grass/sky construction.
+
+Biome palettes and environment systems control lighting, fog, color grading, particles and other atmospheric properties.
+
+### Dungeons
+
+The repository contains procedural dungeon generation and mesh-building modules under `src/engine/dungeon/`. Generation is seed-based, allowing a generated layout to be reproduced from its input seed.
+
+---
+
+## Quests and narrative systems
+
+The quest architecture supports both authored quest content and generated stories.
+
+### Quest packs
+
+The quest-pack modules under `src/quests/packs/` separate quest data from the code that interprets it.
+
+The system includes:
+
+- A shared vocabulary for areas, places, objectives and supported content.
+- Quest definitions and normalization.
+- A condition expression language.
+- Branches, choices and conditional dialogue pages.
+- Reward calculation.
+- Localization support.
+- Compilation into the structures used by the game.
+- Validation and development tooling.
+
+Conditions can refer to quest progress, character flags, level, class, bonds, discovered story threads, regional node state, inventory currency and time-of-day states.
+
+### Generated narrative arcs
+
+The saga system under `src/quests/sagas/` creates story plans from templates and world state.
+
+Its architecture includes:
+
+- Narrative arc definitions.
+- Context-sensitive arc selection.
+- Seeded character and location selection.
+- Encounter insertion.
+- Conditional stages and choices.
+- Branch and sequel handling.
+- Persistent plans so an accepted story does not change when templates are edited later.
+- Runtime presentation and tracking.
+
+The intention is to make local stories feel connected to the state of the world and to the people who inhabit it.
+
+---
+
+## Building studio
+
+The 3D building studio is available from the portal under **The Architect**. It can also be developed independently of the main game runtime.
+
+Main implementation areas:
+
+| File or directory | Responsibility |
+|---|---|
+| `src/workshop/buildingWorkshop.js` | Main 3D building and placement workflow |
+| `src/workshop/workshopUI.js` | Studio interface |
+| `src/workshop/buildingLibrary.js` | Building library integration |
+| `src/workshop/blueprintSchema.js` | Blueprint structure, statistics and validation |
+| `src/workshop/buildingAssembly.js` | Composition of 3D building meshes |
+| `src/worldsys/buildingBlueprints.js` | Part registry, styles and material definitions |
+| `src/portal/vaelithArchitectPage.js` | Portal integration and studio lifecycle |
+
+Blueprints contain metadata and a structured building definition. The schema tracks component transforms, floors, entry information, bounds and derived statistics.
+
+Guest/demo use and persistent saving are separate capabilities. Server-backed saving depends on the application server and the relevant account permissions.
+
+---
+
+## Game systems
+
+The game code is organized by responsibility. The following is a high-level overview; the source tree is the authoritative reference for the current implementation.
+
+| System | Main location |
+|---|---|
+| Game bootstrap and orchestration | `src/main.js` |
+| Shared game context and events | `src/core/` |
+| Runtime engine, camera and input | `src/engine/` |
+| Rendering, lighting and visual effects | `src/render/` |
+| World, terrain, navigation and areas | `src/world/` |
+| World interactions and regional systems | `src/worldsys/` |
+| Player, creatures and animals | `src/entities/` |
+| Combat and status effects | `src/combat/` |
+| Skills | `src/skills/` |
+| Talents and progression | `src/game/` |
+| Items and item APIs | `src/items/`, `src/core/catalog/` |
+| Loot | `src/loot/` |
+| Inventory and equipment | `src/inventory/` |
+| NPCs and dialogue presentation | `src/npcs/`, `src/ui/` |
+| Quests and narrative runtime | `src/quests/` |
+| Bosses and encounters | `src/bosses/` |
+| Rifts and companion/demo modes | `src/rift/`, `src/modes/` |
+| Audio | `src/audio/` |
+| Account and administration | `src/auth/`, `src/admin/` |
+| Portal | `src/portal/` |
+| Building studio | `src/workshop/` |
+
+---
+
+## Development and validation tools
+
+The `tools/` directory contains development utilities. These scripts are not part of the browser runtime.
+
+### Quest saga checks
+
+From the repository root:
+
+```bash
+node tools/check_sagas.mjs
+```
+
+The script generates and validates narrative plans across the available open provinces. The number of runs per province can be supplied as an argument:
+
+```bash
+node tools/check_sagas.mjs 40
+```
+
+To print a particular arc:
+
+```bash
+node tools/check_sagas.mjs show <arc-id> [seed]
+```
+
+Use an arc ID defined in `src/quests/sagas/generator.js`.
+
+### Talent checks
+
+```bash
+node tools/check_talents.mjs
+```
+
+### World map compilation
+
+The repository includes a world-map compilation script:
+
+```bash
+node tools/compile_worldmap.js
+```
+
+The current script in the repository is named `tools/compile_worldmap.js`; the npm script alias is `compile:map`.
+
+### JavaScript syntax check
+
+The package manifest defines a basic syntax-check command:
+
+```bash
+npm run check
+```
+
+This command checks the files listed in `package.json`; it is not a full integration or gameplay test suite.
+
+### Additional tools
+
+Other scripts cover tasks such as:
+
+- Character and asset utilities.
+- Backup creation and engine backup workflows.
+- World-name and map-data generation.
+- Locale expansion.
+- Thumbnail generation.
+- Settlement code maintenance.
+- Local development serving.
+- Browser-based rendering and inspection helpers.
+
+Read each script before running it. Some tools modify generated data or project files.
+
+---
+
+## Project structure
+
+A simplified view of the current repository:
+
+```text
+.
+├── admin.html                 Administration interface
+├── index.html                 Vaelith portal entry point
+├── play.html                  Browser game entry point
+├── start.bat                  Windows local preview launcher
+├── start.sh                   Linux/macOS local preview launcher
+├── config.json                Application configuration
+├── .env.example               Environment variable template
+│
+├── api/                       Static API fallback responses
+├── server/
+│   └── vaelith-server.mjs     Optional Node.js application server
+│
+├── assets/
+│   ├── models/                3D models and environment kits
+│   ├── textures/              Textures and visual resources
+│   └── portal/                Portal artwork and imagery
+│
+├── vendor/
+│   └── three/                 Local Three.js distribution
+│
+├── src/
+│   ├── admin/                 Administration UI
+│   ├── audio/                 Synthesized audio and music
+│   ├── auth/                  Client-side account integration
+│   ├── bosses/                Boss and guardian systems
+│   ├── combat/                Combat runtime
+│   ├── core/                  Shared context, events and catalogues
+│   ├── data/                  World, character and game data
+│   ├── engine/                Runtime engine and dungeon generation
+│   ├── entities/               Player, creatures and animals
+│   ├── game/                  Progression and game mechanics
+│   ├── inventory/             Inventory and equipment
+│   ├── items/                 Item definitions and APIs
+│   ├── loot/                  Loot generation and drops
+│   ├── modes/                 Companion and demo modes
+│   ├── npcs/                  NPC runtime
+│   ├── portal/                Vaelith portal and subpages
+│   ├── quests/                Quest packs and narrative systems
+│   ├── render/                Rendering and visual effects
+│   ├── rift/                  Rift gameplay
+│   ├── skills/                Skills and skill runtime
+│   ├── ui/                    Game interfaces and styles
+│   ├── workshop/              3D building studio
+│   ├── world/                 Terrain, areas and settlements
+│   └── worldsys/              World interaction and building data
+│
+├── documents/                 Design documents, world concepts and story notes
+├── docs/                      Technical architecture and asset/audio documentation
+├── scripts/                   Repository maintenance scripts
+└── tools/                     Development and validation utilities
+```
+
+The tree is intentionally simplified. Consult the repository for the complete and current file list.
+
+---
+
+## Technical overview
+
+### Frontend
+
+- Native JavaScript ES modules.
+- Three.js r186, loaded locally through an import map.
+- WebGL rendering.
+- HTML and CSS interfaces.
+- No frontend bundler is required for the local development flow.
+
+### Backend
+
+- Node.js built-in modules in `server/vaelith-server.mjs`.
+- JSON-file storage under `server/data/` in the current implementation.
+- Optional Discord OAuth2 integration.
+- Server-side session and permission handling.
+
+### Deterministic generation
+
+World and narrative generation use seeded inputs where reproducibility matters. This allows generated layouts and story plans to be reproduced and validated during development.
+
+### Localization
+
+The portal and game maintain localization data for German and English. Portal interface/editorial localization and game catalog text are handled in separate layers.
+
+---
+
+## Configuration and data
+
+Important configuration and data locations:
+
+| Path | Purpose |
+|---|---|
+| `config.json` | Local application configuration |
+| `.env.example` | Documented environment variable template |
+| `server/data/` | Runtime server data; created/used by the application server |
+| `src/data/` | Game data, world manifest, names, catalogues and localization |
+| `src/core/catalog/` | Catalog interfaces and portal-facing game data |
+| `assets/` | Models, textures, sounds and portal media |
+| `documents/` | World, story, quest, settlement and feature concepts |
+| `docs/` | Technical documentation |
+
+Do not edit generated world data casually. Check the associated source data and compilation scripts first, and keep deterministic generation rules consistent.
+
+---
+
+## Documentation
+
+The repository contains two main documentation collections.
+
+### Technical documentation – `docs/`
+
+- `ARCHITECTURE.md` – runtime architecture and code contracts.
+- `ASSETS.md` – asset inventory and integration notes.
+- `AUDIO.md` – audio system documentation.
+- `BRIEF.md`, `DESIGN.md` and other historical design notes may describe earlier project states. Verify their relevance against the current source before treating them as implementation truth.
+
+### Design and world documentation – `documents/`
+
+The `documents/` directory contains the evolving design reference, including:
+
+- World concept and regional structure.
+- Story and narrative foundations.
+- Quest system documentation.
+- Settlement and building concepts.
+- Single-player and multiplayer architecture proposals.
+- Item and gameplay design material.
+- Development plans and implementation notes.
+
+Some documents are proposals, explorations or historical snapshots rather than descriptions of finished code. The running source code is authoritative for what is currently implemented.
+
+---
+
+## Development principles
+
+The project aims to follow these principles:
+
+1. **World consistency:** mechanics, regions, characters and narrative should support the same coherent world.
+2. **Readable procedural generation:** generated content must remain navigable, understandable and visually intentional.
+3. **Determinism where it matters:** world layouts and narrative plans should be reproducible from their seeds and inputs.
+4. **Separation of concerns:** game runtime, portal, editor, data catalogues and backend should have clear responsibilities.
+5. **Data-driven content:** quests, catalogues, world definitions and building parts should be maintainable without rewriting their runtime systems.
+6. **No fake functionality:** a visible control or documented feature should correspond to a real implementation; work in progress must be identified as such.
+7. **Preserve source data:** generated output, authored source data and editorial annotations should not overwrite one another unintentionally.
+8. **Security by design:** secrets stay on the server, and authorization decisions for persistent or privileged operations must be enforced server-side.
+
+---
+
+## License and assets
+
+Check the repository's license and the relevant asset documentation before redistributing the project or individual assets. Third-party libraries and any externally sourced assets remain subject to their own licenses.
+
+---
+
+**Vaelith – The Fractured Veil**  
+*A world connected by resonance. A story shaped by the choices made within it.*
