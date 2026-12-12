@@ -29,8 +29,8 @@ export const TOWN_STRUCTURE_DEFS = [
       { node: 'woodpile', lx: -4.6, ly: 0, lz: -4.1, rot: 0.7 },
     ],
     lights: [
-      { lx: 0, ly: 1.9, lz: 0, color: 0xffa24a, intensity: 18, distance: 18, flicker: 0.14 },
-      { lx: 0, ly: 0.9, lz: 0, color: 0xff7a2a, intensity: 6, distance: 5.5, flicker: 0.22 },
+      { lx: 0, ly: 2.1, lz: 0, color: 0xffa24a, intensity: 6.5, distance: 15, flicker: 0.14 },
+      { lx: 0, ly: 1.1, lz: 0, color: 0xff7a2a, intensity: 2.2, distance: 5.5, flicker: 0.20 },
     ],
     flames: [
       { lx: 0, ly: 0.35, lz: 0, scale: 0.82 },
@@ -57,7 +57,7 @@ export const TOWN_STRUCTURE_DEFS = [
       { node: 'waypoint_stone', customGlb: 'assets/models/custom/portal_station_obelisk.glb', lx: 0, ly: 0, lz: 0, rot: 0 },
     ],
     lights: [
-      { lx: 0, ly: 2.5, lz: 0, color: 0x6ab8ff, intensity: 16, distance: 10, flicker: 0.03 },
+      { lx: 0, ly: 2.5, lz: 0, color: 0x6ab8ff, intensity: 6.0, distance: 10, flicker: 0.03 },
     ],
     isWaypoint: true,
   },
@@ -75,10 +75,10 @@ export const TOWN_STRUCTURE_DEFS = [
       { node: 'portal_ring', customGlb: 'assets/models/custom/portal_travel_gate.glb', lx: 0, ly: 0, lz: 0, rot: 0, scale: 1.0 },
     ],
     lights: [
-      { lx: 0, ly: 2.2, lz: 0, color: 0xff6622, intensity: 18, distance: 9, flicker: 0.05 },
+      { lx: 0, ly: 2.2, lz: 0, color: 0xff6622, intensity: 6.5, distance: 9, flicker: 0.05 },
     ],
     flames: [
-      { lx: 0, ly: 0.35, lz: 0, scale: 1.2, color: 0xff7722 },
+      { lx: 0, ly: 0.35, lz: 0, scale: 0.75, color: 0xff7722 },
     ],
     isTownPortal: true,
   },
@@ -146,7 +146,7 @@ export const TOWN_STRUCTURE_DEFS = [
       { node: 'barrels_stack', lx: 3.8, ly: 0, lz: -3.5, rot: -0.2 },
     ],
     lights: [
-      { lx: 0, ly: 2.6, lz: 0, color: 0xffb764, intensity: 14, distance: 8, flicker: 0.1 },
+      { lx: 0, ly: 2.25, lz: 0, color: 0xffb764, intensity: 4.5, distance: 8, flicker: 0.1 },
     ],
     isStall: true,
   },
@@ -167,7 +167,7 @@ export const TOWN_STRUCTURE_DEFS = [
       { node: 'fence_town', lx: -4.8, ly: 0, lz: -6.0, rot: PI / 2 },
     ],
     lights: [
-      { lx: 0, ly: 2.2, lz: 0, color: 0x9be88a, intensity: 10, distance: 7, flicker: 0.15 },
+      { lx: 0, ly: 2.2, lz: 0, color: 0x9be88a, intensity: 4.5, distance: 7, flicker: 0.15 },
     ],
     flames: [
       { lx: -3.4, ly: 0.4, lz: 1.6, scale: 0.25 },
@@ -189,7 +189,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0,
     radius: 3.5,
     pieces: [{ node: 'house_b', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
   {
     id: 'town_house_2',
@@ -201,7 +201,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0,
     radius: 3.2,
     pieces: [{ node: 'house_a', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
   {
     id: 'town_house_3',
@@ -213,7 +213,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0.05,
     radius: 3.2,
     pieces: [{ node: 'house_a', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
   {
     id: 'town_house_4',
@@ -225,7 +225,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0,
     radius: 3.5,
     pieces: [{ node: 'house_c', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
   {
     id: 'town_house_5',
@@ -237,7 +237,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: PI,
     radius: 3.2,
     pieces: [{ node: 'house_a', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
   {
     id: 'town_house_6',
@@ -249,7 +249,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: -PI / 2,
     radius: 3.5,
     pieces: [{ node: 'house_b', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
   {
     id: 'town_house_7',
@@ -261,7 +261,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: -PI / 2,
     radius: 3.5,
     pieces: [{ node: 'house_c', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
   {
     id: 'town_house_8',
@@ -273,7 +273,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: -PI / 2,
     radius: 3.2,
     pieces: [{ node: 'house_a', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
   {
     id: 'town_house_9',
@@ -285,7 +285,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: PI / 2,
     radius: 3.2,
     pieces: [{ node: 'house_a', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 14, distance: 8 }],
+    lights: [{ lx: 0, ly: 2.5, lz: 0, color: 0xffcc77, intensity: 5.5, distance: 8 }],
   },
 
   // 9. RIFT-OBELISK DES SCHICKSALS
@@ -301,7 +301,7 @@ export const TOWN_STRUCTURE_DEFS = [
       { node: 'portal_ring', customGlb: 'assets/models/custom/portal_rift_obelisk.glb', lx: 0, ly: 0, lz: 0, rot: 0, scale: 1.0 },
     ],
     lights: [
-      { lx: 0, ly: 2.2, lz: 0, color: 0xaa66ff, intensity: 22, distance: 9, flicker: 0.08 },
+      { lx: 0, ly: 2.2, lz: 0, color: 0xaa66ff, intensity: 7.0, distance: 9, flicker: 0.08 },
     ],
     isRiftObelisk: true,
   },
@@ -336,7 +336,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0.5,
     radius: 1.2,
     pieces: [{ node: 'brazier', lx: 0, ly: 0, lz: 0, rot: 0, scale: 1.1 }],
-    lights: [{ lx: 0, ly: 1.6, lz: 0, color: 0xffaa50, intensity: 34, distance: 12, flicker: 0.12 }],
+    lights: [{ lx: 0, ly: 1.6, lz: 0, color: 0xffaa50, intensity: 8.5, distance: 11, flicker: 0.12 }],
     flames: [{ lx: 0, ly: 0.8, lz: 0, scale: 0.9 }],
   },
   {
@@ -348,7 +348,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0.5,
     radius: 1.2,
     pieces: [{ node: 'brazier', lx: 0, ly: 0, lz: 0, rot: 0, scale: 1.1 }],
-    lights: [{ lx: 0, ly: 1.6, lz: 0, color: 0xffaa50, intensity: 34, distance: 12, flicker: 0.12 }],
+    lights: [{ lx: 0, ly: 1.6, lz: 0, color: 0xffaa50, intensity: 8.5, distance: 11, flicker: 0.12 }],
     flames: [{ lx: 0, ly: 0.8, lz: 0, scale: 0.9 }],
   },
 
@@ -362,7 +362,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: PI,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
   {
     id: 'town_lamp_2',
@@ -373,7 +373,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: PI,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
   {
     id: 'town_lamp_3',
@@ -384,7 +384,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: -PI / 2,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
   {
     id: 'town_lamp_4',
@@ -395,7 +395,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: PI / 2,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
   {
     id: 'town_lamp_5',
@@ -406,7 +406,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: -PI / 2,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
   {
     id: 'town_lamp_6',
@@ -417,7 +417,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: -PI / 4,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
   {
     id: 'town_lamp_7',
@@ -428,7 +428,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: PI,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
   {
     id: 'town_lamp_8',
@@ -439,7 +439,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
   {
     id: 'town_lamp_9',
@@ -450,7 +450,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0,
     radius: 1.0,
     pieces: [{ node: 'lamp_post', lx: 0, ly: 0, lz: 0, rot: 0 }],
-    lights: [{ lx: 0, ly: 2.4, lz: 0, color: 0xffb764, intensity: 16, distance: 9 }],
+    lights: [{ lx: 0, ly: 2.15, lz: 0, color: 0xffb764, intensity: 5.0, distance: 9 }],
   },
 
   // 12. BÄUME & FLORALE ZIERDE IM BURGHOF (VOLLSTÄNDIG VERSCHIEB- & PLATZIERBAR)

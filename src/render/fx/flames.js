@@ -49,15 +49,15 @@ const FRAG = /* glsl */`
     float shape = clamp(body * (0.7 + tongues * 0.8) - y * y * 0.55, 0.0, 1.0);
     shape *= smoothstep(0.0, 0.08, y);
     float core = smoothstep(0.35, 0.95, shape) * (1.0 - y * 0.8);
-    vec3 deep = vec3(0.75, 0.1, 0.01);
-    vec3 mid = vec3(1.0, 0.36, 0.04);
-    vec3 hot = vec3(1.0, 0.72, 0.32);
+    vec3 deep = vec3(0.70, 0.09, 0.01);
+    vec3 mid = vec3(0.96, 0.34, 0.04);
+    vec3 hot = vec3(1.0, 0.64, 0.24);
     vec3 c = mix(deep, mid, smoothstep(0.05, 0.5, shape));
     c = mix(c, hot, core);
     c = mix(c, c.bgr * vec3(0.4, 0.8, 1.6), vParams.z);
-    float halo = exp(-pow(length(vec2((uv.x - 0.5) * 1.6, (y - 0.22) * 1.3)) * 2.4, 2.0)) * 0.07;
+    float halo = exp(-pow(length(vec2((uv.x - 0.5) * 1.6, (y - 0.22) * 1.3)) * 2.4, 2.0)) * 0.028;
     float flick = 0.9 + 0.1 * sin(t * 13.0) * sin(t * 7.3);
-    vec3 outc = (c * shape * 1.55 + vec3(1.0, 0.4, 0.08) * halo) * vParams.y * flick;
+    vec3 outc = (c * shape * 0.88 + vec3(1.0, 0.38, 0.08) * halo) * vParams.y * flick;
     gl_FragColor = vec4(outc * (1.0 - vFog), 1.0);
   }`;
 

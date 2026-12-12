@@ -110,9 +110,9 @@ export default {
     T.line('palisade_straight', H, -H + 2.5, H, H - 1, -PI / 2);
     T.line('palisade_straight', -H + 2.5, H, H - 1, H, PI);
     if (!wallSystem.towersLoaded) {
-      for (const [x, z] of [[-H, -H], [H, -H], [-H, H]]) T.lit('town_wall_tower', x, z, { rot: Math.atan2(-x, -z) }, { intensity: 22, distance: 10 });
+      for (const [x, z] of [[-H, -H], [H, -H], [-H, H]]) T.lit('town_wall_tower', x, z, { rot: Math.atan2(-x, -z) }, { intensity: 9, distance: 10 });
     } else {
-      for (const [x, z] of [[-H, -H], [H, -H], [-H, H]]) lights.push({ x: x * 0.9, y: 7.5, z: z * 0.9, color: 0xffb257, intensity: 22, distance: 12, flicker: 0.1 });
+      for (const [x, z] of [[-H, -H], [H, -H], [-H, H]]) lights.push({ x: x * 0.9, y: 7.5, z: z * 0.9, color: 0xffb257, intensity: 9, distance: 12, flicker: 0.1 });
     }
     T.put('palisade_corner', H, H, { rot: 0.4 });
     if (!wallSystem.loaded) T.put('town_wall_corner', -H, 0, { rot: 0 });
@@ -120,7 +120,7 @@ export default {
     if (wallSystem.gateLoaded) {
       for (const sx of [-2.5, 2.5]) {
         flames.push({ x: sx, y: 2.95, z: -(H - 1.75), scale: 0.55 });
-        lights.push({ x: sx, y: 3.3, z: -(H - 2.6), color: 0xffb257, intensity: 24, distance: 12, flicker: 0.13 });
+        lights.push({ x: sx, y: 3.3, z: -(H - 2.6), color: 0xffb257, intensity: 9, distance: 12, flicker: 0.13 });
       }
     } else if (gate) {
       for (const a of ['torch_L', 'torch_R']) {
@@ -128,7 +128,7 @@ export default {
         if (!t) continue;
         flames.push({ x: t.x, y: t.y + 0.25, z: t.z, scale: 0.5 });
         const off = gate.toWorld(a === 'torch_L' ? -2.8 : 2.8, 2.9);
-        lights.push({ x: off.x, y: t.y + 0.4, z: off.z, color: 0xffb257, intensity: 24, distance: 11, flicker: 0.13 });
+        lights.push({ x: off.x, y: t.y + 0.4, z: off.z, color: 0xffb257, intensity: 9, distance: 11, flicker: 0.13 });
       }
     }
     // gate banner poles
@@ -154,7 +154,7 @@ export default {
     const F = TOWN.forge;
     const forge = null;
     const smithSpot = { x: -22.5, z: 0.0, rot: -PI / 2 };
-    T.lit('lamp_post', F.x + 5.2, F.z + 3.2, { rot: PI / 2 + 0.6 }, { intensity: 14, distance: 8 });
+    T.lit('lamp_post', F.x + 5.2, F.z + 3.2, { rot: PI / 2 + 0.6 }, { intensity: 4.5, distance: 8 });
     await ctx.progress(0.5, 'Unpacking the market…');
 
     // ---------------------------------------------------------------- merchant (E) & healer (NE)
@@ -397,14 +397,14 @@ function placeVillage(T, rng) {
     { x: 12.5, z: 7.6, rot: PI, goods: 'crates' },
   ];
   for (const st of stalls) {
-    T.lit('merchant_stall', st.x, st.z, { rot: st.rot }, { intensity: 10, distance: 7 });
+    T.lit('merchant_stall', st.x, st.z, { rot: st.rot }, { intensity: 4.0, distance: 7 });
     if (st.goods === 'grain') { at('sacks', st, -2.7, -0.3, 0.3); at('sacks', st, 2.6, -0.5, -0.4); at('hay_bale', st, 0.4, -2.2, 0.1); }
     else if (st.goods === 'crates') { at('crate', st, -2.5, -0.4, 0.2); at('crate', st, -2.6, -1.5, 0.6); at('barrel', st, 2.5, -0.6); }
     else { at('barrels_stack', st, 2.9, -1.4, -0.2); at('barrel', st, -2.5, -0.3); at('sacks', st, -2.6, -1.6, 0.8); }
   }
 
   // Wohnviertel: Südreihe der Wohngasse (die Nordreihe sind die verschiebbaren Häuser 1, 2 und 4)
-  for (const [id, x] of [['house_b', -19], ['house_a', -28], ['house_a', -37]]) T.lit(id, x, 32.5, { rot: PI }, { intensity: 10, distance: 7 });
+  for (const [id, x] of [['house_b', -19], ['house_a', -28], ['house_a', -37]]) T.lit(id, x, 32.5, { rot: PI }, { intensity: 4.5, distance: 7 });
   // Gärten hinter den Häusern, Holz für den Winter, Bänke an der Gasse
   for (const x of [-10, -19, -28, -37]) {
     T.put('woodpile', x + 2.2, 38.4, { rot: rng.range(-0.3, 0.3) });
@@ -427,7 +427,7 @@ function placeVillage(T, rng) {
     [2.9, 22, -PI / 2],                                     // Südstraße
     [15.8, 17, PI / 2], [23.5, 23.2, 0],                      // Hofgasse
   ];
-  for (const [x, z, rot] of lamps) T.lit('lamp_post', x, z, { rot }, { intensity: 14, distance: 8 });
+  for (const [x, z, rot] of lamps) T.lit('lamp_post', x, z, { rot }, { intensity: 4.5, distance: 8 });
 
   // Wegweiser an den Abzweigungen
   for (const [x, z, rot] of [[-3.4, -17.5, PI / 2], [-16.6, 4.8, PI], [3.3, 18.8, -PI / 2], [22.8, 5.2, PI]]) T.put('signpost', x, z, { rot });

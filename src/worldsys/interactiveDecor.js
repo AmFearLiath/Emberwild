@@ -188,14 +188,14 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
         coreMesh.material = coreMesh.material.clone();
         coreMesh.material.color?.setHex(hex);
         coreMesh.material.emissive?.setHex(hex);
-        coreMesh.material.emissiveIntensity = 1.15;
+        coreMesh.material.emissiveIntensity = 0.62;
       }
       if (lightRef?.light) lightRef.light.color?.setHex?.(hex);
     };
     const lightRef = G.lights?.add?.({
       x: pos.x, y: 2.5, z: pos.z,
       color: mode === 'ember' ? 0xff9a38 : 0x6cd0ff,
-      intensity: 15, distance: 10, flicker: 0.08, priority: 0.5,
+      intensity: 5.5, distance: 9, flicker: 0.08, priority: 0.5,
     }) || null;
     if (lightRef) lights.push(lightRef);
     applyCore();
@@ -250,7 +250,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     const { pos, registerMovable } = prep(tTable, 12.6, 5.8, 0.3, 1.0, 0.50, {
       id: 'town_decor_tavern_table', name: 'Tavernen-Tisch mit Laterne', radius: 1.6,
     });
-    const tl = G.lights?.add?.({ x: pos.x, y: 1.4, z: pos.z, color: 0xffb257, intensity: 10, distance: 7, flicker: 0.08, priority: 0.4 });
+    const tl = G.lights?.add?.({ x: pos.x, y: 1.4, z: pos.z, color: 0xffb257, intensity: 4.0, distance: 7, flicker: 0.08, priority: 0.4 });
     if (tl) lights.push(tl);
     registerMovable(null, tl ? [tl] : []);
   }
@@ -302,7 +302,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
       wCry.rotation.y += dt * 0.7;
       wCry.position.y = 2.86 + Math.sin(time * 1.9) * 0.06;
     });
-    const fl = G.lights?.add?.({ x: pos.x, y: 2.9, z: pos.z, color: 0x7ad8ff, intensity: 14, distance: 10, flicker: 0.04, priority: 0.5 });
+    const fl = G.lights?.add?.({ x: pos.x, y: 2.9, z: pos.z, color: 0x7ad8ff, intensity: 5.5, distance: 9, flicker: 0.04, priority: 0.5 });
     if (fl) lights.push(fl);
     const h = G.interact?.add?.({
       id: 'decor_stone_fountain', x: pos.x, z: pos.z, r: 2.6, y: 1.5,
@@ -342,7 +342,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     const { pos, registerMovable } = prep(arch, 0, 21.5, 0, 1.05, 0, {
       id: 'town_decor_waystone_arch', name: 'Blüten-Pergola', radius: 2.0,
     });
-    const al = G.lights?.add?.({ x: pos.x, y: 3.1, z: pos.z, color: 0xffb257, intensity: 14, distance: 10, flicker: 0.06, priority: 0.4 });
+    const al = G.lights?.add?.({ x: pos.x, y: 3.1, z: pos.z, color: 0xffb257, intensity: 5.5, distance: 9, flicker: 0.06, priority: 0.4 });
     if (al) lights.push(al);
     registerMovable(null, al ? [al] : []);
   }

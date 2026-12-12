@@ -33,9 +33,14 @@ export class AssetLibrary {
             if (!o.isMesh || !o.material) return;
             const mats = Array.isArray(o.material) ? o.material : [o.material];
             for (const m of mats) {
-              if (typeof m.emissiveIntensity === 'number' && m.emissiveIntensity > 0.95) {
-                // Sanfte Dämpfung verhindert überstrahlenden Bloom bei Laternen, Ständen, Fenstern, Feuern & Kristallen
-                m.emissiveIntensity = 0.78 + Math.min(0.30, (m.emissiveIntensity - 0.95) * 0.10);
+              const hasEmissive = m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b > 0.05);
+              if (hasEmissive && typeof m.emissiveIntensity === 'number' && m.emissiveIntensity > 0.55) {
+                // Gezielte Dämpfung für Laternen ('Glow'), Glut ('GlowingCoals'), Portal-Runen & Kristalle
+                m.emissiveIntensity = 0.44 + Math.min(0.22, (m.emissiveIntensity - 0.55) * 0.08);
+                // Reines grelles Weiß in env_town.glb ('Glow' an Marktständen & Laternen) warm-golden abmildern
+                if (m.name === 'Glow' && m.emissive.r > 0.95 && m.emissive.g > 0.95 && m.emissive.b > 0.95) {
+                  m.emissive.setRGB(0.95, 0.72, 0.36);
+                }
               }
             }
           });
