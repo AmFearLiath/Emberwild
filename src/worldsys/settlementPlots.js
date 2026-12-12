@@ -193,18 +193,22 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
       }
 
       case 'watch_bastion': {
-        putPiece(plotGroup, TOWN_GLB, 'town_wall_tower', 0, -1.0, 0, 0.72);
-        putPiece(plotGroup, TOWN_GLB, 'palisade_straight', 0, 1.4, 0, 0.9);
-        putPiece(plotGroup, TOWN_GLB, 'weapon_rack', -1.4, 0.8, 0.3, 1.05);
-        putPiece(plotGroup, PROPS_GLB, 'brazier', 1.4, 1.1, 0, 1.1);
-        putPiece(plotGroup, TOWN_GLB, 'banner_pole', -1.8, 1.4, 0, 0.95);
+        const wbScale = level === 1 ? 0.88 : (level === 2 ? 0.96 : 1.04);
+        await putCustomGLB(plotGroup, 'assets/models/custom/building_watch_bastion.glb', 0, -0.35, 0, wbScale);
+        // Warmes Leuchtfeuer-Licht auf der oberen Bastions-Plattform
+        const beaconLight = new THREE.PointLight(0xff8833, 5.5 + level * 1.5, 12, 1.6);
+        beaconLight.position.set(1.35 * wbScale, 4.9 * wbScale, 0.0);
+        plotGroup.add(beaconLight);
+        // Trainingspuppe & Wachposten-Deko (lässt Torins workSpot bei local +2.5/+2.0 frei)
+        await putCustomGLB(plotGroup, 'assets/models/custom/decor_training_dummy.glb', -2.8, 2.2, 0.4, 1.0);
         if (level >= 2) {
-          putPiece(plotGroup, TOWN_GLB, 'town_wall_stairs', 1.6, -1.0, Math.PI / 2, 0.85);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 1.8, 1.4, 0, 0.95);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -3.2, 2.7, 0, 0.98);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 3.4, 2.7, 0, 0.98);
         }
         if (level >= 3) {
-          putPiece(plotGroup, PROPS_GLB, 'brazier', -1.4, 1.8, 0, 1.15);
-          putPiece(plotGroup, PROPS_GLB, 'chest_ornate', 0, 1.5, 0, 1.05);
+          putPiece(plotGroup, PROPS_GLB, 'brazier', -2.6, 2.8, 0, 1.1);
+          putPiece(plotGroup, PROPS_GLB, 'brazier', 2.9, 2.8, 0, 1.1);
+          putPiece(plotGroup, PROPS_GLB, 'chest_ornate', -1.4, 2.5, 0.2, 1.0);
         }
         break;
       }

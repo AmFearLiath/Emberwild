@@ -477,9 +477,28 @@ export async function buildWalkableHallsteinWalls(group, H) {
       ];
       for (const r of routes) {
         let fig = null;
+        let mixer = null;
         try {
           const loadedNpc = await loadNpcFigure?.('bram');
-          if (loadedNpc?.root) fig = loadedNpc.root;
+          if (loadedNpc?.root) {
+            fig = loadedNpc.root;
+            fig.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+            const clips = loadedNpc.animations || [];
+            const walkClip = clips.find((c) => /^walk$/i.test(c.name))
+              || clips.find((c) => /walk/i.test(c.name))
+              || clips.find((c) => /run/i.test(c.name))
+              || clips.find((c) => /idle/i.test(c.name))
+              || clips[0];
+            if (walkClip) {
+              mixer = new THREE.AnimationMixer(fig);
+              const act = mixer.clipAction(walkClip);
+              act.setLoop(THREE.LoopRepeat, Infinity);
+              act.timeScale = Math.max(0.75, Math.min(1.35, r.speed / (fig.userData?.speed_Walk || 1.15)));
+              act.time = Math.random() * (walkClip.duration || 1);
+              act.play();
+              mixer.update(0);
+            }
+          }
         } catch (e) {}
         if (!fig) {
           fig = new THREE.Group();
@@ -497,7 +516,7 @@ export async function buildWalkableHallsteinWalls(group, H) {
         }
         fig.position.set(r.a.x, 2.75, r.a.z);
         group.add(fig);
-        walkers.push({ fig, ...r, dist: Math.hypot(r.b.x - r.a.x, r.b.z - r.a.z) || 1, phase: Math.random() * 6 });
+        walkers.push({ fig, mixer, ...r, dist: Math.hypot(r.b.x - r.a.x, r.b.z - r.a.z) || 1, phase: Math.random() * 6 });
       }
     }
   } catch (e) {
@@ -517,10 +536,12 @@ export async function buildWalkableHallsteinWalls(group, H) {
         const x = w.a.x + (w.b.x - w.a.x) * w.t;
         const z = w.a.z + (w.b.z - w.a.z) * w.t;
         w.phase += d * 6.5;
-        w.fig.position.set(x, 2.75 + Math.abs(Math.sin(w.phase)) * 0.05, z);
+        const bob = w.mixer ? 0 : Math.abs(Math.sin(w.phase)) * 0.05;
+        w.fig.position.set(x, 2.75 + bob, z);
         const dx = (w.b.x - w.a.x) * w.dir;
         const dz = (w.b.z - w.a.z) * w.dir;
         w.fig.rotation.y = Math.atan2(dx, dz);
+        if (w.mixer) w.mixer.update(d);
       }
     },
   };

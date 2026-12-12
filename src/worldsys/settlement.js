@@ -12,7 +12,7 @@ import { TOWN_WORKERS, WORKER_RANKS, PROMOTION_COSTS } from './settlementWorkers
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 import { SETTLEMENT_INCIDENTS, calculateDefenseScore, pickNextIncident, registerSettlementIncident, getIncidentText, MAJOR_CRISES, pickNextMajorCrisis, registerMajorCrisis, getMajorCrisisText, calculateMasterCrisisChance } from './settlementCrises.js?v=79';
 import { SETTLEMENT_MASTERPIECES, getMasterpieceForBuilding, getMasterpieceText, registerMasterpiece } from './settlementMasterpieces.js?v=79';
-import { buildConstructedPlot, putPiece, putCustomGLB } from './settlementPlots.js?v=30';
+import { buildConstructedPlot, putPiece, putCustomGLB } from './settlementPlots.js?v=31';
 import {
   ARMORY_TIERS,
   DEFENSE_DOCTRINES,
