@@ -10,7 +10,7 @@ previous procedural-only arrangements to the new hybrid soundtrack system.
 - The previous area themes are not deleted; their area keys remain stable so existing world and
   portal calls continue to work.
 - Each location now has its own authored chord progression set, a fixed phrase order and a recurring composed lead motif.
-- Pads, drones, ambience, intensity layers, ornaments and combat escalation remain procedural.
+- Pad timbres, detuning, attack envelopes and drone waveforms now vary by location; ambience, intensity layers, ornaments and combat escalation remain procedural.
 - Existing one-shot instruments, mixer buses, crossfades, stingers and ambience remain available.
 - A location's composition loops through its fixed phrase sequence while procedural layers keep
   the result alive and responsive.
@@ -20,11 +20,11 @@ previous procedural-only arrangements to the new hybrid soundtrack system.
 | Location / area key | Previous soundtrack | New composed identity | Musical direction | Integration |
 |---|---|---|---|---|
 | Title — `title` | Shared title/ending motif with randomized progression | **The First Resonance** | Slow, mysterious, welcoming; bell-led motif and spacious minor atmosphere | Active |
-| Village — `town` | Procedural Dorian theme with sparse plucked accompaniment | **Hearthlight** | Warm, safe, lived-in; gentle flute motif and soft pulse | Active |
-| Greyfields — `greyfields` | Procedural Phrygian dark-ambient theme | **Where the Wind Remembers** | Open, lonely, windswept; distant bell fragments and uneasy harmony | Active |
+| Village — `town` | Procedural Dorian theme with sparse plucked accompaniment | **Hearthlight** | Warm, safe, lived-in; plucked-string motif, soft triangular pads and gentle pulse | Active |
+| Greyfields — `greyfields` | Procedural Phrygian dark-ambient theme | **Where the Wind Remembers** | Open, lonely, windswept; airy flute motif, sine-like pads and uneasy harmony | Active |
 | Bell Tower — `belltower` | Procedural Aeolian theme with random bell tolls | **The Hollow Bell** | Hollow, solemn, decaying; measured bell phrases and long resonance | Active |
 | Catacombs — `catacombs` | Procedural harmonic-minor theme with echo | **Below the Last Light** | Claustrophobic, ancient, subterranean; breathy motif and dark harmonic movement | Active |
-| Cistern — `cistern` | Alias of the Catacombs theme | **The Drowned Archive** | Submerged, suspended, watery; slower-feeling bell motif and altered progression order | Active |
+| Cistern — `cistern` | Alias of the Catacombs theme | **The Drowned Archive** | Submerged, suspended, watery; delicate plucked motif, rounded sine pads and slow attacks | Active |
 | Hollow — `hollow` | Procedural Phrygian-dominant theme with forge percussion | **Ember Beneath the Stone** | Molten, restless, subterranean; angular motif and metallic pulse | Active |
 | Ash Throne — `ashthrone` | Procedural Phrygian-dominant war theme | **Crown of Cinders** | Oppressive, regal, threatening; low-register flute motif and forceful escalation | Active |
 | Rift — `rift` | Procedural whole-tone warped theme | **The Unmaking** | Unstable, alien, disorienting; angular bell motif and warped pitch movement | Active |
@@ -36,7 +36,8 @@ previous procedural-only arrangements to the new hybrid soundtrack system.
 |---|---|
 | `src/audio/music.js` | Added a distinct, authored four-part chord progression set for every location; the location's own progressions are now used instead of the legacy shared theme progressions. |
 | `src/audio/music.js` | Every location now has a fixed 8-bar phrase order and a recurring full lead motif, rather than relying on occasional randomized fragments. |
-| `src/audio/music.js` | Lead motifs and quiet callbacks use each location's own notes, selected bell/flute voice and individual level. |
+| `src/audio/music.js` | Lead motifs and quiet callbacks use each location's own notes, selected bell/flute/plucked-string voice and individual level. |
+| `src/audio/music.js` | Added per-area pad waveforms, detuning, attack times and drone oscillator character to give each location a different instrumental texture. |
 | `src/audio/music.js` | Existing procedural pads, drones, reverb, percussion, combat intensity and boss layers remain active around the composed score. |
 | `src/audio/recipes/music.js` | No changes; existing synthesized instrument recipes are reused. |
 | `src/audio/catalog.js` | No changes; area music is still generated live by the music engine and does not need new catalog IDs. |
@@ -46,7 +47,7 @@ previous procedural-only arrangements to the new hybrid soundtrack system.
 
 | Date | Location | Replaced | Replaced with | Status |
 |---|---|---|---|---|
-| 2026-12-12 | All listed locations | Shared legacy chord progressions and sparse/randomized lead fragments | Location-specific chord progressions and recurring composed lead motifs over procedural layers | Integrated in code; listening QA pending |
+| 2026-12-12 | All listed locations | Shared legacy chord progressions and sparse/randomized lead fragments | Location-specific chord progressions, recurring lead motifs and varied instrumental timbres | Integrated in code; listening QA pending |
 
 ## Validation checklist
 
