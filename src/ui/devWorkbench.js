@@ -18,8 +18,10 @@ import { PACKS } from '../quests/packs/index.js';
 import { THREADS, nextFragment } from '../quests/sagas/threads.js';
 import { BONDS } from '../quests/packs/vocab.js';
 import { RULES, rules, setRule } from '../core/rules.js';
-import { loadWorld } from '../data/worldIndex.js';
+import { UNLOCK_DEFS } from '../core/unlocks.js';
+import { loadWorld, provinceById } from '../data/worldIndex.js';
 import { provinceNode } from '../data/provinceNodes.js';
+import { QUEST_ROUTE_SPECS, ensureAllAct3Targets, getQuestProvince } from '../quests/worldRouter.js';
 
 const PREF_KEY = 'emberwild.f2panel';
 
@@ -96,6 +98,7 @@ const QUICK_AREAS = [
   { id: 'catacombs',     name: 'Das versunkene Archiv', sub: 'Dungeon · 3 Ebenen',               icon: 'bonewake',     color: '#86c4d8', levels: [1, 2, 3] },
   { id: 'hollow',        name: 'Die Glutschächte',      sub: 'Dungeon · 2 Ebenen',               icon: 'cinderBolt',   color: '#ff965a', levels: [1, 2] },
   { id: 'ashthrone',     name: 'Die stille Station',    sub: 'Boss: Ystra · Station Wendelgrund', icon: 'heavensBreak', color: '#ff705c' },
+  { id: 'uldrun',        name: 'Kristallhalle von Uldrun', sub: 'Akt III · Schwelle unter dem Stein', icon: 'heavensBreak', color: '#8fd8ff' },
   { id: 'hallgrub',      name: 'Steinbruch Hallgrub',   sub: 'Schauplatz · Erste Erbauer',       icon: 'anvilDrop',    color: '#c9b496' },
   { id: 'klause',        name: 'Ulreks Klause',         sub: 'Schauplatz · Wendelbach',          icon: 'precision',    color: '#9ecae6' },
   { id: 'welkmoor',      name: 'Das Welkmoor',          sub: 'Schauplatz · Knoten 1',            icon: 'corpseExplosion', color: '#a2c982' },
@@ -199,6 +202,26 @@ const PLAY_PRESETS = [
       G.character && (G.character.gold = Math.max(G.character.gold || 0, 8000));
       G.debug?.teleport?.('town');
       G.ui?.toast?.('Szenario: Nach Schwur am Siegel (Stufe 18) bereit');
+    },
+  },
+  {
+    id: 'act3_uldrun',
+    title: 'Akt III · Schwelle Uldrun',
+    sub: 'Stufe 24 · 4 Reiche bereist · Kristallhalle offen',
+    run: () => {
+      G.debug?.setLevel?.(24);
+      ['aleitsHint', 'ashAtTheGate', 'silentBell', 'beneathChapel', 'whatSleeps', 'intoHollow', 'ashKing',
+        'firstBuilders', 'crossingStreams', 'firstWater', 'threeNodes', 'vaelithUnbound', 'orderOfSilence', 'silentStation', 'oathAtTheSeal',
+        'brokenWeave', 'eightNames', 'crownListens', 'beyondTheVeil',
+      ].forEach((q) => {
+        if (G.quests?.rec?.(q)) G.quests.rec(q).state = 'done';
+        G.unlocks?.grantForQuest?.(q, { silent: true });
+      });
+      G.quests?.refresh?.();
+      G.debug?.openVaelith?.(true);
+      G.character && (G.character.gold = Math.max(G.character.gold || 0, 15000));
+      G.debug?.teleport?.('uldrun');
+      G.ui?.toast?.('Szenario: Akt III · Kristallhalle von Uldrun (Stufe 24)');
     },
   },
   {
@@ -741,8 +764,66 @@ export class DevWorkbench {
       ));
     }
     pane.appendChild(el('div', { class: 'wb-card' },
-      el('div', { class: 'wb-card-hdr' }, el('h3', { text: 'Schauplätze, Dungeons & Akt-I-Orte' }), el('small', { text: 'Direkt-Teleport ohne Wartezeit' })),
+      el('div', { class: 'wb-card-hdr' }, el('h3', { text: 'Schauplätze, Dungeons & Akt-I–III-Orte' }), el('small', { text: 'Direkt-Teleport ohne Wartezeit' })),
       areaGrid,
+    ));
+
+    // 1b. Freischaltungen & Akt-III-Zielprovinzen
+    const unlockChips = el('div', { class: 'wb-chips' });
+    const renderUnlockChips = () => {
+      clear(unlockChips);
+      for (const def of Object.values(UNLOCK_DEFS)) {
+        if (def.starter) continue;
+        const on = G.unlocks?.has?.(def.id);
+        unlockChips.appendChild(el('button', {
+          type: 'button',
+          class: `wb-chip${on ? ' on' : ''}`,
+          title: def.hint,
+          text: `${on ? '✓ ' : ''}${def.name}`,
+          onclick: () => {
+            if (G.unlocks?.has?.(def.id)) G.unlocks.revoke(def.id);
+            else G.unlocks?.grant?.(def.id);
+            renderUnlockChips();
+          },
+        }));
+      }
+    };
+    renderUnlockChips();
+
+    const routeRow = el('div', { class: 'wb-row' });
+    const renderRouteRow = () => {
+      clear(routeRow);
+      for (const key of Object.keys(QUEST_ROUTE_SPECS)) {
+        const tgt = getQuestProvince(key);
+        routeRow.appendChild(el('button', {
+          class: 'wb-btn sm',
+          text: tgt ? `${key}: ${tgt.fullName}` : `${key}: (neu zuweisen)`,
+          onclick: async () => {
+            await ensureAllAct3Targets();
+            const t = getQuestProvince(key);
+            const p = t ? provinceById(t.pid) : null;
+            if (p) G.world?.load?.('province', { province: p });
+            else G.ui?.toast?.('Weltmanifest wird geladen – bitte kurz erneut klicken.');
+            renderRouteRow();
+          },
+        }));
+      }
+    };
+    renderRouteRow();
+
+    pane.appendChild(el('div', { class: 'wb-card' },
+      el('div', { class: 'wb-card-hdr' },
+        el('h3', { text: 'Freischaltungen & Akt-III-Weltreise' }),
+        el('div', { class: 'wb-row' },
+          el('button', { class: 'wb-btn sm main', text: 'Alle freischalten (Admin)', onclick: () => { G.unlocks?.setAll?.(true); renderUnlockChips(); G.ui?.toast?.('Alle Baugebiete, Kategorien & Rezepte freigeschaltet'); } }),
+          el('button', { class: 'wb-btn sm ghost', text: 'Admin-Override aus', onclick: () => { G.unlocks?.setAll?.(false); renderUnlockChips(); G.ui?.toast?.('Normale Quest-Freischaltungen aktiv'); } }),
+        ),
+      ),
+      unlockChips,
+      el('div', { class: 'wb-row', style: 'padding-top:6px;border-top:1px solid var(--wb-line)' },
+        el('small', { text: 'Akt-III-Zielprovinzen:' }),
+        routeRow,
+      ),
     ));
 
     // 2. Province jump
