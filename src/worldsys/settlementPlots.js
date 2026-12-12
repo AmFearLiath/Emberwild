@@ -159,20 +159,35 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
       }
 
       case 'arcane_forge': {
-        putPiece(plotGroup, TOWN_GLB, 'forge', 0, -0.8, 0, 0.88);
-        putPiece(plotGroup, TOWN_GLB, 'anvil', 0, 1.1, 0, 1.1);
-        putPiece(plotGroup, PROPS_GLB, 'brazier', -1.6, 0.9, 0, 1.1);
-        putPiece(plotGroup, PROPS_GLB, 'brazier', 1.6, 0.9, 0, 1.1);
-        putPiece(plotGroup, TOWN_GLB, 'weapon_rack', -1.9, -0.3, 0.4, 1.05);
+        const forgeObj = await putCustomGLB(plotGroup, 'assets/models/custom/building_arcane_forge.glb', 0, 0, 0, 1.0);
+        if (forgeObj) {
+          const crystal = forgeObj.getObjectByName('ForgeRuneCrystal');
+          if (crystal) {
+            crystal.visible = level >= 3;
+            record.crystalMesh = crystal;
+            record.crystalBaseY = crystal.position.y;
+          }
+          record.grindWheel = forgeObj.getObjectByName('ForgeGrindWheel') || null;
+        }
+        // Zusätzliches warmes Schmiedefeuer-Licht über Schmelzofen (Nord) & Schleifplatz (Süd)
+        const smeltLight = new THREE.PointLight(0xff7722, 4.5 + level * 1.2, 8.5, 1.8);
+        smeltLight.position.set(2.85, 1.4, 0.35);
+        plotGroup.add(smeltLight);
+        const anvilLight = new THREE.PointLight(0xff9944, 5.0 + level * 1.5, 9.5, 1.7);
+        anvilLight.position.set(0, 1.6, 0.35);
+        plotGroup.add(anvilLight);
+
+        // Deko an den äußeren Gebäudeflanken (lässt alle 3 NPC-Arbeitsplätze bei local Z = +2.4..+2.6 völlig frei)
+        putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 4.75, -0.5, -0.3, 0.95);
+        putPiece(plotGroup, TOWN_GLB, 'woodpile', 4.75, 0.9, Math.PI / 2, 0.95);
         if (level >= 2) {
-          putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 1.9, -0.3, -0.4, 1.05);
-          putPiece(plotGroup, PROPS_GLB, 'chest_ornate', 1.3, 1.5, -0.5, 1.0);
+          putPiece(plotGroup, PROPS_GLB, 'chest_ornate', -4.70, 1.2, 0.4, 1.0);
+          putPiece(plotGroup, PROPS_GLB, 'brazier', -4.55, 2.55, 0, 1.05);
+          putPiece(plotGroup, PROPS_GLB, 'brazier', 4.55, 2.55, 0, 1.05);
         }
         if (level >= 3) {
-          const crystal = putPiece(plotGroup, PROPS_GLB, 'shrine_crystal', 0, -0.6, 0, 1.15, 2.2);
-          record.crystalMesh = crystal;
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -2.2, 1.6, 0, 0.95);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 2.2, 1.6, 0, 0.95);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -4.90, 2.85, 0, 0.98);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 4.90, 2.85, 0, 0.98);
         }
         break;
       }

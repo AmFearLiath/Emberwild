@@ -7,12 +7,12 @@ import { G } from '../core/G.js';
 import { t } from '../core/i18n.js';
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB, addCollider, removeCollider } from './common.js';
 import { ringTexture } from './waypoints.js';
-import { TOWN_POIS, VILLAGER_PROFILES } from '../npcs/villagerAI.js?v=81';
+import { TOWN_POIS, VILLAGER_PROFILES } from '../npcs/villagerAI.js?v=82';
 import { TOWN_WORKERS, WORKER_RANKS, PROMOTION_COSTS } from './settlementWorkers.js?v=79';
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 import { SETTLEMENT_INCIDENTS, calculateDefenseScore, pickNextIncident, registerSettlementIncident, getIncidentText, MAJOR_CRISES, pickNextMajorCrisis, registerMajorCrisis, getMajorCrisisText, calculateMasterCrisisChance } from './settlementCrises.js?v=79';
 import { SETTLEMENT_MASTERPIECES, getMasterpieceForBuilding, getMasterpieceText, registerMasterpiece } from './settlementMasterpieces.js?v=79';
-import { buildConstructedPlot, putPiece } from './settlementPlots.js?v=29';
+import { buildConstructedPlot, putPiece, putCustomGLB } from './settlementPlots.js?v=30';
 import {
   ARMORY_TIERS,
   DEFENSE_DOCTRINES,
@@ -261,7 +261,7 @@ export const BUILDING_DEFS = [
     z: 0.0,
     rot: Math.PI / 2,
     radius: 4.2,
-    workSpot: { x: -22.8, z: 0.0, rot: -Math.PI / 2 },
+    workSpot: { x: -22.5, z: 0.0, rot: -Math.PI / 2 },
     desc: 'Die zentrale Schmiede-Werkstatt von Hedda im Westviertel. Schmiedet Waffen und rüstet Rüstungen mit Runenfeuer auf.',
     tiers: [
       {
@@ -2258,13 +2258,18 @@ export class SettlementManager {
       plotGroup.add(stake);
     }
 
-    // For arcane_forge: render Aldric's functional smithy right from Level 0!
+    // For arcane_forge: render Hedda's full grand smithy building right from Level 0!
     if (def.id === 'arcane_forge') {
-      this._putPiece(plotGroup, TOWN_GLB, 'forge', 0, -0.8, 0, 0.88);
-      this._putPiece(plotGroup, TOWN_GLB, 'anvil', 0, 1.1, 0, 1.1);
-      this._putPiece(plotGroup, TOWN_GLB, 'weapon_rack', -1.9, -0.3, 0.4, 1.05);
-      this._putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 1.8, -0.4, 0.2, 0.95);
-      this._putPiece(plotGroup, PROPS_GLB, 'brazier', 1.6, 0.9, 0, 1.0);
+      putCustomGLB(plotGroup, 'assets/models/custom/building_arcane_forge.glb', 0, 0, 0, 1.0).then((forgeObj) => {
+        if (!forgeObj) return;
+        const crystal = forgeObj.getObjectByName('ForgeRuneCrystal');
+        if (crystal) crystal.visible = false;
+        record.grindWheel = forgeObj.getObjectByName('ForgeGrindWheel') || null;
+      });
+      const forgeGlow = new THREE.PointLight(0xff8833, 5.0, 9.0, 1.7);
+      forgeGlow.position.set(0, 1.6, 0.35);
+      plotGroup.add(forgeGlow);
+      record.collider = addCollider(def.x - 2.1, def.z, 2.5);
     } else {
       const board = cloneNode('notice_board', TOWN_GLB);
       if (board) {
@@ -2395,6 +2400,9 @@ export class SettlementManager {
       if (p.ringInner) {
         p.ringInner.rotation.y -= dt * 0.82;
         p.ringInner.rotation.x += dt * 0.34;
+      }
+      if (p.grindWheel) {
+        p.grindWheel.rotation.x += dt * 1.45;
       }
     }
 

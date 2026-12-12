@@ -234,5 +234,6 @@ export const ASSET_INDEX = [
   'assets/models/custom/building_druid_greenhouse.glb',
   'assets/models/custom/building_royal_stables.glb',
   'assets/models/custom/building_order_monument.glb',
+  'assets/models/custom/building_arcane_forge.glb',
   'src/data/text/tips.js',
 ];

@@ -153,7 +153,7 @@ export default {
     // The village smithy is unified with the settlement's Runen-Schmiede (arcane_forge) plot
     const F = TOWN.forge;
     const forge = null;
-    const smithSpot = { x: -22.8, z: 0.0, rot: -PI / 2 };
+    const smithSpot = { x: -22.5, z: 0.0, rot: -PI / 2 };
     T.lit('lamp_post', F.x + 5.2, F.z + 3.2, { rot: PI / 2 + 0.6 }, { intensity: 14, distance: 8 });
     await ctx.progress(0.5, 'Unpacking the market…');
 
@@ -227,7 +227,7 @@ export default {
       { id: 'garrick', x: 5.8, z: 21.2, rot: 0.32, mode: 'work' },
       { id: 'senna', x: 12.2, z: -17.2, rot: -PI / 2, mode: 'work' },
       { id: 'boran', x: -24.5, z: -11.5, rot: -2.35, mode: 'work' },
-      { id: 'darin', x: -25.2, z: -3.5, rot: 0, mode: 'work' },
+      { id: 'darin', x: -22.6, z: -2.85, rot: -PI / 2, mode: 'work' },
       { id: 'elise', x: 21.5, z: -2.5, rot: -PI / 2, mode: 'work' },
       // Questgeber der Nebenquests (Hunger-Rudel, Herbsternte, verlorenes Vieh): fehlten bisher im Dorf,
       // ihre Quests ließen sich deshalb nie abgeben. Tagesablauf: villagerAI (torin / gerwin / martha).

@@ -7,9 +7,9 @@ import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 
 // Named Points of Interest (POIs) across Emberwatch (town) — calibrated to exact 3D prop positions in town.js
 export const TOWN_POIS = {
-  anvil:        { x: -22.8,  z: 0.0,   rot: -Math.PI / 2,           useOriginFor: 'aldric', exact: true,  label: 'Schmiede-Amboss',          clip: 'Work' },
-  weapon_rack:  { x: -22.8,  z: 3.2,   rot: -Math.PI / 2,           exact: true,  label: 'Waffenregal',              clip: 'Idle' },
-  forge_wood:   { x: -25.2,  z: -3.5,  rot: 0,                      exact: true,  label: 'Schmiede-Holzstapel',      clip: 'Idle' },
+  anvil:        { x: -22.5,  z: 0.0,   rot: -Math.PI / 2,           useOriginFor: 'aldric', exact: true,  label: 'Schmiede-Amboss (Mitte)',     clip: 'Work' },
+  weapon_rack:  { x: -22.6,  z: 2.65,  rot: -Math.PI / 2,           exact: true,  label: 'Schleifstein & Waffenregal',  clip: 'Work' },
+  forge_wood:   { x: -22.6,  z: -2.85, rot: -Math.PI / 2,           exact: true,  label: 'Schmelzofen & Blasebalg',     clip: 'Work' },
   market_stall: { x: 14.2,   z: -6.7,  rot: 0.35,                   useOriginFor: 'mirela', exact: true,  label: 'Marktstand',               clip: 'Work' },
   market_cart:  { x: 21.7,   z: -5.5,  rot: 1.43,                   exact: true,  label: 'Handelskarren',            clip: 'Work' },
   market_crates:{ x: 13.8,   z: -9.5,  rot: Math.PI / 2,            exact: true,  label: 'Vorratskisten',            clip: 'Work' },
@@ -40,7 +40,7 @@ export const TOWN_POIS = {
   building_lumber_mill:     { x: -24.8, z: -33.2, rot: 2.35,           exact: true,  label: 'Sägewerk-Werkbank',        clip: 'Work' },
   building_mason_guild:     { x: -24.5, z: -11.5, rot: -2.35,          exact: true,  label: 'Steinmetz-Werkbank',       clip: 'Work' },
   building_druid_sanctuary: { x: 22.8,  z: -19.2, rot: 1.15,           exact: true,  label: 'Druiden-Werkbank',         clip: 'Work' },
-  building_arcane_forge:    { x: -22.8, z: 0.0,   rot: -Math.PI / 2,   exact: true,  label: 'Schmiede-Werkbank',        clip: 'Work' },
+  building_arcane_forge:    { x: -22.5, z: 0.0,   rot: -Math.PI / 2,   exact: true,  label: 'Schmiede-Werkbank',        clip: 'Work' },
   building_royal_stables:   { x: 28.5,  z: 11.0,  rot: 0,              exact: true,  label: 'Gestüt-Werkbank',          clip: 'Work' },
   building_grand_tavern:    { x: 22.5,  z: -4.0,  rot: Math.PI / 2,    exact: true,  label: 'Tavernen-Tresen',          clip: 'Work' },
   building_watch_bastion:   { x: -11.5, z: -34.0, rot: -1.2,           exact: true,  label: 'Bastion-Wachposten',       clip: 'Work' },
@@ -66,19 +66,19 @@ export const BUILDING_WORK_TASKS = {
     },
     {
       poi: 'weapon_rack',
-      clip: 'Idle',
-      dur: [6, 10],
-      taskLabel: 'Prüft geschmiedete Werkstücke am Regal',
+      clip: 'Work',
+      dur: [12, 18],
+      taskLabel: 'Schärft Klingen am Schleifstein & prüft das Waffenregal',
       barks: [
         'Die Schneiden sind scharf und gleichmäßig gehärtet.',
-        'Hier lagern die fertigen Bestellungen für die Bürger.',
+        'Am Schleifstein bekommt jede Klinge ihren letzten Schliff.',
       ],
     },
     {
       poi: 'forge_wood',
-      clip: 'Idle',
-      dur: [6, 9],
-      taskLabel: 'Schürt die Esse mit Schmiedekohle',
+      clip: 'Work',
+      dur: [12, 18],
+      taskLabel: 'Bedient Blasebalg & Schmelzofen mit Schmiedekohle',
       barks: [
         'Gleichmäßige Hitze ist das Geheimnis reinen Eisens.',
         'Etwas mehr Luftzufuhr für das Schmelzfeuer.',
