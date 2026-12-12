@@ -1,6 +1,6 @@
 // Ornate Dark-Fantasy UI Sidebar & Full-Width Header for the 3D Building System ("Zitadelle & Weiler").
 import { G } from '../core/G.js';
-import { GROUND_TILE_STYLES } from '../worldsys/groundTiles.js';
+import { GROUND_TILE_STYLES, getGroundStyleSwatchDataUrl } from '../worldsys/groundTiles.js';
 import { el, loadCSS, clear } from './dom.js';
 import {
   CROWN_MEDALLION_SVG,
@@ -347,7 +347,7 @@ export class BuildModeUI {
           'data-tooltip-desc': 'Das platzierte Bauwerk im Uhrzeigersinn um 15 Grad rotieren (Q gegen den Uhrzeigersinn).',
           onclick: () => bm.rotate(1),
         },
-        el('span', { html: UI_ICONS.rotate_cw })
+        el('span', { html: UI_ICONS.rotate_right })
       ),
       el(
         'button',
@@ -397,7 +397,7 @@ export class BuildModeUI {
           'data-tooltip-desc': 'Pflasterstein, Erde, Wiese oder Brache frei auf dem Boden verlegen.',
           onclick: () => bm.setPathPaintMode(!bm.pathPaintMode),
         },
-        el('span', { html: UI_ICONS.path })
+        el('span', { html: UI_ICONS.path_brush })
       ),
       el(
         'button',
@@ -408,7 +408,7 @@ export class BuildModeUI {
           'data-tooltip-desc': 'Eigene Bauwerke abtragen für 75% Rohstoff-Rückerstattung.',
           onclick: () => bm.setDemolishMode(!bm.demolishMode),
         },
-        el('span', { html: UI_ICONS.demolish })
+        el('span', { html: UI_ICONS.delete })
       ),
       el(
         'button',
@@ -626,88 +626,95 @@ export class BuildModeUI {
 
   _renderPathPalette(bm) {
     clear(this.sidebarCardsListEl);
+    if (this.sidebarSearchInput?.parentElement) {
+      this.sidebarSearchInput.parentElement.style.display = 'none';
+    }
 
-    const brushes = [
-      { id: 'cobblestone', name: 'Kopfsteinpflaster', sub: 'Fester Steinweg für Marktplätze & Straßen', col: '#f0ca78' },
-      { id: 'dirt', name: 'Trampelpfad (Erde)', sub: 'Gestampfter Erdboden für Weiler & Höfe', col: '#b58245' },
-      { id: 'grass', name: 'Frische Wiese', sub: 'Saftiges Grünland für Gärten & Tierweiden', col: '#48bb78' },
-      { id: 'auto_mix', name: 'Natürlicher Mix (Zufall)', sub: 'Mischt Pflaster, Erde & Wiese organisch', col: 'linear-gradient(135deg,#f0ca78,#b58245,#48bb78)' },
-      { id: 'ash', name: 'Ur-Boden (Brache)', sub: 'Löscht angelegte Wege zurück zum Glutboden', col: '#88929e' },
+    const baseBrushes = [
+      { id: 'cobblestone', name: 'Kopfsteinpflaster', sub: 'Standard-Steinweg für Straßen', col: '#d8b66c' },
+      { id: 'dirt', name: 'Trampelpfad (Erde)', sub: 'Gestampfter Hof- & Feldweg', col: '#9e703c' },
+      { id: 'grass', name: 'Frische Wiese', sub: 'Grünland für Gärten & Weiden', col: '#4a9e58' },
+      { id: 'auto_mix', name: 'Natürlicher Mix', sub: 'Organischer Zufalls-Mix', col: 'linear-gradient(135deg,#e2be6e,#9e703c,#4a9e58)' },
+      { id: 'ash', name: 'Ur-Boden (Radierer)', sub: 'Entfernt gemalte Wege & Beläge', col: '#69727e' },
     ];
 
     const sizes = [
-      { radius: 1.5, label: '1.5m', title: 'Schmaler Fußpfad' },
-      { radius: 2.5, label: '2.5m', title: 'Standard-Weg' },
-      { radius: 4.0, label: '4.0m', title: 'Breite Prachtstraße / Marktplatz' },
+      { radius: 1.5, label: '1,5 m', title: 'Schmaler Fußpfad' },
+      { radius: 2.5, label: '2,5 m', title: 'Standard-Weg' },
+      { radius: 4.0, label: '4,0 m', title: 'Breiter Platz / Straße' },
     ];
 
     const paletteEl = el('div', { class: 'ew-build-path-palette' });
 
-    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', text: 'Untergrund & Wegebau-Belag' }));
-
-    for (const b of brushes) {
-      const isSelected = bm.selectedBrushType === b.id;
-      const brushBtn = el(
-        'div',
-        {
-          class: `ew-build-path-item ${isSelected ? 'active' : ''}`,
-          onclick: () => {
-            bm.setPathBrush(b.id, bm.pathBrushRadius);
-            this.render();
-          },
-        },
-        el('div', { class: 'ew-build-path-indicator', style: `background: ${b.col};` }),
-        el(
-          'div',
-          { class: 'ew-build-path-details' },
-          el('div', { class: 'ew-build-path-name', text: b.name }),
-          el('div', { class: 'ew-build-path-sub', text: b.sub })
-        )
-      );
-      paletteEl.appendChild(brushBtn);
-    }
-
-    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', style: 'margin-top: 14px;', text: 'Pinsel-Radius (Wegbreite)' }));
+    // 1. Pinsel-Breite direkt oben
+    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', text: 'Pinsel-Breite' }));
     const sizeRow = el('div', { class: 'ew-build-path-sizes' });
     for (const s of sizes) {
       const isSelected = bm.pathBrushRadius === s.radius;
-      const sizeBtn = el(
-        'button',
-        {
-          class: `ew-build-path-size-btn ${isSelected ? 'active' : ''}`,
-          title: s.title,
-          onclick: () => {
-            bm.setPathBrush(bm.selectedBrushType, s.radius);
-            this.render();
+      sizeRow.appendChild(
+        el(
+          'button',
+          {
+            class: `ew-build-path-size-btn ${isSelected ? 'active' : ''}`,
+            title: s.title,
+            onclick: () => {
+              bm.setPathBrush(bm.selectedBrushType, s.radius);
+              this.render();
+            },
           },
-        },
-        el('span', { text: s.label })
+          el('span', { text: s.label })
+        )
       );
-      sizeRow.appendChild(sizeBtn);
     }
     paletteEl.appendChild(sizeRow);
 
-    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', style: 'margin-top: 14px;', text: 'Spezial-Terrain & Bodenbeläge (8)' }));
+    // 2. Spezial-Terrain & Bodenbeläge (8) als übersichtliches 2-Spalten-Textur-Raster mit echten Vorschauen
+    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', style: 'margin-top: 10px;', text: 'Spezial-Terrain & Bodenbeläge (8)' }));
+    const texGrid = el('div', { class: 'ew-build-tex-grid' });
     for (const st of Object.values(GROUND_TILE_STYLES)) {
       const isSelected = bm.selectedBrushType === st.id;
-      const brushBtn = el(
-        'div',
-        {
-          class: `ew-build-path-item ${isSelected ? 'active' : ''}`,
-          onclick: () => {
-            bm.setPathBrush(st.id, bm.pathBrushRadius);
-            this.render();
-          },
-        },
-        el('div', { class: 'ew-build-path-indicator', style: `background: ${st.colorHex};` }),
+      const swatchUrl = getGroundStyleSwatchDataUrl(st.id);
+      texGrid.appendChild(
         el(
-          'div',
-          { class: 'ew-build-path-details' },
-          el('div', { class: 'ew-build-path-name', text: st.name }),
-          el('div', { class: 'ew-build-path-sub', text: st.sub })
+          'button',
+          {
+            class: `ew-build-tex-card ${isSelected ? 'active' : ''}`,
+            title: `${st.name} — ${st.sub}`,
+            onclick: () => {
+              bm.setPathBrush(st.id, bm.pathBrushRadius);
+              this.render();
+            },
+          },
+          el('span', { class: 'ew-build-tex-swatch', style: `background-image: url('${swatchUrl}');` }),
+          el('span', { class: 'ew-build-tex-name', text: st.name })
         )
       );
-      paletteEl.appendChild(brushBtn);
+    }
+    paletteEl.appendChild(texGrid);
+
+    // 3. Klassischer Basis-Untergrund & Radierer
+    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', style: 'margin-top: 12px;', text: 'Basis-Untergrund & Radierer' }));
+    for (const b of baseBrushes) {
+      const isSelected = bm.selectedBrushType === b.id;
+      paletteEl.appendChild(
+        el(
+          'div',
+          {
+            class: `ew-build-path-item compact ${isSelected ? 'active' : ''}`,
+            onclick: () => {
+              bm.setPathBrush(b.id, bm.pathBrushRadius);
+              this.render();
+            },
+          },
+          el('div', { class: 'ew-build-path-indicator', style: `background: ${b.col};` }),
+          el(
+            'div',
+            { class: 'ew-build-path-details' },
+            el('div', { class: 'ew-build-path-name', text: b.name }),
+            el('div', { class: 'ew-build-path-sub', text: b.sub })
+          )
+        )
+      );
     }
 
     paletteEl.appendChild(
@@ -717,7 +724,7 @@ export class BuildModeUI {
         el('div', { class: 'ew-build-path-hint-title', text: 'Baumeister-Steuerung' }),
         el('div', {
           class: 'ew-build-path-hint-text',
-          text: 'Linksklick oder Ziehen: Boden in Echtzeit formen. Die Fußschritt-Akustik und das Geländematerial passen sich sofort an! Beenden mit [P] oder [ESC].',
+          text: 'Linksklick/Ziehen: Terrain malen · Ur-Boden: Radieren · Strg+Z: Rückgängig · [P]/[ESC]: Beenden',
         })
       )
     );
@@ -727,6 +734,9 @@ export class BuildModeUI {
 
   _renderCards(bm) {
     clear(this.sidebarCardsListEl);
+    if (this.sidebarSearchInput?.parentElement) {
+      this.sidebarSearchInput.parentElement.style.display = '';
+    }
     const areaId = G.world?.id || 'greyfields';
     const res = G.settlement?.resources || { wood: 0, stone: 0, iron: 0, essence: 0, food: 0, gold: 0 };
     const query = this.searchQuery;

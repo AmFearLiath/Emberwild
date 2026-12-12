@@ -1356,3 +1356,199 @@ body.build-mode-active #hud-minimap {
 }
 
 
+
+
+/* ==========================================================================
+   EMBERWILD BUILD EDITOR — HIGH-CRAFT DARK-FANTASY REDESIGN (v2)
+   Angleichung an Fertigkeiten [K], Bestiarium [U], Stallungen [H] & Journal [I]
+   ========================================================================== */
+.ew-build-top-bar {
+  height: 48px !important;
+  padding: 0 18px !important;
+  background:
+    radial-gradient(ellipse 60% 100% at 50% 0%, rgba(226, 178, 92, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(20, 15, 11, 0.97) 0%, rgba(11, 8, 6, 0.99) 100%) !important;
+  border-bottom: 1.5px solid rgba(196, 152, 74, 0.65) !important;
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 232, 174, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(10px);
+}
+
+.ew-build-top-title {
+  font-size: 14px !important;
+  letter-spacing: 0.10em !important;
+  text-transform: uppercase;
+}
+
+.ew-build-res-strip {
+  gap: 8px !important;
+  padding: 4px 10px;
+  background: rgba(8, 6, 4, 0.65);
+  border: 1px solid rgba(180, 138, 68, 0.30);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.ew-build-res-item {
+  padding: 2px 8px !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  color: #f3e4c8;
+}
+
+.ew-build-tool-btn.icon-only {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 6px !important;
+  background: linear-gradient(180deg, rgba(38, 29, 20, 0.96) 0%, rgba(20, 15, 11, 0.98) 100%) !important;
+  border: 1px solid rgba(164, 126, 62, 0.48) !important;
+  color: #e6cfa0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 228, 168, 0.16), 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease !important;
+}
+
+.ew-build-tool-btn.icon-only svg {
+  width: 17px !important;
+  height: 17px !important;
+  display: block;
+}
+
+.ew-build-tool-btn.icon-only:hover {
+  border-color: #f3c969 !important;
+  color: #fff6dc !important;
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(243, 201, 105, 0.32), inset 0 1px 0 rgba(255, 236, 184, 0.3);
+}
+
+.ew-build-tool-btn.icon-only.active {
+  background: linear-gradient(180deg, rgba(78, 56, 26, 0.98) 0%, rgba(42, 29, 13, 0.98) 100%) !important;
+  border-color: #f5cd70 !important;
+  color: #fff0c2 !important;
+  box-shadow: 0 0 14px rgba(245, 205, 112, 0.42), inset 0 1px 0 rgba(255, 238, 190, 0.35) !important;
+}
+
+.ew-build-tool-btn.icon-only.demolish.active {
+  background: linear-gradient(180deg, rgba(112, 28, 28, 0.96) 0%, rgba(62, 15, 15, 0.98) 100%) !important;
+  border-color: #f87171 !important;
+  color: #ffe4e4 !important;
+  box-shadow: 0 0 14px rgba(248, 113, 113, 0.45) !important;
+}
+
+.ew-build-tool-btn.icon-only.path.active {
+  background: linear-gradient(180deg, rgba(28, 72, 92, 0.96) 0%, rgba(16, 42, 56, 0.98) 100%) !important;
+  border-color: #68c8f5 !important;
+  color: #e4f6ff !important;
+  box-shadow: 0 0 14px rgba(104, 200, 245, 0.42) !important;
+}
+
+/* Left Architect Sidebar — Filigree Dark Obsidian Panel */
+.ew-build-sidebar {
+  top: 58px !important;
+  left: 14px !important;
+  bottom: 14px !important;
+  width: 326px !important;
+  background:
+    radial-gradient(ellipse 100% 25% at 50% 0%, rgba(226, 178, 92, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(20, 15, 11, 0.96) 0%, rgba(11, 9, 7, 0.98) 100%) !important;
+  border: 1.5px solid rgba(196, 152, 74, 0.62) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 232, 174, 0.25),
+    inset 0 0 28px rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(10px);
+}
+
+.ew-build-cat-tabs {
+  padding: 8px 10px !important;
+  gap: 5px !important;
+  background: rgba(8, 6, 4, 0.72) !important;
+  border-bottom: 1px solid rgba(180, 138, 68, 0.35) !important;
+}
+
+.ew-build-cat-tab {
+  height: 34px !important;
+  border-radius: 6px !important;
+}
+
+.ew-build-cat-banner {
+  padding: 8px 12px !important;
+  background: linear-gradient(180deg, rgba(28, 21, 15, 0.82) 0%, rgba(16, 12, 9, 0.85) 100%) !important;
+}
+
+/* 2-Spalten-Textur-Raster für Spezial-Terrain im Wegebau-Editor */
+.ew-build-tex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ew-build-tex-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 6px;
+  background: linear-gradient(180deg, rgba(26, 20, 15, 0.95) 0%, rgba(15, 12, 9, 0.98) 100%);
+  border: 1px solid rgba(156, 118, 60, 0.42);
+  border-radius: 7px;
+  cursor: pointer;
+  color: #f2e2c4;
+  font-family: inherit;
+  text-align: left;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ew-build-tex-card:hover {
+  border-color: #e4b960;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.ew-build-tex-card.active {
+  border-color: #f7d277;
+  background: linear-gradient(180deg, rgba(64, 46, 22, 0.96) 0%, rgba(32, 22, 11, 0.98) 100%);
+  box-shadow: 0 0 14px rgba(245, 205, 112, 0.35), inset 0 1px 0 rgba(255, 236, 185, 0.28);
+}
+
+.ew-build-tex-swatch {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 230, 175, 0.22);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.ew-build-tex-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f8ebd0;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ew-build-path-item.compact {
+  padding: 7px 10px !important;
+  gap: 10px !important;
+}
+
+.ew-build-path-item.compact .ew-build-path-name {
+  font-size: 12px !important;
+}
+
+.ew-build-path-item.compact .ew-build-path-sub {
+  font-size: 10px !important;
+}
