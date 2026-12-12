@@ -15,7 +15,7 @@ import { makePanel } from '../ui/inventory/panelStyle.js';
 import { emblemURL } from '../ui/talents/emblems.js';
 import { SLOT_KEYS } from './skillSystem.js';
 
-const W = 1004;
+const W = 1140;
 const T = (k, p) => G.t?.(`skills_ui.${k}`, p) ?? k;
 const num = (v) => (G.i18n?.getLocale?.() === 'en' ? String(v) : String(v).replace('.', ','));
 const resName = () => G.t?.(`hud.${G.player?.resourceKind}`) || getClass(G.character?.cls).resource.name;
