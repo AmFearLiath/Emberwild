@@ -228,5 +228,8 @@ export const ASSET_INDEX = [
   'assets/models/custom/decor_waystone_arch.glb',
   'assets/models/custom/decor_training_dummy.glb',
   'assets/models/custom/decor_sundial_pedestal.glb',
+  'assets/models/custom/portal_travel_gate.glb',
+  'assets/models/custom/portal_rift_obelisk.glb',
+  'assets/models/custom/portal_station_obelisk.glb',
   'src/data/text/tips.js',
 ];

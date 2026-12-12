@@ -317,6 +317,31 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     if (h) handles.push(h);
   }
 
+  // 15. Live-Animation für die neuen Blender-Portale (Reiseportal, Geflechtriss-Obelisk, Station-Obelisk)
+  anims.push((dt) => {
+    const insts = G.townStructures?.instances;
+    if (!insts) return;
+    const tp = insts.get('town_portal')?.group;
+    if (tp) {
+      const v = tp.getObjectByName('PortalVortex');
+      if (v) { v.rotation.z += dt * 0.9; v.scale.setScalar(0.96 + Math.sin(time * 2.4) * 0.04); }
+    }
+    const rp = insts.get('town_rift_obelisk')?.group;
+    if (rp) {
+      const ro = rp.getObjectByName('RiftRingOuter');
+      const ri = rp.getObjectByName('RiftRingInner');
+      const rc = rp.getObjectByName('RiftCore');
+      if (ro) ro.rotation.y += dt * 0.65;
+      if (ri) { ri.rotation.y -= dt * 0.95; ri.rotation.x += dt * 0.35; }
+      if (rc) { rc.rotation.y += dt * 0.55; rc.position.y = 2.25 + Math.sin(time * 2.0) * 0.12; }
+    }
+    const wp = insts.get('town_waypoint')?.group;
+    if (wp) {
+      const sc = wp.getObjectByName('StationCrystal');
+      if (sc) { sc.rotation.y += dt * 0.5; sc.position.y = 3.85 + Math.sin(time * 1.6) * 0.08; }
+    }
+  });
+
   return {
     update(dt, realDt) {
       const d = Math.min(0.05, realDt || dt || 0.016);

@@ -947,6 +947,9 @@ export const PART_REGISTRY = [
   { id: 'part_custom_bell_stand', name: 'Hallsteiner Dorfglocke', category: 'decor', source: 'props', path: 'assets/models/custom/decor_bell_stand.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.1, cost: { wood: 18, gold: 25 } },
   { id: 'part_custom_grindstone', name: 'Schleifstein der Schmiede', category: 'production', source: 'props', path: 'assets/models/custom/decor_grindstone.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.9, cost: { wood: 12, stone: 16 } },
   { id: 'part_custom_resonance_lantern', name: 'Resonanz-Laterne', category: 'lighting', source: 'props', path: 'assets/models/custom/decor_resonance_lantern.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.6, cost: { iron: 10, gold: 15 } },
+  { id: 'part_custom_travel_gate', name: 'Glut-Reiseportal (Torbogen)', category: 'sanctuary', source: 'props', path: 'assets/models/custom/portal_travel_gate.glb', tintable: false, unlock: { type: 'free' }, footprint: 2.2, cost: { stone: 55, gold: 45 } },
+  { id: 'part_custom_rift_obelisk', name: 'Geflechtriss-Obelisk (Rift-Portal)', category: 'sanctuary', source: 'props', path: 'assets/models/custom/portal_rift_obelisk.glb', tintable: false, unlock: { type: 'free' }, footprint: 2.3, cost: { stone: 60, gold: 50 } },
+  { id: 'part_custom_station_obelisk', name: 'Uldrun-Station-Obelisk', category: 'sanctuary', source: 'props', path: 'assets/models/custom/portal_station_obelisk.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 45, gold: 35 } },
 
   // ===========================================================================
   // MEDIEVAL VILLAGE MEGAKIT - WÄNDE, TORE & STRUKTUR

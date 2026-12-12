@@ -54,7 +54,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: PI / 4,
     radius: 2.0,
     pieces: [
-      { node: 'waypoint_stone', lx: 0, ly: 0, lz: 0, rot: 0 },
+      { node: 'waypoint_stone', customGlb: 'assets/models/custom/portal_station_obelisk.glb', lx: 0, ly: 0, lz: 0, rot: 0 },
     ],
     lights: [
       { lx: 0, ly: 2.5, lz: 0, color: 0x6ab8ff, intensity: 16, distance: 10, flicker: 0.03 },
@@ -72,7 +72,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: 0,
     radius: 2.2,
     pieces: [
-      { node: 'portal_ring', lx: 0, ly: 0, lz: 0, rot: 0, scale: 1.05 },
+      { node: 'portal_ring', customGlb: 'assets/models/custom/portal_travel_gate.glb', lx: 0, ly: 0, lz: 0, rot: 0, scale: 1.0 },
     ],
     lights: [
       { lx: 0, ly: 2.2, lz: 0, color: 0xff6622, intensity: 18, distance: 9, flicker: 0.05 },
@@ -298,8 +298,7 @@ export const TOWN_STRUCTURE_DEFS = [
     rot: PI / 4,
     radius: 2.4,
     pieces: [
-      { node: 'portal_ring', lx: 0, ly: 0, lz: 0, rot: 0, scale: 0.95 },
-      { node: 'shrine_crystal', lx: 0, ly: 1.6, lz: 0, rot: 0, scale: 1.3 },
+      { node: 'portal_ring', customGlb: 'assets/models/custom/portal_rift_obelisk.glb', lx: 0, ly: 0, lz: 0, rot: 0, scale: 1.0 },
     ],
     lights: [
       { lx: 0, ly: 2.2, lz: 0, color: 0xaa66ff, intensity: 22, distance: 9, flicker: 0.08 },
