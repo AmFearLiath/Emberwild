@@ -290,13 +290,13 @@ export default {
           if (m.name === 'CrystalCore') monumentCore = m;
         });
         group.add(mon);
-        nav.blockCircle(CHAPEL.x, CHAPEL.z, 7.6);
-        chapelRec = { tags: { entrance: { x: CHAPEL.x, z: CHAPEL.z + 9.2 } } };
-        kit.addFlame({ x: CHAPEL.x - 3.65, y: 1.95, z: CHAPEL.z + 7.75, scale: 1.15 });
-        kit.addFlame({ x: CHAPEL.x + 3.65, y: 1.95, z: CHAPEL.z + 7.75, scale: 1.15 });
-        kit.addLight({ x: CHAPEL.x - 3.65, y: 2.9, z: CHAPEL.z + 7.75, color: 0xffa855, intensity: 32, distance: 15, flicker: 0.12 });
-        kit.addLight({ x: CHAPEL.x + 3.65, y: 2.9, z: CHAPEL.z + 7.75, color: 0xffa855, intensity: 32, distance: 15, flicker: 0.12 });
-        kit.addLight({ x: CHAPEL.x, y: 5.5, z: CHAPEL.z, color: 0x7ad8ff, intensity: 36, distance: 18, flicker: 0.04 });
+        nav.blockBox(CHAPEL.x, CHAPEL.z, 7.6, 9.6, 0);
+        chapelRec = { tags: { entrance: { x: CHAPEL.x, z: CHAPEL.z + 11.4 } } };
+        kit.addFlame({ x: CHAPEL.x - 4.1, y: 2.05, z: CHAPEL.z + 9.9, scale: 1.15 });
+        kit.addFlame({ x: CHAPEL.x + 4.1, y: 2.05, z: CHAPEL.z + 9.9, scale: 1.15 });
+        kit.addLight({ x: CHAPEL.x - 4.1, y: 3.0, z: CHAPEL.z + 9.9, color: 0xffa855, intensity: 32, distance: 15, flicker: 0.12 });
+        kit.addLight({ x: CHAPEL.x + 4.1, y: 3.0, z: CHAPEL.z + 9.9, color: 0xffa855, intensity: 32, distance: 15, flicker: 0.12 });
+        kit.addLight({ x: CHAPEL.x, y: 9.8, z: CHAPEL.z + 8.6, color: 0x7ad8ff, intensity: 26, distance: 15, flicker: 0.04 });
       }
     } catch (e) { console.warn('[greyfields] monument_resonanzhalle fallback', e); }
     if (!chapelRec) chapelRec = kit.place('chapel', CHAPEL.x, CHAPEL.z, { rot: 0 });
@@ -488,7 +488,7 @@ export default {
         monumentTime += realDt;
         if (monumentCore) {
           monumentCore.rotation.y += realDt * 0.45;
-          monumentCore.position.y = 4.4 + Math.sin(monumentTime * 1.4) * 0.14;
+          monumentCore.position.y = 28.6 + Math.sin(monumentTime * 1.4) * 0.16;
         }
         if (monumentBell) {
           monumentBell.rotation.z = Math.sin(monumentTime * 0.9) * 0.055;

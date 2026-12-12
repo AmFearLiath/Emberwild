@@ -212,6 +212,8 @@ export const ASSET_INDEX = [
   'assets/models/custom/monument_resonanzhalle.glb',
   'assets/models/custom/prop_hearth_campfire.glb',
   'assets/models/custom/wall_hallstein_walkable.glb',
+  'assets/models/custom/gate_hallstein.glb',
+  'assets/models/custom/tower_hallstein.glb',
   'assets/models/custom/decor_wind_vane.glb',
   'assets/models/custom/decor_bell_stand.glb',
   'assets/models/custom/decor_grindstone.glb',

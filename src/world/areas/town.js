@@ -98,9 +98,9 @@ export default {
     const emit = [];   // smoke / ember emitters (created after the build)
     await ctx.progress(0.25, 'Raising the walls…');
 
-    // ---------------------------------------------------------------- walls (neue begehbare Burgmauer + Wachen)
-    const gate = T.put('town_gate', 0, -H, { rot: 0 });
+    // ---------------------------------------------------------------- walls (einheitliche dunkle Burgmauer, Torhaus, Türme + Wachen)
     const wallSystem = await buildWalkableHallsteinWalls(group, H);
+    const gate = wallSystem.gateLoaded ? null : T.put('town_gate', 0, -H, { rot: 0 });
     if (!wallSystem.loaded) {
       T.line('town_wall_straight', -H + 2, -H, -4, -H, 0);
       T.line('town_wall_straight', 4, -H, H - 2, -H, 0);
@@ -109,11 +109,20 @@ export default {
     // east + south (camera side): low palisade so the hero stays visible near the edge
     T.line('palisade_straight', H, -H + 2.5, H, H - 1, -PI / 2);
     T.line('palisade_straight', -H + 2.5, H, H - 1, H, PI);
-    for (const [x, z] of [[-H, -H], [H, -H], [-H, H]]) T.lit('town_wall_tower', x, z, { rot: Math.atan2(-x, -z) }, { intensity: 22, distance: 10 });
+    if (!wallSystem.towersLoaded) {
+      for (const [x, z] of [[-H, -H], [H, -H], [-H, H]]) T.lit('town_wall_tower', x, z, { rot: Math.atan2(-x, -z) }, { intensity: 22, distance: 10 });
+    } else {
+      for (const [x, z] of [[-H, -H], [H, -H], [-H, H]]) lights.push({ x: x * 0.9, y: 7.5, z: z * 0.9, color: 0xffb257, intensity: 22, distance: 12, flicker: 0.1 });
+    }
     T.put('palisade_corner', H, H, { rot: 0.4 });
-    T.put('town_wall_corner', -H, 0, { rot: 0 });
+    if (!wallSystem.loaded) T.put('town_wall_corner', -H, 0, { rot: 0 });
     // gate torches (+ flames) on the town side
-    if (gate) {
+    if (wallSystem.gateLoaded) {
+      for (const sx of [-2.5, 2.5]) {
+        flames.push({ x: sx, y: 2.95, z: -(H - 1.75), scale: 0.55 });
+        lights.push({ x: sx, y: 3.3, z: -(H - 2.6), color: 0xffb257, intensity: 24, distance: 12, flicker: 0.13 });
+      }
+    } else if (gate) {
       for (const a of ['torch_L', 'torch_R']) {
         const t = gate.anchor(a);
         if (!t) continue;

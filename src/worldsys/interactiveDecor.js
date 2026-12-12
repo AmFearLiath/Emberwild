@@ -188,9 +188,15 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
 export async function buildWalkableHallsteinWalls(group, H) {
   const walkers = [];
   let loaded = false;
+  let gateLoaded = false;
+  let towersLoaded = false;
   try {
-    const gltf = await G.assets.loadGLB('assets/models/custom/wall_hallstein_walkable.glb');
-    if (gltf?.scene) {
+    const [wallGltf, gateGltf, towerGltf] = await Promise.all([
+      G.assets.loadGLB('assets/models/custom/wall_hallstein_walkable.glb').catch(() => null),
+      G.assets.loadGLB('assets/models/custom/gate_hallstein.glb').catch(() => null),
+      G.assets.loadGLB('assets/models/custom/tower_hallstein.glb').catch(() => null),
+    ]);
+    if (wallGltf?.scene) {
       loaded = true;
       const placeRun = (x1, z1, x2, z2, rotY) => {
         const len = Math.hypot(x2 - x1, z2 - z1);
@@ -199,7 +205,7 @@ export async function buildWalkableHallsteinWalls(group, H) {
         const dz = (z2 - z1) / count;
         const sx = (len / count) / 4.0;
         for (let i = 0; i < count; i++) {
-          const seg = gltf.scene.clone(true);
+          const seg = wallGltf.scene.clone(true);
           seg.position.set(x1 + dx * (i + 0.5), 0, z1 + dz * (i + 0.5));
           seg.rotation.y = rotY;
           seg.scale.set(sx, 1, 1);
@@ -208,10 +214,31 @@ export async function buildWalkableHallsteinWalls(group, H) {
         }
       };
       // Nordmauer links & rechts vom Torhaus
-      placeRun(-H + 2, -H, -4.2, -H, 0);
-      placeRun(4.2, -H, H - 2, -H, 0);
+      placeRun(-H + 2, -H, -4.4, -H, 0);
+      placeRun(4.4, -H, H - 2, -H, 0);
       // Westmauer entlang x = -H
       placeRun(-H, -H + 2, -H, H - 2, Math.PI / 2);
+
+      // Einheitliches Torhaus mit gleicher dunkler Steintextur
+      if (gateGltf?.scene) {
+        gateLoaded = true;
+        const gObj = gateGltf.scene.clone(true);
+        gObj.position.set(0, 0, -H);
+        gObj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+        group.add(gObj);
+      }
+
+      // Einheitliche Ecktürme mit gleicher dunkler Steintextur & Schieferdach
+      if (towerGltf?.scene) {
+        towersLoaded = true;
+        for (const [x, z] of [[-H, -H], [H, -H], [-H, H]]) {
+          const tObj = towerGltf.scene.clone(true);
+          tObj.position.set(x, 0, z);
+          tObj.rotation.y = Math.atan2(-x, -z);
+          tObj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+          group.add(tObj);
+        }
+      }
 
       // Zwei patrouillierende Hallstein-Wachen oben auf dem Wehrgang (y = 2.75 m)
       const routes = [
@@ -249,6 +276,8 @@ export async function buildWalkableHallsteinWalls(group, H) {
 
   return {
     loaded,
+    gateLoaded,
+    towersLoaded,
     update(dt) {
       const d = Math.min(0.05, dt || 0.016);
       for (const w of walkers) {
