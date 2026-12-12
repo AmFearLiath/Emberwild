@@ -11,6 +11,7 @@ import { BONDS, MAX_ACTIVE } from '../quests/sagas/runtime.js';
 import { PACK_BY_ID } from '../quests/packs/index.js';
 import { provinceById } from '../data/worldIndex.js';
 import { placeOf } from '../data/regions.js';
+import { questProvinceLabel } from '../quests/worldRouter.js';
 import { injectPanelCSS, setArtVars } from './inventory/panelStyle.js';
 import { coinURL } from './inventory/art.js';
 import { parchmentURL, deckleURL, vignetteURL, drawPortrait, glyph } from './journal/art.js';
@@ -251,8 +252,22 @@ export class QuestLog {
     const area = (cur?.area !== 'town' && cur?.area) || away?.area || 'town';
     this._head({ area, title: qt(q), kicker: T(q.kind === 'main' ? 'kick_main' : 'kick_side'), who: giver, whoId: q.giver, seal: st === 'done' ? T('seal_done') : st === 'available' ? T('seal_open') : null, sealCls: st === 'available' ? 'open' : '' });
     const en = (G.i18n?.getLocale?.() || 'de') === 'en';
-    const locArea = st === 'active' ? (cur?.area || area) : st === 'available' ? (q.area || 'town') : area;
-    this._loc(this._mapPlace({ area: locArea, level: cur?.level }), st === 'done' ? (en ? 'Last area' : 'Letzter Ort') : (en ? 'Target location' : 'Zielort'));
+    const ACT3_ROUTE = {
+      brokenWeave: ['brokenWeave_1', 'brokenWeave_2'],
+      eightNames: ['eightNames_1'],
+      crownListens: ['crownListens_1'],
+      beyondTheVeil: ['beyondTheVeil_1'],
+    };
+    const routeKeys = ACT3_ROUTE[id];
+    const dynLoc = routeKeys && st === 'active'
+      ? routeKeys.map((k) => questProvinceLabel(k)).filter(Boolean).join(' · ')
+      : null;
+    if (dynLoc) {
+      this._loc({ name: dynLoc, detail: en ? 'World Map' : 'Weltkarte' }, en ? 'Target province' : 'Zielprovinz');
+    } else {
+      const locArea = st === 'active' ? (cur?.area || area) : st === 'available' ? (q.area || 'town') : area;
+      this._loc(this._mapPlace({ area: locArea, level: cur?.level }), st === 'done' ? (en ? 'Last area' : 'Letzter Ort') : (en ? 'Target location' : 'Zielort'));
+    }
     this._text(G.t?.(`quests.${id}.description`) || q.description);
     this._h(T('objectives'));
     const steps = [];

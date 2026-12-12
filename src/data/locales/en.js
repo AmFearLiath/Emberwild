@@ -813,52 +813,52 @@ export default {
     },
     "brokenWeave": {
       "title": "The Broken Weave",
-      "summary": "Hallstein's three nodes ring, yet distant provinces stay silent. In walls built before the Breaking, a mason with grey eyes left hollows sized for your shard.",
-      "description": "Vaelith senses fractures across the outer provinces — and a pattern of stone walls in Ardun where a single brick was always left missing. One such hollow lies in the Wendelauen, another near the Silent Station.",
-      "completeText": "Every hollow leads a line of stone toward the same hand. Someone has been preparing this road for longer than we thought.",
+      "summary": "Hallstein's three nodes ring, yet the outer provinces of Brannmark stay silent. In two distant villages, a grey-eyed mason left hollows sized for your shard.",
+      "description": "After Vaelith's oath, Oswin's scouts bring word from across Brannmark: wherever old walls hold back the hills, a single brick was left out at chest height—and behind each gap rests a hollow your shard fits. Visit both assigned Brannmark provinces on the world map.",
+      "completeText": "Connect those walls on a map and you do not get a road. You get the outline of a hand pushing up against Ardun from below. Hallstein grants you build rights in the Wendelauen and unlocks workshops.",
       "objectives": {
-        "hollow": "Inspect the mason's hollows (Wendelauen & Silent Station)",
-        "report": "Report your findings to Vaelith"
-      }
-    },
-    "crownListens": {
-      "title": "The Crown Listens",
-      "summary": "Cold, newly minted coins from Malsken appear wherever a node begins to ring. Tamsin traced a courier's chest to Stillford.",
-      "description": "Someone at the court of Malsken is paying for silence — and mapping every ringing node in red pins. Tamsin heard a courier hid his ledger near Stillford Priory.",
-      "completeText": "A crystal chair beside the throne, kept warm for someone who agrees to strike every node at once. Now we know who else is listening.",
-      "objectives": {
-        "ledger": "Recover the Malsken courier's ledger at Stillford Priory",
-        "report": "Bring the ledger to Vaelith"
+        "hollow": "Inspect the mason's hollows in two Brannmark provinces (world map)",
+        "report": "Report your findings to Vaelith in Hallstein"
       }
     },
     "eightNames": {
       "title": "The Eighth Name",
-      "summary": "The oldest copy of the Order's register had eight founders, not seven. The eighth name was cut out and locked away in Stillford.",
-      "description": "Kaelen remembers a sealed reliquary beneath Stillford Priory where the Order kept pages removed from the first register. Maren suspects that eighth name touches your own bloodline.",
-      "completeText": "Aleit's grandmother never spoke of the Order. Now I know why she was the one who wrote \"do not search\" beside Wendelhain.",
+      "summary": "Prior Anselm keeps his oath and opens an Order archive deep in the Still Lands—where the oldest register held eight founders, not seven.",
+      "description": "Far beyond Hallstein, in a quiet province of the Still Lands, the Order hid pages cut from Hesmet Stillwasser's first register. Kaelen suspects the eighth name belongs to someone who wrote \"do not search\" beside Wendelhain.",
+      "completeText": "Aleit's grandmother never spoke of the Order. Now we know why she was the eighth—and why Maren can now share her elixirs, sanctuaries, and reforging craft with you.",
       "objectives": {
-        "strip": "Recover the cut register page at Stillford Priory",
-        "report": "Show the page to Maren"
+        "strip": "Recover the sealed reliquary in the Still Lands (world map)",
+        "report": "Show the cut page to Maren in Hallstein"
+      }
+    },
+    "crownListens": {
+      "title": "The Crown Listens",
+      "summary": "Cold, newly minted coins from Malsken appear wherever a node begins to ring. Tamsin traced a royal courier's chest into the Kingdom of Malsken.",
+      "description": "Someone at the court of Malsken keeps a map studded with red pins for every ringing node—and a second crystal chair beside the throne. Travel to the assigned province in Malsken and seize the Tactmaster's ledger.",
+      "completeText": "\"For the Choir.\" They believe enough ringing nodes can be struck at once—and carved your name into the crystal chair. Tamsin opens province outposts, stables, and caravan routes to outpace them.",
+      "objectives": {
+        "ledger": "Recover the Tactmaster's chest in Malsken (world map)",
+        "report": "Bring the ledger to Vaelith in Hallstein"
       }
     },
     "beyondTheVeil": {
       "title": "Seams in the Veil",
-      "summary": "Where ringing nodes cluster, the Veil grows thin and dry. Gerlach detected a warm seam deep in the Ember Shafts.",
-      "description": "Clocks tick louder near the seam, and lights move on the far side — not beckoning, searching. Inspect the seam on the second level of the Ember Shafts.",
-      "completeText": "The Veil is not a wall. It is a breath held for four hundred years — and something on the other side is waiting to exhale.",
+      "summary": "In the Prince-Bishopric of Mondrach, near the western Veil, clocks tick louder and warm wind carries light from the far side.",
+      "description": "The Veil is not mist—it is dry and warm, like a room someone just left. Gerlach traced a thinning seam to a border province of Mondrach. Seal the breach before the breath on the other side exhales.",
+      "completeText": "Four hundred years of held breath—and lights on the other side, searching. Hallstein's defenses, master smithing recipes, and border bastions are now yours to command.",
       "objectives": {
-        "seam": "Inspect the Veil seam in the Ember Shafts (level 2)",
+        "seam": "Seal the Veil seam in Mondrach (world map)",
         "report": "Tell Vaelith what moved beyond the Veil"
       }
     },
     "songFromTheDeep": {
       "title": "The Song from the Deep",
-      "summary": "Beneath the Silent Station, Uldrun's unbroken song has a twenty-year gap — and your own hum fits the missing bar.",
-      "description": "At the Silent Station, a fresh seal stone bearing \"U.\" answers the crystal shard. Attune the Uldrun threshold and prepare for the descent.",
-      "completeText": "The threshold knows your cadence, and the stone below still carries Ulrek's mark. When you are ready to descend, Uldrun is waiting.",
+      "summary": "With four realms touched, the Silent Station opens a deeper threshold: the Crystal Hall of Uldrun, where a twenty-year gap in the song awaits your cadence.",
+      "description": "Descend past the Silent Station into the Crystal Hall of Uldrun—the first playable chamber of the world beneath the stone. Attune the resonance core bearing \"U.\" and hear what answers from the deep.",
+      "completeText": "The threshold of Uldrun knows your hum—and the fresh mortar below bears Ulrek's thumbprint. Master blueprints and the Crystal Hall now stand open before you.",
       "objectives": {
-        "threshold": "Attune the Uldrun threshold at the Silent Station",
-        "report": "Speak with Vaelith at Hallstein"
+        "threshold": "Enter the Crystal Hall of Uldrun via the Silent Station and attune the resonance core (\"U.\")",
+        "report": "Speak with Vaelith in Hallstein"
       }
     },
     "fatherNotes": {

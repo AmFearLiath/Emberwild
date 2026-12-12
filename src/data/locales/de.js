@@ -813,51 +813,51 @@ export default {
     },
     "brokenWeave": {
       "title": "Das gebrochene Geflecht",
-      "summary": "Hallsteins drei Knoten klingen, doch ferne Provinzen schweigen. In alten Mauern hinterließ ein Steinmetz mit grauen Augen Mulden genau für deinen Splitter.",
-      "description": "Vaelith spürt Risse in den äußeren Provinzen – und eine Spur von Steinmauern in Ardun, in denen immer ein einzelner Stein fehlt. Eine dieser Mulden liegt in den Wendelauen, eine zweite nahe der stillen Station.",
-      "completeText": "Jede Mulde zieht eine Steinlinie zur selben Hand. Jemand bereitet diesen Weg schon länger vor, als wir dachten.",
+      "summary": "Hallsteins drei Knoten klingen, doch die äußeren Provinzen der Brannmark schweigen. In zwei fernen Dörfern hinterließ ein Steinmetz mit grauen Augen Mulden genau für deinen Splitter.",
+      "description": "Nach Vaeliths Schwur melden Oswins Späher aus der Brannmark: Überall, wo alte Mauern die Hänge halten, fehlt auf Brusthöhe genau ein Stein – und dahinter passt dein Splitter hinein. Bereise beide zugewiesenen Provinzen der Brannmark auf der Weltkarte.",
+      "completeText": "Wer diese Mauern auf der Karte verbindet, erhält keine Straße – sondern den Umriss einer Hand, die sich von unten gegen Ardun stemmt. Hallstein verleiht dir Bauland in den Wendelauen und öffnet Werkstätten.",
       "objectives": {
-        "hollow": "Untersuche die Mulden des Steinmetzen (Wendelauen & stille Station)",
-        "report": "Berichte Vaelith von deinem Fund"
-      }
-    },
-    "crownListens": {
-      "title": "Die Krone hört zu",
-      "summary": "Kalte, frisch geprägte Münzen aus Malsken tauchen überall auf, wo ein Knoten klingt. Tamsin hat die Spur einer Kuriertruhe nach Stillfurt verfolgt.",
-      "description": "Am Hof von Malsken bezahlt jemand fürs Zuhören – und steckt rote Nadeln in jeden klingenden Knoten. Tamsin hörte, dass ein Kurier sein Hauptbuch beim Ordenshaus Stillfurt verborgen hat.",
-      "completeText": "Ein Kristallstuhl neben dem Thron, warmgehalten für jemanden, der zustimmt, alle Knoten zugleich anzuschlagen. Jetzt wissen wir, wer noch zuhört.",
-      "objectives": {
-        "ledger": "Birg das Hauptbuch des Kuriers aus Malsken beim Ordenshaus Stillfurt",
-        "report": "Bring Vaelith das Hauptbuch"
+        "hollow": "Untersuche die Mulden des Steinmetzen in zwei Provinzen der Brannmark (Weltkarte)",
+        "report": "Berichte Vaelith in Hallstein von deinem Fund"
       }
     },
     "eightNames": {
       "title": "Die achte Frau im Register",
-      "summary": "Die älteste Abschrift des Ordensregisters nannte acht Gründerinnen, nicht sieben. Der achte Name wurde herausgeschnitten und in Stillfurt verwahrt.",
-      "description": "Kaelen erinnert sich an ein versiegeltes Reliquiar beim Ordenshaus Stillfurt, in dem herausgeschnittene Seiten des ersten Registers lagen. Maren ahnt, dass der achte Name deine eigene Herkunft berührt.",
-      "completeText": "Aleits Großmutter sprach nie vom Orden. Jetzt weiß ich, warum sie es war, die neben Wendelhain schrieb: ‚Nicht suchen. Auf meine Verantwortung.‘",
+      "summary": "Prior Anselm hält Wort und öffnet ein Archiv des Ordens tief in den Stillen Landen – dort zählte das älteste Register acht Gründerinnen, nicht sieben.",
+      "description": "Weit entfernt von Hallstein, in einer ruhigen Provinz der Stillen Lande, verwahrte der Orden herausgeschnittene Seiten aus Hesmet Stillwassers erstem Register. Kaelen ahnt, dass der achte Name jene Frau nennt, die neben Wendelhain schrieb: ‚Nicht suchen.‘",
+      "completeText": "Aleits Großmutter sprach nie vom Orden. Jetzt wissen wir, warum sie die achte war – und Maren öffnet dir fortan ihre Elixier-Rezepte, Heiligtümer und die Affix-Prägung.",
       "objectives": {
-        "strip": "Birg den herausgeschnittenen Registerstreifen beim Ordenshaus Stillfurt",
-        "report": "Zeig Maren die Seite"
+        "strip": "Birg das versiegelte Reliquiar in den Stillen Landen (Weltkarte)",
+        "report": "Zeig Maren die herausgeschnittene Seite in Hallstein"
+      }
+    },
+    "crownListens": {
+      "title": "Die Krone hört zu",
+      "summary": "Kalte, frisch geprägte Münzen aus Malsken tauchen überall auf, wo ein Knoten klingt. Tamsin hat die Spur einer Kuriertruhe bis ins Königreich Malsken verfolgt.",
+      "description": "Am Hof von Malsken hängt eine Karte voller roter Nadeln für jeden klingenden Knoten – und neben dem Thron steht ein zweiter Stuhl aus Kristall. Reise in die zugewiesene Provinz in Malsken und birg das Hauptbuch des Taktmeisters.",
+      "completeText": "‚Für den Chor.‘ Sie glauben, man könne alle Knoten zugleich anschlagen – und haben deinen Namen in die Kristall-Lehne geritzt. Tamsin schaltet dir Provinz-Außenposten, Stallungen und Karawanenrouten frei.",
+      "objectives": {
+        "ledger": "Birg die Kuriertruhe des Taktmeisters in Malsken (Weltkarte)",
+        "report": "Bring Vaelith das Hauptbuch in Hallstein"
       }
     },
     "beyondTheVeil": {
       "title": "Nähte im Schleier",
-      "summary": "Wo klingende Knoten nahe beieinanderliegen, wird der Schleier dünn und trocken. Gerlach hat tief in den Glutschächten eine warme Naht geortet.",
-      "description": "Uhren ticken an der Naht lauter, und auf der anderen Seite bewegen sich Lichter – sie winken nicht, sie suchen. Untersuche die Naht auf der zweiten Ebene der Glutschächte.",
-      "completeText": "Der Schleier ist keine Mauer. Er ist ein angehaltener Atem seit vierhundert Jahren – und irgendwer wartet darauf, loslassen zu dürfen.",
+      "summary": "Im Fürstbistum Mondrach, nahe dem westlichen Schleier, ticken Uhren lauter und ein trockener, warmer Wind trägt Lichter von der anderen Seite herüber.",
+      "description": "Der Schleier ist kein Nebel – er riecht wie ein Zimmer, in dem gerade noch jemand war. Gerlach hat eine dünne Naht in einer Grenzprovinz von Mondrach geortet. Schließe den Riss, bevor der angehaltene Atem ausatmet.",
+      "completeText": "Vierhundert Jahre angehaltener Atem – und Lichter auf der anderen Seite, die suchen. Hallsteins Wehranlagen, Meister-Schmiederezepte und Grenz-Bastionen stehen dir nun offen.",
       "objectives": {
-        "seam": "Untersuche die Naht im Schleier in den Glutschächten (Ebene 2)",
+        "seam": "Versiegle die Naht im Schleier in Mondrach (Weltkarte)",
         "report": "Berichte Vaelith, was sich hinter dem Schleier bewegt"
       }
     },
     "songFromTheDeep": {
       "title": "Das Lied aus der Tiefe",
-      "summary": "Unter der stillen Station hat der ununterbrochene Gesang Uldruns eine zwanzig Jahre alte Lücke – und dein eigenes Summen passt genau in den fehlenden Takt.",
-      "description": "In der stillen Station antwortet ein frischer Siegelstein mit dem Zeichen ‚U.‘ deinem Splitter. Stimme die Schwelle nach Uldrun ein und bereite den Abstieg vor.",
-      "completeText": "Die Schwelle kennt deinen Takt, und der Stein darunter trägt noch Ulreks Abdruck. Wenn du bereit bist hinabzusteigen, wartet Uldrun.",
+      "summary": "Vier Reiche sind berührt – nun öffnet die stille Station die tiefere Schwelle zur Kristallhalle von Uldrun, wo eine zwanzig Jahre alte Lücke im Gesang auf deinen Takt wartet.",
+      "description": "Steige jenseits der stillen Station hinab in die Kristallhalle von Uldrun – die erste Kammer unter dem Stein. Stimme den Resonanzkern mit dem Zeichen ‚U.‘ ein und lausche der Antwort aus der Tiefe.",
+      "completeText": "Die Schwelle Uldruns erkennt dein Summen – und im frischen Mörtel darunter steckt Ulreks Abdruck. Meister-Baupläne und die Kristallhalle stehen dir von nun an offen.",
       "objectives": {
-        "threshold": "Stimme die Schwelle nach Uldrun in der stillen Station ein",
+        "threshold": "Betritt die Kristallhalle von Uldrun über die stille Station und stimme den Resonanzkern („U.“) ein",
         "report": "Sprich mit Vaelith in Hallstein"
       }
     },
