@@ -162,12 +162,21 @@ export default {
     let t = 0;
 
     return {
+      group,
       nav,
+      spawn: { x: 0, z: 23, rot: Math.PI },
+      entrances: [
+        { id: 'ashthrone', to: 'ashthrone', level: 1, x: 0, z: 28.5, r: 1.8, spawn: { x: 0, z: 23, rot: Math.PI } },
+      ],
+      zones: [
+        { id: 'uldrun_hall', x: 0, z: 0, r: 22, tags: ['uldrun', 'chamber'] },
+        { id: 'arrival', x: 0, z: 24, r: 4, tags: ['arrival'] },
+      ],
+      bounds: { minX: -36, maxX: 36, minZ: -36, maxZ: 36 },
+      lightSources: [],
+      flames: [],
+      surfaceAt: () => 'stone',
       minimap,
-      entrances: {
-        default: { x: 0, z: 23, rot: Math.PI },
-        ashthrone: { x: 0, z: 23, rot: Math.PI },
-      },
       update(dt) {
         t += dt;
         for (let i = 0; i < crystals.length; i++) {
