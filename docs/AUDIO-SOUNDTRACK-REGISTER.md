@@ -9,7 +9,7 @@ previous procedural-only arrangements to the new hybrid soundtrack system.
 - No external MP3, OGG or WAV soundtrack assets are introduced.
 - The previous area themes are not deleted; their area keys remain stable so existing world and
   portal calls continue to work.
-- Each location now has a composed harmonic progression order and its own composed motif.
+- Each location now has its own authored chord progression set, a fixed phrase order and a recurring composed lead motif.
 - Pads, drones, ambience, intensity layers, ornaments and combat escalation remain procedural.
 - Existing one-shot instruments, mixer buses, crossfades, stingers and ambience remain available.
 - A location's composition loops through its fixed phrase sequence while procedural layers keep
@@ -34,10 +34,10 @@ previous procedural-only arrangements to the new hybrid soundtrack system.
 
 | File | Change |
 |---|---|
-| `src/audio/music.js` | Added `AREA_COMPOSITIONS` with a distinct motif and fixed phrase order for every location. |
-| `src/audio/music.js` | The theme constructor combines the existing procedural theme settings with the location's composition profile. |
-| `src/audio/music.js` | Phrase progression now follows the composed sequence instead of selecting a progression randomly every phrase. |
-| `src/audio/music.js` | Full motifs and fragments use the location-specific note sequence and selected bell/flute voice. |
+| `src/audio/music.js` | Added a distinct, authored four-part chord progression set for every location; the location's own progressions are now used instead of the legacy shared theme progressions. |
+| `src/audio/music.js` | Every location now has a fixed 8-bar phrase order and a recurring full lead motif, rather than relying on occasional randomized fragments. |
+| `src/audio/music.js` | Lead motifs and quiet callbacks use each location's own notes, selected bell/flute voice and individual level. |
+| `src/audio/music.js` | Existing procedural pads, drones, reverb, percussion, combat intensity and boss layers remain active around the composed score. |
 | `src/audio/recipes/music.js` | No changes; existing synthesized instrument recipes are reused. |
 | `src/audio/catalog.js` | No changes; area music is still generated live by the music engine and does not need new catalog IDs. |
 | `src/audio/ambience.js` | No changes; location ambience remains separate and continues to layer under music. |
@@ -46,7 +46,7 @@ previous procedural-only arrangements to the new hybrid soundtrack system.
 
 | Date | Location | Replaced | Replaced with | Status |
 |---|---|---|---|---|
-| 2026-12-12 | All listed locations | Shared/randomized procedural arrangement profiles | Location-specific composed motifs and fixed phrase sequences over procedural layers | Integrated in code; listening QA pending |
+| 2026-12-12 | All listed locations | Shared legacy chord progressions and sparse/randomized lead fragments | Location-specific chord progressions and recurring composed lead motifs over procedural layers | Integrated in code; listening QA pending |
 
 ## Validation checklist
 
