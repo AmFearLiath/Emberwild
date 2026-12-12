@@ -1,5 +1,8 @@
-// Bestiarium & Zucht-Station UI Panel for Emberwild (Living Kingdoms Meilenstein 5).
-// Allows breeding stabled creatures, inheriting genetic traits, mutating fantastic beasts, and equipping mounts/pets.
+// Bestiarium, Gen-Forschung & Zucht-Station (Taste U / Z).
+// Hochprofessionelles 3-Spalten-Layout im Emberwild Obsidian-/Gold-Filigran-Stil mit:
+//   - 5 Tabs: Übersicht · Forschung · Zucht & Experimente · Pflege & Management · Sammlungen
+//   - Logische Trennung von Reit- & Begleittieren + Suche
+//   - Probenentnahme, Analyse, Spezies-Forschungsstufen, Pflege, Bindung & Freilassen/Entfernen
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
 import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS } from '../entities/animals/defs.js';
@@ -22,22 +25,35 @@ function getSpeciesIcon(speciesId) {
   return '🐾';
 }
 
+const INSIGHT_POOL = [
+  'Verhaltensmuster & Herdendynamik',
+  'Nahrungspräferenzen & Stoffwechsel',
+  'Resonanz- & Glut-Verträglichkeit',
+  'Mutations-Affinität & Erbgang',
+  'Höchste Bindungs-Synergie',
+];
+
+const RESEARCH_XP_STEPS = [100, 250, 450, 750, 1200];
 
 export class BreedingPanel {
   constructor() {
     this.root = null;
     this.isOpen = false;
+    this.activeTab = 'overview'; // 'overview' | 'research' | 'breed' | 'manage' | 'collection'
+    this.activeFilter = 'all';   // 'all' | 'mounts' | 'pets'
+    this.searchQuery = '';
+    this.selectedId = null;
     this.selectedAId = null;
     this.selectedBId = null;
     this.newbornResult = null;
-    this.activeFilter = 'all'; // 'all' | 'mounts' | 'pets'
     this.useGlutCatalyst = false;
+    this._confirmReleaseId = null;
   }
 
   init() {
     injectPanelCSS();
     setArtVars();
-    loadCSS('breeding-panel', './src/ui/styles/breedingPanel.css?v=155');
+    loadCSS('breeding-panel', './src/ui/styles/breedingPanel.css?v=200');
     this._buildDOM();
     G.ui?.register?.('breeding', {
       el: this.el,
@@ -48,7 +64,6 @@ export class BreedingPanel {
       onClose: () => this.close(),
     });
 
-    // Key shortcut 'Z' (Zucht) or 'U' for Bestiarium & Zucht-Station
     window.addEventListener('keydown', (e) => {
       const isZ = e.key === 'z' || e.key === 'Z' || e.code === 'KeyZ';
       const isU = e.key === 'u' || e.key === 'U' || e.code === 'KeyU';
@@ -60,9 +75,7 @@ export class BreedingPanel {
         e.stopPropagation();
         this.toggle();
       }
-      if (e.key === 'Escape' && this.isOpen) {
-        this.close();
-      }
+      if (e.key === 'Escape' && this.isOpen) this.close();
     });
 
     G.events?.on('stables:updated', () => {
@@ -70,11 +83,30 @@ export class BreedingPanel {
     });
   }
 
+  _bestiaryState() {
+    const c = G.character;
+    if (!c) return { samples: 0, species: {}, care: {} };
+    if (!c.bestiary || typeof c.bestiary !== 'object') c.bestiary = { samples: 2, species: {}, care: {} };
+    if (!c.bestiary.species) c.bestiary.species = {};
+    if (!c.bestiary.care) c.bestiary.care = {};
+    if (typeof c.bestiary.samples !== 'number') c.bestiary.samples = 2;
+    return c.bestiary;
+  }
+
+  _speciesResearch(speciesId) {
+    const st = this._bestiaryState();
+    if (!st.species[speciesId]) st.species[speciesId] = { xp: 0, level: 1, insights: [] };
+    return st.species[speciesId];
+  }
+
+  _creatureCare(creatureId) {
+    const st = this._bestiaryState();
+    if (!st.care[creatureId]) st.care[creatureId] = { health: 100, hunger: 92, grooming: 88, bond: 1, lastSample: 0 };
+    return st.care[creatureId];
+  }
+
   _buildDOM() {
-    this.overlay = el('div', {
-      id: 'breeding-panel-overlay',
-      class: 'hidden interactive',
-    });
+    this.overlay = el('div', { id: 'breeding-panel-overlay', class: 'hidden interactive' });
     this.overlay.style.display = 'none';
     this.el = this.overlay;
     G.breeding = this;
@@ -84,33 +116,51 @@ export class BreedingPanel {
       if (e.target === this.overlay) this.close();
     });
 
-    this.modalBox = el('div', { class: 'breeding-modal interactive' });
+    this.modalBox = el('div', { class: 'ew-bestiary-modal interactive' });
 
-    // Header (im Bronze-Plaketten-Stil von Chronik & Resonanzgeflecht)
-    const head = el('div', { class: 'breeding-header' }, [
-      el('div', { class: 'breeding-header-left' }, [
-        el('b', {}, 'Hallstein Gestüt'),
-        el('span', {}, 'Genetik, Zucht & Ur-Mutationen'),
-      ]),
-      el('div', { class: 'breeding-plaque-wrap' }, [
-        el('div', { class: 'fl l' }),
-        el('div', { class: 'plaque' }, 'Bestiarium & Zucht'),
-        el('div', { class: 'fl' }),
-      ]),
-      el('div', { class: 'breeding-header-right' }, [
-        (this.capPill = el('div', { class: 'breeding-capacity-pill' }, 'Stall: 0 / 16')),
-        el('button', {
-          class: 'breeding-close-btn',
-          title: 'Schließen [Esc]',
-          onclick: () => this.close(),
-        }, '×'),
-      ]),
-    ]);
+    // Top Header Bar (matching reference: Brand Left | 5 Pill Tabs Center | Close Right)
+    this.tabBtns = new Map();
+    const tabDefs = [
+      { id: 'overview', icon: '🐾', label: 'Übersicht' },
+      { id: 'research', icon: '⚗', label: 'Forschung' },
+      { id: 'breed', icon: '🧬', label: 'Zucht & Experimente' },
+      { id: 'manage', icon: '🏠', label: 'Management' },
+      { id: 'collection', icon: '📖', label: 'Sammlungen' },
+    ];
+    const tabBar = el('div', { class: 'bs-tabs' });
+    for (const t of tabDefs) {
+      const btn = el('button', {
+        type: 'button',
+        class: `bs-tab${this.activeTab === t.id ? ' on' : ''}`,
+        onclick: () => {
+          this.activeTab = t.id;
+          this._confirmReleaseId = null;
+          for (const [k, b] of this.tabBtns) b.classList.toggle('on', k === t.id);
+          this._render();
+        },
+      }, el('span', { class: 'bs-tab-ico', text: t.icon }), el('span', { text: t.label }));
+      this.tabBtns.set(t.id, btn);
+      tabBar.appendChild(btn);
+    }
 
-    // Content container
-    this.content = el('div', { class: 'breeding-content' });
-    this.modalBox.appendChild(head);
-    this.modalBox.appendChild(this.content);
+    this.capPill = el('div', { class: 'bs-cap-pill', text: '0 / 16' });
+    const header = el('div', { class: 'bs-head' },
+      el('div', { class: 'bs-brand' },
+        el('div', { class: 'bs-emblem', text: '🐾' }),
+        el('div', { class: 'bs-brand-tx' },
+          el('h2', { text: 'BESTIARIUM' }),
+          el('span', { text: 'Forschung · Management · Experimente' }),
+        ),
+      ),
+      tabBar,
+      el('div', { class: 'bs-head-right' },
+        this.capPill,
+        el('button', { class: 'bs-close', title: 'Schließen [Esc]', text: '×', onclick: () => this.close() }),
+      ),
+    );
+
+    this.content = el('div', { class: 'bs-body' });
+    this.modalBox.append(header, this.content);
     this.overlay.appendChild(this.modalBox);
     document.body.appendChild(this.overlay);
   }
@@ -120,24 +170,15 @@ export class BreedingPanel {
     this.overlay.classList.remove('hidden');
     this.overlay.style.display = 'flex';
     this.newbornResult = null;
-
-    // Pick first two as initial selection if available
-    const list = G.animals?.getStabledAnimals?.() || [];
-    if (list.length >= 2 && !this.selectedAId && !this.selectedBId) {
-      this.selectedAId = list[0].id;
-      this.selectedBId = list[1].id;
-    }
-
+    this._confirmReleaseId = null;
     this._render();
-    G.audio?.play?.('ui_open');
   }
 
   close() {
-    if (!this.isOpen) return;
     this.isOpen = false;
     this.overlay.classList.add('hidden');
     this.overlay.style.display = 'none';
-    G.audio?.play?.('ui_close');
+    this._confirmReleaseId = null;
   }
 
   toggle() {
@@ -145,443 +186,446 @@ export class BreedingPanel {
     else this.open();
   }
 
-  _render() {
-    const list = G.animals?.getStabledAnimals?.() || [];
-    if (this.capPill) {
-      this.capPill.innerHTML = `Stall: <b>${list.length} / 16</b> Tiere`;
-    }
-
-    this.content.innerHTML = '';
-
-    // LEFT COLUMN: Stabled Creatures List
-    const leftCol = el('div', { class: 'breeding-left-col' });
-    const leftTitle = el('div', { class: 'breeding-column-title' }, [
-      el('span', {}, '🐾 Gestüts-Tiere & Begleiter'),
-      el('span', { style: 'font-size: 12px; color: #baa48a;' }, `${list.length} Kreaturen`),
-    ]);
-
-    // Filter Bar
-    const filterBar = el('div', { class: 'breeding-filter-bar' }, [
-      el('button', {
-        class: `breed-filter-btn ${this.activeFilter === 'all' ? 'active' : ''}`,
-        onclick: () => { this.activeFilter = 'all'; this._renderList(); },
-      }, 'Alle'),
-      el('button', {
-        class: `breed-filter-btn ${this.activeFilter === 'mounts' ? 'active' : ''}`,
-        onclick: () => { this.activeFilter = 'mounts'; this._renderList(); },
-      }, '🐎 Reittiere'),
-      el('button', {
-        class: `breed-filter-btn ${this.activeFilter === 'pets' ? 'active' : ''}`,
-        onclick: () => { this.activeFilter = 'pets'; this._renderList(); },
-      }, '🐺 Begleiter'),
-    ]);
-
-    this.listContainer = el('div', { class: 'creature-list' });
-    leftCol.appendChild(leftTitle);
-    leftCol.appendChild(filterBar);
-    leftCol.appendChild(this.listContainer);
-
-    // RIGHT COLUMN: Breeding Station
-    this.stationCol = el('div', { class: 'breeding-right-col' });
-    this.content.appendChild(leftCol);
-    this.content.appendChild(this.stationCol);
-
-    this._renderList();
-    this._renderStation();
+  _allStabled() {
+    return G.animals?.getStabledAnimals?.() || [];
   }
 
-  _renderList() {
-    this.listContainer.innerHTML = '';
-    let list = G.animals?.getStabledAnimals?.() || [];
+  _isMount(a) {
+    return Boolean(ANIMAL_SPECIES[a?.species]?.rideable);
+  }
 
-    if (this.activeFilter === 'mounts') {
-      list = list.filter(c => {
-        const sp = ANIMAL_SPECIES[c.speciesId] || {};
-        return sp.rideable;
-      });
-    } else if (this.activeFilter === 'pets') {
-      list = list.filter(c => {
-        const sp = ANIMAL_SPECIES[c.speciesId] || {};
-        return sp.category === 'carnivore' || !sp.rideable;
-      });
+  _releaseCreature(id) {
+    const list = this._allStabled();
+    const idx = list.findIndex((c) => c.id === id);
+    if (idx < 0) return;
+    const removed = list.splice(idx, 1)[0];
+    if (G.animals?.getDesignatedMountId?.() === id) G.animals?.setDesignatedMount?.(null);
+    if (G.animals?.getDesignatedPetId?.() === id) G.animals?.setDesignatedPet?.(null);
+    if (this.selectedId === id) this.selectedId = list[0]?.id || null;
+    if (this.selectedAId === id) this.selectedAId = null;
+    if (this.selectedBId === id) this.selectedBId = null;
+    this._confirmReleaseId = null;
+    G.save?.write?.('character');
+    G.events?.emit?.('stables:updated');
+    G.ui?.toast?.(`${removed.name || ANIMAL_SPECIES[removed.species]?.name || 'Kreatur'} wurde in die Wildnis entlassen.`, 3);
+    this._render();
+  }
+
+  _takeSample(creature) {
+    const st = this._bestiaryState();
+    const care = this._creatureCare(creature.id);
+    const now = Date.now();
+    if (now - (care.lastSample || 0) < 15000) {
+      G.ui?.toast?.('Bitte lass dem Tier einen kurzen Moment Ruhe vor der nächsten Probe.');
+      return;
     }
+    care.lastSample = now;
+    care.grooming = Math.max(20, care.grooming - 6);
+    st.samples = (st.samples || 0) + 1;
+    G.save?.write?.('character');
+    G.audio?.play?.('item_pickup');
+    G.ui?.toast?.(`Gen-Probe entnommen! Verfügbare Proben: ${st.samples}`);
+    this._render();
+  }
 
-    if (list.length === 0) {
-      this.listContainer.appendChild(el('div', {
-        style: 'text-align: center; color: #9f886f; padding: 40px 10px; font-style: italic;',
-      }, 'Keine Tiere in dieser Kategorie im Gestüt gefunden. Zähme Wildtiere in den Welklanden!'));
+  _analyzeSample(creature) {
+    const st = this._bestiaryState();
+    if ((st.samples || 0) <= 0) {
+      G.ui?.toast?.('Keine Proben verfügbar – entnimm zuerst eine Probe von einer Kreatur.');
+      return;
+    }
+    st.samples -= 1;
+    const res = this._speciesResearch(creature.species);
+    res.xp += 120;
+    const need = RESEARCH_XP_STEPS[Math.min(res.level - 1, RESEARCH_XP_STEPS.length - 1)];
+    if (res.xp >= need && res.level < 5) {
+      res.xp -= need;
+      res.level += 1;
+      const ins = INSIGHT_POOL[res.level - 2];
+      if (ins && !res.insights.includes(ins)) res.insights.push(ins);
+      G.ui?.toast?.(`Forschungsstufe ${res.level} erreicht! Neue Erkenntnis: ${ins || 'Vertieftes Wissen'}`, 4);
+    } else {
+      G.ui?.toast?.(`Probe analysiert (+120 Forschungs-EP für ${ANIMAL_SPECIES[creature.species]?.name || creature.species}).`);
+    }
+    G.audio?.play?.('world_shrine_cleansed');
+    G.save?.write?.('character');
+    this._render();
+  }
+
+  _careAction(creature, kind) {
+    const care = this._creatureCare(creature.id);
+    if (kind === 'feed') {
+      care.hunger = 100;
+      care.health = Math.min(100, care.health + 15);
+      care.bond = Math.min(5, +(care.bond + 0.25).toFixed(2));
+      G.ui?.toast?.(`${creature.name || 'Kreatur'} wurde gefüttert (Sättigung 100 %).`);
+    } else if (kind === 'groom') {
+      care.grooming = 100;
+      care.bond = Math.min(5, +(care.bond + 0.35).toFixed(2));
+      G.ui?.toast?.(`${creature.name || 'Kreatur'} wurde gepflegt (Bindung gestärkt!).`);
+    }
+    G.save?.write?.('character');
+    this._render();
+  }
+
+  _render() {
+    const list = this._allStabled();
+    const maxCap = 16;
+    this.capPill.textContent = `Bestand: ${list.length} / ${maxCap}`;
+
+    if (!this.selectedId || !list.some((c) => c.id === this.selectedId)) {
+      this.selectedId = list[0]?.id || null;
+    }
+    this.content.innerHTML = '';
+
+    if (this.activeTab === 'overview') this._renderOverview(list);
+    else if (this.activeTab === 'research') this._renderResearch(list);
+    else if (this.activeTab === 'breed') this._renderBreed(list);
+    else if (this.activeTab === 'manage') this._renderManage(list);
+    else if (this.activeTab === 'collection') this._renderCollection(list);
+  }
+
+  // ── TAB 1: ÜBERSICHT (3-SPALTEN MASTER-LAYOUT) ────────────────────────────
+  _renderOverview(list) {
+    const grid = el('div', { class: 'bs-overview-grid' });
+
+    // LEFT: Entdeckte Kreaturen mit Suche & Reittier/Begleiter-Filter
+    const left = el('div', { class: 'bs-card bs-sidebar' });
+    left.appendChild(el('div', { class: 'bs-card-title' },
+      el('span', { text: `BESTAND (${list.length})` }),
+    ));
+    const search = el('input', {
+      class: 'bs-input', type: 'text', value: this.searchQuery, placeholder: 'Suche nach Kreaturen …',
+      oninput: (e) => { this.searchQuery = e.target.value; this._render(); },
+    });
+    const filterRow = el('div', { class: 'bs-filter-row' },
+      ['all', 'mounts', 'pets'].map((f) => el('button', {
+        type: 'button',
+        class: `bs-pill${this.activeFilter === f ? ' on' : ''}`,
+        text: f === 'all' ? 'Alle' : f === 'mounts' ? 'Reittiere' : 'Begleiter',
+        onclick: () => { this.activeFilter = f; this._render(); },
+      })),
+    );
+    left.append(search, filterRow);
+
+    const q = this.searchQuery.trim().toLowerCase();
+    const filtered = list.filter((c) => {
+      if (this.activeFilter === 'mounts' && !this._isMount(c)) return false;
+      if (this.activeFilter === 'pets' && this._isMount(c)) return false;
+      if (!q) return true;
+      const sp = ANIMAL_SPECIES[c.species]?.name || c.species || '';
+      return `${c.name || ''} ${sp} ${c.rarity || ''}`.toLowerCase().includes(q);
+    });
+
+    const roster = el('div', { class: 'bs-roster' });
+    const desMount = G.animals?.getDesignatedMountId?.();
+    const desPet = G.animals?.getDesignatedPetId?.();
+
+    if (!filtered.length) {
+      roster.appendChild(el('div', { class: 'bs-empty', text: 'Keine passenden Kreaturen im Bestand. Zähme Tiere in der Welt oder nutze F2 zum Testen.' }));
+    } else {
+      for (const c of filtered) {
+        const sp = ANIMAL_SPECIES[c.species] || { name: c.species };
+        const rar = ANIMAL_RARITIES[c.rarity] || ANIMAL_RARITIES.common;
+        const isMount = this._isMount(c);
+        const roleTag = c.id === desMount ? '★ Reittier' : c.id === desPet ? '★ Begleiter' : (isMount ? 'Reittier' : 'Begleiter');
+        roster.appendChild(el('button', {
+          type: 'button',
+          class: `bs-roster-item${c.id === this.selectedId ? ' sel' : ''}`,
+          onclick: () => { this.selectedId = c.id; this._confirmReleaseId = null; this._render(); },
+        },
+          el('div', { class: 'bs-roster-ico', text: getSpeciesIcon(c.species) }),
+          el('div', { class: 'bs-roster-meta' },
+            el('b', { text: c.name || sp.name }),
+            el('span', { style: `color:${rar.color}`, text: `${rar.name} · ${roleTag}` }),
+          ),
+          el('span', { class: 'bs-tier-tag', text: `T${c.tier || 1}` }),
+        ));
+      }
+    }
+    left.appendChild(roster);
+    grid.appendChild(left);
+
+    const cur = list.find((c) => c.id === this.selectedId) || filtered[0] || null;
+    if (!cur) {
+      grid.appendChild(el('div', { class: 'bs-card bs-empty-stage', text: 'Wähle links eine Kreatur aus oder zähme dein erstes Tier in den Wendelauen.' }));
+      this.content.appendChild(grid);
       return;
     }
 
-    for (const c of list) {
-      const sp = ANIMAL_SPECIES[c.speciesId] || {};
-      const gen = c.genetics || {};
-      const rarityDef = ANIMAL_RARITIES[c.rarity] || ANIMAL_RARITIES.common;
-      const tierDef = ANIMAL_TIERS[c.tier] || ANIMAL_TIERS[1];
-      const icon = getSpeciesIcon(c.speciesId);
+    const sp = ANIMAL_SPECIES[cur.species] || { name: cur.species, speed: 6, hp: 100 };
+    const rar = ANIMAL_RARITIES[cur.rarity] || ANIMAL_RARITIES.common;
+    const tierDef = ANIMAL_TIERS[cur.tier || 1] || ANIMAL_TIERS[1];
+    const isMount = this._isMount(cur);
+    const care = this._creatureCare(cur.id);
+    const res = this._speciesResearch(cur.species);
+    const st = this._bestiaryState();
+    const muts = cur.genetics?.mutations || cur.mutations || [];
 
-      const isA = this.selectedAId === c.id;
-      const isB = this.selectedBId === c.id;
-      const isDesignatedMount = G.animals?.getDesignatedMountId?.() === c.id;
-      const isDesignatedPet = G.animals?.getDesignatedPetId?.() === c.id;
-
-      const card = el('div', {
-        class: `creature-card ${isA ? 'selected-a' : ''} ${isB ? 'selected-b' : ''} ${isDesignatedMount ? 'is-active-mount' : ''} ${isDesignatedPet ? 'is-active-pet' : ''}`,
-        style: `border-left-color: ${rarityDef.color || '#8c7659'};`,
-        onclick: () => this._handleCardClick(c.id),
-      });
-
-      // Badges right
-      const rightBadges = el('div', { class: 'creature-head-right-badges' });
-      if (isA) rightBadges.appendChild(el('span', { class: 'parent-tag tag-a' }, '⚡ ELTERN I'));
-      if (isB) rightBadges.appendChild(el('span', { class: 'parent-tag tag-b' }, '⚡ ELTERN II'));
-      if (isDesignatedMount) rightBadges.appendChild(el('span', { class: 'designated-badge mount' }, '★ Reittier'));
-      if (isDesignatedPet) rightBadges.appendChild(el('span', { class: 'designated-badge pet' }, '★ Begleiter'));
-
-      // Head
-      const head = el('div', { class: 'creature-card-head' }, [
-        el('div', { class: 'creature-head-left' }, [
-          el('div', {
-            class: 'creature-avatar-circle',
-            style: `box-shadow: 0 0 12px ${rarityDef.glow || 'rgba(0,0,0,0.5)'}; border-color: ${rarityDef.color || '#ffd87a'};`,
-          }, icon),
-          el('div', { class: 'creature-title-wrap' }, [
-            el('div', { class: 'creature-name', style: `color: ${rarityDef.color || '#fff2db'};` }, c.name || sp.name || 'Tier'),
-            el('div', { class: 'creature-badge-row' }, [
-              el('span', {
-                class: 'creature-rarity-pill',
-                style: `background: rgba(0,0,0,0.6); color: ${rarityDef.color || '#bbb'}; border: 1px solid ${rarityDef.color || '#666'};`,
-              }, rarityDef.name || 'Gewöhnlich'),
-              el('span', { class: 'creature-tier-pill' }, tierDef.shortName || `Tier ${c.tier || 1}`),
-              el('span', { class: 'creature-gen' }, `Gen ${gen.generation || 1}`),
-            ]),
-          ]),
-        ]),
-        rightBadges,
-      ]);
-
-      // Stat bars
-      const speedPct = Math.min(100, Math.round(((gen.speed || 1.0) / 1.6) * 100));
-      const strPct = Math.min(100, Math.round(((gen.strength || 1.0) / 1.6) * 100));
-      const sizePct = Math.min(100, Math.round(((gen.size || 1.0) / 1.5) * 100));
-
-      const bars = el('div', { class: 'creature-bars' }, [
-        el('div', { class: 'creature-bar-item' }, [
-          el('div', { class: 'creature-bar-label' }, [
-            el('span', {}, 'Tempo'),
-            el('b', {}, `${Math.round((gen.speed || 1.0) * 100)}%`),
-          ]),
-          el('div', { class: 'creature-bar-track' }, [
-            el('div', { class: 'creature-bar-fill', style: `width: ${speedPct}%; background: linear-gradient(90deg, #2277bb, #44ccff); color: #44ccff;` }),
-          ]),
-        ]),
-        el('div', { class: 'creature-bar-item' }, [
-          el('div', { class: 'creature-bar-label' }, [
-            el('span', {}, 'Kraft'),
-            el('b', {}, `${Math.round((gen.strength || 1.0) * 100)}%`),
-          ]),
-          el('div', { class: 'creature-bar-track' }, [
-            el('div', { class: 'creature-bar-fill', style: `width: ${strPct}%; background: linear-gradient(90deg, #b3441a, #ff6633); color: #ff6633;` }),
-          ]),
-        ]),
-        el('div', { class: 'creature-bar-item' }, [
-          el('div', { class: 'creature-bar-label' }, [
-            el('span', {}, 'Statur'),
-            el('b', {}, `${Math.round((gen.size || 1.0) * 100)}%`),
-          ]),
-          el('div', { class: 'creature-bar-track' }, [
-            el('div', { class: 'creature-bar-fill', style: `width: ${sizePct}%; background: linear-gradient(90deg, #997722, #ffd87a); color: #ffd87a;` }),
-          ]),
-        ]),
-      ]);
-
-      // Mutations
-      const mutContainer = el('div', { class: 'mutation-badges' });
-      const muts = gen.mutations || [];
-      if (muts.length > 0) {
-        for (const mId of muts) {
-          const mDef = MUTATION_DEFS[mId];
-          if (mDef) {
-            mutContainer.appendChild(el('span', { class: `mutation-badge ${mId}` }, `${mDef.icon} ${mDef.name}`));
-          }
-        }
-      }
-
-      // Action buttons
-      const actions = el('div', { class: 'creature-actions' }, [
-        el('span', { class: 'creature-select-hint' }, isA || isB ? '✓ Als Zuchtelternteil gesetzt' : 'Klicken für Zuchtwahl'),
-      ]);
-
-      const btnGroup = el('div', { class: 'creature-btn-group' });
-      if (sp.rideable) {
-        if (isDesignatedMount) {
-          btnGroup.appendChild(el('button', {
-            class: 'creature-btn is-active-btn mount',
-            title: 'Dein aktives Reittier (Taste X zum Aufsitzen). Klicken zum direkten Aufsitzen.',
-            onclick: (e) => {
-              e.stopPropagation();
-              G.animals?.summonDesignatedMount?.();
-              this.close();
-            },
-          }, '🐎 Aufsitzen (Aktiv)'));
-        } else {
-          btnGroup.appendChild(el('button', {
-            class: 'creature-btn',
-            title: 'Dieses Tier als dein aktives Reittier festlegen (wird mit Taste X gerufen)',
-            onclick: (e) => {
-              e.stopPropagation();
-              G.animals?.setDesignatedMount?.(c.id);
-              this._renderList();
-            },
-          }, '🐎 Reittier wählen'));
-        }
-      }
-
-      if (isDesignatedPet) {
-        btnGroup.appendChild(el('button', {
-          class: 'creature-btn is-active-btn pet',
-          title: 'Aktiver Begleiter (sammelt Beute & kämpft mit dir). Klicken zum Wegschicken.',
-          onclick: async (e) => {
-            e.stopPropagation();
-            await G.animals?.setDesignatedPet?.(null);
-            this._renderList();
-          },
-        }, '🐺 Begleiter entlassen'));
-      } else {
-        btnGroup.appendChild(el('button', {
-          class: 'creature-btn',
-          title: 'Als treuen Begleiter an deine Seite rufen (sammelt Beute & kämpft mit dir)',
-          onclick: async (e) => {
-            e.stopPropagation();
-            await G.animals?.setDesignatedPet?.(c.id);
-            this._renderList();
-          },
-        }, '🐺 Als Begleiter wählen'));
-      }
-
-      actions.appendChild(btnGroup);
-
-      card.appendChild(head);
-      card.appendChild(bars);
-      if (muts.length > 0) card.appendChild(mutContainer);
-      card.appendChild(actions);
-
-      this.listContainer.appendChild(card);
-    }
-  }
-
-  _handleCardClick(id) {
-    if (this.selectedAId === id) {
-      this.selectedAId = null;
-    } else if (this.selectedBId === id) {
-      this.selectedBId = null;
-    } else if (!this.selectedAId) {
-      this.selectedAId = id;
-    } else if (!this.selectedBId) {
-      this.selectedBId = id;
-    } else {
-      // Replace slot B
-      this.selectedBId = id;
-    }
-    this._renderList();
-    this._renderStation();
-  }
-
-  _renderStation() {
-    this.stationCol.innerHTML = '';
-    const rightTitle = el('div', { class: 'breeding-column-title' }, [
-      el('span', {}, '🧬 Ahnensockel & Kreuzungszeremonie'),
-      el('span', { style: 'font-size: 12px; color: #ffd87a;' }, 'Mendelsche Vererbung'),
-    ]);
-    this.stationCol.appendChild(rightTitle);
-
-    const station = el('div', { class: 'breeding-station' });
-
-    // Parent slots
-    const list = G.animals?.getStabledAnimals?.() || [];
-    const parentA = list.find((c) => c.id === this.selectedAId);
-    const parentB = list.find((c) => c.id === this.selectedBId);
-
-    // Slot A
-    const slotA = el('div', { class: `parent-slot slot-a ${parentA ? 'filled' : ''}` });
-    slotA.appendChild(el('div', { class: 'parent-slot-badge' }, 'Runensockel I (A)'));
-    if (parentA) {
-      const spA = ANIMAL_SPECIES[parentA.speciesId] || {};
-      const rarA = ANIMAL_RARITIES[parentA.rarity] || ANIMAL_RARITIES.common;
-      slotA.appendChild(el('div', { style: 'font-size: 26px;' }, getSpeciesIcon(parentA.speciesId)));
-      slotA.appendChild(el('div', { class: 'parent-slot-name', style: `color: ${rarA.color};` }, parentA.name || spA.name));
-      slotA.appendChild(el('div', { class: 'parent-slot-info' }, `Gen ${parentA.genetics?.generation || 1} · Tempo ${Math.round((parentA.genetics?.speed || 1.0) * 100)}%`));
-      slotA.appendChild(el('button', {
-        class: 'parent-clear-btn',
-        title: 'Entfernen',
-        onclick: (e) => {
-          e.stopPropagation();
-          this.selectedAId = null;
-          this._renderList();
-          this._renderStation();
-        },
-      }, '✕'));
-    } else {
-      slotA.appendChild(el('div', { style: 'font-size: 24px; opacity: 0.35;' }, '🐾'));
-      slotA.appendChild(el('div', { style: 'color: #8c7659; font-size: 12px;' }, '– Klicke Tier links –'));
-    }
-
-    // Slot B
-    const slotB = el('div', { class: `parent-slot slot-b ${parentB ? 'filled' : ''}` });
-    slotB.appendChild(el('div', { class: 'parent-slot-badge' }, 'Runensockel II (B)'));
-    if (parentB) {
-      const spB = ANIMAL_SPECIES[parentB.speciesId] || {};
-      const rarB = ANIMAL_RARITIES[parentB.rarity] || ANIMAL_RARITIES.common;
-      slotB.appendChild(el('div', { style: 'font-size: 26px;' }, getSpeciesIcon(parentB.speciesId)));
-      slotB.appendChild(el('div', { class: 'parent-slot-name', style: `color: ${rarB.color};` }, parentB.name || spB.name));
-      slotB.appendChild(el('div', { class: 'parent-slot-info' }, `Gen ${parentB.genetics?.generation || 1} · Kraft ${Math.round((parentB.genetics?.strength || 1.0) * 100)}%`));
-      slotB.appendChild(el('button', {
-        class: 'parent-clear-btn',
-        title: 'Entfernen',
-        onclick: (e) => {
-          e.stopPropagation();
-          this.selectedBId = null;
-          this._renderList();
-          this._renderStation();
-        },
-      }, '✕'));
-    } else {
-      slotB.appendChild(el('div', { style: 'font-size: 24px; opacity: 0.35;' }, '🐾'));
-      slotB.appendChild(el('div', { style: 'color: #8c7659; font-size: 12px;' }, '– Klicke Tier links –'));
-    }
-
-    const slotsRow = el('div', { class: 'parents-slots' }, [
-      slotA,
-      el('div', { class: 'breed-cross-icon' }, '⚡×⚡'),
-      slotB,
-    ]);
-    station.appendChild(slotsRow);
-
-    // Prediction Box
-    if (parentA && parentB) {
-      const genA = parentA.genetics || {};
-      const genB = parentB.genetics || {};
-      const predGen = Math.max(genA.generation || 1, genB.generation || 1) + 1;
-      const combinedMuts = Array.from(new Set([...(genA.mutations || []), ...(genB.mutations || [])]));
-
-      const avgSpeed = Math.round((((genA.speed || 1.0) + (genB.speed || 1.0)) / 2) * 105);
-      const avgStr = Math.round((((genA.strength || 1.0) + (genB.strength || 1.0)) / 2) * 105);
-      const avgSize = Math.round((((genA.size || 1.0) + (genB.size || 1.0)) / 2) * 100);
-
-      const predBox = el('div', { class: 'breed-prediction-box' }, [
-        el('div', { class: 'breed-prediction-title' }, `✨ Erbgut-Prognose: Generation ${predGen}`),
-        el('div', { class: 'prediction-stat-grid' }, [
-          el('div', { class: 'prediction-stat-item' }, [
-            el('span', { class: 'prediction-stat-label' }, 'Erw. Tempo'),
-            el('span', { class: 'prediction-stat-val' }, `~${avgSpeed}%`),
-          ]),
-          el('div', { class: 'prediction-stat-item' }, [
-            el('span', { class: 'prediction-stat-label' }, 'Erw. Kraft'),
-            el('span', { class: 'prediction-stat-val' }, `~${avgStr}%`),
-          ]),
-          el('div', { class: 'prediction-stat-item' }, [
-            el('span', { class: 'prediction-stat-label' }, 'Erw. Statur'),
-            el('span', { class: 'prediction-stat-val' }, `~${avgSize}%`),
-          ]),
-        ]),
-        el('div', { style: 'font-size: 11.5px; color: #d0c0a5;' },
-          `Kreuzungsblut: ${parentA.name} × ${parentB.name}`
+    // CENTER: Creature Showcase + Bottom 3 Cards
+    const center = el('div', { class: 'bs-center' });
+    const heroCard = el('div', { class: 'bs-card bs-hero-card' },
+      el('div', { class: 'bs-hero-top' },
+        el('div', { class: 'bs-hero-portrait' },
+          el('div', { class: 'bs-portrait-ring', text: getSpeciesIcon(cur.species) }),
+          el('div', { class: 'bs-mut-badges' },
+            muts.length
+              ? muts.map((m) => el('span', { class: 'bs-mut-chip', text: MUTATION_DEFS[m]?.name || m }))
+              : el('span', { class: 'bs-mut-chip muted', text: 'Reine Blutlinie' }),
+          ),
         ),
-        el('div', { style: 'font-size: 11.5px; color: #92e0ff;' },
-          `Vererbbare Mutationen: ${combinedMuts.length > 0 ? combinedMuts.map(m => MUTATION_DEFS[m]?.name || m).join(', ') : 'Zufällige Ur-Mutation möglich (Glut, Frost, Schatten)'}`
+        el('div', { class: 'bs-hero-info' },
+          el('div', { class: 'bs-hero-hdr' },
+            el('h3', { text: cur.name || sp.name }),
+            el('div', { class: 'bs-badges' },
+              el('span', { class: 'bs-badge', style: `border-color:${rar.color};color:${rar.color}`, text: rar.name }),
+              el('span', { class: 'bs-badge', text: tierDef.name || `Tier ${cur.tier || 1}` }),
+              el('span', { class: 'bs-badge', text: isMount ? 'Reittier' : 'Begleittier' }),
+              el('span', { class: 'bs-badge', text: `Gen ${cur.genetics?.generation || 1}` }),
+            ),
+          ),
+          el('p', { class: 'bs-lore', text: sp.desc || `Ein gezähmtes Exemplar der Art ${sp.name}, aufgewachsen unter dem Einfluss des Geflechts.` }),
+          el('div', { class: 'bs-attr-title', text: 'ATTRIBUTE & ZUSTAND' }),
+          this._statBar('Gesundheit', `${care.health} %`, care.health, '#d9534f'),
+          this._statBar('Geschwindigkeit', `${Math.round((sp.speed || 6) * 14)} %`, Math.min(100, (sp.speed || 6) * 10), '#5bc0de'),
+          this._statBar('Sättigung & Pflege', `${Math.round((care.hunger + care.grooming) / 2)} %`, Math.round((care.hunger + care.grooming) / 2), '#68c97a'),
+          this._statBar('Bindung', `Stufe ${Math.floor(care.bond)} / 5`, (care.bond / 5) * 100, '#e5a44d'),
         ),
-      ]);
-      station.appendChild(predBox);
+      ),
+    );
 
-      // Glut-Katalysator Toggle
-      const catBox = el('div', { class: 'catalyst-toggle-box' }, [
-        el('label', {}, [
-          el('input', {
-            type: 'checkbox',
-            checked: this.useGlutCatalyst,
-            onchange: (e) => {
-              this.useGlutCatalyst = e.target.checked;
-              this._renderStation();
+    const isConfirming = this._confirmReleaseId === cur.id;
+    const subRow = el('div', { class: 'bs-sub-grid' },
+      el('div', { class: 'bs-card bs-sub-card' },
+        el('div', { class: 'bs-card-title', text: 'ART & KLASSIFIZIERUNG' }),
+        el('div', { class: 'bs-kv' }, el('span', { text: 'Spezies' }), el('b', { text: sp.name })),
+        el('div', { class: 'bs-kv' }, el('span', { text: 'Kategorie' }), el('b', { text: isMount ? 'Reittier' : 'Begleittier' })),
+        el('div', { class: 'bs-kv' }, el('span', { text: 'Mutationen' }), el('b', { text: `${muts.length}` })),
+      ),
+      el('div', { class: 'bs-card bs-sub-card' },
+        el('div', { class: 'bs-card-title', text: 'PFLEGE & MANAGEMENT' }),
+        el('div', { class: 'bs-btn-grid' },
+          el('button', { class: 'bs-btn', text: 'Füttern', onclick: () => this._careAction(cur, 'feed') }),
+          el('button', { class: 'bs-btn', text: 'Pflegen', onclick: () => this._careAction(cur, 'groom') }),
+          el('button', {
+            class: 'bs-btn main',
+            text: isMount ? 'Als Reittier' : 'Als Begleiter',
+            onclick: () => {
+              if (isMount) G.animals?.setDesignatedMount?.(cur.id);
+              else G.animals?.setDesignatedPet?.(cur.id);
+              G.ui?.toast?.(`${cur.name || sp.name} als aktives ${isMount ? 'Reittier' : 'Begleittier'} festgelegt.`);
+              this._render();
             },
           }),
-          el('span', {}, '🔥 Ur-Glutkatalysator einsetzen (+50% Mutations-Chance)'),
-        ]),
-        el('span', { style: 'font-size: 11px; color: #ffaa55;' }, '+15 🌿'),
-      ]);
-      station.appendChild(catBox);
-    }
-
-    // Cost and Breed Button
-    const baseEssence = 25;
-    const extraEssence = this.useGlutCatalyst ? 15 : 0;
-    const cost = { essence: baseEssence + extraEssence, gold: 40 };
-
-    const curEssence = G.worldsys?.settlement?.resources?.essence || 0;
-    const curGold = G.character?.gold || 0;
-    const canAfford = curEssence >= cost.essence && curGold >= cost.gold && parentA && parentB && parentA !== parentB;
-
-    const costRow = el('div', { class: 'breed-cost-row' }, [
-      el('span', {}, 'Zuchtkosten (Essenz & Gold):'),
-      el('span', { style: canAfford ? 'color: #ffd87a; font-weight: 700;' : 'color: #ff6666; font-weight: 700;' },
-        `🌿 ${cost.essence} Essenz (Besitz: ${curEssence}) · 💰 ${cost.gold} Gold (Besitz: ${curGold})`
+          el('button', {
+            class: `bs-btn ${isConfirming ? 'danger-solid' : 'danger'}`,
+            text: isConfirming ? 'Wirklich freilassen?' : 'Freilassen',
+            onclick: () => {
+              if (!isConfirming) { this._confirmReleaseId = cur.id; this._render(); }
+              else this._releaseCreature(cur.id);
+            },
+          }),
+        ),
       ),
-    ]);
-    station.appendChild(costRow);
+      el('div', { class: 'bs-card bs-sub-card' },
+        el('div', { class: 'bs-card-title', text: 'ZUCHT & EXPERIMENTE' }),
+        el('div', { class: 'bs-small-note', text: 'Wähle diese Kreatur für die Gen-Kreuzung im Zucht-Altar.' }),
+        el('div', { class: 'bs-btn-grid' },
+          el('button', { class: 'bs-btn', text: 'Elternteil A', onclick: () => { this.selectedAId = cur.id; this.activeTab = 'breed'; this._syncTabClasses(); this._render(); } }),
+          el('button', { class: 'bs-btn', text: 'Elternteil B', onclick: () => { this.selectedBId = cur.id; this.activeTab = 'breed'; this._syncTabClasses(); this._render(); } }),
+        ),
+      ),
+    );
+    center.append(heroCard, subRow);
+    grid.appendChild(center);
 
-    // If newborn celebration active, show celebration box
-    if (this.newbornResult) {
-      const nb = this.newbornResult.newborn;
-      const newMut = this.newbornResult.newMutation;
-      const sp = ANIMAL_SPECIES[nb.speciesId] || {};
-      const rar = ANIMAL_RARITIES[nb.rarity] || ANIMAL_RARITIES.common;
-      const celebBox = el('div', { class: 'newborn-celebration' }, [
-        el('div', { style: 'font-size: 32px;' }, '🐣✨'),
-        el('div', { style: 'font-family: Cinzel, serif; font-size: 18px; color: #ffd87a; font-weight: 700;' },
-          `Zuchterfolg! Neues Wesen geschlüpft: ${nb.name}`
+    // RIGHT: Forschungsstand & Proben/Analyse
+    const needXp = RESEARCH_XP_STEPS[Math.min(res.level - 1, RESEARCH_XP_STEPS.length - 1)];
+    const pct = res.level >= 5 ? 100 : Math.min(100, Math.round((res.xp / needXp) * 100));
+    const right = el('div', { class: 'bs-right' },
+      el('div', { class: 'bs-card' },
+        el('div', { class: 'bs-card-title', text: 'FORSCHUNGSSTAND' }),
+        el('div', { class: 'bs-ring-row' },
+          el('div', { class: 'bs-ring', style: `--p:${pct}` }, el('span', { text: `${pct}%` })),
+          el('div', { class: 'bs-ring-meta' },
+            el('b', { text: `Stufe ${res.level} / 5` }),
+            el('span', { text: res.level >= 5 ? 'Meisterhaft erforscht' : `${res.xp} / ${needXp} EP` }),
+          ),
         ),
-        el('div', { style: 'font-size: 13px; color: #f0dfc2;' },
-          `Rang: ${rar.name} · Generation ${nb.genetics.generation} · Tempo ${Math.round(nb.genetics.speed * 100)}% · Kraft ${Math.round(nb.genetics.strength * 100)}%`
-        ),
-        newMut ? el('div', { style: 'color: #ff99ff; font-weight: 700; text-shadow: 0 0 10px #aa55ff;' }, `🌟 SELTENE UR-MUTATION ENTDECKT: ${MUTATION_DEFS[newMut]?.name || newMut}!`) : null,
         el('button', {
-          class: 'creature-btn',
-          style: 'margin: 6px auto 0; padding: 6px 14px; background: #6a441e; border-color: #ffd87a; font-weight: 700;',
-          onclick: () => {
-            this.newbornResult = null;
-            this._renderStation();
-          },
-        }, '✓ Schließen & im Gestüt behalten'),
-      ]);
-      station.appendChild(celebBox);
-    }
-
-    const breedBtn = el('button', {
-      class: 'breed-action-btn',
-      disabled: !canAfford,
-      onclick: () => this._performBreeding(cost),
-    }, '🧬 Kreaturen kreuzen & Zuchtzeremonie vollziehen');
-    station.appendChild(breedBtn);
-
-    this.stationCol.appendChild(station);
+          class: 'bs-btn main full',
+          text: '⚗ Forschung vertiefen (1 Probe)',
+          onclick: () => this._analyzeSample(cur),
+        }),
+      ),
+      el('div', { class: 'bs-card' },
+        el('div', { class: 'bs-card-title', text: 'PROBEN & ANALYSE' }),
+        el('div', { class: 'bs-kv' }, el('span', { text: 'Verfügbare Proben' }), el('b', { style: 'color:#ffd882', text: `${st.samples || 0}` })),
+        el('div', { class: 'bs-btn-stack' },
+          el('button', { class: 'bs-btn full', text: '🧪 Probe von Kreatur entnehmen', onclick: () => this._takeSample(cur) }),
+          el('button', { class: 'bs-btn full', text: '🔬 Probe analysieren', onclick: () => this._analyzeSample(cur) }),
+        ),
+        el('div', { class: 'bs-insights-hdr', text: 'Gewonnene Erkenntnisse:' }),
+        el('ul', { class: 'bs-insights' },
+          (res.insights.length ? res.insights : ['Noch keine Erkenntnisse – analysiere erste Proben.'])
+            .map((t) => el('li', { text: t })),
+        ),
+      ),
+    );
+    grid.appendChild(right);
+    this.content.appendChild(grid);
   }
 
-  _performBreeding(cost) {
-    if (!this.selectedAId || !this.selectedBId) return;
-    const ws = G.worldsys?.settlement;
-    if (ws) {
-      ws.spendResources({ essence: cost.essence, gold: cost.gold });
-    } else if (G.character) {
-      G.character.gold = Math.max(0, (G.character.gold || 0) - cost.gold);
+  _syncTabClasses() {
+    for (const [k, b] of this.tabBtns) b.classList.toggle('on', k === this.activeTab);
+  }
+
+  _statBar(label, valText, pct, color) {
+    return el('div', { class: 'bs-stat-row' },
+      el('div', { class: 'bs-stat-lbl' }, el('span', { text: label }), el('b', { text: valText })),
+      el('div', { class: 'bs-bar-track' }, el('div', { class: 'bs-bar-fill', style: `width:${Math.max(4, Math.min(100, pct))}%;background:${color}` })),
+    );
+  }
+
+  // ── TAB 2: FORSCHUNG & MUTATIONS-KODEX ────────────────────────────────────
+  _renderResearch(list) {
+    const wrap = el('div', { class: 'bs-two-col' });
+    const left = el('div', { class: 'bs-card' }, el('div', { class: 'bs-card-title', text: 'SPEZIES-FORSCHUNGSSTAND' }));
+    const seenSpecies = new Set(list.map((c) => c.species));
+    for (const [id, sp] of Object.entries(ANIMAL_SPECIES)) {
+      const r = this._speciesResearch(id);
+      const need = RESEARCH_XP_STEPS[Math.min(r.level - 1, RESEARCH_XP_STEPS.length - 1)];
+      const pct = r.level >= 5 ? 100 : Math.min(100, Math.round((r.xp / need) * 100));
+      left.appendChild(el('div', { class: `bs-research-row${seenSpecies.has(id) ? '' : ' dim'}` },
+        el('span', { class: 'bs-roster-ico', text: getSpeciesIcon(id) }),
+        el('div', { style: 'flex:1' },
+          el('div', { class: 'bs-stat-lbl' }, el('b', { text: sp.name }), el('span', { text: `Stufe ${r.level}/5 · ${pct}%` })),
+          el('div', { class: 'bs-bar-track' }, el('div', { class: 'bs-bar-fill', style: `width:${pct}%;background:#6cb8ff` })),
+        ),
+      ));
     }
 
-    const result = G.animals?.breedStabled?.(this.selectedAId, this.selectedBId, true);
-    if (result) {
-      this.newbornResult = result;
-      G.audio?.play?.('player_levelup');
-      G.fx?.burst?.('magic', G.player?.pos?.x || 0, 1.2, G.player?.pos?.z || 0, { count: 25, scale: 1.4 });
-      G.ui?.toast?.(`🧬 Neues Tier erfolgreich im Gestüt gezüchtet: ${result.newborn.name}!`, 4.5);
-      this._renderList();
-      this._renderStation();
+    const right = el('div', { class: 'bs-card' }, el('div', { class: 'bs-card-title', text: 'UR-MUTATIONEN-KODEX' }));
+    for (const [mid, m] of Object.entries(MUTATION_DEFS)) {
+      const hasAny = list.some((c) => (c.genetics?.mutations || c.mutations || []).includes(mid));
+      right.appendChild(el('div', { class: `bs-mut-codex${hasAny ? ' on' : ''}` },
+        el('b', { text: `${m.name || mid} (${mid})` }),
+        el('span', { text: hasAny ? 'Im Bestand nachgewiesen' : 'Noch nicht gezüchtet' }),
+      ));
     }
+    wrap.append(left, right);
+    this.content.appendChild(wrap);
+  }
+
+  // ── TAB 3: ZUCHT & EXPERIMENTE ────────────────────────────────────────────
+  _renderBreed(list) {
+    const wrap = el('div', { class: 'bs-breed-layout' });
+    const a = list.find((c) => c.id === this.selectedAId) || null;
+    const b = list.find((c) => c.id === this.selectedBId) || null;
+
+    const makePicker = (label, curId, otherId, onPick) => {
+      const sel = el('select', { class: 'bs-select', onchange: (e) => { onPick(e.target.value || null); this._render(); } },
+        el('option', { value: '', text: `— ${label} wählen —` }),
+        list.filter((c) => c.id !== otherId).map((c) => el('option', {
+          value: c.id,
+          selected: c.id === curId,
+          text: `${c.name || ANIMAL_SPECIES[c.species]?.name} (T${c.tier || 1} · ${c.rarity})`,
+        })),
+      );
+      return el('div', { class: 'bs-card bs-parent-card' },
+        el('div', { class: 'bs-card-title', text: label }),
+        sel,
+      );
+    };
+
+    const canBreed = Boolean(a && b && a.id !== b.id);
+    const altar = el('div', { class: 'bs-card bs-altar-card' },
+      el('div', { class: 'bs-card-title', text: 'GENETIK- & MUTATIONS-ALTAR' }),
+      el('label', { class: 'bs-check' },
+        el('input', { type: 'checkbox', checked: this.useGlutCatalyst, onchange: (e) => { this.useGlutCatalyst = e.target.checked; } }),
+        el('span', { text: 'Glut-Katalysator einsetzen (erhöhte Chance auf Ur-Mutationen & höhere Rarität)' }),
+      ),
+      el('button', {
+        class: 'bs-btn main full',
+        disabled: !canBreed,
+        text: canBreed ? '🧬 Kreuzung & Zucht starten' : 'Zwei verschiedene Elterntiere wählen',
+        onclick: () => {
+          const child = G.animals?.breedStabled?.(a.id, b.id, this.useGlutCatalyst);
+          if (child) {
+            this.newbornResult = child;
+            this.selectedId = child.id;
+            G.ui?.toast?.(`Neues Jungtier geboren: ${child.name || ANIMAL_SPECIES[child.species]?.name}!`, 4);
+            this._render();
+          }
+        },
+      }),
+      this.newbornResult ? el('div', { class: 'bs-newborn-box' },
+        el('b', { text: `✨ Neugeboren: ${this.newbornResult.name || ANIMAL_SPECIES[this.newbornResult.species]?.name}` }),
+        el('span', { text: `Rarität: ${this.newbornResult.rarity} · Tier ${this.newbornResult.tier || 1}` }),
+      ) : null,
+    );
+
+    wrap.append(
+      el('div', { class: 'bs-two-col' },
+        makePicker('Elternteil A', this.selectedAId, this.selectedBId, (v) => { this.selectedAId = v; }),
+        makePicker('Elternteil B', this.selectedBId, this.selectedAId, (v) => { this.selectedBId = v; }),
+      ),
+      altar,
+    );
+    this.content.appendChild(wrap);
+  }
+
+  // ── TAB 4: PFLEGE & MANAGEMENT (GETRENNT: REITTIERE VS. BEGLEITTIERE) ────
+  _renderManage(list) {
+    const mounts = list.filter((c) => this._isMount(c));
+    const pets = list.filter((c) => !this._isMount(c));
+    const renderSection = (title, items, isMount) => {
+      const card = el('div', { class: 'bs-card' }, el('div', { class: 'bs-card-title', text: `${title} (${items.length})` }));
+      if (!items.length) {
+        card.appendChild(el('div', { class: 'bs-empty', text: 'Keine Einträge in dieser Kategorie.' }));
+        return card;
+      }
+      for (const c of items) {
+        const sp = ANIMAL_SPECIES[c.species]?.name || c.species;
+        const isConf = this._confirmReleaseId === c.id;
+        card.appendChild(el('div', { class: 'bs-manage-row' },
+          el('span', { class: 'bs-roster-ico', text: getSpeciesIcon(c.species) }),
+          el('div', { style: 'flex:1' },
+            el('b', { text: c.name || sp }),
+            el('div', { class: 'bs-small-note', text: `${sp} · Tier ${c.tier || 1} · ${c.rarity}` }),
+          ),
+          el('div', { class: 'bs-row-acts' },
+            el('button', { class: 'bs-btn sm', text: 'Pflegen', onclick: () => this._careAction(c, 'groom') }),
+            el('button', { class: 'bs-btn sm main', text: isMount ? 'Reittier' : 'Begleiter', onclick: () => { if (isMount) G.animals?.setDesignatedMount?.(c.id); else G.animals?.setDesignatedPet?.(c.id); this._render(); } }),
+            el('button', {
+              class: `bs-btn sm ${isConf ? 'danger-solid' : 'danger'}`,
+              text: isConf ? 'Bestätigen' : 'Entfernen',
+              onclick: () => { if (!isConf) { this._confirmReleaseId = c.id; this._render(); } else this._releaseCreature(c.id); },
+            }),
+          ),
+        ));
+      }
+      return card;
+    };
+
+    this.content.appendChild(el('div', { class: 'bs-two-col' },
+      renderSection('🐎 Reittiere', mounts, true),
+      renderSection('🐾 Begleittiere', pets, false),
+    ));
+  }
+
+  // ── TAB 5: SAMMLUNGEN ─────────────────────────────────────────────────────
+  _renderCollection(list) {
+    const owned = new Set(list.map((c) => c.species));
+    const grid = el('div', { class: 'bs-col-grid' });
+    for (const [id, sp] of Object.entries(ANIMAL_SPECIES)) {
+      const has = owned.has(id);
+      grid.appendChild(el('div', { class: `bs-card bs-col-tile${has ? ' on' : ''}` },
+        el('div', { class: 'bs-col-ico', text: getSpeciesIcon(id) }),
+        el('b', { text: sp.name }),
+        el('span', { text: `${sp.rideable ? 'Reittier' : 'Begleittier'} · ${has ? 'Entdeckt' : 'Unentdeckt'}` }),
+      ));
+    }
+    this.content.appendChild(grid);
   }
 }
