@@ -1,6 +1,7 @@
 // Blueprint Catalog & Modular 3D Kit Composer for the Emberwild 3D Building System ("Zitadelle & Weiler").
 // Uses authentic 3D meshes from env_town.glb, env_fields.glb, and env_props.glb, plus pure vector SVG icons.
 import * as THREE from 'three';
+import { G } from '../core/G.js';
 import { cloneNode, PROPS_GLB, TOWN_GLB } from './common.js';
 import { buildCustomBlueprintMeshes } from '../workshop/buildingAssembly.js';
 
@@ -2732,6 +2733,116 @@ export const BUILDING_BLUEPRINTS = [
       { glb: 'assets/props/models/FarmCrate_Empty.gltf', node: 'FarmCrate_Empty', lx: 0.7, lz: 0.3, rot: -0.15, scale: 1.15 },
     ],
   },
+  // ---------------------------------------------------------------------------
+  // WENDELAUEN PROVINZ-GEBÄUDE — KATEGORIE 1: LANDWIRTSCHAFT, ERNÄHRUNG & NATUR
+  // ---------------------------------------------------------------------------
+  {
+    id: 'prov_windmill_bakery',
+    name: 'Windmühle & Bäckerei',
+    subtitle: 'Provinz-Mühle mit drehenden Flügeln & Steinbackofen',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.granary,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 55, stone: 45, gold: 80 },
+    footprint: { radius: 3.6, colliderRadius: 2.1 },
+    workSteps: 4,
+    stats: {
+      production: { food: 18, gold: 8 },
+      bonusLabel: '+18 Nahrung · +8 Gold · +15% Ertragsbonus',
+    },
+    desc: 'Eine stolze achteckige Windmühle mit sich drehenden Segelflügeln und angebautem Steinbackofen zur Versorgung von Hallstein und den Wendelauen.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    light: { lx: 3.4, ly: 1.3, lz: 0.4, color: 0xff8833, intensity: 6.0, distance: 10.0 },
+    pieces: [
+      { glb: 'assets/models/custom/prov_windmill_bakery.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_grain_farmstead',
+    name: 'Kornfeld-Gehöft & Scheune',
+    subtitle: 'Fachwerk-Scheune, goldene Getreidebeete & Heuschober',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.granary,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 45, stone: 25, gold: 60 },
+    footprint: { radius: 3.6, colliderRadius: 2.0 },
+    workSteps: 3,
+    stats: {
+      production: { food: 16, gold: 6 },
+      bonusLabel: '+16 Nahrung · +6 Gold',
+    },
+    desc: 'Ein offenes Bauerngehöft mit strohgedeckter Fachwerk-Scheune, zwei wogenden Ur-Getreidefeldern und hohem Heuschober.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_grain_farmstead.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_vineyard_orchard',
+    name: 'Weingut & Mosterei',
+    subtitle: 'Kelterhaus, Weinpresse, Eichenfässer & Reben-Spaliere',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.herbalist,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 50, stone: 35, gold: 75 },
+    footprint: { radius: 3.5, colliderRadius: 1.9 },
+    workSteps: 3,
+    stats: {
+      production: { food: 10, gold: 12, essence: 4 },
+      bonusLabel: '+10 Nahrung · +12 Gold · +4 Essenz',
+    },
+    desc: 'Sonniges Kelterhaus mit überdachter Spindelpresse, gestapelten Eichenfässern und drei üppigen Weinreben-Spalieren.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_vineyard_orchard.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_apiary_meadow',
+    name: 'Imkerei & Kräuterwiese',
+    subtitle: 'Bienenstand mit 5 Körben, Honigtisch & Lavendelbeeten',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.herbalist,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 35, essence: 10, gold: 45 },
+    footprint: { radius: 3.0, colliderRadius: 1.4 },
+    workSteps: 2,
+    stats: {
+      production: { food: 8, essence: 10 },
+      bonusLabel: '+8 Nahrung · +10 Natur-Essenz',
+    },
+    desc: 'Offenes Bienenhaus mit geflochtenen Strohkörben, leuchtenden Honigkrügen und duftenden Lavendel- & Heilkräuterbeeten.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_apiary_meadow.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_fishing_pier',
+    name: 'Fischereisteg & Räucherhütte',
+    subtitle: 'Verwitterter Holzsteg, Räucherofen, Netze & Ruderboot',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.market_stall,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 45, stone: 20, gold: 55 },
+    footprint: { radius: 3.4, colliderRadius: 1.8 },
+    workSteps: 3,
+    stats: {
+      production: { food: 14, gold: 8 },
+      bonusLabel: '+14 Nahrung · +8 Gold',
+    },
+    desc: 'Gemütliche Fischerhütte auf Eichenpfählen mit gemauertem Räucherofen, trocknenden Netzen, Fischfässern und kleinem Ruderboot.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    light: { lx: 2.35, ly: 2.7, lz: 2.35, color: 0xffb855, intensity: 5.5, distance: 9.0 },
+    pieces: [
+      { glb: 'assets/models/custom/prov_fishing_pier.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
 ];
 
 /**
@@ -2950,18 +3061,28 @@ export function buildBlueprintMeshes(blueprint, targetGroup, { includeLight = tr
   }
 
   for (const p of blueprint.pieces || []) {
+    const placeNode = (node) => {
+      if (!node) return;
+      node.position.set(p.lx || 0, p.ly || 0, p.lz || 0);
+      node.rotation.y = p.rot || 0;
+      if (p.scale && p.scale !== 1) node.scale.setScalar(p.scale);
+      node.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true;
+          o.receiveShadow = true;
+        }
+      });
+      targetGroup.add(node);
+    };
     const node = cloneNode(p.node, p.glb);
-    if (!node) continue;
-    node.position.set(p.lx || 0, p.ly || 0, p.lz || 0);
-    node.rotation.y = p.rot || 0;
-    if (p.scale && p.scale !== 1) node.scale.setScalar(p.scale);
-    node.traverse((o) => {
-      if (o.isMesh) {
-        o.castShadow = true;
-        o.receiveShadow = true;
-      }
-    });
-    targetGroup.add(node);
+    if (node) {
+      placeNode(node);
+    } else if (p.glb && G.assets?.loadGLB) {
+      G.assets.loadGLB(p.glb).then((gltf) => {
+        if (!gltf?.scene) return;
+        placeNode(gltf.scene.clone(true));
+      }).catch(() => {});
+    }
   }
 
   if (blueprint.crystal) {

@@ -236,5 +236,10 @@ export const ASSET_INDEX = [
   'assets/models/custom/building_order_monument.glb',
   'assets/models/custom/building_arcane_forge.glb',
   'assets/models/custom/building_watch_bastion.glb',
+  'assets/models/custom/prov_windmill_bakery.glb',
+  'assets/models/custom/prov_grain_farmstead.glb',
+  'assets/models/custom/prov_vineyard_orchard.glb',
+  'assets/models/custom/prov_apiary_meadow.glb',
+  'assets/models/custom/prov_fishing_pier.glb',
   'src/data/text/tips.js',
 ];

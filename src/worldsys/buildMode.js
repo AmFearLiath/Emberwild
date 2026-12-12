@@ -2776,6 +2776,14 @@ export class BuildModeManager {
       if (sp.ring) {
         sp.ring.rotation.z += dt * 0.8;
       }
+      if (sp.group) {
+        if (sp._windmillSails === undefined) {
+          sp._windmillSails = sp.group.getObjectByName('WindmillSails') || null;
+        }
+        if (sp._windmillSails) {
+          sp._windmillSails.rotation.z -= dt * 0.72;
+        }
+      }
     }
 
     // 2. Spring scale-up animations for newly placed buildings
