@@ -17,15 +17,15 @@ Versorgung von Hallstein, Nahrungsproduktion, Alchemie-Zutaten & lebendiges Umla
 
 ---
 
-## Kategorie 2: Rohstoffe & Großhandwerk *(Geplant)*
+## Kategorie 2: Rohstoffe & Großhandwerk *(Abgeschlossen)*
 Platzintensive Betriebe zur Belieferung der Hallsteiner Werkstätten.
 
 | Status | Gebäude | Blueprint-ID | GLB-Datei | Funktion & Boni |
 | :---: | :--- | :--- | :--- | :--- |
-| [ ] | **Holzfällerlager & Sägemühle** | `prov_lumber_camp` | `prov_lumber_camp.glb` | Gattersäge, Kran & Stammstapel; +18 Holz |
-| [ ] | **Steinbruch & Steinmetz-Werkhof** | `prov_stone_quarry` | `prov_stone_quarry.glb` | Flaschenzug, Quaderlager & Hütte; +18 Stein |
-| [ ] | **Erzstollen & Köhlerei** | `prov_ore_mine` | `prov_ore_mine.glb` | Stolleneingang, Lore & Kohlenmeiler; +16 Eisen, +6 Gold |
-| [ ] | **Gerberei & Weberei** | `prov_tannery_weaver` | `prov_tannery_weaver.glb` | Fell-Spannrahmen, Färbebottiche & Webstuhl; +14 Gold, +6 Wehrkraft |
+| [x] | **Holzfällerlager & Sägemühle** | `prov_lumber_camp` | `prov_lumber_camp.glb` | Gattersäge, Kran & Stammstapel; +18 Holz |
+| [x] | **Steinbruch & Steinmetz-Werkhof** | `prov_stone_quarry` | `prov_stone_quarry.glb` | Flaschenzug, Quaderlager & Hütte; +18 Stein |
+| [x] | **Erzstollen & Köhlerei** | `prov_ore_mine` | `prov_ore_mine.glb` | Stolleneingang, Lore & Kohlenmeiler; +16 Eisen, +6 Gold |
+| [x] | **Gerberei & Weberei** | `prov_tannery_weaver` | `prov_tannery_weaver.glb` | Fell-Spannrahmen, Färbebottiche & Webstuhl; +14 Gold, +6 Wehrkraft |
 
 ---
 

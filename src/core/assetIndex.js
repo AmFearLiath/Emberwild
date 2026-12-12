@@ -241,5 +241,9 @@ export const ASSET_INDEX = [
   'assets/models/custom/prov_vineyard_orchard.glb',
   'assets/models/custom/prov_apiary_meadow.glb',
   'assets/models/custom/prov_fishing_pier.glb',
+  'assets/models/custom/prov_lumber_camp.glb',
+  'assets/models/custom/prov_stone_quarry.glb',
+  'assets/models/custom/prov_ore_mine.glb',
+  'assets/models/custom/prov_tannery_weaver.glb',
   'src/data/text/tips.js',
 ];

@@ -2843,6 +2843,96 @@ export const BUILDING_BLUEPRINTS = [
       { glb: 'assets/models/custom/prov_fishing_pier.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
     ],
   },
+  // ---------------------------------------------------------------------------
+  // WENDELAUEN PROVINZ-GEBÄUDE — KATEGORIE 2: ROHSTOFFE & GROSSHANDWERK
+  // ---------------------------------------------------------------------------
+  {
+    id: 'prov_lumber_camp',
+    name: 'Holzfällerlager & Sägemühle',
+    subtitle: 'Sägeschuppen mit rotierendem Blatt, Stammstapeln & Brettern',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.sawmill,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 40, stone: 20, iron: 10, gold: 55 },
+    footprint: { radius: 3.5, colliderRadius: 1.9 },
+    workSteps: 3,
+    stats: {
+      production: { wood: 18 },
+      bonusLabel: '+18 Bauholz · Lieferant für Hallstein',
+    },
+    desc: 'Offene Sägemühle mit rotierendem Stahlsägeblatt, gestapelten Kiefern-Stämmen, frisch gesägten Brettern und Hackklotz.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    light: { lx: -2.85, ly: 2.4, lz: 0.9, color: 0xffb855, intensity: 5.0, distance: 9.0 },
+    pieces: [
+      { glb: 'assets/models/custom/prov_lumber_camp.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_stone_quarry',
+    name: 'Steinbruch & Steinmetz-Werkhof',
+    subtitle: 'Bockkran mit hängendem Quader, Felswand & Werkhütte',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.smithy,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 50, iron: 15, gold: 65 },
+    footprint: { radius: 3.6, colliderRadius: 2.0 },
+    workSteps: 3,
+    stats: {
+      production: { stone: 18 },
+      bonusLabel: '+18 Stein & Quader · Festungsbau',
+    },
+    desc: 'Massiver Steinmetz-Werkhof mit hohem Holzkran, behauenen Steinquadern und überdachtem Meißelplatz vor der Felswand.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_stone_quarry.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_ore_mine',
+    name: 'Erzstollen & Köhlerei',
+    subtitle: 'Stollenportal im Felsen, Erz-Lore auf Schienen & Kohlenmeiler',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.smithy,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 55, stone: 35, gold: 80 },
+    footprint: { radius: 3.6, colliderRadius: 2.0 },
+    workSteps: 4,
+    stats: {
+      production: { iron: 16, gold: 6 },
+      bonusLabel: '+16 Eisen · +6 Gold · Schmiedekohle',
+    },
+    desc: 'Verzimmerter Stolleneingang mit eiserner Erz-Lore auf Schienen und rauchendem Kohlenmeiler zur Belieferung der Großschmiede.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    light: { lx: 0.25, ly: 2.0, lz: 0.52, color: 0xff9944, intensity: 5.5, distance: 9.5 },
+    pieces: [
+      { glb: 'assets/models/custom/prov_ore_mine.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_tannery_weaver',
+    name: 'Gerberei & Weberei',
+    subtitle: 'Fell-Spannrahmen, Färbebottiche, Webstuhl & Stoffballen',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.market_stall,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 45, stone: 25, gold: 70 },
+    footprint: { radius: 3.5, colliderRadius: 1.9 },
+    workSteps: 3,
+    stats: {
+      production: { gold: 14 },
+      defense: 6,
+      bonusLabel: '+14 Gold · +6 Wehrkraft (Leder & Tuch)',
+    },
+    desc: 'Fachwerk-Werkstatt mit Gerb-Spannrahmen, Karmesin- & Azur-Färbebottichen sowie überdachtem Webstuhl für Banner und Rüstungen.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_tannery_weaver.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
 ];
 
 /**

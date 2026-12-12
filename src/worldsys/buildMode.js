@@ -2783,6 +2783,12 @@ export class BuildModeManager {
         if (sp._windmillSails) {
           sp._windmillSails.rotation.z -= dt * 0.72;
         }
+        if (sp._sawmillBlade === undefined) {
+          sp._sawmillBlade = sp.group.getObjectByName('SawmillBlade') || null;
+        }
+        if (sp._sawmillBlade) {
+          sp._sawmillBlade.rotation.y += dt * 4.5;
+        }
       }
     }
 
