@@ -85,12 +85,23 @@ def _height_to_normal(hmap, strength=3.2):
     return np.stack([nx, ny, nz], axis=-1)
 
 
+import tempfile
+
+_TMP_DIR = tempfile.mkdtemp(prefix="emberwild_tex_")
+
+
 def _array_to_image(name, rgb, colorspace='sRGB'):
     h, w, _ = rgb.shape
     img = bpy.data.images.new(name, width=w, height=h, alpha=False, float_buffer=False)
     rgba = np.ones((h, w, 4), dtype=np.float32)
     rgba[:, :, :3] = np.clip(rgb, 0.0, 1.0)
     img.pixels.foreach_set(rgba.ravel())
+    img.update()
+    tmp_path = os.path.join(_TMP_DIR, f"{name}.png")
+    img.filepath_raw = tmp_path
+    img.file_format = 'PNG'
+    img.save()
+    img.reload()
     img.colorspace_settings.name = colorspace
     img.pack()
     return img
@@ -146,7 +157,7 @@ def build_shared_materials(size=512):
     """Erzeugt alle dunklen, hochstrukturierten PBR-Materialien für die aktuelle Szene."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
 
-    # 1. DUNKLES NATURSTEIN-MAUERWERK (Burgmauer, Tor, Türme, Monument, Lagerfeuer-Steine)
+    # 1. NATÜRLICHES BURG-STEINMAUERWERK (warmer Naturstein-Grauton passend zum Hallstein-Stil!)
     rows = 8
     cols = 4
     row_idx = np.floor(yy * rows).astype(np.int32)
@@ -156,39 +167,40 @@ def build_shared_materials(size=512):
     fu = u_shifted - col_idx
     fv = (yy * rows) - row_idx
 
-    # Unregelmäßige Fugen durch feines Rauschen
+    # Unregelmäßige Fugen & realistische Steinstruktur
     n_fine = _fbm(size, 16, 4, seed=11)
     n_med = _fbm(size, 6, 3, seed=23)
     mortar_u = np.minimum(fu, 1.0 - fu)
     mortar_v = np.minimum(fv, 1.0 - fv)
-    wobble = (n_fine - 0.5) * 0.03
+    wobble = (n_fine - 0.5) * 0.028
     edge = np.minimum(mortar_u * 1.15 + wobble, mortar_v + wobble)
-    stone_mask = np.clip((edge - 0.032) / 0.038, 0.0, 1.0)
+    stone_mask = np.clip((edge - 0.032) / 0.042, 0.0, 1.0)
+    # Leichte Kantenabdunklung (Ambient Occlusion um jeden Steinblock)
+    bevel_ao = np.clip((edge - 0.025) / 0.14, 0.72, 1.0)
 
-    # Pro Steinblock eigener Grauton (dunkler Basalt/Granit, nie hell!)
+    # Pro Steinblock eigener warmer Naturstein-Ton (sRGB ~0.40 - 0.58, perfekt abgestimmt auf Hallstein!)
     block_hash = (((row_idx * 73856093) ^ (col_idx * 19349663)) & 0xFF).astype(np.float32) / 255.0
-    block_tone = 0.11 + block_hash * 0.095 + (n_med - 0.5) * 0.055 + (n_fine - 0.5) * 0.045
-    # Dezente Verwitterung / Moos-Spuren in den Fugen
-    moss = np.clip((n_med - 0.55) * 1.8, 0.0, 1.0) * (1.0 - stone_mask * 0.65)
+    block_tone = (0.40 + block_hash * 0.14 + (n_med - 0.5) * 0.08 + (n_fine - 0.5) * 0.06) * bevel_ao
+    moss = np.clip((n_med - 0.58) * 1.6, 0.0, 1.0) * (1.0 - stone_mask * 0.7)
 
-    r_st = np.where(stone_mask > 0.1, block_tone * 1.02, 0.055)
-    g_st = np.where(stone_mask > 0.1, block_tone * 0.99 + moss * 0.045, 0.058 + moss * 0.03)
-    b_st = np.where(stone_mask > 0.1, block_tone * 0.94, 0.052)
-    # Mischung an Fugenrändern
+    r_st = block_tone * 1.04
+    g_st = block_tone * 0.98 + moss * 0.05
+    b_st = block_tone * 0.89
+    # Fugen in warmem Dunkelgrau (~0.19 sRGB), klar sichtbar als Schattenfuge
     albedo_stone = np.stack([
-        r_st * stone_mask + 0.045 * (1.0 - stone_mask),
-        g_st * stone_mask + 0.048 * (1.0 - stone_mask),
-        b_st * stone_mask + 0.046 * (1.0 - stone_mask),
+        r_st * stone_mask + 0.19 * (1.0 - stone_mask),
+        g_st * stone_mask + 0.185 * (1.0 - stone_mask),
+        b_st * stone_mask + 0.175 * (1.0 - stone_mask),
     ], axis=-1)
-    height_stone = stone_mask * (0.65 + 0.25 * n_fine + 0.10 * block_hash)
-    rough_stone = np.clip(0.82 + (1.0 - stone_mask) * 0.16 - n_fine * 0.10, 0.65, 0.98)
-    m_stone = make_pbr_mat("DarkMasonry", albedo_stone, height_stone, rough_stone, metallic=0.04, normal_strength=4.2)
+    height_stone = stone_mask * (0.62 + 0.28 * n_fine + 0.10 * block_hash)
+    rough_stone = np.clip(0.82 + (1.0 - stone_mask) * 0.14 - n_fine * 0.10, 0.65, 0.96)
+    m_stone = make_pbr_mat("DarkMasonry", albedo_stone, height_stone, rough_stone, metallic=0.03, normal_strength=2.6)
 
-    # 1b. GESIMS- & ZIERSTEIN (leicht wärmerer, dunkler Quaderstein für Kanten/Säulen/Podest)
-    albedo_trim = np.clip(albedo_stone * np.array([1.22, 1.18, 1.12]), 0.0, 1.0)
-    m_trim = make_pbr_mat("CarvedDarkStone", albedo_trim, height_stone * 0.85, np.clip(rough_stone - 0.06, 0.6, 0.95), metallic=0.06, normal_strength=3.2)
+    # 1b. GESIMS- & ZIERSTEIN (etwas heller, feiner behauener Sand-/Quaderstein)
+    albedo_trim = np.clip(albedo_stone * np.array([1.14, 1.12, 1.08]), 0.0, 1.0)
+    m_trim = make_pbr_mat("CarvedDarkStone", albedo_trim, height_stone * 0.80, np.clip(rough_stone - 0.06, 0.6, 0.94), metallic=0.05, normal_strength=2.1)
 
-    # 2. DUNKLER SCHIEFER (Steildächer von Monument & Türmen)
+    # 2. SCHIEFERDACH (mittel-dunkler Blaugrau-Schiefer, klar erkennbare Schindeln, sRGB ~0.24 - 0.34)
     s_rows = 14
     s_cols = 8
     sr = np.floor(yy * s_rows).astype(np.int32)
@@ -199,36 +211,35 @@ def build_shared_materials(size=512):
     sh = (((sr * 9187) ^ (sc * 3571)) & 0xFF).astype(np.float32) / 255.0
     n_sl = _fbm(size, 12, 3, seed=41)
     shingle_edge = np.clip(sfv * 5.0, 0.0, 1.0) * np.clip(np.minimum(sfu, 1.0 - sfu) * 14.0, 0.0, 1.0)
-    sl_base = 0.08 + sh * 0.055 + (n_sl - 0.5) * 0.03
-    albedo_slate = np.stack([sl_base * 0.85, sl_base * 0.95, sl_base * 1.18], axis=-1) * (0.6 + 0.4 * shingle_edge)[:, :, None]
-    height_slate = (0.3 + 0.7 * sfv) * shingle_edge + n_sl * 0.12
-    rough_slate = np.clip(0.68 + (1.0 - shingle_edge) * 0.2, 0.55, 0.92)
-    m_slate = make_pbr_mat("DarkSlateRoof", albedo_slate, height_slate, rough_slate, metallic=0.08, normal_strength=3.6)
+    sl_base = 0.24 + sh * 0.09 + (n_sl - 0.5) * 0.05
+    albedo_slate = np.stack([sl_base * 0.88, sl_base * 0.96, sl_base * 1.12], axis=-1) * (0.68 + 0.32 * shingle_edge)[:, :, None]
+    height_slate = (0.35 + 0.65 * sfv) * shingle_edge + n_sl * 0.12
+    rough_slate = np.clip(0.68 + (1.0 - shingle_edge) * 0.18, 0.55, 0.90)
+    m_slate = make_pbr_mat("DarkSlateRoof", albedo_slate, height_slate, rough_slate, metallic=0.08, normal_strength=2.4)
 
-    # 3. DUNKLES EICHENHOLZ / WEHRGANG-BOHLEN
+    # 3. EICHENHOLZ / WEHRGANG-BOHLEN (warmes Mittelbraun, sRGB ~0.32 - 0.44)
     plank_n = 6
     p_idx = np.floor(yy * plank_n).astype(np.int32)
     p_v = (yy * plank_n) - p_idx
     p_seam = np.clip(np.minimum(p_v, 1.0 - p_v) * 18.0, 0.0, 1.0)
     grain = _value_noise(size, size, 4, seed=61) * 0.4 + _value_noise(size, size, 32, seed=67) * 0.6
-    # Gestreckte Holzmaserung entlang X
     grain_x = np.sin((yy * 90.0 + grain * 8.0)) * 0.5 + 0.5
     p_var = ((p_idx * 47) % 11) / 11.0
-    w_tone = (0.11 + p_var * 0.05 + grain_x * 0.045) * (0.45 + 0.55 * p_seam)
-    albedo_wood = np.stack([w_tone * 1.35, w_tone * 0.90, w_tone * 0.52], axis=-1)
+    w_tone = (0.28 + p_var * 0.08 + grain_x * 0.06) * (0.58 + 0.42 * p_seam)
+    albedo_wood = np.stack([w_tone * 1.32, w_tone * 0.94, w_tone * 0.60], axis=-1)
     height_wood = p_seam * (0.65 + 0.35 * grain_x)
-    rough_wood = np.clip(0.84 - grain_x * 0.10, 0.70, 0.96)
-    m_wood = make_pbr_mat("DarkOakTimber", albedo_wood, height_wood, rough_wood, metallic=0.0, normal_strength=2.8)
+    rough_wood = np.clip(0.84 - grain_x * 0.10, 0.70, 0.95)
+    m_wood = make_pbr_mat("DarkOakTimber", albedo_wood, height_wood, rough_wood, metallic=0.0, normal_strength=2.2)
 
-    # 4. VERKOHLTE RINDE / FEUERHOLZ (Lagerfeuer)
+    # 4. FEUERHOLZ / RINDE (Lagerfeuer, warmes Dunkelbraun, nicht schwarz!)
     n_bark = _fbm(size, 14, 4, seed=83)
-    albedo_bark = np.stack([0.07 + n_bark * 0.09, 0.045 + n_bark * 0.055, 0.028 + n_bark * 0.032], axis=-1)
-    m_bark = make_pbr_mat("CharredBark", albedo_bark, n_bark, np.clip(0.92 - n_bark * 0.1, 0.78, 0.98), metallic=0.0, normal_strength=4.0)
+    albedo_bark = np.stack([0.22 + n_bark * 0.16, 0.15 + n_bark * 0.11, 0.09 + n_bark * 0.07], axis=-1)
+    m_bark = make_pbr_mat("CharredBark", albedo_bark, n_bark, np.clip(0.90 - n_bark * 0.1, 0.76, 0.96), metallic=0.0, normal_strength=2.8)
 
     # 5. GEHÄMMERTE BRONZE & EISEN & KRISTALL & GLUT
-    m_bronze = make_simple_mat("AncientBronze", (0.46, 0.33, 0.16), roughness=0.38, metallic=0.84)
-    m_copper = make_simple_mat("HammeredCopper", (0.50, 0.24, 0.12), roughness=0.38, metallic=0.85)
-    m_iron = make_simple_mat("BlackIron", (0.10, 0.10, 0.12), roughness=0.45, metallic=0.88)
+    m_bronze = make_simple_mat("AncientBronze", (0.58, 0.43, 0.22), roughness=0.38, metallic=0.82)
+    m_copper = make_simple_mat("HammeredCopper", (0.64, 0.33, 0.16), roughness=0.36, metallic=0.84)
+    m_iron = make_simple_mat("BlackIron", (0.22, 0.22, 0.25), roughness=0.45, metallic=0.84)
     m_crystal = make_simple_mat("UldrunCrystal", (0.30, 0.74, 1.0), roughness=0.14, metallic=0.1,
                                 emission=(0.25, 0.70, 1.0), emission_strength=2.2)
     m_ember = make_simple_mat("GlowingCoals", (0.95, 0.30, 0.04), roughness=0.65,
