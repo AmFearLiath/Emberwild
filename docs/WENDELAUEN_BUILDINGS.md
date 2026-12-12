@@ -29,16 +29,16 @@ Platzintensive Betriebe zur Belieferung der Hallsteiner Werkstätten.
 
 ---
 
-## Kategorie 3: Wohnraum & Weiler-Leben *(Geplant)*
+## Kategorie 3: Wohnraum & Weiler-Leben *(Abgeschlossen)*
 Bevölkerungswachstum, Steuereinnahmen & lebendige Weiler-Atmosphäre.
 
 | Status | Gebäude | Blueprint-ID | GLB-Datei | Funktion & Boni |
 | :---: | :--- | :--- | :--- | :--- |
-| [ ] | **Siedler-Kate (Klein)** | `prov_settler_cottage` | `prov_settler_cottage.glb` | Schlichtes Fachwerkhaus mit Beet; +2 Bewohner, +4 Gold |
-| [ ] | **Handwerker-Hof (Mittel)** | `prov_artisan_homestead` | `prov_artisan_homestead.glb` | Zweistöckiger Hof mit Schuppen; +4 Bewohner, +10 Gold |
-| [ ] | **Gutshaus / Herrenhaus (Groß)** | `prov_manor_house` | `prov_manor_house.glb` | Repräsentatives Herrenhaus mit Erker; +6 Bewohner, +22 Gold |
-| [ ] | **Weiler-Rasthaus „Am Wegkreuz“** | `prov_roadside_inn` | `prov_roadside_inn.glb` | Gasthaus an der Handelsstraße; +2 Bewohner, +18 Gold, Moral-Bonus |
-| [ ] | **Dorfbrunnen & Waschplatz** | `prov_village_well` | `prov_village_well.glb` | Überdachter Brunnen mit Waschtrögen; Moral- & Heilbonus |
+| [x] | **Siedler-Kate (Klein)** | `prov_settler_cottage` | `prov_settler_cottage.glb` | Schlichtes Fachwerkhaus mit Beet; +2 Bewohner, +4 Gold |
+| [x] | **Handwerker-Hof (Mittel)** | `prov_artisan_homestead` | `prov_artisan_homestead.glb` | Zweistöckiger Hof mit Schuppen; +4 Bewohner, +10 Gold |
+| [x] | **Gutshaus / Herrenhaus (Groß)** | `prov_manor_house` | `prov_manor_house.glb` | Repräsentatives Herrenhaus mit Erker; +6 Bewohner, +22 Gold |
+| [x] | **Weiler-Rasthaus „Am Wegkreuz“** | `prov_roadside_inn` | `prov_roadside_inn.glb` | Gasthaus an der Handelsstraße; +2 Bewohner, +18 Gold, Moral-Bonus |
+| [x] | **Dorfbrunnen & Waschplatz** | `prov_village_well` | `prov_village_well.glb` | Überdachter Brunnen mit Waschtrögen; Moral- & Heilbonus |
 
 ---
 

@@ -245,5 +245,10 @@ export const ASSET_INDEX = [
   'assets/models/custom/prov_stone_quarry.glb',
   'assets/models/custom/prov_ore_mine.glb',
   'assets/models/custom/prov_tannery_weaver.glb',
+  'assets/models/custom/prov_settler_cottage.glb',
+  'assets/models/custom/prov_artisan_homestead.glb',
+  'assets/models/custom/prov_manor_house.glb',
+  'assets/models/custom/prov_roadside_inn.glb',
+  'assets/models/custom/prov_village_well.glb',
   'src/data/text/tips.js',
 ];
