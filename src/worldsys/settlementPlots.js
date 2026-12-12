@@ -68,43 +68,35 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
 
   switch (def.id) {
       case 'lumber_mill': {
-        putPiece(plotGroup, TOWN_GLB, 'house_c', 0, -1.6, 0, 0.72);
-        putPiece(plotGroup, TOWN_GLB, 'woodpile', -1.4, -0.8, 0.2, 1.15);
-        putPiece(plotGroup, FIELDS_GLB, 'log_fallen', 1.2, -1.1, 0.5, 0.95);
-        putPiece(plotGroup, FIELDS_GLB, 'stump_a', 0.2, 1.1, 0, 1.1);
-        putPiece(plotGroup, TOWN_GLB, 'lamp_post', -2.2, 1.6, 0.4, 0.95);
+        const s = level === 1 ? 0.88 : (level === 2 ? 0.96 : 1.04);
+        const lm = await putCustomGLB(plotGroup, 'assets/models/custom/building_lumber_mill.glb', 0, -0.4, 0, s);
+        if (lm) record.sawmillBlade = lm.getObjectByName('SawmillBlade') || null;
+        putPiece(plotGroup, TOWN_GLB, 'woodpile', -3.2, 0.8, 0.2, 1.05);
         if (level >= 2) {
-          putPiece(plotGroup, TOWN_GLB, 'haycart', 2.1, 0.8, -0.6, 0.9);
-          putPiece(plotGroup, PROPS_GLB, 'crate', -0.8, 1.4, 0.3, 1.0);
-          putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 1.6, 1.2, 0.2, 0.9);
+          putPiece(plotGroup, TOWN_GLB, 'haycart', 3.2, 1.0, -0.5, 0.88);
+          putPiece(plotGroup, TOWN_GLB, 'barrels_stack', -2.9, 1.8, 0.2, 0.9);
         }
         if (level >= 3) {
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -2.0, 2.2, 0.2, 0.9);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 2.0, 2.2, -0.2, 0.9);
-          putPiece(plotGroup, PROPS_GLB, 'chest_ornate', 0.0, 1.5, 0, 1.0);
-          await putNature(plotGroup, 'pine_1', -2.6, -1.8, 0.75);
-          await putNature(plotGroup, 'pine_2', 2.6, -1.6, 0.75);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -3.2, 2.5, 0.2, 0.9);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 3.2, 2.5, -0.2, 0.9);
+          await putNature(plotGroup, 'pine_1', -3.6, -2.0, 0.78);
+          await putNature(plotGroup, 'pine_2', 3.6, -1.8, 0.78);
         }
         break;
       }
 
       case 'mason_guild': {
-        putPiece(plotGroup, TOWN_GLB, 'house_a', 0, -1.5, 0, 0.68);
-        putPiece(plotGroup, FIELDS_GLB, 'ruin_wall_a', -1.8, -0.2, 0.3, 0.95);
-        putPiece(plotGroup, TOWN_GLB, 'anvil', 0.2, 1.1, 0.5, 1.05);
-        putPiece(plotGroup, FIELDS_GLB, 'rock_a', -1.6, -0.4, 0.4, 0.85);
-        putPiece(plotGroup, FIELDS_GLB, 'rock_b', 1.6, -0.5, 1.2, 0.85);
-        putPiece(plotGroup, TOWN_GLB, 'barrels_stack', -1.5, 1.1, 0.3, 0.95);
+        const s = level === 1 ? 0.88 : (level === 2 ? 0.96 : 1.04);
+        await putCustomGLB(plotGroup, 'assets/models/custom/building_mason_guild.glb', 0, -0.4, 0, s);
+        putPiece(plotGroup, FIELDS_GLB, 'rock_a', -3.1, 0.8, 0.4, 0.82);
         if (level >= 2) {
-          putPiece(plotGroup, PROPS_GLB, 'brazier', 1.4, 1.2, 0, 1.0);
-          putPiece(plotGroup, PROPS_GLB, 'crate', -0.9, 1.4, 0.2, 1.05);
-          putPiece(plotGroup, FIELDS_GLB, 'rock_c', 2.0, 0.8, 0.4, 0.9);
+          putPiece(plotGroup, PROPS_GLB, 'brazier', 3.0, 1.8, 0, 1.0);
+          putPiece(plotGroup, PROPS_GLB, 'crate', -2.8, 1.7, 0.2, 1.0);
         }
         if (level >= 3) {
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -2.1, 1.8, 0, 0.9);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 2.1, 1.8, 0, 0.9);
-          putPiece(plotGroup, PROPS_GLB, 'chest_ornate', 0.9, 1.5, -0.4, 1.05);
-          putPiece(plotGroup, PROPS_GLB, 'brazier', -1.4, 1.8, 0, 1.1);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -3.2, 2.4, 0, 0.92);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 3.2, 2.4, 0, 0.92);
+          putPiece(plotGroup, PROPS_GLB, 'chest_ornate', 2.4, 2.2, -0.4, 1.0);
         }
         break;
       }
@@ -214,21 +206,17 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
       }
 
       case 'grand_tavern': {
-        putPiece(plotGroup, TOWN_GLB, 'house_b', 0, -2.0, 0, 0.65);
-        putPiece(plotGroup, TOWN_GLB, 'merchant_stall', 0, 0.6, 0, 0.85);
-        putPiece(plotGroup, TOWN_GLB, 'bench', -1.4, 1.4, 0.2, 1.0);
-        putPiece(plotGroup, TOWN_GLB, 'bench', 1.4, 1.4, -0.2, 1.0);
-        putPiece(plotGroup, TOWN_GLB, 'barrels_stack', -2.0, -0.4, 0.4, 1.05);
-        putPiece(plotGroup, TOWN_GLB, 'lamp_post', 2.1, 1.4, 0, 0.95);
+        const s = level === 1 ? 0.88 : (level === 2 ? 0.96 : 1.04);
+        await putCustomGLB(plotGroup, 'assets/models/custom/building_grand_tavern.glb', 0, -0.5, 0, s);
+        putPiece(plotGroup, TOWN_GLB, 'barrels_stack', -3.5, 0.4, 0.4, 1.0);
         if (level >= 2) {
-          putPiece(plotGroup, PROPS_GLB, 'brazier', 0, 1.8, 0, 1.05);
-          putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 2.0, -0.4, -0.4, 0.9);
+          putPiece(plotGroup, TOWN_GLB, 'lamp_post', 3.4, 2.2, 0, 0.95);
+          putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 3.4, 0.4, -0.4, 0.92);
         }
         if (level >= 3) {
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -2.4, 1.8, 0, 0.95);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 2.4, 1.8, 0, 0.95);
-          putPiece(plotGroup, PROPS_GLB, 'chest_ornate', -1.2, 0.6, 0.3, 1.0);
-          await putNature(plotGroup, 'maple_1', 2.6, -1.6, 0.75);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -3.6, 2.5, 0, 0.95);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 3.6, 2.5, 0, 0.95);
+          await putNature(plotGroup, 'maple_1', 3.8, -1.8, 0.78);
         }
         break;
       }
@@ -260,83 +248,36 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
       }
 
       case 'ember_farm': {
-        // Bauernhaus & Scheune
-        putPiece(plotGroup, TOWN_GLB, 'house_b', 0, -1.8, 0, 0.72);
-        // Weidezaun um das Gehege
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', -2.4, 0.5, Math.PI / 2, 0.95);
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', 2.4, 0.5, Math.PI / 2, 0.95);
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', 0, 2.8, 0, 0.95);
-        // Heuschober, Heuballen und Futtertrog
-        putPiece(plotGroup, FIELDS_GLB, 'haystack', -1.9, 1.8, 0.2, 0.75);
-        putPiece(plotGroup, FIELDS_GLB, 'hay_bale', 1.6, 1.6, 0.5, 0.95);
-        putPiece(plotGroup, FIELDS_GLB, 'hay_bale', 1.8, 0.9, -0.4, 0.9);
-        putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 1.9, -1.2, 0.2, 0.95);
-
-        // Ackerfurchen (erdige Ackerfläche)
-        const furrowGeo = new THREE.BoxGeometry(2.6, 0.08, 1.4);
-        const furrowMat = new THREE.MeshStandardMaterial({ color: 0x3d2817, roughness: 0.95 });
-        const furrow = new THREE.Mesh(furrowGeo, furrowMat);
-        furrow.position.set(-0.2, 0.04, 0.6);
-        furrow.receiveShadow = true;
-        plotGroup.add(furrow);
-
+        const s = level === 1 ? 0.88 : (level === 2 ? 0.96 : 1.04);
+        await putCustomGLB(plotGroup, 'assets/models/custom/building_ember_farm.glb', 0, -0.35, 0, s);
+        putPiece(plotGroup, TOWN_GLB, 'fence_town', -3.6, 1.2, Math.PI / 2, 0.95);
+        putPiece(plotGroup, TOWN_GLB, 'fence_town', 3.6, 1.2, Math.PI / 2, 0.95);
         if (level >= 2) {
-          putPiece(plotGroup, TOWN_GLB, 'merchant_stall', 0, -0.6, 0, 0.85);
-          putPiece(plotGroup, TOWN_GLB, 'lamp_post', -2.4, 2.2, 0, 0.95);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 2.4, 2.2, 0, 0.9);
-          await putNature(plotGroup, 'clover', 0.8, 2.1, 1.1);
+          putPiece(plotGroup, TOWN_GLB, 'lamp_post', -3.3, 2.8, 0, 0.95);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 3.3, 2.8, 0, 0.9);
+          await putNature(plotGroup, 'clover', 0.8, 2.9, 1.15);
         }
         if (level >= 3) {
-          putPiece(plotGroup, FIELDS_GLB, 'log_fallen', -2.2, -1.6, 0.3, 0.95);
-          putPiece(plotGroup, PROPS_GLB, 'brazier', -2.5, 1.2, 0, 1.05);
-          putPiece(plotGroup, PROPS_GLB, 'brazier', 2.5, 1.2, 0, 1.05);
-          await putNature(plotGroup, 'birch_1', -3.2, -1.6, 0.75);
-          await putNature(plotGroup, 'maple_1', 3.2, -1.6, 0.75);
+          await putNature(plotGroup, 'birch_1', -4.0, -1.8, 0.78);
+          await putNature(plotGroup, 'maple_1', 4.0, -1.8, 0.78);
         }
         break;
       }
 
       case 'ember_plantation': {
-        // Pavillon / Geräteschuppen
-        putPiece(plotGroup, TOWN_GLB, 'house_c', 0, -1.8, 0, 0.65);
-        // Beete und Spalierzäune
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', -2.2, 0.4, Math.PI / 2, 0.9);
-        putPiece(plotGroup, TOWN_GLB, 'fence_town', 2.2, 0.4, Math.PI / 2, 0.9);
-        // Erntekisten & Fässer
-        putPiece(plotGroup, PROPS_GLB, 'crate', -1.4, 1.2, 0.2, 1.1);
-        putPiece(plotGroup, PROPS_GLB, 'crate', -1.0, 1.6, -0.3, 1.0);
-        putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 1.6, -1.2, 0.2, 0.95);
-
-        // Mehrere Pflanzenbeete (Erde)
-        const bedGeo = new THREE.BoxGeometry(2.4, 0.08, 1.1);
-        const bedMat = new THREE.MeshStandardMaterial({ color: 0x362415, roughness: 0.95 });
-        const bed1 = new THREE.Mesh(bedGeo, bedMat);
-        bed1.position.set(-0.2, 0.04, 0.5);
-        bed1.receiveShadow = true;
-        plotGroup.add(bed1);
-
-        const bed2 = new THREE.Mesh(bedGeo, bedMat);
-        bed2.position.set(-0.2, 0.04, 2.0);
-        bed2.receiveShadow = true;
-        plotGroup.add(bed2);
-
-        // Blumen, Beeren und Klee auf den Beeten
-        await putNature(plotGroup, 'flowers_a', -0.8, 0.5, 0.85);
-        await putNature(plotGroup, 'flowers_b', 0.6, 0.5, 0.85);
-        await putNature(plotGroup, 'bush_flowers', 0.2, 2.0, 0.8);
-        await putNature(plotGroup, 'clover', -0.9, 2.0, 0.95);
-
+        const s = level === 1 ? 0.88 : (level === 2 ? 0.96 : 1.04);
+        await putCustomGLB(plotGroup, 'assets/models/custom/building_ember_plantation.glb', 0, -0.35, 0, s);
+        await putNature(plotGroup, 'flowers_a', -2.9, 2.0, 0.95);
+        await putNature(plotGroup, 'flowers_b', 2.9, 2.0, 0.95);
         if (level >= 2) {
-          putPiece(plotGroup, TOWN_GLB, 'merchant_stall', 0, -0.5, Math.PI, 0.82);
-          putPiece(plotGroup, TOWN_GLB, 'lamp_post', -2.2, 2.4, 0, 0.95);
-          await putNature(plotGroup, 'maple_2', 2.2, 2.0, 0.7);
+          putPiece(plotGroup, TOWN_GLB, 'lamp_post', -3.0, 2.8, 0, 0.95);
+          await putNature(plotGroup, 'maple_2', 3.2, 2.4, 0.75);
         }
         if (level >= 3) {
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -2.4, -1.4, 0, 0.9);
-          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 2.4, -1.4, 0, 0.9);
-          putPiece(plotGroup, PROPS_GLB, 'brazier', 0, 2.6, 0, 1.0);
-          await putNature(plotGroup, 'birch_2', -2.4, 2.2, 0.75);
-          await putNature(plotGroup, 'oak_2', 2.6, -1.2, 0.7);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', -3.2, -1.6, 0, 0.9);
+          putPiece(plotGroup, TOWN_GLB, 'banner_pole', 3.2, -1.6, 0, 0.9);
+          await putNature(plotGroup, 'birch_2', -3.4, 2.5, 0.75);
+          await putNature(plotGroup, 'oak_2', 3.6, -1.5, 0.75);
         }
         break;
       }
