@@ -2789,6 +2789,25 @@ export class BuildModeManager {
         if (sp._sawmillBlade) {
           sp._sawmillBlade.rotation.y += dt * 4.5;
         }
+        if (sp._provSpinInit === undefined) {
+          sp._provSpinInit = true;
+          sp._wayCrystal = sp.group.getObjectByName('FieldWaystoneCrystal') || sp.group.getObjectByName('VeilCoreCrystal') || null;
+          if (sp._wayCrystal) sp._wayCrystalBaseY = sp._wayCrystal.position.y;
+          sp._veilRingO = sp.group.getObjectByName('VeilRingOuter') || null;
+          sp._veilRingI = sp.group.getObjectByName('VeilRingInner') || null;
+        }
+        if (sp._wayCrystal) {
+          sp._wayCrystal.rotation.y += dt * 0.85;
+          sp._wayCrystal.position.y = (sp._wayCrystalBaseY ?? 3.2) + Math.sin(now * 2.0 + sp.record.x) * 0.10;
+        }
+        if (sp._veilRingO) {
+          sp._veilRingO.rotation.y += dt * 0.55;
+          sp._veilRingO.rotation.z += dt * 0.25;
+        }
+        if (sp._veilRingI) {
+          sp._veilRingI.rotation.y -= dt * 0.85;
+          sp._veilRingI.rotation.x += dt * 0.35;
+        }
       }
     }
 

@@ -254,5 +254,12 @@ export const ASSET_INDEX = [
   'assets/models/custom/prov_bestiary_outpost.glb',
   'assets/models/custom/prov_livestock_pasture.glb',
   'assets/models/custom/prov_falconry_tower.glb',
+  'assets/models/custom/prov_caravan_depot.glb',
+  'assets/models/custom/prov_field_waystone.glb',
+  'assets/models/custom/prov_trade_bridge.glb',
+  'assets/models/custom/prov_border_watchtower.glb',
+  'assets/models/custom/prov_field_bastion.glb',
+  'assets/models/custom/prov_veil_observatory.glb',
+  'assets/models/custom/prov_sacred_grove.glb',
   'src/data/text/tips.js',
 ];

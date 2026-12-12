@@ -54,23 +54,23 @@ Verbindung zu Reittieren `[H]` und Gen-/Kreaturenforschung `[U]`.
 
 ---
 
-## Kategorie 5: Handel, Reisen & Logistik *(Geplant)*
+## Kategorie 5: Handel, Reisen & Logistik *(Abgeschlossen)*
 Überregionale Routen, Schnellreise & Infrastruktur.
 
 | Status | Gebäude | Blueprint-ID | GLB-Datei | Funktion & Boni |
 | :---: | :--- | :--- | :--- | :--- |
-| [ ] | **Karawanen-Kontor & Handelsdepot** | `prov_caravan_depot` | `prov_caravan_depot.glb` | Gedeckter Umschlagplatz & Fuhrwerke; +28 Gold, Karawanen-Bonus |
-| [ ] | **Feld-Wegstein (Provinz-Station)** | `prov_field_waystone` | `prov_field_waystone.glb` | Eigener Schnellreise-Anker im Weiler; +6 Essenz |
-| [ ] | **Handelsbrücke & Wegkreuz-Bogen** | `prov_trade_bridge` | `prov_trade_bridge.glb` | Stein-/Holzbrücke & Wegweiser für Straßennetze |
+| [x] | **Karawanen-Kontor & Handelsdepot** | `prov_caravan_depot` | `prov_caravan_depot.glb` | Gedeckter Umschlagplatz & Fuhrwerke; +28 Gold, Karawanen-Bonus |
+| [x] | **Feld-Wegstein (Provinz-Station)** | `prov_field_waystone` | `prov_field_waystone.glb` | Eigener Schnellreise-Anker im Weiler; +6 Essenz |
+| [x] | **Handelsbrücke & Wegkreuz-Bogen** | `prov_trade_bridge` | `prov_trade_bridge.glb` | Stein-/Holzbrücke & Wegweiser für Straßennetze |
 
 ---
 
-## Kategorie 6: Grenzsicherung, Schleier-Forschung & Schutz *(Geplant)*
+## Kategorie 6: Grenzsicherung, Schleier-Forschung & Schutz *(Abgeschlossen)*
 Verteidigung der Weiler, Riss-Forschung & spirituelle Rückzugsorte.
 
 | Status | Gebäude | Blueprint-ID | GLB-Datei | Funktion & Boni |
 | :---: | :--- | :--- | :--- | :--- |
-| [ ] | **Grenz-Wachturm mit Signalfeuer** | `prov_border_watchtower` | `prov_border_watchtower.glb` | Hoher Wachturm mit Leuchtfeuer; +22 Wehrkraft, sicheres Umland |
-| [ ] | **Feld-Bastion & Palisaden-Tor** | `prov_field_bastion` | `prov_field_bastion.glb` | Befestigter Vorposten; +28 Wehrkraft, Garnisons-Schutz |
-| [ ] | **Schleier-Messstation (Resonanz-Obelisk)** | `prov_veil_observatory` | `prov_veil_observatory.glb` | Bronze-/Stein-Apparatur; +16 Essenz, +Magie-Resonanz |
-| [ ] | **Heiliger Hain & Gedenkschrein** | `prov_sacred_grove` | `prov_sacred_grove.glb` | Steinkreis, Baum & Laternen; +12 Essenz, Heil- & Segens-Aura |
+| [x] | **Grenz-Wachturm mit Signalfeuer** | `prov_border_watchtower` | `prov_border_watchtower.glb` | Hoher Wachturm mit Leuchtfeuer; +22 Wehrkraft, sicheres Umland |
+| [x] | **Feld-Bastion & Palisaden-Tor** | `prov_field_bastion` | `prov_field_bastion.glb` | Befestigter Vorposten; +28 Wehrkraft, Garnisons-Schutz |
+| [x] | **Schleier-Messstation (Resonanz-Obelisk)** | `prov_veil_observatory` | `prov_veil_observatory.glb` | Bronze-/Stein-Apparatur; +16 Essenz, +Magie-Resonanz |
+| [x] | **Heiliger Hain & Gedenkschrein** | `prov_sacred_grove` | `prov_sacred_grove.glb` | Steinkreis, Baum & Laternen; +12 Essenz, Heil- & Segens-Aura |

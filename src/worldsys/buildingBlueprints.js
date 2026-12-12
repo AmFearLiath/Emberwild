@@ -3136,6 +3136,158 @@ export const BUILDING_BLUEPRINTS = [
       { glb: 'assets/models/custom/prov_falconry_tower.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
     ],
   },
+  // ---------------------------------------------------------------------------
+  // WENDELAUEN PROVINZ-GEBÄUDE — KATEGORIE 5: HANDEL, REISEN & LOGISTIK
+  // ---------------------------------------------------------------------------
+  {
+    id: 'prov_caravan_depot',
+    name: 'Karawanen-Kontor & Handelsdepot',
+    subtitle: 'Kontorhalle, überdachte Laderampe, Planwagen & Handelskisten',
+    category: 'production',
+    svg: BLUEPRINT_SVGS.market_stall,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 75, stone: 45, gold: 130 },
+    footprint: { radius: 4.0, colliderRadius: 2.1 },
+    workSteps: 4,
+    stats: {
+      production: { gold: 28 },
+      bonusLabel: '+28 Gold · Überregionale Karawanen-Handelsrouten',
+    },
+    desc: 'Großes Handelskontor mit gedeckter Laderampe, geparktem Planwagen, gestapelten Warenkisten und goldenem Gildenschild.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_caravan_depot.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_field_waystone',
+    name: 'Feld-Wegstein (Provinz-Station)',
+    subtitle: 'Achteckiges Podest, Runen-Menhir, schwebender Kristall & Laternen',
+    category: 'sanctuary',
+    svg: BLUEPRINT_SVGS.wardstone,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { stone: 50, essence: 20, gold: 80 },
+    footprint: { radius: 2.3, colliderRadius: 1.0 },
+    workSteps: 2,
+    stats: {
+      production: { essence: 6 },
+      bonusLabel: '+6 Essenz · Provinz-Wegpunkt & Orientierungsanker',
+    },
+    desc: 'Geschnitzter Feld-Wegstein mit Bronze-Ringen, schwebendem Resonanzkristall und zwei Wegeleuchten für weitläufige Weiler.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_field_waystone.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_trade_bridge',
+    name: 'Handelsbrücke & Wegkreuz-Bogen',
+    subtitle: 'Begehbare Holz-Stein-Brücke mit Torbogen, Laternen & Wegweiser',
+    category: 'decor',
+    svg: BLUEPRINT_SVGS.gatehouse,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 35, stone: 35, gold: 45 },
+    footprint: { radius: 3.0, colliderRadius: 0, isPurelyWalkable: true },
+    workSteps: 2,
+    stats: {
+      bonusLabel: 'Begehbarer Straßen-Torbogen & Wegkreuz-Markierung',
+    },
+    desc: 'Wetterfeste Handelsbrücke mit Steinbrüstungen, überdachtem Querbalken, Hängelaternen und hölzernem Wegweiser.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_trade_bridge.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  // ---------------------------------------------------------------------------
+  // WENDELAUEN PROVINZ-GEBÄUDE — KATEGORIE 6: GRENZSICHERUNG, SCHLEIER & SCHUTZ
+  // ---------------------------------------------------------------------------
+  {
+    id: 'prov_border_watchtower',
+    name: 'Grenz-Wachturm mit Signalfeuer',
+    subtitle: '8,2 m hoher Steinturm mit Wehrerker, Leuchtfeuer & Ordensbanner',
+    category: 'defense',
+    svg: BLUEPRINT_SVGS.watchtower,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 55, stone: 75, iron: 25, gold: 110 },
+    footprint: { radius: 2.8, colliderRadius: 1.5 },
+    workSteps: 4,
+    stats: {
+      defense: 22,
+      bonusLabel: '+22 Wehrkraft · Sicheres Umland & Signal-Leuchtfeuer',
+    },
+    desc: 'Wehrhafter Grenz-Wachturm aus Bruchstein mit hölzernem Wehrerker, steilem Schieferhelm und loderndem Signal-Kohlebecken.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_border_watchtower.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_field_bastion',
+    name: 'Feld-Bastion & Palisaden-Tor',
+    subtitle: 'Doppelturm-Vorposten mit Zinnen, Bastionstor & Palisadenflügeln',
+    category: 'defense',
+    svg: BLUEPRINT_SVGS.gatehouse,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 85, stone: 95, iron: 35, gold: 150 },
+    footprint: { radius: 4.2, colliderRadius: 2.0 },
+    workSteps: 5,
+    stats: {
+      defense: 28,
+      bonusLabel: '+28 Wehrkraft · Befestigter Vorposten der Garnison',
+    },
+    desc: 'Massive Feld-Bastion mit zwei zinnenbewehrten Steintürmen, eisenbeschlagenem Tor, Kohlebecken und angespitzten Palisadenflügeln.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_field_bastion.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_veil_observatory',
+    name: 'Schleier-Messstation (Resonanz-Obelisk)',
+    subtitle: 'Basalt-Plattform mit rotierender Bronze-Armillarsphäre & Riss-Kristall',
+    category: 'sanctuary',
+    svg: BLUEPRINT_SVGS.wardstone,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { stone: 65, iron: 25, essence: 35, gold: 135 },
+    footprint: { radius: 3.0, colliderRadius: 1.4 },
+    workSteps: 3,
+    stats: {
+      production: { essence: 16 },
+      bonusLabel: '+16 Essenz · Schleier-Forschung & Magie-Resonanz',
+    },
+    desc: 'Filigrane Messstation der Fadenweber mit vier Runen-Pylonen, gegenläufig rotierenden Bronze-Armillarringen und violettem Schleier-Kristall.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_veil_observatory.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
+  {
+    id: 'prov_sacred_grove',
+    name: 'Heiliger Hain & Gedenkschrein',
+    subtitle: 'Bemooster Steinkreis, leuchtender Herzbaum, Altar & Gartenlaternen',
+    category: 'sanctuary',
+    svg: BLUEPRINT_SVGS.shrine,
+    allowedAreas: ['greyfields', 'province'],
+    cost: { wood: 40, stone: 50, essence: 25, gold: 95 },
+    footprint: { radius: 3.4, colliderRadius: 1.1 },
+    workSteps: 3,
+    stats: {
+      production: { essence: 12 },
+      bonusLabel: '+12 Essenz · Ruhige Heil- & Segens-Aura im Weiler',
+    },
+    desc: 'Friedvoller Steinkreis um einen blühenden Herzbaum mit smaragdleuchtenden Blüten, bemoostem Opferaltar und zwei Steinlaternen.',
+    foundationScale: 0,
+    unlock: { type: 'free' },
+    pieces: [
+      { glb: 'assets/models/custom/prov_sacred_grove.glb', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 1.0 },
+    ],
+  },
 ];
 
 /**
