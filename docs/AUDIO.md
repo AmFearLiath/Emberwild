@@ -1,9 +1,13 @@
-# ASHFALL — Audio
+# Vaelith — Audio
 
 Everything you hear is synthesised by our own code (Brief #8): no samples, no downloads, no network.
 Sound-effect recipes are pure-JS DSP rendered once into `AudioBuffer`s by module workers at boot;
 music and ambience are generated live with WebAudio nodes plus a few pre-rendered instrument hits.
 Implements ARCHITECTURE §14 and Brief #105–#109.
+
+## Soundtrack register
+
+Location-specific hybrid compositions and the replacement history are documented in [AUDIO-SOUNDTRACK-REGISTER.md](./AUDIO-SOUNDTRACK-REGISTER.md).
 
 ## 1. Files (`src/audio/`)
 
