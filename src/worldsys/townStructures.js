@@ -744,6 +744,42 @@ export class TownStructuresManager {
   }
 
   /**
+   * Berechnet einen minimalen, präzisen Kollisionsradius.
+   * Pflanzen (Büsche, Blumen, Farne, Klee, Pilze) und kleinere Deko-Objekte erhalten KEINE Kollision (0).
+   */
+  _computeMinimalColliderRadius(def) {
+    if (!def) return 0;
+    if (typeof def.colliderRadius === 'number') return Math.max(0, def.colliderRadius);
+
+    const idAndPieces = [
+      def.id || '',
+      def.name || '',
+      ...(def.pieces || []).map((p) => `${p.glb || ''} ${p.node || ''} ${p.customGlb || ''}`),
+    ].join(' ');
+
+    // 1. Pflanzen, Büsche, Blumen, Pilze, Farne, Klee -> keine Kollision
+    if (/bush|flower|fern|clover|mushroom|grass|plant|herb/i.test(idAndPieces)) {
+      return 0;
+    }
+    // 2. Bäume -> nur schmaler Baumstamm (0.32m), nicht die ganze Baumkrone
+    if (/tree|birch|maple|oak|pine/i.test(idAndPieces)) {
+      return 0.32;
+    }
+    // 3. Kleinere verstreute Deko-Objekte -> keine Kollision
+    if (/lamp|bench|barrel|crate|brazier|banner|sign|notice|stash|planter|rack|dummy|sundial|vane|grindstone|arch|pergola/i.test(idAndPieces)) {
+      return 0;
+    }
+    if (def.category === 'decor' && (def.radius || 0) <= 2.1) {
+      return 0;
+    }
+    // 4. Große Gebäude & zentrale Bauwerke -> auf tatsächliches Minimum reduzieren
+    const baseR = def.radius || 2.0;
+    if (def.id === 'town_well') return 0.85;
+    if (def.id === 'town_portal' || def.id === 'town_waypoint' || def.id === 'town_rift_obelisk') return 0.75;
+    return Math.min(baseR * 0.56, 2.2);
+  }
+
+  /**
    * Registriert ein extern erzeugtes 3D-Objekt (z. B. aus interactiveDecor.js),
    * sodass es im Bau-Modus angeklickt, verschoben, gedreht und dauerhaft gespeichert werden kann.
    */
@@ -755,7 +791,7 @@ export class TownStructuresManager {
     z = 0,
     rot = 0,
     radius = 1.2,
-    colliderRadius = 0.65,
+    colliderRadius = 0,
     group,
     interactHandle = null,
     lights = [],
@@ -776,7 +812,8 @@ export class TownStructuresManager {
       }
     });
 
-    const collider = colliderRadius > 0 ? addCollider(def.x, def.z, colliderRadius) : null;
+    const colR = this._computeMinimalColliderRadius(def);
+    const collider = colR > 0.05 ? addCollider(def.x, def.z, colR) : null;
     if (interactHandle) {
       interactHandle.x = def.x;
       interactHandle.z = def.z;
@@ -786,13 +823,14 @@ export class TownStructuresManager {
     }
     if (onMove) onMove(def.x, def.z, def.rot);
 
-    const inst = { def, group, collider, interactHandle, lights: lights || [], flames: [], emitters: [], onMove };
+    const inst = { def, group, collider, interactHandle, lights: lights || [], flames: [], emitters: [], onMove, isExternal: true };
     this.instances.set(id, inst);
     return def;
   }
 
   spawnAll(parentGroup) {
-    this.clear();
+    // Externe Deko-Objekte (z. B. aus interactiveDecor.js) beim erneuten spawnAll NICHT löschen!
+    this.clear(true);
     this.parentGroup = parentGroup || root();
     this.active = true;
 
@@ -872,9 +910,9 @@ export class TownStructuresManager {
       }
     }
 
-    // 4. Solid Circle Collider (uses specific colliderRadius when defined to keep POIs/benches accessible)
-    const colR = def.colliderRadius ?? (def.radius * 0.78);
-    const collider = addCollider(def.x, def.z, colR);
+    // 4. Minimaler Circle-Collider (Pflanzen, Büsche, Blumen & kleine Deko erhalten KEINE Kollision)
+    const colR = this._computeMinimalColliderRadius(def);
+    const collider = colR > 0.05 ? addCollider(def.x, def.z, colR) : null;
 
     // 5. Interactive Handles & Hooks
     let interactHandle = null;
@@ -1048,13 +1086,19 @@ export class TownStructuresManager {
           o.visible = true;
         });
       }
-      if (inst.collider) {
-        inst.collider.x = newX;
-        inst.collider.z = newZ;
-        state.colliders.add(inst.collider);
-      } else {
-        const colR = def.colliderRadius ?? (def.radius * 0.78);
-        inst.collider = addCollider(newX, newZ, colR);
+      const colR = this._computeMinimalColliderRadius(def);
+      if (colR > 0.05) {
+        if (inst.collider) {
+          inst.collider.x = newX;
+          inst.collider.z = newZ;
+          inst.collider.r = colR;
+          state.colliders.add(inst.collider);
+        } else {
+          inst.collider = addCollider(newX, newZ, colR);
+        }
+      } else if (inst.collider) {
+        removeCollider(inst.collider);
+        inst.collider = null;
       }
       if (inst.interactHandle) {
         inst.interactHandle.x = newX;
@@ -1167,7 +1211,7 @@ export class TownStructuresManager {
     }
   }
 
-  clear() {
+  clear(keepExternal = false) {
     this.active = false;
     if (G.rift?.obelisk && this.instances.has('town_rift_obelisk')) {
       const riftInst = this.instances.get('town_rift_obelisk');
@@ -1176,13 +1220,16 @@ export class TownStructuresManager {
         G.rift.obelisk = null;
       }
     }
-    for (const inst of this.instances.values()) {
+    for (const [id, inst] of Array.from(this.instances.entries())) {
+      if (keepExternal && inst.isExternal) continue;
       if (inst.collider) removeCollider(inst.collider);
       if (inst.interactHandle) inst.interactHandle.remove?.();
       if (inst.group && inst.group.parent) inst.group.parent.remove(inst.group);
+      this.instances.delete(id);
     }
-    this.instances.clear();
-    this.externalDefs.clear();
+    if (!keepExternal) {
+      this.externalDefs.clear();
+    }
   }
 }
 

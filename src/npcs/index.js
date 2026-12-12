@@ -15,8 +15,8 @@ import { G } from '../core/G.js';
 import { NPCS, BARKS } from '../data/text/dialogue.js';
 import { QUESTS } from '../data/text/quests.js';
 import { setGlow } from '../world/areas/townKit.js';
-import { VillagerAI, VillageClock } from './villagerAI.js?v=81';
-import { pushOutNpc } from '../worldsys/common.js';
+import { VillagerAI, VillageClock } from './villagerAI.js?v=82';
+import { pushOutNpc, state as wsState } from '../worldsys/common.js';
 import { hasNpcLook, loadNpcCharacter } from '../engine/characters/characterKit.js';
 
 export const NPC_RIGS = {
@@ -155,31 +155,29 @@ export class Npc {
   /** Walk (or run) along the nav grid; resolves when arrived (or gave up). */
   walkTo(x, z, o = {}) {
     const nav = G.nav;
-    const agentR = Math.min(this.radius || 0.35, 0.4);
-    let path = nav ? nav.findPath(this.pos.x, this.pos.z, x, z, { radius: agentR }) : null;
-    if (!path || !path.length) {
-      if (nav) {
-        const snap = nav.nearestWalkable(x, z, agentR, 6);
-        if (snap) {
-          path = nav.findPath(this.pos.x, this.pos.z, snap.x, snap.z, { radius: agentR });
-        }
-      }
+    const agentR = Math.min(this.radius || 0.35, 0.38);
+    let sx = this.pos.x, sz = this.pos.z;
+    let path = nav ? nav.findPath(sx, sz, x, z, { radius: agentR }) : null;
+    if ((!path || !path.length) && nav) {
+      const startSnap = nav.nearestWalkable(sx, sz, agentR, 4);
+      if (startSnap) { sx = startSnap.x; sz = startSnap.z; }
+      const goalSnap = nav.nearestWalkable(x, z, agentR, 6) || { x, z };
+      path = nav.findPath(sx, sz, goalSnap.x, goalSnap.z, { radius: agentR });
     }
     if (!path || !path.length) {
-      this.moving = false;
-      this.path = [];
-      if (this._arrive) { const r = this._arrive; this._arrive = null; r(false); }
-      return Promise.resolve(false);
+      // Direkter Fallback-Pfad, damit NPCs durch dynamische Steuerlogik trotzdem ans Ziel gelangen
+      path = [{ x, z }];
     }
     if (o.exact !== false) {
-      // Ensure the final step reaches the exact workstation / POI coordinates (x, z),
-      // even when NavGrid's clearance snapped the A* goal cell 0.5–2.0m away from the prop collider.
       const last = path[path.length - 1];
-      if (Math.hypot(last.x - x, last.z - z) > 0.02) {
+      if (Math.hypot(last.x - x, last.z - z) > 0.05) {
         path.push({ x, z });
       }
     }
     this.path = path;
+    this._goal = { x, z, exact: o.exact !== false };
+    this._repathCount = 0;
+    this._unstuckSide = Math.random() < 0.5 ? 1 : -1;
     this.moving = true;
     this.running = !!o.run;
     this._stuckTimer = 0;
@@ -249,9 +247,11 @@ export class Npc {
         this.play(resumeWork ? 'Work' : 'Idle');
       }
     } else if (this.moving) {
+      const agentR = Math.min(this.radius || 0.36, 0.40);
       let tgt = this.path[0];
       let dx = tgt.x - this.pos.x, dz = tgt.z - this.pos.z, d = Math.hypot(dx, dz);
-      while (d < 0.25 && this.path.length > 1) {
+      // Großzügiger Zwischenwegpunkt-Radius (0.42m) für flüssige Kurven ohne Hängenbleiben
+      while (d < 0.42 && this.path.length > 1) {
         this.path.shift();
         tgt = this.path[0];
         dx = tgt.x - this.pos.x;
@@ -261,23 +261,23 @@ export class Npc {
 
       const sp = (this.running ? this.runSpeed : this.walkSpeed) * dt;
 
-      // 1. Dynamic mutual entity avoidance & frontal obstruction detection
-      let blockedByEntity = false;
+      // 1. Proaktives Umsteuern von Spieler, anderen NPCs & dynamischen Welt-Collidern (kein Einfrieren!)
       let avoidX = 0, avoidZ = 0;
+      const dirX = d > 1e-4 ? dx / d : 0;
+      const dirZ = d > 1e-4 ? dz / d : 0;
+
       const p = G.player;
       if (p && !this.running) {
         const pdx = p.pos.x - this.pos.x, pdz = p.pos.z - this.pos.z;
         const pDist = Math.hypot(pdx, pdz);
-        if (pDist < 0.95 && (dx * pdx + dz * pdz) > 0) {
-          blockedByEntity = true;
-        } else if (pDist < 1.6 && pDist > 0.01) {
+        if (pDist < 1.55 && pDist > 0.01) {
+          const push = (1.55 - pDist) / 1.55;
           const sideX = -pdz / pDist, sideZ = pdx / pDist;
-          avoidX += sideX * 0.45;
-          avoidZ += sideZ * 0.45;
+          avoidX += (sideX * 0.95 - (pdx / pDist) * 0.45) * push * 1.4;
+          avoidZ += (sideZ * 0.95 - (pdz / pDist) * 0.45) * push * 1.4;
         }
       }
 
-      // Check nearby other NPCs for right-hand avoidance and stationary blocks
       if (G.npcs?.list) {
         const list = G.npcs.list;
         for (let i = 0; i < list.length; i++) {
@@ -285,35 +285,44 @@ export class Npc {
           if (other === this) continue;
           const odx = other.pos.x - this.pos.x, odz = other.pos.z - this.pos.z;
           const oDist = Math.hypot(odx, odz);
-          const minD = (this.radius || 0.4) + (other.radius || 0.4) + 0.15;
-          if (oDist < minD) {
-            const dot = dx * odx + dz * odz;
-            if (dot > 0) {
-              if (!other.moving) {
-                blockedByEntity = true;
-              } else {
-                const perpX = -dz / (d || 1), perpZ = dx / (d || 1);
-                avoidX += perpX * 0.6;
-                avoidZ += perpZ * 0.6;
-              }
-            }
-          } else if (oDist < 1.35 && oDist > 0.01) {
-            const push = (1.35 - oDist) / 1.35;
+          if (oDist < 1.25 && oDist > 0.01) {
+            const push = (1.25 - oDist) / 1.25;
             const perpX = -odz / oDist, perpZ = odx / oDist;
-            avoidX += perpX * push * 0.35;
-            avoidZ += perpZ * push * 0.35;
+            avoidX += (perpX * 0.85 - (odx / oDist) * 0.55) * push * 1.1;
+            avoidZ += (perpZ * 0.85 - (odz / oDist) * 0.55) * push * 1.1;
           }
         }
       }
 
-      if (blockedByEntity) {
-        this.play('Idle', 0.2);
-        this._blockedT = (this._blockedT || 0) + dt;
-        if (this._blockedT > 1.8) {
-          this._blockedT = 0;
-          this.stopMoving(false);
+      // Dynamische Gebäude-/Objekt-Collider aus worldsys/common.js aktiv tangential umgehen
+      if (wsState?.colliders) {
+        for (const c of wsState.colliders) {
+          if (!c.solid || c.r <= 0.05) continue;
+          const cdx = c.x - this.pos.x, cdz = c.z - this.pos.z;
+          const cDist = Math.hypot(cdx, cdz);
+          const margin = c.r + agentR + 0.55;
+          if (cDist < margin && cDist > 0.01) {
+            const nx = cdx / cDist, nz = cdz / cDist;
+            const headingInto = dirX * nx + dirZ * nz;
+            const overlap = Math.max(0, (c.r + agentR + 0.08) - cDist);
+            if (overlap > 0) {
+              // Sanft aus dem Collider herausdrücken
+              avoidX -= nx * (overlap * 4.5 + 0.6);
+              avoidZ -= nz * (overlap * 4.5 + 0.6);
+            }
+            if (headingInto > -0.15) {
+              const strength = ((margin - cDist) / margin) * 1.9;
+              // Tangente wählen, die näher an der Zielrichtung liegt
+              const t1x = -nz, t1z = nx;
+              const sign = (dirX * t1x + dirZ * t1z) >= 0 ? 1 : -1;
+              avoidX += t1x * sign * strength;
+              avoidZ += t1z * sign * strength;
+            }
+          }
         }
-      } else if (d <= Math.max(0.2, sp) && this.path.length <= 1) {
+      }
+
+      if (d <= Math.max(0.24, sp) && this.path.length <= 1) {
         this.pos.x = tgt.x;
         this.pos.z = tgt.z;
         this.play('Idle', 0.3);
@@ -324,10 +333,16 @@ export class Npc {
         const k = Math.min(1, sp / d);
         let mx = dx * k + avoidX * dt;
         let mz = dz * k + avoidZ * dt;
+        const mLen = Math.hypot(mx, mz);
+        const maxStep = sp * 1.35;
+        if (mLen > maxStep && mLen > 1e-4) {
+          mx = (mx / mLen) * maxStep;
+          mz = (mz / mLen) * maxStep;
+        }
 
         const prevX = this.pos.x, prevZ = this.pos.z;
         if (G.nav) {
-          G.nav.slide(prevX, prevZ, mx, mz, Math.min(this.radius || 0.38, 0.45), _npcSlide);
+          G.nav.slide(prevX, prevZ, mx, mz, agentR, _npcSlide);
           this.pos.x = _npcSlide.x;
           this.pos.z = _npcSlide.z;
         } else {
@@ -336,23 +351,57 @@ export class Npc {
         }
 
         const actualMoved = Math.hypot(this.pos.x - prevX, this.pos.z - prevZ);
-        if (actualMoved < sp * 0.15) {
+        if (actualMoved < sp * 0.20) {
           this._stuckTimer = (this._stuckTimer || 0) + dt;
-          // Apply tangential unstuck slide along obstacle clearance gradient
-          if (this._stuckTimer > 0.4 && G.nav) {
-            const g = G.nav.gradient(this.pos.x, this.pos.z, {});
-            const tanX = -g.z, tanZ = g.x;
-            const sign = (dx * tanX + dz * tanZ) >= 0 ? 1 : -1;
-            G.nav.slide(this.pos.x, this.pos.z, tanX * sign * sp * 0.85, tanZ * sign * sp * 0.85, Math.min(this.radius || 0.38, 0.45), _npcSlide);
-            this.pos.x = _npcSlide.x;
-            this.pos.z = _npcSlide.z;
+          // Stufe 1 (> 0.3s): Blockierten Zwischenwegpunkt überspringen & seitlich vorbeigleiten
+          if (this._stuckTimer > 0.30) {
+            if (this.path.length > 1 && d < 1.6) {
+              this.path.shift();
+            }
+            const side = this._unstuckSide || 1;
+            let sx = -dirZ * side, sz = dirX * side;
+            if (G.nav) {
+              const g = G.nav.gradient(this.pos.x, this.pos.z, {});
+              if (Math.hypot(g.x, g.z) > 0.05) {
+                sx = -g.z * side + g.x * 0.5;
+                sz = g.x * side + g.z * 0.5;
+              }
+              const sl = Math.hypot(sx, sz) || 1;
+              G.nav.slide(this.pos.x, this.pos.z, (sx / sl) * sp * 1.15, (sz / sl) * sp * 1.15, agentR, _npcSlide);
+              this.pos.x = _npcSlide.x;
+              this.pos.z = _npcSlide.z;
+            }
           }
-          if (this._stuckTimer > 1.8) {
+          // Stufe 2 (> 0.8s): Automatische Neu-Wegfindung (Re-Pathing) um Hindernis herum
+          if (this._stuckTimer > 0.80 && (this._repathCount || 0) < 2 && this._goal && G.nav) {
+            this._repathCount = (this._repathCount || 0) + 1;
+            this._stuckTimer = 0.2;
+            this._unstuckSide = -(this._unstuckSide || 1);
+            const free = G.nav.nearestWalkable(this.pos.x, this.pos.z, agentR, 3);
+            if (free) {
+              const newPath = G.nav.findPath(free.x, free.z, this._goal.x, this._goal.z, { radius: agentR });
+              if (newPath && newPath.length) {
+                this.path = newPath;
+                if (this._goal.exact) this.path.push({ x: this._goal.x, z: this._goal.z });
+              }
+            }
+          }
+          // Stufe 3 (> 1.9s): Wenn nah am Ziel -> sauber ankommen, sonst sanft freisetzen
+          if (this._stuckTimer > 1.9) {
             this._stuckTimer = 0;
-            this.stopMoving(false);
+            const goalDist = this._goal ? Math.hypot(this._goal.x - this.pos.x, this._goal.z - this.pos.z) : d;
+            if (goalDist < 1.8) {
+              this.stopMoving(true);
+            } else if (G.nav) {
+              const free = G.nav.nearestWalkable(this.pos.x, this.pos.z, agentR, 4);
+              if (free) { this.pos.x = free.x; this.pos.z = free.z; }
+              this.stopMoving(false);
+            } else {
+              this.stopMoving(false);
+            }
           }
         } else {
-          this._stuckTimer = Math.max(0, (this._stuckTimer || 0) - dt * 2);
+          this._stuckTimer = Math.max(0, (this._stuckTimer || 0) - dt * 2.5);
         }
 
         if (actualMoved > 1e-4) {

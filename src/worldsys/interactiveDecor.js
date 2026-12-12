@@ -88,7 +88,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 1. Bewegliche Resonanz-Wetterfahne am Torplatz
   const vane = await load('wind_vane');
   if (vane) {
-    const { wrap, pos, registerMovable } = prep(vane, 7.6, -29.5, 0, 1.0, 0.55, {
+    const { wrap, pos, registerMovable } = prep(vane, 7.6, -29.5, 0, 1.0, 0, {
       id: 'town_decor_wind_vane', name: 'Resonanz-Wetterfahne', radius: 1.2,
     });
     const spinner = vane.getObjectByName('VaneSpinner');
@@ -114,7 +114,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 2. Benutzbare Hallsteiner Dorfglocke am Marktplatz (physikalisches Pendel)
   const bellStand = await load('bell_stand');
   if (bellStand) {
-    const { wrap, pos, registerMovable } = prep(bellStand, -8.5, -6.5, 0.35, 1.0, 0.85, {
+    const { wrap, pos, registerMovable } = prep(bellStand, -8.5, -6.5, 0.35, 1.0, 0.35, {
       id: 'town_decor_bell_stand', name: 'Hallsteiner Dorfglocke', radius: 1.5,
     });
     const bell = bellStand.getObjectByName('SwingingBell');
@@ -143,7 +143,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 3. Benutzbarer Schleifstein neben Heddas Schmiede (Schwungrad + Funken)
   const grind = await load('grindstone');
   if (grind) {
-    const { wrap, pos, registerMovable } = prep(grind, -19.5, 4.2, -0.4, 1.0, 0.7, {
+    const { wrap, pos, registerMovable } = prep(grind, -19.5, 4.2, -0.4, 1.0, 0, {
       id: 'town_decor_grindstone', name: 'Schleifstein der Schmiede', radius: 1.3,
     });
     const wheel = grind.getObjectByName('GrindWheel');
@@ -178,7 +178,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   for (const sp of lanternSpots) {
     const lant = await load('lantern');
     if (!lant) continue;
-    const { wrap, pos, registerMovable } = prep(lant, sp.x, sp.z, sp.rot, 1.0, 0.45, {
+    const { wrap, pos, registerMovable } = prep(lant, sp.x, sp.z, sp.rot, 1.0, 0, {
       id: sp.structId, name: 'Resonanz-Laterne', radius: 1.1,
     });
     const cage = lant.getObjectByName('LanternCage');
@@ -230,7 +230,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   ]) {
     const bench = await load('ornate_bench');
     if (!bench) continue;
-    const { wrap, pos, registerMovable } = prep(bench, x, z, rot, 1.0, 0.85, {
+    const { wrap, pos, registerMovable } = prep(bench, x, z, rot, 1.0, 0, {
       id: `town_${id}`, name: 'Geschnitzte Parkbank', radius: 1.4,
     });
     const h = G.interact?.add?.({
@@ -249,7 +249,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 6. Runder Tavernen-Tisch mit Krügen & Tischlaterne am Marktplatz
   const tTable = await load('tavern_table');
   if (tTable) {
-    const { pos, registerMovable } = prep(tTable, 12.6, 5.8, 0.3, 1.0, 1.15, {
+    const { pos, registerMovable } = prep(tTable, 12.6, 5.8, 0.3, 1.0, 0.50, {
       id: 'town_decor_tavern_table', name: 'Tavernen-Tisch mit Laterne', radius: 1.6,
     });
     const tl = G.lights?.add?.({ x: pos.x, y: 1.4, z: pos.z, color: 0xffb257, intensity: 10, distance: 7, flicker: 0.08, priority: 0.4 });
@@ -267,7 +267,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   for (const [structId, x, z, rot] of planterSpots) {
     const planter = await load('flower_planter');
     if (planter) {
-      const { registerMovable } = prep(planter, x, z, rot, 1.0, 0.85, {
+      const { registerMovable } = prep(planter, x, z, rot, 1.0, 0, {
         id: structId, name: 'Blumen-Steintrog', radius: 1.3,
       });
       registerMovable();
@@ -277,7 +277,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 8. Kräuter-Trockengestell bei Maren (benutzbar)
   const herbRack = await load('herb_rack');
   if (herbRack) {
-    const { wrap, pos, registerMovable } = prep(herbRack, 15.8, -18.5, -0.45, 1.0, 0.75, {
+    const { wrap, pos, registerMovable } = prep(herbRack, 15.8, -18.5, -0.45, 1.0, 0, {
       id: 'town_decor_herb_rack', name: 'Kräuter-Trockengestell', radius: 1.3,
     });
     const h = G.interact?.add?.({
@@ -295,7 +295,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 9. Achteckiger Zierbrunnen mit Kristallspitze (benutzbar: volle Heilung!)
   const fountain = await load('stone_fountain');
   if (fountain) {
-    const { wrap, pos, registerMovable } = prep(fountain, 8.8, 12.8, 0.2, 1.0, 1.85, {
+    const { wrap, pos, registerMovable } = prep(fountain, 8.8, 12.8, 0.2, 1.0, 0.90, {
       id: 'town_decor_stone_fountain', name: 'Quellbrunnen von Hallstein', radius: 2.2,
     });
     const wCry = fountain.getObjectByName('WaterCrystal');
@@ -323,7 +323,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 10. Waffenständer der Garde am Torplatz
   const wRack = await load('weapon_rack');
   if (wRack) {
-    const { registerMovable } = prep(wRack, 5.8, -36.8, -0.35, 1.0, 0.75, {
+    const { registerMovable } = prep(wRack, 5.8, -36.8, -0.35, 1.0, 0, {
       id: 'town_decor_weapon_rack', name: 'Waffenständer der Garde', radius: 1.3,
     });
     registerMovable();
@@ -332,7 +332,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 11. Händlerkarren mit Stoffplane nahe Tamsins Markt
   const cart = await load('market_cart');
   if (cart) {
-    const { registerMovable } = prep(cart, 21.8, -2.5, -1.15, 1.0, 1.35, {
+    const { registerMovable } = prep(cart, 21.8, -2.5, -1.15, 1.0, 0.60, {
       id: 'town_decor_market_cart', name: 'Händlerkarren', radius: 1.9,
     });
     registerMovable();
@@ -352,7 +352,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 13. Bewegliche Trainingspuppe der Garde am Torplatz (physikalisches Wippen auf [F]!)
   const dummy = await load('training_dummy');
   if (dummy) {
-    const { wrap, pos, registerMovable } = prep(dummy, -7.8, -31.5, 0.4, 1.0, 0.55, {
+    const { wrap, pos, registerMovable } = prep(dummy, -7.8, -31.5, 0.4, 1.0, 0, {
       id: 'town_decor_training_dummy', name: 'Trainingspuppe der Garde', radius: 1.2,
     });
     const pivot = dummy.getObjectByName('DummyPivot');
@@ -381,7 +381,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   // 14. Sonnenuhr auf Steinsockel am Platz (liest aktuelle Tageszeit ab!)
   const sundial = await load('sundial');
   if (sundial) {
-    const { wrap, pos, registerMovable } = prep(sundial, -2.5, 13.8, 0, 1.0, 0.65, {
+    const { wrap, pos, registerMovable } = prep(sundial, -2.5, 13.8, 0, 1.0, 0, {
       id: 'town_decor_sundial', name: 'Hallsteiner Sonnenuhr', radius: 1.2,
     });
     const h = G.interact?.add?.({

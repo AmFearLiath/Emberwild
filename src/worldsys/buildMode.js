@@ -2463,9 +2463,16 @@ export class BuildModeManager {
       crystalMesh = res.crystalMesh;
     }
 
-    // Solid collider so hero, NPCs, and animals respect the structure
-    const colR = bp.footprint?.colliderRadius || 1.4;
-    const collider = addCollider(record.x, record.z, colR);
+    // Minimaler Kollisionsradius: Bodenplatten, Pflanzen & kleine Deko erhalten KEINE Kollision
+    const rawColR = bp.footprint?.colliderRadius;
+    const isWalkableProp = !!(
+      bp.isGroundTile ||
+      bp.footprint?.isPurelyWalkable ||
+      rawColR === 0 ||
+      (bp.category === 'decor' && (rawColR === undefined || rawColR <= 1.2))
+    );
+    const colR = isWalkableProp ? 0 : Math.max(0.35, (rawColR ?? 1.2) * 0.72);
+    const collider = colR > 0 ? addCollider(record.x, record.z, colR) : null;
 
     // Interactive world handle
     let interactHandle = null;
