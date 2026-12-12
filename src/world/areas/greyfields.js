@@ -272,10 +272,14 @@ export default {
     kit.place('waypointStone', -30, -37, { rot: PI / 2 });
     await ctx.progress(0.5, 'Errichte die Große Kathedrale der Wendelauen…');
 
-    // Gigantische gotische Kathedrale der Wendelauen (Blender-GLB mit eigenen PBR-Texturen)
+    // Gigantische gotische Kathedrale der Wendelauen (Blender-GLB mit eigenen PBR-Texturen,
+    // funktionierender Ingame-Turmuhr & direktem Kellereingang zum Versunkenen Archiv)
     let chapelRec = null;
+    let cryptRec = null;
     let monumentBell = null;
     let monumentCore = null;
+    let clockHourHand = null;
+    let clockMinuteHand = null;
     let monumentTime = 0;
     try {
       const mGltf = await G.assets.loadGLB('assets/models/custom/cathedral_wendelauen.glb');
@@ -288,20 +292,30 @@ export default {
           if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
           if (m.name === 'ResonanceBell') monumentBell = m;
           if (m.name === 'CrystalCore') monumentCore = m;
+          if (m.name === 'CathedralClockHourHand') clockHourHand = m;
+          if (m.name === 'CathedralClockMinuteHand') clockMinuteHand = m;
         });
         group.add(mon);
-        nav.blockBox(CHAPEL.x, CHAPEL.z, 8.2, 11.2, 0);
+        // Kirchenkörper + überdachter Keller-Rückbau blockieren; Vorplatz & Kellerabgang bleiben begehbar
+        nav.blockBox(CHAPEL.x, CHAPEL.z, 7.6, 11.2, 0);
+        nav.blockBox(CHAPEL.x + 8.85, CHAPEL.z + 3.2, 1.7, 1.5, 0);
         chapelRec = { tags: { entrance: { x: CHAPEL.x, z: CHAPEL.z + 13.8 } } };
+        // Kellereingang zum Versunkenen Archiv direkt an der Ostflanke unter der Kathedrale
+        cryptRec = { tags: { entrance: { x: CHAPEL.x + 8.85, z: CHAPEL.z + 7.1 } } };
         kit.addFlame({ x: CHAPEL.x - 4.4, y: 2.15, z: CHAPEL.z + 12.6, scale: 1.05 });
         kit.addFlame({ x: CHAPEL.x + 4.4, y: 2.15, z: CHAPEL.z + 12.6, scale: 1.05 });
         kit.addLight({ x: CHAPEL.x - 4.4, y: 3.1, z: CHAPEL.z + 12.6, color: 0xffa855, intensity: 18, distance: 14, flicker: 0.10 });
         kit.addLight({ x: CHAPEL.x + 4.4, y: 3.1, z: CHAPEL.z + 12.6, color: 0xffa855, intensity: 18, distance: 14, flicker: 0.10 });
-        kit.addLight({ x: CHAPEL.x, y: 13.6, z: CHAPEL.z + 12.2, color: 0xdcb97a, intensity: 16, distance: 16, flicker: 0.03 });
+        // Dezente Turmuhr-Beleuchtung & Kellerabgang-Laternen
+        kit.addLight({ x: CHAPEL.x, y: 13.65, z: CHAPEL.z + 12.4, color: 0xf4d896, intensity: 14, distance: 14, flicker: 0.02 });
+        kit.addLight({ x: CHAPEL.x + 7.53, y: 2.35, z: CHAPEL.z + 6.60, color: 0xffb162, intensity: 10, distance: 8, flicker: 0.08 });
+        kit.addLight({ x: CHAPEL.x + 10.17, y: 2.35, z: CHAPEL.z + 6.60, color: 0xffb162, intensity: 10, distance: 8, flicker: 0.08 });
+        kit.addLight({ x: CHAPEL.x + 8.85, y: 1.0, z: CHAPEL.z + 4.0, color: 0x5aa8ff, intensity: 12, distance: 9, flicker: 0.05 });
       }
     } catch (e) { console.warn('[greyfields] cathedral_wendelauen fallback', e); }
     if (!chapelRec) chapelRec = kit.place('chapel', CHAPEL.x, CHAPEL.z, { rot: 0 });
     keepOut.push({ x: CHAPEL.x, z: CHAPEL.z, r: 12.5 }, { x: CHAPEL.x, z: CHAPEL.z + 12.0, r: 6.0 });
-    const cryptRec = kit.place('cryptStairs', -4, -101, { rot: 0 });
+    if (!cryptRec) cryptRec = kit.place('cryptStairs', -4, -101, { rot: 0 });
     kit.place('brazier', -24.2, -84.2, { scale: 1.1 });
     kit.place('brazier', -15.8, -84.2, { scale: 1.1 });
     kit.place('banner', -26.8, -84.8, { rot: 0.15 });
@@ -492,6 +506,25 @@ export default {
         }
         if (monumentBell) {
           monumentBell.rotation.z = Math.sin(monumentTime * 0.9) * 0.055;
+        }
+        if (clockHourHand || clockMinuteHand) {
+          let rawHour;
+          const clk = G.clock || G.npcs?.clock;
+          if (clk && typeof clk.phaseIndex === 'number') {
+            const pDur = clk.phaseDuration || 95;
+            const prog = Math.max(0, Math.min(1, 1 - ((clk.phaseTimer ?? 0) / pDur)));
+            let startH = 6, spanH = 6;
+            if (clk.phaseIndex === 1) { startH = 12; spanH = 6; }
+            else if (clk.phaseIndex === 2) { startH = 18; spanH = 4; }
+            else if (clk.phaseIndex === 3) { startH = 22; spanH = 8; }
+            rawHour = (startH + prog * spanH) % 24;
+          } else {
+            const now = new Date();
+            rawHour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+          }
+          const mins = (rawHour % 1) * 60;
+          if (clockMinuteHand) clockMinuteHand.rotation.z = -(mins / 60) * Math.PI * 2;
+          if (clockHourHand) clockHourHand.rotation.z = -((rawHour % 12) / 12) * Math.PI * 2;
         }
       },
       dispose() { offQ(); offHg(); },
