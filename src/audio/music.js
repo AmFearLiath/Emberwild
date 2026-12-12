@@ -21,6 +21,28 @@ export const MOTIF = [
   [3, 1.5], [2, 0.5], [1, 1], [-1, 1], [0, 4],
 ];
 
+/**
+ * Fixed compositional identity for each location.
+ *
+ * Chord sequences and motifs are composed and repeatable. Pads, subtle variations, ambience,
+ * intensity layers and selected ornaments remain procedurally generated, creating a hybrid score.
+ *
+ * motifNotes: [scale degree | null (rest), beats].
+ * sequence: indexes into THEMES[id].prog, one index per 8-bar phrase.
+ */
+export const AREA_COMPOSITIONS = {
+  title: { name: 'The First Resonance', sequence: [0, 1, 2, 1], motifVoice: 'bell', motifNotes: [[0, 2], [2, 1], [4, 1], [3, 2], [2, 2], [0, 3], [null, 1], [4, 2], [3, 1], [2, 1], [0, 4]] },
+  town: { name: 'Hearthlight', sequence: [0, 1, 0, 2], motifVoice: 'flute', motifNotes: [[0, 1], [2, 1], [4, 2], [2, 1], [1, 1], [0, 2], [null, 2], [3, 1], [4, 1], [2, 2], [0, 2]] },
+  greyfields: { name: 'Where the Wind Remembers', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifNotes: [[0, 2], [1, 1], [3, 2], [2, 1], [0, 3], [null, 1], [-1, 2], [1, 1], [0, 4]] },
+  belltower: { name: 'The Hollow Bell', sequence: [0, 1, 2, 1], motifVoice: 'bell', motifNotes: [[0, 3], [null, 1], [3, 1], [2, 1], [0, 3], [null, 2], [-1, 2], [0, 4]] },
+  catacombs: { name: 'Below the Last Light', sequence: [0, 1, 2, 0], motifVoice: 'flute', motifNotes: [[0, 2], [-1, 1], [0, 1], [3, 2], [2, 2], [null, 2], [-2, 2], [-1, 1], [0, 4]] },
+  cistern: { name: 'The Drowned Archive', sequence: [2, 0, 1, 0], motifVoice: 'bell', motifNotes: [[0, 2], [2, 1], [3, 2], [2, 1], [null, 2], [-1, 2], [0, 3], [2, 1], [0, 4]] },
+  hollow: { name: 'Ember Beneath the Stone', sequence: [0, 1, 2, 1], motifVoice: 'bell', motifNotes: [[0, 1], [1, 1], [4, 2], [3, 1], [1, 2], [0, 1], [null, 1], [-1, 2], [0, 4]] },
+  ashthrone: { name: 'Crown of Cinders', sequence: [0, 1, 2, 1], motifVoice: 'flute', motifNotes: [[0, 2], [1, 1], [4, 1], [3, 2], [1, 2], [null, 1], [-1, 1], [0, 4]] },
+  rift: { name: 'The Unmaking', sequence: [0, 1, 2, 1], motifVoice: 'bell', motifNotes: [[0, 1], [2, 1], [4, 1], [6, 2], [4, 1], [2, 1], [0, 2], [null, 1], [-2, 2], [0, 3]] },
+  ending: { name: 'A World Reawakened', sequence: [0, 1, 2, 1], motifVoice: 'flute', motifNotes: [[0, 2], [2, 1], [4, 2], [5, 1], [4, 2], [2, 2], [0, 3], [null, 1], [3, 2], [4, 4]] },
+};
+
 // 16-step percussion patterns: [low, mid, hi, rim] per density tier.
 const PERC = {
   taiko: [
@@ -90,7 +112,7 @@ function mixFor(I, bossPhase) {
 /** One running area theme (its own output gain so areas can crossfade). */
 class Theme {
   constructor(engine, id, t0) {
-    this.e = engine; this.id = id; this.def = THEMES[id] || THEMES.greyfields;
+    this.e = engine; this.id = id; this.def = { ...(THEMES[id] || THEMES.greyfields), ...(AREA_COMPOSITIONS[id] || {}) };
     const c = engine.ctx, d = this.def;
     this.rng = mulberry32(hashStr(id) ^ (engine.seed >>> 0));
     this.out = c.createGain(); this.out.gain.value = 0;
@@ -176,7 +198,8 @@ class Theme {
     const chordBars = 2, phraseBars = 8;
     if (b % phraseBars === 0) {
       const R = this.rng;
-      this.phrase = d.prog[Math.floor(R() * d.prog.length)];
+      const phraseIndex = d.sequence ? d.sequence[Math.floor((b / phraseBars) % d.sequence.length)] : Math.floor(R() * d.prog.length);
+      this.phrase = d.prog[phraseIndex % d.prog.length];
       this.phraseSeed = Math.floor(R() * 1e9);
       if (e.bossPhase) this._bossPhrase(t);
       if (d.bellToll && R() < 0.6) e.buf('mus_bell_toll', this.layers.base, t, { vol: 0.55, rate: Math.pow(2, (d.root + 12 - 57) / 12) });
@@ -342,10 +365,10 @@ class Theme {
   _motif(t, beat, alt) {
     const d = this.def, e = this.e;
     let tt = t;
-    for (const [dg, beats] of MOTIF) {
+    for (const [dg, beats] of (d.motifNotes || MOTIF)) {
       if (dg !== null) {
         const m = d.root + 24 + this.deg(dg);
-        if (alt) this._flute(tt, m, beats * beat * 0.95, 0.4);
+        if (alt || d.motifVoice === 'flute') this._flute(tt, m, beats * beat * 0.95, 0.4);
         else e.buf('mus_bell_a4', this.layers.base, tt, { vol: 1.0, rate: Math.pow(2, (m - 69) / 12) });
       }
       tt += beats * beat;
@@ -355,10 +378,11 @@ class Theme {
   _fragment(t, beat) {
     // 3–5 consecutive motif notes, transposed into this area's mode, soft and distant
     const d = this.def, e = this.e, R = this.rng;
-    const start = Math.floor(R() * (MOTIF.length - 5)), n = 3 + Math.floor(R() * 3);
+    const motif = d.motifNotes || MOTIF;
+    const start = Math.floor(R() * Math.max(1, motif.length - 4)), n = Math.min(motif.length - start, 3 + Math.floor(R() * 3));
     let tt = t;
     for (let i = start; i < start + n; i++) {
-      const [dg, beats] = MOTIF[i];
+      const [dg, beats] = motif[i];
       if (dg !== null) {
         const m = d.root + 24 + this.deg(dg);
         e.buf('mus_bell_a4', this.layers.base, tt, { vol: 0.55, rate: Math.pow(2, (m - 69) / 12) });
