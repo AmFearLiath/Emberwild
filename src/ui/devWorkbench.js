@@ -274,6 +274,7 @@ export class DevWorkbench {
       update: (dt) => this.update(dt),
       onOpen: () => {
         this._refreshDynamicViews();
+        this._refreshUnlocksAndRoutes?.();
       },
       onClose: () => {
         hideItemTooltip();
@@ -810,6 +811,7 @@ export class DevWorkbench {
       }
     };
     renderRouteRow();
+    this._refreshUnlocksAndRoutes = () => { renderUnlockChips(); renderRouteRow(); };
 
     pane.appendChild(el('div', { class: 'wb-card' },
       el('div', { class: 'wb-card-hdr' },

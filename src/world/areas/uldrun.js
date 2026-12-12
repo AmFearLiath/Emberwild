@@ -50,9 +50,9 @@ export default {
 
     await ctx.progress(0.25, 'Öffne die Kristallhalle von Uldrun…');
 
-    // Begehbare Hauptplattform (Radius 24 m) + Süd-Steg (Ankunft von der stillen Station)
-    nav.markCircle(0, 0, 22, true);
-    nav.markRect(-4, 18, 4, 30, true);
+    // Begehbare Hauptplattform (Radius 22 m) + Süd-Steg (Ankunft von der stillen Station)
+    nav.openCircle(0, 0, 22);
+    nav.fillRect(-4, 18, 4, 30, 1);
 
     const stoneMat = new THREE.MeshStandardMaterial({ color: 0x202a36, roughness: 0.78, metalness: 0.22 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x35495e, roughness: 0.45, metalness: 0.45 });
@@ -150,8 +150,15 @@ export default {
       }
     }
 
-    const sky = buildSky(group, { top: 0x060d18, horizon: 0x102236, stars: 0.0 });
-    const minimap = makeMinimap?.(nav, 36) || null;
+    nav.finalize();
+    const sky = buildSky({
+      horizon: 0x102236,
+      zenith: 0x060d18,
+      moonDir: this.palette.skyMoonDir,
+      moonColor: 0x9fd8ff,
+    });
+    group.add(sky);
+    const minimap = makeMinimap(nav, (x, z, w) => (w ? [64, 108, 148] : [10, 18, 30]), 256);
     let t = 0;
 
     return {
@@ -167,12 +174,14 @@ export default {
           crystals[i].rotation.y += dt * 0.45;
           crystals[i].position.y = 5.4 + Math.sin(t * 1.5 + i) * 0.12;
         }
-        sky?.update?.(dt);
       },
       dispose() {
         backPortal?.remove?.();
         townNode?.remove?.();
         for (const l of lights) l?.remove?.();
+        stoneMat.dispose();
+        trimMat.dispose();
+        crystalMat.dispose();
       },
     };
   },
