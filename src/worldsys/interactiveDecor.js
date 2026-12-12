@@ -10,6 +10,16 @@ const PATHS = {
   bell_stand: 'assets/models/custom/decor_bell_stand.glb',
   grindstone: 'assets/models/custom/decor_grindstone.glb',
   lantern: 'assets/models/custom/decor_resonance_lantern.glb',
+  ornate_bench: 'assets/models/custom/decor_ornate_bench.glb',
+  tavern_table: 'assets/models/custom/decor_tavern_table.glb',
+  flower_planter: 'assets/models/custom/decor_flower_planter.glb',
+  herb_rack: 'assets/models/custom/decor_herb_rack.glb',
+  stone_fountain: 'assets/models/custom/decor_stone_fountain.glb',
+  weapon_rack: 'assets/models/custom/decor_weapon_rack.glb',
+  market_cart: 'assets/models/custom/decor_market_cart.glb',
+  waystone_arch: 'assets/models/custom/decor_waystone_arch.glb',
+  training_dummy: 'assets/models/custom/decor_training_dummy.glb',
+  sundial: 'assets/models/custom/decor_sundial_pedestal.glb',
 };
 
 /**
@@ -163,6 +173,145 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
         applyCore();
         G.fx?.burst?.('beam_sparkle', sp.x, 2.4, sp.z, { count: 12, color: mode === 'ember' ? '#ffaa44' : '#7ad8ff', light: false });
         G.ui?.toast?.(mode === 'ember' ? 'Laterne: Warmes Ardun-Feuer' : 'Laterne: Kühles Uldrun-Kristalllicht');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  // 5. Geschnitzte Parkbänke (benutzbar: kurz ausruhen & Lebenspunkte regenerieren)
+  for (const [id, x, z, rot] of [
+    ['decor_bench_plaza_w', -6.8, 7.8, 0.55],
+    ['decor_bench_garden', 11.4, -12.6, -2.35],
+  ]) {
+    const bench = await load('ornate_bench');
+    if (!bench) continue;
+    prep(bench, x, z, rot, 1.0, 0.85);
+    const h = G.interact?.add?.({
+      id, x, z, r: 2.0, y: 1.0,
+      label: 'Geschnitzte Parkbank', sub: 'Kurz ausruhen [F]', color: '#e8d098', object: bench,
+      onUse: () => {
+        if (G.player && G.player.maxHp) G.player.hp = Math.min(G.player.maxHp, (G.player.hp || 0) + Math.round(G.player.maxHp * 0.25));
+        G.fx?.burst?.('beam_sparkle', x, 1.1, z, { count: 12, color: '#a8f0c0', light: false });
+        G.ui?.toast?.('Du ruhst einen Moment auf der Bank aus (+25 % Leben).');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  // 6. Runder Tavernen-Tisch mit Krügen & Tischlaterne am Marktplatz
+  const tTable = await load('tavern_table');
+  if (tTable) {
+    prep(tTable, 12.6, 5.8, 0.3, 1.0, 1.15);
+    const tl = G.lights?.add?.({ x: 12.6, y: 1.4, z: 5.8, color: 0xffb257, intensity: 10, distance: 7, flicker: 0.08, priority: 0.4 });
+    if (tl) lights.push(tl);
+  }
+
+  // 7. Steintröge mit Blumen & Kräutern an Wegen und Platzrändern
+  for (const [x, z, rot] of [
+    [-4.2, -13.2, 0],
+    [4.2, -13.2, Math.PI],
+    [15.4, -15.2, -0.5],
+    [-11.8, 12.0, 0.4],
+  ]) {
+    const planter = await load('flower_planter');
+    if (planter) prep(planter, x, z, rot, 1.0, 0.85);
+  }
+
+  // 8. Kräuter-Trockengestell bei Maren (benutzbar)
+  const herbRack = await load('herb_rack');
+  if (herbRack) {
+    prep(herbRack, 15.8, -18.5, -0.45, 1.0, 0.75);
+    const h = G.interact?.add?.({
+      id: 'decor_herb_rack', x: 15.8, z: -18.5, r: 2.0, y: 1.4,
+      label: 'Kräuter-Trockengestell', sub: 'Kräuterduft prüfen [F]', color: '#a8e6b4', object: herbRack,
+      onUse: () => {
+        G.fx?.burst?.('beam_sparkle', 15.8, 1.5, -18.5, { count: 14, color: '#a8e6b4', light: false });
+        G.ui?.toast?.('Lavendel, Salbei und getrocknetes Glutblatt – Marens Vorrat duftet frisch.');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  // 9. Achteckiger Zierbrunnen mit Kristallspitze (benutzbar: volle Heilung!)
+  const fountain = await load('stone_fountain');
+  if (fountain) {
+    prep(fountain, 8.8, 12.8, 0.2, 1.0, 1.85);
+    const wCry = fountain.getObjectByName('WaterCrystal');
+    anims.push((dt) => {
+      if (!wCry) return;
+      wCry.rotation.y += dt * 0.7;
+      wCry.position.y = 2.86 + Math.sin(time * 1.9) * 0.06;
+    });
+    const fl = G.lights?.add?.({ x: 8.8, y: 2.9, z: 12.8, color: 0x7ad8ff, intensity: 14, distance: 10, flicker: 0.04, priority: 0.5 });
+    if (fl) lights.push(fl);
+    const h = G.interact?.add?.({
+      id: 'decor_stone_fountain', x: 8.8, z: 12.8, r: 2.6, y: 1.5,
+      label: 'Quellbrunnen von Hallstein', sub: 'Frisches Wasser trinken [F]', color: '#8fd8ff', object: fountain,
+      onUse: () => {
+        if (G.player && G.player.maxHp) G.player.hp = G.player.maxHp;
+        G.audio?.play?.('world_shrine_cleansed', { x: 8.8, z: 12.8 });
+        G.fx?.burst?.('beam_sparkle', 8.8, 2.2, 12.8, { count: 22, color: '#8fd8ff', light: false });
+        G.ui?.toast?.('Klares Quellwasser belebt dich vollständig (100 % Leben).');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  // 10. Waffenständer der Garde am Torplatz
+  const wRack = await load('weapon_rack');
+  if (wRack) prep(wRack, 5.8, -36.8, -0.35, 1.0, 0.75);
+
+  // 11. Händlerkarren mit Stoffplane nahe Tamsins Markt
+  const cart = await load('market_cart');
+  if (cart) prep(cart, 21.8, -2.5, -1.15, 1.0, 1.35);
+
+  // 12. Blüten- & Ranken-Torbogen (Pergola) über dem Südweg (begehbar!)
+  const arch = await load('waystone_arch');
+  if (arch) {
+    prep(arch, 0, 21.5, 0, 1.05, 0);
+    if (nav) { nav.blockCircle(-1.62, 21.5, 0.42); nav.blockCircle(1.62, 21.5, 0.42); }
+    const al = G.lights?.add?.({ x: 0, y: 3.1, z: 21.5, color: 0xffb257, intensity: 14, distance: 10, flicker: 0.06, priority: 0.4 });
+    if (al) lights.push(al);
+  }
+
+  // 13. Bewegliche Trainingspuppe der Garde am Torplatz (physikalisches Wippen auf [F]!)
+  const dummy = await load('training_dummy');
+  if (dummy) {
+    prep(dummy, -7.8, -31.5, 0.4, 1.0, 0.55);
+    const pivot = dummy.getObjectByName('DummyPivot');
+    let dAng = 0, dVel = 0;
+    anims.push((dt) => {
+      if (!pivot) return;
+      const acc = -24.0 * dAng - 2.6 * dVel;
+      dVel += acc * dt;
+      dAng += dVel * dt;
+      pivot.rotation.x = dAng;
+    });
+    const h = G.interact?.add?.({
+      id: 'decor_training_dummy', x: -7.8, z: -31.5, r: 2.0, y: 1.3,
+      label: 'Trainingspuppe der Garde', sub: 'Schlag üben [F]', color: '#ffaa55', object: dummy,
+      onUse: () => {
+        dVel += 5.2;
+        G.audio?.play?.('item_equip', { x: -7.8, z: -31.5 });
+        G.fx?.burst?.('ember', -7.8, 1.3, -31.5, { count: 10 });
+        G.ui?.toast?.('Sauberer Treffer! Die Trainingspuppe schwingt kräftig zurück.');
+      },
+    });
+    if (h) handles.push(h);
+  }
+
+  // 14. Sonnenuhr auf Steinsockel am Platz (liest aktuelle Tageszeit ab!)
+  const sundial = await load('sundial');
+  if (sundial) {
+    prep(sundial, -2.5, 13.8, 0, 1.0, 0.65);
+    const h = G.interact?.add?.({
+      id: 'decor_sundial', x: -2.5, z: 13.8, r: 2.0, y: 1.4,
+      label: 'Hallsteiner Sonnenuhr', sub: 'Tageszeit ablesen [F]', color: '#ffd27d', object: sundial,
+      onUse: () => {
+        const hrs = Math.floor((G.dayNight?.timeOfDay ?? 0.5) * 24) % 24;
+        const mins = Math.floor((((G.dayNight?.timeOfDay ?? 0.5) * 24) % 1) * 60);
+        const ts = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')} Uhr`;
+        G.ui?.toast?.(`Die Bronze-Sonnenuhr zeigt etwa ${ts} in den Wendelauen.`);
       },
     });
     if (h) handles.push(h);

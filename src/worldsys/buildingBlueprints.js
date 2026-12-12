@@ -932,6 +932,22 @@ export const PART_REGISTRY = [
   { id: 'part_prop_waypoint', name: 'Runen-Station & Teleport-Obelisk', category: 'sanctuary', source: 'town', node: 'waypoint_stone', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.6, cost: { stone: 40, gold: 25 } },
   { id: 'part_prop_portal', name: 'Glut-Portal', category: 'sanctuary', source: 'town', node: 'town_portal', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 50, gold: 40 } },
 
+  // --- EMBERWILD CUSTOM BLENDER DEKORATIONS- & NUTZOBJEKTE ---
+  { id: 'part_custom_ornate_bench', name: 'Geschnitzte Parkbank', category: 'decor', source: 'props', path: 'assets/models/custom/decor_ornate_bench.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.1, cost: { wood: 14, iron: 6 } },
+  { id: 'part_custom_tavern_table', name: 'Runder Tavernen-Tisch mit Krügen', category: 'decor', source: 'props', path: 'assets/models/custom/decor_tavern_table.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.4, cost: { wood: 22, gold: 15 } },
+  { id: 'part_custom_flower_planter', name: 'Steintrog mit Blumen & Kräutern', category: 'decor', source: 'props', path: 'assets/models/custom/decor_flower_planter.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.0, cost: { stone: 14, wood: 4 } },
+  { id: 'part_custom_herb_rack', name: 'Kräuter-Trockengestell', category: 'decor', source: 'props', path: 'assets/models/custom/decor_herb_rack.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.0, cost: { wood: 16, gold: 10 } },
+  { id: 'part_custom_stone_fountain', name: 'Quellbrunnen mit Kristallspitze', category: 'sanctuary', source: 'props', path: 'assets/models/custom/decor_stone_fountain.glb', tintable: false, unlock: { type: 'free' }, footprint: 2.0, cost: { stone: 45, gold: 35 } },
+  { id: 'part_custom_weapon_rack', name: 'Waffenständer der Garde', category: 'production', source: 'props', path: 'assets/models/custom/decor_weapon_rack.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.0, cost: { wood: 16, iron: 14 } },
+  { id: 'part_custom_market_cart', name: 'Händlerkarren mit Leinenplane', category: 'decor', source: 'props', path: 'assets/models/custom/decor_market_cart.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.6, cost: { wood: 28, gold: 20 } },
+  { id: 'part_custom_waystone_arch', name: 'Blüten- & Ranken-Torbogen', category: 'decor', source: 'props', path: 'assets/models/custom/decor_waystone_arch.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 24, wood: 18 } },
+  { id: 'part_custom_training_dummy', name: 'Trainingspuppe der Garde', category: 'production', source: 'props', path: 'assets/models/custom/decor_training_dummy.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.9, cost: { wood: 12, iron: 6 } },
+  { id: 'part_custom_sundial', name: 'Sonnenuhr auf Steinsockel', category: 'decor', source: 'props', path: 'assets/models/custom/decor_sundial_pedestal.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.9, cost: { stone: 18, gold: 18 } },
+  { id: 'part_custom_wind_vane', name: 'Resonanz-Wetterfahne', category: 'decor', source: 'props', path: 'assets/models/custom/decor_wind_vane.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.7, cost: { stone: 10, iron: 10 } },
+  { id: 'part_custom_bell_stand', name: 'Hallsteiner Dorfglocke', category: 'decor', source: 'props', path: 'assets/models/custom/decor_bell_stand.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.1, cost: { wood: 18, gold: 25 } },
+  { id: 'part_custom_grindstone', name: 'Schleifstein der Schmiede', category: 'production', source: 'props', path: 'assets/models/custom/decor_grindstone.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.9, cost: { wood: 12, stone: 16 } },
+  { id: 'part_custom_resonance_lantern', name: 'Resonanz-Laterne', category: 'lighting', source: 'props', path: 'assets/models/custom/decor_resonance_lantern.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.6, cost: { iron: 10, gold: 15 } },
+
   // ===========================================================================
   // MEDIEVAL VILLAGE MEGAKIT - WÄNDE, TORE & STRUKTUR
   // ===========================================================================
