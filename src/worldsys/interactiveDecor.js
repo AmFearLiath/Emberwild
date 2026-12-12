@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { loadNpcFigure } from '../npcs/index.js';
+import { spawnAutoHallsteinGroundPatches } from './groundTiles.js';
 
 const PATHS = {
   wind_vane: 'assets/models/custom/decor_wind_vane.glb',
@@ -30,6 +31,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   const handles = [];
   const lights = [];
   const anims = [];
+  const groundPatches = spawnAutoHallsteinGroundPatches(group);
   let time = 0;
 
   const load = async (key) => {
@@ -42,20 +44,53 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     }
   };
 
-  const prep = (obj, x, z, rot = 0, scale = 1, blockR = 0.65) => {
-    obj.position.set(x, 0, z);
-    obj.rotation.y = rot;
+  const prep = (obj, x, z, rot = 0, scale = 1, blockR = 0.65, moveMeta = null) => {
+    const wrap = new THREE.Group();
+    wrap.name = moveMeta?.id ? `town_struct_${moveMeta.id}` : 'interactive_decor';
+    obj.position.set(0, 0, 0);
+    obj.rotation.set(0, 0, 0);
     obj.scale.setScalar(scale);
     obj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-    group.add(obj);
-    if (nav && blockR > 0) nav.blockCircle(x, z, blockR);
-    return obj;
+    wrap.add(obj);
+    wrap.position.set(x, 0, z);
+    wrap.rotation.y = rot;
+    group.add(wrap);
+
+    const pos = { x, z, rot };
+    const registerMovable = (interactHandle = null, objLights = []) => {
+      if (moveMeta?.id && G.townStructures?.registerExternalStructure) {
+        const def = G.townStructures.registerExternalStructure({
+          id: moveMeta.id,
+          name: moveMeta.name || moveMeta.id,
+          category: 'decor',
+          x,
+          z,
+          rot,
+          radius: moveMeta.radius ?? Math.max(1.1, blockR + 0.45),
+          colliderRadius: blockR,
+          group: wrap,
+          interactHandle,
+          lights: objLights,
+          onMove: (nx, nz, nrot) => {
+            pos.x = nx;
+            pos.z = nz;
+            pos.rot = nrot;
+          },
+        });
+        if (def) { pos.x = def.x; pos.z = def.z; pos.rot = def.rot; }
+      } else if (nav && blockR > 0) {
+        nav.blockCircle(x, z, blockR);
+      }
+    };
+    return { wrap, obj, pos, registerMovable };
   };
 
   // 1. Bewegliche Resonanz-Wetterfahne am Torplatz
   const vane = await load('wind_vane');
   if (vane) {
-    prep(vane, 7.6, -29.5, 0, 1.0, 0.55);
+    const { wrap, pos, registerMovable } = prep(vane, 7.6, -29.5, 0, 1.0, 0.55, {
+      id: 'town_decor_wind_vane', name: 'Resonanz-Wetterfahne', radius: 1.2,
+    });
     const spinner = vane.getObjectByName('VaneSpinner');
     let gust = 0;
     anims.push((dt) => {
@@ -64,21 +99,24 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
       spinner.rotation.y = Math.sin(time * 0.65) * 0.55 + Math.cos(time * 0.27) * 0.35 + gust * 2.4;
     });
     const h = G.interact?.add?.({
-      id: 'decor_wind_vane', x: 7.6, z: -29.5, r: 2.0, y: 1.6,
-      label: 'Resonanz-Wetterfahne', sub: 'Wind prüfen [F]', color: '#9fd8ff', object: vane,
+      id: 'decor_wind_vane', x: pos.x, z: pos.z, r: 2.0, y: 1.6,
+      label: 'Resonanz-Wetterfahne', sub: 'Wind prüfen [F]', color: '#9fd8ff', object: wrap,
       onUse: () => {
         gust = 1.6;
-        G.fx?.burst?.('beam_sparkle', 7.6, 3.6, -29.5, { count: 14, color: '#9fd8ff', light: false });
+        G.fx?.burst?.('beam_sparkle', pos.x, 3.6, pos.z, { count: 14, color: '#9fd8ff', light: false });
         G.ui?.toast?.('Ein trockener Wind weht vom westlichen Schleier herüber.');
       },
     });
     if (h) handles.push(h);
+    registerMovable(h);
   }
 
   // 2. Benutzbare Hallsteiner Dorfglocke am Marktplatz (physikalisches Pendel)
   const bellStand = await load('bell_stand');
   if (bellStand) {
-    prep(bellStand, -8.5, -6.5, 0.35, 1.0, 0.85);
+    const { wrap, pos, registerMovable } = prep(bellStand, -8.5, -6.5, 0.35, 1.0, 0.85, {
+      id: 'town_decor_bell_stand', name: 'Hallsteiner Dorfglocke', radius: 1.5,
+    });
     const bell = bellStand.getObjectByName('SwingingBell');
     let angle = 0, vel = 0;
     anims.push((dt) => {
@@ -89,22 +127,25 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
       bell.rotation.x = angle;
     });
     const h = G.interact?.add?.({
-      id: 'decor_bell_stand', x: -8.5, z: -6.5, r: 2.2, y: 1.6,
-      label: 'Hallsteiner Dorfglocke', sub: 'Läuten [F]', color: '#ffd27d', object: bellStand,
+      id: 'decor_bell_stand', x: pos.x, z: pos.z, r: 2.2, y: 1.6,
+      label: 'Hallsteiner Dorfglocke', sub: 'Läuten [F]', color: '#ffd27d', object: wrap,
       onUse: () => {
         vel += 3.8;
-        G.audio?.play?.('world_shrine_cleansed', { x: -8.5, z: -6.5 });
-        G.fx?.burst?.('beam_sparkle', -8.5, 1.8, -6.5, { count: 18, color: '#ffd27d', light: false });
+        G.audio?.play?.('world_shrine_cleansed', { x: pos.x, z: pos.z });
+        G.fx?.burst?.('beam_sparkle', pos.x, 1.8, pos.z, { count: 18, color: '#ffd27d', light: false });
         G.ui?.toast?.('Ein klarer Bronzeklang hallt über den Burghof von Hallstein.');
       },
     });
     if (h) handles.push(h);
+    registerMovable(h);
   }
 
   // 3. Benutzbarer Schleifstein neben Heddas Schmiede (Schwungrad + Funken)
   const grind = await load('grindstone');
   if (grind) {
-    prep(grind, -19.5, 4.2, -0.4, 1.0, 0.7);
+    const { wrap, pos, registerMovable } = prep(grind, -19.5, 4.2, -0.4, 1.0, 0.7, {
+      id: 'town_decor_grindstone', name: 'Schleifstein der Schmiede', radius: 1.3,
+    });
     const wheel = grind.getObjectByName('GrindWheel');
     let spin = 0;
     anims.push((dt) => {
@@ -112,31 +153,34 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
       wheel.rotation.z -= spin * dt;
       spin = Math.max(0, spin - dt * 2.2);
       if (spin > 2.5 && Math.random() < dt * 12) {
-        G.fx?.burst?.('ember', -19.5, 1.25, 4.2, { count: 4 });
+        G.fx?.burst?.('ember', pos.x, 1.25, pos.z, { count: 4 });
       }
     });
     const h = G.interact?.add?.({
-      id: 'decor_grindstone', x: -19.5, z: 4.2, r: 2.1, y: 1.1,
-      label: 'Schleifstein der Schmiede', sub: 'Waffe schärfen [F]', color: '#ffaa55', object: grind,
+      id: 'decor_grindstone', x: pos.x, z: pos.z, r: 2.1, y: 1.1,
+      label: 'Schleifstein der Schmiede', sub: 'Waffe schärfen [F]', color: '#ffaa55', object: wrap,
       onUse: () => {
         spin = 11.0;
-        G.audio?.play?.('item_equip', { x: -19.5, z: 4.2 });
-        G.fx?.burst?.('ember', -19.5, 1.3, 4.2, { count: 16 });
+        G.audio?.play?.('item_equip', { x: pos.x, z: pos.z });
+        G.fx?.burst?.('ember', pos.x, 1.3, pos.z, { count: 16 });
         G.ui?.toast?.('Funken stieben – deine Klinge ist geschärft!');
       },
     });
     if (h) handles.push(h);
+    registerMovable(h);
   }
 
   // 4. Zwei umschaltbare Resonanz-Laternen (Ardun-Feuer <-> Uldrun-Kristall)
   const lanternSpots = [
-    { id: 'decor_lantern_plaza', x: 6.2, z: -1.8, rot: -2.4, mode: 'ember' },
-    { id: 'decor_lantern_healer', x: 13.8, z: -16.2, rot: -0.9, mode: 'crystal' },
+    { id: 'decor_lantern_plaza', structId: 'town_decor_lantern_plaza', x: 6.2, z: -1.8, rot: -2.4, mode: 'ember' },
+    { id: 'decor_lantern_healer', structId: 'town_decor_lantern_healer', x: 13.8, z: -16.2, rot: -0.9, mode: 'crystal' },
   ];
   for (const sp of lanternSpots) {
     const lant = await load('lantern');
     if (!lant) continue;
-    prep(lant, sp.x, sp.z, sp.rot, 1.0, 0.45);
+    const { wrap, pos, registerMovable } = prep(lant, sp.x, sp.z, sp.rot, 1.0, 0.45, {
+      id: sp.structId, name: 'Resonanz-Laterne', radius: 1.1,
+    });
     const cage = lant.getObjectByName('LanternCage');
     const coreMesh = lant.getObjectByName('Lantern_Core');
     let mode = sp.mode;
@@ -151,7 +195,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
       if (lightRef?.light) lightRef.light.color?.setHex?.(hex);
     };
     const lightRef = G.lights?.add?.({
-      x: sp.x, y: 2.5, z: sp.z,
+      x: pos.x, y: 2.5, z: pos.z,
       color: mode === 'ember' ? 0xff9a38 : 0x6cd0ff,
       intensity: 15, distance: 10, flicker: 0.08, priority: 0.5,
     }) || null;
@@ -162,20 +206,21 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     anims.push((dt) => {
       if (!cage) return;
       swayBoost = Math.max(0, swayBoost - dt * 1.2);
-      cage.rotation.z = Math.sin(time * 1.6 + sp.x) * (0.045 + swayBoost * 0.22);
+      cage.rotation.z = Math.sin(time * 1.6 + pos.x) * (0.045 + swayBoost * 0.22);
     });
     const h = G.interact?.add?.({
-      id: sp.id, x: sp.x, z: sp.z, r: 2.0, y: 1.6,
-      label: 'Resonanz-Laterne', sub: 'Licht wechseln [F]', color: '#ffd27d', object: lant,
+      id: sp.id, x: pos.x, z: pos.z, r: 2.0, y: 1.6,
+      label: 'Resonanz-Laterne', sub: 'Licht wechseln [F]', color: '#ffd27d', object: wrap,
       onUse: () => {
         mode = mode === 'ember' ? 'crystal' : 'ember';
         swayBoost = 1.0;
         applyCore();
-        G.fx?.burst?.('beam_sparkle', sp.x, 2.4, sp.z, { count: 12, color: mode === 'ember' ? '#ffaa44' : '#7ad8ff', light: false });
+        G.fx?.burst?.('beam_sparkle', pos.x, 2.4, pos.z, { count: 12, color: mode === 'ember' ? '#ffaa44' : '#7ad8ff', light: false });
         G.ui?.toast?.(mode === 'ember' ? 'Laterne: Warmes Ardun-Feuer' : 'Laterne: Kühles Uldrun-Kristalllicht');
       },
     });
     if (h) handles.push(h);
+    registerMovable(h, lightRef ? [lightRef] : []);
   }
 
   // 5. Geschnitzte Parkbänke (benutzbar: kurz ausruhen & Lebenspunkte regenerieren)
@@ -185,99 +230,131 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
   ]) {
     const bench = await load('ornate_bench');
     if (!bench) continue;
-    prep(bench, x, z, rot, 1.0, 0.85);
+    const { wrap, pos, registerMovable } = prep(bench, x, z, rot, 1.0, 0.85, {
+      id: `town_${id}`, name: 'Geschnitzte Parkbank', radius: 1.4,
+    });
     const h = G.interact?.add?.({
-      id, x, z, r: 2.0, y: 1.0,
-      label: 'Geschnitzte Parkbank', sub: 'Kurz ausruhen [F]', color: '#e8d098', object: bench,
+      id, x: pos.x, z: pos.z, r: 2.0, y: 1.0,
+      label: 'Geschnitzte Parkbank', sub: 'Kurz ausruhen [F]', color: '#e8d098', object: wrap,
       onUse: () => {
         if (G.player && G.player.maxHp) G.player.hp = Math.min(G.player.maxHp, (G.player.hp || 0) + Math.round(G.player.maxHp * 0.25));
-        G.fx?.burst?.('beam_sparkle', x, 1.1, z, { count: 12, color: '#a8f0c0', light: false });
+        G.fx?.burst?.('beam_sparkle', pos.x, 1.1, pos.z, { count: 12, color: '#a8f0c0', light: false });
         G.ui?.toast?.('Du ruhst einen Moment auf der Bank aus (+25 % Leben).');
       },
     });
     if (h) handles.push(h);
+    registerMovable(h);
   }
 
   // 6. Runder Tavernen-Tisch mit Krügen & Tischlaterne am Marktplatz
   const tTable = await load('tavern_table');
   if (tTable) {
-    prep(tTable, 12.6, 5.8, 0.3, 1.0, 1.15);
-    const tl = G.lights?.add?.({ x: 12.6, y: 1.4, z: 5.8, color: 0xffb257, intensity: 10, distance: 7, flicker: 0.08, priority: 0.4 });
+    const { pos, registerMovable } = prep(tTable, 12.6, 5.8, 0.3, 1.0, 1.15, {
+      id: 'town_decor_tavern_table', name: 'Tavernen-Tisch mit Laterne', radius: 1.6,
+    });
+    const tl = G.lights?.add?.({ x: pos.x, y: 1.4, z: pos.z, color: 0xffb257, intensity: 10, distance: 7, flicker: 0.08, priority: 0.4 });
     if (tl) lights.push(tl);
+    registerMovable(null, tl ? [tl] : []);
   }
 
   // 7. Steintröge mit Blumen & Kräutern an Wegen und Platzrändern
-  for (const [x, z, rot] of [
-    [-4.2, -13.2, 0],
-    [4.2, -13.2, Math.PI],
-    [15.4, -15.2, -0.5],
-    [-11.8, 12.0, 0.4],
-  ]) {
+  const planterSpots = [
+    ['town_decor_planter_1', -4.2, -13.2, 0],
+    ['town_decor_planter_2', 4.2, -13.2, Math.PI],
+    ['town_decor_planter_3', 15.4, -15.2, -0.5],
+    ['town_decor_planter_4', -11.8, 12.0, 0.4],
+  ];
+  for (const [structId, x, z, rot] of planterSpots) {
     const planter = await load('flower_planter');
-    if (planter) prep(planter, x, z, rot, 1.0, 0.85);
+    if (planter) {
+      const { registerMovable } = prep(planter, x, z, rot, 1.0, 0.85, {
+        id: structId, name: 'Blumen-Steintrog', radius: 1.3,
+      });
+      registerMovable();
+    }
   }
 
   // 8. Kräuter-Trockengestell bei Maren (benutzbar)
   const herbRack = await load('herb_rack');
   if (herbRack) {
-    prep(herbRack, 15.8, -18.5, -0.45, 1.0, 0.75);
+    const { wrap, pos, registerMovable } = prep(herbRack, 15.8, -18.5, -0.45, 1.0, 0.75, {
+      id: 'town_decor_herb_rack', name: 'Kräuter-Trockengestell', radius: 1.3,
+    });
     const h = G.interact?.add?.({
-      id: 'decor_herb_rack', x: 15.8, z: -18.5, r: 2.0, y: 1.4,
-      label: 'Kräuter-Trockengestell', sub: 'Kräuterduft prüfen [F]', color: '#a8e6b4', object: herbRack,
+      id: 'decor_herb_rack', x: pos.x, z: pos.z, r: 2.0, y: 1.4,
+      label: 'Kräuter-Trockengestell', sub: 'Kräuterduft prüfen [F]', color: '#a8e6b4', object: wrap,
       onUse: () => {
-        G.fx?.burst?.('beam_sparkle', 15.8, 1.5, -18.5, { count: 14, color: '#a8e6b4', light: false });
+        G.fx?.burst?.('beam_sparkle', pos.x, 1.5, pos.z, { count: 14, color: '#a8e6b4', light: false });
         G.ui?.toast?.('Lavendel, Salbei und getrocknetes Glutblatt – Marens Vorrat duftet frisch.');
       },
     });
     if (h) handles.push(h);
+    registerMovable(h);
   }
 
   // 9. Achteckiger Zierbrunnen mit Kristallspitze (benutzbar: volle Heilung!)
   const fountain = await load('stone_fountain');
   if (fountain) {
-    prep(fountain, 8.8, 12.8, 0.2, 1.0, 1.85);
+    const { wrap, pos, registerMovable } = prep(fountain, 8.8, 12.8, 0.2, 1.0, 1.85, {
+      id: 'town_decor_stone_fountain', name: 'Quellbrunnen von Hallstein', radius: 2.2,
+    });
     const wCry = fountain.getObjectByName('WaterCrystal');
     anims.push((dt) => {
       if (!wCry) return;
       wCry.rotation.y += dt * 0.7;
       wCry.position.y = 2.86 + Math.sin(time * 1.9) * 0.06;
     });
-    const fl = G.lights?.add?.({ x: 8.8, y: 2.9, z: 12.8, color: 0x7ad8ff, intensity: 14, distance: 10, flicker: 0.04, priority: 0.5 });
+    const fl = G.lights?.add?.({ x: pos.x, y: 2.9, z: pos.z, color: 0x7ad8ff, intensity: 14, distance: 10, flicker: 0.04, priority: 0.5 });
     if (fl) lights.push(fl);
     const h = G.interact?.add?.({
-      id: 'decor_stone_fountain', x: 8.8, z: 12.8, r: 2.6, y: 1.5,
-      label: 'Quellbrunnen von Hallstein', sub: 'Frisches Wasser trinken [F]', color: '#8fd8ff', object: fountain,
+      id: 'decor_stone_fountain', x: pos.x, z: pos.z, r: 2.6, y: 1.5,
+      label: 'Quellbrunnen von Hallstein', sub: 'Frisches Wasser trinken [F]', color: '#8fd8ff', object: wrap,
       onUse: () => {
         if (G.player && G.player.maxHp) G.player.hp = G.player.maxHp;
-        G.audio?.play?.('world_shrine_cleansed', { x: 8.8, z: 12.8 });
-        G.fx?.burst?.('beam_sparkle', 8.8, 2.2, 12.8, { count: 22, color: '#8fd8ff', light: false });
+        G.audio?.play?.('world_shrine_cleansed', { x: pos.x, z: pos.z });
+        G.fx?.burst?.('beam_sparkle', pos.x, 2.2, pos.z, { count: 22, color: '#8fd8ff', light: false });
         G.ui?.toast?.('Klares Quellwasser belebt dich vollständig (100 % Leben).');
       },
     });
     if (h) handles.push(h);
+    registerMovable(h, fl ? [fl] : []);
   }
 
   // 10. Waffenständer der Garde am Torplatz
   const wRack = await load('weapon_rack');
-  if (wRack) prep(wRack, 5.8, -36.8, -0.35, 1.0, 0.75);
+  if (wRack) {
+    const { registerMovable } = prep(wRack, 5.8, -36.8, -0.35, 1.0, 0.75, {
+      id: 'town_decor_weapon_rack', name: 'Waffenständer der Garde', radius: 1.3,
+    });
+    registerMovable();
+  }
 
   // 11. Händlerkarren mit Stoffplane nahe Tamsins Markt
   const cart = await load('market_cart');
-  if (cart) prep(cart, 21.8, -2.5, -1.15, 1.0, 1.35);
+  if (cart) {
+    const { registerMovable } = prep(cart, 21.8, -2.5, -1.15, 1.0, 1.35, {
+      id: 'town_decor_market_cart', name: 'Händlerkarren', radius: 1.9,
+    });
+    registerMovable();
+  }
 
   // 12. Blüten- & Ranken-Torbogen (Pergola) über dem Südweg (begehbar!)
   const arch = await load('waystone_arch');
   if (arch) {
-    prep(arch, 0, 21.5, 0, 1.05, 0);
-    if (nav) { nav.blockCircle(-1.62, 21.5, 0.42); nav.blockCircle(1.62, 21.5, 0.42); }
-    const al = G.lights?.add?.({ x: 0, y: 3.1, z: 21.5, color: 0xffb257, intensity: 14, distance: 10, flicker: 0.06, priority: 0.4 });
+    const { pos, registerMovable } = prep(arch, 0, 21.5, 0, 1.05, 0, {
+      id: 'town_decor_waystone_arch', name: 'Blüten-Pergola', radius: 2.0,
+    });
+    const al = G.lights?.add?.({ x: pos.x, y: 3.1, z: pos.z, color: 0xffb257, intensity: 14, distance: 10, flicker: 0.06, priority: 0.4 });
     if (al) lights.push(al);
+    registerMovable(null, al ? [al] : []);
   }
 
   // 13. Bewegliche Trainingspuppe der Garde am Torplatz (physikalisches Wippen auf [F]!)
   const dummy = await load('training_dummy');
   if (dummy) {
-    prep(dummy, -7.8, -31.5, 0.4, 1.0, 0.55);
+    const { wrap, pos, registerMovable } = prep(dummy, -7.8, -31.5, 0.4, 1.0, 0.55, {
+      id: 'town_decor_training_dummy', name: 'Trainingspuppe der Garde', radius: 1.2,
+    });
     const pivot = dummy.getObjectByName('DummyPivot');
     let dAng = 0, dVel = 0;
     anims.push((dt) => {
@@ -288,25 +365,28 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
       pivot.rotation.x = dAng;
     });
     const h = G.interact?.add?.({
-      id: 'decor_training_dummy', x: -7.8, z: -31.5, r: 2.0, y: 1.3,
-      label: 'Trainingspuppe der Garde', sub: 'Schlag üben [F]', color: '#ffaa55', object: dummy,
+      id: 'decor_training_dummy', x: pos.x, z: pos.z, r: 2.0, y: 1.3,
+      label: 'Trainingspuppe der Garde', sub: 'Schlag üben [F]', color: '#ffaa55', object: wrap,
       onUse: () => {
         dVel += 5.2;
-        G.audio?.play?.('item_equip', { x: -7.8, z: -31.5 });
-        G.fx?.burst?.('ember', -7.8, 1.3, -31.5, { count: 10 });
+        G.audio?.play?.('item_equip', { x: pos.x, z: pos.z });
+        G.fx?.burst?.('ember', pos.x, 1.3, pos.z, { count: 10 });
         G.ui?.toast?.('Sauberer Treffer! Die Trainingspuppe schwingt kräftig zurück.');
       },
     });
     if (h) handles.push(h);
+    registerMovable(h);
   }
 
   // 14. Sonnenuhr auf Steinsockel am Platz (liest aktuelle Tageszeit ab!)
   const sundial = await load('sundial');
   if (sundial) {
-    prep(sundial, -2.5, 13.8, 0, 1.0, 0.65);
+    const { wrap, pos, registerMovable } = prep(sundial, -2.5, 13.8, 0, 1.0, 0.65, {
+      id: 'town_decor_sundial', name: 'Hallsteiner Sonnenuhr', radius: 1.2,
+    });
     const h = G.interact?.add?.({
-      id: 'decor_sundial', x: -2.5, z: 13.8, r: 2.0, y: 1.4,
-      label: 'Hallsteiner Sonnenuhr', sub: 'Tageszeit ablesen [F]', color: '#ffd27d', object: sundial,
+      id: 'decor_sundial', x: pos.x, z: pos.z, r: 2.0, y: 1.4,
+      label: 'Hallsteiner Sonnenuhr', sub: 'Tageszeit ablesen [F]', color: '#ffd27d', object: wrap,
       onUse: () => {
         const hrs = Math.floor((G.dayNight?.timeOfDay ?? 0.5) * 24) % 24;
         const mins = Math.floor((((G.dayNight?.timeOfDay ?? 0.5) * 24) % 1) * 60);
@@ -315,6 +395,7 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
       },
     });
     if (h) handles.push(h);
+    registerMovable(h);
   }
 
   // 15. Live-Animation für die neuen Blender-Portale (passgenauer Glut-Torbogen-Schleier + Rift + Station)
@@ -398,6 +479,10 @@ export async function spawnHallsteinInteractiveDecor(group, nav) {
     dispose() {
       for (const h of handles) h?.remove?.();
       for (const l of lights) l?.remove?.();
+      for (const gp of groundPatches) {
+        gp?.parent?.remove?.(gp);
+        gp?.geometry?.dispose?.();
+      }
       if (idleArchMesh) {
         idleArchMesh.parent?.remove?.(idleArchMesh);
         idleArchMesh.geometry?.dispose?.();

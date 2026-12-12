@@ -630,6 +630,7 @@ export class BuildModeUI {
       { id: 'cobblestone', name: 'Kopfsteinpflaster', sub: 'Fester Steinweg für Marktplätze & Straßen', col: '#f0ca78' },
       { id: 'dirt', name: 'Trampelpfad (Erde)', sub: 'Gestampfter Erdboden für Weiler & Höfe', col: '#b58245' },
       { id: 'grass', name: 'Frische Wiese', sub: 'Saftiges Grünland für Gärten & Tierweiden', col: '#48bb78' },
+      { id: 'auto_mix', name: 'Natürlicher Mix (Zufall)', sub: 'Mischt Pflaster, Erde & Wiese organisch', col: 'linear-gradient(135deg,#f0ca78,#b58245,#48bb78)' },
       { id: 'ash', name: 'Ur-Boden (Brache)', sub: 'Löscht angelegte Wege zurück zum Glutboden', col: '#88929e' },
     ];
 
@@ -684,6 +685,23 @@ export class BuildModeUI {
       sizeRow.appendChild(sizeBtn);
     }
     paletteEl.appendChild(sizeRow);
+
+    paletteEl.appendChild(el('div', { class: 'ew-build-path-title', style: 'margin-top: 14px;', text: 'Platzierbare Bodenplatten (8 Stile)' }));
+    paletteEl.appendChild(
+      el(
+        'button',
+        {
+          class: 'ew-build-path-size-btn',
+          style: 'width: 100%; justify-content: center; padding: 8px 10px;',
+          onclick: () => {
+            bm.setPathPaintMode(false);
+            this.activeCategory = 'decor';
+            this.render();
+          },
+        },
+        el('span', { text: 'Pflaster-, Holz-, Moos- & Mosaik-Platten öffnen' })
+      )
+    );
 
     paletteEl.appendChild(
       el(

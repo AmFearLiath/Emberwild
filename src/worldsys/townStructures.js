@@ -720,13 +720,14 @@ export const TOWN_STRUCTURE_DEFS = [
 
 export class TownStructuresManager {
   constructor() {
-    this.instances = new Map(); // id -> { def, group, collider, interactHandle, lights, flames, emitters }
+    this.instances = new Map(); // id -> { def, group, collider, interactHandle, lights, flames, emitters, onMove }
+    this.externalDefs = new Map(); // id -> dynamic/external movable decor defs (e.g. interactiveDecor)
     this.parentGroup = null;
     this.active = false;
   }
 
   getStructureDef(id) {
-    const base = TOWN_STRUCTURE_DEFS.find((d) => d.id === id);
+    const base = TOWN_STRUCTURE_DEFS.find((d) => d.id === id) || this.externalDefs.get(id);
     if (!base) return null;
     const pos = G.settlement?.getState()?.buildingPositions?.[id];
     return {
@@ -738,7 +739,56 @@ export class TownStructuresManager {
   }
 
   getAll() {
-    return TOWN_STRUCTURE_DEFS.map((d) => this.getStructureDef(d.id));
+    const all = [...TOWN_STRUCTURE_DEFS, ...this.externalDefs.values()];
+    return all.map((d) => this.getStructureDef(d.id));
+  }
+
+  /**
+   * Registriert ein extern erzeugtes 3D-Objekt (z. B. aus interactiveDecor.js),
+   * sodass es im Bau-Modus angeklickt, verschoben, gedreht und dauerhaft gespeichert werden kann.
+   */
+  registerExternalStructure({
+    id,
+    name,
+    category = 'decor',
+    x = 0,
+    z = 0,
+    rot = 0,
+    radius = 1.2,
+    colliderRadius = 0.65,
+    group,
+    interactHandle = null,
+    lights = [],
+    onMove = null,
+  }) {
+    if (!id || !group) return null;
+    const baseDef = { id, name: name || id, category, x, z, rot, radius, colliderRadius };
+    this.externalDefs.set(id, baseDef);
+    const def = this.getStructureDef(id);
+
+    group.position.set(def.x, 0, def.z);
+    group.rotation.y = def.rot;
+    group.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+        o.userData.townStructureId = id;
+      }
+    });
+
+    const collider = colliderRadius > 0 ? addCollider(def.x, def.z, colliderRadius) : null;
+    if (interactHandle) {
+      interactHandle.x = def.x;
+      interactHandle.z = def.z;
+    }
+    for (const l of lights || []) {
+      if (l) { l.x = def.x; l.z = def.z; }
+    }
+    if (onMove) onMove(def.x, def.z, def.rot);
+
+    const inst = { def, group, collider, interactHandle, lights: lights || [], flames: [], emitters: [], onMove };
+    this.instances.set(id, inst);
+    return def;
   }
 
   spawnAll(parentGroup) {
@@ -1010,6 +1060,14 @@ export class TownStructuresManager {
         inst.interactHandle.x = newX;
         inst.interactHandle.z = newZ;
       }
+      if (Array.isArray(inst.lights)) {
+        for (const l of inst.lights) {
+          if (l) { l.x = newX; l.z = newZ; }
+        }
+      }
+      if (typeof inst.onMove === 'function') {
+        inst.onMove(newX, newZ, newRot);
+      }
     }
 
     // Special logic per structure type
@@ -1124,6 +1182,7 @@ export class TownStructuresManager {
       if (inst.group && inst.group.parent) inst.group.parent.remove(inst.group);
     }
     this.instances.clear();
+    this.externalDefs.clear();
   }
 }
 

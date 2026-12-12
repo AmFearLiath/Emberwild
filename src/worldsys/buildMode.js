@@ -718,6 +718,7 @@ export class BuildModeManager {
       case 'cobblestone': return 'Kopfsteinpflaster';
       case 'dirt': return 'Trampelpfad (Erde)';
       case 'grass': return 'Frische Wiese';
+      case 'auto_mix': return 'Natürlicher Mix (Zufall)';
       case 'ash': return 'Ur-Boden / Brache (Löschen)';
       default: return 'Weg';
     }
@@ -728,6 +729,7 @@ export class BuildModeManager {
       case 'cobblestone': return 0xf0ca78;
       case 'dirt': return 0xb58245;
       case 'grass': return 0x48bb78;
+      case 'auto_mix': return 0xd9c26a;
       case 'ash': return 0x88929e;
       default: return 0xf0ca78;
     }
@@ -771,6 +773,17 @@ export class BuildModeManager {
       splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
       splat.circle(1, x, z, r, 0.9, 0.45, 'sub');
       splat.circle(0, x, z, r, 1.0, 0.45, 'max');
+    } else if (type === 'auto_mix') {
+      // Natürlicher, zufällig variierter Mix aus Pflasterkern, Erdrand und frischen Gras-Akzenten
+      const jx = (Math.random() - 0.5) * r * 0.45;
+      const jz = (Math.random() - 0.5) * r * 0.45;
+      splat.circle(1, x + jx, z + jz, r * 1.05, 0.72, 0.55, 'max');
+      if (Math.random() < 0.65) {
+        splat.circle(2, x - jx * 0.6, z - jz * 0.6, r * 0.62, 0.85, 0.50, 'max');
+      }
+      if (Math.random() < 0.55) {
+        splat.circle(0, x + jz * 0.8, z - jx * 0.8, r * 0.72, 0.65, 0.60, 'max');
+      }
     } else if (type === 'ash') {
       splat.circle(2, x, z, r, 1.0, 0.45, 'sub');
       splat.circle(1, x, z, r, 1.0, 0.45, 'sub');
@@ -1565,45 +1578,47 @@ export class BuildModeManager {
       return { valid: false, reason: 'Stadttor-Zugang nach Hallstein muss frei bleiben', code: 'gate_blocked' };
     }
 
-    // 4. Solid world colliders
-    for (const c of wsState.colliders) {
-      if (!c.solid) continue;
-      if (this.movingRecord?.collider && c === this.movingRecord.collider) continue;
-      const dist = Math.hypot(x - c.x, z - c.z);
-      const minAllowed = bp.footprint?.isLinear ? (c.r + r * 0.45) : (c.r + r * 0.82);
-      if (dist < minAllowed) {
-        return { valid: false, reason: 'Blockiert durch bestehendes Bauwerk oder Hindernis', code: 'collider' };
+    // 4. Solid world colliders (walkable ground tiles can be placed freely right up to buildings & NPCs)
+    if (!bp.isGroundTile) {
+      for (const c of wsState.colliders) {
+        if (!c.solid) continue;
+        if (this.movingRecord?.collider && c === this.movingRecord.collider) continue;
+        const dist = Math.hypot(x - c.x, z - c.z);
+        const minAllowed = bp.footprint?.isLinear ? (c.r + r * 0.45) : (c.r + r * 0.82);
+        if (dist < minAllowed) {
+          return { valid: false, reason: 'Blockiert durch bestehendes Bauwerk oder Hindernis', code: 'collider' };
+        }
       }
-    }
 
-    // 5. In Emberwatch, check core settlement plots and other town structures
-    if (areaId === 'town') {
-      if (G.settlement) {
-        for (const plotDef of BUILDING_DEFS) {
-          if (this.movingRecord?.isCorePlot && this.movingRecord.plotId === plotDef.id) continue;
-          const pDef = G.settlement.getPlotDef?.(plotDef.id) || plotDef;
-          const pR = pDef.radius || 3.8;
-          if (Math.hypot(x - pDef.x, z - pDef.z) < pR + r * 0.75) {
-            return { valid: false, reason: `Reserviert für Bauplatz: ${pDef.name}`, code: 'main_plot' };
+      // 5. In Emberwatch, check core settlement plots and other town structures
+      if (areaId === 'town') {
+        if (G.settlement) {
+          for (const plotDef of BUILDING_DEFS) {
+            if (this.movingRecord?.isCorePlot && this.movingRecord.plotId === plotDef.id) continue;
+            const pDef = G.settlement.getPlotDef?.(plotDef.id) || plotDef;
+            const pR = pDef.radius || 3.8;
+            if (Math.hypot(x - pDef.x, z - pDef.z) < pR + r * 0.75) {
+              return { valid: false, reason: `Reserviert für Bauplatz: ${pDef.name}`, code: 'main_plot' };
+            }
+          }
+        }
+        if (G.townStructures) {
+          for (const tDef of G.townStructures.getAll()) {
+            if (this.movingRecord?.isTownStructure && this.movingRecord.structureId === tDef.id) continue;
+            const tR = tDef.radius || 3.0;
+            if (Math.hypot(x - tDef.x, z - tDef.z) < (tR + r) * 0.72) {
+              return { valid: false, reason: `Blockiert durch: ${tDef.name}`, code: 'town_structure_overlap' };
+            }
           }
         }
       }
-      if (G.townStructures) {
-        for (const tDef of G.townStructures.getAll()) {
-          if (this.movingRecord?.isTownStructure && this.movingRecord.structureId === tDef.id) continue;
-          const tR = tDef.radius || 3.0;
-          if (Math.hypot(x - tDef.x, z - tDef.z) < (tR + r) * 0.72) {
-            return { valid: false, reason: `Blockiert durch: ${tDef.name}`, code: 'town_structure_overlap' };
-          }
-        }
-      }
-    }
 
-    // 6. Player body proximity
-    if (G.player?.pos && !bp.footprint?.isLinear) {
-      const heroDist = Math.hypot(x - G.player.pos.x, z - G.player.pos.z);
-      if (heroDist < r + 0.55) {
-        return { valid: false, reason: 'Spielfigur steht mitten im Bauplatz!', code: 'hero_inside' };
+      // 6. Player body proximity
+      if (G.player?.pos && !bp.footprint?.isLinear) {
+        const heroDist = Math.hypot(x - G.player.pos.x, z - G.player.pos.z);
+        if (heroDist < r + 0.55) {
+          return { valid: false, reason: 'Spielfigur steht mitten im Bauplatz!', code: 'hero_inside' };
+        }
       }
     }
 
