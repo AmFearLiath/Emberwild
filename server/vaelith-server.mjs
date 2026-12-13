@@ -68,9 +68,51 @@ const DISCORD = {
   clientSecret: ENV.DISCORD_CLIENT_SECRET || '',
   botToken: ENV.DISCORD_BOT_TOKEN || '',
   guildId: ENV.DISCORD_GUILD_ID || FILE_CONFIG.discord?.guildId || '',
-  callbackUri: ENV.DISCORD_OAUTH_CALLBACK_URI || `${PUBLIC_ORIGIN}/api/auth/discord/callback`,
+  callbackUri: ENV.DISCORD_OAUTH_CALLBACK_URI || '',
   legacyRedirectUri: ENV.DISCORD_REDIRECT_URI || FILE_CONFIG.discord?.redirectUri || `${PUBLIC_ORIGIN}/`,
 };
+
+function isLocalHostname(h) {
+  return /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(String(h || '').split(':')[0]);
+}
+
+function resolveRequestOrigin(req) {
+  if (ENV.PORTAL_PUBLIC_URL) return ENV.PORTAL_PUBLIC_URL.replace(/\/$/, '');
+  const xfHost = String(req?.headers?.['x-forwarded-host'] || '').split(',')[0].trim();
+  const host = xfHost || String(req?.headers?.host || '').trim();
+  if (host && !isLocalHostname(host)) {
+    const xfProto = String(req?.headers?.['x-forwarded-proto'] || '').split(',')[0].trim();
+    const proto = xfProto || (req?.socket?.encrypted ? 'https' : 'https');
+    return `${proto}://${host}`;
+  }
+  if (DISCORD.legacyRedirectUri && !/localhost|127\.0\.0\.1/i.test(DISCORD.legacyRedirectUri)) {
+    try { return new URL(DISCORD.legacyRedirectUri).origin; } catch { /* ignore */ }
+  }
+  if (host) {
+    const xfProto = String(req?.headers?.['x-forwarded-proto'] || '').split(',')[0].trim();
+    const proto = xfProto || (req?.socket?.encrypted ? 'https' : 'http');
+    return `${proto}://${host}`;
+  }
+  return PUBLIC_ORIGIN;
+}
+
+function resolveDiscordCallbackUri(req) {
+  if (DISCORD.callbackUri) return DISCORD.callbackUri;
+  if (ENV.DISCORD_REDIRECT_URI && !/localhost|127\.0\.0\.1/i.test(ENV.DISCORD_REDIRECT_URI)) {
+    // If DISCORD_REDIRECT_URI already points to the callback endpoint, use it as-is; otherwise append /api/auth/discord/callback to its origin
+    if (/\/api\/auth\/discord\/callback\/?$/i.test(ENV.DISCORD_REDIRECT_URI)) return ENV.DISCORD_REDIRECT_URI;
+  }
+  return `${resolveRequestOrigin(req)}/api/auth/discord/callback`;
+}
+
+function resolveLegacyRedirectUri(req) {
+  if (ENV.DISCORD_REDIRECT_URI && !/localhost|127\.0\.0\.1/i.test(ENV.DISCORD_REDIRECT_URI)) {
+    return ENV.DISCORD_REDIRECT_URI;
+  }
+  const origin = resolveRequestOrigin(req);
+  if (!/localhost|127\.0\.0\.1/i.test(origin)) return `${origin}/`;
+  return DISCORD.legacyRedirectUri;
+}
 const BOT_API_KEY = ENV.VAELITH_BOT_API_KEY || '';
 const ADMIN_DISCORD_IDS = String(ENV.VAELITH_ADMIN_DISCORD_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
 
@@ -480,6 +522,7 @@ async function handleDiscordCallback(req, res, url) {
 
   try {
     const cfg = getPortalConfig();
+    const callbackUri = meta.callbackUri || resolveDiscordCallbackUri(req);
     const tokenRes = await fetch('https://discord.com/api/v10/oauth2/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -488,7 +531,7 @@ async function handleDiscordCallback(req, res, url) {
         client_secret: DISCORD.clientSecret,
         grant_type: 'authorization_code',
         code,
-        redirect_uri: DISCORD.callbackUri,
+        redirect_uri: callbackUri,
       }),
     });
     if (!tokenRes.ok) throw new Error(`token_exchange_${tokenRes.status}`);
@@ -637,12 +680,13 @@ async function handleApi(req, res, url) {
     const { user } = currentUser(req);
     const rawReturn = url.searchParams.get('return') || '/#/sanctuary';
     const returnTo = rawReturn.startsWith('/') && !rawReturn.startsWith('//') ? rawReturn : '/#/sanctuary';
-    oauthStates.set(state, { createdAt: Date.now(), mode, linkUserId: mode === 'link' ? user?.id : null, returnTo });
+    const callbackUri = resolveDiscordCallbackUri(req);
+    oauthStates.set(state, { createdAt: Date.now(), mode, linkUserId: mode === 'link' ? user?.id : null, returnTo, callbackUri });
     const cfg = getPortalConfig();
     const authUrl = new URL('https://discord.com/oauth2/authorize');
     authUrl.searchParams.set('client_id', DISCORD.clientId);
     authUrl.searchParams.set('response_type', 'code');
-    authUrl.searchParams.set('redirect_uri', DISCORD.callbackUri);
+    authUrl.searchParams.set('redirect_uri', callbackUri);
     authUrl.searchParams.set('scope', discordScopes(cfg).join(' '));
     authUrl.searchParams.set('state', state);
     authUrl.searchParams.set('prompt', 'none');
@@ -967,10 +1011,10 @@ async function handleApi(req, res, url) {
 // ============================================================================
 // 9. STATIC FILES (allow-list) + sanitized legacy config endpoints
 // ============================================================================
-function sanitizedConfigJson() {
+function sanitizedConfigJson(req) {
   const c = structuredClone(FILE_CONFIG);
   if (c.database) { delete c.database.password; delete c.database.user; }
-  if (c.discord) { delete c.discord.clientSecret; c.discord.clientId = DISCORD.clientId; c.discord.redirectUri = DISCORD.legacyRedirectUri; c.discord.guildId = DISCORD.guildId; }
+  if (c.discord) { delete c.discord.clientSecret; c.discord.clientId = DISCORD.clientId; c.discord.redirectUri = resolveLegacyRedirectUri(req); c.discord.guildId = DISCORD.guildId; }
   c.portal = { server: true, oauthFlow: 'authorization_code' };
   return c;
 }
@@ -980,10 +1024,10 @@ async function serveStatic(req, res, url) {
   if (rel === '/') rel = '/index.html';
 
   // Legacy compatibility: the game fetches config.json and .env – serve only public values.
-  if (rel === '/config.json') return sendJson(res, 200, sanitizedConfigJson());
+  if (rel === '/config.json') return sendJson(res, 200, sanitizedConfigJson(req));
   if (rel === '/.env') {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
-    return res.end(`# public values only\nDISCORD_CLIENT_ID=${DISCORD.clientId}\nDISCORD_REDIRECT_URI=${DISCORD.legacyRedirectUri}\nDISCORD_GUILD_ID=${DISCORD.guildId}\n`);
+    return res.end(`# public values only\nDISCORD_CLIENT_ID=${DISCORD.clientId}\nDISCORD_REDIRECT_URI=${resolveLegacyRedirectUri(req)}\nDISCORD_GUILD_ID=${DISCORD.guildId}\n`);
   }
 
   // Game access policy (server-side)

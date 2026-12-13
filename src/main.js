@@ -128,6 +128,12 @@ async function boot() {
       }
     }
   } catch (e) {}
+  // On a live domain, never let a localhost redirectUri from config.json override the real origin
+  if (typeof window !== 'undefined' && !/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname)) {
+    if (!G.config.discord.redirectUri || /localhost|127\.0\.0\.1/i.test(G.config.discord.redirectUri)) {
+      G.config.discord.redirectUri = `${window.location.origin}/`;
+    }
+  }
 
   // Eine Engine (E1): alte Umschalter aus früheren Versionen entfernen
   try { localStorage.removeItem('ew_engine_override'); } catch { /* kein localStorage */ }

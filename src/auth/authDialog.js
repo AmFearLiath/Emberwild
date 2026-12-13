@@ -788,8 +788,12 @@ export class AuthDialog {
       return;
     }
 
+    const isLocalHost = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname);
+    const cfgRedirect = config.redirectUri && !(!isLocalHost && /localhost|127\.0\.0\.1/i.test(config.redirectUri))
+      ? config.redirectUri
+      : '';
     const redirectUri = encodeURIComponent(
-      config.redirectUri || (typeof window !== 'undefined' ? window.location.origin + window.location.pathname : 'http://localhost:8000/')
+      cfgRedirect || (typeof window !== 'undefined' ? `${window.location.origin}/` : 'http://localhost:8000/')
     );
     const scope = encodeURIComponent(config.scope || 'identify email');
     const authUrl = `https://discord.com/oauth2/authorize?client_id=${clientId.trim()}&redirect_uri=${redirectUri}&response_type=token&scope=${scope}`;
