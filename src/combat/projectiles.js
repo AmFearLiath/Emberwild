@@ -11,6 +11,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { G } from '../core/G.js';
 import { targetFaction, dirOf } from './aoe.js';
 import { LIGHTS } from './tuning.js';
+import { groundY } from '../world/ground.js';
 
 const CAP = 640;
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
@@ -147,11 +148,12 @@ export class Projectiles {
     const kind = VIS[o.visual] ? o.visual : 'orb';
     const v = VIS[kind];
     const pos = o.pos || (owner && owner.pos) || { x: 0, z: 0 };
+    const py = o.y ?? (pos !== (owner && owner.pos) && pos.y > 0.2 ? pos.y : 1.1);   // Höhe über dem Boden (pos.y einer Figur ist ihr Boden)
     const d = o.targetPos && (o.arc || !o.dir) ? dirOf({ x: o.targetPos.x - pos.x, z: o.targetPos.z - pos.z }) : dirOf(o.dir);
     const side = o.faction || (owner && owner.faction) || 'enemy';
     Object.assign(p, {
       alive: true, owner, kind, side, targets: targetFaction(null, { faction: side }),
-      x: pos.x, z: pos.z, y: o.y ?? (pos.y > 0.2 ? pos.y : 1.1), x0: pos.x, z0: pos.z, y0: o.y ?? (pos.y > 0.2 ? pos.y : 1.1),
+      x: pos.x, z: pos.z, y: py, x0: pos.x, z0: pos.z, y0: py,
       dx: d.x, dz: d.z, speed: o.speed ?? 14, range: o.range ?? 20, travelled: 0, radius: o.radius ?? 0.3,
       pierce: o.pierce === true ? 999 : (o.pierce | 0), homing: o.homing === true ? 4 : (+o.homing || 0), homingRange: o.homingRange ?? 10,
       target: o.target || null, hit: o.hit || null, splash: o.splash || null, onHit: o.onHit || null, onExpire: o.onExpire || null,
@@ -266,7 +268,7 @@ export class Projectiles {
         const n = Math.max(1, Math.ceil(stepLen / 0.3));
         for (let k = 1; k <= n; k++) {
           const sx = ox + (nx - ox) * (k / n), sz = oz + (nz - oz) * (k / n);
-          const ok = nav.isWalkable(sx, sz);
+          const ok = nav.isWalkable(sx, sz) || (nav.flyOver !== undefined && nav.flyOver(sx, sz));
           if (p.inWall) { if (ok) p.inWall = false; continue; }
           if (!ok) { wall = true; nx = ox + (nx - ox) * ((k - 0.5) / n); nz = oz + (nz - oz) * ((k - 0.5) / n); break; }
         }
@@ -330,7 +332,7 @@ export class Projectiles {
       const pitch = p.arc ? -Math.atan2(p.vy || 0, Math.max(0.5, p.range)) : 0;
       _e.set(pitch, yaw, p.spin, 'YXZ');
       _q.setFromEuler(_e);
-      _p.set(p.x, p.y, p.z);
+      _p.set(p.x, p.y + groundY(p.x, p.z), p.z);
       const flap = v.flap ? 0.55 + 0.45 * Math.abs(Math.sin(p.t * 16)) : 1;
       _s.set(p.scale * flap, p.scale, p.scale);
       _m.compose(_p, _q, _s);

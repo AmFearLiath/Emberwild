@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { fxBudget } from './common.js';
 import { makeDecalAtlas, DECAL_CELLS as C, DECAL_COLS, DECAL_ROWS } from './textures.js';
+import { groundY } from '../../world/ground.js';
 
 const CAP = 224;
 
@@ -86,7 +87,7 @@ export class DecalSystem {
     m[o] = c; m[o + 1] = 0; m[o + 2] = -sn; m[o + 3] = 0;
     m[o + 4] = 0; m[o + 5] = 1; m[o + 6] = 0; m[o + 7] = 0;
     m[o + 8] = sn; m[o + 9] = 0; m[o + 10] = c; m[o + 11] = 0;
-    m[o + 12] = this.x[i]; m[o + 13] = 0.012; m[o + 14] = this.z[i]; m[o + 15] = 1;
+    m[o + 12] = this.x[i]; m[o + 13] = 0.012 + groundY(this.x[i], this.z[i]); m[o + 14] = this.z[i]; m[o + 15] = 1;
   }
 
   /**

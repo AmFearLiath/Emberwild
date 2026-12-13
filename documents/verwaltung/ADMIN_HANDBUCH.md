@@ -87,3 +87,7 @@ lädt neu. Benutzerkonten und Anmeldungen sind bewusst nicht enthalten.
 ## Audio-Studio
 
 Musik, Klänge und Atmosphäre: eigene Anleitung in [AUDIO_STUDIO.md](AUDIO_STUDIO.md).
+
+## Dungeons
+
+Die Seite zeigt den Stand aller Dungeons. Gebaut wird im Live-Editor: eigene Anleitung in [DUNGEON_EDITOR.md](DUNGEON_EDITOR.md).

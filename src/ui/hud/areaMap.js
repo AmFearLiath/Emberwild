@@ -76,7 +76,7 @@ export class AreaMap {
     this.waypoints = (built?.waypoints || []).map((w) => ({ ...w }));
     // stairs inside a multi-level area (catacombs / hollow) read "<Area> — Level n" instead of the bare area name
     const curId = G.world?.current?.id;
-    this.entrances = (built?.entrances || []).map((e) => ({ id: e.id, to: e.to, x: e.x, z: e.z, locked: !!e.locked, label: areaLabel(e.to || e.id) + ((e.to && e.to === curId && e.level) || (e.to && e.level > 1) ? ` — Level ${e.level}` : '') }));
+    this.entrances = (built?.entrances || []).map((e) => ({ id: e.id, to: e.to, x: e.x, z: e.z, locked: !!e.locked, label: e.name || areaLabel(e.to || e.id) + ((e.to && e.to === curId && e.level) || (e.to && e.level > 1) ? ` — Level ${e.level}` : '') }));
   }
 
   _countWalkFog() {
@@ -94,6 +94,7 @@ export class AreaMap {
   _drawWalk() {
     const nav = this.nav, w = this.w, h = this.h, src = nav.walk;
     const out = new Uint8Array(src);
+    if (nav.veil) for (let k = 0; k < w * h; k++) if (nav.veil[k]) out[k] = 0;   // Geheimräume erst zeigen, wenn sie gefunden sind
     const seen = new Uint8Array(w * h);
     const stack = new Int32Array(w * h);
     const comp = [];

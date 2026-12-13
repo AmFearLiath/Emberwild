@@ -34,6 +34,7 @@ import { G } from '../../core/G.js';
 import { partRigShadowMaterials, PART_RIG_PARS } from '../../render/shadowMats.js';
 import { fxBudget } from '../../render/fx/common.js';
 import { CrowdRenderer } from '../../engine/characters/crowdRenderer.js';
+import { groundY } from '../../world/ground.js';
 
 export const BAKE_FPS = 30;
 const STRIDE = 10;                 // px py pz qx qy qz qw sx sy sz
@@ -589,6 +590,7 @@ export class MonsterRenderer {
    * m.tint [r,g,b] and m.fx [r,g,b,w]).
    */
   draw(m) {
+    m.pos.y = groundY(m.pos.x, m.pos.z);
     if (this.crowd.rigs.has(m.rig)) { const ok = this.crowd.draw(m); if (ok) this.stats.actors++; return ok; }
     const rig = this.pose(m);
     if (!rig || !this.mesh) return false;
@@ -603,7 +605,7 @@ export class MonsterRenderer {
     this.countsCube[rec] = rig.cubeCount;
     const A = this.A, D = this.data;
     const c = Math.cos(m.rot), s = Math.sin(m.rot), k = m.scale || 1;
-    const px = m.pos.x, py = (m.yOff || 0), pz = m.pos.z, offZ = m.offZ || 0;
+    const px = m.pos.x, py = m.pos.y + (m.yOff || 0), pz = m.pos.z, offZ = m.offZ || 0;
     const tint = m.tint, fx = m.fx;
     let o = rec * this.W * 4;
     D[o] = tint[0]; D[o + 1] = tint[1]; D[o + 2] = tint[2]; D[o + 3] = 0;
@@ -650,7 +652,7 @@ export class MonsterRenderer {
     const offZ = m.offZ || 0;
     const str = opts.strength ?? 5, up = opts.up ?? 4, spin = opts.spin ?? 10;
     const dx = opts.dirX || 0, dz = opts.dirZ || 0;
-    const cxW = m.pos.x, czW = m.pos.z, yW = m.yOff || 0;
+    const cxW = m.pos.x, czW = m.pos.z, yW = groundY(m.pos.x, m.pos.z) + (m.yOff || 0);
     const hy = m.rot / 2;
     const ry = new THREE.Quaternion(0, Math.sin(hy), 0, Math.cos(hy));
     const debris = opts.fx !== false;

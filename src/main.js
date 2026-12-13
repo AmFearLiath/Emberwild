@@ -63,6 +63,8 @@ import { installInteractKey } from './game/interactKey.js?v=1'; // F: nächstes 
 import { installWorldsys } from './worldsys/index.js?v=142'; // G.interact / waypoints / portal / destructibles / chests / shrines / weather (src/worldsys/)
 import { catalog } from './core/catalog/index.js';
 import { SITES } from './data/sites.js';
+import { registerAreas as registerDungeons } from './dungeon/library.js';
+import { installWays as installDungeonWays } from './dungeon/ways.js';
 
 const VERSION = '1.0.0';
 window.G = G;
@@ -176,6 +178,8 @@ async function boot() {
   G.world.register('province', () => import('./world/areas/provinceZone.js?v=6'), { name: 'Provinz-Zone', level: 1 });
   // Schauplätze der Wendelauen (Weltkonzept Ardun 6a): ein Gebiet je Eintrag in data/sites.js
   for (const [id, def] of Object.entries(SITES)) G.world.register(id, () => import('./world/areas/site.js').then((m) => ({ default: m.siteModule(id) })), { name: def.name, level: 1 });
+  installDungeonWays();
+  registerDungeons();   // eigene und mitgelieferte Dungeons aus dem Editor (src/dungeon/)
   G.player = new Player();
   G.player.init();
   // map game events → sounds, listener follow, title/area music on state changes, volume settings
@@ -245,7 +249,7 @@ async function boot() {
   installDialogue(); // G.dialogue + panel 'dialogue' (src/ui/dialogue.js)
   installEconomy(loop); // G.economy + panels merchant / blacksmith / healer + HUD scroll count (after installInventory: reuses its sheet)
   installProgression(loop); // G.difficulty + G.quests (ORDER.quests) + quest log J, HUD tracker, markers, difficulty selector, ending (src/quests/install.js)
-  installBosses(loop); // G.bosses (ORDER.monsters + 2): Bell Warden, Mother of the Drowned, Varkhul, rift guardians (src/bosses/)
+  installBosses(loop); // G.bosses (ORDER.monsters + 2): Corvin Thale, Mother of the Drowned, Varkhul, rift guardians (src/bosses/)
   installInteractKey(loop);
   installWorldsys(loop); // G.interact, G.waypoints (+ panel 'waypoints'), G.portal (T), G.destructibles, G.chests, G.shrines, G.weather (src/worldsys/)
 
@@ -282,12 +286,16 @@ async function boot() {
   create.onConfirm = async (cls, name, portrait) => { create.close(); await startNewCharacter(cls, name, { portrait }); };
   pause.onQuit = () => flow.quitToTitle();
   G.flow = flow;
+  /** Dungeon-Editor öffnen (Admin-Panel, play.html?dungeon=). Wird erst beim ersten Öffnen geladen. */
+  G.openDungeonEditor = async (id, o) => (await import('./dungeon/editor/index.js')).installEditor().open(id, o);
 
   // ---------------------------------------------------------------- first area (title backdrop)
+  // &dungeon=<Kennung|new>: gleich in den Dungeon-Editor (Admin-Panel)
+  const wantEditor = params.get('dungeon');
   const areaId = G.world.has(params.get('area')) ? params.get('area') : 'greyfields';
   // &level=n: area level of a multi-level area (catacombs 1–3, hollow 1–2) for the backdrop + autostart
   const areaLevel = parseInt(params.get('level'), 10) || undefined;
-  await G.world.load(areaId, { state: 'menu', level: areaLevel });
+  if (!wantEditor) await G.world.load(areaId, { state: 'menu', level: areaLevel });
   // compile the lazily created FX shaders (telegraphs, rings, beams) now, not on their first use in combat
   await G.fx.warmup?.();
 
@@ -330,6 +338,9 @@ async function boot() {
         title.show();
       }
     }
+  } else if (wantEditor) {
+    setState('menu'); title.hide(0);
+    try { await G.openDungeonEditor(wantEditor === 'new' ? 'new' : wantEditor); } catch (e) { console.error('[editor]', e); await G.world.load('greyfields', { state: 'menu' }); title.show(); }
   } else if (params.get('autostart') === '1') {
     const cls = ['ironclad', 'hexweaver', 'gravecaller'].includes(params.get('cls')) ? params.get('cls') : 'ironclad';
     if (params.get('nointro') !== '1') { setState('menu'); await intro.play(); }

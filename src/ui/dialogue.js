@@ -147,7 +147,7 @@ export class DialoguePanel {
       this.lines = [...ct, ...this.lines.filter((l) => !ct.includes(l))];
       this._show(0);
     } else if (this.lines.join('|') !== before.join('|')) { this.lines = before.concat(this.lines.filter((l) => !before.includes(l))); this._show(0); }
-    const sc = o.script || (!finished.length && (G.packs?.scriptFor(npcId) || G.sagas?.scriptFor?.(npcId)));
+    const sc = o.script || meta.script?.() || (!finished.length && (G.packs?.scriptFor(npcId) || G.sagas?.scriptFor?.(npcId)));
     if (sc) this.script(sc);
     G.ui.open('dialogue');
     document.getElementById('ui')?.classList.add('dialogue-open');

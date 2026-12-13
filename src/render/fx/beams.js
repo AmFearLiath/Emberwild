@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { FX_UNIFORMS, FOG_VERT, FOG_FRAG } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 const BEAM_GEO = new THREE.CylinderGeometry(0.16, 0.3, 1, 14, 1, true).translate(0, 0.5, 0);
 const CORE_GEO = new THREE.CylinderGeometry(0.05, 0.08, 1, 10, 1, true).translate(0, 0.5, 0);
@@ -134,6 +135,7 @@ class BeamHandle {
     if (z !== undefined) g.position.z = z;
     if (color !== undefined) this.sys._color(this.e, color);
     if (height !== undefined) { this.e.height = height; this.e.beam.scale.y = height; this.e.core.scale.y = height * 0.92; this.e.helix.scale.y = height * 0.5; }
+    if (x !== undefined || z !== undefined) g.position.y = groundY(g.position.x, g.position.z);
     if (this.e.light) this.e.light.set({ x: g.position.x, z: g.position.z, ...(color !== undefined ? { color } : {}) });
     for (const em of this.e.emitters) em.set(g.position.x, 0.1, g.position.z);
     return this;
@@ -195,7 +197,7 @@ export class BeamSystem {
     const R = RARITY[opts.rarity] || null;
     const e = this.pool.pop() || this._make();
     e.gen++; e.live = true; e.t = 0; e.ringT = 0; e.hidden = false; e.style = opts.rarity || (opts.column ? 'column' : null);
-    e.group.position.set(x, 0, z);
+    e.group.position.set(x, groundY(x, z), z);
     e.group.visible = true;
     const w = opts.width ?? (R ? R.width : opts.column ? 1.7 : 1);
     const h = opts.height ?? (R ? R.height : opts.column ? 16 : 9);

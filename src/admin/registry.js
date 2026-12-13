@@ -32,7 +32,7 @@ export const PAGES = [
 
   { id: 'weltverzeichnis', group: 'welt', title: 'Weltverzeichnis', sub: 'Alle Orte, Provinzen, Leute, Gegner und Dinge, die Quests benutzen dürfen.', icon: 'map', words: 'orte provinzen wortschatz gebiete vokabular', load: () => import('./pages/weltverzeichnis.js') },
   { id: 'gegenstaende', group: 'welt', title: 'Gegenstände', sub: 'Waffen, Rüstung, Güter und Relikte.', icon: 'sword', words: 'items relikte waffen', load: () => legacy(import('./modules/itemManager.js'), 'AdminItemManagerModule') },
-  { id: 'dungeons', group: 'welt', title: 'Dungeons', sub: 'Dungeons bauen und in 3D ansehen.', icon: 'tower', words: 'editor studio 3d räume', load: () => legacy(import('./modules/dungeonEditor.js'), 'AdminDungeonEditorModule') },
+  { id: 'dungeons', group: 'welt', title: 'Dungeons', sub: 'Stand aller Dungeons und der Einstieg in den Live-Editor.', icon: 'tower', words: 'editor studio 3d räume ebenen bauen setting', load: () => import('./pages/dungeons.js') },
 
   { id: 'musik', group: 'welt', title: 'Audio-Studio', sub: 'Musik, Klänge und Atmosphäre gestalten. Änderungen gelten sofort im Spiel.', icon: 'note', words: 'audio sound klang song lied instrumente komponieren mischpult noten rhythmus lautstärke ambiente editor', load: () => import('./pages/klang.js') },
 

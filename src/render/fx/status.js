@@ -8,6 +8,7 @@ import { G } from '../../core/G.js';
 import { fxBudget } from './common.js';
 import { glassify } from './debris.js';
 import { SPRITE_CELLS } from './textures.js';
+import { groundY } from '../../world/ground.js';
 
 const KEYS = { burn: 0, freeze: 1, chill: 2, shock: 3, stun: 4, weaken: 5, fear: 6, poison: 7, slow: 8 };
 const ALIAS = { burning: 'burn', frozen: 'freeze', chilled: 'chill', shocked: 'shock', stunned: 'stun', weakened: 'weaken', feared: 'fear', poisoned: 'poison', slowed: 'slow' };
@@ -109,7 +110,7 @@ export class StatusFX {
       this._emit(r, key, 'ember', 6 * size, 0.6, 0.6);
       if (this.burnFlames < MAX_BURN_FLAMES) {
         r.flameScale = 0.82 * size * ((a.height ?? 1.8) / 1.8);
-        r.flame = this.fx.flames.add(a.pos.x, 0.1, a.pos.z, { scale: r.flameScale, intensity: 0.45 });
+        r.flame = this.fx.flames.add(a.pos.x, groundY(a.pos.x, a.pos.z) + 0.1, a.pos.z, { scale: r.flameScale, intensity: 0.45 });
         if (r.flame) this.burnFlames++;
       }
       if (this.burnLights < MAX_BURN_LIGHTS && G.lights) {
@@ -163,7 +164,7 @@ export class StatusFX {
       const r = this.records[i];
       const a = r.actor;
       if (a.alive === false || a.removed) { this._drop(r); continue; }
-      const x = a.pos.x, z = a.pos.z, h = a.height ?? 1.8, rad = a.radius ?? 0.5;
+      const x = a.pos.x, z = a.pos.z, h = a.height ?? 1.8, rad = a.radius ?? 0.5, gy = groundY(x, z);
       const mask = r.mask;
       // camera-facing offset (just outside the body)
       let cx = cam.x - x, cz = cam.z - z;
@@ -177,7 +178,7 @@ export class StatusFX {
       }
       if (r.flame && r.flame.i >= 0) {
         const fs = this.fx.flames, A = fs.aPos.array, o = r.flame.i * 4;
-        A[o] = x + cx * 0.9; A[o + 1] = h * 0.1; A[o + 2] = z + cz * 0.9; A[o + 3] = r.flameScale * (0.92 + 0.08 * Math.sin(this.t * 9 + r.seed));
+        A[o] = x + cx * 0.9; A[o + 1] = gy + h * 0.1; A[o + 2] = z + cz * 0.9; A[o + 3] = r.flameScale * (0.92 + 0.08 * Math.sin(this.t * 9 + r.seed));
         fs.aPos.needsUpdate = true;
       }
       if (mask & (1 << KEYS.freeze) && crustN < CREST_CAP) {
@@ -191,7 +192,7 @@ export class StatusFX {
         m[o] = c * sx; m[o + 1] = 0; m[o + 2] = -sn * sx; m[o + 3] = 0;
         m[o + 4] = 0; m[o + 5] = sy; m[o + 6] = 0; m[o + 7] = 0;
         m[o + 8] = sn * sx; m[o + 9] = 0; m[o + 10] = c * sx; m[o + 11] = 0;
-        m[o + 12] = x; m[o + 13] = 0; m[o + 14] = z; m[o + 15] = 1;
+        m[o + 12] = x; m[o + 13] = gy; m[o + 14] = z; m[o + 15] = 1;
         crustN++;
       }
       if (mask & (1 << KEYS.shock) && this.fx.bolts) {
@@ -209,20 +210,20 @@ export class StatusFX {
         for (let k = 0; k < 3; k++) {
           const ang = t + k * 2.094;
           const o = sprites.alloc();
-          if (o >= 0) { const k4 = o * 4; SP[k4] = x + Math.cos(ang) * 0.45; SP[k4 + 1] = h + 0.3 + Math.sin(ang * 2) * 0.05; SP[k4 + 2] = z + Math.sin(ang) * 0.45; SP[k4 + 3] = 0.38; SQ[k4] = t * 1.5 + k; SQ[k4 + 1] = SPRITE_CELLS.star; SQ[k4 + 2] = 0; SQ[k4 + 3] = 0; SC[k4] = 1; SC[k4 + 1] = 1; SC[k4 + 2] = 1; SC[k4 + 3] = 1; }
+          if (o >= 0) { const k4 = o * 4; SP[k4] = x + Math.cos(ang) * 0.45; SP[k4 + 1] = gy + h + 0.3 + Math.sin(ang * 2) * 0.05; SP[k4 + 2] = z + Math.sin(ang) * 0.45; SP[k4 + 3] = 0.38; SQ[k4] = t * 1.5 + k; SQ[k4 + 1] = SPRITE_CELLS.star; SQ[k4 + 2] = 0; SQ[k4 + 3] = 0; SC[k4] = 1; SC[k4 + 1] = 1; SC[k4 + 2] = 1; SC[k4 + 3] = 1; }
         }
         iconY += 0.25;
       }
       if (mask & (1 << KEYS.fear)) {
         const b = Math.sin(this.t * 3 + r.seed);
         const o = sprites.alloc();
-        if (o >= 0) { const k4 = o * 4; SP[k4] = x; SP[k4 + 1] = iconY + 0.22 + b * 0.07; SP[k4 + 2] = z; SP[k4 + 3] = 0.78 * (1 + 0.06 * Math.sin(this.t * 9)); SQ[k4] = b * 0.15; SQ[k4 + 1] = SPRITE_CELLS.fear; SQ[k4 + 2] = 0; SQ[k4 + 3] = 0; SC[k4] = 1; SC[k4 + 1] = 1; SC[k4 + 2] = 1; SC[k4 + 3] = 0.95; }
+        if (o >= 0) { const k4 = o * 4; SP[k4] = x; SP[k4 + 1] = gy + iconY + 0.22 + b * 0.07; SP[k4 + 2] = z; SP[k4 + 3] = 0.78 * (1 + 0.06 * Math.sin(this.t * 9)); SQ[k4] = b * 0.15; SQ[k4 + 1] = SPRITE_CELLS.fear; SQ[k4 + 2] = 0; SQ[k4 + 3] = 0; SC[k4] = 1; SC[k4 + 1] = 1; SC[k4 + 2] = 1; SC[k4 + 3] = 0.95; }
         iconY += 0.7;
       }
       if (mask & (1 << KEYS.weaken)) {
         const p = 0.65 + 0.35 * Math.sin(this.t * 4 + r.seed);
         const o = sprites.alloc();
-        if (o >= 0) { const k4 = o * 4; SP[k4] = x; SP[k4 + 1] = iconY + 0.12; SP[k4 + 2] = z; SP[k4 + 3] = 0.52; SQ[k4] = 0; SQ[k4 + 1] = SPRITE_CELLS.weaken; SQ[k4 + 2] = 0; SQ[k4 + 3] = 0; SC[k4] = 1; SC[k4 + 1] = 1; SC[k4 + 2] = 1; SC[k4 + 3] = 0.9 * p; }
+        if (o >= 0) { const k4 = o * 4; SP[k4] = x; SP[k4 + 1] = gy + iconY + 0.12; SP[k4 + 2] = z; SP[k4 + 3] = 0.52; SQ[k4] = 0; SQ[k4 + 1] = SPRITE_CELLS.weaken; SQ[k4 + 2] = 0; SQ[k4 + 3] = 0; SC[k4] = 1; SC[k4 + 1] = 1; SC[k4 + 2] = 1; SC[k4 + 3] = 0.9 * p; }
       }
     }
     this.crust.count = crustN;

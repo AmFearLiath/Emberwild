@@ -50,9 +50,13 @@ const GradingShader = {
       c = max(exp2(lc * contrast + log2(0.18)) - 1e-4, 0.0);
       float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
       c = mix(vec3(l), c, saturation) * tint;
+      // Preserve black and HDR peaks while separating cool recesses from warm midtones.
+      float shadow = 1.0 - smoothstep(0.0, 0.19, l);
+      c *= 1.0 + shadow * vec3(0.12, 0.22, 0.37);
+      c += min(l, 0.04) * shadow * vec3(0.03, 0.06, 0.11);
       // vignette
       vec2 d = vUv - 0.5; d.x *= aspect * 0.75;
-      float v = smoothstep(0.95, 0.25, length(d));
+      float v = 1.0 - smoothstep(0.25, 0.95, length(d));
       c *= mix(1.0 - vignette, 1.0, v);
       // player brightness: gamma on the [0,1] part (lifts dark scenes, keeps highlights) + a mild exposure step
       if (userBright != 1.0) { vec3 cl = min(c, 1.0); c = (c - cl + pow(cl, vec3(1.0 / userBright))) * mix(1.0, userBright, 0.35); }
@@ -76,8 +80,33 @@ const SanitizeShader = {
   fragmentShader: /* glsl */`
     uniform sampler2D tDiffuse;
     varying vec2 vUv;
+    #ifdef CONTACTS
+    uniform highp sampler2D sceneDepth;
+    uniform vec2 clipRange;
+    float eyeDepth(vec2 uv) {
+      float d = texture2D(sceneDepth, uv).x;
+      return clipRange.x * clipRange.y / mix(clipRange.y, clipRange.x, d);
+    }
+    // Opposed samples cancel the slope of a flat floor. Reject distant silhouettes.
+    float contactShade() {
+      float z = eyeDepth(vUv);
+      vec2 texel = 1.0 / vec2(textureSize(sceneDepth, 0));
+      float shade = 0.0;
+      for (int i=0; i<4; i++) {
+        float a = float(i) * 0.785398;
+        vec2 stepUV = vec2(cos(a), sin(a)) * texel * clamp(120.0 / z, 2.0, 10.0);
+        vec2 dz = z - vec2(eyeDepth(vUv+stepUV), eyeDepth(vUv-stepUV));
+        vec2 w = 1.0 - smoothstep(vec2(0.35), vec2(1.2), abs(dz));
+        shade += smoothstep(0.025, 0.2, dot(dz,w));
+      }
+      return 1.0 - 0.085 * shade;
+    }
+    #endif
     void main() {
       vec4 c = texture2D(tDiffuse, vUv);
+      #ifdef CONTACTS
+        c.rgb *= contactShade();
+      #endif
       if (any(isnan(c)) || any(isinf(c))) c = vec4(0.0, 0.0, 0.0, 1.0);
       gl_FragColor = vec4(min(c.rgb, vec3(48.0)), c.a);
     }`,
@@ -85,21 +114,30 @@ const SanitizeShader = {
 
 /** Zeichnet die Szene in einen eigenen (geglätteten) Puffer und kopiert sie bereinigt in den Lesepuffer der Nachbearbeitung. */
 class ScenePass extends Pass {
-  constructor(width, height, samples) {
+  constructor(width, height, samples, contacts) {
     super();
     this.needsSwap = false;
     this.target = new THREE.WebGLRenderTarget(width, height, {
       type: THREE.HalfFloatType, samples,
       stencilBuffer: true,   // hero x-ray silhouette (render/heroXray.js) masks the hero's own visible pixels
-      resolveDepthBuffer: false, resolveStencilBuffer: false,
+      resolveDepthBuffer: contacts, resolveStencilBuffer: contacts,
     });
     this.material = new THREE.ShaderMaterial({ ...SanitizeShader, uniforms: { tDiffuse: { value: this.target.texture } }, depthTest: false, depthWrite: false });
+    if (contacts) {
+      const depth = new THREE.DepthTexture(width, height, THREE.UnsignedInt248Type);
+      depth.format = THREE.DepthStencilFormat;
+      this.target.depthTexture = depth;
+      this.material.defines.CONTACTS = 1;
+      this.material.uniforms.sceneDepth = { value: depth };
+      this.material.uniforms.clipRange = { value: new THREE.Vector2() };
+    }
     this.quad = new FullScreenQuad(this.material);
   }
 
   setSize(w, h) { this.target.setSize(Math.max(1, w), Math.max(1, h)); }
 
   render(renderer, writeBuffer, readBuffer) {
+    this.material.uniforms.clipRange?.value.set(G.camera.near, G.camera.far);
     renderer.setRenderTarget(this.target);
     renderer.clear();
     renderer.render(G.scene, G.camera);
@@ -136,7 +174,7 @@ export class PostFX {
     const size = r.getDrawingBufferSize(new THREE.Vector2());
     const rt = new THREE.WebGLRenderTarget(Math.max(1, size.x), Math.max(1, size.y), { type: THREE.HalfFloatType, depthBuffer: false });
     const composer = new EffectComposer(r, rt);
-    this.scenePass = new ScenePass(Math.max(1, size.x), Math.max(1, size.y), preset.msaa || 0);
+    this.scenePass = new ScenePass(Math.max(1, size.x), Math.max(1, size.y), preset.msaa || 0, preset.name === 'high');
     composer.addPass(this.scenePass);
 
     this.bokeh = new BokehPass(G.scene, G.camera, { focus: this.dofParams.focus, aperture: this.dofParams.aperture, maxblur: this.dofParams.maxblur });

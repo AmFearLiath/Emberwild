@@ -279,7 +279,13 @@ export class QuestMarkers {
       this.gem.rotation.y = this.gemHalo.rotation.y = now * 1.6;
       const pulse = 0.5 + 0.5 * Math.sin(now * 3.1);
       this.ring.scale.setScalar(0.75 + pulse * 0.25 + (f.r ? Math.min(1.2, f.r / 6) : 0));
-      this.ring.material.opacity = 0.22 + 0.25 * (1 - pulse);
+      // Keep the distant beacon, then reveal the character as the hero approaches.
+      const far = THREE.MathUtils.smoothstep(dist, 4, 14);
+      const size = 0.54 + 0.46 * far;
+      this.gem.scale.set(size, size * 1.7, size);
+      this.gemHalo.material.opacity = 0.045 + 0.235 * far;
+      this.gem.material.color.copy(GOLD).multiplyScalar(0.52 + 0.48 * far);
+      this.ring.material.opacity = (0.22 + 0.25 * (1 - pulse)) * (0.56 + 0.44 * far);
       this.shaft.material.opacity = dist < 6 ? 0.04 : 0.1;
     }
     // chevron: 1.7 m from the hero toward the objective, hidden once close

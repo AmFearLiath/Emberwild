@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { root, outlineMaterial } from './common.js';
+import { groundY } from '../world/ground.js';
 
 const _v = new THREE.Vector3();
 const REACH = 0.9;          // m beyond the object's radius: close enough to use it
@@ -74,13 +75,14 @@ export class Interact {
       if (!this.isEnabled(h)) continue;
       const dx = h.x - px, dz = h.z - pz;
       if (dx * dx + dz * dz > 40 * 40) continue;
+      const gy = groundY(h.x, h.z);
       // screen-space test: an ellipse around the projected body (base → label height)
-      _v.set(h.x, h.y * 0.5, h.z).project(G.camera);
+      _v.set(h.x, gy + h.y * 0.5, h.z).project(G.camera);
       if (_v.z > 1) continue;
       const cx = (_v.x * 0.5 + 0.5) * W, cy = (-_v.y * 0.5 + 0.5) * H;
-      _v.set(h.x + h.r, h.y * 0.5, h.z).project(G.camera);
+      _v.set(h.x + h.r, gy + h.y * 0.5, h.z).project(G.camera);
       const rpx = Math.max(18, Math.abs((_v.x * 0.5 + 0.5) * W - cx) * 1.15);
-      _v.set(h.x, h.y, h.z).project(G.camera);
+      _v.set(h.x, gy + h.y, h.z).project(G.camera);
       const ry = Math.max(18, Math.abs((-_v.y * 0.5 + 0.5) * H - cy) * 1.25);
       const ex = (mx - cx) / rpx, ey = (my - cy) / ry;
       let d = ex * ex + ey * ey;
@@ -193,7 +195,7 @@ export class Interact {
   _draw(ctx) {
     const h = this.hovered;
     if (!h || G.state !== 'playing') return;
-    _v.set(h.x, h.y + 0.35, h.z).project(G.camera);
+    _v.set(h.x, groundY(h.x, h.z) + h.y + 0.35, h.z).project(G.camera);
     if (_v.z > 1) return;
     const W = window.innerWidth, H = window.innerHeight;
     const x = (_v.x * 0.5 + 0.5) * W, y = (-_v.y * 0.5 + 0.5) * H;

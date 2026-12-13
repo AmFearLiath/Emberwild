@@ -22,6 +22,7 @@ import { rules } from '../core/rules.js';
 import {
   RARITY_ORDER, RARITY_HEX, RARITY_RIM, RARITY_DISC, GOLD_HEX, itemParts, itemScale, itemThick, goldModel, hexToRgb, isEventRarity,
 } from './visuals.js';
+import { groundY } from '../world/ground.js';
 
 const TAU = Math.PI * 2;
 export const LOOT = {
@@ -834,7 +835,7 @@ export class LootSystem {
     _c.set(rec.cx, rec.cy, rec.cz);
     _v.copy(_c).applyQuaternion(_q).multiplyScalar(scale);
     // (rec.x, rec.z) is the drop's visual centre on the ground; it rotates about its own centre
-    _p.set(rec.x - _v.x, rec.y + _c.y - _v.y, rec.z - _v.z);
+    _p.set(rec.x - _v.x, groundY(rec.x, rec.z) + rec.y + _c.y - _v.y, rec.z - _v.z);
     _F.compose(_p, _q, _s.set(scale, scale, scale));
     const rim = rec.rim;
     const hk = hovered ? 1.9 : 1;

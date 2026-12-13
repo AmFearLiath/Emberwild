@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { PlayerModel } from '../entities/playerModel.js';
 import { BotBrain } from './brain.js';
+import { groundY } from '../world/ground.js';
 
 const PAIR = { ironclad: 'hexweaver', hexweaver: 'ironclad', gravecaller: 'ironclad' };
 const NAMES = { ironclad: 'Brann der Glutwächter', hexweaver: 'Isolde die Fadenweberin', gravecaller: 'Morwen die Echoruferin' };
@@ -371,7 +372,8 @@ export class Companion {
   _sync() {
     const a = this.actor;
     if (!a) return;
-    a.group.position.set(a.pos.x, 0, a.pos.z);
+    a.pos.y = groundY(a.pos.x, a.pos.z);
+    a.group.position.copy(a.pos);
     a.group.rotation.y = a.rot;
     a.group.visible = G.state !== 'menu';
   }
@@ -381,7 +383,7 @@ export class Companion {
     const a = this.actor;
     if (!a || !a.alive || !G.camera || !(G.state === 'playing' || G.state === 'paused')) return;
     if (G.ui?.nameplates && G.ui.nameplates.enabled === false) return;
-    const v = new THREE.Vector3(a.pos.x, a.height + 0.6, a.pos.z).project(G.camera);
+    const v = new THREE.Vector3(a.pos.x, (a.pos.y || 0) + a.height + 0.6, a.pos.z).project(G.camera);
     if (v.z > 1) return;
     const x = (v.x * 0.5 + 0.5) * window.innerWidth, y = (-v.y * 0.5 + 0.5) * window.innerHeight;
     ctx.save();

@@ -338,3 +338,22 @@ input[type="checkbox"].ew-checkbox,
   background: linear-gradient(180deg, rgba(245, 205, 112, 0.8), rgba(204, 154, 68, 0.85));
 }
 
+
+/* Gemeinsame Interaktionsfarben für Spiel, Portal und Werkzeuge. */
+:root {
+  --va-gold: #efbd68;
+  --va-rim: #786044;
+  --va-panel: #201e1c;
+  --va-ink: #fff1d2;
+  --va-motion: 140ms;
+}
+body :is(button, a[href], input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--va-gold);
+  outline-offset: 2px;
+}
+:where(.btn,.ew-icon-btn,.ew-workshop-btn,.ew-build-tool-btn,.de-btn,.v-btn) {
+  transition: color var(--va-motion), border-color var(--va-motion), background-color var(--va-motion);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --va-motion: 0ms; }
+}

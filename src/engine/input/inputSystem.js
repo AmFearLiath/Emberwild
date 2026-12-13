@@ -27,6 +27,7 @@ const BLOCK_DEFAULT = new Set(['Tab', 'Space', 'AltLeft', 'AltRight', 'F1', 'F2'
   'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backquote']);
 
 const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const stepPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const caster = new THREE.Raycaster();
 const hit = new THREE.Vector3();
 const flatDir = new THREE.Vector3();
@@ -374,7 +375,18 @@ export class Input {
     caster.setFromCamera({ x: ndcX, y: ndcY }, G.camera);
     const ray = caster.ray;
     const anchor = G.player?.pos || G.cam?.focus || ray.origin;
-    const got = ray.intersectPlane(groundPlane, hit) !== null;
+    let got;
+    if (G.nav?.ground && G.state !== 'menu') {
+      // Ebene mit Höhen: die Bodenhöhe am Treffer nachführen, bis Strahl und Boden zusammenpassen
+      stepPlane.constant = -(anchor.y || 0);
+      got = ray.intersectPlane(stepPlane, hit) !== null;
+      for (let i = 0; got && i < 4; i++) {
+        const gy = G.nav.ground(hit.x, hit.z);
+        if (Math.abs(gy + stepPlane.constant) < 0.02) break;
+        stepPlane.constant = -gy;
+        got = ray.intersectPlane(stepPlane, hit) !== null;
+      }
+    } else got = ray.intersectPlane(groundPlane, hit) !== null;
     const far = got && G.cam?.activeView === 'third' && Math.hypot(hit.x - anchor.x, hit.z - anchor.z) > MAX_PICK_RANGE;
     this.groundClamped = false;
     if (got && !far) { out.copy(hit); return true; }

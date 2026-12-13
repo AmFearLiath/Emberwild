@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { FX_UNIFORMS, FOG_VERT, FOG_FRAG, fxBudget, linColor, dynAttr, uploadRange } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 const CAP = 48;
 const SEG = 28;
@@ -134,7 +135,7 @@ export class SlashSystem {
     it.active = true; it.t = t0; it.dur = dur;
     const o = idx * 4;
     const A = this.aA.array, B = this.aB.array, C = this.aC.array, D = this.aD.array;
-    A[o] = x; A[o + 1] = y; A[o + 2] = z; A[o + 3] = rot;
+    A[o] = x; A[o + 1] = y + groundY(x, z); A[o + 2] = z; A[o + 3] = rot;
     B[o] = radius; B[o + 1] = arc; B[o + 2] = width; B[o + 3] = tilt;
     C[o] = t0 / dur; C[o + 1] = dir; C[o + 2] = Math.random(); C[o + 3] = heavy;
     const c = linColor(color);

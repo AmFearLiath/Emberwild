@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { ORB, LIGHTS } from './tuning.js';
+import { groundY } from '../world/ground.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
 const REST_Y = 0.5;
@@ -110,7 +111,7 @@ export class Orbs {
     for (const o of this.live) {
       const fade = Math.min(1, (ORB.life - o.t) / 1.5) * Math.min(1, o.t / 0.12 + 0.2);
       const pulse = 1 + 0.1 * Math.sin(o.t * 5 + o.phase);
-      _p.set(o.x, o.y, o.z);
+      _p.set(o.x, o.y + groundY(o.x, o.z), o.z);
       _s.setScalar(fade * pulse);
       _m.compose(_p, _q.identity(), _s);
       this.core.setMatrixAt(n, _m);

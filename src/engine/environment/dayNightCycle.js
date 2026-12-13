@@ -17,14 +17,14 @@ const OUTDOOR = new Set(['town', 'greyfields', 'province']);
 
 /** Tagesstimmung: klarer, leicht diesiger Himmel über dem Tal (ein Gebiet kann einzelne Werte über palette.day ändern). */
 const DAY = {
-  hemiSky: 0xb2cbe6, hemiGround: 0x5c5840, hemiIntensity: 1.45,
+  hemiSky: 0xaccbf2, hemiGround: 0x76604d, hemiIntensity: 1.45,
   sun: 0xffecca, sunIntensity: 4.7,
   fog: 0xa6bacb, fogDensity: 0.0068,
   horizon: 0xc3d6e6, zenith: 0x3b72b6,
   saturation: 1.04, vignette: 0.26,
 };
 /** Morgen- und Abendrot. */
-const WARM = { sun: 0xff9a55, hemiSky: 0xc9a494, fog: 0xa5846f, horizon: 0xf0a670, zenith: 0x4f5c9c };
+const WARM = { sun: 0xffad66, hemiSky: 0x92acd6, fog: 0xa5846f, horizon: 0xf0a670, zenith: 0x4f5c9c };
 
 const _a = new THREE.Color(), _b = new THREE.Color(), _w = new THREE.Color();
 const _v = new THREE.Vector3(), _m = new THREE.Vector3();

@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { fxBudget } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 const ELEMENT_COLORS = {
   physical: '#f6f1e8', fire: '#ff9a3a', frost: '#7fe0ff', lightning: '#fff4a0', shadow: '#c48cff', poison: '#a8e050', holy: '#ffe9a0',
@@ -76,7 +77,7 @@ export class DamageNumbers {
     let n;
     if (this.items.length >= cap || !this.free.length) { n = this.items.shift(); }
     else n = this.free.pop();
-    n.x = x; n.y = y; n.z = z; n.ox = 0; n.oy = 0; n.t = 0; n.pop = 0; n.kind = kind; n.color = color; n.value = num;
+    n.x = x; n.y = y + groundY(x, z); n.z = z; n.ox = 0; n.oy = 0; n.t = 0; n.pop = 0; n.kind = kind; n.color = color; n.value = num;
     n.target = tgt; n.merges = 0; n.size = opts.dot ? 0.82 : 1; n.seed = Math.random() * 6.28;
     n.text = opts.text ? String(opts.text) : kind === 3 ? '+' + fmt(num) : (typeof value === 'number' ? fmt(num) : String(value));
     const side = Math.random() < 0.5 ? -1 : 1;

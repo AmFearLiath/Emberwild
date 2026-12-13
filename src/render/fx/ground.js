@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { FX_UNIFORMS } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 // plane in XZ, local +Y(uv up) → world +Z, double-sided
 const PLANE = new THREE.PlaneGeometry(1, 1).rotateX(Math.PI / 2);
@@ -186,14 +187,14 @@ export class GroundFX {
     if (shape === 'line' || shape === 'rect') {
       const len = o.length ?? m.userData.length ?? 6, w = o.width ?? m.userData.width ?? 1.5;
       m.userData.length = len; m.userData.width = w;
-      if (shape === 'line') m.position.set(x + Math.sin(yaw) * len / 2, 0.04, z + Math.cos(yaw) * len / 2);
-      else m.position.set(x, 0.04, z);
+      if (shape === 'line') m.position.set(x + Math.sin(yaw) * len / 2, groundY(x, z) + 0.04, z + Math.cos(yaw) * len / 2);
+      else m.position.set(x, groundY(x, z) + 0.04, z);
       m.scale.set(w, 1, len);
       u.uSize.value.set(w, len);
     } else {
       const r = o.r ?? m.userData.r ?? 2;
       m.userData.r = r;
-      m.position.set(x, 0.04, z);
+      m.position.set(x, groundY(x, z) + 0.04, z);
       m.scale.set(r * 2, 1, r * 2);
       u.uSize.value.set(r * 2, r * 2);
     }
@@ -254,7 +255,7 @@ export class GroundFX {
     m.material.uniforms.uColor.value.set(color).multiplyScalar(opts.intensity ?? 2.5);
     m.material.uniforms.uThick.value = opts.thickness ?? 0.18;
     m.material.uniforms.uAlpha.value = 1;
-    m.position.set(x, 0.05 + (opts.y || 0), z);
+    m.position.set(x, groundY(x, z) + 0.05 + (opts.y || 0), z);
     const r0 = opts.startRadius ?? radius * 0.15;
     m.scale.set(r0 * 2, 1, r0 * 2);
     this.group.add(m);

@@ -47,6 +47,7 @@ export class World {
   }
 
   async _load(areaId, opts) {
+    const live = opts.state !== 'menu' && opts.state !== 'editor';   // Kulisse und Dungeon-Editor: kein Held, kein Banner
     const reg = this.registry.get(areaId);
     if (!reg) throw new Error(`[world] unknown area "${areaId}"`);
     const level = opts.level ?? reg.level;
@@ -104,7 +105,7 @@ export class World {
 
     // place the player
     const p = G.player;
-    if (p && opts.state !== 'menu') {
+    if (p && live) {
       let spot = null;
       if (opts.x != null && opts.z != null && G.nav && G.nav.isWalkable(opts.x, opts.z, p.radius)) spot = { x: opts.x, z: opts.z, rot: opts.rot ?? Math.PI };
       if (!spot && opts.entry) {
@@ -123,7 +124,7 @@ export class World {
     // Bauwerke jetzt aufstellen (nicht erst bei 'area:enter'): ihre Materialien werden gleich mit übersetzt
     await Promise.all([
       G.settlement?.onAreaEnter?.(areaId)?.catch?.((e) => console.error('[world] settlement.onAreaEnter', e)),
-      opts.state !== 'menu' && G.buildMode?.onAreaEnter?.(areaId)?.catch?.((e) => console.error('[world] buildMode.onAreaEnter', e)),
+      live && G.buildMode?.onAreaEnter?.(areaId)?.catch?.((e) => console.error('[world] buildMode.onAreaEnter', e)),
     ]);
     if (G.animals?.onAreaLoaded) {
       try { await G.animals.onAreaLoaded(areaId); } catch (e) { console.error('[world] animals.onAreaLoaded', e); }
@@ -139,16 +140,16 @@ export class World {
 
     const payload = { id: areaId, level, area: def };
     for (const k of AREA_LISTENERS) { const s = G[k]; if (s && typeof s.onAreaEnter === 'function') { try { s.onAreaEnter(def, built); } catch (e) { console.error(`[world] ${k}.onAreaEnter`, e); } } }
-    G.audio?.music?.setArea(def.music || areaId, { place: areaId === 'catacombs' && level === 3 ? 'cistern' : areaId, biome: areaId === 'province' ? G.playerZone?.biome : null });
+    G.audio?.music?.setArea(def.music || areaId, { place: def.place || (areaId === 'catacombs' && level === 3 ? 'cistern' : areaId), biome: areaId === 'province' ? G.playerZone?.biome : null });
     G.audio?.ambience?.setArea(def.ambience || areaId);
     G.events.emit('area:enter', payload);
 
     if (showLoading) { G.ui.loading.progress(1, G.t?.('loading.ready') || 'Bereit!'); await G.ui.loading.hide(); }
     setState(opts.state || 'playing');
-    if (G.character && opts.state !== 'menu') {
+    if (G.character && live) {
       G.character.location = { area: areaId, level, x: G.player.pos.x, z: G.player.pos.z, playerZone: G.playerZone };
       const areaName = G.t?.(`areas.${areaId}`) || def.name;
-      if (areaName && G.ui && G.ui.banner) G.ui.banner(areaName, level > 1 ? `${G.t?.('common.level') || 'Level'} ${level}` : (G.t?.(`areas_sub.${areaId}`) || def.subtitle || ''));
+      if (areaName && G.ui && G.ui.banner) G.ui.banner(areaName, def.dungeon ? def.subtitle : level > 1 ? `${G.t?.('common.level') || 'Level'} ${level}` : (G.t?.(`areas_sub.${areaId}`) || def.subtitle || ''));
     }
     return this.current;
   }
@@ -215,7 +216,8 @@ export class World {
     if (!inside) { this._triggerArmed = true; return; }
     if (!this._triggerArmed) return;
     this._triggerArmed = false;
-    if (!inside.locked && inside.to && this.registry.has(inside.to)) {
+    if (inside.go) inside.go();   // Dungeons regeln ihre Ausgänge selbst (src/dungeon/run.js)
+    else if (!inside.locked && inside.to && this.registry.has(inside.to)) {
       // pass 5: multi-level areas — an entrance may name the target level and the arrival entrance id there
       // ({to: 'catacombs', level: 2, entry: 'up'}); without them the target's registered level / source id is used
       this.load(inside.to, {

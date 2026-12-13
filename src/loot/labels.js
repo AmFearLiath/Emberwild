@@ -9,6 +9,7 @@
 // Projection and layout run inside the overlay draw (after the camera update), so labels never lag the 3D drops.
 import { G } from '../core/G.js';
 import { RARITY_CSS, RARITY_ORDER, GOLD_CSS, isEventRarity } from './visuals.js';
+import { groundY } from '../world/ground.js';
 
 const FONT = '600 13px "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
 const FONT_BIG = '700 14px "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
@@ -146,6 +147,7 @@ export class LootLabels {
   }
 
   _project(x, y, z, out) {
+    y += groundY(x, z);
     const e = this._vp.elements;
     const cx = e[0] * x + e[4] * y + e[8] * z + e[12];
     const cy = e[1] * x + e[5] * y + e[9] * z + e[13];

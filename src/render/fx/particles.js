@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { FX_UNIFORMS, FOG_VERT, FOG_FRAG, fxBudget, linColor, quadGeometry, dynAttr, uploadRange } from './common.js';
 import { BURST_PRESETS } from './presets.js';
+import { groundY } from '../../world/ground.js';
 
 export const SHAPES = { dot: 0, drop: 1, spark: 2, smoke: 3, shard: 4, star: 5, ring: 6, flame: 7, wisp: 8 };
 
@@ -163,7 +164,8 @@ class ParticlePool {
     this.rot = F(); this.rotV = F(); this.hard = F();
     this.stretch = F(); this.shape = F(); this.fin = F(); this.fpow = F();
     this.cx = F(); this.cz = F(); this.orbit = F(); this.pull = F();
-    this.flick = F(); this.floor = new Uint8Array(n); this.land = new Int16Array(n);
+    this.flick = F(); this.floor = new Uint8Array(n); this.gy = F();   // gy: Bodenhöhe am Ort des Ausstoßes
+    this.land = new Int16Array(n);
 
     const geo = quadGeometry();
     this.aPos = dynAttr(n, 3); this.aCol = dynAttr(n, 4); this.aSize = dynAttr(n, 4); this.aVel = dynAttr(n, 4);
@@ -209,7 +211,7 @@ class ParticlePool {
     this.rot[d] = this.rot[s]; this.rotV[d] = this.rotV[s]; this.hard[d] = this.hard[s];
     this.stretch[d] = this.stretch[s]; this.shape[d] = this.shape[s]; this.fin[d] = this.fin[s]; this.fpow[d] = this.fpow[s];
     this.cx[d] = this.cx[s]; this.cz[d] = this.cz[s]; this.orbit[d] = this.orbit[s]; this.pull[d] = this.pull[s];
-    this.flick[d] = this.flick[s]; this.floor[d] = this.floor[s]; this.land[d] = this.land[s];
+    this.flick[d] = this.flick[s]; this.floor[d] = this.floor[s]; this.gy[d] = this.gy[s]; this.land[d] = this.land[s];
   }
 
   update(dt, sys) {
@@ -238,10 +240,10 @@ class ParticlePool {
         this.vy[i] = this.vy[i] * dr - this.grav[i] * dt;
         this.px[i] += this.vx[i] * dt; this.py[i] += this.vy[i] * dt; this.pz[i] += this.vz[i] * dt;
         const fl = this.floor[i];
-        if (fl !== 0 && this.py[i] < 0.03 && this.vy[i] < 0) {
-          if (fl === 1) { this.py[i] = 0.03; this.vy[i] *= -0.3; this.vx[i] *= 0.6; this.vz[i] *= 0.6; }
+        if (fl !== 0 && this.py[i] < this.gy[i] + 0.03 && this.vy[i] < 0) {
+          if (fl === 1) { this.py[i] = this.gy[i] + 0.03; this.vy[i] *= -0.3; this.vx[i] *= 0.6; this.vz[i] *= 0.6; }
           else {
-            this.py[i] = 0.03; this.vy[i] = 0; this.vx[i] = 0; this.vz[i] = 0; this.grav[i] = 0;
+            this.py[i] = this.gy[i] + 0.03; this.vy[i] = 0; this.vx[i] = 0; this.vz[i] = 0; this.grav[i] = 0;
             this.stretch[i] = 0; this.floor[i] = 0;
             // stuck droplets die quickly; some leave a small decal
             const rem = this.maxLife[i] - this.life[i];
@@ -434,7 +436,7 @@ export class ParticleSystem {
 
   _emitP(pr, opts, factor, exact) {
     const c = pr._c || (pr._c = compileLayer(pr));
-    const x = this._ex, y = this._ey, z = this._ez;
+    const x = this._ex, gy = groundY(this._ex, this._ez), y = this._ey + gy, z = this._ez;
     const pool = c.additive ? this.add : this.alpha;
     const rnd = Math.random;
     let count;
@@ -501,7 +503,7 @@ export class ParticleSystem {
       pool.orbit[i] = c.hasOrbit ? (c.orbit0 + rnd() * (c.orbit1 - c.orbit0)) * c.orbitSign : 0;
       pool.pull[i] = c.pull;
       pool.flick[i] = c.flicker;
-      pool.floor[i] = c.floor;
+      pool.floor[i] = c.floor; pool.gy[i] = gy;
       pool.land[i] = c.landIdx;
     }
     return made;

@@ -98,7 +98,7 @@ function socketPos(p, name, lx = 0, ly = 0, lz = 0, out = _v) {
   const w = socketPos._w || (socketPos._w = new (p.pos.constructor)());
   w.set(lx, ly, lz);
   s.localToWorld(w);
-  out.x = w.x; out.y = w.y; out.z = w.z;
+  out.x = w.x; out.y = w.y - (p.pos.y || 0); out.z = w.z;   // über dem Boden
   return out;
 }
 

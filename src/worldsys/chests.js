@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { AREA_VARIANTS } from '../entities/monsters/types.js';
 import { cloneNode, root, addCollider, removeCollider, placeId, isUsed, markUsed, rollCtx, areaLevel, hash01, TAU, clamp, isGlow } from './common.js';
+import { groundY } from '../world/ground.js';
 
 const TYPES = {
   normal: { piece: 'chest_normal', label: 'Weathered Chest', color: '#e0d2b0', light: null, r: 0.6 },
@@ -43,7 +44,7 @@ export class Chests {
     if (!obj) return null;
     const id = opts.id || placeId('chest_' + T, x, z);
     const rot = opts.rot ?? hash01(id) * TAU;
-    obj.position.set(x, 0, z);
+    obj.position.set(x, groundY(x, z), z);
     obj.rotation.y = rot;
     obj.name = 'chest_' + T;
     let lid = null;
@@ -58,6 +59,7 @@ export class Chests {
     });
     root().add(obj);
     const rec = {
+      guard: opts.guard, onOpen: opts.onOpen, loot: opts.loot,   // Dungeons: Schloss, Signal, fester Inhalt
       id, type: T, x, z, rot, obj, lid, glows, level: opts.level || null, opened: false, opening: -1, state: 'closed',
       collider: addCollider(x, z, D.r * 0.85), handle: null, light: null, pos: { x, z },
     };
@@ -69,8 +71,8 @@ export class Chests {
       if (rec.light) { rec.light.remove?.(); rec.light = null; }
     } else if (G.interact) {
       rec.handle = G.interact.add({
-        id: 'c:' + id, x, z, r: D.r, y: 1.0, label: D.label, color: D.color, object: obj,
-        sub: T === 'cursed' ? 'Something inside is breathing' : '',
+        id: 'c:' + id, x, z, r: D.r, y: 1.0, label: opts.label || D.label, color: D.color, object: obj,
+        sub: opts.sub ? opts.sub : T === 'cursed' ? 'Something inside is breathing' : '',
         enabled: () => rec.state === 'closed',
         onUse: () => this.open(rec),
       });
@@ -106,7 +108,7 @@ export class Chests {
   }
 
   open(rec) {
-    if (!rec || rec.state !== 'closed') return false;
+    if (!rec || rec.state !== 'closed' || (rec.guard && !rec.guard())) return false;
     const p = G.player;
     if (p) { p.rot = Math.atan2(rec.x - p.pos.x, rec.z - p.pos.z); p.lockMovement?.(0.35); p.model?.play?.('Cast', { once: true, fade: 0.06 }); }
     if (rec.type === 'cursed') return this._startAmbush(rec);
@@ -121,6 +123,7 @@ export class Chests {
     this.opened++;
     markUsed(rec.id);
     G.events.emit('chest:opened', { chest: rec, kind: rec.type });
+    rec.onOpen?.(rec);
     const front = { x: rec.x + Math.sin(rec.rot) * 0.6, z: rec.z + Math.cos(rec.rot) * 0.6 };
     const col = rec.type === 'ornate' ? 0xffc870 : rec.type === 'cursed' ? 0x8cff6a : 0xffd9a0;
     G.fx?.lightFlash?.(rec.x, 1.2, rec.z, col, rec.type === 'normal' ? 10 : 18, 6, 0.45);
@@ -128,13 +131,14 @@ export class Chests {
     if (rec.type !== 'normal') G.fx?.ring?.(rec.x, rec.z, col, 2.6, 0.5, { startRadius: 0.4, thickness: 0.25, intensity: 1.4 });
     G.cam?.shake?.(0.06, 0.1);
     // loot pops out of the front when the lid is up
-    this.timers.push({ t: 0.32, fn: () => {
+    const roll = () => {
       if (!G.items || !G.items.rollChest || !G.loot) return;
       try {
         const drops = G.items.rollChest(rollCtx({ kind: rec.type, level: Math.max(rec.level || 0, rollCtx().level) }));
         G.loot.spawnDrops(drops, front.x, front.z, { consumables: true, fromX: rec.x - Math.sin(rec.rot), fromZ: rec.z - Math.cos(rec.rot), rank: rec.type === 'normal' ? 'champion' : 'rare', fountain: true });
       } catch (e) { console.error('[chests] loot', e); }
-    } });
+    };
+    this.timers.push({ t: 0.32, fn: () => (rec.loot ? rec.loot(rec, front, roll) : roll()) });
   }
 
   // ------------------------------------------------------------------ cursed chest ambush

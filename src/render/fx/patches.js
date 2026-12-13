@@ -4,19 +4,20 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { FX_UNIFORMS, FOG_VERT, FOG_FRAG, NOISE_GLSL, fxBudget, dynAttr, uploadRange, premultipliedBlend } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 const CAP = 48;
 export const PATCH_KINDS = { fire: 0, frost: 1, poison: 2, water: 3, lava: 4 };
 
 const VERT = /* glsl */`
   attribute vec4 iA;   // x, z, radius, kind
-  attribute vec4 iB;   // alpha, seed, intensity, unused
+  attribute vec4 iB;   // alpha, seed, intensity, Bodenhöhe
   varying vec2 vP;
   varying vec4 vA;
   varying vec4 vB;
   ${FOG_VERT}
   void main() {
-    vec3 wp = vec3(iA.x + position.x * iA.z, 0.03 + iA.w * 0.002, iA.y + position.z * iA.z);
+    vec3 wp = vec3(iA.x + position.x * iA.z, iB.w + 0.03 + iA.w * 0.002, iA.y + position.z * iA.z);
     vec4 mv = viewMatrix * vec4(wp, 1.0);
     gl_Position = projectionMatrix * mv;
     vP = position.xz;
@@ -184,7 +185,7 @@ export class PatchSystem {
       const budget = fxBudget().patchFlames;
       for (let i = 0; i < n && this.flamesUsed < budget; i++) {
         const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * r * 0.55;
-        const f = fx.flames.add(x + Math.cos(a) * d, 0, z + Math.sin(a) * d, { scale: 0.65 + Math.random() * 0.3, intensity: 0 });
+        const f = fx.flames.add(x + Math.cos(a) * d, groundY(x, z), z + Math.sin(a) * d, { scale: 0.65 + Math.random() * 0.3, intensity: 0 });
         if (f) { p.flames.push(f); this.flamesUsed++; }
       }
     }
@@ -196,6 +197,7 @@ export class PatchSystem {
     const i = this.items.indexOf(p), o = i * 4;
     const A = this.aA.array;
     A[o] = p.x; A[o + 1] = p.z; A[o + 2] = p.r; A[o + 3] = PATCH_KINDS[p.kind];
+    this.aB.array[o + 3] = groundY(p.x, p.z);
     for (const e of p.emitters) { e.set(p.x, 0.05, p.z); e.setRadius(p.r * 0.8); }
     if (p.light) p.light.set({ x: p.x, z: p.z, distance: p.r * 2.2 + 3 });
   }

@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { cloneNode, kitNode, root, addCollider, removeCollider, clearOfObjects, TAU } from './common.js';
+import { groundY } from '../world/ground.js';
 
 const COOLDOWN = 30;
 const ENTER_R = 0.95;
@@ -103,7 +104,7 @@ export class Portal {
   // ------------------------------------------------------------------ objects
   _make(x, z, rot, opts = {}) {
     const g = new THREE.Group();
-    g.position.set(x, 0, z);
+    g.position.set(x, groundY(x, z), z);
     g.rotation.y = rot;
     const inArch = Boolean(opts.inArch);
     let mat, disc;

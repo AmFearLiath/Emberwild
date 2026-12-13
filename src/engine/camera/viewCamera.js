@@ -407,10 +407,8 @@ export class ViewCamera {
       const lift = this.heroLift * (this.distance / 22);   // Held leicht über die Bildmitte schieben
       this.focus.x += Math.sin(this.yaw) * lift;
       this.focus.z += Math.cos(this.yaw) * lift;
-      this.focus.y = prof.focusY;
-    } else {
-      this.focus.y = this.target.y + prof.focusY;
     }
+    this.focus.y = this.target.y + prof.focusY;
 
     // Kamera auf der Kugel um den Blickpunkt
     const cp = Math.cos(this.pitch);

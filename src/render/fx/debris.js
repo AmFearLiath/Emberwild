@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { G } from '../../core/G.js';
 import { fxBudget, uploadAttr } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 const GRAV = 22;
 const HERO_CLEAR = 1.5;   // m: resting debris this close to the hero sinks away early (see update)
@@ -192,7 +193,7 @@ export class DebrisSystem {
       // physics centre = origin + R * (S * centre)
       _v.set(K.cx * K.sx[i], K.cy * K.sy[i], K.cz * K.sz[i]).applyQuaternion(_q.set(K.qx[i], K.qy[i], K.qz[i], K.qw[i]));
       const jy = builtIn && imp.vx === undefined ? Math.random() * 0.3 : 0;
-      K.px[i] = x + _v.x; K.py[i] = y + _v.y + jy; K.pz[i] = z + _v.z;
+      K.px[i] = x + _v.x; K.py[i] = y + _v.y + jy + groundY(x, z); K.pz[i] = z + _v.z;
       if (imp.vx !== undefined || imp.vy !== undefined || imp.vz !== undefined) {
         K.vx[i] = imp.vx || 0; K.vy[i] = imp.vy || 0; K.vz[i] = imp.vz || 0;
       } else {
@@ -222,7 +223,7 @@ export class DebrisSystem {
     const m = src && src.isMatrix4 ? src : src && src.matrixWorld ? src.matrixWorld : null;
     if (!m) return 0;
     m.decompose(_p, _qf, _s);
-    return this.spawn(kindId, _p.x, _p.y, _p.z, { ...opts, count: 1, quat: _qf, scale: opts.scale ?? { x: _s.x, y: _s.y, z: _s.z } });
+    return this.spawn(kindId, _p.x, _p.y - groundY(_p.x, _p.z), _p.z, { ...opts, count: 1, quat: _qf, scale: opts.scale ?? { x: _s.x, y: _s.y, z: _s.z } });
   }
 
   update(dt) {
@@ -256,7 +257,8 @@ export class DebrisSystem {
   _step(K, i, dt, nav) {
     K.vy[i] -= GRAV * dt;
     const nx = K.px[i] + K.vx[i] * dt, nz = K.pz[i] + K.vz[i] * dt;
-    if (nav && K.py[i] < 2.2 && (K.vx[i] !== 0 || K.vz[i] !== 0) && nav.isWalkable(K.px[i], K.pz[i]) && !nav.isWalkable(nx, nz)) {
+    const gy = groundY(K.px[i], K.pz[i]);
+    if (nav && K.py[i] < gy + 2.2 && (K.vx[i] !== 0 || K.vz[i] !== 0) && nav.isWalkable(K.px[i], K.pz[i]) && !nav.isWalkable(nx, nz)) {
       K.vx[i] *= -0.35; K.vz[i] *= -0.35;     // bounce off walls / props
     } else { K.px[i] = nx; K.pz[i] = nz; }
     K.py[i] += K.vy[i] * dt;
@@ -269,7 +271,7 @@ export class DebrisSystem {
     const inv = 1 / Math.sqrt(qx * qx + qy * qy + qz * qz + qw * qw);
     K.qx[i] = qx * inv; K.qy[i] = qy * inv; K.qz[i] = qz * inv; K.qw[i] = qw * inv;
     // ground contact against the oriented box's lowest point
-    const ey = K.extentY(i);
+    const ey = K.extentY(i) + (nav && nav.ground ? groundY(K.px[i], K.pz[i]) : 0);
     if (K.py[i] < ey) {
       K.py[i] = ey;
       if (K.vy[i] < -1.6) {

@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { kitNode, nodeParts, root, addCollider, removeCollider, placeId, hash01, rollCtx, rnd, TAU } from './common.js';
 import { fxBudget } from '../render/fx/common.js';
+import { groundY } from '../world/ground.js';
 
 /**
  * The FX debris budget is shared with gore / bone chunks (a big fight fills it); fragments of a breaking prop must
@@ -77,7 +78,7 @@ export class Destructibles {
     if (!b) return null;
     const rot = opts.rot ?? hash01(id + 'r') * TAU;
     const s = opts.scale ?? 1;
-    const matrix = new THREE.Matrix4().compose(_p.set(x, 0, z), _q.setFromAxisAngle(_up, rot), _s.set(s, s, s));
+    const matrix = new THREE.Matrix4().compose(_p.set(x, groundY(x, z), z), _q.setFromAxisAngle(_up, rot), _s.set(s, s, s));
     const rec = { id, kind: k, piece, x, z, rot, scale: s, r: K.r * s, matrix, alive: true, slot: -1, noLoot: !!opts.noLoot, collider: null, handle: null, hp: 1 };
     // fences: two half-colliders along their 2 m length
     const cs = [];
@@ -111,7 +112,7 @@ export class Destructibles {
 
   _relocate(rec, e, off) {
     Object.assign(rec, { x: e.x, z: e.z, rot: e.rot, hidden: off });
-    rec.matrix.compose(_p.set(e.x, 0, e.z), _q.setFromAxisAngle(_up, e.rot), _s.set(rec.scale, rec.scale, rec.scale));
+    rec.matrix.compose(_p.set(e.x, groundY(e.x, e.z), e.z), _q.setFromAxisAngle(_up, e.rot), _s.set(rec.scale, rec.scale, rec.scale));
     const K = KINDS[rec.kind], c = Math.cos(e.rot), sn = Math.sin(e.rot);
     rec.colliders.forEach((col, i) => {
       const lx = K.long ? (i ? 0.55 : -0.55) : 0;

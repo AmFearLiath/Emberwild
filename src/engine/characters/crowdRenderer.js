@@ -533,7 +533,7 @@ export class CrowdRenderer {
     M[o] = c * k; M[o + 1] = 0; M[o + 2] = -s * k; M[o + 3] = 0;
     M[o + 4] = 0; M[o + 5] = k; M[o + 6] = 0; M[o + 7] = 0;
     M[o + 8] = s * k; M[o + 9] = 0; M[o + 10] = c * k; M[o + 11] = 0;
-    M[o + 12] = m.pos.x + s * k * offZ; M[o + 13] = m.yOff || 0; M[o + 14] = m.pos.z + c * k * offZ; M[o + 15] = 1;
+    M[o + 12] = m.pos.x + s * k * offZ; M[o + 13] = (m.pos.y || 0) + (m.yOff || 0); M[o + 14] = m.pos.z + c * k * offZ; M[o + 15] = 1;
     // m.tint enthält die Grundfarbe der Gegnerart (für die alten Rigs); die Figur ist schon eingefärbt → herausrechnen
     const T = rig.tint.array, tint = m.tint || [1, 1, 1], base = rig.typeTint;
     T[i * 3] = tint[0] / base[0]; T[i * 3 + 1] = tint[1] / base[1]; T[i * 3 + 2] = tint[2] / base[2];

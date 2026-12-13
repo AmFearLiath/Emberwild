@@ -18,6 +18,7 @@ import { setGlow } from '../world/areas/townKit.js';
 import { VillagerAI, VillageClock } from './villagerAI.js?v=82';
 import { pushOutNpc, state as wsState } from '../worldsys/common.js';
 import { hasNpcLook, loadNpcCharacter } from '../engine/characters/characterKit.js';
+import { groundY } from '../world/ground.js';
 
 export const NPC_RIGS = {
   aldric: 'npcSmith', mirela: 'npcMerchant', oda: 'npcHealer', bram: 'npcCaptain',
@@ -229,7 +230,8 @@ export class Npc {
   }
 
   sync() {
-    this.root.position.set(this.pos.x, 0, this.pos.z);
+    this.pos.y = groundY(this.pos.x, this.pos.z);
+    this.root.position.set(this.pos.x, this.pos.y, this.pos.z);
     this.root.rotation.set(0, this.rot, 0);
   }
 
@@ -641,7 +643,7 @@ export class NpcSystem {
   async spawn(id, x, z, rot = 0, opts = {}) {
     const rig = NPC_RIGS[id];
     if (!rig) throw new Error(`[npcs] unknown npc "${id}"`);
-    const fig = await this._loadFigure(id);
+    const fig = await this._loadFigure(opts.like && hasNpcLook(opts.like) ? opts.like : id);
     const root = fig.kit ? fig.root : fig.root.clone(true);
     if (!fig.kit) root.userData = { ...(fig.root.userData || {}) };
     const npc = new Npc(id, root, fig, { ...opts, x, z, rot });
@@ -896,7 +898,7 @@ export class NpcSystem {
     if (!this.list.length && !this.objects.length) return;
     if (G.state !== 'playing' && G.state !== 'paused') return;
     const cam = G.camera, W = window.innerWidth, Hh = window.innerHeight;
-    const proj = (x, y, z) => { _v.set(x, y, z).project(cam); return { x: (_v.x * 0.5 + 0.5) * W, y: (-_v.y * 0.5 + 0.5) * Hh, ok: _v.z < 1 && _v.z > -1 }; };
+    const proj = (x, y, z) => { _v.set(x, y + groundY(x, z), z).project(cam); return { x: (_v.x * 0.5 + 0.5) * W, y: (-_v.y * 0.5 + 0.5) * Hh, ok: _v.z < 1 && _v.z > -1 }; };
     ctx.save();
     ctx.textAlign = 'center';
     // quest marks over givers + barks

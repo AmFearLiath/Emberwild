@@ -12,6 +12,7 @@ import { G } from '../core/G.js';
 import { PlayerModel } from './playerModel.js';
 import { createHeroRing } from './heroMarker.js';
 import { HeroXray } from '../render/heroXray.js';
+import { groundY } from '../world/ground.js';
 
 const TURN_SPEED = 16;          // rad/s
 const ACCEL = 28;               // m/s² toward desired velocity
@@ -358,7 +359,10 @@ export class Player {
   }
 
   _syncVisual() {
-    this.group.position.set(this.pos.x, 0, this.pos.z);
+    // Bodenhöhe: auf Rampen sofort, an Kanten (Sprung, Stoß) weich nachgeführt
+    const gy = groundY(this.pos.x, this.pos.z), d = gy - this.pos.y;
+    this.pos.y = Math.abs(d) < 0.3 || Math.abs(d) > 6 ? gy : this.pos.y + d * 0.22;
+    this.group.position.copy(this.pos);
     this.group.rotation.y = this.rot;
   }
 

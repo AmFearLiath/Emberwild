@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { FX_UNIFORMS, FOG_VERT, FOG_FRAG, fxBudget, linColor, uploadAttr } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 const MAX_BOLTS = 32;
 const MAIN_SEG = 16;            // segments in the main channel
@@ -56,7 +57,7 @@ class BoltHandle {
   constructor(sys, b) { this.sys = sys; this.b = b; this.gen = b.gen; }
   get alive() { return this.b.active && this.b.gen === this.gen; }
   /** Move the endpoints (channelled beams follow their target). */
-  set(x1, y1, z1, x2, y2, z2) { if (this.alive) { const b = this.b; b.a[0] = x1; b.a[1] = y1; b.a[2] = z1; b.e[0] = x2; b.e[1] = y2; b.e[2] = z2; b.regen = 0; } return this; }
+  set(x1, y1, z1, x2, y2, z2) { if (this.alive) { const b = this.b; b.a[0] = x1; b.a[1] = y1 + groundY(x1, z1); b.a[2] = z1; b.e[0] = x2; b.e[1] = y2 + groundY(x2, z2); b.e[2] = z2; b.regen = 0; } return this; }
   remove() { if (this.alive) this.b.active = false; }
 }
 
@@ -126,7 +127,7 @@ export class BoltSystem {
     if (!b) return null;
     if (!b.active) this.live++;
     b.active = true; b.gen++;
-    b.a[0] = x1; b.a[1] = y1; b.a[2] = z1; b.e[0] = x2; b.e[1] = y2; b.e[2] = z2;
+    b.a[0] = x1; b.a[1] = y1 + groundY(x1, z1); b.a[2] = z1; b.e[0] = x2; b.e[1] = y2 + groundY(x2, z2); b.e[2] = z2;
     b.color.copy(linColor(opts.color ?? 0xa8c4ff)).multiplyScalar(opts.intensity ?? 1.2);
     b.width = opts.width ?? 0.22; b.branches = Math.min(MAX_BR, opts.branches ?? 2); b.dur = opts.dur ?? 0.24;
     b.jag = opts.jag ?? 0.5; b.t = 0; b.regen = 0;

@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { assignShadowMaterials } from './shadowMats.js';
 import { G } from '../core/G.js';
+import { groundY } from '../world/ground.js';
 
 const _v = new THREE.Vector3();
 const _right = new THREE.Vector3();
@@ -129,6 +130,7 @@ export class LightPool {
       ttl: opts.ttl ?? 0, age: 0,
       follow: opts.follow || null,
       offsetY: opts.offsetY ?? 0,
+      abs: !!opts.abs,
       shadowNear: opts.shadowNear ?? 0.2,   // point-shadow near plane: geometry closer than this casts nothing
       seed: (this._seed++ * 7.31) % 100,
       alive: true, enabled: opts.enabled ?? true,
@@ -202,7 +204,7 @@ export class LightPool {
     if (this._shadowSweep <= 0 && G.scene) { this._shadowSweep = 2; assignShadowMaterials(G.scene); }
     // focus: player if present, else camera focus
     // im Baumodus und in der Kronensicht wandert die Kamera ohne den Helden: die Lichter folgen ihr
-    const roam = G.buildMode?.active || G.settlement?.crownActive;
+    const roam = G.buildMode?.active || G.settlement?.crownActive || G.dungeonEditor?.active;
     const p = G.player && G.player.pos && G.state !== 'menu' && !roam ? G.player.pos : G.cam ? G.cam.focus : null;
     if (p) this.focus.set(p.x, 0, p.z);
     const t = G.time.realNow;
@@ -284,7 +286,7 @@ export class LightPool {
       l.color.copy(s.color);
       l.distance = s.distance;
       l.decay = s.decay;
-      l.position.set(s.x, s.y, s.z);
+      l.position.set(s.x, s.abs || s.follow || s.anchor ? s.y : s.y + groundY(s.x, s.z), s.z);   // abs: echte Höhe, sonst über dem Boden
       if (l.castShadow) {
         l.shadow.autoUpdate = !l.shadow.map;
         // neuer Besitzer des Platzes: seine Schattenkarte gilt noch für die alte Stelle

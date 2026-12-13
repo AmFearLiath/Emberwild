@@ -11,6 +11,7 @@ import { G } from '../core/G.js';
 import { SHRINES } from '../data/shrines.js';
 import { cloneNode, root, addCollider, removeCollider, placeId, isUsed, markUsed, hash01, TAU, isGlow } from './common.js';
 import { ringTexture } from './waypoints.js';
+import { groundY } from '../world/ground.js';
 
 let _ringGeo = null;
 
@@ -49,7 +50,7 @@ export class Shrines {
     const id = opts.id || placeId('shrine_' + dataId, x, z);
     const rot = opts.rot ?? hash01(id) * TAU;
     const color = new THREE.Color(D.color);
-    base.position.set(x, 0, z); base.rotation.y = rot;
+    base.position.set(x, groundY(x, z), z); base.rotation.y = rot;
     // tint: the neutral glow cells of base runes + crystal take the shrine colour
     const glows = [];
     const tint = (obj) => obj && obj.traverse((o) => {
@@ -68,12 +69,12 @@ export class Shrines {
     });
     tint(base); tint(crystal);
     root().add(base);
-    const cy = 1.12;
+    const cy = 1.12 + groundY(x, z);
     if (crystal) { crystal.position.set(x, cy + 0.1, z); root().add(crystal); }
     // a slowly turning rune ring of the shrine's colour on the ground: reads as "touch me" from afar
     if (!_ringGeo) _ringGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
     const ring = new THREE.Mesh(_ringGeo, new THREE.MeshBasicMaterial({ map: ringTexture(), color, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false }));
-    ring.scale.setScalar(3.4); ring.position.set(x, 0.05, z); ring.renderOrder = 1;
+    ring.scale.setScalar(3.4); ring.position.set(x, groundY(x, z) + 0.05, z); ring.renderOrder = 1;
     root().add(ring);
     const rec = {
       ring,

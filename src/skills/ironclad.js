@@ -22,7 +22,7 @@ function handPos(p, out = _v) {
   const s = p.model && p.model.sockets && p.model.sockets.socket_offhand_L;
   if (s && s.getWorldPosition) {
     const w = s.getWorldPosition(handPos._w || (handPos._w = new (p.pos.constructor)()));
-    out.x = w.x; out.y = Math.max(0.6, w.y); out.z = w.z;
+    out.x = w.x; out.y = Math.max(0.6, w.y - (p.pos.y || 0)); out.z = w.z;
   } else { out.x = p.pos.x + Math.sin(p.rot) * 0.5; out.y = 1.25; out.z = p.pos.z + Math.cos(p.rot) * 0.5; }
   return out;
 }

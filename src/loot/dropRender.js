@@ -9,6 +9,7 @@
 //   r.begin(); r.push(prim, matrix4, tintRGB, glowRGBA); r.disc(x, z, radius, rgb | null, shadowAlpha); r.end();
 import * as THREE from 'three';
 import { G } from '../core/G.js';
+import { groundY } from '../world/ground.js';
 
 export const EQUIP_GLB = 'assets/models/equipment.glb';
 const START_CAP = 64;
@@ -200,13 +201,13 @@ export class DropRenderer {
     const _m = this._dm || (this._dm = new THREE.Matrix4());
     if (shadowA > 0.01 && this._sn < DISC_CAP) {
       const e = _m.elements;
-      _m.makeScale(r * 2, 1, r * 2); e[12] = x; e[13] = 0.025; e[14] = z;
+      _m.makeScale(r * 2, 1, r * 2); e[12] = x; e[13] = 0.025 + groundY(x, z); e[14] = z;
       const i = this._sn++;
       _m.toArray(this.shadow.instanceMatrix.array, i * 16);
       const c = this.shadow.instanceColor.array; c[i * 3] = c[i * 3 + 1] = c[i * 3 + 2] = shadowA; // r → alpha (patched shader)
     }
     if (rgb && gi > 0.01 && this._gn < DISC_CAP) {
-      _m.makeScale(gr * 2, 1, gr * 2); _m.elements[12] = x; _m.elements[13] = 0.035; _m.elements[14] = z;
+      _m.makeScale(gr * 2, 1, gr * 2); _m.elements[12] = x; _m.elements[13] = 0.035 + groundY(x, z); _m.elements[14] = z;
       const i = this._gn++;
       _m.toArray(this.glowDisc.instanceMatrix.array, i * 16);
       const c = this.glowDisc.instanceColor.array; c[i * 3] = rgb[0] * gi; c[i * 3 + 1] = rgb[1] * gi; c[i * 3 + 2] = rgb[2] * gi;

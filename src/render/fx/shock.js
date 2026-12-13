@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { FX_UNIFORMS, NOISE_GLSL, linColor } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 const PLANE = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
 const WALL = new THREE.CylinderGeometry(1, 1, 1, 56, 1, true).translate(0, 0.5, 0);
@@ -98,7 +99,7 @@ export class ShockSystem {
     e.wall.material.uniforms.uColor.value.copy(c).multiplyScalar(inten * 0.45);
     e.ring.material.uniforms.uSeed.value = e.wall.material.uniforms.uSeed.value = Math.random() * 10;
     e.ring.material.uniforms.uEdge.value = Math.min(0.12, 0.25 / R + 0.02);
-    e.g.position.set(x, 0, z);
+    e.g.position.set(x, groundY(x, z), z);
     e.ring.position.y = 0.06;
     this._apply(e, 0);
     this.group.add(e.g);

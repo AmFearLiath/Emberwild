@@ -3751,3 +3751,18 @@ body:has(#boss-bar.show) #crown-hud-bar { visibility: hidden; }
 }
 
 
+
+@media (max-width: 1199px) {
+  #crown-hud-bar { padding-inline: 3px; border-inline-width: 12px; }
+  #crown-hud-bar .crown-res-group { gap: 3px; }
+  #crown-hud-bar .crown-res-card { padding-inline: 2px; gap: 3px; }
+  #crown-hud-bar .crown-divider { margin-inline: 3px; }
+  #crown-hud-bar .crown-filigree-cap { display: none; }
+}
+@media (max-width: 1050px) {
+  #crown-hud-bar { zoom: .87; }
+}
+@media (max-width: 880px) {
+  #crown-hud-bar { zoom: .78; }
+  #crown-hud-bar .crown-res-icon-wrap { display: none; }
+}

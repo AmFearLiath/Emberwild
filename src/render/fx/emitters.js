@@ -1,6 +1,7 @@
 // Continuous particle emitters (burning actors, ground patches, beam embers, portal swirls). Fixed slot array,
 // no per-frame allocation: each slot owns a reusable burst-opts object.
 import { fxBudget } from './common.js';
+import { groundY } from '../../world/ground.js';
 
 const CAP = 256;
 
@@ -59,7 +60,7 @@ export class EmitterSystem {
       if (f) {
         if (f.alive === false) { this._free(s); continue; }
         const p = f.pos || f.position;
-        if (p) { s.x = p.x; s.y = (p.y || 0) + s.offY; s.z = p.z; }
+        if (p) { s.x = p.x; s.y = (p.y || 0) + s.offY - groundY(p.x, p.z); s.z = p.z; }
       }
       s.acc += s.rate * k * dt;
       if (s.acc >= 1) {

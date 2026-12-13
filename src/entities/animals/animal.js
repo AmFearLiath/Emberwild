@@ -4,7 +4,7 @@ import { fitSkinnedBounds } from '../../engine/characters/skinnedBounds.js';
 import { G } from '../../core/G.js';
 import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS, rollCreatureTierAndRarity } from './defs.js';
 import { CreatureGenetics } from './genetics.js?v=2';
-import { CreatureAura, auraOf } from './aura.js?v=2';
+import { CreatureAura, auraOf } from './aura.js?v=3';
 import { heroStencil } from '../../render/heroXray.js';
 
 const TAU = Math.PI * 2;
@@ -224,6 +224,10 @@ export class Animal {
   mount(player) {
     if (!this.species.rideable || !this.alive || this.rider) return false;
     this.rider = player;
+    if (this.root && !this.aura) {
+      this.aura = new CreatureAura(this, auraOf(this));
+      this.aura.onlyRidden = true;
+    }
     this.state = 'mounted';
     this.pos.x = player.pos.x;
     this.pos.z = player.pos.z;

@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { cloneNode, root, addCollider, removeCollider, TOWN_GLB, kitNode } from './common.js';
+import { groundY } from '../world/ground.js';
 
 const DISCOVER_R = 7;
 const AREA_NAMES = { town: 'Hallstein', greyfields: 'The Wendelauen', belltower: 'The Chiming Tower', catacombs: 'The Sunken Archive', hollow: 'The Ember Shafts', ashthrone: 'The Silent Station', rift: 'Rift' };
@@ -104,14 +105,14 @@ export class Waypoints {
     const h = { id: def.id, def, x: def.x, z: def.z, obj: null, ring: null, light: null, collider: null, handle: null, pulse: 0 };
     if (d.stone !== false) {
       const s = cloneNode('waypoint_stone', TOWN_GLB);
-      if (s) { s.position.set(def.x, 0, def.z); s.rotation.y = def.rot; root().add(s); h.obj = s; h.collider = addCollider(def.x, def.z, 0.85); }
+      if (s) { s.position.set(def.x, groundY(def.x, def.z), def.z); s.rotation.y = def.rot; root().add(s); h.obj = s; h.collider = addCollider(def.x, def.z, 0.85); }
     }
     // rune ring on the dais: dim until discovered, then cold blue and slowly turning
     if (!_ringGeo) _ringGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
     const mat = new THREE.MeshBasicMaterial({ map: ringTexture(), color: 0x6ab8ff, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false });
     const ring = new THREE.Mesh(_ringGeo, mat);
     ring.scale.setScalar(4.6);
-    ring.position.set(def.x, 0.06, def.z);
+    ring.position.set(def.x, groundY(def.x, def.z) + 0.06, def.z);
     ring.renderOrder = 1;
     root().add(ring);
     h.ring = ring;
