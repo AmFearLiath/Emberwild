@@ -7,8 +7,19 @@ import { NavGrid } from '../nav.js';
 import { PropKit, loadEnvLibrary } from '../props.js';
 import { buildSky } from '../terrain.js';
 import { HOLLOW_GLB, makeMinimap } from './hollowKit.js';
+import { SPAWN_PLANS } from '../spawns.js';
 
 const TAU = Math.PI * 2;
+
+// Wächter der Schwelle. Sie kommen erst beim Betreten (world/spawns.js): Beim Bauen gesetzte Gegner räumt das Spiel ab.
+const GUARDS = [['shieldbearerObsidian', -7, -6], ['shieldbearerObsidian', 7, -6], ['knight', 0, -11], ['archer', -9, 2], ['archer', 9, 2]];
+SPAWN_PLANS.uldrun = ({ M }) => {
+  const level = Math.max(12, G.character?.level || 12);
+  return GUARDS.filter(([type, x, z]) => {
+    const at = G.nav?.nearestWalkable?.(x, z, 0.8, 6) || { x, z };
+    return M.spawn(type, at.x, at.z, { level, packId: 'uldrunGuard' });
+  }).length;
+};
 
 export default {
   id: 'uldrun',
@@ -135,20 +146,6 @@ export default {
       color: '#bfe4ff',
       onUse: () => G.world?.load?.('town', { from: 'uldrun' }),
     });
-
-    // Wächter-Konstrukte der Schwelle
-    await ctx.progress(0.7, 'Wecke die Wächter von Uldrun…');
-    if (G.monsters?.spawn) {
-      for (const [type, x, z] of [
-        ['shieldbearerObsidian', -7, -6],
-        ['shieldbearerObsidian', 7, -6],
-        ['knight', 0, -11],
-        ['archer', -9, 2],
-        ['archer', 9, 2],
-      ]) {
-        try { G.monsters.spawn(type, x, z, { level: Math.max(12, G.player?.level || 12) }); } catch (e) {}
-      }
-    }
 
     nav.finalize();
     const sky = buildSky({

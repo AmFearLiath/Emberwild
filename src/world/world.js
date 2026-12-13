@@ -95,8 +95,8 @@ export class World {
       if (G.nav && G.nav.mainRegion) G.nav.mainRegion();
 
       // area lights + flames
-      for (const L of built.lightSources || []) this.handles.push(G.lights.add(L));
-      for (const F of built.flames || []) { const h = G.fx.flame(F.x, F.y, F.z, { scale: F.scale, hue: F.hue }); if (h) this.flameHandles.push(h); }
+      for (const L of built.lightSources || []) { L.handle = G.lights.add(L); this.handles.push(L.handle); }
+      for (const F of built.flames || []) { const h = G.fx.flame(F.x, F.y, F.z, { scale: F.scale, hue: F.hue }); F.handle = h || null; if (h) this.flameHandles.push(h); }
 
       this.current = { id: areaId, def, level, seed, built, group, buildMs };
       this.applyPalette(def.palette || {});
@@ -120,15 +120,18 @@ export class World {
     this._triggerArmed = false;
 
     if (showLoading) G.ui.loading.progress(0.85, G.t?.('loading.building_settlement') || 'Errichte Gebäude & Siedlung…');
-    if (G.settlement?.onAreaEnter) {
-      try { await G.settlement.onAreaEnter(areaId); } catch (e) { console.error('[world] settlement.onAreaEnter', e); }
-    }
+    // Bauwerke jetzt aufstellen (nicht erst bei 'area:enter'): ihre Materialien werden gleich mit übersetzt
+    await Promise.all([
+      G.settlement?.onAreaEnter?.(areaId)?.catch?.((e) => console.error('[world] settlement.onAreaEnter', e)),
+      opts.state !== 'menu' && G.buildMode?.onAreaEnter?.(areaId)?.catch?.((e) => console.error('[world] buildMode.onAreaEnter', e)),
+    ]);
     if (G.animals?.onAreaLoaded) {
       try { await G.animals.onAreaLoaded(areaId); } catch (e) { console.error('[world] animals.onAreaLoaded', e); }
     }
 
     if (showLoading) {
       G.ui.loading.progress(0.95, G.t?.('loading.compiling_shaders') || 'Kompiliere Shader & Beleuchtung…');
+      await G.assets.idle();   // nachgeladene Modelle gehören mit in den Übersetzungslauf
       // compile shaders while the loading screen is up (avoids a hitch on the first frames)
       try { if (G.renderer?.compileAsync) await G.renderer.compileAsync(G.scene, G.camera); } catch (e) { /* optional */ }
       try { G.engine?.render?.(0.016); } catch (e) { /* optional warm-up render */ }
@@ -136,7 +139,7 @@ export class World {
 
     const payload = { id: areaId, level, area: def };
     for (const k of AREA_LISTENERS) { const s = G[k]; if (s && typeof s.onAreaEnter === 'function') { try { s.onAreaEnter(def, built); } catch (e) { console.error(`[world] ${k}.onAreaEnter`, e); } } }
-    G.audio?.music?.setArea(def.music || areaId);
+    G.audio?.music?.setArea(def.music || areaId, { place: areaId === 'catacombs' && level === 3 ? 'cistern' : areaId, biome: areaId === 'province' ? G.playerZone?.biome : null });
     G.audio?.ambience?.setArea(def.ambience || areaId);
     G.events.emit('area:enter', payload);
 

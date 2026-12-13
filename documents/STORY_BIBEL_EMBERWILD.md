@@ -209,6 +209,7 @@ Weitere Questakten: `src/quests/packs/akten/`, Regeln in `questsystem/QUEST_HAND
 | Slagjaw (Schächte) | **Der Schachtbrecher** | Riesige Grabmaschine Uldruns, die seit dem Bruch blind weiterarbeitet. |
 | Varkhul (Station) | **Ystra, Hüterin der Schwelle** | Letzte Wächterin der stillen Station, dazu bestimmt, den Weg verschlossen zu halten. Erkennt am Ende die Signatur des Helden. |
 | Morrow Grimtallow (Elite) | **Brakk Erdfresser** | Einst Totengräber am Ahnenhain, jetzt seltener Elite-Welkling. Ziel der Nebenquest „Ein Name in der Erde“ (Hedda Brunnhart). |
+| (neu) | **Ormrath, der Stromfresser** | Lindwurm im Stromschlund, kein Teil der Hauptquest. Ein Wühler, also ein Grabtier, das seit dem Bruch an einem offenen Glutstrom trinkt und vierhundert Jahre gewachsen ist. Sein Panzer trägt Kristall. Er folgt dem Schlag des Stromherzens und wird im Tod zu Stein. Nebenquest „Was am Strom trinkt“ (Gerlach). |
 
 ## 6. Klassen: Resonanz-Pfade
 

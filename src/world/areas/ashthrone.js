@@ -294,6 +294,7 @@ export default {
       entrances: [
         { id: 'hollow', to: 'hollow', level: 2, x: 0, z: LAND_Z + 8.6, r: 1.5, spawn: { x: 0, z: LAND_Z - 0.6, rot: PI }, hint: 'The way back is cut off.' },
       ],
+      passages: { uldrun: { x: 0, z: -12.5, r: 2.6 } },
       zones: [{ id: 'varkhul', x: 0, z: -2, r: 10, tags: ['boss', 'arena'] }, { id: 'landing', x: 0, z: LAND_Z, r: 4, tags: ['arrival'] }],
       bounds: { minX: -30, maxX: 30, minZ: -30, maxZ: 38 },
       lightSources,

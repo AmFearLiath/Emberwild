@@ -60,6 +60,7 @@ export class WaveRing {
     this.mesh = new THREE.Mesh(PLANE, mat);
     this.mesh.position.set(this.x, o.y ?? 0.08, this.z);
     this.mesh.renderOrder = 3;
+    this.mesh.name = 'bossMark';   // drückt das Gras flach (world/meadow.js)
     this.mesh.frustumCulled = false;
     G.scene.add(this.mesh);
   }
@@ -131,6 +132,7 @@ export class WaterDisc {
     this.mesh.scale.set(r * 2, 1, r * 2);
     this.mesh.position.y = 0.03;
     this.mesh.renderOrder = 2;
+    this.mesh.name = 'bossMark';
     G.scene.add(this.mesh);
   }
   update(dt, x, z) { this.mat.uniforms.uTime.value += dt; this.mesh.position.x = x; this.mesh.position.z = z; }

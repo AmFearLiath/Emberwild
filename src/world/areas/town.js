@@ -78,6 +78,7 @@ export default {
     for (const c of VILLAGE.plazas) splat.circle(2, c.x, c.z, c.r, c.k ?? 1, c.soft ?? 0.45);
 
     // Apply player's custom painted paths & ground
+    splat.keepPristine();
     G.buildMode?.applySavedGroundPaint?.(splat, 'town');
 
     await ctx.progress(0.1, 'Banking the campfire…');
@@ -194,7 +195,8 @@ export default {
 
     // ---------------------------------------------------------------- ground + sky
     const ground = buildGround({
-      minX: -80, minZ: -80, size: 160, segments: 120, splat, tile: 4,
+      minX: -80, minZ: -80, size: 160, segments: 120, splat, tile: 4, hilly: true,
+      meadow: { dryRoot: 0x1c2512, dryTip: 0x76893f, dryAlt: 0xa39a4e, cover: 0.9, height: 0.72, flowers: 2 },   // gepflegtes Dorfgras
       tints: { ash: 0xf2f2f0, grass: 0xece8da, dirt: 0xf6ece0, road: 0xf2eee8 },
       height: (x, z) => {
         const d = Math.max(Math.abs(x), Math.abs(z)) - (H + 3);

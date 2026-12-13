@@ -1,5 +1,6 @@
 // G.bosses (pass 5, DESIGN §7, Brief #64–#69, #105, #111) — boss fights and rift guardians.
-//   G.bosses.start(id, {arena: {x, z, r, hooks}, level, x, z, skipIntro}) → BossActor   ids: bellWarden, motherDrowned, varkhul
+//   G.bosses.start(id, {arena: {x, z, r, hooks}, level, x, z, skipIntro}) → BossActor   ids: bellWarden, motherDrowned, varkhul, ormrath
+//   def.Actor: eigene Klasse statt BossActor (Ormrath bewegt seinen Leib über Kurven statt über Clips)
 //   G.bosses.spawnGuardian(template, {x, z, level, onDeath, noLoot}) → BossActor        templates: ninefoldMaw,
 //       grievingColossus, ashenHierophant (or 'random')
 //   G.bosses.active (current boss / guardian or null) · list() · stop() · ids · guardians · defs
@@ -15,19 +16,22 @@ import { BossActor } from './core.js';
 import { BELL_WARDEN } from './bellWarden.js';
 import { MOTHER } from './mother.js';
 import { VARKHUL } from './varkhul.js';
+import { ORMRATH } from './ormrath.js';
+import { installOrmrathLair } from './ormrathLair.js';
 import { GUARDIANS, GUARDIAN_IDS } from './guardians.js';
 import { Darkness } from './fxkit.js';
 
-export const BOSS_DEFS = { bellWarden: BELL_WARDEN, motherDrowned: MOTHER, varkhul: VARKHUL };
+export const BOSS_DEFS = { bellWarden: BELL_WARDEN, motherDrowned: MOTHER, varkhul: VARKHUL, ormrath: ORMRATH };
 /** Where each boss lives (G.debug.boss teleports there when the area is registered). */
 export const BOSS_AREAS = {
   bellWarden: { area: 'belltower', level: 1 },        // the arena passes the boss level (8) itself
   motherDrowned: { area: 'catacombs', level: 3 },     // catacombs level 3 = cistern arena (monster level 15)
   varkhul: { area: 'ashthrone', level: 1 },           // boss level 22 from the arena
+  ormrath: { area: 'stromschlund', level: 1 },        // weltlicher Boss, Stufe nach dem Helden (ormrathLair.js)
 };
 /** Boss level when nothing else says (the arenas pass their own). */
-export const BOSS_LEVEL = { bellWarden: 8, motherDrowned: 16, varkhul: 22 };
-const ALIAS = { mother: 'motherDrowned', motherofthedrowned: 'motherDrowned', bellwarden: 'bellWarden', warden: 'bellWarden', ashking: 'varkhul' };
+export const BOSS_LEVEL = { bellWarden: 8, motherDrowned: 16, varkhul: 22, ormrath: 12 };
+const ALIAS = { mother: 'motherDrowned', motherofthedrowned: 'motherDrowned', bellwarden: 'bellWarden', warden: 'bellWarden', ashking: 'varkhul', lindwurm: 'ormrath' };
 
 export class BossSystem {
   constructor() {
@@ -70,7 +74,7 @@ export class BossSystem {
     const level = opts.level ?? arena.level ?? G.world?.current?.level ?? G.player?.level ?? 1;
     if (arena.x === undefined) arena.x = ax;
     if (arena.z === undefined) arena.z = az;
-    const b = new BossActor(def, { ...opts, x: sx, z: sz, level, arena });
+    const b = new (def.Actor || BossActor)(def, { ...opts, x: sx, z: sz, level, arena });
     b.autoBegin = true;
     this.live.push(b);
     this.counters.started++;
@@ -181,6 +185,8 @@ export function installBosses(loop) {
   G.bosses = sys;
   sys.init();
   loop.add('bosses', ORDER.monsters + 2, (dt, rdt) => sys.update(dt, rdt));
+  const lair = sys.lair = installOrmrathLair();
+  loop.add('ormrathLair', ORDER.monsters + 3, (dt) => lair.update(dt));
   loop.add('bossesReal', ORDER.ui + 1, (rdt) => sys.updateReal(rdt), { real: true });
   const d = G.debug || (G.debug = {});
   Object.assign(d, {

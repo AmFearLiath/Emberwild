@@ -324,6 +324,6 @@ export function getClaimBoundaryRadius(claimId, fallbackRadius = 28.0) {
   const settlement = character?.settlement || G.settlement?.getState?.() || {};
   const claimTier = settlement?.territoryTiers?.[claimId] || settlement?.territoryTier || 1;
   const tierConfig = getTerritoryTier(claimTier);
-  return tierConfig?.radius || fallbackRadius;
+  return (tierConfig?.radius || fallbackRadius) + (G.unlocks?.bonus?.(`claimRadius_${G.world?.id}`) || 0);
 }
 

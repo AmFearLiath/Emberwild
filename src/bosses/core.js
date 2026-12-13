@@ -388,7 +388,7 @@ export class BossActor {
 
   _shortIntro() {
     this.state = 'intro';
-    G.ui?.banner?.(this.name, this.banner.intro || this.title, 3.2, this.rank === 'guardian' ? { compact: true } : null);
+    G.ui?.notify?.({ kind: 'boss', kicker: this.title || undefined, title: this.name, text: this.banner.intro, urgent: true, dur: 3.6, key: 'boss' });
     const clip = this.def.introClip && this.has(this.def.introClip) ? this.def.introClip : (this.has('Roar') ? 'Roar' : null);
     const d = clip ? this.play(clip, { fade: 0.1, speed: 1.2 }) : 0.8;
     this.sound('roar');
@@ -414,7 +414,7 @@ export class BossActor {
     if (cam && cam.cinematic && p) {
       const f = { x: Math.sin(this.rot), z: Math.cos(this.rot) };
       const h = this.height;
-      const look = [this.pos.x, h * 0.62, this.pos.z];
+      const look = [this.pos.x, h * (this.def.introLook ?? 0.62), this.pos.z], fov = this.def.introFov ?? 38;
       const side = this.def.introSide ?? 3, rise = this.def.introLift ?? 0;   // per boss: clear arena props in the foreground
       const close = [this.pos.x + f.x * (h * 1.9 + 4) + f.z * side, h * 0.55 + 2.2 + rise, this.pos.z + f.z * (h * 1.9 + 4) - f.x * side];
       const lift = cam.heroLift * (cam.distance / 22);
@@ -424,8 +424,8 @@ export class BossActor {
       const hold = Math.max(0.4, this.introT - 1.4 - 1.1);
       cam.cinematic([
         { from: 'current' },
-        { pos: close, look, dur: 1.4, ease: 'inOut', fov: 38 },
-        { pos: [close[0] + f.z * 0.8, close[1] - 0.4, close[2] - f.x * 0.8], look, dur: hold, ease: 'inOut', fov: 36 },
+        { pos: close, look, dur: 1.4, ease: 'inOut', fov },
+        { pos: [close[0] + f.z * 0.8, close[1] - 0.4, close[2] - f.x * 0.8], look, dur: hold, ease: 'inOut', fov: fov - 2 },
         { pos: back, look: [fx, 0.9, fz], dur: 1.1, ease: 'inOut' },
       ], null);
     }
@@ -445,7 +445,7 @@ export class BossActor {
     if (G.state === 'cinematic') setState('playing');
     if (G.cam && G.cam.mode === 'cinematic') G.cam.stopCinematic(false);
     // big bosses: the camera pulls back a little for the fight (restored on death / leaving)
-    if (G.cam && G.cam.setZoom && this._zoomPrev === undefined) { this._zoomPrev = G.cam.zoomTarget; G.cam.setZoom(Math.max(G.cam.zoomTarget, this.def.zoom ?? 24)); }
+    if (G.cam && G.cam.setZoom && this._zoomPrev === undefined) { this._zoomPrev = G.cam.zoomTarget; if (this.def.zoom > G.cam.zoomMax) { this._zoomMaxPrev = G.cam.zoomMax; G.cam.zoomMax = this.def.zoom; } G.cam.setZoom(Math.max(G.cam.zoomTarget, this.def.zoom ?? 24)); }
     this.cool = 0.6;
   }
 
@@ -463,7 +463,7 @@ export class BossActor {
     this.invulnerable = true;
     this.cancelAction();
     G.events.emit('boss:phase', { boss: this, phase: n, id: this.id });
-    G.ui?.banner?.(this.name, (this.banner.phases && this.banner.phases[n]) || `Phase ${n}`, 2.8, this.rank === 'guardian' ? { compact: true } : null);
+    G.ui?.notify?.({ kind: 'boss', kicker: `Phase ${n}`, title: this.banner.phases?.[n] || this.name, urgent: true, dur: 2.8, key: 'boss' });
     const d = this.has('Roar') ? this.play('Roar', { fade: 0.15, speed: 1.1 }) : 1.5;
     const roarT = this.impact('Roar') / 1.1;
     this.after(roarT, () => {
@@ -554,7 +554,7 @@ export class BossActor {
       // say why hits stop landing (only when the hero is close enough to be fighting from the rim)
       if (p && p.alive && this.playerDist() < 45 && !(this.t - (this._evadeToastT ?? -99) < 12)) {
         this._evadeToastT = this.t;
-        G.ui?.toast?.(`${this.name} will not leave the arena, and cannot be harmed from beyond it.`, 3.5);
+        G.ui?.toast?.(G.t('boss.leash', { name: this.name }), 3.5);
       }
     }
     this.invulnerable = true;
@@ -693,7 +693,7 @@ export class BossActor {
     if (guardian || G.audio?.isStub) this.sound('death');   // bosses: the audio hooks play boss_<type>_death on boss:killed
     this.shake(0.9, 1.2);
     G.fx?.screenFlash?.('#ffffff', 0.25, 0.3);
-    G.ui?.banner?.(this.name, this.banner.death || 'Defeated', this.rank === 'guardian' ? 2.6 : 4, this.rank === 'guardian' ? { compact: true } : null);
+    G.ui?.notify?.({ kind: 'boss', kicker: G.t('herald.boss_down'), title: this.name, text: this.banner.death, key: 'boss' });
     G.events.emit('boss:killed', { boss: this, id: this.id, phase: this.phase });
     try { this.def.onDeath?.(this); } catch (e) { console.error('[bosses] onDeath', e); }
     const x = this.pos.x, z = this.pos.z;
@@ -714,6 +714,7 @@ export class BossActor {
   }
 
   _restoreZoom() {
+    if (this._zoomMaxPrev !== undefined && G.cam) { G.cam.zoomMax = this._zoomMaxPrev; this._zoomMaxPrev = undefined; }   // colossal bosses widen the range
     if (this._zoomPrev !== undefined && G.cam?.setZoom) G.cam.setZoom(this._zoomPrev);
     this._zoomPrev = undefined;
   }

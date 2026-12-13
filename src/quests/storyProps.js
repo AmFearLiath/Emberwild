@@ -14,6 +14,8 @@ import { matchesCurrentProvince } from './worldRouter.js';
 const heroLevel = () => Math.max(1, G.character?.level || G.player?.level || 1);
 const doneFlag = (p) => `sp_${p.id}`;
 const target = (p) => p.notify || p.id;
+/** Ein Riss hat die Stufe des Helden: Dort zählt die Gebietsstufe nur, wenn das Objekt ausdrücklich eine verlangt. */
+const levelFits = (p, level) => (p.area === 'rift' && p.level == null) || (p.level || 1) === (level || 1);
 
 export class StoryProps {
   constructor(world) {
@@ -36,7 +38,7 @@ export class StoryProps {
   }
   /** Soll das Objekt gerade in der Welt stehen? */
   wanted(p) {
-    if (p.area !== this.area || (p.level || 1) !== (this.level || 1)) return false;
+    if (p.area !== this.area || !levelFits(p, this.level)) return false;
     if (p.provinceKey && !matchesCurrentProvince(p.provinceKey)) return false;
     if (this.q.state(p.quest) !== 'active') return false;
     const r = this.q.rec(p.quest);
@@ -99,9 +101,14 @@ export class StoryProps {
     const open = STORY_PROPS.filter((p) => !p.npc && (p.id === t || target(p) === t) && this.q.state(p.quest) === 'active' && !this.done(p));
     if (!open.length) return null;
     const curLv = G.world?.current?.level || 1;
-    const here = open.find((p) => p.area === G.world?.id && (p.level || 1) === curLv);
+    const here = open.find((p) => p.area === G.world?.id && levelFits(p, curLv) && (!p.provinceKey || matchesCurrentProvince(p.provinceKey)));
     const p = here || open[0];
-    return { area: p.area, level: p.level || 1 };
+    return { area: p.area, level: p === here ? curLv : p.level || 1, provinceKey: p.provinceKey || null };
+  }
+
+  /** Provinzen (Schlüssel aus worldRouter.js), in denen noch Objekte zu diesem Ziel offen sind. */
+  provincesOf(t) {
+    return [...new Set(STORY_PROPS.filter((p) => p.provinceKey && !p.npc && (p.id === t || target(p) === t) && this.q.state(p.quest) === 'active' && !this.done(p)).map((p) => p.provinceKey))];
   }
 
   handles(t) { return STORY_PROPS.some((p) => p.id === t || target(p) === t || p.npc === t); }
@@ -189,12 +196,15 @@ export class StoryProps {
     if (L.surging) { G.ui?.toast?.(G.t?.('story.hold') ?? 'Erst müssen die Gegner fallen.', 2.5); return; }
     if (p.surge) {
       L.surging = true;
-      if (p.dialogStart) G.dialogue?.open?.(p.dialogStart);
       G.cam?.shake?.(0.3, 0.6);
       G.fx?.burst?.('ember', L.x, 1.1, L.z, { count: 26, scale: 0.8 });
       G.audio?.play?.('world_shrine_cleansed', { x: L.x, z: L.z });
-      if (p.surge.toast) G.ui?.toast?.(G.t?.(p.surge.toast) ?? '', 3.5);
-      L.stop = surge(L.x, L.z, `story_${p.id}`, p.surge, () => { L.stop = null; L.surging = false; this._complete(L); });
+      // Text beim Berühren: erst lesen, der Kampf beginnt beim Schließen
+      G.dialogue.before(p.dialogStart, () => {
+        if (this.live.get(p.id) !== L) { L.surging = false; return; }
+        if (p.surge.toast) G.ui?.toast?.(G.t?.(p.surge.toast) ?? '', 3.5);
+        L.stop = surge(L.x, L.z, `story_${p.id}`, p.surge, () => { L.stop = null; L.surging = false; this._complete(L); });
+      });
       return;
     }
     this._complete(L);
@@ -209,7 +219,7 @@ export class StoryProps {
     try {
       G.audio?.play?.(p.surge ? 'world_shrine_cleansed' : 'ui_dialogue', { x: L.x, z: L.z });
       G.fx?.burst?.('beam_sparkle', L.x, 0.9, L.z, { count: 22, color: '#' + new THREE.Color(p.color ?? 0xffd9a8).getHexString(), light: false });
-      if (p.dialog !== false) G.dialogue?.open?.(p.dialog || p.id);
+      if (p.dialog !== false) G.ui.whenCalm(() => G.dialogue?.open?.(p.dialog || p.id));
     } catch (e) { console.warn('[storyProps] fx/dialog', p.id, e); }
     // abbauen (Notizen werden eingesteckt, Steine zerfallen)
     try { L.handle?.remove?.(); } catch (e) { /* */ }

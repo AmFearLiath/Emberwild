@@ -679,7 +679,7 @@ export const DIALOGUE = {
     ] },
     { when: { beyondTheVeil: 'done' }, lines: [
       'Die Naht in Mondrach ist geschlossen, doch ich vergesse das Ticken der Uhren nicht. Als wollte die Zeit sichergehen, dass man sie noch hört.',
-      'Unsere Wehrmeister haben deine Pläne aus der Grenzfestung übernommen: Mauern, Wachtürme und die Meister-Rezepte der Schmiede sind nun freigegeben.',
+      'Unsere Wehrmeister haben deine Pläne aus der Grenzfestung übernommen: Mauern und Wachtürme halten jetzt mehr aus, und die Schmiede arbeitet nach den Meister-Rezepten.',
     ] },
     { when: { beyondTheVeil: 'active' }, lines: [
       'In Mondrach, wo drei klingende Knoten nahe genug beieinanderliegen, wird der Schleier dünn.',
@@ -689,6 +689,11 @@ export const DIALOGUE = {
       'Stillsteine. Ich habe von ihnen gelesen. Der Orden stellt sie dort auf, wo die Ströme zu laut werden. Sie dämpfen, wie eine Hand auf einer Glocke.',
       'In Stillfurt? Dort laden sie Stillsteine, seit es den Orden gibt. Sie wollen Vaelith zurück in den Schlaf drücken. Die Steine werden bewacht sein: alte Wachwerke, die der Orden gelehrt hat zu gehorchen.',
       'Brich sie. Behutsam, wenn es geht. Und ohne Behutsamkeit, wenn nicht.',
+    ] },
+    { when: { stromfresser: 'active' }, lines: [
+      'Leg die Hand auf das Pult. Da. Das ist kein Karren. Das kommt von unten, und es zieht Kreise.',
+      'Der Stromschlund liegt im Südosten. In der Mitte des Kraters soll ein Kristall stehen, groß wie ein Haus. Die Hirten sagen, er schlägt wie ein Herz.',
+      'Wenn sein Schädel im Boden steckt, ist er einen Atemzug lang wehrlos. Steht jedenfalls bei Hesmet Stillwasser, und die hat selten übertrieben.',
     ] },
     { when: { fatherNotes: 'active' }, lines: [
       'Fünf Notizen, gezeichnet „U.“. Zwei in den Wendelauen, beim Feldweg und beim Westhof. Eine im Klangturm. Eine auf der zweiten Ebene des Archivs, eine in den Glutschächten.',

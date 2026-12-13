@@ -53,6 +53,7 @@ export const ASSET_INDEX = [
   'assets/models/rigs/siltAbbot.glb',
   'assets/models/rigs/skeleton.glb',
   'assets/models/rigs/slagjaw.glb',
+  'assets/models/rigs/ormrath.glb',
   'assets/models/rigs/varkhul.glb',
   'assets/animals/refined/Alpaca.glb',
   'assets/animals/refined/Bull.glb',

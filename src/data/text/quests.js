@@ -263,7 +263,7 @@ export const QUESTS = [
     ],
     rewards: { xp: 18000, gold: 2500 },
     turnIn: 'vaelith',
-    completeText: 'Connect those walls on a map and you do not get a road. You get the outline of a hand pushing up against Ardun from below. Hallstein grants you build rights in the Wendelauen and unlocks workshops.',
+    completeText: 'Connect those walls on a map and you do not get a road. You get the outline of a hand pushing up against Ardun from below. Hallstein widens your building land in the Wendelauen.',
   },
   {
     id: 'eightNames', kind: 'main', order: 16, act: 3, thread: 'orden', title: 'The Eighth Name', giver: 'kaelen',
@@ -276,7 +276,7 @@ export const QUESTS = [
     ],
     rewards: { xp: 20000, gold: 2900, item: { rarity: 'rare', slot: 'amulet' } },
     turnIn: 'oda',
-    completeText: 'Aleit\'s grandmother never spoke of the Order. Now we know why she was the eighth—and why Maren can now share her elixirs, sanctuaries, and reforging craft with you.',
+    completeText: 'Aleit\'s grandmother never spoke of the Order. Now we know why she was the eighth—and why Maren can now share her elixirs and the old craft of reforging with you.',
   },
   {
     id: 'crownListens', kind: 'main', order: 17, act: 3, thread: 'krone', title: 'The Crown Listens', giver: 'mirela',
@@ -289,7 +289,7 @@ export const QUESTS = [
     ],
     rewards: { xp: 22500, gold: 3400 },
     turnIn: 'vaelith',
-    completeText: '"For the Choir." They believe enough ringing nodes can be struck at once—and carved your name into the crystal chair. Tamsin opens province outposts, stables, and caravan routes to outpace them.',
+    completeText: '"For the Choir." They believe enough ringing nodes can be struck at once—and carved your name into the crystal chair. Tamsin enlarges your province outposts and sends her caravans out to outpace them.',
   },
   {
     id: 'beyondTheVeil', kind: 'main', order: 18, act: 3, thread: 'schleier', title: 'Seams in the Veil', giver: 'hesk',
@@ -302,7 +302,7 @@ export const QUESTS = [
     ],
     rewards: { xp: 25000, gold: 3900 },
     turnIn: 'vaelith',
-    completeText: 'Four hundred years of held breath—and lights on the other side, searching. Hallstein\'s defenses, master smithing recipes, and border bastions are now yours to command.',
+    completeText: 'Four hundred years of held breath—and lights on the other side, searching. Border bastions and the smiths\' master recipes now strengthen Hallstein.',
   },
   {
     id: 'songFromTheDeep', kind: 'main', order: 19, act: 3, thread: 'tiefe', title: 'The Song from the Deep', giver: 'vaelith',
@@ -395,6 +395,19 @@ export const QUESTS = [
     rewards: { xp: 18000, gold: 3000, item: { rarity: 'rare', slot: 'ring' } },
     turnIn: 'hesk',
     completeText: 'It neither gained nor lost a second—it simply ticked louder. Just as the old sailors said.',
+  },
+  {
+    id: 'stromfresser', kind: 'side', title: 'What Drinks from the Stream', giver: 'hesk', requires: ['ashAtTheGate'],
+    summary: 'Gerlach\'s inkwell wanders across his desk. Something vast is moving beneath the Wendelauen.',
+    description: 'For days the ground in Hallstein has trembled shortly before dawn. Gerlach drew the tremors on a map: they circle a crater in the south-east where the ember stream lies open. Shepherds call it the Streammaw.',
+    objectives: [
+      { id: 'reach', type: 'reach', target: 'gate', count: 1, area: 'stromschlund', text: 'Go to the crater at the Streammaw', marker: { area: 'stromschlund', target: 'gate' } },
+      { id: 'boss', type: 'killBoss', target: 'ormrath', count: 1, area: 'stromschlund', text: 'Strike the Stream Heart and defeat Ormrath', marker: { area: 'stromschlund', target: 'ormrath' } },
+      { id: 'report', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Tell Gerlach what you saw', marker: { area: 'town', target: 'hesk' } },
+    ],
+    rewards: { xp: 9000, gold: 1500, item: { rarity: 'legendary', slot: 'amulet' } },
+    turnIn: 'hesk',
+    completeText: 'A burrower. An ordinary burrower, four hundred years at the stream. I shall never again call anything too small to matter.',
   },
   {
     id: 'fatherNotes', kind: 'side', title: 'Ulrek\'s Scattered Notes', giver: 'hesk', requires: ['firstWater'],

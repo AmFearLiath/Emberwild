@@ -34,7 +34,7 @@ const ALIAS = {
   alphaWolfSkull: ['alphaWolfSkull', 'alphaWolfDen'],
 };
 const NAMED_MONSTERS = { morrowGrimtallow: 'Brakk Erdfresser', alphaAshWolf: 'Alpha-Glutwolf' };
-const BOSS_TARGETS = new Set(['bellWarden', 'motherDrowned', 'varkhul', 'siltAbbot', 'slagjaw', 'harrowgast']);
+const BOSS_TARGETS = new Set(['bellWarden', 'motherDrowned', 'varkhul', 'siltAbbot', 'slagjaw', 'harrowgast', 'ormrath']);
 
 export const QUEST_LOCATIONS = {
   cryptRuins: { x: -44, z: -52, r: 6, label: 'Alte Gruftruinen', area: 'greyfields' },
@@ -58,6 +58,7 @@ const areaName = (id) => {
 function entranceTo(built, to, curId, curLevel, wantLevel) {
   const ents = built.entrances || [];
   if (to !== curId) {
+    if (built.passages?.[to]) return built.passages[to];   // Durchgänge zum Benutzen (kein Eingang, der beim Betreten auslöst)
     const e = ents.find((en) => en.to === to && !en.hidden) || ents.find((en) => en.id === to);
     if (e) return e;
   }
@@ -104,9 +105,20 @@ export function locate(target, area, level, quests) {
   if (!cur || !cur.built) return null;
   const built = cur.built;
   const curLevel = cur.level || 1;
+  // In einen Geflechtriss führt nur der Rissobelisk in Hallstein
+  if (area === 'rift' && cur.id !== 'rift') {
+    if (cur.id !== 'town') return locate(target, 'town', null, quests);
+    const at = G.townStructures?.getStructureDef?.('town_rift_obelisk') || G.rift?.obelisk;
+    if (!at) return null;
+    return { x: at.x, z: at.z, r: 2.5, label: G.i18n?.getLocale?.() === 'en' ? 'Rift Obelisk' : 'Rissobelisk', kind: 'entrance', route: true };
+  }
   if (area && (area !== cur.id || (level && level !== curLevel))) {
     const step = area === cur.id ? { to: cur.id, via: 'walk' } : firstStep(cur.id, area);
-    if (!step) return null;
+    if (!step) {
+      // Aus einer Provinz führt nur der Wegstein heim
+      const w = cur.id === 'province' ? built.poiSpots?.waystone : null;
+      return w ? { x: w.x, z: w.z, r: 3, label: `${G.i18n?.getLocale?.() === 'en' ? 'To' : 'Nach'} ${areaName(area)}`, kind: 'entrance', route: true } : null;
+    }
     const hop = step.to;
     const to = G.i18n?.locale === 'en' || G.settings?.get?.('language') === 'en' ? 'To' : 'Nach';
     // per Wegweiser: Marker auf den Wegweiser dieses Gebiets („Reise nach …“, Ziel ist der Ort, nicht der Zwischenhalt)

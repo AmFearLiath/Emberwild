@@ -61,7 +61,7 @@ export function deckleURL() {
 // ------------------------------------------------------------------------------------------------ Landschaften
 const VW = 1120, VH = 300;
 /** Welche Landschaft zu einem Gebiet gehört. */
-const SCENE = { greyfields: 'fields', town: 'town', belltower: 'tower', catacombs: 'archive', hollow: 'shafts', ashthrone: 'station', hallgrub: 'quarry', klause: 'spring', welkmoor: 'moor', rabenklamm: 'gorge', huegelgraeber: 'barrows', stillfurt: 'order', province: 'road', rift: 'rift' };
+const SCENE = { greyfields: 'fields', town: 'town', belltower: 'tower', catacombs: 'archive', hollow: 'shafts', ashthrone: 'station', hallgrub: 'quarry', klause: 'spring', welkmoor: 'moor', rabenklamm: 'gorge', huegelgraeber: 'barrows', stillfurt: 'order', stromschlund: 'gorge', province: 'road', rift: 'rift' };
 
 class Ink {
   constructor(x, seed) { this.x = x; this.r = rng(seed); }

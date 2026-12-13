@@ -27,6 +27,14 @@ export const BOSS_BANNERS = {
     death: 'Ystra senkt die Klinge. Die Station spricht einen Namen aus: deinen.',
     color: '#ff5a2a',
   },
+  // ── Weltbosse (kein Teil der Hauptquest) ──
+  ormrath: {
+    id: 'ormrath', name: 'Ormrath', title: 'der Stromfresser', kind: 'boss', area: 'stromschlund',
+    intro: 'Vierhundert Jahre hat er am Strom getrunken. Was einst ein Grabtier war, trägt jetzt Kristall statt Haut.',
+    phases: { 2: 'Der Strom bricht durch seinen Panzer.', 3: 'Ormrath brennt von innen.' },
+    death: 'Der Wurm wird zu Stein. Unter dem Krater fließt der Strom wieder frei.',
+    color: '#4fe6e0',
+  },
   // ── Nebenbosse ──
   harrowgast: {
     id: 'harrowgast', name: 'Dornmahd', title: 'der wandernde Weidenbaum', kind: 'miniboss', area: 'greyfields',
@@ -84,7 +92,7 @@ export const BOSS_BANNERS = {
 const ALIASES = {
   bellwarden: 'bellWarden', warden: 'bellWarden', bell_warden: 'bellWarden',
   mother: 'motherDrowned', motherofthedrowned: 'motherDrowned', mother_drowned: 'motherDrowned', motherdrowned: 'motherDrowned',
-  ashking: 'varkhul', varkhul: 'varkhul', ystra: 'varkhul', nereth: 'motherDrowned', morvel: 'siltAbbot', schachtbrecher: 'slagjaw', dornmahd: 'harrowgast', taktgeber: 'bellWarden', brakk: 'morrowGrimtallow',
+  ashking: 'varkhul', varkhul: 'varkhul', ystra: 'varkhul', nereth: 'motherDrowned', morvel: 'siltAbbot', schachtbrecher: 'slagjaw', dornmahd: 'harrowgast', taktgeber: 'bellWarden', brakk: 'morrowGrimtallow', stromfresser: 'ormrath', lindwurm: 'ormrath',
   harrowgast: 'harrowgast', siltabbot: 'siltAbbot', abbot: 'siltAbbot', slagjaw: 'slagjaw',
   ninefoldmaw: 'ninefoldMaw', grievingcolossus: 'grievingColossus', ashenhierophant: 'ashenHierophant',
   morrowgrimtallow: 'morrowGrimtallow', morrow: 'morrowGrimtallow',

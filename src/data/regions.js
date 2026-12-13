@@ -6,6 +6,7 @@
 //   place.travel    true: Ort mit Wegweiser, über die Reisekarte erreichbar. false: nur zu Fuß (Dungeons, Ebenen)
 //   place.parent    zu Fuß erreichbar von diesem Ort aus (für Dungeons: wo der Eingang liegt)
 //   place.signpost  Wegweiser im Gebiet: {entrance, dx, dz} = neben der Ankunft dieses Eingangs, oder {x, z}
+//   place.rumor     ab dieser Heldenstufe spricht sich der Ort herum und steht ohne Quest auf der Reisekarte
 //   region.links    Eingänge zwischen Gebieten (zu Fuß), je [a, b]
 //
 // Neue Schauplätze tragen sich hier ein; Marker und Reisekarte finden sie dann von selbst.
@@ -30,6 +31,7 @@ export const REGIONS = {
       { id: 'rabenklamm', area: 'rabenklamm', map: [86, 22], travel: true, kind: 'gorge', signpost: { landmark: 'signpost' } },
       { id: 'huegelgraeber', area: 'huegelgraeber', map: [24, 12], travel: true, kind: 'barrows', signpost: { landmark: 'signpost' } },
       { id: 'stillfurt', area: 'stillfurt', map: [80, 74], travel: true, kind: 'abbey', signpost: { landmark: 'signpost' } },
+      { id: 'stromschlund', area: 'stromschlund', map: [66, 68], travel: true, kind: 'maw', rumor: 5, signpost: { landmark: 'signpost' } },
     ],
     links: [['town', 'greyfields'], ['greyfields', 'belltower'], ['greyfields', 'catacombs'], ['catacombs', 'hollow'], ['hollow', 'ashthrone'], ['ashthrone', 'uldrun']],
   },

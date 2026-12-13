@@ -2,7 +2,7 @@
 // Schauplatz-Baukasten (src/world/areas/site.js) aus einer Vorlage. Namen und Untertitel: Sprachdateien unter
 // areas.<id> / sites.<id>.subtitle. Orte auf der Reisekarte: src/data/regions.js.
 //
-//   template   quarry | hermitage | moor | gorge | barrows | abbey
+//   template   quarry | hermitage | moor | gorge | barrows | abbey | maw (world/areas/siteMaw.js)
 //   biome      Lichtstimmung aus BIOME_PALETTES (world/areas/provinceZone.js)
 //   packs      Gegnergruppen: { at: Landmarke oder {x, z}, mix: [[typ, n], …], lv: +Stufe, elite?: 'champion'|'rare' }
 //
@@ -56,5 +56,12 @@ export const SITES = {
     template: 'abbey', biome: 'default', footstep: 'stone',
     name: 'Ordenshaus Stillfurt',
     packs: [],
+  },
+  stromschlund: {
+    template: 'maw', biome: 'barren_crags', footstep: 'dirt',
+    name: 'Der Stromschlund',
+    packs: [
+      { at: 'approach', mix: [['burrower', 3], ['ghoul', 4]] },
+    ],
   },
 };

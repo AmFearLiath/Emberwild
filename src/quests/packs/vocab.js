@@ -105,6 +105,10 @@ export const AREAS = {
     court: { mark: 'court', de: 'im Klosterhof' },
     shrine: { mark: 'shrine', de: 'am Stillschrein' },
   } },
+  stromschlund: { name: 'Der Stromschlund', spots: {
+    arrival: { mark: 'arrival', de: 'am Wegweiser' },
+    gate: { mark: 'gate', de: 'unter dem Rippentor' },
+  } },
 };
 
 /** Plätze jeder Provinz (Schritt mit province: Id statt area). */

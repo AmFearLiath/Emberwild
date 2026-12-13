@@ -210,6 +210,9 @@ Das sind **7 neue Orte**. Die Nebenquests, die heute alle in den Wendelauen spie
 Reiseziele): Hallgrub, Ulreks Klause, Welkmoor, Rabenklamm, Hügelgräber, Stillfurt. Umgezogen sind firstBuilders,
 firstWater, threeNodes, die Stillsteine von orderOfSilence und Kaelens Register (Nebenquest kaelenRegister). Die
 Quest-Ids der Ziele (nodeBell, nodeArchive, nodeShaft …) bleiben wegen gespeicherter Flags.
+
+**Weltboss:** Der **Stromschlund** (Krater im Südosten, `src/world/areas/siteMaw.js`) ist der Kampfplatz von Ormrath
+(`src/bosses/ormrath.js`). Er steht ab Heldenstufe 5 oder mit der Nebenquest stromfresser auf der Reisekarte.
 **Zurückgestellt:** der Ahnenhain als eigenes Gebiet. Siegel, Peilsteine, Schwurstein und mehrere Story-Objekte
 hängen an der Kreuzung in den Wendelauen (`at: { crossing }`); er bleibt vorerst dort.
 

@@ -256,7 +256,9 @@ export function dressGreyfields(kit, lib, rng, h) {
     for (const [x, z, rot] of [[8.5, 92.5, -1.7], [-11.5, 14.5, 1.4], [-24.5, -62, 1.6]]) {
       if (!h.free(x, z, 0.6)) continue;
       const rec = put('wayside_shrine', x, z, { rot, kind: 'shrine' });
+      const l0 = kit.lights.length;
       for (const L of sh.lights) kit.addLight(kitLight(rec, L, { castShadow: false }));
+      kit.claimLights(rec, l0);
     }
   }
   // crumbling field walls along the farm tracks

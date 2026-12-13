@@ -224,7 +224,7 @@ export class Sagas {
     const rw = this._reward(s, frag);
     d.log.push({ id: s.id, arc: plan.arc, title: plan.title, summary: plan.summary, places: this._routeNames(plan), notes: s.notes, clues: s.clues, echo: echo[0] || null, frag: frag ? { thread: frag.thread, n: frag.n } : null, reward: rw });
     if (d.log.length > 40) d.log.splice(0, d.log.length - 40);
-    G.quests?._banner?.(T('ends', 'Erzählung beendet'), plan.title);
+    G.ui?.notify?.({ kind: 'quest', kicker: T('ends', 'Erzählung beendet'), title: plan.title });
     const p = G.player;
     if (p) { G.fx?.burst?.('levelup', p.pos.x, 1.0, p.pos.z, { count: 24, scale: 0.8 }); G.fx?.burst?.('gold', p.pos.x, 1.4, p.pos.z, { count: 14 }); }
     G.audio?.music?.stinger?.('quest');
@@ -261,7 +261,7 @@ export class Sagas {
     if (G.state !== 'playing') return;
     const list = [f.text];
     if (f.n === f.of) list.push(T('thread_done', 'Dieser Faden ist zu Ende gesponnen. Etwas davon bleibt dir.'));
-    this._narrate(f.title, `${th.title} · ${f.n}/${f.of}`, list);
+    G.ui.whenCalm(() => this._narrate(f.title, `${th.title} · ${f.n}/${f.of}`, list));
   }
 
   _routeNames(plan) { return plan.route.map((k) => plan.places[k].name); }
@@ -273,7 +273,9 @@ export class Sagas {
   /** Erzählerstimme: Seiten ohne Gegenüber (Funde, Ausgang von Kämpfen). */
   tell(s, text, title) {
     const list = pages(text, s.flags);
-    if (list.length && G.state === 'playing') this._narrate(title || s.plan.title, s.plan.title, list);
+    if (!list.length || G.state !== 'playing') return;
+    // nach Kämpfen und Funden: erst lesen lassen, wenn niemand mehr angreift
+    G.ui.whenCalm(() => this._narrate(title || s.plan.title, s.plan.title, list));
   }
   _narrate(name, title, list, o = {}) {
     if (G.dialogue?.isOpen) { setTimeout(() => this._narrate(name, title, list, o), 600); return; }
@@ -384,7 +386,7 @@ export class Sagas {
       e.list.push({ title: s.plan.title, obj: b.obj });
       if (s.id === this.tracked) e.focus = true;
     }
-    for (const e of G.packs?.onMap?.() || []) {
+    for (const e of [...(G.packs?.onMap?.() || []), ...(G.quests?.onMap?.() || [])]) {
       const have = pins.get(e.pid);
       if (have) { have.list.push(...e.list); have.focus ||= e.focus; } else pins.set(e.pid, e);
     }
@@ -395,7 +397,7 @@ export class Sagas {
   travelMenu(pid, goHome) {
     const to = new Map();
     for (const s of this.data.active) { const b = this.beat(s); if (b.pid && b.pid !== +pid) to.set(b.pid, { name: this.place(s, b).name, title: s.plan.title }); }
-    for (const e of G.packs?.onMap?.() || []) if (e.pid !== +pid) to.set(e.pid, { name: provinceById(e.pid)?.name || '', title: e.list[0].title });
+    for (const e of [...(G.packs?.onMap?.() || []), ...(G.quests?.onMap?.() || [])]) if (e.pid !== +pid) to.set(e.pid, { name: provinceById(e.pid)?.name || '', title: e.list[0].title });
     if (!to.size || !G.dialogue?.open) return false;
     const map = async (id) => { const W = G.ui?.worldMap; await W?.open?.(); const p = id && W?.manifest?.provinces?.find((x) => x.id === id); if (p) { W.focusProvince?.(p); W.selectProvince(p); } };
     this._narrate(T('station', 'Grenz-Station'), T('station_sub', 'Die Straße wartet'), [T('station_text', 'Der Stein summt unter deiner Hand. Wohin?')], {

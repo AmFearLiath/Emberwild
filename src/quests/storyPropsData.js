@@ -118,5 +118,5 @@ export const STORY_PROPS = [
   { id: 'wildTrack', quest: 'wildTamer', kind: 'spark', area: 'province', provinceKey: 'wildTamer_1',
     at: { x: 6, z: 11 }, label: 'Glutspur eines wilden Leithengstes', sub: 'story.touch', dialog: false, color: 0x9ae6b4 },
   { id: 'riftChronometer', quest: 'riftSurvey', kind: 'crystal', area: 'rift',
-    at: { room: 0 }, label: 'Schleier-Chronometer (Zeitmessung)', sub: 'story.touch', dialog: false, color: 0xd8f0ff },
+    at: { room: 1 }, label: 'Schleier-Chronometer (Zeitmessung)', sub: 'story.touch', dialog: false, color: 0xd8f0ff },
 ];

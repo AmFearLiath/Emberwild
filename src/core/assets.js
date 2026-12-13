@@ -5,10 +5,39 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { ASSET_INDEX } from './assetIndex.js';
 import * as P from './proctex.js';
+import { mergeStatic } from './mergeStatic.js';
+import { dressFields, dressPlants } from '../render/foliage.js';
+
+/**
+ * GLTFLoader-Erweiterung: Viele Modelle verweisen auf dieselben Bilddateien (Putz, Rinde, Stein …). Ohne sie lädt, entpackt
+ * und überträgt jedes Modell sein eigenes Exemplar. Hier teilen sich alle Modelle eine Textur je Datei und Sampler.
+ */
+function sharedTextures(cache) {
+  return (parser) => ({
+    name: 'EW_shared_textures',
+    loadTexture(index) {
+      const json = parser.json, def = json.textures[index], uri = json.images?.[def.source]?.uri;
+      if (!uri || def.extensions || /^(data|blob):/i.test(uri)) return null;   // eingebettete Bilder: wie gewohnt
+      const key = `${new URL(uri, new URL(parser.options.path || '', document.baseURI)).href}|${JSON.stringify(json.samplers?.[def.sampler] || {})}`;
+      let p = cache.get(key);
+      if (!p) {
+        p = parser.loadTextureImage(index, def.source, parser.options.manager.getHandler(uri) || parser.textureLoader);
+        cache.set(key, p);
+        // Fehlversuche nicht behalten (loadTextureImage meldet sie als null)
+        p.then((t) => { if (!t) cache.delete(key); }, () => cache.delete(key));
+      }
+      return p;
+    },
+  });
+}
+
+/** Neu belaubte Bäume und Büsche (tools/grow_trees.py): gleiche Stämme und Maße, geladen anstelle der alten Datei. */
+const NATURE_REFINED = /^(CommonTree|BirchTree|MapleTree|TwistedTree|Pine|Bush_Common)/;
 
 export class AssetLibrary {
   constructor() {
     this.loader = new GLTFLoader();
+    this.loader.register(sharedTextures(new Map()));
     this.index = new Set(ASSET_INDEX);
     this.gltf = new Map();     // path -> Promise<gltf>
     this.textures = new Map(); // name -> texture | object
@@ -27,7 +56,10 @@ export class AssetLibrary {
     if (this.gltf.has(path)) return this.gltf.get(path);
     if (!this.has(path) && !opts.force) return Promise.reject(new Error(`asset not present: ${path}`));
     const once = () => new Promise((resolve, reject) => {
-      this.loader.load(path, (g) => {
+      const plant = /^assets\/nature\/(\w+)\.gltf$/.exec(path);
+      this.loader.load(plant && NATURE_REFINED.test(plant[1]) ? `assets/nature/refined/${plant[1]}.gltf` : path, (g) => {
+        if (plant) dressPlants(g.scene, /Tree|Pine/.test(plant[1]));
+        if (path === 'assets/models/env_fields.glb') dressFields(g.scene);
         if ((path.startsWith('assets/models/custom/') || path === 'assets/models/env_town.glb' || path === 'assets/models/env_props.glb') && g?.scene) {
           g.scene.traverse((o) => {
             if (!o.isMesh || !o.material) return;
@@ -45,6 +77,9 @@ export class AssetLibrary {
             }
           });
         }
+        if (path.startsWith('assets/models/custom/') && g?.scene && !g.animations?.length) {
+          try { mergeStatic(g.scene); } catch (e) { console.warn('[assets] Zusammenfassen fehlgeschlagen:', path, e); }
+        }
         this.markShared(g.scene);
         resolve(g);
       }, undefined, reject);
@@ -52,8 +87,20 @@ export class AssetLibrary {
     // one retry: assets may be re-exported while the game runs (dev), a transient failure must not stick
     const p = once().catch(() => new Promise((r) => setTimeout(r, 250)).then(once));
     this.gltf.set(path, p);
+    this.pending = (this.pending || 0) + 1;
+    const done = () => { this.pending--; };
+    p.then(done, done);
     p.catch(() => this.gltf.delete(path));
     return p;
+  }
+
+  /** Warten, bis keine Modelle mehr unterwegs sind (höchstens `max` ms): vor dem Übersetzen der Materialien. */
+  async idle(max = 10000) {
+    const t0 = performance.now();
+    for (let calm = 0; calm < 2 && performance.now() - t0 < max;) {
+      await new Promise((r) => setTimeout(r, 15));
+      calm = this.pending ? 0 : calm + 1;
+    }
   }
 
   /** Clone a (possibly skinned) object; geometry/materials are shared with the source. */
@@ -94,6 +141,9 @@ export class AssetLibrary {
 
   isShared(res) { return this.shared.has(res); }
 
+  /** Knochen-Texturen einer Figur freigeben (jede Figur hat eigene Skelette; three baut sie bei Bedarf neu). */
+  disposeSkeletons(root) { root?.traverse?.((o) => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); }); }
+
   /** Dispose every non-shared geometry/material/texture under root. */
   disposeObject(root) {
     const done = new Set();
@@ -114,12 +164,14 @@ export class AssetLibrary {
         m.dispose();
       }
       if (o.isInstancedMesh && o.dispose) o.dispose();
+      // Jede Figur hat ihr eigenes Skelett mit einer Knochen-Textur auf der Grafikkarte (three baut sie bei Bedarf neu)
+      if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose();
     });
   }
 
   /**
    * Shared procedural texture by name (generated once, cached, marked shared).
-   * Names: groundAsh, groundGrass, groundDirt, groundRoad, groundRoadNormal, detailNormal, stone,
+   * Names: groundAsh, groundGrass, meadowGround, groundDirt, groundRoad, groundRoadNormal, detailNormal, stone,
    * stoneNormal, rock, rockNormal, bark, barkNormal, wood, softDot, flake, splat, scorch, crack, noise.
    */
   tex(name) {
@@ -133,6 +185,7 @@ export class AssetLibrary {
         return this.textures.get(name);
       }
       case 'groundGrass': t = P.groundGrass(); break;
+      case 'meadowGround': t = P.meadowGround(); break;
       case 'groundDirt': t = P.groundDirt(); break;
       case 'groundRoad': case 'groundRoadNormal': {
         const r = P.groundRoad();

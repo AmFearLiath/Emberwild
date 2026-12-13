@@ -10,6 +10,7 @@
  */
 
 import { G } from '../core/G.js';
+import { gainsOf } from '../ui/herald.js';
 import { el, loadCSS } from '../ui/dom.js';
 
 /**
@@ -169,7 +170,7 @@ export class ProvinceQuestManager {
         if (qKill.progress >= 8) {
           qKill.state = 'completed';
           G.audio?.play?.('loot_drop_rare');
-          G.ui?.toast?.(`✦ Auftrag abgeschlossen: Säuberung der Ausgrabungen! Kehrt zu ${cmd.name} zurück.`, 4.5);
+          G.ui?.notify?.({ kind: 'quest', kicker: G.t('herald.goal'), title: 'Säuberung der Ausgrabungen', text: `Kehrt zu ${cmd.name} zurück.` });
         } else {
           G.ui?.toast?.(`Säuberung: ${qKill.progress} / 8 Kreaturen bezwungen`, 2.0);
         }
@@ -185,7 +186,7 @@ export class ProvinceQuestManager {
         changed = true;
         const cmd = getProvinceCommander(province);
         G.audio?.play?.('loot_drop_legendary');
-        G.ui?.toast?.(`✦ Kopfgeld erfüllt: Verderbter Champion besiegt! Meldet euch bei ${cmd.name}.`, 5.0);
+        G.ui?.notify?.({ kind: 'quest', kicker: G.t('herald.goal'), title: 'Verderbter Champion besiegt', text: `Meldet euch bei ${cmd.name}.` });
       }
 
       // 3. Repeatable Patrol Quest (unlocked when all 3 main quests are turned in)
@@ -197,7 +198,7 @@ export class ProvinceQuestManager {
         if (qPatrol.progress >= 10) {
           qPatrol.state = 'completed';
           G.audio?.play?.('loot_drop_rare');
-          G.ui?.toast?.(`✦ Grenzland-Patrouille abgeschlossen (10/10)! Meldet euch bei ${cmd.name}.`, 4.5);
+          G.ui?.notify?.({ kind: 'quest', kicker: G.t('herald.goal'), title: 'Grenzland-Patrouille', text: `Meldet euch bei ${cmd.name}.` });
         } else {
           G.ui?.toast?.(`Patrouille: ${qPatrol.progress} / 10 Kreaturen bezwungen`, 1.8);
         }
@@ -227,7 +228,7 @@ export class ProvinceQuestManager {
         G.events?.emit?.('quest:updated');
         G.audio?.play?.('loot_drop_rare');
         const cmd = getProvinceCommander(province);
-        G.ui?.toast?.(`✦ Verlorene Expeditions-Vorräte geborgen! Meldet euch bei ${cmd.name}.`, 4.5);
+        G.ui?.notify?.({ kind: 'quest', kicker: G.t('herald.goal'), title: 'Vorräte der Expedition geborgen', text: `Meldet euch bei ${cmd.name}.` });
         if (this.isOpen) this.render();
       }
     });
@@ -745,7 +746,7 @@ export class ProvinceQuestManager {
     // Sound & Toast & Effects
     G.audio?.play?.('world_chest_ornate');
     G.fx?.burst?.('gold', G.player?.pos?.x || 0, 1.2, G.player?.pos?.z || 0, { count: 30 });
-    G.ui?.toast?.(`🏆 Auftrag abgeschlossen: ${def.title}! Belohnungen erhalten.`, 4.5);
+    G.ui?.notify?.({ kind: 'quest', title: def.title, gains: gainsOf({ ...rw, ...(rw.settlement || {}) }) });
 
     G.save?.write?.('character');
     if (G.quests?.markers) G.quests.markers.dirty = true;

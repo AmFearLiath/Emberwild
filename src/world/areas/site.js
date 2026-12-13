@@ -10,6 +10,7 @@ import { SplatPainter, buildGround, buildSky, makeNoise2D, smoothstep } from '..
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB, FIELDS_GLB } from '../../worldsys/common.js';
 import { BIOME_PALETTES, makeMinimap } from './provinceZone.js';
 import { SITES } from '../../data/sites.js';
+import { maw } from './siteMaw.js';
 
 const PI = Math.PI, TAU = PI * 2;
 const SIZE = 128, MIN = -SIZE / 2;
@@ -32,7 +33,7 @@ export function siteModule(id) {
       const tt = (k, fb) => { const v = G.t?.(k); return v && v !== k ? v : fb; };
       this.name = tt(`areas.${id}`, def.name);
       this.subtitle = tt(`areas_sub.${id}`, '');
-      await Promise.all([loadKit(PROPS_GLB), loadKit(FIELDS_GLB), loadKit(TOWN_GLB)]);
+      await Promise.all([loadKit(PROPS_GLB), loadKit(FIELDS_GLB), loadKit(TOWN_GLB), TEMPLATES[def.template].prepare?.()]);
       await ctx.progress?.(0.2, '…');
       return buildSite(id, def, pal, ctx);
     },
@@ -120,7 +121,7 @@ async function buildSite(id, def, pal, ctx) {
     }
   });
 
-  const ground = buildGround({ minX: MIN, minZ: MIN, size: SIZE, segments: 110, splat, height: () => 0, tints: pal.tints, tile: 4 });
+  const ground = buildGround({ minX: MIN, minZ: MIN, size: SIZE, segments: 110, splat, height: () => 0, tints: pal.tints, tile: 4, meadow: pal.meadow });
   group.add(ground);
   const sky = buildSky({ horizon: pal.fog || 0x2b2d32, zenith: 0x080b12, moonDir: pal.skyMoonDir || pal.moonDir || [-0.55, 0.65, 0.55], moonColor: pal.moonColor || 0xdfe6ff });
   if (sky) group.add(sky);
@@ -158,6 +159,7 @@ function pointIn(pts, x, z, pad = 0) {
 // Vorlagen
 // ================================================================================================================
 const TEMPLATES = {
+  maw,                    // Stromschlund (eigene Datei)
   // Steinbruch Hallgrub: Bruchwände im Norden, Bauhütte der Ersten im Westen, unvollendeter Siegelstein in der Mitte
   quarry: {
     ring: 'cliff',

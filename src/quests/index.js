@@ -12,6 +12,7 @@
 //   G.quests.flag(k) / setFlag(k, v) · tracked (quest id) · track(id) · targets() (marker list)
 // Events: quest:accepted {questId} · quest:updated {questId} · quest:completed {questId} · flag:changed {key, value}
 import { G } from '../core/G.js';
+import { gainsOf } from '../ui/herald.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 import { QUESTS, QUEST_BY_ID, QUEST_ITEMS } from '../data/text/quests.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
@@ -19,10 +20,10 @@ import { NPCS } from '../data/text/dialogue.js';
 import { WorldQuests } from './worldQuests.js?v=3';
 import { QuestMarkers, locate } from './markers.js';
 import { nextFragment } from './sagas/threads.js';
-import { ensureAllAct3Targets } from './worldRouter.js';
+import { ensureAllAct3Targets, getQuestProvince, matchesCurrentProvince } from './worldRouter.js';
 
 /** Boss / mini-boss ids that set a flag on death (contract flags). */
-export const BOSS_IDS = ['bellWarden', 'motherDrowned', 'varkhul', 'siltAbbot', 'slagjaw', 'harrowgast'];
+export const BOSS_IDS = ['bellWarden', 'motherDrowned', 'varkhul', 'siltAbbot', 'slagjaw', 'harrowgast', 'ormrath'];
 const MORROW = 'Brakk Erdfresser';
 
 function bossIdOf(p) {
@@ -264,10 +265,9 @@ export class QuestSystem {
     }
     if (!opts.noReward) G.unlocks?.grantForQuest?.(q.id, { silent: this._quiet });
     if (!this._quiet) {
-      this._banner(G.t?.('quests_ui.complete') || 'Quest Complete', G.t?.(`quests.${q.id}.title`) || q.title);
+      G.ui?.notify?.({ kind: 'quest', title: G.t?.(`quests.${q.id}.title`) || q.title, text: q.completeText, gains: opts.noReward ? null : gainsOf(q.rewards) });
       const p = G.player;
       if (p && G.fx?.burst && G.state !== 'cinematic') { G.fx.burst('levelup', p.pos.x, 1.0, p.pos.z, { count: 24, scale: 0.8 }); G.fx.burst('gold', p.pos.x, 1.4, p.pos.z, { count: 14 }); }
-      if (q.completeText) G.ui?.toast?.(q.completeText, 5);
       G.audio?.music?.stinger?.('quest');
     }
     G.events.emit('quest:completed', { questId: q.id });
@@ -277,14 +277,6 @@ export class QuestSystem {
     try { this.markers.update(0, 0); } catch (e) {}
     G.difficulty?.checkUnlocks?.();
     G.save?.autosave?.('quest');
-  }
-
-  /** Centre banner, waiting while the area / level-up / kill-streak banners are on screen (they share the spot). */
-  _banner(title, sub, tries = 0) {
-    const busy = (G.ui?._bannerT || 0) > 0.15 || (typeof document !== 'undefined' && (document.querySelector('#hud-streak.show') || document.querySelector('#hud-levelup.show')));
-    if (busy && tries < 8) { setTimeout(() => this._banner(title, sub, tries + 1), 700); return; }
-    if (G.state === 'cinematic' || G.state === 'menu') return;
-    G.ui?.banner?.(title, sub, 3.2);
   }
 
   _reward(q) {
@@ -506,6 +498,35 @@ export class QuestSystem {
     return act.find((q) => q.kind === 'main') || act[0] || this.available().find((q) => q.kind === 'main') || null;
   }
 
+  /** Weg in eine Zielprovinz: Wegstein der Provinz, Wegweiser des Gebiets, sonst der Weg in die Wendelauen. */
+  _wayToProvince(key) {
+    const t = getQuestProvince(key);
+    if (!t) return null;
+    const w = G.world.id === 'province' ? G.world.current?.built?.poiSpots?.waystone : G.signposts?.here?.[0];
+    if (!w) { const l = locate('_', 'greyfields', null, this); return l && { ...l, r: l.r || 2 }; }
+    const tpl = G.t?.('travel.marker'), name = t.fullName || t.name;
+    return { x: w.x, z: w.z, r: 3, label: (tpl && tpl !== 'travel.marker' ? tpl : 'Reise nach {name}').replace('{name}', name), kind: 'entrance', route: true };
+  }
+
+  /** Zielprovinzen der Grundquests für Weltkarte und Grenz-Station: [{ pid, list: [{ title, obj }], focus }]. */
+  onMap() {
+    const pins = new Map(), story = this.world?.act2?.story;
+    if (!story || !G.character) return [];
+    for (const q of this.active()) {
+      const o = q.pack ? null : this.objective(q.id);
+      if (!o || o.type !== 'interact') continue;
+      for (const key of story.provincesOf(o.marker?.target || o.target)) {
+        const pid = +getQuestProvince(key)?.pid;
+        if (!pid) continue;
+        const e = pins.get(pid) || pins.set(pid, { pid, list: [], focus: false }).get(pid);
+        const txt = (k, alt) => { const v = G.t?.(k); return v && v !== k ? v : alt; };
+        e.list.push({ title: txt(`quests.${q.id}.title`, q.title), obj: txt(`quests.${q.id}.objectives.${o.id}`, o.text) });
+        if (!G.sagas?.tracked && this.focus()?.id === q.id) e.focus = true;
+      }
+    }
+    return [...pins.values()];
+  }
+
   /** Marker targets for the active / available quests: [{questId, x, z, label, kind, focus, objective}]. */
   targets() {
     const out = [];
@@ -525,6 +546,11 @@ export class QuestSystem {
       if (obj && obj.type === 'interact' && this.world?.act2?.story?.handles?.(marker.target)) {
         const at = this.world?.act2?.story?.areaOf?.(marker.target);
         if (at) marker = { ...marker, area: at.area, level: at.level };
+        if (at?.provinceKey && !matchesCurrentProvince(at.provinceKey)) {
+          const way = this._wayToProvince(at.provinceKey);
+          if (way) out.push({ questId: q.id, ...way, glyph: null, focus: focus && focus.id === q.id, objective: obj });
+          continue;
+        }
       }
       const loc = locate(marker.target, marker.area, marker.level, this);
       if (!loc) continue;

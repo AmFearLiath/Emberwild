@@ -105,6 +105,7 @@ const QUICK_AREAS = [
   { id: 'rabenklamm',    name: 'Die Rabenklamm',        sub: 'Schauplatz · Knoten 2',            icon: 'stormcall',    color: '#b4a5d6' },
   { id: 'huegelgraeber', name: 'Die Hügelgräber',       sub: 'Schauplatz · Knoten 3',            icon: 'boneSpear',    color: '#c7b8a1' },
   { id: 'stillfurt',     name: 'Ordenshaus Stillfurt',  sub: 'Schauplatz · Orden der Stille',    icon: 'ironSkin',     color: '#cbd6ec' },
+  { id: 'stromschlund',  name: 'Der Stromschlund',      sub: 'Weltboss: Ormrath',                icon: 'heavensBreak', color: '#4fe6e0' },
   { id: 'rift',          name: 'Geflechtriss',          sub: 'Endgame-Instanz',                  icon: 'soulDrain',    color: '#c894ff' },
 ];
 
@@ -199,6 +200,7 @@ const PLAY_PRESETS = [
       ].forEach((q) => { if (G.quests?.rec?.(q)) G.quests.rec(q).state = 'done'; });
       G.quests?.refresh?.();
       G.debug?.openVaelith?.(true);
+      G.quests?.setFlag?.('vaelithFreed', true);
       G.character && (G.character.gold = Math.max(G.character.gold || 0, 8000));
       G.debug?.teleport?.('town');
       G.ui?.toast?.('Szenario: Nach Schwur am Siegel (Stufe 18) bereit');
@@ -219,6 +221,7 @@ const PLAY_PRESETS = [
       });
       G.quests?.refresh?.();
       G.debug?.openVaelith?.(true);
+      G.quests?.setFlag?.('vaelithFreed', true);
       G.character && (G.character.gold = Math.max(G.character.gold || 0, 15000));
       G.debug?.teleport?.('uldrun');
       G.ui?.toast?.('Szenario: Akt III · Kristallhalle von Uldrun (Stufe 24)');
@@ -240,6 +243,7 @@ const PLAY_PRESETS = [
       });
       G.quests?.refresh?.();
       G.debug?.openVaelith?.(true);
+      G.quests?.setFlag?.('vaelithFreed', true);
       G.character && (G.character.gold = Math.max(G.character.gold || 0, 22000));
       G.debug?.teleport?.('uldrun');
       G.ui?.toast?.('Szenario: Akt IV · König unter dem Stein (Stufe 28)');
@@ -253,6 +257,7 @@ const PLAY_PRESETS = [
       G.debug?.setLevel?.(30);
       G.debug?.learnAll?.();
       G.debug?.openVaelith?.(true);
+      G.quests?.setFlag?.('vaelithFreed', true);
       G.character && (G.character.gold = Math.max(G.character.gold || 0, 25000));
       wb.classic?.forgeFullSet?.({ equip: true });
       G.ui?.toast?.('Szenario: Endgame Stufe 30 & Legendäres Set aktiv');
@@ -824,7 +829,7 @@ export class DevWorkbench {
             await ensureAllAct3Targets();
             const t = getQuestProvince(key);
             const p = t ? provinceById(t.pid) : null;
-            if (p) G.world?.load?.('province', { province: p });
+            if (p) G.world?.load?.('province', { province: p, seed: String(p.id * 8941 + 103), force: true });
             else G.ui?.toast?.('Weltmanifest wird geladen – bitte kurz erneut klicken.');
             renderRouteRow();
           },
