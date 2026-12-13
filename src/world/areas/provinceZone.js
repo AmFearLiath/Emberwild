@@ -20,7 +20,7 @@ import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB } from '../../worldsys/common.j
 import { getProvinceCommander } from '../../quests/provinceQuests.js?v=2';
 import { nameProvince, stateName } from '../../data/worldNames.js';
 import { provinceNode, setNodeState, nodeStateLabel } from '../../data/provinceNodes.js';
-import { buildNode, startSurge } from '../../quests/act2.js?v=9';
+import { buildNode, startSurge } from '../../quests/act2.js?v=10';
 import { buildVillage, roadGapIn } from '../village.js';
 import { spawnVillagers, registerCommander } from '../villageFolk.js?v=2';
 import { houseCount } from '../../data/villagers.js';
@@ -422,6 +422,7 @@ export default {
     // 4.2 Der Knoten der Provinz: Steinsockel, Kristall, Lichtring (wie die Knoten aus Akt II); gebrochen = schief
     //     gesprungener Kristall mit Splittern am Boden
     const nodeV = buildNode(sanctuaryGroup, 0, 0, 'provinceNode', node.type);
+    await nodeV.ready;
     nodeV.group.scale.setScalar(1.35);
     nav.blockCircle(0, 0, 1.4);
     const shards = [];

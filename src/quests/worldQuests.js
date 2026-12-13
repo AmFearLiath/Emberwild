@@ -12,7 +12,7 @@ import { loadNpcFigure } from '../npcs/index.js';
 import { spawnGateHorde } from '../world/spawns.js';
 import { Rng } from '../core/rng.js';
 import { QUEST_ITEMS } from '../data/text/quests.js';
-import { Act2 } from './act2.js?v=9';
+import { Act2 } from './act2.js?v=10';
 
 const SHRINE_POS = { x: -61, z: -60 };      // graveyard path crossing (greyfields zone 'graveyard')
 const GATE = { x: 27.5, z: 118.5 };          // Emberwatch gate (greyfields entrance 'town')
@@ -791,7 +791,7 @@ export class WorldQuests {
     G.fx?.burst?.('blood', sh.x, 1.2, sh.z, { count: 26, scale: 1.4 });
     this.q.notify({ type: 'reach', target: 'weepingShrine', area: 'greyfields' });
     this.q.notify({ type: 'interact', target: 'weepingShrine', area: 'greyfields' });
-    G.ui?.banner?.('The Weeping Shrine', 'Survive the thirsting dead', 2.6);
+    G.ui?.notify?.({ kind: 'danger', title: G.t('herald.shrine_wakes'), text: G.t('herald.shrine_wakes_text'), urgent: true });
   }
 
   _spawnWave(i) {
@@ -851,7 +851,7 @@ export class WorldQuests {
     this.q.setFlag('shrineCleansed', true);
     G.audio?.play?.('world_shrine_cleansed', { x: sh.x, z: sh.z });
     G.fx?.burst?.('holy', sh.x, 1.5, sh.z, { count: 30, scale: 1.4 });
-    G.ui?.banner?.('Shrine Cleansed', 'The stone is dry', 3);
+    G.ui?.notify?.({ kind: 'shrine', title: G.t('herald.shrine_clean'), text: G.t('herald.shrine_clean_text') });
     // the dead left their offerings: a small cache
     try {
       const p = G.player, c = G.character;
@@ -1111,7 +1111,7 @@ export class WorldQuests {
         if (!w.aggro) {
           w.aggro = true;
           G.audio?.play?.('mon_aggro', { x: animal.pos.x, z: animal.pos.z });
-          if (w.isAlpha) G.ui?.banner?.('Alpha-Glutwolf', 'Das Wolfsrudel greift an!', 2.5);
+          if (w.isAlpha) G.ui?.notify?.({ kind: 'danger', title: 'Alpha-Glutwolf', text: 'Das Rudel greift an!', urgent: true });
         }
         animal.targetRot = Math.atan2(dx, dz);
         animal.rot = THREE.MathUtils.lerp(animal.rot || 0, animal.targetRot, dt * 6);
@@ -1168,9 +1168,7 @@ export class WorldQuests {
     ring.position.y = 0.05;
     group.add(ring);
 
-    const light = new THREE.PointLight(0xff4411, 2.0, 6);
-    light.position.set(0, 0.8, 0);
-    group.add(light);
+    G.lights?.attach(group, { x: 0, y: 0.8, z: 0, color: 0xff4411, intensity: 2.0, distance: 6 });
 
     if (G.world?.current?.group) G.world.current.group.add(group);
     this.skullGroup = group;

@@ -617,14 +617,14 @@ export function buildNode(root, x, z, name, nodeType = null) {
   group.add(ring);
   root.add(group);
 
-  const ret = { group, crystal, ring, nodeRing: null, crystalBaseY: 1.5 };
+  const ret = { group, crystal, ring, nodeRing: null, crystalBaseY: 1.5, ready: Promise.resolve() };
 
   const resolvedType = NODE_TYPE_SET.has(nodeType)
     ? nodeType
     : (ACT2_NODE_TYPES[String(name || '').replace(/^act2_/, '')] || 'spirit');
   const glbPath = `assets/models/custom/node_${resolvedType}.glb`;
   if (G.assets?.has?.(glbPath) && G.assets?.loadGLB) {
-    G.assets.loadGLB(glbPath).then((gltf) => {
+    ret.ready = G.assets.loadGLB(glbPath).then((gltf) => {
       if (!gltf?.scene || !group.parent) return;
       const model = gltf.scene.clone(true);
       let glbCrystal = null;
