@@ -1,0 +1,6 @@
+# Innenräume und Welt
+Ausgangspunkt sind die Gebietspaletten in docs/DESIGN.md, die Modellkonventionen in docs/ASSETS.md und die Rollen in documents/STORY_BIBEL_EMBERWILD.md. Am Tor braucht Hagen freie Sicht. Am Markt brauchen Waren einen trockenen Stellplatz und der Brunnen eine freie Entnahmeseite. Keine Streudekoration auf Interaktionsflächen.
+
+Im Saal den Weg vom Eingang zur erhöhten Ebene markieren. Für andere Raumtypen diese Achse nur bei zeremonieller Nutzung übernehmen. Proportionen, Architektur und Licht müssen auch ohne Zielführung lesbar sein. Vorhandene Leuchten einsetzen, warme Metallkanten schmal halten. Steinfarben aus dem Raumthema beziehen. Das gemeinsame Material c.m ist für die stilisierten Stoffflächen ein Kompromiss. Oberfläche vor Übertragung auf andere Themen prüfen.
+
+Neue Teile in src/dungeon/decor.js über FORGED und Pen zeichnen. Flache Auflagen verwenden blocks: [] und b als Ausdehnung. Den Läufer nur auf ebenen, zusammenhängenden Böden einsetzen. Bei Treppen und Türschwellen den Belag davor beenden. Im Editor, aus Spielhöhe und von oben prüfen. Die neuen Säulenprofile liegen an Fuß und Kopf. Bestehende Sperrkreise bleiben erhalten. Bei schmalen Durchgängen die quadratischen Ecken gesondert prüfen.

@@ -2,8 +2,9 @@
 import { ORTE } from './orte.js';
 import { TIEFEN } from './tiefen.js';
 import { KAMPF, SIGNALE } from './kampf.js';
+import { TESTSONG } from './vaelith-test.js';
 
-export const DEFS = [...ORTE, ...TIEFEN, ...KAMPF, ...SIGNALE];
+export const DEFS = [...ORTE, ...TIEFEN, ...KAMPF, ...SIGNALE, TESTSONG];
 
 // Orte der Reihe nach: id (Gebiet, provinz:Landschaft, boss:Boss, signal:Anlass), songs am Tag, night bei Nacht (leer = wie am Tag),
 // fight eigener Kampfsong (sonst steigern sich die Schichten des laufenden), pause Stille zwischen zwei Songs in Sekunden
@@ -36,7 +37,7 @@ export const PLACES = [
   o('Provinzen', 'province', 'Provinz, allgemein', ['wege', 'wendelauen'], ['tau']),
   ...LANDSCHAFT.map(([id, title, songs]) => o('Provinzen', `provinz:${id}`, title, songs, ['tau'])),
   o('Kämpfe', 'boss', 'Große Gegner, allgemein', ['zaehne'], [], kurz),
-  o('Kämpfe', 'boss:bellWarden', 'Der Taktgeber', ['taktgeber'], [], kurz),
+  o('Kämpfe', 'boss:bellWarden', 'Corvin Thale, der Fadenzieher', ['fadenzieher'], [], kurz),
   o('Kämpfe', 'boss:motherDrowned', 'Mutter der Ertrunkenen', ['ertrunkene'], [], kurz),
   o('Kämpfe', 'boss:varkhul', 'Varkhul', ['letzterton'], [], kurz),
   o('Kämpfe', 'boss:ormrath', 'Ormrath', ['stromfresser'], [], kurz),
