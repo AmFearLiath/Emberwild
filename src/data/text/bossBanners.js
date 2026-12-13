@@ -7,10 +7,10 @@
 export const BOSS_BANNERS = {
   // ── Knotenwächter (Story-Bosse, siehe documents/STORY_BIBEL_EMBERWILD.md §5.2) ──
   bellWarden: {
-    id: 'bellWarden', name: 'Der Taktgeber', title: 'Hüter des Glockenschlags', kind: 'boss', area: 'belltower',
-    intro: 'Seit vierhundert Jahren hält er den Takt des Siegels. Jeder Schlag ein Riss mehr.',
-    phases: { 2: 'Die Glocke reißt sich von ihrer Kette.', 3: 'Der Taktgeber schlägt außer Takt.' },
-    death: 'Der letzte Schlag verhallt. Das Siegel kommt zur Ruhe.',
+    id: 'bellWarden', name: 'Corvin Thale', title: 'der Fadenzieher', kind: 'boss', area: 'belltower',
+    intro: 'Seit vierhundert Jahren läutet er dieselbe Frage. Niemand hat ihm je geantwortet.',
+    phases: { 2: 'Zwei weitere Hände greifen in die Fäden.', 3: 'Die Maske bricht. Darunter ist niemand.' },
+    death: 'Die Fäden reißen. Zum ersten Mal hört er, dass es still ist.',
     color: '#c9a46a',
   },
   motherDrowned: {
@@ -92,7 +92,7 @@ export const BOSS_BANNERS = {
 const ALIASES = {
   bellwarden: 'bellWarden', warden: 'bellWarden', bell_warden: 'bellWarden',
   mother: 'motherDrowned', motherofthedrowned: 'motherDrowned', mother_drowned: 'motherDrowned', motherdrowned: 'motherDrowned',
-  ashking: 'varkhul', varkhul: 'varkhul', ystra: 'varkhul', nereth: 'motherDrowned', morvel: 'siltAbbot', schachtbrecher: 'slagjaw', dornmahd: 'harrowgast', taktgeber: 'bellWarden', brakk: 'morrowGrimtallow', stromfresser: 'ormrath', lindwurm: 'ormrath',
+  ashking: 'varkhul', varkhul: 'varkhul', ystra: 'varkhul', nereth: 'motherDrowned', morvel: 'siltAbbot', schachtbrecher: 'slagjaw', dornmahd: 'harrowgast', taktgeber: 'bellWarden', thale: 'bellWarden', fadenzieher: 'bellWarden', brakk: 'morrowGrimtallow', stromfresser: 'ormrath', lindwurm: 'ormrath',
   harrowgast: 'harrowgast', siltabbot: 'siltAbbot', abbot: 'siltAbbot', slagjaw: 'slagjaw',
   ninefoldmaw: 'ninefoldMaw', grievingcolossus: 'grievingColossus', ashenhierophant: 'ashenHierophant',
   morrowgrimtallow: 'morrowGrimtallow', morrow: 'morrowGrimtallow',

@@ -51,7 +51,7 @@ export class WorldQuests {
       else if (id === 'wanderer' || id === 'wandererStation' || id === 'wandererCrossing') this._wandererLeave(id);
       else if (id === 'vaelith') this.act2.unbound.spoken();
     });
-    // Taktgeber besiegt: der Wanderer tritt kurz danach neben die verstummte Glocke
+    // Thale besiegt: der Wanderer tritt kurz danach neben die verstummte Glocke
     G.events?.on?.('boss:defeated', (e) => {
       if (!e || (e.id !== 'bellWarden' && e.boss !== 'bellWarden') || this.area !== 'belltower') return;
       setTimeout(() => {
@@ -324,7 +324,7 @@ export class WorldQuests {
   // ---------------------------------------------------------------------------------------------- Der Wanderer
   /**
    * Der Wanderer (Vaelith, Story-Bibel §3.2/§4): erscheint an Knoten, weiß zu viel, hilft nie direkt.
-   *  1. Klangturm: nach dem Taktgeber (silentBell beim Bericht an Maren) im Turm neben der Glocke – oder am Turmhof
+   *  1. Klangturm: nach Thale (silentBell beim Bericht an Maren) im Turm neben der Glocke – oder am Turmhof
    *     der Wendelauen, falls der Held den Turm schon verlassen hat. Flag wandererTowerMet.
    *  2. Station von Hallstein: nach „Die stille Station“ (Ende Akt I), Hinweis auf die Inschriften der Erbauer
    *     (Akt II). Flag wandererStationMet.

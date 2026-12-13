@@ -94,7 +94,7 @@ const SECTION_MAP = {
 const QUICK_AREAS = [
   { id: 'town',          name: 'Burg Hallstein',        sub: 'Zuflucht, Schmiede, Siedlungsbau', icon: 'vitality',     color: '#ead7ae' },
   { id: 'greyfields',    name: 'Die Wendelauen',        sub: 'Heimatprovinz, Ahnenhain, Haine',  icon: 'swiftness',    color: '#8ce0a8' },
-  { id: 'belltower',     name: 'Der Klangturm',         sub: 'Boss: Der Taktgeber',              icon: 'sunder',       color: '#d8b47c' },
+  { id: 'belltower',     name: 'Der Klangturm',         sub: 'Boss: Corvin Thale',              icon: 'sunder',       color: '#d8b47c' },
   { id: 'catacombs',     name: 'Das versunkene Archiv', sub: 'Dungeon · 3 Ebenen',               icon: 'bonewake',     color: '#86c4d8', levels: [1, 2, 3] },
   { id: 'hollow',        name: 'Die Glutschächte',      sub: 'Dungeon · 2 Ebenen',               icon: 'cinderBolt',   color: '#ff965a', levels: [1, 2] },
   { id: 'ashthrone',     name: 'Die stille Station',    sub: 'Boss: Ystra · Station Wendelgrund', icon: 'heavensBreak', color: '#ff705c' },

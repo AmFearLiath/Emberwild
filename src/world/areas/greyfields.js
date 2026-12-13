@@ -499,8 +499,8 @@ export default {
         // modelled chapel: the tower door / stairwell anchors of the GLB pieces; procedural: the built-in spots
         belltowerDoor ? { id: 'belltower', to: 'belltower', x: belltowerDoor.x, z: belltowerDoor.z, r: 1.6, spawn: { x: belltowerDoor.x, z: belltowerDoor.z + 3, rot: 0 }, hint: 'The Chiming Tower door will not yield. Something above is tolling.' }
           : { id: 'belltower', to: 'belltower', x: -28.2, z: -87.2, r: 1.6, spawn: { x: -28, z: -83.5, rot: 0 }, hint: 'The Chiming Tower door will not yield. Something above is tolling.' },
-        cryptEntry ? { id: 'catacombs', to: 'catacombs', x: cryptEntry.x, z: cryptEntry.z, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: cryptEntry.x, z: cryptEntry.z + 3, rot: 0 }, hint: 'The stairs are sealed while the bell still tolls. Silence the Timekeeper first.' }
-          : { id: 'catacombs', to: 'catacombs', x: -4, z: -98.2, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: -4, z: -95, rot: 0 }, hint: 'The stairs are sealed while the bell still tolls. Silence the Timekeeper first.' },
+        cryptEntry ? { id: 'catacombs', to: 'catacombs', x: cryptEntry.x, z: cryptEntry.z, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: cryptEntry.x, z: cryptEntry.z + 3, rot: 0 }, get hint() { return G.t('boss.thale.sealed'); } }
+          : { id: 'catacombs', to: 'catacombs', x: -4, z: -98.2, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: -4, z: -95, rot: 0 }, get hint() { return G.t('boss.thale.sealed'); } },
       ],
       waypoints,
       /** Named spots for monster packs / quests (later passes). */

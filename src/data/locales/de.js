@@ -519,8 +519,8 @@ export default {
       ],
       "belltower": [
         "Der Klangturm: einhundertzwölf Stufen und eine Glocke, die seit Wochen ohne Hand schlägt.",
-        "Der Taktgeber ist ein Konstrukt aus Bronze. Er hält den Takt des Siegels, auch jetzt, wo es bricht.",
-        "Wenn die große Glocke schlägt, bebt der Boden und die Balken fallen. Stell dich nicht darunter."
+        "Magister Thale wollte die Stimme unter dem Geflecht hören und legte beide Hände in seine Fäden. Das Siegel schloss sich um seine Handgelenke. Die Hände spielen bis heute.",
+        "Wenn die Fäden schlaff hängen, sinkt Thale zu Boden. Schlag dann zu: So verwundbar ist er sonst nie."
       ],
       "catacombs": [
         "Das versunkene Archiv: Das Wasser stieg in der Nacht des Bruchs, und es ist nie wieder gesunken.",
@@ -551,7 +551,7 @@ export default {
         "Der Klangturm steht im Turmhof im Norden. Die Treppe ins Archiv bleibt versiegelt, solange die Glocke schlägt."
       ],
       "belltower": [
-        "Die Schallringe des Taktgebers betäuben jeden, den sie erfassen. Rolle hindurch, wenn ein Ring dich erreicht."
+        "Die Schallringe der Glocke betäuben jeden, den sie erfassen. Rolle hindurch, wenn ein Ring dich erreicht. Und triff Thales Hände, wenn sie am Boden liegen: Die Fäden können reißen."
       ],
       "catacombs": [
         "Schlage zweimal gegen rissige Wände, um sie einzureißen. Dahinter verbergen sich oft Truhen und Urnen.",
@@ -701,13 +701,13 @@ export default {
     },
     "silentBell": {
       "title": "Der Turm, der von selbst läutet",
-      "summary": "Steige auf den Klangturm und bring den Taktgeber zur Ruhe.",
-      "description": "Maren Lichtweg erkennt den Splitter deiner Mutter sofort. Aleit kann nur einen Turm gemeint haben: den Klangturm am Nordende der Wendelauen. Seine Glocke schlägt seit Wochen ohne Hand, und mit jedem Schlag kommen mehr Verwerfungen. Folge der Nordstraße und finde heraus, wer den Takt hält.",
+      "summary": "Steige auf den Klangturm und bring den Fadenzieher zur Ruhe.",
+      "description": "Maren Lichtweg erkennt den Splitter deiner Mutter sofort. Aleit kann nur einen Turm gemeint haben: den Klangturm am Nordende der Wendelauen. Seine Glocke schlägt seit Wochen ohne Hand, und mit jedem Schlag kommen mehr Verwerfungen. Folge der Nordstraße und finde heraus, wer dort läutet.",
       "completeText": "Die Glocke verstummt. Im Sockel des Turms leuchtet eine Inschrift in einer Schrift, die du nie gelernt hast und trotzdem lesen kannst.",
       "objectives": {
         "chapel": "Erreiche den Klangturm am Nordende der Wendelauen",
         "tower": "Steige auf den Klangturm",
-        "warden": "Bezwinge den Taktgeber",
+        "warden": "Bezwinge Corvin Thale, den Fadenzieher",
         "report": "Berichte Maren, dass die Glocke schweigt"
       }
     },
@@ -1193,6 +1193,22 @@ export default {
   },
   "boss": {
     "leash": "{name} verlässt den Kampfplatz nicht und ist von außerhalb unverwundbar.",
+    "thale": {
+      "intro": "„Du hörst sie auch, nicht wahr? Sag es. Sag es noch einmal.“",
+      "p2": "„Zwei Hände haben nie gereicht, um ihr zu antworten.“",
+      "p3": "„Vierhundert Jahre. Sie ruft jeden. Jeden, nur mich nicht.“",
+      "death": "„… so still. So klingt das also.“",
+      "slack": "Die Fäden hängen schlaff. Schlag jetzt zu!",
+      "cut": "Die Fäden sind gerissen! Er stürzt.",
+      "hand": "Die Hand liegt still. Triff sie oft genug, dann reißen ihre Fäden.",
+      "bell": "Rolle durch den Schallring!",
+      "dolls": "Er lässt Welklinge an Fäden herab.",
+      "loom": "Such die Lücke zwischen den Fäden!",
+      "grab": "Eine Hand jagt dich. Weich aus, wenn sie zupackt.",
+      "conduct": "Lauf mit den Fäden, bis er ermüdet!",
+      "silence": "Die Glocke verstummt. Die Treppe zum Archiv unter dem Turm ist offen.",
+      "sealed": "Solange die Glocke schlägt, bleibt die Treppe versiegelt. Bring erst den Fadenzieher zum Schweigen."
+    },
     "ormrath": {
       "heart": "Stromherz",
       "strike": "Anschlagen: ruft Ormrath",

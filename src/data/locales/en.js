@@ -519,8 +519,8 @@ export default {
       ],
       "belltower": [
         "The Chiming Tower: one hundred and twelve steps, and a bell that has rung for weeks with no hand on the rope.",
-        "The Timekeeper is a construct of bronze. It keeps the beat of the seal, even now that the seal is breaking.",
-        "When the great bell tolls, the floor shakes and the rafters fall. Do not stand beneath them."
+        "Magister Thale wanted to hear the voice beneath the weave, and laid both hands in its threads. The seal closed over his wrists. The hands never stopped playing.",
+        "When the threads go slack, Thale sinks to the floor. Strike then: he is at his weakest."
       ],
       "catacombs": [
         "The Sunken Archive: the water rose on the night of the Breaking, and it has never gone down.",
@@ -551,7 +551,7 @@ export default {
         "The Chiming Tower stands in the tower yard to the north. The stairs into the archive stay sealed while the bell still tolls."
       ],
       "belltower": [
-        "The Timekeeper’s sound rings stun anyone they catch. Roll through a ring as it reaches you."
+        "The bell’s sound rings stun anyone they catch. Roll through a ring as it reaches you. And strike his hands when they rest on the floor: the threads can be torn."
       ],
       "catacombs": [
         "Strike a cracked wall twice to break it open. Hidden rooms hold chests and urns.",
@@ -701,13 +701,13 @@ export default {
     },
     "silentBell": {
       "title": "The Tower That Rings Itself",
-      "summary": "Climb the Chiming Tower and bring the Timekeeper to rest.",
-      "description": "Maren Lichtweg recognises your mother's shard at once. Aleit can only have meant one tower: the Chiming Tower at the north end of the Wendelauen. For weeks its bell has rung with no hand on the rope, and every stroke draws more of the withered. Follow the north road and find out who keeps the beat.",
+      "summary": "Climb the Chiming Tower and bring the Threadpuller to rest.",
+      "description": "Maren Lichtweg recognises your mother's shard at once. Aleit can only have meant one tower: the Chiming Tower at the north end of the Wendelauen. For weeks its bell has rung with no hand on the rope, and every stroke draws more of the withered. Follow the north road and find out who is ringing it.",
       "completeText": "The bell falls silent. In the base of the tower an inscription glows, in a script you never learned and can read all the same.",
       "objectives": {
         "chapel": "Reach the Chiming Tower at the north end of the Wendelauen",
         "tower": "Climb the Chiming Tower",
-        "warden": "Defeat the Timekeeper",
+        "warden": "Defeat Corvin Thale, the Threadpuller",
         "report": "Tell Maren the bell is silent"
       }
     },
@@ -1182,6 +1182,22 @@ export default {
   },
   "boss": {
     "leash": "{name} will not leave the arena, and cannot be harmed from beyond it.",
+    "thale": {
+      "intro": "“You hear it too, don’t you? Say it. Say it again.”",
+      "p2": "“Two hands were never enough to answer her.”",
+      "p3": "“Four hundred years. She calls everyone. Everyone but me.”",
+      "death": "“…so quiet. So that is what it sounds like.”",
+      "slack": "The threads hang slack. Strike now!",
+      "cut": "The threads have torn! He falls.",
+      "hand": "The hand is resting. Hit it often enough and its threads will tear.",
+      "bell": "Roll through the sound ring!",
+      "dolls": "He lowers withered ones on threads.",
+      "loom": "Find the gap between the threads!",
+      "grab": "One hand is hunting you. Dodge when it closes.",
+      "conduct": "Run with the threads until he tires!",
+      "silence": "The bell falls silent. The archive stairs beneath the tower are open.",
+      "sealed": "The stairs are sealed while the bell still tolls. Silence the Threadpuller first."
+    },
     "ormrath": {
       "heart": "Stream Heart",
       "strike": "Strike it: calls Ormrath",

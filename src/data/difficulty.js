@@ -19,7 +19,7 @@ export const DIFFICULTIES = [
     hpMult: 2.5, dmgMult: 1.6, mf: 20, ilvlBonus: 6, goldMult: 1.4, xpMult: 1.5,
     recommendedPower: 90,
     unlock: { anyOf: [{ boss: 'bellWarden' }, { level: 10 }, { power: 90 }] },
-    unlockText: 'Slay the Timekeeper, reach level 10 or wear gear of power 90.',
+    unlockText: 'Defeat Corvin Thale, reach level 10 or wear gear of power 90.',
     blurb: 'The dead remember how to hate.',
   },
   {

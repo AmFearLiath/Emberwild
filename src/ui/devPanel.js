@@ -127,7 +127,7 @@ const SLOT_FILTER_OPTIONS = [
 const QUICK_AREAS = [
   { id: 'town',       name: 'Hallstein (Stadt)',      sub: 'Sichere Zuflucht, Händler, Schmied & Truhe', icon: 'vitality',     color: '#e8c266' },
   { id: 'greyfields', name: 'The Wendelauen',         sub: 'Akt I · Außenwelt & Ruinen',                 icon: 'swiftness',    color: '#95d0a8' },
-  { id: 'belltower',  name: 'The Chiming Tower',          sub: 'Akt I · Boss-Arena (Timekeeper)',           icon: 'sunder',       color: '#d8b07a' },
+  { id: 'belltower',  name: 'The Chiming Tower',          sub: 'Akt I · Boss-Arena (Corvin Thale)',           icon: 'sunder',       color: '#d8b07a' },
   { id: 'catacombs',  name: 'The Sunken Archive',   sub: 'Akt II · Dungeon (3 Ebenen)',                icon: 'bonewake',     color: '#86c4d8', levels: [1, 2, 3] },
   { id: 'hollow',     name: 'The Ember Shafts',      sub: 'Akt III · Vulkan-Schlucht (2 Ebenen)',       icon: 'cinderBolt',   color: '#ff8a48', levels: [1, 2] },
   { id: 'ashthrone',  name: 'The Silent Station',          sub: 'Finale · Boss-Arena (Ystra)',              icon: 'heavensBreak', color: '#ff5a46' },

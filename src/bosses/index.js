@@ -1,6 +1,6 @@
 // G.bosses (pass 5, DESIGN §7, Brief #64–#69, #105, #111) — boss fights and rift guardians.
 //   G.bosses.start(id, {arena: {x, z, r, hooks}, level, x, z, skipIntro}) → BossActor   ids: bellWarden, motherDrowned, varkhul, ormrath
-//   def.Actor: eigene Klasse statt BossActor (Ormrath bewegt seinen Leib über Kurven statt über Clips)
+//   def.Actor: eigene Klasse statt BossActor (Ormrath und Thale bewegen sich ohne Clips)
 //   G.bosses.spawnGuardian(template, {x, z, level, onDeath, noLoot}) → BossActor        templates: ninefoldMaw,
 //       grievingColossus, ashenHierophant (or 'random')
 //   G.bosses.active (current boss / guardian or null) · list() · stop() · ids · guardians · defs
@@ -13,7 +13,7 @@
 import { G } from '../core/G.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 import { BossActor } from './core.js';
-import { BELL_WARDEN } from './bellWarden.js';
+import { THALE } from './thale.js';
 import { MOTHER } from './mother.js';
 import { VARKHUL } from './varkhul.js';
 import { ORMRATH } from './ormrath.js';
@@ -21,7 +21,7 @@ import { installOrmrathLair } from './ormrathLair.js';
 import { GUARDIANS, GUARDIAN_IDS } from './guardians.js';
 import { Darkness } from './fxkit.js';
 
-export const BOSS_DEFS = { bellWarden: BELL_WARDEN, motherDrowned: MOTHER, varkhul: VARKHUL, ormrath: ORMRATH };
+export const BOSS_DEFS = { bellWarden: THALE, motherDrowned: MOTHER, varkhul: VARKHUL, ormrath: ORMRATH };
 /** Where each boss lives (G.debug.boss teleports there when the area is registered). */
 export const BOSS_AREAS = {
   bellWarden: { area: 'belltower', level: 1 },        // the arena passes the boss level (8) itself
@@ -31,7 +31,7 @@ export const BOSS_AREAS = {
 };
 /** Boss level when nothing else says (the arenas pass their own). */
 export const BOSS_LEVEL = { bellWarden: 8, motherDrowned: 16, varkhul: 22, ormrath: 12 };
-const ALIAS = { mother: 'motherDrowned', motherofthedrowned: 'motherDrowned', bellwarden: 'bellWarden', warden: 'bellWarden', ashking: 'varkhul', lindwurm: 'ormrath' };
+const ALIAS = { mother: 'motherDrowned', motherofthedrowned: 'motherDrowned', bellwarden: 'bellWarden', warden: 'bellWarden', thale: 'bellWarden', fadenzieher: 'bellWarden', ashking: 'varkhul', lindwurm: 'ormrath' };
 
 export class BossSystem {
   constructor() {

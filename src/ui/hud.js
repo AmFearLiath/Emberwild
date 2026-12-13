@@ -368,7 +368,7 @@ export class Hud {
         });
       },
       levelUp(level) { hud.levelUp(level); },
-      boss(name = 'The Timekeeper', title = 'Ringer of the Silent Tower', pct = 0.72, phase = 1) { G.ui.bossBar.show({ name, title, phases: [0.6, 0.25] }); G.ui.bossBar.set(pct, phase); return true; },
+      boss(name = 'Corvin Thale', title = 'der Fadenzieher', pct = 0.72, phase = 1) { G.ui.bossBar.show({ name, title, phases: [0.6, 0.25] }); G.ui.bossBar.set(pct, phase); return true; },
       /** Test actors for nameplates (straw dummies from combat when available, else plain actors). */
       dummies(n = 8, r = 6) {
         const p = G.player.pos;

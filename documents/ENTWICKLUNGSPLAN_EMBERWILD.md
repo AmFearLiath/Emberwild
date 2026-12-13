@@ -427,7 +427,7 @@ achtfach gezeichnet (Kamera, Sonnenschatten, 6 Seiten des Laternen-Punktlichts),
   beim Wechsel nach „playing“ nach.
 
 **Offen nach P1**
-- Der Wanderer (Vaelith) als erste Begegnung am Klangturm nach dem Taktgeber (Story-Bibel §4, Schritt 3).
+- Der Wanderer (Vaelith) als erste Begegnung am Klangturm nach Corvin Thale (Story-Bibel §4, Schritt 3).
 - Kampfeinführung an den Dorfrändern von Wendelhain (kleine Gruppe vor der Horde), Hinweis-Texte für Ausweichen/Fähigkeiten.
 - Die Akt-II–VI-Katalogquests (`ew_act2_*` …) können wie die alten Akt-I-Einträge nicht fortschreiten (nur Basis-Quests werden
   ausgewertet): Sie brauchen echte Ziele in der Welt, sobald die Gebiete dafür existieren.

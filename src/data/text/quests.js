@@ -62,12 +62,12 @@ export const QUESTS = [
   {
     id: 'silentBell', kind: 'main', order: 2, title: 'The Tower That Rings Itself', giver: 'oda',
     requires: ['ashAtTheGate'], autoStart: false,   // erst bei Maren in Hallstein (sie erkennt Aleits Splitter)
-    summary: 'Climb the Chiming Tower and bring the Timekeeper to rest.',
-    description: 'Maren Lichtweg recognises your mother\'s shard at once. Aleit can only have meant one tower: the Chiming Tower at the north end of the Wendelauen. For weeks its bell has rung with no hand on the rope, and every stroke draws more of the withered. Follow the north road and find out who keeps the beat.',
+    summary: 'Climb the Chiming Tower and bring the Threadpuller to rest.',
+    description: 'Maren Lichtweg recognises your mother\'s shard at once. Aleit can only have meant one tower: the Chiming Tower at the north end of the Wendelauen. For weeks its bell has rung with no hand on the rope, and every stroke draws more of the withered. Follow the north road and find out who is ringing it.',
     objectives: [
       { id: 'chapel', type: 'reach', target: 'chapel', count: 1, area: 'greyfields', text: 'Reach the Chiming Tower at the north end of the Wendelauen', marker: { area: 'greyfields', target: 'chapel' } },
       { id: 'tower', type: 'reach', target: 'belltower', count: 1, area: 'belltower', text: 'Climb the Chiming Tower', marker: { area: 'greyfields', target: 'belltowerDoor' } },
-      { id: 'warden', type: 'killBoss', target: 'bellWarden', count: 1, area: 'belltower', text: 'Defeat the Timekeeper', marker: { area: 'belltower', target: 'bellWarden' } },
+      { id: 'warden', type: 'killBoss', target: 'bellWarden', count: 1, area: 'belltower', text: 'Defeat Corvin Thale, the Threadpuller', marker: { area: 'belltower', target: 'bellWarden' } },
       { id: 'report', type: 'talk', target: 'oda', count: 1, area: 'town', text: 'Tell Maren the bell is silent', marker: { area: 'town', target: 'oda' } },
     ],
     rewards: { xp: 3000, gold: 600, item: { rarity: 'rare', slot: 'helm' } },

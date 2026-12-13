@@ -1,14 +1,16 @@
-// THE BELL TOWER (Brief #64, DESIGN §3/§7) — the Bell Warden's arena inside the chapel tower of the Grey Fields:
+// THE BELL TOWER (Brief #64, DESIGN §3/§7) — arena of Magister Thale, the Threadpuller (bosses/thale.js, id 'bellWarden'),
+// inside the chapel tower of the Grey Fields:
 // env_belltower.glb ring (round floor with the Ember sigil, 12 curved wall segments — low ruined ones on the camera
 // side —, clustered pillars, rafters with pulleys, the curved stair), the giant cracked bell hanging under the
 // rafters, moonlight shafts through the lancet windows (+ a low moon key light casting window-shaped pools), candles.
-// Walking toward the centre starts the fight: G.bosses.start('bellWarden', {arena}); arena.debrisSpots = where roof
-// debris falls in phase 2. The door on the south-east side leads back to the Grey Fields.
+// Walking toward the centre starts the fight: G.bosses.start('bellWarden', {arena}); arena.hooks.pullBell(k) = a hand
+// rings the bell. Threads run from the rafters to everything; once he has fallen they lie cut on the floor. The door on the south-east side leads back to the Grey Fields.
 import * as THREE from 'three';
 import { NavGrid } from '../nav.js';
 import { PropKit, loadEnvLibrary, propMaterial } from '../props.js';
 import { patchCutout } from '../../render/occlusion.js';
 import { G } from '../../core/G.js';
+import { THALE_GLB, Threads, porcelainMaterial, thaleUniforms } from '../../bosses/thaleBody.js';
 import { BELLTOWER_GLB, hasFlag, setFlag, makeMinimap, installHollowDebug } from './hollowKit.js';
 
 const PI = Math.PI;
@@ -131,10 +133,10 @@ export default {
     group.add(floorOut);
 
     // ---------------------------------------------------------------- arena
-    const debrisSpots = [];
-    for (let k = 0; k < 12; k++) { const a = pr.range(0, PI * 2), d = pr.range(3, 10); debrisSpots.push({ x: Math.sin(a) * d, z: Math.cos(a) * d }); }
+    const web = await makeWeb(group, pr.range.bind(pr), hasFlag('bellWarden'));
+    let ring = 0, ringT = 9;                // Schwung des Glockenzugs
     const exits = [{ x: doorC.x + nx * 2.6, z: doorC.z + nz * 2.6 }];
-    const arena = { x: 0, z: 0, r: 11.5, level: 8, center: { x: 0, z: 0 }, debrisSpots, exits, bell: { x: -5.6, z: -8.6 }, hooks: { debrisSpots, exits, breakFloor: null, raiseLava: null, flood: null } };
+    const arena = { x: 0, z: 0, r: 11.5, level: 8, center: { x: 0, z: 0 }, exits, bell: { x: -5.6, z: -8.6 }, hooks: { exits, pullBell: (k = 1) => { ring = k; ringT = 0; } } };
     const state = { started: false, time: 0 };
     const tryStart = () => {
       if (state.started || hasFlag('bellWarden')) return;
@@ -146,14 +148,15 @@ export default {
         try { arena.boss = G.bosses.start('bellWarden', { arena, level: 8 }); } catch (e) { console.error('[belltower] boss start failed', e); }
       }
     };
-    // the bell answers the fight: swings while the Warden lives, falls still after
+    // the bell answers the fight: sways while he lives, swings when a hand pulls it, falls still after
     let swing = 0;
     const offBell = G.events.on('boss:phase', (e) => { if (e && (e.id === 'bellWarden' || e.boss === 'bellWarden')) swing = 1; });
     const offDef = G.events.on('boss:defeated', (e) => {
       if (!e || (e.id !== 'bellWarden' && e.boss !== 'bellWarden')) return;
       const first = !hasFlag('bellWarden');
+      web.cut();
       setFlag('bellWarden');
-      if (first) setTimeout(() => G.ui?.toast?.('The bell falls silent. The archive stairs beneath the tower are open.', 5), 3500);
+      if (first) setTimeout(() => G.ui?.toast?.(G.t('boss.thale.silence'), 5), 3500);
       G.save?.write?.('bellWarden');
     });
 
@@ -178,14 +181,55 @@ export default {
         tryStart();
         const fighting = state.started && arena.boss && arena.boss.alive !== false && !hasFlag('bellWarden');
         swing += ((fighting ? 1 : 0.15) - swing) * Math.min(1, realDt * 0.5);
-        bell.userData.swing.rotation.z = Math.sin(state.time * 1.3) * 0.05 * swing;
+        ringT += dt;
+        bell.userData.swing.rotation.z = Math.sin(state.time * 1.3) * 0.05 * swing + Math.sin(ringT * 4.2) * 0.34 * ring * Math.exp(-ringT * 0.75);
         bell.userData.swing.rotation.x = Math.sin(state.time * 0.9 + 1) * 0.03 * swing;
         shafts.userData.update(state.time);
+        web.update(dt, fighting);
       },
-      dispose() { offBell(); offDef(); },
+      dispose() { offBell(); offDef(); web.dispose(); },
     };
   },
 };
+
+/** Das Gespinst: Fäden vom Dachstuhl zu Wänden und Glocke, daran hängen Puppen. cut() lässt alles fallen. */
+async function makeWeb(group, range, gone) {
+  const geo = {};
+  try { (await G.assets.loadGLB(THALE_GLB)).scene.traverse((o) => { if (o.isMesh) geo[o.name] = o.geometry; }); } catch (e) { console.warn('[belltower] Puppen fehlen', e); }
+  const U = thaleUniforms(), mat = porcelainMaterial(U), th = new Threads(group, 90), V = (x, y, z) => new THREE.Vector3(x, y, z);
+  U.uGlowK.value = gone ? 0.06 : 0.8;
+  const strands = [], dolls = []; let cutK = gone ? 1 : 0, cutting = gone, t = 0;
+  const wall = (a, y, r = 12.6) => V(Math.sin(a) * r, y, Math.cos(a) * r);
+  // lange Fäden an der fernen Seite, einige laufen zur Glocke
+  for (let i = 0; i < 17; i++) { const a = PI * (0.98 + 0.78 * i / 16), b = a + range(0.5, 1.5) * (i % 2 ? 1 : -1); strands.push({ a: wall(a, range(6, 11)), b: i % 4 ? wall(b, range(3.2, 9.5)) : V(-5.6, range(7, 8.2), -8.6), sag: range(0.2, 1.1), w: range(0.008, 0.016), ph: i * 1.7 }); }
+  for (let i = 0; i < 9; i++) { const a = PI * (0.9 + 0.95 * i / 8), r = range(9.8, 11.4), len = range(0.85, 1.15); dolls.push({ x: Math.sin(a) * r, z: Math.cos(a) * r, y: range(4.2, 7.4), vy: 0, r: a + PI + range(-0.6, 0.6), s: len, ph: i * 2.1, mesh: null }); }
+  if (geo.doll) for (const d of dolls) { const m = d.mesh = new THREE.Mesh(geo.doll, mat); m.castShadow = true; m.scale.setScalar(d.s); group.add(m); if (gone) { d.y = 0.25; d.down = true; } }
+  // nach dem Sieg: was von ihm übrig ist
+  if (gone && geo.mask_a) {
+    const put = (g, x, y, z, rx, ry, rz, s = 1.2) => { const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; group.add(m); };
+    put(geo.mask_a, -1.2, 0.1, -1.8, -PI / 2 + 0.12, 0, 0.5); put(geo.mask_b, 0.5, 0.06, -0.7, -PI / 2 - 0.1, 0.1, -0.7);
+    for (let i = 0; i < 7; i++) put(geo.needle, range(-3, 2), 0.06, range(-4, 0.5), PI / 2, 0, range(0, 6), 1.2);
+  }
+  const A = V(), B = V();
+  return {
+    cut() { cutting = true; },
+    update(dt, fighting) {
+      t += dt; if (cutting) { cutK = Math.min(1, cutK + dt * 0.7); U.uGlowK.value = Math.max(0.06, U.uGlowK.value - dt * 0.3); }
+      th.begin(); const k = 1 - cutK;
+      if (k > 0) for (const s of strands) th.line(s.a, s.b, { w: s.w, a: (fighting ? 0.55 : 0.34) * k, sag: s.sag + cutK * 4, wob: 0.04, ph: s.ph });
+      for (const d of dolls) {
+        const m = d.mesh; if (!m) continue;
+        if (cutting && cutK > 0.25 && !d.down) { d.vy -= 14 * dt; d.y += d.vy * dt; if (d.y < 0.25) { d.y = 0.25; d.down = true; G.fx?.burst('dust', d.x, 0.2, d.z, { count: 5 }); } }
+        if (d.down) { m.position.set(d.x, d.y, d.z); m.rotation.set(-PI / 2 + 0.1, 0, d.r); continue; }
+        const w = fighting ? 1.7 : 1, sx = Math.sin(t * 0.7 * w + d.ph) * 0.1, sz = Math.cos(t * 0.6 * w + d.ph * 1.3) * 0.08;
+        m.position.set(d.x + sx * 2, d.y, d.z + sz * 2); m.rotation.set(sz, d.r + Math.sin(t * 0.4 + d.ph) * 0.3, -sx);
+        if (k > 0) for (const x of [0, 0.4, -0.4]) { A.set(x * d.s, x ? 0.2 * d.s : 0, 0).applyEuler(m.rotation).add(m.position); B.set(d.x + x * 0.5, 13, d.z); th.line(A, B, { w: 0.009, a: 0.42 * k, fade: 0.6, ph: d.ph + x }); }
+      }
+      th.end();
+    },
+    dispose() { th.dispose(); mat.dispose(); },
+  };
+}
 
 /** The giant cracked bell: lathe-turned bronze with a vertical crack (an actual gap), yoke, chain to the rafters. */
 function makeBell() {

@@ -80,7 +80,7 @@ export function idsByCategory() {
 /** Prefetch groups: ids that are lazy and belong to an area / boss (rendered when the area loads). */
 export const AREA_PREFETCH = {
   greyfields: ['mini_harrowgast_'],
-  belltower: ['boss_bellWarden_'],
+  belltower: ['boss_thale_', 'boss_phase'],
   catacombs: ['mini_siltAbbot_', 'boss_mother_'],
   hollow: ['mini_slagjaw_'],
   ashthrone: ['boss_varkhul_'],

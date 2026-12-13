@@ -18,6 +18,11 @@ function crackedBell(s, { f = 98, dur = 4.5, t60 = 3.5, strike = 0.6 } = {}) {
   return o;
 }
 
+/** Plucked wires, slightly out of tune: Thale's threads. */
+function strings(s, freqs, dur, t60) {
+  return s.modal(dur, freqs.flatMap((f0) => { const f = f0 * s.j(0.006); return [1, 2.003, 3.01, 4.03, 5.06].map((r, i) => ({ f: f * r, a: (0.5 / freqs.length) / (i + 1), t60: t60 / (1 + i * 0.45) })); }));
+}
+
 function wetSlam(s, dur = 1.0) {
   const o = s.buf(dur);
   s.add(o, thump(s, { f0: 150, f1: 38, dur: Math.min(dur, 0.7), t60: 0.4, click: 0.6, drive: 2 }), 0, 1);
@@ -29,79 +34,130 @@ function wetSlam(s, dur = 1.0) {
 const DEMON = (s, o) => growl(s, Object.assign({ f0: 55, vowel: ['a', 'o'], rough: 0.8, roughRate: 30, breath: 0.4, sub: 0.6, shift: 0.7, drive: 3, lp: 3500 }, o));
 
 export default [
-  // ================================================================ The Bell Warden
-  ['boss_bellWarden_roar', 'Timekeeper roar: hollow undead bellow through rusted iron', (s) => {
-    const o = roar(s, { dur: 2.2, f0: 62, helmet: 140, vowel: ['o', 'a'] });
-    return s.reverb(s.pad(o, 0.6), { room: 0.85, wet: 0.3 });
-  }],
-  ['boss_bellWarden_toll', 'Timekeeper TOLL: huge cracked bell; the stun ring expands', (s) => {
+  // ================================================================ Corvin Thale, der Fadenzieher
+  ['boss_thale_roar', 'Thale cries out: a hollow voice behind porcelain, all strings ringing', (s) => {
+    const o = s.buf(3.0);
+    s.add(o, roar(s, { dur: 1.9, f0: 92, helmet: 320, vowel: ['a', 'o'] }), 0, 0.55);
+    s.add(o, whisper(s, { dur: 2.2 }), 0, 0.5);
+    s.add(o, strings(s, [73.4, 110, 155.6, 220, 311], 2.8, 1.6), 0, 0.7);
+    return s.reverb(o, { room: 0.9, wet: 0.35 });
+  }, { lufs: -12, range: 5 }],
+  ['boss_thale_toll', 'A hand pulls the cracked bell: the stun ring expands', (s) => {
     const o = s.buf(4.6);
     s.add(o, crackedBell(s, { f: 98, dur: 4.6 }), 0, 1);
     s.add(o, boom(s, { f0: 70, f1: 40, dur: 2.0, t60: 1.2 }), 0, 0.35);
     s.add(o, whoosh(s, { dur: 1.2, f0: 300, f1: 1500, f2: 300, q: 0.7, at: 0.25 }), 0.05, 0.4);
     return s.reverb(o, { room: 0.9, wet: 0.3 });
   }, { lufs: -11, range: 4 }],
-  ['boss_bellWarden_slam', 'Timekeeper mallet slam (circle)', (s) => {
+  ['boss_thale_snap', 'A thread snaps taut: whip crack and a plucked wire', (s) => {
+    const o = s.buf(1.1);
+    s.add(o, crack(s, { dur: 0.12 }), 0, 0.8);
+    s.add(o, strings(s, [s.r(300, 360), s.r(610, 700), s.r(1180, 1300)], 1.1, 0.45), 0, 0.9);
+    return s.reverb(o, { room: 0.75, wet: 0.22 });
+  }, { vars: 3, cap: 4, interval: 0.05, lufs: -15 }],
+  ['boss_thale_thread', 'Threads draw tight: rising creak of many strings', (s) => {
     const o = s.buf(1.6);
-    s.add(o, thump(s, { f0: 140, f1: 32, dur: 1.0, t60: 0.6, click: 0.7, drive: 2.5 }), 0, 1);
-    s.add(o, wood(s, { f: 160, dur: 0.4, t60: 0.15 }), 0, 0.5);
-    s.add(o, crumble(s, { dur: 1.5, count: 20, rumbleAmt: 0.7 }), 0.02, 0.7);
-    return o;
+    for (let i = 0; i < 6; i++) s.add(o, tone(s, { dur: 1.2, f0: 180 + i * 67, f1: 320 + i * 118, att: 0.5, t60: 1.2, hold: 0.2 }), i * 0.05, 0.13);
+    s.add(o, shimmer(s, { dur: 1.4 }), 0.1, 0.3);
+    return s.reverb(o, { room: 0.8, wet: 0.3 });
+  }, { vars: 2, lufs: -19 }],
+  ['boss_thale_rise', 'He is lifted from the floor: cloth, porcelain and strings', (s) => {
+    const o = s.buf(2.6);
+    s.add(o, whoosh(s, { dur: 2.0, f0: 120, f1: 900, q: 0.6, at: 0.6, color: 'pink' }), 0, 0.7);
+    s.add(o, boneRattle(s, { dur: 1.8 }), 0.2, 0.5);
+    s.add(o, strings(s, [73.4, 87.3, 110, 138.6], 2.4, 1.8), 0.9, 0.7);
+    return s.reverb(o, { room: 0.85, wet: 0.3 });
   }],
-  ['boss_bellWarden_sweep', 'Timekeeper chain sweep: heavy chain whoosh (wide cone)', (s) => {
-    const o = s.buf(1.2);
-    s.add(o, whoosh(s, { dur: 1.0, f0: 150, f1: 1200, q: 1, at: 0.55, color: 'pink' }), 0, 1);
-    s.add(o, chain(s, { dur: 1.1, count: 34 }), 0, 0.7);
-    return o;
-  }],
-  ['boss_bellWarden_summon', 'Timekeeper summons witherlings: rumble and distant shrieks', (s) => {
-    const o = s.buf(2.0);
-    s.add(o, rumble(s, { dur: 1.9, f: 90, t60: 1.6, att: 0.3 }), 0, 0.8);
-    s.add(o, bell(s, { f: 196, dur: 1.8, t60: 1.4, strike: 0.2 }), 0, 0.3);
-    for (let i = 0; i < 5; i++) s.add(o, growl(s, { dur: 0.6, f0: s.r(200, 260), fpeak: 380, f1: 220, vowel: 'a', rough: 0.7, breath: 0.6, shift: 1.25, drive: 3 }), 0.3 + s.r(0, 1.0), 0.25);
-    return o;
-  }],
-  ['boss_bellWarden_bell_drop', 'Phase 2: the bell crashes to the floor', (s) => {
-    const o = s.buf(4.0);
-    s.add(o, crackedBell(s, { f: 92, dur: 3.8, t60: 2.6, strike: 1 }), 0, 0.9);
-    s.add(o, metal(s, { f: 260, dur: 1.5, t60: 1.0, n: 9 }), 0, 0.6);
-    s.add(o, thump(s, { f0: 120, f1: 30, dur: 1.2, t60: 0.8, click: 0.8, drive: 2.5 }), 0, 1);
-    s.add(o, crumble(s, { dur: 2.0, count: 26, rumbleAmt: 0.8 }), 0, 0.7);
-    return s.reverb(o, { room: 0.88, wet: 0.25 });
-  }, { lufs: -11, range: 4 }],
-  ['boss_bellWarden_bell_swing', 'Phase 2: bell swung in a sweeping arc, humming', (s) => {
-    const o = s.buf(1.6);
-    s.add(o, whoosh(s, { dur: 1.4, f0: 120, f1: 700, q: 0.9, at: 0.55, color: 'brown' }), 0, 1);
-    const hum = bell(s, { f: 98, dur: 1.6, t60: 1.5, strike: 0 });
-    s.add(o, s.mul(hum, s.swell(1.6, 0.55, 1.5, 0.6)), 0, 0.5);
-    s.add(o, chain(s, { dur: 1.2, count: 20 }), 0, 0.3);
-    return o;
-  }],
-  ['boss_bellWarden_debris', 'Phase 2: debris falls from the tower roof', (s) => {
+  ['boss_thale_whoosh', 'A giant hand falls', (s) => whoosh(s, { dur: 0.45, f0: 900, f1: 180, q: 0.8, at: 0.5, color: 'pink' }), { vars: 2, cap: 4, interval: 0.05, lufs: -19 }],
+  ['boss_thale_slam', 'Porcelain palm strikes the stone floor', (s) => {
     const o = s.buf(1.4);
-    s.add(o, tone(s, { dur: 0.5, f0: 1400, f1: 700, att: 0.3, t60: 1, hold: 0.1 }), 0, 0.15);
-    s.add(o, crumble(s, { dur: 1.0, count: 14, f: 300, rumbleAmt: 0.3 }), 0.4, 0.9);
-    s.add(o, thump(s, { f0: 140, f1: 50, dur: 0.4, t60: 0.25, click: 0.5 }), 0.4, 0.8);
+    s.add(o, thump(s, { f0: 150, f1: 34, dur: 0.9, t60: 0.5, click: 0.7, drive: 2.4 }), 0, 1);
+    s.add(o, s.modal(0.6, [1180, 1730, 2490, 3350].map((f, i) => ({ f: f * s.j(0.02), a: 0.3 / (i + 1), t60: 0.2 - i * 0.03 }))), 0, 0.8);
+    s.add(o, crumble(s, { dur: 1.1, count: 14, rumbleAmt: 0.5 }), 0.02, 0.5);
     return o;
-  }, { cap: 4, interval: 0.08, lufs: -15 }],
-  ['boss_bellWarden_step', 'Timekeeper footstep with chain clink', (s) => {
-    const o = thud(s, { dur: 0.5, f: 42, cloth: 0 });
-    return s.add(o, chain(s, { dur: 0.4, count: 6 }), 0.02, 0.4);
-  }, { vars: 2, lufs: -20, interval: 0.2 }],
-  ['boss_bellWarden_chain_loop', 'Bell chain dragging across stone (loop)', (s) => {
-    const o = chain(s, { dur: 2.3, count: 40 });
-    const sc = s.noise(2.3, 'pink'); s.bp(sc, 700, 0.8); s.mul(sc, s.randomWalk(2.3, 6, 0.4, 1, 0.08));
-    return s.add(o, sc, 0, 0.5);
-  }, { lufs: -24 }],
-  ['boss_bellWarden_hurt', 'Timekeeper hurt groan', (s) => growl(s, { dur: 0.6, f0: 70, f1: 60, vowel: 'o', rough: 0.6, sub: 0.5, shift: 0.75, helmet: 140, drive: 2.5 }), { vars: 2, interval: 0.4 }],
-  ['boss_bellWarden_death', 'Timekeeper dies: dying bellow, final broken toll, tower rubble', (s) => {
-    const o = s.buf(5.0);
-    s.add(o, roar(s, { dur: 2.4, f0: 66, helmet: 140 }), 0, 0.8);
-    s.add(o, crackedBell(s, { f: 88, dur: 3.6, t60: 2.4, strike: 1 }), 1.3, 0.8);
-    s.add(o, crumble(s, { dur: 2.5, count: 28, rumbleAmt: 0.9 }), 1.4, 0.8);
-    s.add(o, thud(s, { dur: 0.8, f: 40 }), 1.4, 1);
-    return s.reverb(o, { room: 0.9, wet: 0.3 });
-  }, { lufs: -11, range: 5 }],
+  }, { vars: 2, cap: 4, interval: 0.06, lufs: -13 }],
+  ['boss_thale_sweep', 'A hand sweeps across the floor', (s) => {
+    const o = s.buf(1.2);
+    s.add(o, whoosh(s, { dur: 1.0, f0: 150, f1: 1300, q: 0.9, at: 0.5, color: 'pink' }), 0, 1);
+    s.add(o, boneRattle(s, { dur: 0.7 }), 0.15, 0.4);
+    return o;
+  }, { vars: 2 }],
+  ['boss_thale_fingers', 'Finger snap, dry and enormous', (s) => {
+    const o = s.buf(0.9);
+    s.add(o, crack(s, { dur: 0.1 }), 0, 1);
+    s.add(o, wood(s, { f: 620, dur: 0.25, t60: 0.07 }), 0.004, 0.9);
+    return s.reverb(o, { room: 0.85, wet: 0.35 });
+  }, { lufs: -13 }],
+  ['boss_thale_clap', 'Two porcelain hands clap together', (s) => {
+    const o = s.buf(2.2);
+    s.add(o, crack(s, { dur: 0.2 }), 0, 0.9);
+    s.add(o, thump(s, { f0: 170, f1: 38, dur: 1.0, t60: 0.55, click: 0.9, drive: 2.6 }), 0, 1);
+    s.add(o, s.modal(1.0, [890, 1410, 2120, 2960].map((f, i) => ({ f, a: 0.4 / (i + 1), t60: 0.35 - i * 0.05 }))), 0, 0.8);
+    return s.reverb(o, { room: 0.9, wet: 0.32 });
+  }, { lufs: -11, range: 4 }],
+  ['boss_thale_cloth', 'The robe gathers itself to whirl', (s) => whoosh(s, { dur: 1.1, f0: 140, f1: 700, q: 0.5, at: 0.8, color: 'brown' }), { lufs: -17 }],
+  ['boss_thale_summon', 'Music box turns: puppets are lowered on threads', (s) => {
+    const o = s.buf(3.0), n = [587, 698, 880, 1109, 880, 698, 622, 587];
+    n.forEach((f, i) => s.add(o, strings(s, [f, f * 2.01], 1.0, 0.5), i * 0.17 + s.r(0, 0.02), 0.5));
+    s.add(o, chain(s, { dur: 1.6, count: 14 }), 0.1, 0.2);
+    return s.reverb(o, { room: 0.85, wet: 0.35 });
+  }],
+  ['boss_thale_doll', 'A puppet touches the floor', (s) => s.add(wood(s, { f: 300, dur: 0.4, t60: 0.12 }), boneRattle(s, { dur: 0.35 }), 0.01, 0.5), { vars: 2, cap: 3, lufs: -18 }],
+  ['boss_thale_unravel', 'He comes apart into threads', (s) => {
+    const o = s.buf(1.6);
+    s.add(o, swirl(s, { dur: 1.4 }), 0, 0.6);
+    for (let i = 0; i < 9; i++) s.add(o, strings(s, [420 + i * 95], 0.6, 0.3), i * 0.07, 0.4);
+    return s.reverb(o, { room: 0.8, wet: 0.3 });
+  }],
+  ['boss_thale_loom', 'The loom strikes: a whole row of threads at once', (s) => {
+    const o = s.buf(1.6);
+    s.add(o, wood(s, { f: 140, dur: 0.5, t60: 0.18 }), 0, 0.9);
+    s.add(o, strings(s, [146.8, 220, 293.7, 440, 587], 1.6, 0.8), 0, 0.9);
+    s.add(o, thump(s, { f0: 120, f1: 40, dur: 0.5, t60: 0.3, click: 0.6 }), 0, 0.7);
+    return s.reverb(o, { room: 0.85, wet: 0.25 });
+  }, { lufs: -13 }],
+  ['boss_thale_conduct', 'He raises his hands: the whole tower begins to sound', (s) => {
+    const o = s.buf(4.2);
+    s.add(o, choir(s, { dur: 4.0 }), 0, 0.55);
+    s.add(o, strings(s, [73.4, 110, 155.6, 220, 311, 466], 4.0, 3.2), 0, 0.6);
+    s.add(o, darkSwell(s, { dur: 2.5 }), 0, 0.5);
+    return s.reverb(o, { room: 0.92, wet: 0.35 });
+  }, { lufs: -13, range: 5 }],
+  ['boss_thale_chord', 'A struck chord runs out as a ring', (s) => {
+    const o = s.buf(2.2);
+    s.add(o, strings(s, [73.4, 103.8, 146.8, 207.6, 293.7, 415], 2.2, 1.1), 0, 1);
+    s.add(o, boom(s, { f0: 80, f1: 45, dur: 1.0, t60: 0.6 }), 0, 0.4);
+    return s.reverb(o, { room: 0.88, wet: 0.3 });
+  }],
+  ['boss_thale_slack', 'The strings go slack: a falling sigh', (s) => {
+    const o = s.buf(2.0);
+    for (let i = 0; i < 5; i++) s.add(o, tone(s, { dur: 1.2, f0: 420 + i * 90, f1: 90 + i * 22, att: 0.01, t60: 1.0, hold: 0.1 }), i * 0.04, 0.16);
+    s.add(o, boneRattle(s, { dur: 0.8 }), 0.35, 0.5);
+    s.add(o, whisper(s, { dur: 1.4 }), 0.1, 0.4);
+    return s.reverb(o, { room: 0.8, wet: 0.25 });
+  }],
+  ['boss_thale_mask', 'Porcelain cracks and drops on stone', (s) => {
+    const o = s.buf(1.6);
+    for (let i = 0; i < 9; i++) s.add(o, s.modal(0.4, [1900, 2900, 4300].map((f) => ({ f: f * s.r(0.8, 1.25), a: 0.3, t60: s.r(0.06, 0.2) }))), i * i * 0.012 + s.r(0, 0.03), 0.7 / (1 + i * 0.25));
+    s.add(o, crack(s, { dur: 0.15 }), 0, 0.8);
+    return s.reverb(o, { room: 0.8, wet: 0.25 });
+  }, { vars: 2, cap: 2, lufs: -15 }],
+  ['boss_thale_collapse', 'Robe, hands and harp fall to the floor', (s) => {
+    const o = s.buf(3.0);
+    s.add(o, whoosh(s, { dur: 0.7, f0: 800, f1: 150, q: 0.6, at: 0.6, color: 'pink' }), 0, 0.7);
+    s.add(o, boneRattle(s, { dur: 1.3 }), 0.4, 0.8);
+    s.add(o, thud(s, { dur: 0.8, f: 45 }), 0.5, 1);
+    s.add(o, strings(s, [98, 103.8, 139, 196, 208], 2.4, 1.4), 0.5, 0.7);
+    return s.reverb(o, { room: 0.85, wet: 0.3 });
+  }, { lufs: -13 }],
+  ['boss_thale_hurt', 'Thale gasps behind the mask', (s) => growl(s, { dur: 0.55, f0: 130, f1: 105, vowel: ['a', 'o'], rough: 0.4, breath: 0.6, shift: 0.95, helmet: 320, drive: 1.8 }), { vars: 2, interval: 0.4 }],
+  ['boss_thale_death', 'Thale hears the silence: last breath, one broken toll, all strings let go', (s) => {
+    const o = s.buf(5.4);
+    s.add(o, growl(s, { dur: 1.6, f0: 120, f1: 70, vowel: ['a', 'o'], rough: 0.3, breath: 0.8, shift: 0.95, helmet: 320 }), 0, 0.6);
+    for (let i = 0; i < 8; i++) s.add(o, strings(s, [700 - i * 62, (700 - i * 62) * 1.5], 0.9, 0.5), 0.1 + i * 0.16, 0.5);
+    s.add(o, crackedBell(s, { f: 88, dur: 3.6, t60: 2.6, strike: 0.5 }), 1.6, 0.7);
+    return s.reverb(o, { room: 0.92, wet: 0.35 });
+  }, { lufs: -12, range: 5 }],
 
   // ================================================================ Mother of the Drowned
   ['boss_mother_rise', 'Nereth, the Flood Warden rises from the cistern: surge and gurgling roar', (s) => {

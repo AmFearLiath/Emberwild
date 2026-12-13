@@ -366,7 +366,7 @@ export const DIALOGUE = {
   ],
   fatherNote3: [
     { when: 'default', lines: [
-      '„Der Taktgeber hält den Schlag des Siegels, Tag und Nacht, seit vierhundert Jahren. Ich habe ihm zugehört, bis ich den Rhythmus kannte. Wenn A. lacht, klingt es fast genauso. – U.“',
+      '„Im Turm sitzt ein Mann, der seit vierhundert Jahren dieselbe Frage läutet. Ich habe ihm zugehört, bis ich den Rhythmus kannte. Wenn A. lacht, klingt es fast genauso. – U.“',
     ] },
   ],
   fatherNote4: [
@@ -438,7 +438,7 @@ export const DIALOGUE = {
   ],
   wanderer: [
     { when: 'default', lines: [
-      'Die Glocke schweigt. Du hast sie nicht zerschlagen, du hast sie zur Ruhe gebracht. Das gelingt nicht vielen.',
+      'Die Glocke schweigt. Thale wollte nur ein einziges Mal hören, dass jemand antwortet. Du hast ihm die Stille gegeben. Das ist mehr, als ich für ihn hatte.',
       'Die Inschrift im Sockel. Du kannst sie lesen, obwohl dir nie jemand diese Schrift beigebracht hat. Frag dich, warum.',
       'Wer ich bin? Einer, der an Orten wartet, an denen die Welt dünn geworden ist. Dieser Turm war so ein Ort.',
       'Dein Splitter wird warm, wenn ich spreche. Merk dir das. Nicht jeder Wärme ist zu trauen, auch meiner nicht.',
@@ -545,9 +545,9 @@ export const DIALOGUE = {
       'Bring den Schlüssel ans Licht. Dann sehen wir weiter.',
     ] },
     { when: { silentBell: 'active' }, lines: [
-      'Die Glocke des Klangturms schlägt ohne Hand. Ein Wächter aus Bronze hält den Takt eines Siegels, das bricht.',
+      'Die Glocke des Klangturms schlägt ohne Hand, sagen die Leute. Im Orden hieß es anders: Es sind nur noch die Hände. Sie gehörten Magister Corvin Thale, der dem Geflecht zuhörte und nicht aufhören konnte.',
       'Der Turm steht am Nordende der Wendelauen. Folge der Nordstraße.',
-      'Wenn die Glocke schlägt, roll dich durch den Klang. Bleib nicht darin stehen.',
+      'Wenn die Glocke schlägt, roll dich durch den Klang. Und wenn seine Fäden schlaff hängen, zögere nicht. Er bittet dich darum, auch wenn er es nicht mehr sagen kann.',
     ] },
     { when: { ashAtTheGate: 'done' }, lines: [
       'Zeig mir den Splitter. Ja. Das ist Aleits. Ich habe sie gekannt, seit wir Kinder waren.',

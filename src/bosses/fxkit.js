@@ -6,6 +6,7 @@
 //   Darkness   ash-storm screen darkening (Varkhul phase 3): a vignette that closes in around the hero
 import * as THREE from 'three';
 import { G } from '../core/G.js';
+import { groundY } from '../world/ground.js';
 
 const PLANE = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 
@@ -58,7 +59,7 @@ export class WaveRing {
     mat.uniforms.uGaps.value.set(g[0]?.a ?? 0, g[0]?.half ?? 0, g[1]?.a ?? 0, g[1]?.half ?? 0);
     mat.uniforms.uGaps2.value.set(g[2]?.a ?? 0, g[2]?.half ?? 0, g[3]?.a ?? 0, g[3]?.half ?? 0);
     this.mesh = new THREE.Mesh(PLANE, mat);
-    this.mesh.position.set(this.x, o.y ?? 0.08, this.z);
+    this.mesh.position.set(this.x, groundY(this.x, this.z) + (o.y ?? 0.08), this.z);
     this.mesh.renderOrder = 3;
     this.mesh.name = 'bossMark';   // drückt das Gras flach (world/meadow.js)
     this.mesh.frustumCulled = false;
@@ -135,7 +136,7 @@ export class WaterDisc {
     this.mesh.name = 'bossMark';
     G.scene.add(this.mesh);
   }
-  update(dt, x, z) { this.mat.uniforms.uTime.value += dt; this.mesh.position.x = x; this.mesh.position.z = z; }
+  update(dt, x, z) { this.mat.uniforms.uTime.value += dt; this.mesh.position.set(x, groundY(x, z) + 0.03, z); }
   dispose() { G.scene.remove(this.mesh); this.mat.dispose(); }
 }
 

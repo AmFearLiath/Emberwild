@@ -166,7 +166,7 @@ Kaelen schloss als junger Novize die Akte des Helden mit „Nicht auffindbar“ 
 ### Nebenquests (datengetrieben, `quests/storyPropsData.js`)
 | Quest | Geber | Inhalt |
 |---|---|---|
-| `fatherNotes` Ulreks verstreute Notizen | Gerlach | Fünf Notizen „U.“ in Wendelauen, Klangturm, Archiv Ebene 2, Glutschächten: Aleit, der Orden, der Taktgeber, das Kind, der Ruf nach Uldrun. |
+| `fatherNotes` Ulreks verstreute Notizen | Gerlach | Fünf Notizen „U.“ in Wendelauen, Klangturm, Archiv Ebene 2, Glutschächten: Aleit, der Orden, der Fadenzieher, das Kind, der Ruf nach Uldrun. |
 | `kaelenRegister` Das Register der Stille | Kaelen | Stillschrein am Westrand der Wendelauen, das Register, Kaelens Lüge, die den Helden rettete. |
 | `deepTraders` Händler aus der Tiefe | Tamsin | Kiste mit Uldrun-Siegel in den Glutschächten: drei Kristallfassungen für „U.“, geliefert in diesem Frühjahr. |
 | `morvelPages` Morvels letzte Seiten | Gerlach | Morvel bat seine Schülerin Nereth, das Archiv zu fluten, damit es Plünderer übersteht. |
@@ -203,7 +203,7 @@ Weitere Questakten: `src/quests/packs/akten/`, Regeln in `questsystem/QUEST_HAND
 | Alt | Neu | Wesen und Auflösung |
 |---|---|---|
 | Harrowgast (Wendelauen) | **Dornmahd** | Ein von Glut verformter Weidenbaum, der über den östlichen Feldern wandert. |
-| Bell Warden (Klangturm) | **Der Taktgeber** | Bronze-Konstrukt, das den Glockenschlag des Siegels hält. Kommt nach dem Sieg zur Ruhe, die Glocke verstummt. |
+| Bell Warden (Klangturm) | **Magister Corvin Thale, der Fadenzieher** | Gelehrter aus der Zeit vor dem Bruch. Er hörte der Stimme unter dem Geflecht (Vaelith) zu und legte beide Hände in seine Fäden, um ihr zu antworten. Als das Siegel sich schloss, schloss es sich um seine Handgelenke. Die Hände spielen seither weiter, der Rest von ihm hängt an ihren Fäden: eine leere Robe, eine Maske, ein Brustkorb wie eine Harfe. Mit der Glocke läutet er seit vierhundert Jahren dieselbe Frage. Im Volk heißt es deshalb, sie schlage ohne Hand. Kein Bösewicht, eine offene Wunde. Nach dem Sieg hört er zum ersten Mal Stille, die Glocke verstummt. Ersetzt den früheren Taktgeber. |
 | Silt Abbot (Archiv) | **Archivar Morvel** | Gelehrter aus der Zeit vor dem Bruch, dessen Echo mit der Archivmaschine verschmolzen ist. |
 | Mother of the Drowned (Archiv) | **Nereth, die Flutwächterin** | Wasserknoten-Wächterin, die das Archiv flutet, um es vor Eindringlingen zu schützen. |
 | Slagjaw (Schächte) | **Der Schachtbrecher** | Riesige Grabmaschine Uldruns, die seit dem Bruch blind weiterarbeitet. |
@@ -272,7 +272,7 @@ Echorufer Kristall, Störung, Chor. Jeder Strang hat fünf Ringe; je mehr Punkte
 | Die stille Station | The Silent Station |
 | Das Geflecht / der Bruch | The Weave / the Breaking |
 | Welkling | Witherling |
-| Der Taktgeber | The Timekeeper |
+| Corvin Thale, der Fadenzieher | Corvin Thale, the Threadpuller |
 | Nereth, die Flutwächterin | Nereth, the Flood Warden |
 | Der Schachtbrecher | The Shaftbreaker |
 | Ystra, Hüterin der Schwelle | Ystra, Keeper of the Threshold |

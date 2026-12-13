@@ -92,7 +92,7 @@ export const lore = [
 export const AREA_LORE = {
   town: ["Hallstein Castle: forty roofs, one gate, and a fire that has outlived three captains.", "Hedda has not let the forge go cold since the tower began to ring. She says the day it does, the withering wins.", "Captain Hagen counts the people inside the walls every dusk. The number has not grown in years."],
   greyfields: ["The Wendelauen: farms without farmers, fields withering at the edges, and a road that still remembers carts.", "Dornmahd walks the furrows when the crows go quiet. Listen for the silence.", "At the north end of the meadows stands the Chiming Tower. Beneath it lies something older than any castle."],
-  belltower: ["The Chiming Tower: one hundred and twelve steps, and a bell that has rung for weeks with no hand on the rope.", "The Timekeeper is a construct of bronze. It keeps the beat of the seal, even now that the seal is breaking.", "When the great bell tolls, the floor shakes and the rafters fall. Do not stand beneath them."],
+  belltower: ["The Chiming Tower: one hundred and twelve steps, and a bell that has rung for weeks with no hand on the rope.", "Magister Thale wanted to hear the voice beneath the weave, and laid both hands in its threads. The seal closed over his wrists. The hands never stopped playing.", "When the threads go slack, Thale sinks to the floor. Strike then: he is at his weakest."],
   catacombs: ["The Sunken Archive: the water rose on the night of the Breaking, and it has never gone down.", "Some archive walls were bricked up in haste. The cracks are where the haste shows.", "Archivist Morvel guards the deep stair with a key he no longer remembers is his.", "At the bottom lies the flood chamber, where Nereth keeps watch. Her tide rises when she is wounded."],
   hollow: ["The Ember Shafts: power conduits from Uldrun, torn open since the Breaking. The ember in them still glows.", "The Shaftbreaker digs at the gate of the station. While it works, the gate opens for no one.", "The glowing rivers move like slow animals. The bridges were built by Uldrun engineers before the Breaking."],
   ashthrone: ["The Silent Station: crystal lamps without light, rails without carts, and a keeper who has waited long enough.", "The station floor is older than its keeper. When Ystra grows angry, it remembers it can fall.", "The ember around the platform rises with Ystra’s fury. Stay close to the middle."],
@@ -103,7 +103,7 @@ export const AREA_LORE = {
 export const AREA_TIPS = {
   town: ["Hallstein is safe. Sell, repair, stash, and pick your difficulty at the station before you head out."],
   greyfields: ["The Chiming Tower stands in the tower yard to the north. The stairs into the archive stay sealed while the bell still tolls."],
-  belltower: ["The Timekeeper’s sound rings stun anyone they catch. Roll through a ring as it reaches you."],
+  belltower: ["The bell’s sound rings stun anyone they catch. Roll through a ring as it reaches you. And strike his hands when they rest on the floor: the threads can be torn."],
   catacombs: ["Strike a cracked wall twice to break it open. Hidden rooms hold chests and urns.", "Level 2 has a station. Level 3 ends in the flood chamber, where Nereth waits."],
   hollow: ["Ember burns. The rivers can only be crossed by the old stone bridges.", "Defeat the Shaftbreaker on level 2 to open the gate to the Silent Station."],
   ashthrone: ["Ystra breaks the floor in her second phase and raises the ember in her third. Keep to solid tiles."],

@@ -1,11 +1,12 @@
 // BossActor (src/bosses/**, pass 5, DESIGN §7, Brief #64–#69, #111): one GLB rig (rigs/<rig>.glb, rigid parts, no
 // skinning) driven by a THREE.AnimationMixer, registered as an actor (G.spatial / G.combat / statuses) with rank 'boss'
-// scaling. A boss definition (bellWarden.js, mother.js, varkhul.js, guardians.js) supplies the attacks per phase; this
+// scaling. A boss definition (thale.js, mother.js, varkhul.js, guardians.js) supplies the attacks per phase; this
 // base runs the intro, the attack scheduler (clip-timed actions whose telegraph delays = the clip's anticipation),
 // phase transitions, the hero separation, hover targeting and the death sequence (slow-mo, loot explosion, flags).
 import * as THREE from 'three';
 import { G, setState } from '../core/G.js';
 import { getBanner } from '../data/text/bossBanners.js';
+import { groundY } from '../world/ground.js';
 
 const TAU = Math.PI * 2;
 const wrap = (a) => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
@@ -523,7 +524,7 @@ export class BossActor {
       if (this.deadT > 20) this.pos.y = -(this.deadT - 20) * 0.6;   // the corpse sinks before it is removed (25 s)
     }
     if (this.mixer && dt > 0) this.mixer.update(dt);
-    this.group.position.set(this.pos.x, this.pos.y || 0, this.pos.z);
+    this.group.position.set(this.pos.x, (this.pos.y || 0) + groundY(this.pos.x, this.pos.z), this.pos.z);
     this.group.rotation.y = this.rot;
     this._updateFlash(dt);
     if (this._hurtT > 0) this._hurtT -= dt;
