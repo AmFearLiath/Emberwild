@@ -149,24 +149,24 @@ export const BUILDING_DEFS = [
         name: 'Steinmetz-Bauhütte',
         cost: { wood: 35, stone: 20, gold: 50 },
         prod: { stone: 12, iron: 6 },
-        buff: { armorPct: 6 },
-        bonusText: '+12 🪨 Stein, +6 ⛏️ Eisen · Held: +6% Rüstung',
+        buff: { armorPct: 3 },
+        bonusText: '+12 🪨 Stein, +6 ⛏️ Eisen · Held: +3% Rüstung',
       },
       {
         level: 2,
         name: 'Erzlager & Kranwerk',
         cost: { wood: 70, stone: 55, iron: 25, gold: 120 },
         prod: { stone: 24, iron: 14 },
-        buff: { armorPct: 12 },
-        bonusText: '+24 🪨 Stein, +14 ⛏️ Eisen · Held: +12% Rüstung',
+        buff: { armorPct: 6 },
+        bonusText: '+24 🪨 Stein, +14 ⛏️ Eisen · Held: +6% Rüstung',
       },
       {
         level: 3,
         name: 'Großmeister-Steinbruch',
         cost: { wood: 110, stone: 110, iron: 55, essence: 15, gold: 250 },
         prod: { stone: 40, iron: 24 },
-        buff: { armorPct: 20 },
-        bonusText: '+40 🪨 Stein, +24 ⛏️ Eisen · Held: +20% Rüstung',
+        buff: { armorPct: 10 },
+        bonusText: '+40 🪨 Stein, +24 ⛏️ Eisen · Held: +10% Rüstung',
       },
     ],
   },
@@ -188,24 +188,24 @@ export const BUILDING_DEFS = [
         name: 'Kräuter-Hain',
         cost: { wood: 30, stone: 25, essence: 10, gold: 50 },
         prod: { essence: 6 },
-        buff: { maxHp: 30, hpRegen: 1.5 },
-        bonusText: '+6 🌿 Natur-Essenz · Held: +30 Max-HP & +1.5 HP/s',
+        buff: { maxHp: 15, hpRegen: 0.8 },
+        bonusText: '+6 🌿 Natur-Essenz · Held: +15 Max-HP & +0.8 HP/s',
       },
       {
         level: 2,
         name: 'Blühendes Druiden-Gewächshaus',
         cost: { wood: 65, stone: 50, essence: 25, gold: 130 },
         prod: { essence: 13 },
-        buff: { maxHp: 65, hpRegen: 3.0 },
-        bonusText: '+13 🌿 Natur-Essenz · Held: +65 Max-HP & +3.0 HP/s',
+        buff: { maxHp: 33, hpRegen: 1.5 },
+        bonusText: '+13 🌿 Natur-Essenz · Held: +33 Max-HP & +1.5 HP/s',
       },
       {
         level: 3,
         name: 'Herzbaum von Hallstein',
         cost: { wood: 110, stone: 85, essence: 50, gold: 260 },
         prod: { essence: 22, gold: 18 },
-        buff: { maxHp: 110, hpRegen: 5.0 },
-        bonusText: '+22 🌿 Natur-Essenz · Held: +110 Max-HP & +5.0 HP/s',
+        buff: { maxHp: 55, hpRegen: 2.5 },
+        bonusText: '+22 🌿 Natur-Essenz · Held: +55 Max-HP & +2.5 HP/s',
       },
     ],
   },
@@ -227,27 +227,27 @@ export const BUILDING_DEFS = [
         name: 'Pferdekoppel',
         cost: { wood: 40, stone: 20, gold: 60 },
         prod: { gold: 12 },
-        buff: { moveSpeedPct: 8 },
+        buff: { moveSpeedPct: 4 },
         spawnsAnimals: [{ id: 'horse_white', dx: -1.1, dz: 0.6 }],
-        bonusText: 'Spawnt Edles Schimmel-Reitpferd · +8% Lauftempo',
+        bonusText: 'Spawnt Edles Schimmel-Reitpferd · +4% Lauftempo',
       },
       {
         level: 2,
         name: 'Reitstall & Hundezwinger',
         cost: { wood: 80, stone: 45, essence: 15, gold: 140 },
         prod: { gold: 24, essence: 4 },
-        buff: { moveSpeedPct: 14 },
+        buff: { moveSpeedPct: 7 },
         spawnsAnimals: [{ id: 'horse_white', dx: -1.2, dz: 0.6 }, { id: 'horse', dx: 1.2, dz: 0.7 }, { id: 'husky', dx: 0.0, dz: -0.9 }],
-        bonusText: 'Spawnt 2 Reitpferde & Begleit-Husky · +14% Lauftempo',
+        bonusText: 'Spawnt 2 Reitpferde & Begleit-Husky · +7% Lauftempo',
       },
       {
         level: 3,
         name: 'Königliches Wildtier-Gestüt',
         cost: { wood: 130, stone: 80, essence: 35, gold: 280 },
         prod: { gold: 40, essence: 8 },
-        buff: { moveSpeedPct: 20 },
+        buff: { moveSpeedPct: 10 },
         spawnsAnimals: [{ id: 'horse_white', dx: -1.3, dz: 0.6 }, { id: 'horse', dx: 1.3, dz: 0.7 }, { id: 'husky', dx: -0.8, dz: -0.9 }, { id: 'stag', dx: 0.9, dz: -0.8 }],
-        bonusText: 'Spawnt Schimmel, Ross, Husky & Kronenhirsch · +20% Tempo',
+        bonusText: 'Spawnt Schimmel, Ross, Husky & Kronenhirsch · +10% Tempo',
       },
     ],
   },
@@ -269,24 +269,24 @@ export const BUILDING_DEFS = [
         name: 'Erz-Schmelzofen',
         cost: { wood: 35, stone: 40, iron: 25, gold: 70 },
         prod: { iron: 10, gold: 15 },
-        buff: { damagePct: 8 },
-        bonusText: '+10 ⛏️ Eisen, +15 💰 Gold · Held: +8% Waffenschaden',
+        buff: { damagePct: 4 },
+        bonusText: '+10 ⛏️ Eisen, +15 💰 Gold · Held: +4% Waffenschaden',
       },
       {
         level: 2,
         name: ' Glutstahl-Hammerwerk',
         cost: { wood: 70, stone: 80, iron: 55, gold: 160 },
         prod: { iron: 20, gold: 30 },
-        buff: { damagePct: 16 },
-        bonusText: '+20 ⛏️ Eisen, +30 💰 Gold · Held: +16% Waffenschaden',
+        buff: { damagePct: 8 },
+        bonusText: '+20 ⛏️ Eisen, +30 💰 Gold · Held: +8% Waffenschaden',
       },
       {
         level: 3,
         name: 'Arkanes Runen-Arsenal',
         cost: { wood: 110, stone: 130, iron: 95, essence: 30, gold: 320 },
         prod: { iron: 34, gold: 50 },
-        buff: { damagePct: 25 },
-        bonusText: '+34 ⛏️ Eisen, +50 💰 Gold · Held: +25% Waffenschaden',
+        buff: { damagePct: 13 },
+        bonusText: '+34 ⛏️ Eisen, +50 💰 Gold · Held: +13% Waffenschaden',
       },
     ],
   },
@@ -309,24 +309,24 @@ export const BUILDING_DEFS = [
         name: 'Wachposten & Rüstkammer',
         cost: { wood: 40, stone: 45, iron: 15, gold: 65 },
         prod: { iron: 6, gold: 14 },
-        buff: { critPct: 5 },
-        bonusText: 'Rekrutiert Schildwache Torin · Held: +5% Krit-Chance',
+        buff: { critPct: 3 },
+        bonusText: 'Rekrutiert Schildwache Torin · Held: +3% Krit-Chance',
       },
       {
         level: 2,
         name: 'Steinerner Wachturm',
         cost: { wood: 75, stone: 95, iron: 40, gold: 150 },
         prod: { iron: 12, gold: 28 },
-        buff: { critPct: 10 },
-        bonusText: 'Großer Steinturm am Nordtor · Held: +10% Krit-Chance',
+        buff: { critPct: 5 },
+        bonusText: 'Großer Steinturm am Nordtor · Held: +5% Krit-Chance',
       },
       {
         level: 3,
         name: 'Ordens-Bastion der Wachsamkeit',
         cost: { wood: 120, stone: 150, iron: 75, essence: 20, gold: 300 },
         prod: { iron: 20, gold: 45 },
-        buff: { critPct: 16 },
-        bonusText: 'Festungs-Bastion · Held: +16% Krit-Chance',
+        buff: { critPct: 8 },
+        bonusText: 'Festungs-Bastion · Held: +8% Krit-Chance',
       },
     ],
   },
@@ -349,7 +349,7 @@ export const BUILDING_DEFS = [
         name: 'Schankstand & Festtafel',
         cost: { wood: 45, stone: 30, gold: 75 },
         prod: { gold: 30 },
-        buff: { goldFindPct: 12 },
+        buff: { goldFindPct: 6 },
         bonusText: 'Rekrutiert Schankwirt Balin · +30 💰 Gold/Zyklus',
       },
       {
@@ -357,16 +357,16 @@ export const BUILDING_DEFS = [
         name: 'Gasthaus „Zum Goldenen Funken“',
         cost: { wood: 90, stone: 65, iron: 25, gold: 170 },
         prod: { gold: 60, wood: 10 },
-        buff: { goldFindPct: 25 },
-        bonusText: '+60 💰 Gold/Zyklus · +25% Goldfund · Bürger-Moral',
+        buff: { goldFindPct: 13 },
+        bonusText: '+60 💰 Gold/Zyklus · +13% Goldfund · Bürger-Moral',
       },
       {
         level: 3,
         name: 'Großes Gilden- & Handelskontor',
         cost: { wood: 150, stone: 110, iron: 50, essence: 25, gold: 340 },
         prod: { gold: 100, wood: 18, stone: 15 },
-        buff: { goldFindPct: 40 },
-        bonusText: '+100 💰 Gold/Zyklus · +40% Goldfund',
+        buff: { goldFindPct: 20 },
+        bonusText: '+100 💰 Gold/Zyklus · +20% Goldfund',
       },
     ],
   },
@@ -388,24 +388,24 @@ export const BUILDING_DEFS = [
         name: 'Schrein der Ersten Flamme',
         cost: { wood: 50, stone: 60, iron: 30, essence: 20, gold: 100 },
         prod: { essence: 8, gold: 20 },
-        buff: { xpPct: 15, allStatsPct: 5 },
-        bonusText: '+8 🌿 Essenz, +20 💰 Gold · +15% XP & +5% Alle Werte',
+        buff: { xpPct: 8, allStatsPct: 3 },
+        bonusText: '+8 🌿 Essenz, +20 💰 Gold · +8% XP & +3% Alle Werte',
       },
       {
         level: 2,
         name: 'Runen-Obelisk der Erneuerung',
         cost: { wood: 100, stone: 120, iron: 60, essence: 45, gold: 240 },
         prod: { essence: 16, gold: 45 },
-        buff: { xpPct: 30, allStatsPct: 10 },
-        bonusText: '+16 🌿 Essenz, +45 💰 Gold · +30% XP & +10% Alle Werte',
+        buff: { xpPct: 15, allStatsPct: 5 },
+        bonusText: '+16 🌿 Essenz, +45 💰 Gold · +15% XP & +5% Alle Werte',
       },
       {
         level: 3,
         name: 'Kathedral-Monument von Emberwild',
         cost: { wood: 180, stone: 200, iron: 110, essence: 80, gold: 500 },
         prod: { essence: 30, gold: 85, wood: 20, stone: 20, iron: 15 },
-        buff: { xpPct: 50, allStatsPct: 18 },
-        bonusText: 'Krone von Hallstein! +50% XP & +18% Alle Helden-Werte',
+        buff: { xpPct: 25, allStatsPct: 9 },
+        bonusText: 'Krone von Hallstein! +25% XP & +9% Alle Helden-Werte',
       },
     ],
   },
@@ -428,7 +428,7 @@ export const BUILDING_DEFS = [
         name: 'Hofgut, Ackerfurchen & Gehege',
         cost: { wood: 35, stone: 20, gold: 45 },
         prod: { food: 22, gold: 10 },
-        buff: { maxHp: 40, hpRegen: 1.5 },
+        buff: { maxHp: 20, hpRegen: 0.8 },
         spawnsAnimals: [
           { id: 'cow', dx: -1.2, dz: -1.0 },
           { id: 'sheep', dx: -2.2, dz: 0.5 },
@@ -440,7 +440,7 @@ export const BUILDING_DEFS = [
         name: 'Kornkammer, Mühle & Stall',
         cost: { wood: 75, stone: 50, iron: 20, food: 15, gold: 130 },
         prod: { food: 48, gold: 25, essence: 8 },
-        buff: { maxHp: 80, hpRegen: 3.0 },
+        buff: { maxHp: 40, hpRegen: 1.5 },
         spawnsAnimals: [
           { id: 'cow', dx: -1.2, dz: -1.0 },
           { id: 'bull', dx: -2.0, dz: -1.8 },
@@ -454,7 +454,7 @@ export const BUILDING_DEFS = [
         name: 'Meister-Gutshof & Goldene Kornkammer',
         cost: { wood: 130, stone: 95, iron: 50, essence: 30, food: 35, gold: 280 },
         prod: { food: 85, gold: 50, essence: 16 },
-        buff: { maxHp: 140, hpRegen: 5.0 },
+        buff: { maxHp: 70, hpRegen: 2.5 },
         spawnsAnimals: [
           { id: 'cow', dx: -1.2, dz: -1.0 },
           { id: 'bull', dx: -2.0, dz: -1.8 },
@@ -462,7 +462,7 @@ export const BUILDING_DEFS = [
           { id: 'pig', dx: -0.5, dz: -1.8 },
           { id: 'alpaca', dx: -2.6, dz: 1.2 },
         ],
-        bonusText: '+85 🌾 Nahrung/Zyklus · Vollständiges Viehgehege · Held: +140 Max-HP & +5.0 LP/s',
+        bonusText: '+85 🌾 Nahrung/Zyklus · Vollständiges Viehgehege · Held: +70 Max-HP & +2.5 LP/s',
       },
     ],
   },
@@ -485,7 +485,7 @@ export const BUILDING_DEFS = [
         name: 'Plantage-Beete & Beerensträucher',
         cost: { wood: 30, stone: 15, gold: 40 },
         prod: { food: 20, essence: 5 },
-        buff: { maxHp: 35, hpRegen: 1.2 },
+        buff: { maxHp: 18, hpRegen: 0.6 },
         bonusText: '+20 🌾 Nahrung, +5 🌿 Essenz · Pflanzerin Veda',
       },
       {
@@ -493,16 +493,16 @@ export const BUILDING_DEFS = [
         name: 'Obsthain, Rebspaliere & Kräutergarten',
         cost: { wood: 70, stone: 40, iron: 15, food: 20, gold: 120 },
         prod: { food: 45, essence: 14, gold: 20 },
-        buff: { maxHp: 75, hpRegen: 2.8 },
-        bonusText: '+45 🌾 Nahrung, +14 🌿 Essenz, +20 💰 Gold · Held: +75 HP',
+        buff: { maxHp: 38, hpRegen: 1.4 },
+        bonusText: '+45 🌾 Nahrung, +14 🌿 Essenz, +20 💰 Gold · Held: +38 HP',
       },
       {
         level: 3,
         name: 'Große Meister-Plantage von Emberwild',
         cost: { wood: 120, stone: 85, iron: 45, essence: 25, food: 40, gold: 260 },
         prod: { food: 80, essence: 28, gold: 45 },
-        buff: { maxHp: 130, hpRegen: 4.5, allStatsPct: 6 },
-        bonusText: '+80 🌾 Nahrung, +28 🌿 Essenz · Held: +130 HP, +4.5 LP/s & +6% Alle Werte',
+        buff: { maxHp: 65, hpRegen: 2.3, allStatsPct: 3 },
+        bonusText: '+80 🌾 Nahrung, +28 🌿 Essenz · Held: +65 HP, +2.3 LP/s & +3% Alle Werte',
       },
     ],
   },
@@ -518,37 +518,37 @@ export const BUILDING_FOCUS_DEFS = {
   mason_guild: [
     { id: 'standard', name: 'Werkstein & Mauerquader', desc: 'Haut massive Granitquader für Häuser, Wälle und Fundamente.', icon: '🪨', yieldText: 'Basis-Steinertrag (+100%)', prodMul: { stone: 1.0, gold: 1.0 } },
     { id: 'ore_mining', name: 'Tiefe Adern & Eisenerz', desc: 'Sucht in den tieferen Gesteinsschichten gezielt nach Eisenerz.', icon: '⛏️', yieldText: '+80% Eisen, +30% Gold, -40% Stein', prodMul: { stone: 0.6, iron: 1.8, gold: 1.3 } },
-    { id: 'runic_craft', name: 'Runen-Monolithen', desc: 'Graviert uralte Schutzrunen in polierten Granit.', icon: '✨', yieldText: '+60% Essenz & +6% Helden-Rüstung', prodMul: { stone: 0.7, essence: 1.6 }, buffMod: { armorPct: 6 } },
+    { id: 'runic_craft', name: 'Runen-Monolithen', desc: 'Graviert uralte Schutzrunen in polierten Granit.', icon: '✨', yieldText: '+60% Essenz & +3% Helden-Rüstung', prodMul: { stone: 0.7, essence: 1.6 }, buffMod: { armorPct: 3 } },
   ],
   druid_sanctuary: [
-    { id: 'standard', name: 'Heilkräuter & Natur-Essenz', desc: 'Pflegt die Heilblumen und sammelt reine Natur-Essenz.', icon: '🌿', yieldText: 'Basis-Essenz (+100%) & +3.0 HP/s', prodMul: { essence: 1.0, gold: 1.0 }, buffMod: { hpRegen: 3.0 } },
-    { id: 'elixirs', name: 'Alchemistische Elixiere', desc: 'Braut Kampf- und Schutztränke für Expeditionen.', icon: '🧪', yieldText: '+40% Gold & +8% Heldenschaden', prodMul: { essence: 0.7, gold: 1.4 }, buffMod: { damagePct: 8 } },
+    { id: 'standard', name: 'Heilkräuter & Natur-Essenz', desc: 'Pflegt die Heilblumen und sammelt reine Natur-Essenz.', icon: '🌿', yieldText: 'Basis-Essenz (+100%) & +1.5 HP/s', prodMul: { essence: 1.0, gold: 1.0 }, buffMod: { hpRegen: 1.5 } },
+    { id: 'elixirs', name: 'Alchemistische Elixiere', desc: 'Braut Kampf- und Schutztränke für Expeditionen.', icon: '🧪', yieldText: '+40% Gold & +4% Heldenschaden', prodMul: { essence: 0.7, gold: 1.4 }, buffMod: { damagePct: 4 } },
     { id: 'mutagens', name: 'Mutagen-Sporen für Zucht', desc: 'Züchtet seltene Sporen zur Kreuzung von Mutations-Tieren.', icon: '🧬', yieldText: '+75% Zucht-Essenz für das Bestiarium', prodMul: { essence: 1.75, gold: 0.7 } },
   ],
   royal_stables: [
-    { id: 'standard', name: 'Reittier-Gestüt & Ausritt', desc: 'Hält Reitpferde gepflegt und steigert das Helden-Reittempo.', icon: '🐎', yieldText: '+8-20% Helden-Lauftempo', prodMul: { gold: 1.0 }, buffMod: { moveSpeedPct: 10 } },
+    { id: 'standard', name: 'Reittier-Gestüt & Ausritt', desc: 'Hält Reitpferde gepflegt und steigert das Helden-Reittempo.', icon: '🐎', yieldText: '+4-10% Helden-Lauftempo', prodMul: { gold: 1.0 }, buffMod: { moveSpeedPct: 5 } },
     { id: 'breeding_focus', name: 'Genetik & Zucht-Pflege', desc: 'Fokus auf Fortpflanzung und Zucht neuer Tiergenerationen.', icon: '🧬', yieldText: '+80% Zucht-Essenz, schaltet Bestiarium frei', prodMul: { essence: 1.8, gold: 0.7 } },
     { id: 'caravans', name: 'Handelskarawanen & Lasttiere', desc: 'Rüstet Packesel für Handelsreisen in sichere Zonen aus.', icon: '📦', yieldText: '+30% Holz, +30% Stein, +70% Gold', prodMul: { wood: 1.3, stone: 1.3, gold: 1.7 } },
   ],
   arcane_forge: [
-    { id: 'standard', name: 'Waffenstahl & Rüstungen', desc: 'Schmiedet Schwerter, Äxte und feste Panzerplatten.', icon: '⚒️', yieldText: 'Basis-Eisen (+100%) & +8-25% Schaden', prodMul: { iron: 1.0, gold: 1.0 }, buffMod: { damagePct: 10 } },
-    { id: 'ember_steel', name: 'Glutstahl-Veredelung', desc: 'Kühlt glühenden Stahl in flüssiger Glutglut ab.', icon: '🔥', yieldText: '+18% Waffenschaden & +5% Krit-Chance', prodMul: { iron: 0.8, gold: 1.3 }, buffMod: { damagePct: 18, critPct: 5 } },
+    { id: 'standard', name: 'Waffenstahl & Rüstungen', desc: 'Schmiedet Schwerter, Äxte und feste Panzerplatten.', icon: '⚒️', yieldText: 'Basis-Eisen (+100%) & +4-13% Schaden', prodMul: { iron: 1.0, gold: 1.0 }, buffMod: { damagePct: 5 } },
+    { id: 'ember_steel', name: 'Glutstahl-Veredelung', desc: 'Kühlt glühenden Stahl in flüssiger Glutglut ab.', icon: '🔥', yieldText: '+9% Waffenschaden & +3% Krit-Chance', prodMul: { iron: 0.8, gold: 1.3 }, buffMod: { damagePct: 9, critPct: 3 } },
     { id: 'coinage', name: 'Münzprägung & Barren', desc: 'Prägt aus Roheisen und Schmelze feine Goldmünzen.', icon: '💰', yieldText: '+120% Goldertrag, -50% Eisen', prodMul: { iron: 0.5, gold: 2.2 } },
   ],
   watch_bastion: [
-    { id: 'standard', name: 'Nordtor-Wacht & Wehrgang', desc: 'Patrouillen und Wachdienst gegen die Glutbrut.', icon: '🛡️', yieldText: '+5-16% Helden-Krit-Chance', prodMul: { iron: 1.0, gold: 1.0 }, buffMod: { critPct: 6 } },
-    { id: 'scouts', name: 'Grenzspäher & Fallensteller', desc: 'Erkundet das Umland in den Wendelauen gegen Krisen.', icon: '🏹', yieldText: '+12% Krit-Chance & +30% Gold', prodMul: { iron: 0.8, essence: 1.2, gold: 1.3 }, buffMod: { critPct: 12 } },
-    { id: 'fortress', name: 'Massive Wehrmauern', desc: 'Verstärkt die Palisaden und Tore zu einer uneinnehmbaren Burg.', icon: '🏰', yieldText: '+15% Helden-Rüstung & +100 Max-HP', prodMul: { iron: 1.3, gold: 0.8 }, buffMod: { armorPct: 15, maxHp: 100 } },
+    { id: 'standard', name: 'Nordtor-Wacht & Wehrgang', desc: 'Patrouillen und Wachdienst gegen die Glutbrut.', icon: '🛡️', yieldText: '+3-8% Helden-Krit-Chance', prodMul: { iron: 1.0, gold: 1.0 }, buffMod: { critPct: 3 } },
+    { id: 'scouts', name: 'Grenzspäher & Fallensteller', desc: 'Erkundet das Umland in den Wendelauen gegen Krisen.', icon: '🏹', yieldText: '+6% Krit-Chance & +30% Gold', prodMul: { iron: 0.8, essence: 1.2, gold: 1.3 }, buffMod: { critPct: 6 } },
+    { id: 'fortress', name: 'Massive Wehrmauern', desc: 'Verstärkt die Palisaden und Tore zu einer uneinnehmbaren Burg.', icon: '🏰', yieldText: '+8% Helden-Rüstung & +50 Max-HP', prodMul: { iron: 1.3, gold: 0.8 }, buffMod: { armorPct: 8, maxHp: 50 } },
   ],
   grand_tavern: [
-    { id: 'standard', name: 'Met & Festmähler', desc: 'Wärmende Speisen, Geselligkeit und reger Warentausch.', icon: '🍺', yieldText: '+10-25% Goldfund-Bonus des Helden', prodMul: { gold: 1.0 }, buffMod: { goldFindPct: 15 } },
-    { id: 'bards', name: 'Barden-Epen & Geschichten', desc: 'Sänger erzählen von alten Heldentaten und beflügeln den Geist.', icon: '🎶', yieldText: '+20% XP-Gewinn für den Helden', prodMul: { gold: 0.8 }, buffMod: { xpPct: 20 } },
+    { id: 'standard', name: 'Met & Festmähler', desc: 'Wärmende Speisen, Geselligkeit und reger Warentausch.', icon: '🍺', yieldText: '+5-13% Goldfund-Bonus des Helden', prodMul: { gold: 1.0 }, buffMod: { goldFindPct: 8 } },
+    { id: 'bards', name: 'Barden-Epen & Geschichten', desc: 'Sänger erzählen von alten Heldentaten und beflügeln den Geist.', icon: '🎶', yieldText: '+10% XP-Gewinn für den Helden', prodMul: { gold: 0.8 }, buffMod: { xpPct: 10 } },
     { id: 'trade_hall', name: 'Handels-Zunft & Kontor', desc: 'Zieht Händler, Feilscher und Karawanen in die Stadt.', icon: '📜', yieldText: '+80% Goldertrag, +15 Holz & Stein', prodMul: { wood: 1.2, stone: 1.2, gold: 1.8 } },
   ],
   ember_monument: [
-    { id: 'standard', name: 'Segen der Ersten Flamme', desc: 'Verbindet geheilte Haine mit dem monumentalen Herz der Stadt.', icon: '✨', yieldText: '+15-50% XP & +5-18% Alle Werte', prodMul: { essence: 1.0, gold: 1.0 }, buffMod: { xpPct: 25, allStatsPct: 8 } },
-    { id: 'renewal', name: 'Hain-Resonanz & Vitalität', desc: 'Strahlt heilende Natur-Wärme über ganz Hallstein aus.', icon: '🌿', yieldText: '+8.0 HP/s Regen, +150 Max-HP', prodMul: { essence: 1.8, gold: 0.8 }, buffMod: { hpRegen: 8.0, maxHp: 150 } },
-    { id: 'flame_wrath', name: 'Macht des Ordens der Stille', desc: 'Kanalisiert die Wucht des Vulkans in die Angriffe des Helden.', icon: '🔥', yieldText: '+25% Waffenschaden & +10% Krit-Chance', prodMul: { essence: 0.7, gold: 1.5 }, buffMod: { damagePct: 25, critPct: 10 } },
+    { id: 'standard', name: 'Segen der Ersten Flamme', desc: 'Verbindet geheilte Haine mit dem monumentalen Herz der Stadt.', icon: '✨', yieldText: '+8-25% XP & +3-9% Alle Werte', prodMul: { essence: 1.0, gold: 1.0 }, buffMod: { xpPct: 13, allStatsPct: 4 } },
+    { id: 'renewal', name: 'Hain-Resonanz & Vitalität', desc: 'Strahlt heilende Natur-Wärme über ganz Hallstein aus.', icon: '🌿', yieldText: '+4.0 HP/s Regen, +75 Max-HP', prodMul: { essence: 1.8, gold: 0.8 }, buffMod: { hpRegen: 4.0, maxHp: 75 } },
+    { id: 'flame_wrath', name: 'Macht des Ordens der Stille', desc: 'Kanalisiert die Wucht des Vulkans in die Angriffe des Helden.', icon: '🔥', yieldText: '+13% Waffenschaden & +5% Krit-Chance', prodMul: { essence: 0.7, gold: 1.5 }, buffMod: { damagePct: 13, critPct: 5 } },
   ],
   ember_farm: [
     { id: 'standard', name: 'Kornkammer & Weizen', desc: 'Regulärer Anbau von Getreide und Feldfrüchten.', icon: '🌾', yieldText: 'Basis-Nahrung (+100%)', prodMul: { food: 1.0, gold: 1.0 } },
@@ -556,9 +556,9 @@ export const BUILDING_FOCUS_DEFS = {
     { id: 'brewery_supply', name: 'Braugerste & Hopfen', desc: 'Spezialisierter Anbau für Festtafel, Schenke und Handel.', icon: '🍺', yieldText: '+100% Goldertrag, -30% Nahrung', prodMul: { food: 0.7, gold: 2.0 } },
   ],
   ember_plantation: [
-    { id: 'orchard', name: 'Obsthaine & Reben', desc: 'Pflegt Apfel- und Beerenbäume sowie Weinstöcke für nahrhaften Proviant.', icon: '🍎', yieldText: '+70% Nahrung & +30% Gold', prodMul: { food: 1.7, gold: 1.3, essence: 0.8 }, buffMod: { maxHp: 60 } },
-    { id: 'medicinal', name: 'Heilkräuter & Arzneipflanzen', desc: 'Zieht seltene Kräuter, Wundwurzeln und alchemistische Extrakte.', icon: '🌿', yieldText: '+90% Natur-Essenz & +3.0 HP/s', prodMul: { essence: 1.9, food: 0.8, gold: 0.9 }, buffMod: { hpRegen: 3.5 } },
-    { id: 'cash_crops', name: 'Edelfrüchte & Luxus-Ernte', desc: 'Kultiviert süße Gewürzfrüchte und Färberdisteln für den Markt.', icon: '💰', yieldText: '+110% Goldertrag & +15% XP', prodMul: { gold: 2.1, food: 0.9 }, buffMod: { xpPct: 15 } },
+    { id: 'orchard', name: 'Obsthaine & Reben', desc: 'Pflegt Apfel- und Beerenbäume sowie Weinstöcke für nahrhaften Proviant.', icon: '🍎', yieldText: '+70% Nahrung & +30% Gold', prodMul: { food: 1.7, gold: 1.3, essence: 0.8 }, buffMod: { maxHp: 30 } },
+    { id: 'medicinal', name: 'Heilkräuter & Arzneipflanzen', desc: 'Zieht seltene Kräuter, Wundwurzeln und alchemistische Extrakte.', icon: '🌿', yieldText: '+90% Natur-Essenz & +1.5 HP/s', prodMul: { essence: 1.9, food: 0.8, gold: 0.9 }, buffMod: { hpRegen: 1.5 } },
+    { id: 'cash_crops', name: 'Edelfrüchte & Luxus-Ernte', desc: 'Kultiviert süße Gewürzfrüchte und Färberdisteln für den Markt.', icon: '💰', yieldText: '+110% Goldertrag & +8% XP', prodMul: { gold: 2.1, food: 0.9 }, buffMod: { xpPct: 8 } },
   ],
 };
 
@@ -1558,6 +1558,7 @@ export class SettlementManager {
         }
       }
     }
+    out.gold = Math.round((out.gold || 0) * (1 + (G.unlocks?.bonus('settlementGoldPct') || 0) / 100));
     return out;
   }
 
@@ -1658,7 +1659,7 @@ export class SettlementManager {
       this.recordIncident(record);
 
       if (G.settlementDispatch) {
-        G.settlementDispatch.showIncident(record);
+        G.ui.whenCalm(() => G.settlementDispatch.showIncident(record));
       } else {
         const toastMsg = t('settlement_crises.toast_defended', {
           speaker: speakerMeta.name,
@@ -1705,7 +1706,7 @@ export class SettlementManager {
       this.recordIncident(record);
 
       if (G.settlementDispatch) {
-        G.settlementDispatch.showIncident(record);
+        G.ui.whenCalm(() => G.settlementDispatch.showIncident(record));
       } else {
         const lossText = penaltyParts.length > 0 ? ` (${penaltyParts.join(', ')})` : '';
         const toastMsg = t('settlement_crises.toast_failed', {
@@ -1738,10 +1739,9 @@ export class SettlementManager {
 
     this._lastMajorCrisisId = crisis.id;
     G.audio?.play?.('quest_step');
-
-    if (G.crisisModal) {
-      G.crisisModal.open(crisis);
-    }
+    // Das Ratsfenster springt niemandem ins Gesicht: erst die Nachricht, geöffnet wird es in Hallstein und in Ruhe (update)
+    this.pendingCrisis = crisis;
+    G.ui?.notify?.({ kind: 'town', kicker: 'Der Rat ruft', title: getMajorCrisisText(crisis)?.name || 'Entscheidung in Hallstein', text: G.world?.id === 'town' ? null : 'Der Rat wartet in Hallstein auf deine Entscheidung.', key: 'council' });
     G.events?.emit?.('settlement:majorCrisis:announced', { crisis });
     return crisis;
   }
@@ -1881,19 +1881,6 @@ export class SettlementManager {
     return b;
   }
 
-  /** Apply passive settlement buffs onto G.player during gameplay. */
-  applyHeroBuffs(dt) {
-    const p = G.player;
-    if (!p || !p.alive) return;
-    const b = this.getHeroBonuses();
-    p.settlementBonuses = b;
-
-    // Passive HP regeneration from Druid Sanctuary
-    if (b.hpRegen > 0 && p.hp < p.maxHp) {
-      p.hp = Math.min(p.maxHp, p.hp + b.hpRegen * dt);
-    }
-  }
-
   /** Build or upgrade a building plot (`free = true` bypasses resource costs for DevPanel). */
   async buildOrUpgrade(plotId, free = false) {
     const def = this.getPlotDef(plotId);
@@ -1944,7 +1931,7 @@ export class SettlementManager {
 
     const newTownTier = this.getTownTier();
     if (newTownTier.tier > oldTownTier) {
-      G.ui?.toast?.(`Stadt-Aufstieg! Hallstein ist jetzt Stufe ${newTownTier.tier}: ${newTownTier.title}!`, 4.5);
+      G.ui?.notify?.({ kind: 'town', kicker: `Hallstein · Stufe ${newTownTier.tier}`, title: newTownTier.title });
     } else {
       G.ui?.toast?.(`${nextTier.name} (Stufe ${newLv}) errichtet! (${nextTier.bonusText})`, 3.8);
     }
@@ -2115,9 +2102,8 @@ export class SettlementManager {
 
     await Promise.all([loadKit(PROPS_GLB), loadKit(TOWN_GLB), loadKit(FIELDS_GLB)]);
 
-    for (const def of BUILDING_DEFS) {
-      await this._rebuildSinglePlot(this.getPlotDef(def.id), false);
-    }
+    await Promise.all(BUILDING_DEFS.map((def) => this._rebuildSinglePlot(this.getPlotDef(def.id), false)
+      .catch((e) => console.error('[settlement] Bauplatz', def.id, e))));
     this._updateSelectionRing();
   }
 
@@ -2266,9 +2252,7 @@ export class SettlementManager {
         if (crystal) crystal.visible = false;
         record.grindWheel = forgeObj.getObjectByName('ForgeGrindWheel') || null;
       });
-      const forgeGlow = new THREE.PointLight(0xff8833, 5.0, 9.0, 1.7);
-      forgeGlow.position.set(0, 1.6, 0.35);
-      plotGroup.add(forgeGlow);
+      G.lights?.attach(plotGroup, { x: 0, y: 1.6, z: 0.35, color: 0xff8833, intensity: 5.0, distance: 9.0, decay: 1.7 });
       record.collider = addCollider(def.x - 2.1, def.z, 2.5);
     } else {
       const board = cloneNode('notice_board', TOWN_GLB);
@@ -2318,12 +2302,7 @@ export class SettlementManager {
   }
 
   update(dt) {
-    // 1. Apply hero stat bonuses & passive HP regeneration
-    if (G.state === 'playing') {
-      this.applyHeroBuffs(dt);
-    }
-
-    // 2. Crown Mode visual effects
+    // Crown Mode visual effects
     if (this.crownActive && G.world?.id === 'town') {
       if (this._selectionRing && this._selectionRing.visible) {
         this._selectionRing.rotation.y += dt * 0.6;
@@ -2353,7 +2332,12 @@ export class SettlementManager {
       }
 
       // 3c. Periodic major council crisis checks (Seltene Großkrisen)
-      this.majorCrisisTimer = (this.majorCrisisTimer || 0) - dt;
+      if (this.pendingCrisis && G.world?.id === 'town' && !G.ui.stack.length && !G.ui.popupOpen() && !G.ui.herald.cur && !G.buildMode?.active && !G.ui.fighting()) {
+        // ein paar ruhige Augenblicke in der Stadt, dann trägt der Rat sein Anliegen vor
+        this._councilT = (this._councilT || 0) + dt;
+        if (this._councilT > 4) { const c = this.pendingCrisis; this.pendingCrisis = null; this._councilT = 0; G.crisisModal?.open(c); }
+      } else this._councilT = 0;
+      if (!this.pendingCrisis) this.majorCrisisTimer = (this.majorCrisisTimer || 0) - dt;
       if (this.majorCrisisTimer <= 0) {
         this.majorCrisisTimer = this._getNextMajorCrisisInterval();
         if (this.getTotalLevels() >= 2) {

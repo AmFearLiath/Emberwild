@@ -2759,81 +2759,11 @@ html, body {
   background: #0e1217;
 }
 
-.v-architect-studio-host .ew-workshop-overlay.v-embedded-workshop {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  z-index: 10 !important;
-}
-
-/* ---------------------------------------------------------------------------
- * EMBEDDED WORKSHOP ICON & LAYOUT HARDENING
- * Ensures SVG icons never explode to viewport size, inspector panels dock neatly,
- * and card illustrations fit cards perfectly.
- * --------------------------------------------------------------------------- */
-.ew-workshop-overlay svg:not(.ew-ws-card-illustration svg):not(.ew-ws-slot-svg svg) {
-  width: 18px;
-  height: 18px;
-  max-width: 18px;
-  max-height: 18px;
-  flex-shrink: 0;
-}
-
-.ew-workshop-btn svg,
-.ew-icon-btn svg,
-.ew-ws-floor-btn svg,
-.ew-ws-floor-ctrl-btn svg,
-.ew-ws-floor-cutaway-btn svg,
-.ew-ws-actionbar-btn svg,
-.ew-ws-tool-btn svg,
-.ew-panel-collapse-btn svg,
-.ew-ws-header-btn svg,
-.ew-workshop-group-label svg,
-.ew-ws-magnet-icon svg,
-.ew-ws-lib-icon svg {
-  width: 18px !important;
-  height: 18px !important;
-  max-width: 18px !important;
-  max-height: 18px !important;
-  flex-shrink: 0;
-  display: inline-block;
-  vertical-align: middle;
-}
-
-.ew-workshop-crown svg {
-  width: 32px !important;
-  height: 32px !important;
-  max-width: 32px !important;
-  max-height: 32px !important;
-}
-
-.ew-ws-slot-icon svg {
-  width: 18px !important;
-  height: 18px !important;
-  max-width: 18px !important;
-  max-height: 18px !important;
-}
-
-.ew-ws-card-illustration svg {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 64px !important;
-  max-height: 64px !important;
-  object-fit: contain;
-}
-
-.ew-ws-card-illustration {
-  width: 64px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* ============================================================================
    FIXED FLOATING CONTROLS FOOTER (BOTTOM-RIGHT: SOUND, LANG, THEME DROPDOWN)
    ============================================================================ */
+/* Im Studio gehört der untere Rand den Werkzeugen. */
+body:has(.v-architect-studio-host .ws-root:not(.hidden)) .v-portal-floating-controls { display: none; }
 .v-portal-floating-controls {
   position: fixed;
   bottom: 18px;

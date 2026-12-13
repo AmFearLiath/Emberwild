@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { cloneNode, TOWN_GLB, PROPS_GLB, FIELDS_GLB, addCollider, removeCollider, root, state } from './common.js';
-import { TOWN_POIS } from '../npcs/villagerAI.js?v=81';
+import { TOWN_POIS } from '../npcs/villagerAI.js?v=82';
 
 const PI = Math.PI;
 
@@ -895,10 +895,7 @@ export class TownStructuresManager {
 
     // 2. Lights
     for (const L of def.lights || []) {
-      const pLight = new THREE.PointLight(L.color, L.intensity, L.distance, 1.8);
-      pLight.position.set(L.lx || 0, L.ly || 2, L.lz || 0);
-      group.add(pLight);
-      lights.push(pLight);
+      G.lights?.attach(group, { x: L.lx || 0, y: L.ly || 2, z: L.lz || 0, color: L.color, intensity: L.intensity, distance: L.distance, decay: 1.8 });
     }
 
     // 3. Flame sprites (campfires, candles)

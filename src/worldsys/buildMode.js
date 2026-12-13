@@ -10,6 +10,7 @@ import {
   PROPS_GLB,
   TOWN_GLB,
   addCollider,
+  addColliderGroup,
   removeCollider,
   state as wsState,
 } from './common.js';
@@ -33,6 +34,7 @@ import { buildingLibrary } from '../workshop/buildingLibrary.js';
 import { BUILDING_DEFS } from './settlement.js?v=137';
 import { GROUND_TILE_STYLES, isCustomGroundBrush, ensureTerrainPaintOverlay } from './groundTiles.js';
 import { getClaimBoundaryRadius, isPointInProtectedZone } from '../data/worldProgression.js';
+import { houseCircles } from './houseColliders.js';
 import { fieldProps } from './fieldProps.js';
 
 const TAU = Math.PI * 2;
@@ -858,14 +860,7 @@ export class BuildModeManager {
   maskGrass(splat, areaId, area = null) {
     const grass = splat?.grass;
     if (!grass) return;
-    const strokes = G.character?.settlement?.paintedGround?.[areaId] || [];
-    grass.userData.mask((x, z) => {
-      for (let i = strokes.length - 1; i >= 0; i--) {
-        const s = strokes[i], r = (s.radius || 2.5) * 0.88;
-        if ((x - s.x) ** 2 + (z - s.z) ** 2 < r * r) return s.type !== 'grass' && s.type !== 'wildflower_meadow';
-      }
-      return false;
-    }, area);
+    grass.userData.strokes(G.character?.settlement?.paintedGround?.[areaId] || [], area);
   }
 
   // ---------------------------------------------------------------------------
@@ -1618,7 +1613,7 @@ export class BuildModeManager {
     if (!bp.isGroundTile) {
       for (const c of wsState.colliders) {
         if (!c.solid) continue;
-        if (this.movingRecord?.collider && c === this.movingRecord.collider) continue;
+        if (this.movingRecord?.collider && (c === this.movingRecord.collider || this.movingRecord.collider.parts?.includes(c))) continue;
         const dist = Math.hypot(x - c.x, z - c.z);
         const minAllowed = bp.footprint?.isLinear ? (c.r + r * 0.45) : (c.r + r * 0.82);
         if (dist < minAllowed) {
@@ -2563,7 +2558,7 @@ export class BuildModeManager {
       innerGroup = res.innerGroup;
       ring = res.ring;
     } else {
-      const res = buildBlueprintMeshes(bp, bldGroup, { includeLight: true, includeFoundation: true, tint: record.tint });
+      const res = buildBlueprintMeshes(bp, bldGroup, { includeLight: true, includeFoundation: true, tint: record.tint, merged: this._kitsReady(bp) });
       crystalMesh = res.crystalMesh;
     }
 
@@ -2576,7 +2571,8 @@ export class BuildModeManager {
       (bp.category === 'decor' && (rawColR === undefined || rawColR <= 1.2))
     );
     const colR = isWalkableProp ? 0 : Math.max(0.35, (rawColR ?? 1.2) * 0.72);
-    const collider = colR > 0 ? addCollider(record.x, record.z, colR) : null;
+    const shape = colR > 0 && bp.isCustomBlueprint ? houseCircles(bp.customDoc) : [];
+    const collider = shape.length ? addColliderGroup(record.x, record.z, record.rot || 0, shape, colR) : colR > 0 ? addCollider(record.x, record.z, colR) : null;
 
     // Interactive world handle
     let interactHandle = null;

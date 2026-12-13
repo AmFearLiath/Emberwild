@@ -246,16 +246,8 @@ export class VaelithArchitectController {
     await buildingWorkshop.openWorkshop(targetBpId);
     workshopUI.render();
 
-    // Trigger immediate & delayed layout refresh so WebGL renderer and textures settle
-    setTimeout(() => {
-      buildingWorkshop.onResize();
-      buildingWorkshop.rebuildAllComponents();
-    }, 80);
-
-    setTimeout(() => {
-      buildingWorkshop.onResize();
-      buildingWorkshop.rebuildAllComponents();
-    }, 350);
+    // Die Seite blendet sich ein; erst danach steht die endgültige Größe fest.
+    setTimeout(() => { buildingWorkshop.onResize(); workshopUI.layout(); }, 350);
 
     // Bind preset switcher
     const presetSelect = document.getElementById('v-arch-preset-select');
@@ -264,7 +256,7 @@ export class VaelithArchitectController {
       presetSelect.onchange = (e) => {
         const bpId = e.target.value;
         if (bpId) {
-          buildingWorkshop.openWorkshop(bpId);
+          workshopUI.openPlan(bpId);
         }
       };
     }

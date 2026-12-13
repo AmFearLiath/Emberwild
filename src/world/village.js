@@ -375,7 +375,7 @@ export function buildVillage(o) {
   delete FOOT._field;
 
   // ---------------------------------------------------------------- Wege der Bewohner (auf den Straßen)
-  spots.wander = [W(18, 0), W(8, 0), W(-8, 0), W(-16, 0), lane[1], lane[2]].map((p) => [p.x, p.z]);
+  spots.wander = [W(18, 0), W(8, 0), W(-8, 0), W(-16, 0), ...streets[1].pts.slice(1, 3)].map((p) => [p.x, p.z]);
 
   const covers = (x, z, pad = 0) => onPlaza(x, z, pad) || inRect(x, z, pad)
     || roadGapIn(streets, x, z) < pad;

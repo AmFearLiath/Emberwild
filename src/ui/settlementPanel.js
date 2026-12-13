@@ -400,7 +400,7 @@ export function walkHeroToVillager(workerId) {
 
 export class SettlementPanel {
   init() {
-    loadCSS('settlement-crown', './src/ui/styles/crown.css?v=96');
+    loadCSS('settlement-crown', './src/ui/styles/crown.css?v=97');
     loadCSS('settlement-defense', './src/ui/styles/settlementDefense.css?v=111');
 
     injectCSS('crown-art-vars', `

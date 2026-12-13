@@ -603,7 +603,7 @@ function renderCountermeasuresCard(panel, sm, threat) {
         // Not accepted yet
         G.quests?.accept?.('bounty_wolves_hunger');
         G.quests?.track?.('bounty_wolves_hunger');
-        G.ui?.banner?.('Kopfgeldjagd eröffnet', 'Die Jagd auf das Hunger-Rudel', 3.0);
+        G.ui?.notify?.({ kind: 'quest', kicker: 'Kopfgeldjagd', title: 'Die Jagd auf das Hunger-Rudel' });
         G.ui?.toast?.('Jagdauftrag angenommen! Reite in die Wendelauen oder sprich mit Hauptmann Torin.', 5.0);
         renderDefenseTab(panel, sm);
         return;

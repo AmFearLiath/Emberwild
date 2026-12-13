@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { cloneNode, PROPS_GLB, TOWN_GLB } from './common.js';
-import { buildCustomBlueprintMeshes } from '../workshop/buildingAssembly.js';
+import { buildCustomBlueprintMeshes, buildMergedHouse } from '../workshop/buildingAssembly.js';
+import { lampLights } from '../workshop/lamps.js';
 
 export const FIELDS_GLB = 'assets/models/env_fields.glb';
 
@@ -193,6 +194,12 @@ export const MATERIAL_PALETTES = {
   stone_granite: { id: 'stone_granite', name: 'Feld-Granit', hex: '#72777d', color: 0x72777d, category: 'stone', desc: 'Wettergegerbter Urstein' },
   stone_sandstone: { id: 'stone_sandstone', name: 'Kalk-Sandstein', hex: '#bfaa7e', color: 0xbfaa7e, category: 'stone', desc: 'Warmer Festungs-Quadersandstein' },
   stone_slate: { id: 'stone_slate', name: 'Archiv-Schiefer', hex: '#33373b', color: 0x33373b, category: 'stone', desc: 'Dunkler, feuerfester Basaltschiefer' },
+
+  // Leuchtfarben für Runen und Kristalle
+  glow_ember: { id: 'glow_ember', name: 'Glutrot', hex: '#ff7a2e', color: 0xff6a1e, category: 'glow', desc: 'Das Licht der letzten Glut' },
+  glow_frost: { id: 'glow_frost', name: 'Frostblau', hex: '#7fdcff', color: 0x6fd2ff, category: 'glow', desc: 'Kaltes Stationslicht' },
+  glow_moss: { id: 'glow_moss', name: 'Moosgrün', hex: '#8fe06a', color: 0x86dc5a, category: 'glow', desc: 'Licht der geheilten Haine' },
+  glow_violet: { id: 'glow_violet', name: 'Geflechtviolett', hex: '#b77bff', color: 0xa866ff, category: 'glow', desc: 'Schein der Geflechtwunden' },
 };
 
 /**
@@ -210,6 +217,16 @@ export function applyTintToMesh(rootObject, tintId) {
     const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
     const newMats = mats.map((m) => {
       if (!m) return m;
+      return _once(`${m.uuid}|tint|${tintId}`, () => {
+      if (palette.category === 'glow') {   // nur was leuchtet, der Stein bleibt Stein
+        if (!/glow|crystal|rune/i.test(m.name || '') && !(m.emissive?.getHex() > 0)) return m;
+        const g = m.clone();
+        g.map = g.emissiveMap = null;
+        g.color.setHex(palette.color);
+        g.emissive?.setHex(palette.color);
+        g.emissiveIntensity = Math.max(0.75, m.emissiveIntensity || 0);
+        return g;
+      }
       const cloned = m.clone();
       if (palette.color) {
         const tintCol = new THREE.Color(palette.color);
@@ -221,6 +238,7 @@ export function applyTintToMesh(rootObject, tintId) {
         }
       }
       return cloned;
+      });
     });
 
     obj.material = Array.isArray(obj.material) ? newMats : newMats[0];
@@ -300,6 +318,7 @@ export const SURFACE_TEXTURES = {
     baseColorUrl: 'assets/village/models/T_WoodTrim_BaseColor.png',
     normalUrl: 'assets/village/models/T_WoodTrim_Normal.png',
     roughnessUrl: 'assets/village/models/T_WoodTrim_Roughness.png',
+    plain: 'assets/village/models/T_WoodPlanks_',   // Wandflächen: Blockbohlen; die Balkenvorlage passt nur auf Balken
   },
   wood_dark: {
     id: 'wood_dark',
@@ -310,6 +329,7 @@ export const SURFACE_TEXTURES = {
     baseColorUrl: 'assets/village/models/T_WoodTrim_BaseColor.png',
     normalUrl: 'assets/village/models/T_WoodTrim_Normal.png',
     roughnessUrl: 'assets/village/models/T_WoodTrim_Roughness.png',
+    plain: 'assets/village/models/T_WoodPlanks_',   // Wandflächen: Blockbohlen; die Balkenvorlage passt nur auf Balken
   },
   rocktrim: {
     id: 'rocktrim',
@@ -539,7 +559,7 @@ export const ROOF_STYLES = [
     desc: 'Dunkelblauer, wetterfester Festungsschiefer',
     color: '#3b424c',
     meshVariant: 'ziegel',
-    tileColor: 0x4f5866,
+    tileColor: 0x5c626b,
     woodColor: 0xffffff,
     roughness: 0.62,
     metalness: 0.15,
@@ -551,7 +571,7 @@ export const ROOF_STYLES = [
     desc: 'Edel oxidierte grüne Kupferplatten der Hochburg',
     color: '#3d6b5e',
     meshVariant: 'ziegel',
-    tileColor: 0x3d7f6c,
+    tileColor: 0x689683,
     woodColor: 0xffffff,
     roughness: 0.44,
     metalness: 0.42,
@@ -564,7 +584,7 @@ export const ROOF_STYLES = [
     color: '#c89d54',
     meshVariant: 'holz',
     tileColor: 0xd9b26f,
-    woodColor: 0xd9b26f,
+    woodColor: 0xf0d9ae,
     roughness: 0.88,
     metalness: 0.0,
     forceWoodTexture: true,
@@ -575,8 +595,8 @@ export const ROOF_STYLES = [
     desc: 'Feuerfest geschwärzte Dachschindeln',
     color: '#2a2623',
     meshVariant: 'holz',
-    tileColor: 0x322d28,
-    woodColor: 0x322d28,
+    tileColor: 0x4a4038,
+    woodColor: 0x6b5a4c,
     roughness: 0.85,
     metalness: 0.0,
     forceWoodTexture: true,
@@ -633,6 +653,7 @@ function _loadCachedTexture(url, isColor = false) {
       tex.colorSpace = THREE.SRGBColorSpace;
     }
     _surfaceTexCache.set(url, tex);
+    G.assets?.markShared?.(tex);   // wird von vielen Bauwerken benutzt: beim Abriss nicht freigeben
     return tex;
   } catch (e) {
     return null;
@@ -655,7 +676,49 @@ export function preloadArchitecturalTextures() {
 function _applySurfaceToMaterial(mat, surfaceKey) {
   const surf = SURFACE_TEXTURES[surfaceKey] || SURFACE_TEXTURES.plaster;
   if (!mat || !surf) return mat;
+  return _once(`${mat.uuid}|${surfaceKey}`, () => _surfaceMaterial(mat, surf, surfaceKey));
+}
 
+/** Umgefärbte Materialien je Vorlage nur einmal anlegen: sonst hätte jedes Wandstück seine eigenen. */
+const _styledMats = new Map();
+const _greys = new Map();
+function _greyTexture(url) {
+  if (typeof document === 'undefined') return null;
+  if (_greys.has(url)) return _greys.get(url);
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#ccc';
+  g.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c), like = _loadCachedTexture(url, true);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.flipY = like ? like.flipY : false;
+  t.anisotropy = 4;
+  _greys.set(url, t);
+  G.assets?.markShared?.(t);
+  const img = new Image();
+  img.onload = () => {
+    g.drawImage(img, 0, 0, 512, 512);
+    const d = g.getImageData(0, 0, 512, 512), p = d.data;
+    let sum = 0;
+    for (let i = 0; i < p.length; i += 4) sum += p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11;
+    const gain = 190 / Math.max(1, sum / (p.length / 4));
+    for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = Math.min(255, (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11) * gain);
+    g.putImageData(d, 0, 0);
+    t.needsUpdate = true;
+  };
+  img.src = url;
+  return t;
+}
+
+function _once(key, make) {
+  let m = _styledMats.get(key);
+  if (!m) { m = make(); _styledMats.set(key, m); }
+  return m;
+}
+
+function _surfaceMaterial(mat, surf, surfaceKey) {
   const cloned = mat.clone();
   cloned.name = mat.name; // Preserve original slot identifier (MI_Plaster, MI_Brick, etc.)
 
@@ -671,15 +734,16 @@ function _applySurfaceToMaterial(mat, surfaceKey) {
     cloned.roughness = surf.roughness;
   }
 
-  const baseMap = _loadCachedTexture(surf.baseColorUrl, true);
+  const flat = surf.plain && !/Trim|Frame/i.test(mat.name || '') ? surf.plain : null;
+  const baseMap = _loadCachedTexture(flat ? `${flat}BaseColor.png` : surf.baseColorUrl, true);
   if (baseMap) {
     cloned.map = baseMap;
   }
-  const normalMap = _loadCachedTexture(surf.normalUrl, false);
+  const normalMap = _loadCachedTexture(flat ? `${flat}Normal.png` : surf.normalUrl, false);
   if (normalMap) {
     cloned.normalMap = normalMap;
   }
-  const roughMap = _loadCachedTexture(surf.roughnessUrl || surf.ormUrl, false);
+  const roughMap = _loadCachedTexture(flat ? `${flat}Roughness.png` : surf.roughnessUrl || surf.ormUrl, false);
   if (roughMap) {
     cloned.roughnessMap = roughMap;
   }
@@ -712,7 +776,7 @@ export function applyArchitecturalStyleToMesh(rootObject, styleConfig, roofStyle
           const isWoodMat = /WoodTrim|RockTrim|Frame/i.test(mName);
 
           // Tile material handling
-          if (isTileMat || (!isWoodMat && mats.length === 1)) {
+          if (isTileMat || (!isWoodMat && mats.length === 1)) return _once(`${m.uuid}|roof|${roofStyleId}`, () => {
             const c = m.clone();
             c.name = mName;
             const tileColor = (roofCfg.tileColor !== undefined && roofCfg.tileColor !== null) ? roofCfg.tileColor : 0xffffff;
@@ -726,11 +790,17 @@ export function applyArchitecturalStyleToMesh(rootObject, styleConfig, roofStyle
             if (roofCfg.roughness !== undefined && c.roughness !== undefined) c.roughness = roofCfg.roughness;
             if (roofCfg.metalness !== undefined && c.metalness !== undefined) c.metalness = roofCfg.metalness;
 
+            // Eigene Farben brauchen eine graue Vorlage: Grün auf gebranntem Rot ergäbe Schwarz.
+            const skin = (url) => (tileColor === 0xffffff ? _loadCachedTexture(url, true) : _greyTexture(url));
             if (roofCfg.forceWoodTexture) {
-              const woodTex = _loadCachedTexture('assets/village/models/T_WoodTrim_BaseColor.png', true);
+              const woodTex = skin('assets/village/models/T_WoodShingles_BaseColor.png');
               if (woodTex) c.map = woodTex;
+              const grain = _loadCachedTexture('assets/village/models/T_WoodShingles_Normal.png', false);
+              if (grain) c.normalMap = grain;
+              const dull = _loadCachedTexture('assets/village/models/T_WoodShingles_Roughness.png', false);
+              if (dull) c.roughnessMap = dull;
             } else {
-              const tileTex = _loadCachedTexture('assets/village/models/T_RoundTiles_BaseColor.png', true);
+              const tileTex = skin('assets/village/models/T_RoundTiles_BaseColor.png');
               if (tileTex) c.map = tileTex;
               const tileNorm = _loadCachedTexture('assets/village/models/T_RoundTiles_Normal.png', false);
               if (tileNorm) c.normalMap = tileNorm;
@@ -742,10 +812,10 @@ export function applyArchitecturalStyleToMesh(rootObject, styleConfig, roofStyle
             c.userData = { ...(m.userData || {}), appliedRoofStyle: roofStyleId };
             c.needsUpdate = true;
             return c;
-          }
+          });
 
           // Wood frame / rafters on roof components
-          if (isWoodMat) {
+          if (isWoodMat) return _once(`${m.uuid}|roofwood|${roofStyleId}`, () => {
             const c = m.clone();
             c.name = mName;
             if (c.color) {
@@ -762,7 +832,7 @@ export function applyArchitecturalStyleToMesh(rootObject, styleConfig, roofStyle
             c.userData = { ...(m.userData || {}), appliedRoofWoodStyle: roofStyleId };
             c.needsUpdate = true;
             return c;
-          }
+          });
 
           return m;
         });
@@ -874,17 +944,24 @@ export function resolveComponentEffectivePart(component, blueprint) {
   return resolvePartForStyle(basePart, targetStyle, customMix) || basePart;
 }
 
+/** Dachdeckungen folgen dem Dachstil; Giebelmauern, Traufen und Stützen gehören zur Fassade. */
+const ROOF_FACADE = /^(roof_front|roof_overhang|roof_support)/;
+export function isRoofCovering(part) {
+  return part?.category === 'roof' && !ROOF_FACADE.test(part.family || '');
+}
+
 export function resolveComponentStyleConfig(component, blueprint) {
   if (!component) return null;
   const basePart = PART_REGISTRY.find((p) => p.id === component.assetId);
   if (!basePart) return null;
-  // Rooves are styled exclusively via ROOF_STYLES
-  if (basePart.category === 'roof') return null;
+  // Roof coverings are styled exclusively via ROOF_STYLES
+  if (isRoofCovering(basePart)) return null;
 
+  const isGable = basePart.category === 'roof';
   const isStructural = basePart.source === 'village' && (
     basePart.category === 'wall' ||
     basePart.category === 'structure' ||
-    basePart.id?.includes('roof_front')
+    isGable
   );
   if (!isStructural) return null;
 
@@ -896,7 +973,9 @@ export function resolveComponentStyleConfig(component, blueprint) {
   const compMix = component.surfaceMix || component.customSurfaceMix || null;
   const globalMix = blueprint?.surfaceMix || null;
   const mergedMix = (compMix || globalMix) ? { ...(globalMix || {}), ...(compMix || {}) } : null;
-  return getArchitecturalStyleConfig(targetStyle, mergedMix);
+  const cfg = getArchitecturalStyleConfig(targetStyle, mergedMix);
+  // Der Giebel sitzt über der Wand: er bekommt die obere Wandfläche, nicht den Sockel.
+  return isGable ? { ...cfg, lower: cfg.upper, surfaces: { ...cfg.surfaces, lower: cfg.upper } } : cfg;
 }
 
 // ---------------------------------------------------------------------------
@@ -921,7 +1000,7 @@ export const PART_REGISTRY = [
   { id: 'part_prop_anvil', name: 'Schmiedeamboss', category: 'production', source: 'props', path: 'assets/props/models/Anvil.gltf', tintable: false, unlock: { type: 'townTier', minTier: 2, label: 'Erfordert Siedlung Rang II (Weiler)' }, footprint: 0.9, cost: { iron: 20, stone: 15 } },
   { id: 'part_prop_workbench', name: 'Zimmermanns-Werkbank', category: 'production', source: 'props', path: 'assets/props/models/Workbench.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.4, cost: { wood: 30, iron: 10 } },
   { id: 'part_prop_whetstone', name: 'Drehbarer Schleifstein', category: 'production', source: 'props', path: 'assets/props/models/Whetstone.gltf', tintable: true, tints: ['wood', 'stone'], unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 10, stone: 15 } },
-  { id: 'part_prop_bookcase', name: 'Gelehrten-Buchwand', category: 'citadel', source: 'props', path: 'assets/props/models/Bookcase_2.gltf', tintable: true, tints: ['wood'], unlock: { type: 'quest', id: 'welcome_to_ashfall', label: 'Quest: Ein Funke im Welkland' }, footprint: 1.3, cost: { wood: 35, gold: 30 } },
+  { id: 'part_prop_bookcase', name: 'Gelehrten-Buchwand', category: 'citadel', source: 'props', path: 'assets/props/models/Bookcase_2.gltf', tintable: true, tints: ['wood'], unlock: { type: 'quest', id: 'eightNames', label: 'Freigeschaltet durch „Die achte Frau im Register“.' }, footprint: 1.3, cost: { wood: 35, gold: 30 } },
   { id: 'part_prop_banner_1', name: 'Ritterliche Standarte', category: 'decor', source: 'props', path: 'assets/props/models/Banner_1.gltf', tintable: true, tints: ['cloth'], unlock: { type: 'free' }, footprint: 0.6, cost: { wood: 10, gold: 15 } },
   { id: 'part_prop_chest', name: 'Eichentruhe mit Eisenbeschlag', category: 'decor', source: 'props', path: 'assets/props/models/Chest_Wood.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 15, iron: 5 } },
   { id: 'part_prop_crate_apple', name: 'Gefüllte Apfel-Erntekiste', category: 'decor', source: 'props', path: 'assets/props/models/FarmCrate_Apple.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.7, cost: { wood: 8, food: 10 } },
@@ -930,7 +1009,7 @@ export const PART_REGISTRY = [
   { id: 'part_prop_weapon_rack', name: 'Waffenständer & Rüstungsablage', category: 'production', source: 'props', path: 'assets/props/models/WeaponStand.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.0, cost: { wood: 15, iron: 8 } },
   { id: 'part_prop_campfire', name: 'Lagerfeuer-Glutstelle', category: 'citadel', source: 'town', node: 'campfire', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.5, cost: { wood: 12, stone: 8 } },
   { id: 'part_prop_woodpile', name: 'Kaminholz-Stapel', category: 'citadel', source: 'town', node: 'woodpile', glb: TOWN_GLB, tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.2, cost: { wood: 20 } },
-  { id: 'part_prop_waypoint', name: 'Runen-Station & Teleport-Obelisk', category: 'sanctuary', source: 'town', node: 'waypoint_stone', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.6, cost: { stone: 40, gold: 25 } },
+  { id: 'part_prop_waypoint', name: 'Runen-Station & Teleport-Obelisk', category: 'sanctuary', source: 'town', node: 'waypoint_stone', glb: TOWN_GLB, tintable: true, tints: ['glow'], unlock: { type: 'free' }, footprint: 1.6, cost: { stone: 40, gold: 25 } },
   { id: 'part_prop_portal', name: 'Glut-Portal', category: 'sanctuary', source: 'town', node: 'town_portal', glb: TOWN_GLB, tintable: false, unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 50, gold: 40 } },
 
   // --- EMBERWILD CUSTOM BLENDER DEKORATIONS- & NUTZOBJEKTE ---
@@ -949,8 +1028,8 @@ export const PART_REGISTRY = [
   { id: 'part_custom_grindstone', name: 'Schleifstein der Schmiede', category: 'production', source: 'props', path: 'assets/models/custom/decor_grindstone.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.9, cost: { wood: 12, stone: 16 } },
   { id: 'part_custom_resonance_lantern', name: 'Resonanz-Laterne', category: 'lighting', source: 'props', path: 'assets/models/custom/decor_resonance_lantern.glb', tintable: false, unlock: { type: 'free' }, footprint: 0.6, cost: { iron: 10, gold: 15 } },
   { id: 'part_custom_travel_gate', name: 'Glut-Reiseportal (Torbogen)', category: 'sanctuary', source: 'props', path: 'assets/models/custom/portal_travel_gate.glb', tintable: false, unlock: { type: 'free' }, footprint: 2.2, cost: { stone: 55, gold: 45 } },
-  { id: 'part_custom_rift_obelisk', name: 'Geflechtriss-Obelisk (Rift-Portal)', category: 'sanctuary', source: 'props', path: 'assets/models/custom/portal_rift_obelisk.glb', tintable: false, unlock: { type: 'free' }, footprint: 2.3, cost: { stone: 60, gold: 50 } },
-  { id: 'part_custom_station_obelisk', name: 'Uldrun-Station-Obelisk', category: 'sanctuary', source: 'props', path: 'assets/models/custom/portal_station_obelisk.glb', tintable: false, unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 45, gold: 35 } },
+  { id: 'part_custom_rift_obelisk', name: 'Geflechtriss-Obelisk (Rift-Portal)', category: 'sanctuary', source: 'props', path: 'assets/models/custom/portal_rift_obelisk.glb', tintable: true, tints: ['glow'], unlock: { type: 'free' }, footprint: 2.3, cost: { stone: 60, gold: 50 } },
+  { id: 'part_custom_station_obelisk', name: 'Uldrun-Station-Obelisk', category: 'sanctuary', source: 'props', path: 'assets/models/custom/portal_station_obelisk.glb', tintable: true, tints: ['glow'], unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 45, gold: 35 } },
 
   // ===========================================================================
   // MEDIEVAL VILLAGE MEGAKIT - WÄNDE, TORE & STRUKTUR
@@ -1105,6 +1184,73 @@ export const PART_REGISTRY = [
   { id: 'part_farm_fence_broken', name: 'Altes Ackerzaun-Segment', category: 'farm', source: 'fields', node: 'fence_field_broken', glb: FIELDS_GLB, tintable: false, unlock: { type: 'free' }, footprint: 2.0, cost: { wood: 8 } },
   { id: 'part_farm_fence_town', name: 'Rustikaler Weide- & Koppelzaun', category: 'farm', source: 'town', node: 'fence_town', glb: 'assets/models/env_town.glb', tintable: false, unlock: { type: 'free' }, footprint: 2.0, cost: { wood: 10 } },
   { id: 'part_path_dirt_stones', name: 'Kies- & Feldweg-Steine', category: 'foundation', source: 'fields', node: 'road_stones', glb: FIELDS_GLB, tintable: false, unlock: { type: 'free' }, footprint: 2.0, cost: { stone: 10 }, isWalkable: true },
+
+  // --- GROSSE DÄCHER, GIEBEL & STÜTZEN ---
+  { id: 'part_village_roof_round_4x8', name: 'Ziegeldach Giebel 4x8', category: 'roof', family: 'roof_4x8', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_4x8.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 3.7, cost: { wood: 27, stone: 55 } },
+  { id: 'part_village_roof_round_6x4', name: 'Ziegeldach Giebel 6x4', category: 'roof', family: 'roof_6x4', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_6x4.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 3.1, cost: { wood: 25, stone: 50 } },
+  { id: 'part_village_roof_round_6x8', name: 'Ziegeldach Giebel 6x8', category: 'roof', family: 'roof_6x8', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_6x8.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 4.3, cost: { wood: 40, stone: 80 } },
+  { id: 'part_village_roof_round_6x10', name: 'Ziegeldach Giebel 6x10', category: 'roof', family: 'roof_6x10', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_6x10.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 5.0, cost: { wood: 47, stone: 95 } },
+  { id: 'part_village_roof_round_6x12', name: 'Ziegeldach Giebel 6x12', category: 'roof', family: 'roof_6x12', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_6x12.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 5.6, cost: { wood: 55, stone: 110 } },
+  { id: 'part_village_roof_round_6x14', name: 'Ziegeldach Giebel 6x14', category: 'roof', family: 'roof_6x14', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_6x14.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 6.2, cost: { wood: 62, stone: 125 } },
+  { id: 'part_village_roof_round_8x8', name: 'Ziegeldach Giebel 8x8', category: 'roof', family: 'roof_8x8', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_8x8.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 5.0, cost: { wood: 55, stone: 110 } },
+  { id: 'part_village_roof_round_8x10', name: 'Ziegeldach Giebel 8x10', category: 'roof', family: 'roof_8x10', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_8x10.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 5.6, cost: { wood: 65, stone: 130 } },
+  { id: 'part_village_roof_round_8x12', name: 'Ziegeldach Giebel 8x12', category: 'roof', family: 'roof_8x12', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_8x12.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 6.2, cost: { wood: 75, stone: 150 } },
+  { id: 'part_village_roof_round_8x14', name: 'Ziegeldach Giebel 8x14', category: 'roof', family: 'roof_8x14', style: 'ziegel', source: 'village', path: 'assets/village/models/Roof_RoundTiles_8x14.gltf', tintable: true, tints: ['wood', 'cloth'], unlock: { type: 'free' }, footprint: 6.8, cost: { wood: 85, stone: 170 } },
+  { id: 'part_village_roof_front_brick2', name: 'Giebelstein-Front 2m', category: 'roof', family: 'roof_front_2', style: 'bruchstein', source: 'village', path: 'assets/village/models/Roof_Front_Brick2.gltf', tintable: true, tints: ['stone'], unlock: { type: 'free' }, footprint: 1.6, cost: { stone: 14 } },
+  { id: 'part_village_roof_front_brick8', name: 'Giebelstein-Front 8m', category: 'roof', family: 'roof_front_8', style: 'bruchstein', source: 'village', path: 'assets/village/models/Roof_Front_Brick8.gltf', tintable: true, tints: ['stone'], unlock: { type: 'free' }, footprint: 4.2, cost: { stone: 52 } },
+  { id: 'part_village_roof_supports', name: 'Giebelbalken mit Streben', category: 'roof', family: 'roof_support_front', style: 'fachwerk', source: 'village', path: 'assets/village/models/Roof_FrontSupports.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 2.4, cost: { wood: 16 } },
+  { id: 'part_village_roof_support', name: 'Dachstrebe', category: 'roof', family: 'roof_support', style: 'fachwerk', source: 'village', path: 'assets/village/models/Roof_Support2.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.6, cost: { wood: 6 } },
+  { id: 'part_village_prop_support', name: 'Schräge Vordachstütze', category: 'structure', source: 'village', path: 'assets/village/models/Prop_Support.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 8 } },
+  { id: 'part_village_wall_brick_door_flat', name: 'Steinwand mit Rechtecktor', category: 'wall', family: 'wall_door_flat', style: 'bruchstein', source: 'village', path: 'assets/village/models/Wall_UnevenBrick_Door_Flat.gltf', tintable: true, tints: ['stone'], unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 24 } },
+  { id: 'part_village_wall_brick_win_wide_round', name: 'Bruchsteinwand mit breitem Rundfenster', category: 'wall', family: 'wall_win_wide_round', style: 'bruchstein', source: 'village', path: 'assets/village/models/Wall_UnevenBrick_Window_Wide_Round.gltf', tintable: true, tints: ['stone'], unlock: { type: 'free' }, footprint: 1.8, cost: { stone: 24 } },
+  { id: 'part_village_balcony_simple_corner', name: 'Einfacher Eckbalkon', category: 'structure', source: 'village', path: 'assets/village/models/Balcony_Simple_Corner.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.6, cost: { wood: 14 } },
+  { id: 'part_village_stairs_sides', name: 'Freitreppe mit Wangen', category: 'stairs', source: 'village', path: 'assets/village/models/Stairs_Exterior_Sides.gltf', tintable: false, unlock: { type: 'free' }, footprint: 2.0, cost: { stone: 24 } },
+  { id: 'part_village_win_roof', name: 'Dachfenster schmal', category: 'decor', source: 'village', path: 'assets/village/models/Window_Roof_Thin.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 8, iron: 2 } },
+  { id: 'part_village_vine1', name: 'Efeuranke lang', category: 'nature', source: 'village', path: 'assets/village/models/Prop_Vine1.gltf', tintable: false, unlock: { type: 'free' }, footprint: 1.2, cost: { food: 2 } },
+  { id: 'part_village_vine2', name: 'Efeuranke breit', category: 'nature', source: 'village', path: 'assets/village/models/Prop_Vine2.gltf', tintable: false, unlock: { type: 'free' }, footprint: 1.2, cost: { food: 2 } },
+  { id: 'part_village_vine4', name: 'Efeuranke klein', category: 'nature', source: 'village', path: 'assets/village/models/Prop_Vine4.gltf', tintable: false, unlock: { type: 'free' }, footprint: 1.2, cost: { food: 2 } },
+  { id: 'part_village_vine5', name: 'Efeu über Eck', category: 'nature', source: 'village', path: 'assets/village/models/Prop_Vine5.gltf', tintable: false, unlock: { type: 'free' }, footprint: 1.2, cost: { food: 2 } },
+  { id: 'part_village_vine6', name: 'Efeuteppich', category: 'nature', source: 'village', path: 'assets/village/models/Prop_Vine6.gltf', tintable: false, unlock: { type: 'free' }, footprint: 1.2, cost: { food: 2 } },
+  { id: 'part_village_border', name: 'Steineinfassung gerade', category: 'foundation', source: 'village', path: 'assets/village/models/Prop_ExteriorBorder_Straight1.gltf', tintable: true, tints: ['stone'], unlock: { type: 'free' }, footprint: 1.4, cost: { stone: 6 } },
+  { id: 'part_village_border_corner', name: 'Steineinfassung Ecke', category: 'foundation', source: 'village', path: 'assets/village/models/Prop_ExteriorBorder_Corner.gltf', tintable: true, tints: ['stone'], unlock: { type: 'free' }, footprint: 0.8, cost: { stone: 4 } },
+  { id: 'part_village_crate', name: 'Schwere Transportkiste', category: 'decor', source: 'village', path: 'assets/village/models/Prop_Crate.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.1, cost: { wood: 12 } },
+  { id: 'part_village_wagon', name: 'Planwagen-Untergestell', category: 'decor', source: 'village', path: 'assets/village/models/Prop_Wagon.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 2.6, cost: { wood: 36, iron: 8 } },
+
+  // --- HAUSRAT, VORRÄTE & LICHT ---
+  { id: 'part_prop_barrel', name: 'Eichenfass', category: 'decor', source: 'props', path: 'assets/props/models/Barrel.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 10 } },
+  { id: 'part_prop_barrel_holder', name: 'Liegendes Schankfass', category: 'decor', source: 'props', path: 'assets/props/models/Barrel_Holder.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.2, cost: { wood: 18, iron: 4 } },
+  { id: 'part_prop_crate_wooden', name: 'Beschlagene Holzkiste', category: 'decor', source: 'props', path: 'assets/props/models/Crate_Wooden.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.1, cost: { wood: 12 } },
+  { id: 'part_prop_crate_metal', name: 'Eisenkiste', category: 'decor', source: 'props', path: 'assets/props/models/Crate_Metal.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.9, cost: { iron: 14 } },
+  { id: 'part_prop_crate_carrot', name: 'Kiste mit Möhren', category: 'farm', source: 'props', path: 'assets/props/models/FarmCrate_Carrot.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.7, cost: { wood: 8, food: 8 } },
+  { id: 'part_prop_bag', name: 'Getreidesack', category: 'farm', source: 'props', path: 'assets/props/models/Bag.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.6, cost: { food: 8 } },
+  { id: 'part_prop_bed_single', name: 'Doppelbett mit Decke', category: 'furniture', source: 'props', path: 'assets/props/models/Bed_Twin2.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.8, cost: { wood: 24, gold: 6 } },
+  { id: 'part_prop_cabinet', name: 'Anrichte', category: 'furniture', source: 'props', path: 'assets/props/models/Cabinet.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.2, cost: { wood: 18 } },
+  { id: 'part_prop_nightstand', name: 'Wandbord mit Fächern', category: 'furniture', source: 'props', path: 'assets/props/models/Nightstand_Shelf.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.7, cost: { wood: 12 } },
+  { id: 'part_prop_stool', name: 'Schemel', category: 'furniture', source: 'props', path: 'assets/props/models/Stool.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.5, cost: { wood: 6 } },
+  { id: 'part_prop_shelf_simple', name: 'Wandregal', category: 'furniture', source: 'props', path: 'assets/props/models/Shelf_Simple.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.1, cost: { wood: 8 } },
+  { id: 'part_prop_shelf_bottles', name: 'Regal mit Flaschen', category: 'furniture', source: 'props', path: 'assets/props/models/Shelf_Small_Bottles.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.1, cost: { wood: 12, gold: 6 } },
+  { id: 'part_prop_peg_rack', name: 'Hakenleiste', category: 'furniture', source: 'props', path: 'assets/props/models/Peg_Rack.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 1.1, cost: { wood: 6 } },
+  { id: 'part_prop_bookstand', name: 'Lesepult', category: 'furniture', source: 'props', path: 'assets/props/models/BookStand.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.7, cost: { wood: 12, gold: 8 } },
+  { id: 'part_prop_book_stack', name: 'Bücherstapel', category: 'decor', source: 'props', path: 'assets/props/models/Book_Stack_1.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.3, cost: { gold: 6 } },
+  { id: 'part_prop_book_group', name: 'Bücherreihe', category: 'decor', source: 'props', path: 'assets/props/models/BookGroup_Medium_1.gltf', tintable: false, unlock: { type: 'free' }, footprint: 1.0, cost: { gold: 12 } },
+  { id: 'part_prop_scroll', name: 'Schriftrolle', category: 'decor', source: 'props', path: 'assets/props/models/Scroll_1.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.3, cost: { gold: 4 } },
+  { id: 'part_prop_mug', name: 'Bierkrug', category: 'decor', source: 'props', path: 'assets/props/models/Mug.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.2, cost: { wood: 2 } },
+  { id: 'part_prop_plate', name: 'Teller', category: 'decor', source: 'props', path: 'assets/props/models/Table_Plate.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.4, cost: { iron: 2 } },
+  { id: 'part_prop_chalice', name: 'Kelch', category: 'decor', source: 'props', path: 'assets/props/models/Chalice.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.2, cost: { gold: 6 } },
+  { id: 'part_prop_vase', name: 'Bauchige Vase', category: 'decor', source: 'props', path: 'assets/props/models/Vase_2.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.7, cost: { stone: 6 } },
+  { id: 'part_prop_vase_tall', name: 'Schlanke Vase', category: 'decor', source: 'props', path: 'assets/props/models/Vase_4.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.4, cost: { stone: 5 } },
+  { id: 'part_prop_pot', name: 'Kochtopf', category: 'decor', source: 'props', path: 'assets/props/models/Pot_1.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.5, cost: { iron: 5 } },
+  { id: 'part_prop_bucket', name: 'Holzeimer', category: 'decor', source: 'props', path: 'assets/props/models/Bucket_Wooden_1.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.5, cost: { wood: 4 } },
+  { id: 'part_prop_rope', name: 'Aufgerolltes Seil', category: 'decor', source: 'props', path: 'assets/props/models/Rope_2.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 4 } },
+  { id: 'part_prop_banner_2', name: 'Langes Wappenbanner', category: 'decor', source: 'props', path: 'assets/props/models/Banner_2.gltf', tintable: true, tints: ['cloth'], unlock: { type: 'free' }, footprint: 0.6, cost: { wood: 10, gold: 15 } },
+  { id: 'part_prop_shield', name: 'Holzschild', category: 'decor', source: 'props', path: 'assets/props/models/Shield_Wooden.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.6, cost: { wood: 8, iron: 4 } },
+  { id: 'part_prop_sword', name: 'Bronzeschwert', category: 'decor', source: 'props', path: 'assets/props/models/Sword_Bronze.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.3, cost: { iron: 10 } },
+  { id: 'part_prop_dummy', name: 'Übungspuppe', category: 'production', source: 'props', path: 'assets/props/models/Dummy.gltf', tintable: true, tints: ['wood'], unlock: { type: 'free' }, footprint: 0.8, cost: { wood: 14 } },
+  { id: 'part_prop_anvil_log', name: 'Amboss auf Eichenblock', category: 'production', source: 'props', path: 'assets/props/models/Anvil_Log.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.9, cost: { iron: 30, wood: 6 } },
+  { id: 'part_prop_candle_triple', name: 'Dreiarmiger Kerzenleuchter', category: 'lighting', source: 'props', path: 'assets/props/models/CandleStick_Triple.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.4, cost: { iron: 5, gold: 4 } },
+  { id: 'part_prop_candle', name: 'Tischkerze', category: 'lighting', source: 'props', path: 'assets/props/models/CandleStick.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.3, cost: { iron: 2 } },
+  { id: 'part_prop_candle_stand', name: 'Standleuchter', category: 'lighting', source: 'props', path: 'assets/props/models/CandleStick_Stand.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.5, cost: { iron: 8, gold: 6 } },
+  { id: 'part_prop_torch_wall', name: 'Eiserne Wandfackel', category: 'lighting', source: 'props', path: 'assets/props/models/Torch_Metal.gltf', tintable: false, unlock: { type: 'free' }, footprint: 0.4, cost: { iron: 6, wood: 2 } },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1203,7 +1349,7 @@ export const BUILDING_BLUEPRINTS = [
     light: { color: 0xa870ff, intensity: 7.8, distance: 12.0, lx: 0, ly: 2.5, lz: 0.4 },
     crystal: { glb: PROPS_GLB, node: 'shrine_crystal', lx: 0, ly: 1.8, lz: 0.4, scale: 1.35 },
     pieces: [
-      { glb: FIELDS_GLB, node: 'chapel_apse', lx: 0, lz: -0.8, rot: 0, scale: 0.72 },
+      { glb: FIELDS_GLB, node: 'chapel_tower', lx: 0, lz: -3.9, rot: 0, scale: 0.34 },
       { glb: PROPS_GLB, node: 'portal_ring', lx: 0, lz: 0.4, rot: 0, scale: 0.95 },
       { glb: FIELDS_GLB, node: 'wayside_shrine', lx: 0, lz: 0.4, rot: 0, scale: 1.05 },
       { glb: PROPS_GLB, node: 'brazier', lx: -1.6, lz: 1.2, rot: 0, scale: 1.1 },
@@ -1769,7 +1915,7 @@ export const BUILDING_BLUEPRINTS = [
     desc: 'Ein prächtiger Ahorn mit leuchtend goldenem Laub. Schenkt Festungshöfen und Straßen lebendige Wärme und Schatten.',
     foundationScale: 0.5,
     pieces: [
-      { glb: 'assets/nature/MapleTree_1.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.95 },
+      { glb: 'assets/nature/MapleTree_1.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.95, recolor: { mat: 'Leaves', from: [320, 50], to: 40, sat: 1.35, light: 0.95 } },
       { glb: FIELDS_GLB, node: 'grass_tuft_a', lx: 0.4, lz: 0.3, rot: 0.4, scale: 1.1 },
     ],
   },
@@ -1792,7 +1938,7 @@ export const BUILDING_BLUEPRINTS = [
     desc: 'Schlanke Birke mit weißer Rinde und sanft wiegenden grünen Zweigen. Ideal für Parkanlagen, Alleen und Brunnenränder.',
     foundationScale: 0.45,
     pieces: [
-      { glb: 'assets/nature/BirchTree_1.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.95 },
+      { glb: 'assets/nature/BirchTree_1.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.95, recolor: { mat: 'Leaves', from: [20, 85], to: 92, sat: 0.8, light: 0.85 } },
       { glb: FIELDS_GLB, node: 'grass_tuft_b', lx: -0.3, lz: 0.3, rot: 0.8, scale: 1.0 },
     ],
   },
@@ -1905,7 +2051,7 @@ export const BUILDING_BLUEPRINTS = [
     desc: 'Eine Gruppe goldener Feldblumen, die Lebensfreude in die Aschlande zurückbringen.',
     foundationScale: 0.35,
     pieces: [
-      { glb: 'assets/nature/Flower_3_Group.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.72 },
+      { glb: 'assets/nature/Flower_4_Group.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.72 },
     ],
   },
   {
@@ -1927,7 +2073,7 @@ export const BUILDING_BLUEPRINTS = [
     desc: 'Zauberhafte blaue Waldblumen, die Wege und Gärten in sanftes Azurblau tauchen.',
     foundationScale: 0.35,
     pieces: [
-      { glb: 'assets/nature/Flower_4_Group.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.72 },
+      { glb: 'assets/nature/Flower_4_Group.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.72, recolor: { mat: 'Flowers', from: [20, 75], to: 218, light: 1.1 } },
     ],
   },
   {
@@ -2016,7 +2162,7 @@ export const BUILDING_BLUEPRINTS = [
     desc: 'Schlanke Kiefer mit dunklen Nadeln. Schützt Bauten vor stürmischen Böen und verziert Wehrgänge.',
     foundationScale: 0.45,
     pieces: [
-      { glb: FIELDS_GLB, node: 'tree_dead_a', lx: 0, lz: 0, rot: 0, scale: 1.2 },
+      { glb: 'assets/nature/Pine_1.gltf', node: 'scene', lx: 0, lz: 0, rot: 2.1, scale: 0.78, recolor: { mat: 'Leaves', from: [50, 170], to: 150, sat: 0.55, light: 0.7 } },
     ],
   },
   {
@@ -2038,7 +2184,7 @@ export const BUILDING_BLUEPRINTS = [
     desc: 'Wilde Ziersträucher zur Abgrenzung von Wegen, Gärten und Gehöften.',
     foundationScale: 0.4,
     pieces: [
-      { glb: 'assets/nature/Bush_Common.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.95 },
+      { glb: 'assets/nature/Bush_Common.gltf', node: 'scene', lx: 0, lz: 0, rot: 0, scale: 0.95, recolor: { mat: 'Leaves', from: [310, 60], to: 102, sat: 0.6, light: 1.15 } },
       { glb: FIELDS_GLB, node: 'grass_tuft_b', lx: 0.35, lz: 0.25, rot: 0.6, scale: 1.0 },
     ],
   },
@@ -2543,7 +2689,7 @@ export const BUILDING_BLUEPRINTS = [
       type: 'merchant',
       id: 'bp_market_stall',
       costGold: 60,
-      label: 'Kaufbar bei Elena der Händlerin (60 Gold)',
+      label: 'Der Bauplan ist für 60 Gold zu haben.',
     },
     pieces: [
       { glb: 'assets/props/models/Stall_Empty.gltf', node: 'Stall_Empty', lx: 0, lz: 0, rot: 0, scale: 1.15 },
@@ -2607,8 +2753,8 @@ export const BUILDING_BLUEPRINTS = [
     defaultTint: 'wood_mahogany',
     unlock: {
       type: 'quest',
-      id: 'welcome_to_ashfall',
-      label: 'Quest: Ein Funke im Welkland',
+      id: 'eightNames',
+      label: 'Freigeschaltet durch „Die achte Frau im Register“.',
     },
     pieces: [
       { glb: 'assets/props/models/Bookcase_2.gltf', node: 'Bookcase_2', lx: 0, lz: -0.4, rot: 0, scale: 1.2 },
@@ -2637,7 +2783,8 @@ export const BUILDING_BLUEPRINTS = [
     defaultTint: 'cloth_azure',
     unlock: { type: 'free' },
     pieces: [
-      { glb: 'assets/props/models/Banner_1.gltf', node: 'Banner_1', lx: 0, lz: 0, rot: 0, scale: 1.25 },
+      { glb: 'assets/village/models/Corner_Exterior_Wood.gltf', node: 'Corner_Exterior_Wood', lx: -0.6, lz: 0, rot: 0, scale: 1.14 },
+      { glb: 'assets/props/models/Banner_1.gltf', node: 'Banner_1', lx: -0.6, ly: 2.35, lz: 0, rot: 0, scale: 1.25 },
     ],
   },
   {
@@ -2656,7 +2803,7 @@ export const BUILDING_BLUEPRINTS = [
       production: { gold: 35 },
       bonusLabel: '+6 Bewohner · +45 Wehrkraft · +35 Gold',
     },
-    desc: 'Ein repräsentatives Holzfachwerkhaus mit gemauertem Sockel, geschnitztem Kreuzbalkon und Rundbogentür.',
+    desc: 'Ein repräsentatives Holzfachwerkhaus mit gemauertem Sockel, geschnitztem Balkon unter dem Giebel.',
     foundationScale: 1.4,
     tintable: true,
     tints: ['wood', 'stone', 'cloth'],
@@ -2665,14 +2812,13 @@ export const BUILDING_BLUEPRINTS = [
       type: 'merchant',
       id: 'bp_timber_cottage',
       costGold: 120,
-      label: 'Kaufbar bei Elena der Händlerin (120 Gold)',
+      label: 'Der Bauplan ist für 120 Gold zu haben.',
     },
     pieces: [
-      { glb: 'assets/village/models/Corner_Exterior_Wood.gltf', node: 'Corner_Exterior_Wood', lx: -1.0, lz: -1.0, rot: 0, scale: 1.2 },
-      { glb: 'assets/village/models/Corner_Exterior_Wood.gltf', node: 'Corner_Exterior_Wood', lx: 1.0, lz: -1.0, rot: -Math.PI / 2, scale: 1.2 },
-      { glb: 'assets/village/models/DoorFrame_Round_Brick.gltf', node: 'DoorFrame_Round_Brick', lx: 0, lz: 1.0, rot: 0, scale: 1.2 },
-      { glb: 'assets/village/models/Door_1_Round.gltf', node: 'Door_1_Round', lx: 0, lz: 1.0, rot: 0, scale: 1.2 },
-      { glb: 'assets/village/models/Balcony_Cross_Straight.gltf', node: 'Balcony_Cross_Straight', lx: 0, lz: -1.0, rot: Math.PI, scale: 1.15 },
+      { glb: TOWN_GLB, node: 'house_a', lx: 0, lz: -0.3, rot: 0, scale: 0.95 },
+      { glb: 'assets/village/models/Balcony_Cross_Straight.gltf', node: 'Balcony_Cross_Straight', lx: 2.95, ly: 2.75, lz: -0.3, rot: Math.PI / 2, scale: 1.0 },
+      { glb: TOWN_GLB, node: 'woodpile', lx: 2.2, lz: 2.9, rot: 0, scale: 0.8 },
+      { glb: TOWN_GLB, node: 'lamp_post', lx: -1.6, lz: 3.0, rot: 0, scale: 0.7 },
     ],
   },
   {
@@ -3350,7 +3496,7 @@ export function adaptCustomBlueprint(doc) {
     isCustomBlueprint: true,
     unlock: { type: 'free' },
     isDefaultUnlocked: true,
-    allowedAreas: ['greyfields', 'town'],
+    allowedAreas: ['town', 'greyfields', 'province'],
     pieces: [],
   };
 }
@@ -3404,7 +3550,7 @@ export function isBlueprintUnlocked(bpOrId, character = (typeof G !== 'undefined
   // 2. Automated Quest completion check
   if (bp.unlock.type === 'quest' && bp.unlock.id) {
     const qSystem = typeof G !== 'undefined' ? G.quests : null;
-    if (qSystem?.isComplete?.(bp.unlock.id) || qSystem?.isDone?.(bp.unlock.id)) return true;
+    if (qSystem?.state?.(bp.unlock.id) === 'done' || qSystem?.isComplete?.(bp.unlock.id) || qSystem?.isDone?.(bp.unlock.id)) return true;
     if (character?.quests?.[bp.unlock.id]?.state === 'completed') return true;
   }
 
@@ -3453,11 +3599,17 @@ export function getUnlockRequirementText(bpOrId) {
 }
 
 /**
- * Collects all unique 3D asset paths referenced across all blueprints.
+ * Collects the unique 3D asset paths of the given blueprints (default: all of them, about 66 MB).
  */
-export function getBlueprintAssetPaths() {
+export function getBlueprintAssetPaths(blueprints = BUILDING_BLUEPRINTS) {
   const paths = new Set();
-  for (const bp of BUILDING_BLUEPRINTS) {
+  for (const bp of blueprints) {
+    if (!bp) continue;
+    for (const c of bp.customDoc?.blueprint?.components || []) {
+      // Das Stil-Set kann ein anderes Modell wählen als das gesetzte Bauteil: genau dieses wird gebraucht.
+      const p = resolveComponentEffectivePart(c, bp.customDoc.blueprint);
+      if (p?.path || p?.glb) paths.add(p.path || p.glb);
+    }
     for (const p of bp.pieces || []) {
       if (p.glb) paths.add(p.glb);
     }
@@ -3475,11 +3627,52 @@ export function getBlueprintAssetPaths() {
  * Supports optional `tint` color/finish customization.
  * Returns `{ crystalMesh, pointLight }`.
  */
-export function buildBlueprintMeshes(blueprint, targetGroup, { includeLight = true, includeFoundation = true, tint = null } = {}) {
+const _recolored = new Map();   // Material + Farbregel → umgefärbtes Material, einmal je Sitzung
+
+/**
+ * Laub oder Blüten umfärben: alle Bildpunkte, deren Farbton in `from` liegt (Grad), bekommen den Farbton `to`.
+ * `mat` wählt die Materialien nach Namen. So gibt es blaue Blumen und grüne Hecken, auch wenn der Modellkasten sie nur in einer Farbe hat.
+ */
+function recolorNode(node, { mat, from: [lo, hi], to, sat = 1, light = 1 }) {
+  const turn = (m) => {
+    const img = m?.map?.image;
+    if (!img?.width || !m.name.includes(mat)) return m;
+    const key = `${m.uuid}|${lo}|${hi}|${to}|${sat}|${light}`;
+    if (_recolored.has(key)) return _recolored.get(key);
+    const cv = document.createElement('canvas');
+    cv.width = img.width; cv.height = img.height;
+    const x = cv.getContext('2d', { willReadFrequently: true });
+    x.drawImage(img, 0, 0);
+    const px = x.getImageData(0, 0, cv.width, cv.height), d = px.data, c = new THREE.Color(), h = {};
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      c.setRGB(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255).getHSL(h);
+      const deg = h.h * 360;
+      if (h.s < 0.12 || (lo <= hi ? deg < lo || deg > hi : deg < lo && deg > hi)) continue;
+      c.setHSL(to / 360, Math.min(1, h.s * sat), Math.min(1, h.l * light));
+      d[i] = c.r * 255; d[i + 1] = c.g * 255; d[i + 2] = c.b * 255;
+    }
+    x.putImageData(px, 0, 0);
+    const map = new THREE.CanvasTexture(cv), out = m.clone();
+    for (const k of ['flipY', 'colorSpace', 'wrapS', 'wrapT', 'channel', 'anisotropy', 'magFilter', 'minFilter']) map[k] = m.map[k];
+    out.map = map;
+    G.assets?.shared?.add(out); G.assets?.shared?.add(map);
+    _recolored.set(key, out);
+    return out;
+  };
+  node.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(turn) : turn(o.material); });
+}
+
+export function buildBlueprintMeshes(blueprint, targetGroup, { includeLight = true, includeFoundation = true, tint = null, merged = false } = {}) {
   let crystalMesh = null;
   let pointLight = null;
 
   if (blueprint.isCustomBlueprint && blueprint.customDoc) {
+    if (includeLight) for (const l of lampLights(blueprint.customDoc.blueprint?.components)) G.lights?.attach?.(targetGroup, l);
+    if (merged) {
+      buildMergedHouse(blueprint.customDoc, targetGroup, { includeFoundation, tint: tint || blueprint.defaultTint || null });
+      return { crystalMesh: null, pointLight: null, componentNodes: new Map() };
+    }
     const res = buildCustomBlueprintMeshes(blueprint.customDoc, targetGroup, {
       includeFoundation,
       tintOverride: tint || blueprint.defaultTint || null,
@@ -3511,6 +3704,7 @@ export function buildBlueprintMeshes(blueprint, targetGroup, { includeLight = tr
       node.position.set(p.lx || 0, p.ly || 0, p.lz || 0);
       node.rotation.y = p.rot || 0;
       if (p.scale && p.scale !== 1) node.scale.setScalar(p.scale);
+      if (p.recolor) recolorNode(node, p.recolor);
       node.traverse((o) => {
         if (o.isMesh) {
           o.castShadow = true;
@@ -3549,9 +3743,7 @@ export function buildBlueprintMeshes(blueprint, targetGroup, { includeLight = tr
 
   if (includeLight && blueprint.light) {
     const L = blueprint.light;
-    pointLight = new THREE.PointLight(L.color || 0xffa855, L.intensity || 4.5, L.distance || 8.5, 1.8);
-    pointLight.position.set(L.lx || 0, L.ly || 2.0, L.lz || 0);
-    targetGroup.add(pointLight);
+    pointLight = G.lights?.attach?.(targetGroup, { x: L.lx || 0, y: L.ly || 2.0, z: L.lz || 0, color: L.color || 0xffa855, intensity: L.intensity || 4.5, distance: L.distance || 8.5, decay: 1.8 }) || null;
   }
 
   return { crystalMesh, pointLight };

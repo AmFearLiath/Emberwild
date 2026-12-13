@@ -46,15 +46,15 @@ export function placeGreyfields(nav) {
   for (const [k, x, z, rot] of PROPS) {
     const s = spot(x, z, 0.35);
     if (!s) continue;
-    if (G.destructibles.place(k, s.x, s.z, rot !== undefined ? { rot } : {})) n++;
+    if (G.destructibles.place(k, s.x, s.z, { propKey: `d:${k}@${x},${z}`, ...(rot !== undefined ? { rot } : {}) })) n++;
   }
   for (const [t, x, z, rot] of CHESTS) {
     const s = spot(x, z, 0.8);
-    if (s) G.chests.place(t, s.x, s.z, { rot });
+    if (s) G.chests.place(t, s.x, s.z, { rot, propKey: `chest@${x},${z}` });
   }
   for (const [t, x, z] of SHRINES) {
     const s = spot(x, z, 1.1);
-    if (s) G.shrines.place(t, s.x, s.z, { rot: 0 });
+    if (s) G.shrines.place(t, s.x, s.z, { rot: 0, propKey: `shrine@${x},${z}` });
   }
   return n;
 }

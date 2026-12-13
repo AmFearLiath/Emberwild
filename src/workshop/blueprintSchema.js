@@ -3,23 +3,39 @@
 import { PART_REGISTRY, MATERIAL_PALETTES } from '../worldsys/buildingBlueprints.js';
 
 export const BLUEPRINT_FORMAT_VERSION = 1;
-export const MAX_COMPLEXITY_SCORE = 500;
-export const MAX_COMPONENT_COUNT = 200;
-export const MAX_WORKSHOP_RADIUS = 20; // 40x40m creative boundary
+export const MAX_COMPLEXITY_SCORE = 4000;
+export const MAX_COMPONENT_COUNT = 800;
+export const MAX_WORKSHOP_RADIUS = 32; // größter Bauplatz im Studio
 
 export const BLUEPRINT_CATEGORIES = [
   { id: 'housing', name: 'Wohnraum & Volk' },
   { id: 'production', name: 'Werkstätten & Ernte' },
   { id: 'defense', name: 'Befestigung & Wehr' },
   { id: 'citadel', name: 'Zitadelle & Schloss' },
+  { id: 'husbandry', name: 'Gehege & Weiden' },
+  { id: 'sanctuary', name: 'Heiligtum & Glut' },
   { id: 'decor', name: 'Natur & Zierde' },
 ];
 
+/** Höhe eines Bauteils in Metern, für Bauhöhe und Kameraausschnitt, solange das Modell noch nicht da ist. */
+const ROOF_HEIGHTS = [[/tower/, 6.8], [/8x/, 6.1], [/6x|_6$/, 4.9], [/4x|_4$/, 3.7], [/2x|dormer/, 2.5]];
+export function partHeight(part) {
+  if (!part) return 1.2;
+  if (part.height) return part.height;
+  if (part.category === 'wall' || part.category === 'structure') return 3.0;
+  if (part.category === 'roof') return ROOF_HEIGHTS.find(([re]) => re.test(part.family || part.id))?.[1] || 2.4;
+  if (part.category === 'foundation') return 0.1;
+  if (part.id.includes('tree')) return 5;
+  if (part.id.includes('chimney')) return 3.2;
+  if (part.category === 'sanctuary') return 4;
+  return 1.5;
+}
+
 export const DEFAULT_FLOORS = [
   { id: 'floor_0', name: 'Erdgeschoss (EG)', height: 3.0 },
-  { id: 'floor_1', name: '1. Obergeschoss (1. OG)', height: 2.8 },
-  { id: 'floor_2', name: '2. Obergeschoss (2. OG)', height: 2.8 },
-  { id: 'floor_3', name: 'Dachgeschoss (DG)', height: 2.5 },
+  { id: 'floor_1', name: '1. Obergeschoss (1. OG)', height: 3.0 },
+  { id: 'floor_2', name: '2. Obergeschoss (2. OG)', height: 3.0 },
+  { id: 'floor_3', name: 'Dachgeschoss (DG)', height: 3.0 },
 ];
 
 export function getFloorElevation(floors, floorIndex) {
@@ -132,7 +148,7 @@ export function calculateBlueprintBounds(components = []) {
     minX = Math.min(minX, px - fp);
     maxX = Math.max(maxX, px + fp);
     minY = Math.min(minY, py);
-    maxY = Math.max(maxY, py + (part?.category === 'wall' || part?.category === 'structure' ? 3.0 : 1.5) * (c.scale?.y || 1.0));
+    maxY = Math.max(maxY, py + (c.wallTemplate ? c.wallTemplate.layers.reduce((h, l) => h + (Number(l.height) || 0.8), 0) : partHeight(part)) * (c.scale?.y || 1.0));
     minZ = Math.min(minZ, pz - fp);
     maxZ = Math.max(maxZ, pz + fp);
   }
@@ -186,7 +202,7 @@ export function calculateBlueprintStats(components = []) {
   const workSteps = Math.max(1, Math.min(8, Math.ceil(components.length / 5)));
 
   return {
-    complexityScore: Math.min(MAX_COMPLEXITY_SCORE, Math.round(complexity)),
+    complexityScore: Math.round(complexity),
     componentCount: components.length,
     estimatedCost: cost,
     workSteps,
@@ -298,23 +314,39 @@ export function importBlueprintJSON(jsonStr) {
   }
 }
 
+const r2 = (v, d = 0) => Number((v ?? d).toFixed(2));
+const r3 = (v) => Number((v || 0).toFixed(3));
+
 /**
- * Compact share code encoder: EWB1:<Base64EncodedJson>
+ * Bauplan-Code: EWB1:<Base64 eines kurzen JSON>. Enthält den ganzen Entwurf, auch Etagen, Eingang, Stil und Wandschichten;
+ * ältere Codes ohne diese Felder bleiben lesbar.
  */
 export function serializeToShareCode(blueprint) {
+  const bp = blueprint.blueprint;
   const minimal = {
     i: blueprint.id,
     n: blueprint.metadata.name,
     c: blueprint.metadata.category,
     d: blueprint.metadata.description,
     a: blueprint.metadata.authorName,
-    v: blueprint.blueprint.formatVersion,
-    k: blueprint.blueprint.components.map((p) => ({
+    v: bp.formatVersion,
+    b: blueprint.metadata.buildingSpec || undefined,
+    f: (bp.floors || []).map((f) => [f.name, r2(f.height, 3)]),
+    e: bp.entry || undefined,
+    g: bp.plotRadius || undefined,
+    ss: bp.styleSet || undefined,
+    rs: bp.roofStyle || undefined,
+    sm: bp.surfaceMix || undefined,
+    k: bp.components.map((p) => ({
       a: p.assetId,
-      p: [Number((p.position?.x || 0).toFixed(2)), Number((p.position?.y || 0).toFixed(2)), Number((p.position?.z || 0).toFixed(2))],
-      r: [Number((p.rotation?.x || 0).toFixed(3)), Number((p.rotation?.y || 0).toFixed(3)), Number((p.rotation?.z || 0).toFixed(3))],
-      s: [Number((p.scale?.x || 1).toFixed(2)), Number((p.scale?.y || 1).toFixed(2)), Number((p.scale?.z || 1).toFixed(2))],
-      t: p.tint || null,
+      p: [r2(p.position?.x), r2(p.position?.y), r2(p.position?.z)],
+      r: [r3(p.rotation?.x), r3(p.rotation?.y), r3(p.rotation?.z)],
+      s: [r3(p.scale?.x ?? 1), r3(p.scale?.y ?? 1), r3(p.scale?.z ?? 1)],
+      t: p.tint || undefined,
+      h: p.isHalfWall || undefined,
+      o: p.styleOverride || undefined,
+      m: p.customSurfaceMix || p.surfaceMix || undefined,
+      w: p.wallTemplate || undefined,
     })),
   };
   const json = JSON.stringify(minimal);
@@ -327,10 +359,10 @@ export function serializeToShareCode(blueprint) {
  */
 export function deserializeFromShareCode(code) {
   if (!code || typeof code !== 'string' || !code.startsWith('EWB1:')) {
-    return { success: false, blueprint: null, errors: ['Ungültiger Blueprint-Code: Muss mit "EWB1:" beginnen.'] };
+    return { success: false, blueprint: null, errors: ['Ungültiger Bauplan-Code: Er muss mit „EWB1:“ beginnen.'] };
   }
   try {
-    const rawB64 = code.slice(5).trim();
+    const rawB64 = code.slice(5).replace(/\s+/g, '');
     const json = typeof atob === 'function' ? decodeURIComponent(escape(atob(rawB64))) : Buffer.from(rawB64, 'base64').toString('utf8');
     const min = JSON.parse(json);
 
@@ -341,14 +373,25 @@ export function deserializeFromShareCode(code) {
       rotation: { x: p.r?.[0] || 0, y: p.r?.[1] || 0, z: p.r?.[2] || 0 },
       scale: { x: p.s?.[0] || 1, y: p.s?.[1] || 1, z: p.s?.[2] || 1 },
       tint: p.t || null,
+      ...(p.h ? { isHalfWall: true } : null),
+      ...(p.o ? { styleOverride: p.o } : null),
+      ...(p.m ? { customSurfaceMix: p.m, surfaceMix: p.m } : null),
+      ...(p.w && Array.isArray(p.w.layers) ? { wallTemplate: p.w } : null),
     }));
 
     const bp = createEmptyBlueprint({
       name: min.n || 'Importierter Bauplan',
-      description: min.d || 'Importiert via Community-Code.',
+      description: min.d || 'Importiert über einen Bauplan-Code.',
       category: min.c || 'housing',
       authorName: min.a || 'Unbekannt',
     });
+    if (min.b && typeof min.b === 'object') bp.metadata.buildingSpec = min.b;
+    if (Array.isArray(min.f) && min.f.length) bp.blueprint.floors = min.f.map(([name, height], i) => ({ id: `floor_${i}`, name: String(name), height: Number(height) || 3 }));
+    if (min.e?.point && min.e?.spawnPoint) bp.blueprint.entry = min.e;
+    if (min.g) bp.blueprint.plotRadius = Math.max(4, Math.min(MAX_WORKSHOP_RADIUS, Number(min.g) || 12));
+    if (min.ss) bp.blueprint.styleSet = min.ss;
+    if (min.rs) bp.blueprint.roofStyle = min.rs;
+    if (min.sm) bp.blueprint.surfaceMix = min.sm;
     bp.blueprint.components = components;
     bp.blueprint.bounds = calculateBlueprintBounds(components);
     bp.blueprint.stats = calculateBlueprintStats(components);

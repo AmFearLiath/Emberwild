@@ -89,7 +89,7 @@
             "TEXCOORD_1": 8
           },
           "indices": 9,
-          "material": 2
+          "material": 0
         },
         {
           "attributes": {

@@ -7,8 +7,8 @@ import { cloneNode, loadKit } from '../worldsys/common.js';
 import { PART_REGISTRY } from '../worldsys/buildingBlueprints.js';
 
 const DB_NAME = 'emberwild_thumbnails_db';
-const DB_VERSION = 2;
-const STORE_NAME = 'thumbnails_v2';
+const DB_VERSION = 3;
+const STORE_NAME = 'thumbnails_v3';   // v2 enthielt auch Platzhalterwürfel noch nicht geladener Modelle
 
 // -----------------------------------------------------------------------------
 // INDEXEDDB PERSISTENCE (Stores rendered thumbnails permanently in browser)
@@ -23,6 +23,7 @@ function openThumbnailDb() {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
       req.onupgradeneeded = (e) => {
         const db = e.target.result;
+        for (const old of [...db.objectStoreNames]) if (old !== STORE_NAME) db.deleteObjectStore(old);
         if (!db.objectStoreNames.contains(STORE_NAME)) {
           db.createObjectStore(STORE_NAME);
         }
@@ -150,6 +151,7 @@ export async function renderSingleThumbnail(part) {
   if (!renderer || !_canvas) return null;
 
   const assetPath = part.path || part.glb;
+  if (!(await loadKit(assetPath))) return null;   // ohne Modell gäbe es nur einen Würfel
   const node = cloneNode(part.node || null, assetPath);
   if (!node) return null;
 
@@ -232,8 +234,9 @@ export class ThumbnailService {
     this.listeners = new Map();
   }
 
-  async init() {
-    if (this.isInitialized) return;
+  init() { return (this._ready ||= this._load()); }
+
+  async _load() {
     this.isInitialized = true;
     if (typeof window === 'undefined') return;
 
@@ -294,7 +297,13 @@ export class ThumbnailService {
     this.init();
   }
 
-  async prioritizePart(partId) {
+  /** Fehlende Bilder nacheinander zeichnen, frühestens wenn die fertigen geladen sind. */
+  prioritizePart(partId) {
+    this._chain = (this._chain || this.init()).then(() => this._draw(partId)).catch((e) => console.warn('[thumbnailRenderer]', partId, e));
+    return this._chain;
+  }
+
+  async _draw(partId) {
     if (this.cache.has(partId)) return;
     const part = PART_REGISTRY.find((p) => p.id === partId);
     if (!part) return;

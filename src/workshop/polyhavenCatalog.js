@@ -284,5 +284,6 @@ export class PolyHavenManager {
 }
 
 // Auto-register on import
-PolyHavenManager.registerCatalogSurfaces();
+// Erst nach dem Laden aller Module: buildingBlueprints.js und dieses hier brauchen einander.
+queueMicrotask(() => PolyHavenManager.registerCatalogSurfaces());
 

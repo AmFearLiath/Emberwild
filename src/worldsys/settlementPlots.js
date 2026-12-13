@@ -62,9 +62,7 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
 
   // Warm, atmospheric building light
   const lightCol = def.id === 'druid_sanctuary' ? 0x66ffaa : (def.id === 'ember_monument' ? 0xffd877 : 0xffa855);
-  const ptLight = new THREE.PointLight(lightCol, 5 + level * 2, 9 + level * 2, 1.8);
-  ptLight.position.set(0, 2.4, 0.6);
-  plotGroup.add(ptLight);
+  G.lights?.attach(plotGroup, { x: 0, y: 2.4, z: 0.6, color: lightCol, intensity: 5 + level * 2, distance: 9 + level * 2, decay: 1.8 });
 
   switch (def.id) {
       case 'lumber_mill': {
@@ -162,12 +160,8 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
           record.grindWheel = forgeObj.getObjectByName('ForgeGrindWheel') || null;
         }
         // Zusätzliches warmes Schmiedefeuer-Licht über Schmelzofen (Nord) & Schleifplatz (Süd)
-        const smeltLight = new THREE.PointLight(0xff7722, 4.5 + level * 1.2, 8.5, 1.8);
-        smeltLight.position.set(2.85, 1.4, 0.35);
-        plotGroup.add(smeltLight);
-        const anvilLight = new THREE.PointLight(0xff9944, 5.0 + level * 1.5, 9.5, 1.7);
-        anvilLight.position.set(0, 1.6, 0.35);
-        plotGroup.add(anvilLight);
+        G.lights?.attach(plotGroup, { x: 2.85, y: 1.4, z: 0.35, color: 0xff7722, intensity: 4.5 + level * 1.2, distance: 8.5, decay: 1.8 });
+        G.lights?.attach(plotGroup, { x: 0, y: 1.6, z: 0.35, color: 0xff9944, intensity: 5.0 + level * 1.5, distance: 9.5, decay: 1.7 });
 
         // Deko an den äußeren Gebäudeflanken (lässt alle 3 NPC-Arbeitsplätze bei local Z = +2.4..+2.6 völlig frei)
         putPiece(plotGroup, TOWN_GLB, 'barrels_stack', 4.75, -0.5, -0.3, 0.95);
@@ -188,9 +182,7 @@ export async function buildConstructedPlot(def, level, plotGroup, record) {
         const wbScale = level === 1 ? 0.88 : (level === 2 ? 0.96 : 1.04);
         await putCustomGLB(plotGroup, 'assets/models/custom/building_watch_bastion.glb', 0, -0.35, 0, wbScale);
         // Warmes Leuchtfeuer-Licht auf der oberen Bastions-Plattform
-        const beaconLight = new THREE.PointLight(0xff8833, 5.5 + level * 1.5, 12, 1.6);
-        beaconLight.position.set(1.35 * wbScale, 4.9 * wbScale, 0.0);
-        plotGroup.add(beaconLight);
+        G.lights?.attach(plotGroup, { x: 1.35 * wbScale, y: 4.9 * wbScale, z: 0, color: 0xff8833, intensity: 5.5 + level * 1.5, distance: 12, decay: 1.6 });
         // Trainingspuppe & Wachposten-Deko (lässt Torins workSpot bei local +2.5/+2.0 frei)
         await putCustomGLB(plotGroup, 'assets/models/custom/decor_training_dummy.glb', -2.8, 2.2, 0.4, 1.0);
         if (level >= 2) {

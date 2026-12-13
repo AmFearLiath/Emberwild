@@ -34,6 +34,22 @@
           "index": 5
         }
       }
+    },
+    {
+      "doubleSided": true,
+      "name": "MI_RoofShingles",
+      "normalTexture": {
+        "index": 0
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 0,
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      }
     }
   ],
   "meshes": [
@@ -48,7 +64,7 @@
             "TEXCOORD_1": 3
           },
           "indices": 4,
-          "material": 0
+          "material": 1
         },
         {
           "attributes": {
@@ -92,18 +108,18 @@
   "images": [
     {
       "mimeType": "image/png",
-      "name": "T_RoundTiles_Normal",
-      "uri": "T_RoundTiles_Normal.png"
+      "name": "T_WoodShingles_Normal",
+      "uri": "T_WoodShingles_Normal.png"
     },
     {
       "mimeType": "image/png",
-      "name": "T_RoundTiles_BaseColor",
-      "uri": "T_RoundTiles_BaseColor.png"
+      "name": "T_WoodShingles_BaseColor",
+      "uri": "T_WoodShingles_BaseColor.png"
     },
     {
       "mimeType": "image/png",
-      "name": "T_RoundTiles_Roughness",
-      "uri": "T_RoundTiles_Roughness.png"
+      "name": "T_WoodShingles_Roughness",
+      "uri": "T_WoodShingles_Roughness.png"
     },
     {
       "mimeType": "image/png",

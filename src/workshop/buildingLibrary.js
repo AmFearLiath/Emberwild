@@ -10,6 +10,7 @@ import {
   deserializeFromShareCode,
 } from './blueprintSchema.js';
 import { authManager } from '../auth/authManager.js';
+import { fillPreset } from './presetBuildings.js';
 
 export const STORAGE_KEY = 'emberwild.custom_blueprints';
 export const OFFICIAL_STORAGE_KEY = 'emberwild.official_blueprints_v1';
@@ -24,108 +25,50 @@ export const OFFICIAL_PRESET_BUILDINGS = [
     originalId: 'town_campfire',
     name: 'Zentrales Ratsfeuer der Flamme',
     category: 'citadel',
-    description: 'Monumentales Ratsfeuer im Herzen von Hallstein mit vier Versammlungsbänken und Holzvorrat.',
-    components: [
-      { id: 'c1', assetId: 'part_prop_campfire', position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 'c2', assetId: 'part_prop_bench', position: { x: -0.2, y: 0, z: -3.6 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-      { id: 'c3', assetId: 'part_prop_bench', position: { x: -3.7, y: 0, z: 0.6 }, rotation: { x: 0, y: Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-      { id: 'c4', assetId: 'part_prop_bench', position: { x: 1.4, y: 0, z: 3.7 }, rotation: { x: 0, y: Math.PI + 0.3, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-      { id: 'c5', assetId: 'part_prop_bench', position: { x: 3.6, y: 0, z: -1.6 }, rotation: { x: 0, y: -Math.PI / 2 - 0.35, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-      { id: 'c6', assetId: 'part_prop_woodpile', position: { x: -4.6, y: 0, z: -4.1 }, rotation: { x: 0, y: 0.7, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-    ],
+    description: 'Das Ratsfeuer im Herzen von Hallstein: steinerner Feuerkranz, vier Versammlungsbänke, Feuerschalen und die Banner der vier Viertel.',
   },
   {
     id: 'official_citadel_royal_forge',
     originalId: 'citadel_royal_forge',
     name: 'Königliche Esse & Waffenarsenal',
     category: 'citadel',
-    description: 'Massive Festungsschmiede mit Schornstein, zweifachen Waffenständern und Glutfeuer.',
-    components: [
-      { id: 'f1', assetId: 'part_prop_anvil', position: { x: 0, y: 0, z: 1.2 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.15, y: 1.15, z: 1.15 }, tint: null },
-      { id: 'f2', assetId: 'part_prop_weapon_rack', position: { x: -1.8, y: 0, z: 0.2 }, rotation: { x: 0, y: 0.5, z: 0 }, scale: { x: 1.1, y: 1.1, z: 1.1 }, tint: 'wood_walnut' },
-      { id: 'f3', assetId: 'part_prop_weapon_rack', position: { x: 1.8, y: 0, z: 0.2 }, rotation: { x: 0, y: -0.5, z: 0 }, scale: { x: 1.1, y: 1.1, z: 1.1 }, tint: 'wood_walnut' },
-      { id: 'f4', assetId: 'part_prop_banner_1', position: { x: 0, y: 0, z: -1.8 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.2, y: 1.2, z: 1.2 }, tint: 'cloth_crimson' },
-    ],
+    description: 'Festungsschmiede mit offener Bogenfront, Doppelesse, zwei Ambossen und einem Arsenal aus Waffenständern und Schilden.',
   },
   {
     id: 'official_village_cottage',
     originalId: 'village_cottage',
     name: 'Fachwerk-Bauernhaus',
     category: 'housing',
-    description: 'Vollständiges zweistöckiges Fachwerk-Haus mit Steinunterbau, Dielenboden, Fensterfront und Ziegeldach.',
-    components: [
-      // 4 Hausecken
-      { id: 'vc1', assetId: 'part_village_wood_corner', position: { x: -2.0, y: 0, z: -2.0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 'vc2', assetId: 'part_village_wood_corner', position: { x: 2.0, y: 0, z: -2.0 }, rotation: { x: 0, y: -Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 'vc3', assetId: 'part_village_wood_corner', position: { x: -2.0, y: 0, z: 2.0 }, rotation: { x: 0, y: Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 'vc4', assetId: 'part_village_wood_corner', position: { x: 2.0, y: 0, z: 2.0 }, rotation: { x: 0, y: Math.PI, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      // Wände
-      { id: 'vc5', assetId: 'part_village_wall_plaster', position: { x: 0, y: 0, z: -2.0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 'vc6', assetId: 'part_village_wall_win_flat2', position: { x: -2.0, y: 0, z: 0 }, rotation: { x: 0, y: Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 'vc7', assetId: 'part_village_wall_plaster', position: { x: 2.0, y: 0, z: 0 }, rotation: { x: 0, y: -Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      // Portal & Tür
-      { id: 'vc8', assetId: 'part_village_brick_doorframe', position: { x: 0, y: 0, z: 2.0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 'vc9', assetId: 'part_village_round_door', position: { x: 0, y: 0, z: 2.0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      // Fußboden
-      { id: 'vc10', assetId: 'part_village_floor_wood', position: { x: 0, y: 0.01, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.1, y: 1, z: 1.1 }, tint: null },
-      // Dach & Balkon
-      { id: 'vc11', assetId: 'part_village_roof_round_4x4', position: { x: 0, y: 3.0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.1, y: 1, z: 1.1 }, tint: null },
-      { id: 'vc12', assetId: 'part_village_balcony', position: { x: 0, y: 3.0, z: 2.0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      // Außen-Atmosphäre
-      { id: 'vc13', assetId: 'part_prop_bench', position: { x: -2.8, y: 0, z: 1.5 }, rotation: { x: 0, y: 0.3, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-      { id: 'vc14', assetId: 'part_prop_wall_lantern', position: { x: 1.1, y: 1.8, z: 2.1 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-    ],
+    description: 'Zweistöckiges Fachwerkhaus auf Steinunterbau mit Stube, Feuerstelle, Treppe, zwei Schlafplätzen, Balkon und Ziegeldach.',
+  },
+  {
+    id: 'official_manor_house',
+    originalId: 'manor_house',
+    name: 'Riesiges Wohnhaus I',
+    category: 'housing',
+    authorName: 'Corvin',
+    description: 'Großes Fachwerkhaus mit Seitenflügel: Wohnhalle, Küche, Esszimmer, vier Schlafräume, Veranda, langer Balkon, Sonnenterrasse, Brunnenhof und Garten.',
   },
   {
     id: 'official_town_grand_tavern',
     originalId: 'town_grand_tavern',
     name: 'Taverne Zum Goldenen Funken',
     category: 'citadel',
-    description: 'Prunkvolle Festhalle mit massivem Bruchstein, Eichendielen, Ziegeldach, Kaminfeuer und Bewirtungsbänken.',
-    components: [
-      // 4 Hausecken
-      { id: 't1', assetId: 'part_village_brick_corner', position: { x: -2.5, y: 0, z: -2.5 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 't2', assetId: 'part_village_brick_corner', position: { x: 2.5, y: 0, z: -2.5 }, rotation: { x: 0, y: -Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 't3', assetId: 'part_village_brick_corner', position: { x: -2.5, y: 0, z: 2.5 }, rotation: { x: 0, y: Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 't4', assetId: 'part_village_brick_corner', position: { x: 2.5, y: 0, z: 2.5 }, rotation: { x: 0, y: Math.PI, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      // Wände
-      { id: 't5', assetId: 'part_village_wall_brick', position: { x: 0, y: 0, z: -2.5 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.25, y: 1, z: 1 }, tint: null },
-      { id: 't6', assetId: 'part_village_wall_brick_win_wide', position: { x: -2.5, y: 0, z: 0 }, rotation: { x: 0, y: Math.PI / 2, z: 0 }, scale: { x: 1.25, y: 1, z: 1 }, tint: null },
-      { id: 't7', assetId: 'part_village_wall_brick_win_wide', position: { x: 2.5, y: 0, z: 0 }, rotation: { x: 0, y: -Math.PI / 2, z: 0 }, scale: { x: 1.25, y: 1, z: 1 }, tint: null },
-      // Portal
-      { id: 't8', assetId: 'part_village_wall_brick_door_round', position: { x: 0, y: 0, z: 2.5 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.25, y: 1, z: 1 }, tint: null },
-      // Boden & Dach
-      { id: 't9', assetId: 'part_village_floor_wood', position: { x: 0, y: 0.01, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.35, y: 1, z: 1.35 }, tint: null },
-      { id: 't10', assetId: 'part_village_roof_round_6x6', position: { x: 0, y: 3.0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      // Festsaal-Mobiliar
-      { id: 't11', assetId: 'part_prop_bench', position: { x: -1.2, y: 0, z: -0.6 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.1, y: 1.1, z: 1.1 }, tint: 'wood_natural' },
-      { id: 't12', assetId: 'part_prop_bench', position: { x: 1.2, y: 0, z: -0.6 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.1, y: 1.1, z: 1.1 }, tint: 'wood_natural' },
-      { id: 't13', assetId: 'part_prop_bookcase', position: { x: 0, y: 0, z: -2.3 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.2, y: 1.2, z: 1.2 }, tint: 'wood_mahogany' },
-      { id: 't14', assetId: 'part_prop_barrel_apples', position: { x: 1.9, y: 0, z: -2.0 }, rotation: { x: 0, y: 0.4, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 't15', assetId: 'part_prop_wall_lantern', position: { x: 1.2, y: 1.8, z: 2.6 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-    ],
+    description: 'Festhalle bis unters Dach: vier Tafeln mit Bänken, zwei Kaminfeuer, Schanktheke und eine Galerie mit Gästelager.',
   },
   {
     id: 'official_town_waypoint',
     originalId: 'town_waypoint',
     name: 'Station-Obelisk von Hallstein',
     category: 'sanctuary',
-    description: 'Uralter Station mit arkaner Schwingung für Schnellreise und Teleportation.',
-    components: [
-      { id: 'w1', assetId: 'part_prop_waypoint', position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.1, y: 1.1, z: 1.1 }, tint: null },
-    ],
+    description: 'Der Stationsstein der Reisenden auf gestuftem Sockel, umgeben von Laternen und Rastbänken.',
   },
   {
     id: 'official_sanctuary_wardstone',
     originalId: 'sanctuary_wardstone',
     name: 'Glutstein des Friedens',
     category: 'sanctuary',
-    description: 'Schutzobelisk zur Beanspruchung und Absicherung neuer Weiler-Territorien.',
-    components: [
-      { id: 'sw1', assetId: 'part_prop_waypoint', position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.1, y: 1.1, z: 1.1 }, tint: null },
-      { id: 'sw2', assetId: 'part_prop_wall_lantern', position: { x: 0.8, y: 1.5, z: 0 }, rotation: { x: 0, y: Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-      { id: 'sw3', assetId: 'part_prop_wall_lantern', position: { x: -0.8, y: 1.5, z: 0 }, rotation: { x: 0, y: -Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-    ],
+    description: 'Schutzstein, der neuen Boden für den Weiler beansprucht: Kerzenkreis, vier Glutschalen und ein bewachsener Torbogen.',
   },
 ];
 
@@ -137,7 +80,7 @@ function createOfficialBlueprintDoc(preset) {
     name: preset.name,
     description: preset.description,
     category: preset.category || 'citadel',
-    authorName: 'Emberwild Meisterarchitekt [Offiziell]',
+    authorName: preset.authorName || 'Emberwild Meisterarchitekt [Offiziell]',
   });
   doc.id = preset.id;
   doc.isOfficial = true;
@@ -147,7 +90,7 @@ function createOfficialBlueprintDoc(preset) {
   doc.metadata.isOfficial = true;
   doc.metadata.officialBadge = 'Offiziell';
   doc.metadata.tags = ['official', preset.category || 'citadel', 'master'];
-  doc.blueprint.components = preset.components || [];
+  fillPreset(doc);
   doc.blueprint.bounds = calculateBlueprintBounds(doc.blueprint.components);
   doc.blueprint.stats = calculateBlueprintStats(doc.blueprint.components);
   return doc;
@@ -160,44 +103,28 @@ function createStarterBlueprints() {
   // 1. Nordische Holzfällerhütte
   const hut = createEmptyBlueprint({
     name: 'Nordische Holzfällerhütte',
-    description: 'Traditionelle Weilerhütte aus rauem Holzfachwerk und Steinmauerwerk.',
+    description: 'Blockhütte auf Bruchsteinsockel mit geteertem Dach, offener Feuerstelle, Schlafplatz und eigenem Holzplatz.',
     category: 'housing',
     authorName: 'Emberwild Meisterbaumeister',
   });
   hut.id = 'starter_timber_cabin';
   hut.metadata.visibility = 'public';
   hut.metadata.tags = ['starter', 'nordic', 'wood', 'cabin'];
-  hut.blueprint.components = [
-    { id: 'c1', assetId: 'part_village_wood_corner', position: { x: -1.2, y: 0, z: -1.2 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-    { id: 'c2', assetId: 'part_village_wood_corner', position: { x: 1.2, y: 0, z: -1.2 }, rotation: { x: 0, y: -Math.PI / 2, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-    { id: 'c3', assetId: 'part_village_brick_doorframe', position: { x: 0, y: 0, z: 1.2 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'stone_granite' },
-    { id: 'c4', assetId: 'part_village_round_door', position: { x: 0, y: 0, z: 1.2 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_walnut' },
-    { id: 'c5', assetId: 'part_village_balcony', position: { x: 0, y: 0, z: -1.2 }, rotation: { x: 0, y: Math.PI, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-    { id: 'c6', assetId: 'part_prop_bench', position: { x: -0.6, y: 0, z: 0 }, rotation: { x: 0, y: 0.3, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_natural' },
-    { id: 'c7', assetId: 'part_prop_chest', position: { x: 0.7, y: 0, z: -0.3 }, rotation: { x: 0, y: -0.4, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_walnut' },
-  ];
+  fillPreset(hut);
   hut.blueprint.bounds = calculateBlueprintBounds(hut.blueprint.components);
   hut.blueprint.stats = calculateBlueprintStats(hut.blueprint.components);
 
   // 2. Gelehrten-Pavillon der Zitadelle
   const pavilion = createEmptyBlueprint({
     name: 'Gelehrten-Pavillon der Zitadelle',
-    description: 'Überdachter Skriptorium-Pavillon mit Buchwand und Wandlaternen.',
+    description: 'Offene Steinarkaden unter Kupferdach: Schreibtafel, Lesepulte, Buchwand und eine Sonnenuhr davor.',
     category: 'citadel',
     authorName: 'Orden der Glutwacht',
   });
   pavilion.id = 'starter_scholars_pavilion';
   pavilion.metadata.visibility = 'public';
   pavilion.metadata.tags = ['citadel', 'arcane', 'scholar'];
-  pavilion.blueprint.components = [
-    { id: 'p1', assetId: 'part_village_extwide_brick', position: { x: -1.3, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'stone_slate' },
-    { id: 'p2', assetId: 'part_village_extwide_brick', position: { x: 1.3, y: 0, z: 0 }, rotation: { x: 0, y: Math.PI, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'stone_slate' },
-    { id: 'p3', assetId: 'part_prop_bookcase', position: { x: 0, y: 0, z: -0.8 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.15, y: 1.15, z: 1.15 }, tint: 'wood_mahogany' },
-    { id: 'p4', assetId: 'part_prop_chair', position: { x: 0, y: 0, z: 0.4 }, rotation: { x: 0, y: Math.PI, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: 'wood_mahogany' },
-    { id: 'p5', assetId: 'part_prop_wall_lantern', position: { x: -1.2, y: 1.8, z: 0.6 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-    { id: 'p6', assetId: 'part_prop_wall_lantern', position: { x: 1.2, y: 1.8, z: 0.6 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 }, tint: null },
-    { id: 'p7', assetId: 'part_prop_banner_1', position: { x: 1.6, y: 0, z: -0.8 }, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1.2, y: 1.2, z: 1.2 }, tint: 'cloth_azure' },
-  ];
+  fillPreset(pavilion);
   pavilion.blueprint.bounds = calculateBlueprintBounds(pavilion.blueprint.components);
   pavilion.blueprint.stats = calculateBlueprintStats(pavilion.blueprint.components);
 
@@ -233,7 +160,8 @@ export class BuildingLibraryManager {
           const offList = JSON.parse(offRaw);
           if (Array.isArray(offList)) {
             for (const obp of offList) {
-              if (obp && obp.id) {
+              // Früher wurden alle Vorlagen mitgespeichert, sobald eine geändert war. Unveränderte kommen aus dem Spiel.
+              if (obp && obp.id && (!this.blueprints.has(obp.id) || this._edited(obp))) {
                 obp.isOfficial = true;
                 if (obp.metadata) {
                   obp.metadata.isOfficial = true;
@@ -329,6 +257,7 @@ export class BuildingLibraryManager {
     doc.metadata.isOfficial = true;
     doc.metadata.officialBadge = 'Offiziell';
     doc.metadata.updatedAt = Date.now();
+    doc.metadata.edited = true;
     doc.metadata.authorName = doc.metadata.authorName || 'Emberwild Meisterarchitekt [Offiziell]';
     doc.blueprint.bounds = calculateBlueprintBounds(doc.blueprint.components || []);
     doc.blueprint.stats = calculateBlueprintStats(doc.blueprint.components || []);
@@ -337,7 +266,7 @@ export class BuildingLibraryManager {
 
     try {
       if (typeof localStorage !== 'undefined') {
-        const officialDocs = this.getOfficialBlueprints();
+        const officialDocs = this.getOfficialBlueprints().filter((b) => this._edited(b));
         localStorage.setItem(OFFICIAL_STORAGE_KEY, JSON.stringify(officialDocs));
       }
     } catch (e) {
@@ -353,6 +282,26 @@ export class BuildingLibraryManager {
     G.events?.emit('library:changed', { blueprintId: doc.id, action: 'save_official', isOfficial: true });
     G.events?.emit('official_blueprint:saved', { blueprint: doc });
     return { success: true, blueprint: doc };
+  }
+
+  _edited(doc) {
+    const m = doc?.metadata || {};
+    return !!m.edited || (m.updatedAt || 0) - (m.createdAt || 0) > 1000;
+  }
+
+  /** Ein geändertes offizielles Bauwerk wieder so herstellen, wie das Spiel es mitbringt. */
+  resetOfficial(id) {
+    const preset = OFFICIAL_PRESET_BUILDINGS.map(createOfficialBlueprintDoc).find((d) => d.id === id);
+    if (!preset) return false;
+    this.blueprints.set(id, preset);
+    try { localStorage.setItem(OFFICIAL_STORAGE_KEY, JSON.stringify(this.getOfficialBlueprints().filter((b) => this._edited(b)))); } catch (e) { console.warn('[BuildingLibrary]', e); }
+    G.events?.emit('library:changed', { blueprintId: id, action: 'reset_official' });
+    return true;
+  }
+
+  /** Vorlage des Spiels (offizielles Bauwerk oder Starter), die nicht verändert wurde. */
+  isTemplate(id) {
+    return String(id).startsWith('starter_') || (this.isOfficial(id) && !this._edited(this.getById(id)));
   }
 
   getAll() {
@@ -429,6 +378,10 @@ export class BuildingLibraryManager {
 
     const copy = JSON.parse(JSON.stringify(orig));
     copy.id = `cbp_${Date.now()}_${Math.floor(Math.random() * 10000).toString(36)}`;
+    copy.isOfficial = false;
+    for (const k of ['isOfficial', 'officialBadge', 'originalId', 'edited', 'id']) delete copy.metadata[k];
+    copy.metadata.visibility = 'private';
+    copy.metadata.authorName = G.character?.name || 'Wanderer';
     copy.metadata.name = `${orig.metadata.name} (Kopie)`;
     copy.metadata.createdAt = Date.now();
     copy.metadata.updatedAt = Date.now();

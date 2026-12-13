@@ -701,7 +701,8 @@ export function calculateTotalWehrkraft(sm) {
   const armoryBonusPct = armory.bonus.damagePct || 0;
   const commanderBonusPct = 10; // Hauptmann Torin Ironmark Führungsbonus
 
-  const totalBonusPct = commanderBonusPct + armoryBonusPct;
+  const bastionBonusPct = G.unlocks?.bonus?.('defensePct') || 0; // Grenz-Bastionen am Schleier
+  const totalBonusPct = commanderBonusPct + armoryBonusPct + bastionBonusPct;
   const bonusMultiplier = 1.0 + totalBonusPct / 100;
   const finalPower = Math.round(rawTotal * bonusMultiplier);
 
