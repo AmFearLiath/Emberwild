@@ -34,52 +34,52 @@ export const MOTIF = [
  */
 export const AREA_COMPOSITIONS = {
   title: {
-    name: 'The First Resonance', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.82,
+    name: 'The First Resonance', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.82, padWave: 'triangle', padDetune: [-3, 4], padAttack: 2.8, droneWave: 'sine',
     prog: [[0, 5, 2, 6], [3, 0, 5, 1], [0, 3, 6, 2], [5, 1, 4, 0]],
     motifNotes: [[0, 2], [2, 1], [4, 1], [3, 2], [2, 2], [0, 3], [null, 1], [4, 2], [3, 1], [2, 1], [0, 4]],
   },
   town: {
-    name: 'Hearthlight', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.48,
+    name: 'Hearthlight', sequence: [0, 1, 2, 3], motifVoice: 'pluck', motifEvery: 8, motif: 'full', motifLevel: 0.48, padWave: 'triangle', padDetune: [-5, 5], padAttack: 1.4, droneWave: 'triangle',
     prog: [[0, 3, 4, 0], [2, 5, 1, 4], [0, 4, 3, 5], [6, 2, 0, 3]],
     motifNotes: [[0, 1], [2, 1], [4, 2], [2, 1], [1, 1], [0, 2], [null, 2], [3, 1], [4, 1], [2, 2], [0, 2]],
   },
   greyfields: {
-    name: 'Where the Wind Remembers', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.58,
+    name: 'Where the Wind Remembers', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.58, padWave: 'sine', padDetune: [-2, 3], padAttack: 3.2, droneWave: 'sawtooth',
     prog: [[0, 1, 5, 0], [3, 6, 1, 5], [0, 5, 3, 1], [6, 0, 4, 1]],
     motifNotes: [[0, 2], [1, 1], [3, 2], [2, 1], [0, 3], [null, 1], [-1, 2], [1, 1], [0, 4]],
   },
   belltower: {
-    name: 'The Hollow Bell', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.9,
+    name: 'The Hollow Bell', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.9, padWave: 'sawtooth', padDetune: [-11, 9], padAttack: 1.8, droneWave: 'sawtooth',
     prog: [[0, 6, 5, 6], [3, 1, 6, 4], [0, 5, 2, 6], [4, 6, 1, 0]],
     motifNotes: [[0, 3], [null, 1], [3, 1], [2, 1], [0, 3], [null, 2], [-1, 2], [0, 4]],
   },
   catacombs: {
-    name: 'Below the Last Light', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.52,
+    name: 'Below the Last Light', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.52, padWave: 'sawtooth', padDetune: [-4, 6], padAttack: 2.5, droneWave: 'triangle',
     prog: [[0, 5, 0, 4], [3, 1, 5, 0], [0, 3, 6, 1], [5, 0, 4, 1]],
     motifNotes: [[0, 2], [-1, 1], [0, 1], [3, 2], [2, 2], [null, 2], [-2, 2], [-1, 1], [0, 4]],
   },
   cistern: {
-    name: 'The Drowned Archive', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.64,
+    name: 'The Drowned Archive', sequence: [0, 1, 2, 3], motifVoice: 'pluck', motifEvery: 8, motif: 'full', motifLevel: 0.64, padWave: 'sine', padDetune: [-1, 2], padAttack: 3.6, droneWave: 'sine',
     prog: [[2, 0, 1, 0], [5, 3, 0, 4], [1, 6, 2, 0], [4, 1, 5, 0]],
     motifNotes: [[0, 2], [2, 1], [3, 2], [2, 1], [null, 2], [-1, 2], [0, 3], [2, 1], [0, 4]],
   },
   hollow: {
-    name: 'Ember Beneath the Stone', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.58,
+    name: 'Ember Beneath the Stone', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.58, padWave: 'sawtooth', padDetune: [-13, 11], padAttack: 1.1, droneWave: 'sawtooth',
     prog: [[0, 1, 0, 1], [4, 6, 1, 0], [0, 5, 2, 1], [3, 0, 6, 1]],
     motifNotes: [[0, 1], [1, 1], [4, 2], [3, 1], [1, 2], [0, 1], [null, 1], [-1, 2], [0, 4]],
   },
   ashthrone: {
-    name: 'Crown of Cinders', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.58,
+    name: 'Crown of Cinders', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.58, padWave: 'sawtooth', padDetune: [-16, 13], padAttack: 0.9, droneWave: 'sawtooth',
     prog: [[0, 1, 0, 6], [4, 1, 5, 1], [0, 6, 3, 1], [5, 0, 2, 6]],
     motifNotes: [[0, 2], [1, 1], [4, 1], [3, 2], [1, 2], [null, 1], [-1, 1], [0, 4]],
   },
   rift: {
-    name: 'The Unmaking', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.7,
+    name: 'The Unmaking', sequence: [0, 1, 2, 3], motifVoice: 'bell', motifEvery: 8, motif: 'full', motifLevel: 0.7, padWave: 'triangle', padDetune: [-20, 17], padAttack: 0.7, droneWave: 'sawtooth',
     prog: [[0, 1, 2, 1], [4, 2, 0, 3], [0, 5, 2, 6], [3, 1, 4, 0]],
     motifNotes: [[0, 1], [2, 1], [4, 1], [6, 2], [4, 1], [2, 1], [0, 2], [null, 1], [-2, 2], [0, 3]],
   },
   ending: {
-    name: 'A World Reawakened', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.78,
+    name: 'A World Reawakened', sequence: [0, 1, 2, 3], motifVoice: 'flute', motifEvery: 8, motif: 'full', motifLevel: 0.78, padWave: 'triangle', padDetune: [-2, 2], padAttack: 3.0, droneWave: 'sine',
     prog: [[0, 4, 5, 3], [2, 3, 4, 0], [5, 1, 0, 4], [3, 4, 0, 5]],
     motifNotes: [[0, 2], [2, 1], [4, 2], [5, 1], [4, 2], [2, 2], [0, 3], [null, 1], [3, 2], [4, 4]],
   },
@@ -198,7 +198,7 @@ class Theme {
     const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(d.drone, t + 4);
     flt.connect(g); g.connect(this.layers.base);
     const oscs = [];
-    for (const [m, type, det, lvl] of [[r - 12, 'sawtooth', -6, 0.5], [r - 12, 'sawtooth', 7, 0.5], [r - 12, 'sine', 0, 0.7], [r - 5, 'sawtooth', 3, 0.22]]) {
+    for (const [m, type, det, lvl] of [[r - 12, d.droneWave || 'sawtooth', -6, 0.5], [r - 12, d.droneWave || 'sawtooth', 7, 0.5], [r - 12, 'sine', 0, 0.7], [r - 5, d.droneWave || 'sawtooth', 3, 0.22]]) {
       const o = c.createOscillator(); o.type = type; o.frequency.value = midiHz(m); o.detune.value = det;
       this.warpDepth.connect(o.detune);
       const og = c.createGain(); og.gain.value = lvl; o.connect(og); og.connect(flt);
@@ -297,7 +297,7 @@ class Theme {
     const d = this.def, e = this.e, c = e.ctx;
     this.chord = [degree, degree + 2, degree + 4];
     const notes = this._voice(degree);
-    const len = dur + 1.8, att = Math.min(2.5, dur * 0.35);
+    const len = dur + 1.8, att = Math.min(this.def.padAttack ?? 2.5, dur * 0.35);
     for (const m of notes) this._pad(t, m, len, att, d.pad / notes.length * 1.4);
     // bass: chord root an octave below the pad
     this._pad(t, d.root + this.deg(degree) - (this.deg(degree) > 6 ? 12 : 0), len, att, d.pad * 0.55, d.cut * 0.5);
@@ -315,8 +315,8 @@ class Theme {
     const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; f.Q.value = 0.8;
     this.lfoDepth.connect(f.frequency);
     const hz = midiHz(midi), oscs = [], warp = this.def.warp;
-    for (const det of [-8, 7]) {
-      const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz; o.detune.value = det + (this.rng() - 0.5) * 4;
+    for (const det of (this.def.padDetune || [-8, 7])) {
+      const o = c.createOscillator(); o.type = this.def.padWave || 'sawtooth'; o.frequency.value = hz; o.detune.value = det + (this.rng() - 0.5) * 4;
       if (warp) this.warpDepth.connect(o.detune);
       o.connect(f); o.start(t); o.stop(t + len + 0.05); oscs.push(o);
     }
@@ -413,6 +413,7 @@ class Theme {
         const m = d.root + 24 + this.deg(dg);
         const level = d.motifLevel ?? 0.4;
         if (d.motifVoice === 'flute') this._flute(tt, m, beats * beat * 0.95, level);
+        else if (d.motifVoice === 'pluck') e.buf('mus_pluck_a3', this.layers.base, tt, { vol: level * 0.85, rate: Math.pow(2, (m - 57) / 12) });
         else e.buf('mus_bell_a4', this.layers.base, tt, { vol: level * 1.35, rate: Math.pow(2, (m - 69) / 12) });
       }
       tt += beats * beat;
@@ -431,6 +432,7 @@ class Theme {
       if (dg !== null) {
         const m = d.root + 24 + this.deg(dg);
         if (d.motifVoice === 'flute') this._flute(tt, m, beats * beat * 0.82, (d.motifLevel ?? 0.4) * 0.55);
+        else if (d.motifVoice === 'pluck') e.buf('mus_pluck_a3', this.layers.base, tt, { vol: (d.motifLevel ?? 0.4) * 0.48, rate: Math.pow(2, (m - 57) / 12) });
         else e.buf('mus_bell_a4', this.layers.base, tt, { vol: (d.motifLevel ?? 0.4) * 0.7, rate: Math.pow(2, (m - 69) / 12) });
       }
       tt += beats * beat;

@@ -1,9 +1,19 @@
-# ASHFALL — Audio
+# Vaelith — Audio
 
 Everything you hear is synthesised by our own code (Brief #8): no samples, no downloads, no network.
 Sound-effect recipes are pure-JS DSP rendered once into `AudioBuffer`s by module workers at boot;
 music and ambience are generated live with WebAudio nodes plus a few pre-rendered instrument hits.
 Implements ARCHITECTURE §14 and Brief #105–#109.
+
+## Current music
+
+The music in the game now comes from the modular score engine (`src/audio/score/`, songs in `src/data/music/`), edited in the
+admin panel: see [AUDIO_STUDIO.md](../documents/verwaltung/AUDIO_STUDIO.md). The register below and the music parts of this
+document describe the earlier music, kept in `src/audio/legacy/oldMusic.js`.
+
+## Soundtrack register (earlier music)
+
+Location-specific hybrid compositions and the replacement history are documented in [AUDIO-SOUNDTRACK-REGISTER.md](./AUDIO-SOUNDTRACK-REGISTER.md).
 
 ## 1. Files (`src/audio/`)
 
