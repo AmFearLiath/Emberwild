@@ -127,11 +127,7 @@ export class CreatureGenetics {
   }
 
   getPhenotypeColor() {
-    if (this.mutations.includes('shadow')) return new THREE.Color(0.55, 0.35, 0.85);
-    if (this.mutations.includes('frost')) return new THREE.Color(0.65, 0.9, 1.1);
-    if (this.mutations.includes('ember')) return new THREE.Color(1.15, 0.7, 0.4);
-    if (this.mutations.includes('crystal')) return new THREE.Color(0.7, 1.1, 0.95);
-    if (this.mutations.includes('titan')) return new THREE.Color(1.1, 1.0, 0.8);
+    // Tiere behalten ihre natürliche Fell-/Hautfarbe; magische Affinitäten zeigen sich über die eingebetteten Leuchtadern in aura.js
     if (this.coatTint) return new THREE.Color(this.coatTint);
     return null;
   }
