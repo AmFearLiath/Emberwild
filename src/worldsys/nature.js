@@ -8,6 +8,20 @@ import { loadKit, cloneNode, isGlow, PROPS_GLB, TOWN_GLB } from './common.js';
 import { ringTexture } from './waypoints.js';
 
 const FIELDS_GLB = 'assets/models/env_fields.glb';
+const GROVE_NODE_MODELS = {
+  grove_south_gate: 'light',
+  grove_southwest_verge: 'nature',
+  grove_southeast_ridges: 'iron',
+  grove_east_holloway: 'flame',
+  grove_far_east: 'ash',
+  grove_heart_crossroads: 'spirit',
+  grove_west_wren: 'frost',
+  grove_far_west: 'storm',
+  grove_graveyard_edge: 'bone',
+  grove_deep_graveyard: 'shadow',
+  grove_chapel_hill: 'blood',
+  grove_northeast_ruins: 'wrath',
+};
 const TAU = Math.PI * 2;
 const _tmpMat = new THREE.Matrix4();
 const _zeroMat = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -351,6 +365,9 @@ export class NatureManager {
       const parent = opts.parent || this.group;
       parent.add(obj);
       if (!opts.parent) this.customProps.push(obj);
+      // im Baugebiet versetzbar und entfernbar (worldsys/fieldProps.js)
+      if (opts.key) G.fieldProps?.add({ key: `n:${opts.key}@${x.toFixed(1)},${z.toFixed(1)}`, name: def.name.replace(/ I+$/, ''), x, z, rot, radius: def.category.startsWith('tree') ? 0.9 : 0.6, obj });
+      else if (opts.entry) G.fieldProps?.skin(opts.entry, obj, def.name.replace(/ I+$/, ''));
       return obj;
     } catch (err) {
       console.warn(`[Nature] Failed to load ${assetId}:`, err);
@@ -481,32 +498,58 @@ export class NatureManager {
     }
     await this.spawnAsset('stone_path', 0, 0, { parent: altar, local: true, scale: 1.35, yOffset: 0.02 });
 
-    // 2. Central Carved Stone Altar Pedestal (`shrine_base`)
-    const base = cloneNode('shrine_base', PROPS_GLB);
-    if (base) {
-      base.scale.set(1.35, 1.25, 1.35);
-      base.position.set(0, 0, 0);
-      collectGlows(base, false);
-      altar.add(base);
+    // 2–4. Einzigartiges Blender-PBR-Knotenmodell für jeden der 12 Wendelauen-Haine
+    const nodeType = GROVE_NODE_MODELS[rec.id] || 'nature';
+    const nodeGlbPath = `assets/models/custom/node_${nodeType}.glb`;
+    let customNodeLoaded = false;
+    if (G.assets?.has?.(nodeGlbPath) && G.assets?.loadGLB) {
+      try {
+        const gltf = await G.assets.loadGLB(nodeGlbPath);
+        if (gltf?.scene) {
+          const nodeModel = gltf.scene.clone(true);
+          nodeModel.scale.setScalar(1.42);
+          nodeModel.traverse((o) => {
+            if (!o.isMesh) return;
+            o.castShadow = true;
+            o.receiveShadow = true;
+            if (o.name === 'NodeCrystal') {
+              rec.crystalMesh = o;
+              rec.crystalBaseY = o.position.y || 1.95;
+              collectGlows(o, true);
+            } else if (o.name === 'NodeRing') {
+              rec.nodeRing = o;
+            }
+          });
+          altar.add(nodeModel);
+          customNodeLoaded = true;
+        }
+      } catch (e) { console.warn('[nature] node GLB fallback', nodeGlbPath, e); }
     }
 
-    // 3. Towering Stone Sanctuary Archway (`portal_ring`, ~4.1m tall!) framing the altar
-    const arch = cloneNode('portal_ring', PROPS_GLB);
-    if (arch) {
-      arch.scale.set(1.18, 1.18, 1.25);
-      arch.position.set(0, 0, -0.35);
-      collectGlows(arch, false);
-      altar.add(arch);
-    }
-
-    // 4. Floating Heart Crystal (`shrine_crystal`) inside the Stone Archway
-    const crystal = cloneNode('shrine_crystal', PROPS_GLB);
-    if (crystal) {
-      crystal.scale.set(1.45, 1.45, 1.45);
-      crystal.position.set(0, 1.75, 0);
-      collectGlows(crystal, true);
-      altar.add(crystal);
-      rec.crystalMesh = crystal;
+    if (!customNodeLoaded) {
+      const base = cloneNode('shrine_base', PROPS_GLB);
+      if (base) {
+        base.scale.set(1.35, 1.25, 1.35);
+        base.position.set(0, 0, 0);
+        collectGlows(base, false);
+        altar.add(base);
+      }
+      const arch = cloneNode('portal_ring', PROPS_GLB);
+      if (arch) {
+        arch.scale.set(1.18, 1.18, 1.25);
+        arch.position.set(0, 0, -0.35);
+        collectGlows(arch, false);
+        altar.add(arch);
+      }
+      const crystal = cloneNode('shrine_crystal', PROPS_GLB);
+      if (crystal) {
+        crystal.scale.set(1.45, 1.45, 1.45);
+        crystal.position.set(0, 1.75, 0);
+        collectGlows(crystal, true);
+        altar.add(crystal);
+        rec.crystalMesh = crystal;
+        rec.crystalBaseY = 1.75;
+      }
     }
 
     // 5. Two Ancient Stone Temple Walls (`ruin_wall_a`) curving behind the archway
@@ -567,6 +610,17 @@ export class NatureManager {
     ring.renderOrder = 1;
     altar.add(ring);
     rec.ringMesh = ring;
+
+    // Nach der Heilung darf das Heiligtum im Baugebiet umziehen; der Hain selbst bleibt, wo er gewachsen ist
+    G.fieldProps?.add({
+      key: `n:altar:${rec.id}`, name: 'Hain-Heiligtum', x: ax, z: az, rot: 0, radius: 3.4, obj: altar,
+      locked: () => (rec.healed ? null : 'Erst das Heiligtum läutern'),
+      move: (e, off) => {
+        rec.altarX = e.x; rec.altarZ = e.z;
+        altar.visible = !off; altar.position.set(e.x, 0, e.z); altar.rotation.y = e.rot;
+        rec.light?.set({ x: e.x, z: e.z, intensity: off ? 0 : rec.healed ? 28 : 14 });
+      },
+    });
   }
 
   /** Tint all runes, crystal, ground circle & light of the Sanctuary Monument for Corrupted vs. Healed state. */
@@ -579,7 +633,7 @@ export class NatureManager {
     for (const m of rec.monumentGlows) {
       if (m.color) m.color.copy(c);
       if (m.emissive) m.emissive.copy(e);
-      m.emissiveIntensity = healed ? 1.8 : 1.6;
+      m.emissiveIntensity = healed ? 0.95 : 0.85;
     }
 
     if (rec.ringMesh) {
@@ -593,11 +647,11 @@ export class NatureManager {
     }
     if (G.lights) {
       rec.light = G.lights.add({
-        x: rec.x,
+        x: rec.altarX ?? rec.x,
         y: healed ? 4.5 : 2.6,
-        z: rec.z,
+        z: rec.altarZ ?? rec.z,
         color: healed ? 0x98ff98 : 0xff2a55,
-        intensity: healed ? 28 : 14,
+        intensity: rec.altarGroup?.visible === false ? 0 : healed ? 28 : 14,
         distance: healed ? 24 : 12,
         flicker: healed ? 0.02 : 0.08,
         priority: 0.6,
@@ -641,6 +695,7 @@ export class NatureManager {
         parent: rec.group,
         scale: 0.9 + (i % 3) * 0.1,
         rot: angle + 1.2,
+        key: `welk:${rec.id}`,
       });
       if (obj) rec.corruptedObjs.push(obj);
     }
@@ -703,6 +758,14 @@ export class NatureManager {
     const areaGroup = G.world?.current?.group;
     const replacedTreeSpots = [];
     const replacedBushSpots = [];
+    // Im Baumodus versetzte oder entfernte Stücke: der ursprüngliche Platz entscheidet, damit jeder Hain seine Bäume behält
+    const seen = new Set();
+    const take = (entry, tree) => {
+      const d = Math.hypot(entry.ox - rec.x, entry.oz - rec.z);
+      if (d > rec.radius || entry.skin || seen.has(entry)) return;
+      seen.add(entry);
+      (tree ? replacedTreeSpots : replacedBushSpots).push({ x: entry.x, z: entry.z, dist: d, entry });
+    };
     if (areaGroup) {
       areaGroup.traverse((mesh) => {
         if (!mesh.isMesh || !mesh.name) return;
@@ -713,6 +776,8 @@ export class NatureManager {
         if (mesh.isInstancedMesh) {
           let dirty = false;
           for (let i = 0; i < mesh.count; i++) {
+            const entry = mesh.fieldRecs?.[i]?.entry;
+            if (entry) { take(entry, isDeadTree); continue; }
             mesh.getMatrixAt(i, _tmpMat);
             // Skip if already zeroed out by another grove
             if (_tmpMat.elements[0] === 0 && _tmpMat.elements[5] === 0) continue;
@@ -733,6 +798,8 @@ export class NatureManager {
           }
           if (dirty) mesh.instanceMatrix.needsUpdate = true;
         } else {
+          const entry = mesh.fieldRecs?.[0]?.entry;
+          if (entry) { take(entry, isDeadTree); return; }
           if (!mesh.visible) return;
           const wx = mesh.matrix.elements[12] || mesh.position.x;
           const wz = mesh.matrix.elements[14] || mesh.position.z;
@@ -747,6 +814,11 @@ export class NatureManager {
       });
     }
 
+    for (const entry of seen) {
+      G.fieldProps.skin(entry);       // das tote Stück verschwindet, das neue Grün übernimmt seinen Platz
+      rec.replacedMapInstances.push({ entry });
+    }
+
     // Spawn living trees at every replaced map dead-tree spot!
     for (let i = 0; i < replacedTreeSpots.length; i++) {
       const spot = replacedTreeSpots[i];
@@ -756,6 +828,7 @@ export class NatureManager {
         parent: rec.group,
         scale: 0.92 + (i % 3) * 0.1,
         rot: (i * 1.9) % TAU,
+        entry: spot.entry,
         growAnim: animate,
         delay,
         dur: 0.95,
@@ -773,6 +846,7 @@ export class NatureManager {
         parent: rec.group,
         scale: 0.95 + (i % 3) * 0.12,
         rot: (i * 2.3) % TAU,
+        entry: spot.entry,
         growAnim: animate,
         delay,
         dur: 0.8,
@@ -799,6 +873,7 @@ export class NatureManager {
         rot: angle + 0.7,
         growAnim: animate,
         delay: animate ? (dist / rec.radius) * 0.85 : 0,
+        key: `hain:${rec.id}`,
         dur: 0.95,
       });
       if (obj) rec.lushObjs.push(obj);
@@ -825,6 +900,7 @@ export class NatureManager {
         rot: angle * 1.7,
         growAnim: animate,
         delay: animate ? (dist / rec.radius) * 0.8 : 0,
+        key: `flur:${rec.id}`,
         dur: 0.75,
       });
       if (obj) rec.lushObjs.push(obj);
@@ -872,10 +948,7 @@ export class NatureManager {
       rec.interactHandle.color = 0xff2244;
     }
 
-    G.ui?.banner?.(
-      `⚔️ Schrein-Prüfung: ${rec.name}`,
-      'Besiege 4 Glut-Schänder und den verdorbenen Hainwächter!'
-    );
+    G.ui?.notify?.({ kind: 'danger', kicker: 'Schrein-Prüfung', title: rec.name, text: 'Besiege vier Glut-Schänder und den verdorbenen Hainwächter.', urgent: true });
 
     // Spawn 4 Minions + 1 Elite Champion using validated MONSTER_TYPES:
     // Minions: 'ghoul', 'archer', 'ghoulCharred', 'ghoulDrowned'
@@ -975,6 +1048,7 @@ export class NatureManager {
       });
     }
     rec.corruptedObjs = [];
+    G.fieldProps?.forget(`n:welk:${rec.id}@`);
 
     // Grow the massive lush birch/maple/oak forest & replace map dead trees across the 48m sector
     await this._buildLushGrove(rec, true);
@@ -999,18 +1073,12 @@ export class NatureManager {
 
     const healedCount = this.groves.filter((g) => g.healed).length;
     const totalCount = this.groves.length;
-    G.ui?.banner?.(
-      `🌲 Heiligtum Gereinigt: ${rec.name} (${healedCount}/${totalCount})`,
-      'Eine Welle des Lebens verwandelt den Sektor in einen blühenden Wald. Hier kehren keine Verwerfungen mehr zurück.'
-    );
+    G.ui?.notify?.({ kind: 'shrine', kicker: `Heiligtum gereinigt · ${healedCount}/${totalCount}`, title: rec.name, text: 'Der Wald kehrt zurück. Hier entstehen keine Verwerfungen mehr.' });
 
     if (totalCount > 0 && healedCount === totalCount) {
       setTimeout(() => {
         this._applyWorldBloomAtmosphere();
-        G.ui?.banner?.(
-          '✨ DIE GRAUEN FELDER BLÜHEN WIEDER! ✨',
-          'Alle 12 Heiligtümer wurden gereinigt! Der Glut-Fluch über dem gesamten Tal ist gebrochen!'
-        );
+        G.ui?.notify?.({ kind: 'achievement', title: 'Die Wendelauen blühen wieder', text: `Alle ${totalCount} Heiligtümer sind gereinigt. Der Glutfluch über dem Tal ist gebrochen.` });
         if (G.loot && G.items && G.player) {
           const reward = G.items.generate({ ilvl: Math.max(5, G.player.level + 2), rarity: 'legendary' });
           if (reward) G.loot.dropItem(reward, { x: G.player.pos.x + 1.2, z: G.player.pos.z + 1.2 });
@@ -1049,7 +1117,9 @@ export class NatureManager {
       if (!g.replacedMapInstances) continue;
       const dirtyMeshes = new Set();
       for (const item of g.replacedMapInstances) {
-        if (item.index >= 0 && item.mesh?.isInstancedMesh) {
+        if (item.entry) {
+          if (G.fieldProps?.entries.get(item.entry.key) === item.entry) G.fieldProps.unskin(item.entry);
+        } else if (item.index >= 0 && item.mesh?.isInstancedMesh) {
           item.mesh.setMatrixAt(item.index, item.origMatrix);
           dirtyMeshes.add(item.mesh);
         } else if (item.mesh) {
@@ -1086,6 +1156,7 @@ export class NatureManager {
 
   clear() {
     this._restoreReplacedMapTrees();
+    G.fieldProps?.forget('n:');
     for (const g of this.groves) {
       if (g.interactHandle) g.interactHandle.remove();
       if (g.light) {
@@ -1107,8 +1178,12 @@ export class NatureManager {
     for (const g of this.groves) {
       g.t += dt;
       if (g.crystalMesh) {
-        g.crystalMesh.position.y = 1.75 + Math.sin(g.t * 1.8) * 0.12;
+        g.crystalMesh.position.y = (g.crystalBaseY ?? 1.75) + Math.sin(g.t * 1.8) * 0.10;
         g.crystalMesh.rotation.y += dt * (g.healed ? 0.65 : 1.35);
+      }
+      if (g.nodeRing) {
+        g.nodeRing.rotation.y -= dt * (g.healed ? 0.45 : 0.95);
+        g.nodeRing.rotation.z += dt * 0.25;
       }
       if (g.ringMesh) {
         // Rotate around Y-axis so the flat XZ plane spins horizontally on the ground!
