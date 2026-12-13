@@ -7,8 +7,9 @@
 import { NavGrid } from '../nav.js';
 import { PropKit, loadEnvLibrary } from '../props.js';
 import { ENV_KITS, installGreyfieldsSwaps, dressGreyfields } from './greyfieldsKit.js';
-import { SplatPainter, buildGround, buildGrass, buildSky, makeNoise2D, polygonSDF, smoothstep } from '../terrain.js';
+import { SplatPainter, buildGround, buildSky, makeNoise2D, polygonSDF, smoothstep } from '../terrain.js';
 import { G } from '../../core/G.js';
+import { fieldProps } from '../../worldsys/fieldProps.js';
 
 /** True while the first-minute horde is uncleared and aggro'd enemies are close to the hero (town gate stays shut). */
 /** Wendelhain: Aleits Kräuterhütte (Prolog). */
@@ -106,6 +107,7 @@ export default {
     // ---------------------------------------------------------------- nav + splat
     const nav = new NavGrid({ minX: -136, minZ: -142, maxX: 136, maxZ: 136, cell: 0.5 });
     nav.keepInsidePolygon(BOUNDARY);
+    nav.startJournal();   // Hindernisse bleiben einzeln herausnehmbar (Baumodus)
     const splat = new SplatPainter(1024, -170, -170, 340);
     // grass patches over the ash
     splat.fill(0, (x, z) => smoothstep(0.42, 0.68, noise(x * 0.018, z * 0.018, 4)) * 0.95);
@@ -125,9 +127,6 @@ export default {
     splat.polyline(2, [V(-40, -60), V(-80, -60)], 2.4, 0.8);
     splat.polyline(2, [V(-61, -44), V(-61, -76)], 2.0, 0.8);
     splat.circle(2, 28, 117, 6, 1, 0.5);
-
-    // Apply player's custom painted paths & roads
-    G.buildMode?.applySavedGroundPaint?.(splat, 'greyfields');
 
     await ctx.progress(0.12, 'Ploughing the meadows…');
 
@@ -175,7 +174,7 @@ export default {
       side = -side;
     }
     kit.place('brazier', 12.5, 41.5);
-    kit.place('waypointStone', 20.5, 72, { rot: -PI / 2 });
+    // Schnellreisestationen der Wendelauen werden unten als eigene PBR-Modelle (station_wendelauen.glb) platziert
     kit.place('cart', 17.5, 90, { rot: 2.2 });
     kit.place('fence', 34, 100, { length: 14, rot: 0.9 });
     kit.place('fence', 2, 84, { length: 10, rot: -0.6 });
@@ -269,7 +268,6 @@ export default {
       }
     }
     for (const [x, z] of [[-78, -46], [-44, -75], [-57, -45], [-79, -74]]) kit.place('deadTree', x, z, { height: rng.range(6, 9) });
-    kit.place('waypointStone', -30, -37, { rot: PI / 2 });
     await ctx.progress(0.5, 'Errichte die Große Kathedrale der Wendelauen…');
 
     // Gigantische gotische Kathedrale der Wendelauen (Blender-GLB mit eigenen PBR-Texturen,
@@ -390,12 +388,63 @@ export default {
     }
     await ctx.progress(0.75, 'Merging the ruins…');
 
+    // Im eigenen Baugebiet lässt sich alles versetzen oder entfernen; hier kommen die gespeicherten Änderungen dazu.
+    // Erst nach dem Verteilen, sonst verschöbe jede Änderung den Zufall und damit die restliche Landschaft.
+    // Neue Schnellreisestationen der Wendelauen (Blender-GLB: station_wendelauen.glb mit Astrolabium-Ringen)
+    const waypoints = [
+      { id: 'fieldsRoad', name: 'Fields Road', x: 20.5, z: 72, rot: -PI / 2, stone: false },
+      { id: 'graveyard', name: 'Graveyard', x: -30, z: -37, rot: PI / 2, stone: false },
+    ];
+    const stationAnims = [];
+    try {
+      const stGltf = G.assets?.has?.('assets/models/custom/station_wendelauen.glb')
+        ? await G.assets.loadGLB('assets/models/custom/station_wendelauen.glb')
+        : null;
+      for (const wp of waypoints) {
+        if (stGltf?.scene) {
+          const stObj = stGltf.scene.clone(true);
+          stObj.name = `station_wendelauen_${wp.id}`;
+          stObj.position.set(wp.x, 0, wp.z);
+          stObj.rotation.y = wp.rot || 0;
+          let crystal = null, ringO = null, ringI = null;
+          stObj.traverse((m) => {
+            if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
+            if (m.name === 'StationCrystal') crystal = m;
+            if (m.name === 'StationRingOuter') ringO = m;
+            if (m.name === 'StationRingInner') ringI = m;
+          });
+          group.add(stObj);
+          nav.blockCircle(wp.x, wp.z, 1.35);
+          kit.addLight({ x: wp.x, y: 2.6, z: wp.z, color: 0x7ac4ff, intensity: 11, distance: 12, flicker: 0.03 });
+          stationAnims.push({ crystal, crystalY: crystal?.position?.y ?? 2.05, ringO, ringI, phase: wp.x * 0.1 });
+        } else {
+          kit.place('waypointStone', wp.x, wp.z, { rot: wp.rot });
+        }
+      }
+    } catch (e) {
+      console.warn('[greyfields] station_wendelauen fallback', e);
+      for (const wp of waypoints) kit.place('waypointStone', wp.x, wp.z, { rot: wp.rot });
+    }
+    const stationOf = (rec) => (rec.kind === 'waypointStone' ? waypoints.find((w) => Math.hypot((w.ox ??= w.x) - rec.x, (w.oz ??= w.z) - rec.z) < 1) : null);
+    fieldProps.adopt(kit, 'greyfields', {
+      locked: (rec) => (rec.kind === 'gate' || rec.kind === 'palisade' ? 'Gehört zu den Mauern von Hallstein'
+        : rec.kind === 'cliff' ? 'Fels am Rand des Tals'
+          : rec.kind === 'chapel' || rec.kind === 'cryptStairs' ? 'Gehört zur Kathedrale'
+            : rec === wrenHouse ? 'Wrens Hof gehört nicht dir'
+              : !G.character?.firstHordeCleared && Math.hypot(rec.x - ALEIT_HUT.x, rec.z - ALEIT_HUT.z) < 8 && ['aleitHut', 'bench', 'brazier'].includes(rec.kind) ? 'Hier wohnt Aleit' : null),
+      keep: (rec) => rec.kind === 'waypointStone',
+      onMove: (rec, e) => { const w = stationOf(rec); if (w) { w.x = e.x; w.z = e.z; G.waypoints?.relocate?.(w.id, e.x, e.z); } },
+    });
+    // selbst angelegte Wege: ebenfalls erst jetzt, aus demselben Grund
+    splat.keepPristine();
+    G.buildMode?.applySavedGroundPaint?.(splat, 'greyfields');
+
     const stats = kit.build();
     stats.envKit = !!lib;
 
     // ---------------------------------------------------------------- ground, grass, sky
     const ground = buildGround({
-      minX: -170, minZ: -170, size: 340, segments: 170, splat, tile: 4,
+      minX: -170, minZ: -170, size: 340, segments: 170, splat, tile: 4, hilly: true, meadow: {},
       tints: { ash: 0xf6fafa, grass: 0xf4f6ea, dirt: 0xfff6ec, road: 0xeef0f0 },
       height: (x, z) => {
         const d = polygonSDF(BOUNDARY, x, z);
@@ -404,23 +453,7 @@ export default {
       },
     });
     group.add(ground);
-    const preset = G.quality.preset;
-    const grassMax = 11000;
-    const grass = buildGrass({
-      count: grassMax, rng: rng.fork('grass'),
-      bounds: { minX: -118, maxX: 118, minZ: -128, maxZ: 116 },
-      accept: (x, z) => {
-        const s = splat.sample(x, z);
-        if (s.road > 0.05 || !nav.isWalkable(x, z)) return 0;
-        return Math.max(0, s.grass * 1.1 - s.dirt * 0.6) * 0.9 + 0.04;
-      },
-      color: 0x34362a, tip: 0xb8ae88,
-    });
-    // shuffle-free density control: draw a prefix of the (random-order) instances
-    const applyGrass = (p) => { grass.count = Math.floor(grass.userData.total * p.grass); };
-    applyGrass(preset);
-    group.add(grass);
-    const offQ = G.events.on('quality:changed', ({ preset: p }) => applyGrass(p));
+    G.buildMode?.maskGrass?.(splat, 'greyfields');   // keine Halme auf selbst angelegten Wegen
     // Harrowgast (the field's mini-boss, farmable: he returns when the fields are rebuilt) reports like the others
     const offHg = G.events.on('monster:killed', (e) => {
       const t = e && (e.type || (e.monster && e.monster.type));
@@ -447,7 +480,7 @@ export default {
     const minimap = makeMinimap(splat, nav);
 
     // light sources: area torches + warm glow of Emberwatch beyond the wall
-    const lightSources = kit.lights.map((L) => ({ ...L }));
+    const lightSources = kit.lights.filter((L) => !L.off);
     lightSources.push({ x: 12, y: 6, z: 134, color: 0xff9a50, intensity: 40, distance: 22, flicker: 0.06, priority: 0.5 });
     lightSources.push({ x: 44, y: 6, z: 134, color: 0xff9a50, intensity: 40, distance: 22, flicker: 0.06, priority: 0.5 });
 
@@ -469,10 +502,7 @@ export default {
         cryptEntry ? { id: 'catacombs', to: 'catacombs', x: cryptEntry.x, z: cryptEntry.z, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: cryptEntry.x, z: cryptEntry.z + 3, rot: 0 }, hint: 'The stairs are sealed while the bell still tolls. Silence the Timekeeper first.' }
           : { id: 'catacombs', to: 'catacombs', x: -4, z: -98.2, r: 1.6, level: 1, get locked() { return !(G.character && G.character.flags && G.character.flags.bellWarden); }, spawn: { x: -4, z: -95, rot: 0 }, hint: 'The stairs are sealed while the bell still tolls. Silence the Timekeeper first.' },
       ],
-      waypoints: [
-        { id: 'fieldsRoad', name: 'Fields Road', x: 20.5, z: 72 },
-        { id: 'graveyard', name: 'Graveyard', x: -30, z: -37 },
-      ],
+      waypoints,
       /** Named spots for monster packs / quests (later passes). */
       zones: [
         { id: 'gateHill', x: 44, z: 94, r: 14, tags: ['horde', 'firstMinute'] },
@@ -492,13 +522,12 @@ export default {
       ],
       bounds: { minX: -126, maxX: 126, minZ: -134, maxZ: 121 },
       lightSources,
-      flames: kit.flames,
+      flames: kit.flames.filter((F) => !F.off),
       surfaceAt,
       splat,
       minimap,
       stats,
       update(dt, realDt) {
-        grass.userData.update(realDt);
         monumentTime += realDt;
         if (monumentCore) {
           monumentCore.rotation.y += realDt * 0.45;
@@ -506,6 +535,20 @@ export default {
         }
         if (monumentBell) {
           monumentBell.rotation.z = Math.sin(monumentTime * 0.9) * 0.055;
+        }
+        for (const st of stationAnims) {
+          if (st.crystal) {
+            st.crystal.rotation.y += realDt * 0.75;
+            st.crystal.position.y = st.crystalY + Math.sin(monumentTime * 1.8 + st.phase) * 0.08;
+          }
+          if (st.ringO) {
+            st.ringO.rotation.y += realDt * 0.52;
+            st.ringO.rotation.z += realDt * 0.22;
+          }
+          if (st.ringI) {
+            st.ringI.rotation.y -= realDt * 0.85;
+            st.ringI.rotation.x += realDt * 0.30;
+          }
         }
         if (clockHourHand || clockMinuteHand) {
           let rawHour;
@@ -527,7 +570,7 @@ export default {
           if (clockHourHand) clockHourHand.rotation.z = -((rawHour % 12) / 12) * Math.PI * 2;
         }
       },
-      dispose() { offQ(); offHg(); },
+      dispose() { offHg(); },
     };
   },
 };

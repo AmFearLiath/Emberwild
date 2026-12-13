@@ -15,7 +15,7 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { NavGrid } from '../nav.js';
-import { SplatPainter, buildGround, buildGrass, buildSky, makeNoise2D, smoothstep } from '../terrain.js';
+import { SplatPainter, buildGround, buildSky, makeNoise2D, smoothstep } from '../terrain.js';
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB } from '../../worldsys/common.js';
 import { getProvinceCommander } from '../../quests/provinceQuests.js?v=2';
 import { nameProvince, stateName } from '../../data/worldNames.js';
@@ -39,6 +39,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xffe6bc,
     ash: { density: 0.45, color: 0xbaa484, opacity: 0.55, emberDensity: 0.35, emberColor: 0xffa040 },
     tints: { grass: 0xf2fae4, dirt: 0xfcf4ea, road: 0xf6f0e6, ash: 0xf2f4f8 },
+    meadow: { dryRoot: 0x2a2416, dryTip: 0xa08a45, dryAlt: 0xbd8538 },
     exposure: 1.12,
     grading: { exposure: 1.12, contrast: 1.12, saturation: 0.95, lift: [0.01, 0.01, 0.012], gamma: [1.0, 1.0, 1.0], gain: [1.02, 1.0, 0.98], tint: 0xfff6ec, vignette: 0.35, grain: 0.03 }
   },
@@ -50,6 +51,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xc8f0d8,
     ash: { density: 0.4, color: 0x98a8a0, opacity: 0.5, emberDensity: 0.15, emberColor: 0x88e0a0 },
     tints: { grass: 0xd4eed8, dirt: 0xe2ece0, road: 0xe6eae2, ash: 0xedf0ec },
+    meadow: { dryRoot: 0x141d12, dryTip: 0x4f6d3c, dryAlt: 0x74834a, cover: 0.9 },
     exposure: 1.14,
     grading: { exposure: 1.14, contrast: 1.12, saturation: 0.94, lift: [0.01, 0.012, 0.01], gamma: [1.0, 1.0, 1.0], gain: [0.98, 1.02, 0.99], tint: 0xecf6f0, vignette: 0.35, grain: 0.03 }
   },
@@ -61,6 +63,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xfff0c8,
     ash: { density: 0.38, color: 0xc8b894, opacity: 0.5, emberDensity: 0.28, emberColor: 0xffc050 },
     tints: { grass: 0xf6f2d8, dirt: 0xfaf4e4, road: 0xf8f2e8, ash: 0xf6f4ee },
+    meadow: { dryRoot: 0x20270f, dryTip: 0x848f40, dryAlt: 0xbda548, flowers: 2.2 },
     exposure: 1.12,
     grading: { exposure: 1.12, contrast: 1.1, saturation: 0.95, lift: [0.01, 0.01, 0.008], gamma: [1.0, 1.0, 1.0], gain: [1.02, 1.01, 0.98], tint: 0xfff8ec, vignette: 0.35, grain: 0.03 }
   },
@@ -72,6 +75,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xd8e8fc,
     ash: { density: 0.4, color: 0xa0a8b0, opacity: 0.5, emberDensity: 0.15, emberColor: 0xe0a060 },
     tints: { grass: 0xebf2e4, dirt: 0xf6f2ec, road: 0xf4f2f0, ash: 0xf0f2f6 },
+    meadow: { dryRoot: 0x23241d, dryTip: 0x7d7f5c, dryAlt: 0x9c9468, cover: 0.72, height: 0.75 },
     exposure: 1.1,
     grading: { exposure: 1.1, contrast: 1.14, saturation: 0.92, lift: [0.008, 0.008, 0.01], gamma: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], tint: 0xf4f6fa, vignette: 0.35, grain: 0.03 }
   },
@@ -83,6 +87,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xffd8b0,
     ash: { density: 0.55, color: 0x8a6458, opacity: 0.6, emberDensity: 0.45, emberColor: 0xff7722 },
     tints: { grass: 0xfae6cc, dirt: 0xfceee0, road: 0xf8eae0, ash: 0xf8f0ea },
+    meadow: { dryRoot: 0x2a1c12, dryTip: 0x8f6a3c, dryAlt: 0xa5632f, cover: 0.55, height: 0.7, flowers: 0.3 },
     exposure: 1.12,
     grading: { exposure: 1.12, contrast: 1.15, saturation: 0.94, lift: [0.012, 0.008, 0.008], gamma: [1.0, 1.0, 1.0], gain: [1.03, 0.99, 0.97], tint: 0xfff4ec, vignette: 0.35, grain: 0.03 }
   },
@@ -94,6 +99,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xdcf0ff,
     ash: { density: 0.5, color: 0xe4eef8, opacity: 0.6, emberDensity: 0.1, emberColor: 0x88ccff },
     tints: { grass: 0xe8f0f4, dirt: 0xf2f4f8, road: 0xf4f6fa, ash: 0xf8fafe },
+    meadow: { dryRoot: 0x24262a, dryTip: 0x868b86, dryAlt: 0xa39c88, cover: 0.62, height: 0.7, flowers: 0.3 },
     exposure: 1.15,
     grading: { exposure: 1.15, contrast: 1.1, saturation: 0.92, lift: [0.01, 0.012, 0.015], gamma: [1.0, 1.0, 1.02], gain: [0.98, 1.0, 1.02], tint: 0xf2f8ff, vignette: 0.35, grain: 0.03 }
   },
@@ -105,6 +111,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xe6f4ff,
     ash: { density: 0.45, color: 0xeef4fc, opacity: 0.65, emberDensity: 0.08, emberColor: 0xaaddff },
     tints: { grass: 0xe6f0f8, dirt: 0xeef4fa, road: 0xf0f6fc, ash: 0xfafcff },
+    meadow: { dryRoot: 0x323a42, dryTip: 0x8497a2, dryAlt: 0xabbcc6, cover: 0.62, height: 0.7, flowers: 0.2 },
     exposure: 1.16,
     grading: { exposure: 1.16, contrast: 1.12, saturation: 0.9, lift: [0.01, 0.012, 0.016], gamma: [1.0, 1.0, 1.02], gain: [0.97, 1.0, 1.03], tint: 0xf4faff, vignette: 0.35, grain: 0.03 }
   },
@@ -116,6 +123,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xd8eee4,
     ash: { density: 0.42, color: 0xbcd0c8, opacity: 0.55, emberDensity: 0.12, emberColor: 0x88d4aa },
     tints: { grass: 0xdceade, dirt: 0xe8eee6, road: 0xeef2ec, ash: 0xf4f6f2 },
+    meadow: { dryRoot: 0x182018, dryTip: 0x5f7550, dryAlt: 0x86895a },
     exposure: 1.12,
     grading: { exposure: 1.12, contrast: 1.12, saturation: 0.93, lift: [0.01, 0.012, 0.01], gamma: [1.0, 1.0, 1.0], gain: [0.99, 1.02, 0.99], tint: 0xf0f8f4, vignette: 0.35, grain: 0.03 }
   },
@@ -127,6 +135,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xd8f2cc,
     ash: { density: 0.5, color: 0x90a884, opacity: 0.6, emberDensity: 0.18, emberColor: 0xa0e060 },
     tints: { grass: 0xdeeed0, dirt: 0xe4ece0, road: 0xeaece4, ash: 0xf0f4ec },
+    meadow: { dryRoot: 0x1a2011, dryTip: 0x66753a, dryAlt: 0x8a8438, cover: 0.85 },
     exposure: 1.12,
     grading: { exposure: 1.12, contrast: 1.14, saturation: 0.94, lift: [0.01, 0.014, 0.008], gamma: [1.0, 1.0, 1.0], gain: [0.98, 1.03, 0.97], tint: 0xf2f8ec, vignette: 0.35, grain: 0.03 }
   },
@@ -138,6 +147,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xdcf4d0,
     ash: { density: 0.45, color: 0x94aa88, opacity: 0.55, emberDensity: 0.15, emberColor: 0xb0e870 },
     tints: { grass: 0xe0f0d4, dirt: 0xe6eee2, road: 0xecf0e8, ash: 0xf2f6ee },
+    meadow: { dryRoot: 0x15230f, dryTip: 0x5d8038, dryAlt: 0x8fa043, flowers: 1.6 },
     exposure: 1.13,
     grading: { exposure: 1.13, contrast: 1.12, saturation: 0.94, lift: [0.01, 0.014, 0.009], gamma: [1.0, 1.0, 1.0], gain: [0.99, 1.02, 0.98], tint: 0xf4f8ee, vignette: 0.35, grain: 0.03 }
   },
@@ -149,6 +159,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xd0f2ff,
     ash: { density: 0.4, color: 0x98b8c8, opacity: 0.5, emberDensity: 0.1, emberColor: 0x66ccff },
     tints: { grass: 0xdcf2f4, dirt: 0xe8f2f6, road: 0xeaf4f8, ash: 0xf2f8fa },
+    meadow: { dryRoot: 0x1c2a22, dryTip: 0x6f9468, dryAlt: 0xa9b676 },
     exposure: 1.14,
     grading: { exposure: 1.14, contrast: 1.12, saturation: 0.92, lift: [0.008, 0.012, 0.015], gamma: [1.0, 1.0, 1.01], gain: [0.97, 1.01, 1.02], tint: 0xf0f8fc, vignette: 0.35, grain: 0.03 }
   },
@@ -160,6 +171,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xdde6f0,
     ash: { density: 0.44, color: 0xb2b2aa, opacity: 0.55, emberDensity: 0.2, emberColor: 0xffa450 },
     tints: { grass: 0xf0f4e6, dirt: 0xf6f2ea, road: 0xf2eee6, ash: 0xf0f2f6 },
+    meadow: { dryRoot: 0x26271f, dryTip: 0x95926c, dryAlt: 0xb7a674, height: 1.12 },
     exposure: 1.12,
     grading: { exposure: 1.12, contrast: 1.12, saturation: 0.93, lift: [0.01, 0.01, 0.01], gamma: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 0.99], tint: 0xfff6ec, vignette: 0.35, grain: 0.03 }
   },
@@ -171,6 +183,7 @@ export const BIOME_PALETTES = {
     moonColor: 0xdbe4f0,
     ash: { density: 0.45, color: 0xb8b8b0, opacity: 0.55, emberDensity: 0.22, emberColor: 0xff9a40 },
     tints: { grass: 0xf0f6e6, dirt: 0xf8f4ec, road: 0xf4f0e8, ash: 0xf2f4f8 },
+    meadow: {},
     exposure: 1.12,
     grading: { exposure: 1.12, contrast: 1.12, saturation: 0.94, lift: [0.01, 0.01, 0.01], gamma: [1.0, 1.0, 1.0], gain: [1.01, 1.0, 0.99], tint: 0xfff6ec, vignette: 0.35, grain: 0.03 }
   }
@@ -363,6 +376,7 @@ export default {
       height: heightFn,
       tints: pal.tints,
       tile: 4,
+      meadow: pal.meadow,
     });
     group.add(ground);
 
@@ -407,7 +421,7 @@ export default {
 
     // 4.2 Der Knoten der Provinz: Steinsockel, Kristall, Lichtring (wie die Knoten aus Akt II); gebrochen = schief
     //     gesprungener Kristall mit Splittern am Boden
-    const nodeV = buildNode(sanctuaryGroup, 0, 0, 'provinceNode');
+    const nodeV = buildNode(sanctuaryGroup, 0, 0, 'provinceNode', node.type);
     nodeV.group.scale.setScalar(1.35);
     nav.blockCircle(0, 0, 1.4);
     const shards = [];
@@ -789,7 +803,7 @@ export default {
       G.fx?.ring?.(0, 0, 0xbfe4ff, 8.0, 1.2, { startRadius: 0.8, thickness: 0.4, intensity: 3.0 });
       G.fx?.column?.(0, 0, { color: 0xbfe4ff, height: 14, dur: 1.6, radius: 1.2 });
       applyNodeBuff();
-      G.ui?.banner?.(tr('pnode.rung_title', 'Der Knoten klingt'), `${province.name}: ${node.bonus}`);
+      G.ui?.notify?.({ kind: 'shrine', kicker: province.name, title: tr('pnode.rung_title', 'Der Knoten klingt'), text: node.bonus });
       G.events?.emit?.('node:rung', { provinceId: province.id, node });
       G.save?.write?.('character');
     };
@@ -1065,7 +1079,11 @@ export default {
         nodeT += realDt;
         const c = nodeV.crystal, on = ringing();
         c.rotation.y += realDt * (on ? 1.1 : surging ? 2.6 : 0.25);
-        c.position.y = 1.5 + Math.sin(nodeT * (surging ? 5 : 1.4)) * (surging ? 0.12 : 0.05);
+        c.position.y = (nodeV.crystalBaseY ?? 1.5) + Math.sin(nodeT * (surging ? 5 : 1.4)) * (surging ? 0.12 : 0.05);
+        if (nodeV.nodeRing) {
+          nodeV.nodeRing.rotation.y -= realDt * (on ? 0.75 : surging ? 1.8 : 0.22);
+          nodeV.nodeRing.rotation.z += realDt * (on ? 0.35 : 0.10);
+        }
         nodeV.ring.material.opacity = on ? 0.45 + 0.15 * Math.sin(nodeT * 2) : surging ? 0.3 + 0.3 * Math.abs(Math.sin(nodeT * 6)) : 0.18;
         nodeV.ring.rotation.z += realDt * (on ? 0.6 : 0.12);
       },

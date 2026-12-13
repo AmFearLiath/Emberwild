@@ -582,28 +582,74 @@ export class FirstWater {
 // ================================================================================================================
 function heroLevel() { return Math.max(1, G.character?.level || G.player?.level || 1); }
 
-/** Kristallsäule mit Steinsockel und Lichtring (Knoten des Geflechts). */
-export function buildNode(root, x, z, name) {
+const NODE_TYPE_SET = new Set(['flame', 'ash', 'iron', 'bone', 'wrath', 'frost', 'storm', 'blood', 'shadow', 'nature', 'light', 'spirit']);
+const ACT2_NODE_TYPES = { nodeBell: 'nature', nodeArchive: 'storm', nodeShaft: 'bone' };
+
+/**
+ * Hochdetaillierter Resonanz-Knoten des Geflechts (einer der 12 individuellen Blender-PBR-Knoten
+ * assets/models/custom/node_<type>.glb mit animierbarem NodeCrystal & NodeRing, plus Lichtring).
+ * Synchroner Fallback-Rückgabewert { group, crystal, ring, nodeRing, crystalBaseY } wird beim
+ * Eintreffen des GLB nahtlos aufgewertet.
+ */
+export function buildNode(root, x, z, name, nodeType = null) {
   const group = new THREE.Group();
   group.name = name;
   group.position.set(x, 0, z);
+
+  // Sofortiger leichter Fallback, bis das individuelle Blender-GLB geladen ist
+  const fallbackGroup = new THREE.Group();
   const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5e5d58, roughness: 0.95 });
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.9, 0.35, 8), stoneMat);
   base.position.y = 0.17; base.castShadow = true; base.receiveShadow = true;
-  group.add(base);
+  fallbackGroup.add(base);
   const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), new THREE.MeshStandardMaterial({
     color: 0x9fd4ff, emissive: 0x6ab8ff, emissiveIntensity: 0.45, roughness: 0.2, transparent: true, opacity: 0.92,
   }));
   crystal.scale.set(1, 2.1, 1);
   crystal.position.y = 1.5;
-  group.add(crystal);
-  const ring = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.35, 40), new THREE.MeshBasicMaterial({
+  fallbackGroup.add(crystal);
+  group.add(fallbackGroup);
+
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.38, 1.66, 40), new THREE.MeshBasicMaterial({
     color: 0xbfe4ff, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false,
   }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04;
   group.add(ring);
   root.add(group);
-  return { group, crystal, ring };
+
+  const ret = { group, crystal, ring, nodeRing: null, crystalBaseY: 1.5 };
+
+  const resolvedType = NODE_TYPE_SET.has(nodeType)
+    ? nodeType
+    : (ACT2_NODE_TYPES[String(name || '').replace(/^act2_/, '')] || 'spirit');
+  const glbPath = `assets/models/custom/node_${resolvedType}.glb`;
+  if (G.assets?.has?.(glbPath) && G.assets?.loadGLB) {
+    G.assets.loadGLB(glbPath).then((gltf) => {
+      if (!gltf?.scene || !group.parent) return;
+      const model = gltf.scene.clone(true);
+      let glbCrystal = null;
+      let glbRing = null;
+      model.traverse((m) => {
+        if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
+        if (m.name === 'NodeCrystal') glbCrystal = m;
+        if (m.name === 'NodeRing') glbRing = m;
+      });
+      if (glbCrystal) {
+        // Material klonen, damit emissiveIntensity-Änderungen (surging/tuned) nur diesen Knoten betreffen
+        if (glbCrystal.material?.clone) glbCrystal.material = glbCrystal.material.clone();
+        glbCrystal.rotation.z = ret.crystal.rotation.z;
+        if (ret.crystal.material?.emissiveIntensity && glbCrystal.material && 'emissiveIntensity' in glbCrystal.material) {
+          glbCrystal.material.emissiveIntensity = Math.min(1.15, ret.crystal.material.emissiveIntensity);
+        }
+        ret.crystalBaseY = glbCrystal.position.y || 1.95;
+        ret.crystal = glbCrystal;
+      }
+      if (glbRing) ret.nodeRing = glbRing;
+      group.remove(fallbackGroup);
+      group.add(model);
+    }).catch(() => { /* Fallback bleibt sichtbar */ });
+  }
+  return ret;
 }
 
 /** Wellen von Verwerfungen um einen Punkt; onClear, wenn alle gefallen sind. Gibt eine Abbruch-Funktion zurück. */
@@ -719,7 +765,7 @@ export class ThreeNodes {
 
   _build(id) {
     const p = this._spot(id);
-    const v = buildNode(G.world.current.group, p.x, p.z, `act2_${id}`);
+    const v = buildNode(G.world.current.group, p.x, p.z, `act2_${id}`, ACT2_NODE_TYPES[id]);
     const tuned = this.tuned(id);
     const n = this.node = { id, ...v, light: null, handle: null, x: p.x, z: p.z, tuned, surging: false };
     if (tuned) n.crystal.material.emissiveIntensity = 1.8;
@@ -756,7 +802,7 @@ export class ThreeNodes {
     G.fx?.burst?.('beam_sparkle', n.x, 1.6, n.z, { count: 30, color: '#d8f0ff', light: false, scale: 1.1 });
     G.audio?.play?.('world_shrine_cleansed', { x: n.x, z: n.z });
     this.q.setFlag(`${n.id}Tuned`, true);
-    G.dialogue?.open?.(n.id);
+    G.ui.whenCalm(() => G.dialogue?.open?.(n.id));
     // Ziele in Reihenfolge melden (Moor, Klamm, Hügelgräber), bis zum ersten ungestimmten Knoten
     this._sync();
     const left = Object.keys(NODES).filter((id) => !this.tuned(id)).length;
@@ -881,14 +927,14 @@ export class VaelithUnbound {
     if (this.freed) { G.dialogue?.open?.('sealRelease'); return; }
     if (!this.q.flag('sealGuardiansDown')) {
       // Siegel weckt seine Wächter (auch nach einem abgebrochenen Kampf wieder)
-      G.dialogue?.open?.('sealWake');
       if (!this.q.flag('sealWoken')) { this.q.setFlag('sealWoken', true); this.q.notify({ type: 'interact', target: 'sealWake', area: 'greyfields' }); }
       s.fighting = true;
       G.cam?.shake?.(0.4, 0.8);
       G.fx?.burst?.('beam_sparkle', s.x, 1, s.z, { count: 40, color: '#d8f0ff', light: false, scale: 1.3 });
       G.audio?.play?.('world_shrine_cleansed', { x: s.x, z: s.z });
       const ring = 7;
-      this._off = startSurge(s.x, s.z + ring, 'act2_sealGuard', [{ type: 'ghoul', n: 6 }, { type: 'archer', n: 2 }], [
+      // erst den Text lesen, die Wächter erheben sich beim Schließen
+      G.dialogue.before('sealWake', () => { if (this.seal !== s) return; this._off = startSurge(s.x, s.z + ring, 'act2_sealGuard', [{ type: 'ghoul', n: 6 }, { type: 'archer', n: 2 }], [
         { type: 'knight', dx: -ring, dz: 0, rank: 'rare', name: 'Siegelwächter aus Stein' },
         { type: 'shieldbearerObsidian', dx: ring, dz: 0, rank: 'rare', name: 'Siegelwächter aus Kristall' },
       ], () => {
@@ -898,7 +944,7 @@ export class VaelithUnbound {
         this.q.notify({ type: 'interact', target: 'sealGuardians', area: 'greyfields' });
         G.ui?.toast?.(G.t?.('act2.guardians_down') ?? 'Die Wächter zerfallen. Das Siegel wartet auf deine Hand.', 4);
         G.save?.write?.('act2_guardians');
-      });
+      }); });
       return;
     }
     // Wächter gefallen: das Siegel lösen
