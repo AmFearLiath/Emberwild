@@ -5,9 +5,8 @@
 // dynamic NavMesh/spatial colliders, and savegame persistence across Emberwatch & The Grey Fields.
 import * as THREE from 'three';
 import { G } from '../core/G.js';
-import { disposeHierarchy } from '../engine/disposal.js';
 import {
-  loadKit,
+  isKitSettled,
   PROPS_GLB,
   TOWN_GLB,
   addCollider,
@@ -23,6 +22,7 @@ import {
   registerCustomBlueprintResolver,
   adaptCustomBlueprint,
   isBlueprintUnlocked,
+  unlockBlueprint,
   getUnlockRequirementText,
   getBlueprintAssetPaths,
   buildBlueprintMeshes,
@@ -33,14 +33,15 @@ import { buildingLibrary } from '../workshop/buildingLibrary.js';
 import { BUILDING_DEFS } from './settlement.js?v=137';
 import { GROUND_TILE_STYLES, isCustomGroundBrush, ensureTerrainPaintOverlay } from './groundTiles.js';
 import { getClaimBoundaryRadius, isPointInProtectedZone } from '../data/worldProgression.js';
+import { fieldProps } from './fieldProps.js';
 
 const TAU = Math.PI * 2;
 const ROT_STEP = Math.PI / 12; // 15° steps
 
-// Default Village Claim in The Grey Fields (right outside the North Gate of Emberwatch)
+// Default Village Claim in The Grey Fields (covers the entire walkable Wendelauen valley)
 export const DEFAULT_VILLAGE_CLAIMS = {
   greyfields: [
-    { id: 'south_gate_hamlet', name: 'Südlicher Weiler am Nordtor', x: 20, z: 98, halfSize: 48, radius: 48 },
+    { id: 'wendelauen_province', name: 'Die Wendelauen', x: 0, z: -6, halfSize: 122, radius: 122, isProvinceArea: true },
   ],
   town: [
     { id: 'emberwatch_citadel', name: 'Zitadelle Hallstein', x: 0, z: 0, minX: -41.5, maxX: 41.5, minZ: -41.5, maxZ: 41.5, halfSize: 41.5, radius: 41.5, isTownWalls: true },
@@ -57,13 +58,14 @@ export class BuildModeManager {
     this.pathBrushRadius = 2.5;    // 1.5, 2.5, 4.0
     this.isPainting = false;
     this._paintSaveTimer = null;
-    this._strokeStartSplatData = null;
-    this._currentStrokePoints = [];
+    this._strokeBefore = null;     // Striche des Gebiets vor dem laufenden Pinselzug (für Rückgängig)
+    this.lockedHover = null;       // Objekt unter dem Zeiger, das nicht angefasst werden darf
     this.movingRecord = null;      // record currently being moved/relocated
     this.movingOrigPos = null;     // { x, z, rot } for cancellation
     this.instantBuild = false;     // false = Bauhammer-Gerüst (ARPG Haptik), true = Sofortbau
     this.gridSnap = false;
     this.gridSize = 1.0;
+    this.repeatPlacement = false;  // Serie: Bauplan bleibt nach dem Setzen in der Hand
 
     // Command History & Session Snapshot (Undo / Redo / Revert)
     this.undoStack = [];
@@ -71,7 +73,6 @@ export class BuildModeManager {
     this.maxUndoSteps = 40;
     this.hasUnsavedChanges = false;
     this._sessionSnapshot = null;
-    this._initialSplatData = null;
 
     this.selectedCategory = 'housing';
     this.selectedBlueprintId = null;
@@ -106,7 +107,6 @@ export class BuildModeManager {
     this.hoveredDemolishRecord = null;
     this.hoveredMoveRecord = null;
     this.selectedTint = null;
-    this._kitsLoaded = false;
     this._loadedArea = null;
 
     // Camera Flight Target & Zoom state
@@ -163,13 +163,9 @@ export class BuildModeManager {
 
       window.addEventListener('mousedown', (e) => {
         if (!this.active) return;
-        const splat = G.world?.splat || G.world?.current?.built?.splat;
         if (this.pathPaintMode && e.button === 0 && !G.input?.mouse?.overUI) {
           this.isPainting = true;
-          if (splat) {
-            this._strokeStartSplatData = new Float32Array(splat.data);
-          }
-          this._currentStrokePoints = [];
+          this._strokeBefore = this._strokes().slice();
           this.paintGroundAt(this.cursorWorld.x, this.cursorWorld.z);
           return;
         }
@@ -220,35 +216,19 @@ export class BuildModeManager {
         if (G.input?.canvas) G.input.canvas.style.cursor = '';
 
         if (e.button === 0) {
-          const splat = G.world?.splat || G.world?.current?.built?.splat;
-          if (this.isPainting && this.pathPaintMode && this._currentStrokePoints.length > 0 && this._strokeStartSplatData && splat) {
-            const prevData = this._strokeStartSplatData;
-            const nextData = new Float32Array(splat.data);
-            const strokePts = [...this._currentStrokePoints];
-            const areaId = G.world?.id || 'town';
-            const brushType = this.selectedBrushType;
-            const brushRadius = this.pathBrushRadius;
-
-            this.executeCommand({
-              type: 'paint',
-              name: `Wegebau (${this._getBrushName(brushType)})`,
-              do: () => {
-                splat.data.set(nextData);
-                splat.updateTexture();
-                this._addStrokePointsToSave(areaId, strokePts, brushType, brushRadius);
-                const sRedo = G.settlement?.getState ? G.settlement.getState() : G.character?.settlement;
-                ensureTerrainPaintOverlay(splat)?.rebuildFromStrokes(sRedo?.paintedGround?.[areaId] || []);
-              },
-              undo: () => {
-                splat.data.set(prevData);
-                splat.updateTexture();
-                this._removeStrokePointsFromSave(areaId, strokePts);
-                const sUndo = G.settlement?.getState ? G.settlement.getState() : G.character?.settlement;
-                ensureTerrainPaintOverlay(splat)?.rebuildFromStrokes(sUndo?.paintedGround?.[areaId] || []);
-              },
-            });
-            this._strokeStartSplatData = null;
-            this._currentStrokePoints = [];
+          // ein Pinselzug = ein Schritt; gemerkt werden die Striche, nicht der ganze Boden
+          if (this.isPainting && this._strokeBefore) {
+            const areaId = G.world?.id, before = this._strokeBefore, after = this._strokes().slice();
+            if (after.length > before.length) {
+              const put = (list) => { this._setStrokes(areaId, list); this.refreshGroundPaint(true); };
+              let drawn = true;   // beim ersten Mal liegt die Farbe schon auf dem Boden
+              this.executeCommand({
+                type: 'paint', name: `Wegebau (${this._getBrushName(this.selectedBrushType)})`,
+                do: () => { if (drawn) drawn = false; else put(after); },
+                undo: () => put(before),
+              });
+            }
+            this._strokeBefore = null;
           }
 
           const wasDrag = (this._dragDistance || 0) > 6;
@@ -329,6 +309,7 @@ export class BuildModeManager {
       heroBuff: { maxHp: 0, hpRegen: 0, damagePct: 0, armorPct: 0, critPct: 0, xpPct: 0, goldFindPct: 0, allStatsPct: 0 },
     };
 
+    const blessed = new Set();   // Heldenboni zählen je Bauplan einmal: zehn Kasernen machen den Helden nicht zehnmal so stark
     for (const st of list) {
       summary.totalCount++;
       if (st.state !== 'built') {
@@ -347,7 +328,8 @@ export class BuildModeManager {
           summary.production[k] = (summary.production[k] || 0) + v;
         }
       }
-      if (bp.stats.heroBuff) {
+      if (bp.stats.heroBuff && !blessed.has(bp.id)) {
+        blessed.add(bp.id);
         for (const [k, v] of Object.entries(bp.stats.heroBuff)) {
           summary.heroBuff[k] = (summary.heroBuff[k] || 0) + v;
         }
@@ -390,6 +372,9 @@ export class BuildModeManager {
     this.active = !!flag;
 
     if (!this.active) {
+      const changed = this._touched;
+      this._touched = false;
+      this._strokeBefore = null;
       this.demolishMode = false;
       this.moveMode = false;
       this.pathPaintMode = false;
@@ -405,7 +390,8 @@ export class BuildModeManager {
       this.redoStack = [];
       this.hasUnsavedChanges = false;
       this._sessionSnapshot = null;
-      this._initialSplatData = null;
+      this.lockedHover = null;
+      if (changed) G.ui?.map?.current?.refreshBase?.();   // Karte zeigt neue Wege und freigeräumte Stellen
 
       // 1. Restore Player Movement
       if (G.player) {
@@ -438,9 +424,6 @@ export class BuildModeManager {
 
       // Create snapshot of settlement state for session undo/revert
       this._sessionSnapshot = this._createSessionSnapshot();
-      if (G.world?.splat) {
-        this._initialSplatData = new Float32Array(G.world.splat.data);
-      }
       this.undoStack = [];
       this.redoStack = [];
       this.hasUnsavedChanges = false;
@@ -507,6 +490,54 @@ export class BuildModeManager {
     );
   }
 
+  /** Aktives Werkzeug: 'build' | 'move' | 'path' | 'demolish'. Wer ein Bauwerk versetzt, bleibt dabei im Werkzeug davor. */
+  get tool() { return this.pathPaintMode ? 'path' : this.demolishMode ? 'demolish' : this.moveMode ? 'move' : 'build'; }
+
+  /** Werkzeug wechseln. Es ist immer genau eines aktiv; ein Bauplan in der Hand wird dabei weggelegt. */
+  setTool(tool) {
+    if (tool === 'path') { if (!this.pathPaintMode) this.setPathPaintMode(true); } else if (tool === 'demolish') this.setDemolishMode(true);
+    else if (tool === 'move') this.setMoveMode(true);
+    else if (this.pathPaintMode) this.setPathPaintMode(false);
+    else if (this.demolishMode) this.setDemolishMode(false);
+    else if (this.moveMode) this.setMoveMode(false);
+    else this.selectBlueprint(null);
+  }
+
+  /** Vor dem Einschalten eines Werkzeugs: das vorige beenden und den Bauplan weglegen. */
+  _putAway(next) {
+    if (this.movingRecord) this.cancelMovingStructure();
+    if (this.pathPaintMode && next !== 'path') {
+      this.pathPaintMode = false;
+      this.isPainting = false;
+      this.ghostMeshContainer.visible = true;
+      if (this.ghostArrow) this.ghostArrow.visible = true;
+    }
+    if (this.moveMode && next !== 'move') { this.moveMode = false; this._clearMoveHighlight(); }
+    if (this.demolishMode && next !== 'demolish') { this.demolishMode = false; this._clearDemolishHighlight(); }
+    this.selectedBlueprintId = null;
+    while (this.ghostMeshContainer?.children.length) this.ghostMeshContainer.remove(this.ghostMeshContainer.children[0]);
+  }
+
+  /** Einen verkäuflichen Bauplan (unlock.type 'merchant') bezahlen. Das gilt auch dann, wenn die Bausitzung verworfen wird. */
+  buyBlueprint(bp) {
+    const price = bp?.unlock?.type === 'merchant' ? bp.unlock.costGold || 0 : null;
+    if (price === null || !G.character || isBlueprintUnlocked(bp)) return false;
+    if ((G.character.gold || 0) < price) { G.audio?.play?.('ui_deny'); G.ui?.toast?.(`Dafür fehlen ${price - (G.character.gold || 0)} Gold.`, 2.6); return false; }
+    G.character.gold -= price;
+    if (this._sessionSnapshot) this._sessionSnapshot.gold = Math.max(0, this._sessionSnapshot.gold - price);
+    unlockBlueprint(bp.unlock.id || bp.id);
+    G.audio?.play?.('ui_confirm');
+    G.save?.write?.('blueprint_bought');
+    G.events?.emit('settlement:changed', { resources: G.settlement?.resources });
+    return true;
+  }
+
+  toggleRepeat() {
+    this.repeatPlacement = !this.repeatPlacement;
+    G.audio?.play?.('ui_click');
+    G.events?.emit('buildmode:changed', { active: this.active, repeatPlacement: this.repeatPlacement });
+  }
+
   setCategory(catId) {
     this.selectedCategory = catId;
     G.events?.emit('buildmode:changed', {
@@ -550,11 +581,11 @@ export class BuildModeManager {
       return;
     }
 
+    if (this.movingRecord) this.cancelMovingStructure();
+    // Die Farbe gehört zum Bauplan in der Hand: ein neuer fängt natürlich an
+    if (this.selectedBlueprintId !== bp.id) this.selectedTint = bp.defaultTint || null;
     this.selectedBlueprintId = bp.id;
     this.selectedCategory = bp.category;
-    if (bp.defaultTint && !this.selectedTint) {
-      this.selectedTint = bp.defaultTint;
-    }
     if (this.demolishMode) {
       this.demolishMode = false;
       this._clearDemolishHighlight();
@@ -626,10 +657,8 @@ export class BuildModeManager {
   }
 
   setDemolishMode(flag) {
+    if (flag) this._putAway('demolish');
     this.demolishMode = !!flag;
-    if (this.demolishMode) {
-      this.setMoveMode(false);
-    }
     this._updateGhostVisibility();
     if (!this.demolishMode) {
       this._clearDemolishHighlight();
@@ -644,10 +673,9 @@ export class BuildModeManager {
   }
 
   setMoveMode(flag) {
+    if (flag) this._putAway('move');
     this.moveMode = !!flag;
-    if (this.moveMode) {
-      this.setDemolishMode(false);
-    } else if (this.movingRecord) {
+    if (!this.moveMode && this.movingRecord) {
       this.cancelMovingStructure();
     }
     this._updateGhostVisibility();
@@ -668,15 +696,9 @@ export class BuildModeManager {
   // WEGEBAU & PFADE TERRAFORMING (Interactive Real-Time Ground Painting)
   // ---------------------------------------------------------------------------
   setPathPaintMode(flag) {
+    if (flag) this._putAway('path');
     this.pathPaintMode = !!flag;
     if (this.pathPaintMode) {
-      this.demolishMode = false;
-      this.moveMode = false;
-      if (this.movingRecord) {
-        this.cancelMovingStructure();
-      }
-      this._clearDemolishHighlight();
-      this._clearMoveHighlight();
       this.ghostMeshContainer.visible = false;
       if (this.ghostArrow) this.ghostArrow.visible = false;
       this._updatePathBrushRing();
@@ -754,99 +776,96 @@ export class BuildModeManager {
     if (this.ghostArrow) this.ghostArrow.visible = false;
   }
 
-  paintGroundAt(x, z) {
-    const splat = G.world?.splat || G.world?.current?.built?.splat;
-    if (!splat) return;
+  /** Liegt der Punkt im eigenen Baugebiet (Burghof oder Anspruch eines Glutsteins)? */
+  insideClaim(x, z, areaId = G.world?.id) {
+    return this.getActiveTerritoryClaims(areaId).some((c) => Math.abs(x - c.x) <= c.halfSize && Math.abs(z - c.z) <= c.halfSize);
+  }
 
-    // Boundary check: In town, keep inside walls (|x| <= 40, |z| <= 40)
-    const areaId = G.world?.id || 'town';
-    if (areaId === 'town') {
-      if (Math.abs(x) > 40.5 || Math.abs(z) > 40.5) return;
-    } else {
-      // In greyfields / province, verify inside claim territory
-      const insideClaim = this.validateTerritoryPoint(x, z);
-      if (!insideClaim) return;
-    }
+  /** Gespeicherte Pinselstriche eines Gebiets. */
+  _strokes(areaId = G.world?.id) {
+    const s = G.settlement?.getState ? G.settlement.getState() : (G.character ? (G.character.settlement ||= {}) : {});
+    s.paintedGround ||= {};
+    return (s.paintedGround[areaId] ||= []);
+  }
+
+  _setStrokes(areaId, list) { this._strokes(areaId); G.settlement.getState().paintedGround[areaId] = list.slice(); }
+
+  paintGroundAt(x, z) {
+    const splat = G.world?.splat;
+    if (!splat || !this.insideClaim(x, z)) return;
 
     const r = this.pathBrushRadius || 2.5;
     const type = this.selectedBrushType || 'cobblestone';
-    const overlay = ensureTerrainPaintOverlay(splat);
-
-    if (isCustomGroundBrush(type)) {
-      overlay?.paint(x, z, r, type);
-    } else {
-      overlay?.erase(x, z, r);
-      if (type === 'cobblestone') {
-        splat.circle(2, x, z, r, 1.0, 0.45, 'max');
-      } else if (type === 'dirt') {
-        splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
-        splat.circle(1, x, z, r, 1.0, 0.45, 'max');
-      } else if (type === 'grass') {
-        splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
-        splat.circle(1, x, z, r, 0.9, 0.45, 'sub');
-        splat.circle(0, x, z, r, 1.0, 0.45, 'max');
-      } else if (type === 'auto_mix') {
-        // Natürlicher, zufällig variierter Mix aus Pflasterkern, Erdrand und frischen Gras-Akzenten
-        const jx = (Math.random() - 0.5) * r * 0.45;
-        const jz = (Math.random() - 0.5) * r * 0.45;
-        splat.circle(1, x + jx, z + jz, r * 1.05, 0.72, 0.55, 'max');
-        if (Math.random() < 0.65) {
-          splat.circle(2, x - jx * 0.6, z - jz * 0.6, r * 0.62, 0.85, 0.50, 'max');
-        }
-        if (Math.random() < 0.55) {
-          splat.circle(0, x + jz * 0.8, z - jx * 0.8, r * 0.72, 0.65, 0.60, 'max');
-        }
-      } else if (type === 'ash') {
-        splat.circle(2, x, z, r, 1.0, 0.45, 'sub');
-        splat.circle(1, x, z, r, 1.0, 0.45, 'sub');
-        splat.circle(0, x, z, r, 1.0, 0.45, 'sub');
-      }
-      splat.updateTexture();
-    }
-
-    // Record stroke in savegame
-    const s = G.settlement?.getState ? G.settlement.getState() : (G.character ? (G.character.settlement ||= {}) : {});
-    if (!s.paintedGround) s.paintedGround = {};
-    if (!s.paintedGround[areaId]) s.paintedGround[areaId] = [];
-    const list = s.paintedGround[areaId];
+    const list = this._strokes();
     const last = list[list.length - 1];
+    if (last && last.type === type && last.radius === r && Math.hypot(last.x - x, last.z - z) <= 0.45) return;
 
-    if (!last || Math.hypot(last.x - x, last.z - z) > 0.45 || last.type !== type || last.radius !== r) {
-      const pt = { x: Number(x.toFixed(2)), z: Number(z.toFixed(2)), type, radius: r };
-      list.push(pt);
-      if (this.isPainting && this._currentStrokePoints) {
-        this._currentStrokePoints.push(pt);
-      }
-      this.hasUnsavedChanges = true;
-      if (!this._paintSaveTimer) {
-        this._paintSaveTimer = setTimeout(() => {
-          this._paintSaveTimer = null;
-          G.save?.write?.('ground_paint');
-        }, 800);
-      }
+    const st = { x: Number(x.toFixed(2)), z: Number(z.toFixed(2)), type, radius: r };
+    list.push(st);
+    this._stampGround(splat, isCustomGroundBrush(type) ? ensureTerrainPaintOverlay(splat) : splat._customOverlay || null, st);
+    if (!isCustomGroundBrush(type)) splat.updateTexture({ x: st.x, z: st.z, r: r * 1.6 });
+    this.maskGrass(splat, G.world.id, { x: st.x, z: st.z, r });
+    this.hasUnsavedChanges = true;
+    if (!this._paintSaveTimer) {
+      this._paintSaveTimer = setTimeout(() => {
+        this._paintSaveTimer = null;
+        G.save?.write?.('ground_paint');
+      }, 800);
     }
   }
 
-  _addStrokePointsToSave(areaId, points, type, radius) {
-    const s = G.settlement?.getState ? G.settlement.getState() : (G.character ? (G.character.settlement ||= {}) : {});
-    if (!s.paintedGround) s.paintedGround = {};
-    if (!s.paintedGround[areaId]) s.paintedGround[areaId] = [];
-    const list = s.paintedGround[areaId];
-    for (const pt of points) {
-      list.push({ ...pt, type, radius });
+  /** Einen Pinselstrich auftragen: beim Malen, beim Laden und nach Rückgängig genau gleich. */
+  _stampGround(splat, overlay, { x, z, type, radius: r = 2.5 }) {
+    if (isCustomGroundBrush(type)) { overlay?.paint(x, z, r, type); return; }
+    overlay?.erase(x, z, r);
+    if (type === 'cobblestone') {
+      splat.circle(2, x, z, r, 1.0, 0.45, 'max');
+    } else if (type === 'dirt') {
+      splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
+      splat.circle(1, x, z, r, 1.0, 0.45, 'max');
+      splat.bareCircle(x, z, r);
+    } else if (type === 'grass') {
+      splat.circle(2, x, z, r, 0.9, 0.45, 'sub');
+      splat.circle(1, x, z, r, 0.9, 0.45, 'sub');
+      splat.circle(0, x, z, r, 1.0, 0.45, 'max');
+      splat.bareCircle(x, z, r, 0.4, 'sub');
+    } else if (type === 'auto_mix') {
+      // natürlicher Mix: Pflasterkern, Erdrand und Grasflecken, je nach Stelle verschieden
+      const h = (k) => { const v = Math.sin(x * 127.1 + z * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+      const jx = (h(1) - 0.5) * r * 0.45, jz = (h(2) - 0.5) * r * 0.45;
+      splat.circle(1, x + jx, z + jz, r * 1.05, 0.72, 0.55, 'max');
+      if (h(3) < 0.65) splat.circle(2, x - jx * 0.6, z - jz * 0.6, r * 0.62, 0.85, 0.50, 'max');
+      if (h(4) < 0.55) splat.circle(0, x + jz * 0.8, z - jx * 0.8, r * 0.72, 0.65, 0.60, 'max');
+    } else if (type === 'ash') {
+      for (const ch of [0, 1, 2]) splat.circle(ch, x, z, r, 1.0, 0.45, 'sub');
+      splat.bareCircle(x, z, r);
     }
-    this.hasUnsavedChanges = true;
   }
 
-  _removeStrokePointsFromSave(areaId, points) {
-    const s = G.settlement?.getState ? G.settlement.getState() : (G.character?.settlement);
-    const list = s?.paintedGround?.[areaId];
-    if (!list) return;
-    for (const pt of points) {
-      const idx = list.findIndex((item) => item.x === pt.x && item.z === pt.z);
-      if (idx >= 0) list.splice(idx, 1);
-    }
-    this.hasUnsavedChanges = true;
+  /** Boden eines Gebiets aus dem Urzustand und den gespeicherten Strichen neu aufbauen. */
+  refreshGroundPaint(force = false) {
+    const splat = G.world?.splat, areaId = G.world?.id;
+    if (!splat?._pristine || !G.character) return;
+    const list = G.character.settlement?.paintedGround?.[areaId];
+    if (!force && splat._paintedFrom === list && splat._paintedN === (list?.length || 0)) return;
+    splat.toPristine();
+    this.applySavedGroundPaint(splat, areaId);
+    this.maskGrass(splat, areaId);
+    splat._paintedFrom = list; splat._paintedN = list?.length || 0;
+  }
+
+  /** Grashalme auf selbst angelegten Wegen ausblenden; es zählt der oberste Strich an der Stelle. */
+  maskGrass(splat, areaId, area = null) {
+    const grass = splat?.grass;
+    if (!grass) return;
+    const strokes = G.character?.settlement?.paintedGround?.[areaId] || [];
+    grass.userData.mask((x, z) => {
+      for (let i = strokes.length - 1; i >= 0; i--) {
+        const s = strokes[i], r = (s.radius || 2.5) * 0.88;
+        if ((x - s.x) ** 2 + (z - s.z) ** 2 < r * r) return s.type !== 'grass' && s.type !== 'wildflower_meadow';
+      }
+      return false;
+    }, area);
   }
 
   // ---------------------------------------------------------------------------
@@ -862,6 +881,7 @@ export class BuildModeManager {
     }
     this.redoStack = [];
     this.hasUnsavedChanges = true;
+    this._touched = true;
     G.events?.emit('buildmode:historyChanged', { canUndo: this.canUndo(), canRedo: this.canRedo() });
     G.events?.emit('buildmode:changed', { active: this.active });
   }
@@ -915,7 +935,7 @@ export class BuildModeManager {
   centerCameraOnHamlet() {
     const claims = this.getActiveTerritoryClaims();
     const primary = claims[0];
-    if (primary) {
+    if (primary && !primary.isProvinceArea) {
       this.buildCamTarget.set(primary.x, 0, primary.z);
     } else if (G.player) {
       this.buildCamTarget.copy(G.player.pos);
@@ -943,9 +963,6 @@ export class BuildModeManager {
   saveSession() {
     G.save?.write?.('build_mode_manual_save');
     this._sessionSnapshot = this._createSessionSnapshot();
-    if (G.world?.splat) {
-      this._initialSplatData = new Float32Array(G.world.splat.data);
-    }
     this.hasUnsavedChanges = false;
     G.audio?.play?.('ui_confirm');
     G.ui?.toast?.('Siedlungsbau & Wege dauerhaft gespeichert!', 2.5);
@@ -973,6 +990,7 @@ export class BuildModeManager {
       customStructures: JSON.parse(JSON.stringify(this.getStructuresState())),
       buildingPositions: JSON.parse(JSON.stringify(s.buildingPositions || {})),
       paintedGround: JSON.parse(JSON.stringify(s.paintedGround || {})),
+      fieldProps: JSON.parse(JSON.stringify(s.fieldProps || {})),
       resources: JSON.parse(JSON.stringify(G.settlement?.resources || {})),
       gold: G.character?.gold || 0,
     };
@@ -985,6 +1003,7 @@ export class BuildModeManager {
       s.customStructures = JSON.parse(JSON.stringify(snapshot.customStructures || []));
       s.buildingPositions = JSON.parse(JSON.stringify(snapshot.buildingPositions || {}));
       s.paintedGround = JSON.parse(JSON.stringify(snapshot.paintedGround || {}));
+      s.fieldProps = JSON.parse(JSON.stringify(snapshot.fieldProps || {}));
       if (snapshot.resources) {
         s.resources = JSON.parse(JSON.stringify(snapshot.resources));
       }
@@ -1006,10 +1025,8 @@ export class BuildModeManager {
     }
 
     // Restore splat data
-    if (this._initialSplatData && G.world?.splat) {
-      G.world.splat.data.set(this._initialSplatData);
-      G.world.splat.updateTexture();
-    }
+    this.refreshGroundPaint(true);
+    fieldProps.sync();
 
     // Resync pastures
     if (G.animals) {
@@ -1020,6 +1037,7 @@ export class BuildModeManager {
   }
 
   _applyStructureMove(rec, x, z, rot) {
+    if (rec.isFieldProp) { fieldProps.set(rec.propKey, { x, z, rot }); return; }
     if (rec.isTownStructure && G.townStructures) {
       G.townStructures.setStructurePosition(rec.structureId, x, z, rot);
       const inst = G.townStructures.instances?.get(rec.structureId);
@@ -1061,40 +1079,11 @@ export class BuildModeManager {
 
   applySavedGroundPaint(splat, areaId) {
     if (!splat) return;
-    const s = G.settlement?.getState ? G.settlement.getState() : (G.character?.settlement);
-    const strokes = s?.paintedGround?.[areaId];
-    if (!strokes || !Array.isArray(strokes) || strokes.length === 0) return;
-
-    const hasCustom = strokes.some((st) => isCustomGroundBrush(st.type));
-    const overlay = hasCustom ? ensureTerrainPaintOverlay(splat) : null;
-    if (overlay) overlay.clear();
-
-    for (const st of strokes) {
-      const r = st.radius || 2.5;
-      if (isCustomGroundBrush(st.type)) {
-        overlay?.paint(st.x, st.z, r, st.type);
-      } else {
-        overlay?.erase(st.x, st.z, r);
-        if (st.type === 'cobblestone') {
-          splat.circle(2, st.x, st.z, r, 1.0, 0.45, 'max');
-        } else if (st.type === 'dirt') {
-          splat.circle(2, st.x, st.z, r, 0.9, 0.45, 'sub');
-          splat.circle(1, st.x, st.z, r, 1.0, 0.45, 'max');
-        } else if (st.type === 'grass') {
-          splat.circle(2, st.x, st.z, r, 0.9, 0.45, 'sub');
-          splat.circle(1, st.x, st.z, r, 0.9, 0.45, 'sub');
-          splat.circle(0, st.x, st.z, r, 1.0, 0.45, 'max');
-        } else if (st.type === 'auto_mix') {
-          splat.circle(1, st.x, st.z, r * 1.0, 0.72, 0.55, 'max');
-          splat.circle(2, st.x, st.z, r * 0.6, 0.80, 0.50, 'max');
-        } else if (st.type === 'ash') {
-          splat.circle(2, st.x, st.z, r, 1.0, 0.45, 'sub');
-          splat.circle(1, st.x, st.z, r, 1.0, 0.45, 'sub');
-          splat.circle(0, st.x, st.z, r, 1.0, 0.45, 'sub');
-        }
-      }
-    }
-    splat.updateTexture();
+    const strokes = G.character?.settlement?.paintedGround?.[areaId] || [];
+    const overlay = strokes.some((st) => isCustomGroundBrush(st.type)) ? ensureTerrainPaintOverlay(splat) : splat._customOverlay || null;
+    overlay?.clear();
+    for (const st of strokes) this._stampGround(splat, overlay, st);
+    if (splat._texture) splat.updateTexture();
   }
 
   toggleGridSnap() {
@@ -1133,6 +1122,7 @@ export class BuildModeManager {
       target = targetOrUid;
     }
     if (!target || !target.record) return false;
+    if (target.locked) return this._refuse(target);
 
     const rec = target.record;
     const oldRot = rec.rot || 0;
@@ -1153,6 +1143,7 @@ export class BuildModeManager {
         if (rec.isCorePlot && G.settlement) {
           G.settlement.setPlotPosition(rec.plotId, rec.x, rec.z, targetRot);
         }
+        if (rec.isFieldProp) fieldProps.set(rec.propKey, { x: rec.x, z: rec.z, rot: targetRot });
         G.save?.write?.('build_mode_rotate_structure');
         G.events?.emit('buildmode:changed', { active: this.active });
       },
@@ -1167,6 +1158,7 @@ export class BuildModeManager {
         if (rec.isCorePlot && G.settlement) {
           G.settlement.setPlotPosition(rec.plotId, rec.x, rec.z, oldRot);
         }
+        if (rec.isFieldProp) fieldProps.set(rec.propKey, { x: rec.x, z: rec.z, rot: oldRot });
         G.save?.write?.('build_mode_rotate_structure');
         G.events?.emit('buildmode:changed', { active: this.active });
       },
@@ -1263,7 +1255,7 @@ export class BuildModeManager {
     }
 
     // 1. Moving a Core Settlement Plot or Town Structure in Emberwatch
-    if (this.movingRecord?.isCorePlot || this.movingRecord?.isTownStructure) {
+    if (this.movingRecord?.isCorePlot || this.movingRecord?.isTownStructure || this.movingRecord?.isFieldProp) {
       const srcGroup = this.movingRecord.group;
       if (srcGroup && srcGroup.children.length > 0) {
         const cloned = srcGroup.clone(true);
@@ -1306,6 +1298,13 @@ export class BuildModeManager {
     const bp = this.getSelectedBlueprint();
     if (!bp) return;
 
+    if (!this._kitsReady(bp)) {
+      this._ensureKitsLoaded([bp]).then(() => {
+        if (this.active && this.getSelectedBlueprint()?.id === bp.id) this._rebuildGhostMesh();
+      }).catch(() => {});
+      return;
+    }
+
     buildBlueprintMeshes(bp, this.ghostMeshContainer, { includeLight: false, includeFoundation: true, tint: this.selectedTint });
 
     // Apply hologram material to all children
@@ -1347,6 +1346,7 @@ export class BuildModeManager {
 
   _getMovingBlueprint(record = this.movingRecord) {
     if (!record) return null;
+    if (record.isFieldProp) return record.blueprint;
     if (record.isCorePlot) {
       const def = record.def || G.settlement?.getPlotDef?.(record.plotId) || {};
       const r = def.radius || 4.0;
@@ -1372,6 +1372,12 @@ export class BuildModeManager {
     return getBlueprintById(record.blueprintId);
   }
 
+  /** Baukosten eines Plans, mit dem Nachlass aus dem Meisterausbau (core/unlocks.js). */
+  costOf(bp) {
+    const mul = 1 - (G.unlocks?.bonus?.('buildCostPct') || 0) / 100;
+    return Object.fromEntries(Object.entries(bp?.cost || {}).map(([k, v]) => [k, Math.ceil(v * mul)]));
+  }
+
   /**
    * Returns all active territorial claims in the current area.
    */
@@ -1382,6 +1388,10 @@ export class BuildModeManager {
     const claims = [];
     const defaults = DEFAULT_VILLAGE_CLAIMS[areaId] || [];
     for (const c of defaults) {
+      if (c.isProvinceArea) {
+        claims.push({ ...c });
+        continue;
+      }
       const dynamicRadius = getClaimBoundaryRadius(c.id, c.radius || 28);
       claims.push({
         ...c,
@@ -1400,6 +1410,7 @@ export class BuildModeManager {
           z: st.z,
           halfSize: dynamicRadius,
           radius: dynamicRadius,
+          isWardstone: true,
         });
       }
     }
@@ -1548,7 +1559,7 @@ export class BuildModeManager {
               code: 'out_of_territory',
             };
           }
-          const tooCloseToWardstone = claims.some((c) => Math.hypot(x - c.x, z - c.z) < 22);
+          const tooCloseToWardstone = claims.some((c) => c.isWardstone && Math.hypot(x - c.x, z - c.z) < 22);
           if (tooCloseToWardstone) {
             return {
               valid: false,
@@ -1585,9 +1596,10 @@ export class BuildModeManager {
       ];
       for (const [px, pz] of checkPts) {
         if (!G.nav.isWalkable(px, pz)) {
+          const inWay = fieldProps.area === areaId ? fieldProps.blocker(px, pz, 0) : null;
           return {
             valid: false,
-            reason: 'Ungünstiger Baugrund (Klippe, Mauer oder unwegsames Gelände)',
+            reason: inWay ? `Im Weg: ${inWay.name}${inWay.locked() ? '' : ' (erst versetzen oder entfernen)'}` : 'Ungünstiger Baugrund (Klippe, Mauer oder unwegsames Gelände)',
             code: 'unwalkable',
           };
         }
@@ -1647,7 +1659,7 @@ export class BuildModeManager {
     }
 
     // 7. Resource check (bypassed if moving an already-built building)
-    if (!this.movingRecord && G.settlement && !G.settlement.canAfford(bp.cost)) {
+    if (!this.movingRecord && G.settlement && !G.settlement.canAfford(this.costOf(bp))) {
       return { valid: false, reason: 'Nicht genügend Rohstoffe für diesen Bauplan', code: 'cannot_afford' };
     }
 
@@ -1674,7 +1686,7 @@ export class BuildModeManager {
       if (this.hoveredDemolishRecord) {
         this.demolishStructure(this.hoveredDemolishRecord.record.uid);
       } else {
-        G.ui?.toast?.('Kein eigenes Bauwerk unter dem Mauszeiger zum Abreißen gefunden.', 2.0);
+        G.ui?.toast?.(this.lockedHover ? `${this.lockedHover.blueprint.name}: ${this.lockedHover.locked || 'lässt sich nur versetzen'}.` : 'Hier ist nichts, was sich entfernen lässt.', 2.0);
       }
       return;
     }
@@ -1712,8 +1724,8 @@ export class BuildModeManager {
 
         const buildImmediately = this.instantBuild || !!G.input?.shift || bp.category === 'decor';
         this.placeStructure(bp.id, x, z, this.targetRotation, { instant: buildImmediately });
-        // After placing: clear selection so nothing is attached to the cursor
-        this.selectBlueprint(null);
+        // After placing: clear selection so nothing is attached to the cursor (except in a series)
+        if (!this.repeatPlacement) this.selectBlueprint(null);
         return;
       }
     }
@@ -1825,8 +1837,13 @@ export class BuildModeManager {
     }
 
     if (!target) return false;
+    if (target.locked) return this._refuse(target);
 
-    if (target.isTownStructure) {
+    if (target.isFieldProp) {
+      target.group = fieldProps.ghostOf(target.def);
+      this.movingRecord = { ...target.record, blueprint: target.blueprint, def: target.def, group: target.group };
+      fieldProps.lift(target.propKey);
+    } else if (target.isTownStructure) {
       this.movingRecord = {
         ...target.record,
         isTownStructure: true,
@@ -1926,6 +1943,17 @@ export class BuildModeManager {
     if (!this.movingRecord || !this.movingOrigPos) return;
 
     const rec = this.movingRecord;
+    if (rec.isFieldProp) {
+      fieldProps.drop(rec.propKey);
+      G.ui?.toast?.(`Versetzen abgebrochen. ${rec.blueprint.name}: wieder am alten Platz.`, 2.2);
+      this.movingRecord = null;
+      this.movingOrigPos = null;
+      this.selectedBlueprintId = null;
+      this._rebuildGhostMesh();
+      this._updateGhostVisibility();
+      G.events?.emit('buildmode:changed', { active: this.active, movingRecord: null, selectedBlueprintId: null });
+      return;
+    }
     if (rec.isTownStructure && G.townStructures) {
       G.townStructures.setStructurePosition(rec.structureId, this.movingOrigPos.x, this.movingOrigPos.z, this.movingOrigPos.rot);
       const inst = G.townStructures.instances?.get(rec.structureId);
@@ -1990,8 +2018,9 @@ export class BuildModeManager {
     const bp = getBlueprintById(blueprintId);
     if (!bp) return null;
 
+    const cost = this.costOf(bp);
     if (!free && G.settlement && bp.cost) {
-      if (!G.settlement.canAfford(bp.cost)) {
+      if (!G.settlement.canAfford(cost)) {
         G.ui?.toast?.(`Nicht genügend Rohstoffe für ${bp.name}!`, 2.5);
         return null;
       }
@@ -2020,7 +2049,7 @@ export class BuildModeManager {
       name: `Bau: ${bp.name}`,
       do: () => {
         if (!free && bp.cost && G.settlement) {
-          G.settlement.spendResources(bp.cost);
+          G.settlement.spendResources(cost);
         }
         const list = this.getStructuresState();
         if (!list.some((s) => s.uid === record.uid)) {
@@ -2050,7 +2079,7 @@ export class BuildModeManager {
         if (idx >= 0) list.splice(idx, 1);
         if (bp.pastureDef) G.animals?.unregisterPasture?.(record.uid);
         if (bp.isWardstone && this.active) this._rebuildTerritoryRings();
-        if (!free && bp.cost && G.settlement) G.settlement.addResources(bp.cost);
+        if (!free && bp.cost && G.settlement) G.settlement.addResources(cost);
         G.save?.write?.('custom_building_undo_place');
         G.events?.emit('settlement:changed', { resources: G.settlement?.resources });
       },
@@ -2129,7 +2158,35 @@ export class BuildModeManager {
   /**
    * Demolishes a structure by UID and refunds 75% of its resource cost.
    */
+  /** Sagt, warum ein Objekt stehen bleibt. */
+  _refuse(target) {
+    G.audio?.play?.('ui_error');
+    G.ui?.toast?.(`${target.blueprint?.name || 'Das'}: ${target.locked || 'lässt sich nur versetzen'}.`, 2.4);
+    return false;
+  }
+
+  /** Etwas aus der Landschaft entfernen (Baum, Fels, Zaun ...). */
+  removeFieldProp(key) {
+    const e = fieldProps.entries.get(key);
+    if (!e) return false;
+    const t = fieldProps.target(e);
+    if (!t.removable) return this._refuse(t);
+    const at = { x: e.x, z: e.z, rot: e.rot };
+    this._clearDemolishHighlight();
+    this._clearMoveHighlight();
+    this.executeCommand({
+      type: 'clear',
+      name: `Entfernen: ${e.name}`,
+      do: () => { fieldProps.set(key, { gone: true }); G.save?.write?.('field_prop_remove'); },
+      undo: () => { fieldProps.set(key, at); G.save?.write?.('field_prop_undo'); },
+    });
+    G.fx?.burst?.('dust', at.x, 0.6, at.z, { count: 14 });
+    G.audio?.play?.('world_forge_hammer', { x: at.x, z: at.z });
+    return true;
+  }
+
   demolishStructure(uid) {
+    if (String(uid).startsWith('prop_')) return this.removeFieldProp(String(uid).slice(5));
     if (String(uid).startsWith('plot_') || String(uid).startsWith('town_')) {
       G.audio?.play?.('ui_error');
       G.ui?.toast?.('Historische Stadt- und Burggebäude können mit [V/M] versetzt, aber nicht abgerissen werden!', 3.0);
@@ -2146,7 +2203,7 @@ export class BuildModeManager {
     // Refund 75% of costs
     const refund = {};
     if (bp?.cost && G.settlement) {
-      for (const [k, val] of Object.entries(bp.cost)) {
+      for (const [k, val] of Object.entries(this.costOf(bp))) {
         const amount = Math.floor(val * 0.75);
         if (amount > 0) refund[k] = amount;
       }
@@ -2164,7 +2221,6 @@ export class BuildModeManager {
         if (bp?.pastureDef) G.animals?.unregisterPasture?.(record.uid);
         if (bp?.isWardstone && this.active) this._rebuildTerritoryRings();
         if (refund && G.settlement) {
-          if (refund.gold) G.character.gold = (G.character.gold || 0) + refund.gold;
           G.settlement.addResources(refund);
         }
         G.fx?.burst?.('dust', record.x, 0.8, record.z, { count: 22 });
@@ -2181,7 +2237,6 @@ export class BuildModeManager {
         if (bp?.pastureDef && record.state === 'built') G.animals?.registerPasture?.(record.uid, bp.pastureDef, record.x, record.z);
         if (bp?.isWardstone && this.active) this._rebuildTerritoryRings();
         if (refund && G.settlement) {
-          if (refund.gold) G.character.gold = Math.max(0, (G.character.gold || 0) - refund.gold);
           G.settlement.spendResources(refund);
         }
         G.save?.write?.('custom_building_undo_demolish');
@@ -2292,11 +2347,14 @@ export class BuildModeManager {
    * (essential for clicking tree foliage/crowns, roofs, and decorations), falling
    * back to 2D proximity search from ground coordinates.
    */
-  findStructureAtPointer(searchRadius = 4.0) {
+  findStructureAtPointer(searchRadius = 4.0, { props = true } = {}) {
+    const claims = props && this.active && fieldProps.area === G.world?.id ? this.getActiveTerritoryClaims() : null;
+    let prop = null;   // Gegenstand der Landschaft unter dem Zeiger; ein Bauwerk davor hat Vorrang
     if (G.cam?.camera && G.input?.mouse?.ndc) {
       try {
         const raycaster = new THREE.Raycaster();
         raycaster.setFromCamera(G.input.mouse.ndc, G.cam.camera);
+        if (claims) prop = fieldProps.hit(raycaster, claims);
         const testGroups = [];
         for (const sp of this.spawnedRecords.values()) {
           if (sp.group) testGroups.push(sp.group);
@@ -2309,6 +2367,7 @@ export class BuildModeManager {
         if (testGroups.length > 0) {
           const hits = raycaster.intersectObjects(testGroups, true);
           for (const hit of hits) {
+            if (prop && prop.distance < hit.distance) break;
             let curr = hit.object;
             while (curr) {
               if (curr.userData?.customStructureUid) {
@@ -2389,27 +2448,39 @@ export class BuildModeManager {
 
     const gx = this.cursorWorld?.x ?? G.input?.ground?.x ?? 0;
     const gz = this.cursorWorld?.z ?? G.input?.ground?.z ?? 0;
-    return this.findStructureAt(gx, gz, searchRadius);
+    if (prop) return fieldProps.target(prop.entry);
+    const near = this.findStructureAt(gx, gz, searchRadius);
+    const e = claims ? fieldProps.at(gx, gz, claims) : null;
+    if (e && !(near && Math.hypot(gx - near.record.x, gz - near.record.z) < (near.blueprint?.footprint?.radius || 2))) return fieldProps.target(e);
+    return near;
   }
 
   // ---------------------------------------------------------------------------
   // 3D SPAWNING & INTERACT HANDLES
   // ---------------------------------------------------------------------------
-  async _ensureKitsLoaded() {
-    if (this._kitsLoaded) return;
-    const extraPaths = getBlueprintAssetPaths();
-    await Promise.all([
-      loadKit(PROPS_GLB),
-      loadKit(TOWN_GLB),
-      loadKit(FIELDS_GLB),
-      ...extraPaths.map((p) => loadKit(p)),
-    ]);
-    this._kitsLoaded = true;
+  /** Die Modelle dieser Baupläne laden (dazu die drei Grundkästen). Alle Baupläne zusammen wären 66 MB. */
+  async _ensureKitsLoaded(blueprints = []) {
+    await preloadKits([PROPS_GLB, TOWN_GLB, FIELDS_GLB, ...getBlueprintAssetPaths(blueprints)]);
   }
 
+  _kitsReady(bp) {
+    return [PROPS_GLB, TOWN_GLB, FIELDS_GLB, ...getBlueprintAssetPaths([bp])].every((p) => isKitSettled(p));
+  }
+
+  /** Bauwerke des Gebiets aufstellen. Die Welt ruft das hinter dem Ladebildschirm auf, 'area:enter' danach noch einmal. */
   async onAreaEnter(areaId) {
-    this._loadedArea = areaId;
+    this.refreshGroundPaint();
+    if (fieldProps.area === areaId) fieldProps.sync();   // der Held kann ein schon gebautes Gebiet betreten (Titelbild)
+    const standing = this.getAreaStructures(areaId);
+    if (this._loadedArea === areaId && this.spawnedRecords.size === standing.length
+      && standing.every((r) => this.spawnedRecords.get(r.uid)?.record === r)) return this._entering;
+    this._entering = this._enterArea(areaId);
+    return this._entering;
+  }
+
+  async _enterArea(areaId) {
     this.clearAreaVisuals();
+    this._loadedArea = areaId;
     if (this.active) {
       this.setActive(false);
     }
@@ -2423,7 +2494,8 @@ export class BuildModeManager {
     const areaList = this.getAreaStructures(areaId);
     if (areaList.length === 0) return;
 
-    await this._ensureKitsLoaded();
+    await this._ensureKitsLoaded(areaList.map((r) => getBlueprintById(r.blueprintId)));
+    if (this._loadedArea !== areaId) return;
     for (const record of areaList) {
       this._spawnStructure3D(record, { animate: false });
     }
@@ -2441,6 +2513,7 @@ export class BuildModeManager {
     }
     this.spawnedRecords.clear();
     this.animating = [];
+    this._loadedArea = null;
   }
 
   _removeSpawnedStructure3D(uid) {
@@ -2450,7 +2523,7 @@ export class BuildModeManager {
     if (sp.interactHandle) sp.interactHandle.remove();
     if (sp.group) {
       if (sp.group.parent) sp.group.parent.remove(sp.group);
-      disposeHierarchy(sp.group, { verbose: false });
+      G.assets?.disposeObject(sp.group);   // nur Eigenes freigeben: die Modelle teilen sich alle Bauwerke
     }
     this.spawnedRecords.delete(uid);
   }
@@ -2460,6 +2533,13 @@ export class BuildModeManager {
 
     const bp = getBlueprintById(record.blueprintId);
     if (!bp) return null;
+
+    if (!this._kitsReady(bp)) {
+      // Modell noch unterwegs (frisch gewählter Bauplan): gleich noch einmal aufstellen, sobald es da ist
+      this._ensureKitsLoaded([bp]).then(() => {
+        if (this.spawnedRecords.get(record.uid)?.record === record) this._spawnStructure3D(record, { animate: false });
+      }).catch(() => {});
+    }
 
     if (G.scene && this.group.parent !== G.scene) {
       G.scene.add(this.group);
@@ -2651,6 +2731,8 @@ export class BuildModeManager {
         this.setDemolishMode(false);
       } else if (this.moveMode) {
         this.setMoveMode(false);
+      } else if (this.selectedBlueprintId) {
+        this.selectBlueprint(null);
       } else {
         this.setActive(false);
       }
@@ -2688,6 +2770,12 @@ export class BuildModeManager {
       this.toggleGridSnap();
       return;
     }
+    if (e.key === 'n' || e.key === 'N') {
+      e.preventDefault();
+      e.stopPropagation();
+      this.toggleRepeat();
+      return;
+    }
     if (e.key === 't' || e.key === 'T') {
       e.preventDefault();
       e.stopPropagation();
@@ -2713,6 +2801,9 @@ export class BuildModeManager {
     }
   }
 
+  /** Feste Objekte nur merken (Hinweis am Zeiger), nicht zum Anfassen anbieten. */
+  _unlocked(hit) { this.lockedHover = hit?.locked ? hit : null; return hit?.locked ? null : hit; }
+
   _clearDemolishHighlight() {
     if (this.hoveredDemolishRecord && this.hoveredDemolishRecord.savedMats) {
       for (const [mesh, origMat] of this.hoveredDemolishRecord.savedMats.entries()) {
@@ -2720,6 +2811,7 @@ export class BuildModeManager {
       }
       this.hoveredDemolishRecord.savedMats = null;
     }
+    if (this.hoveredDemolishRecord?.isFieldProp && this.hoveredDemolishRecord.group) this.hoveredDemolishRecord.group.visible = false;
     this.hoveredDemolishRecord = null;
   }
 
@@ -2736,6 +2828,7 @@ export class BuildModeManager {
       }
     });
     spawned.savedMats = map;
+    if (spawned.isFieldProp) spawned.group.visible = true;
     this.hoveredDemolishRecord = spawned;
   }
 
@@ -2746,6 +2839,7 @@ export class BuildModeManager {
       }
       this.hoveredMoveRecord.savedMats = null;
     }
+    if (this.hoveredMoveRecord?.isFieldProp && this.hoveredMoveRecord.group) this.hoveredMoveRecord.group.visible = false;
     this.hoveredMoveRecord = null;
   }
 
@@ -2762,6 +2856,7 @@ export class BuildModeManager {
       }
     });
     spawned.savedMats = map;
+    if (spawned.isFieldProp) spawned.group.visible = true;
     this.hoveredMoveRecord = spawned;
   }
 
@@ -2887,14 +2982,16 @@ export class BuildModeManager {
         };
       } else if (this.demolishMode) {
         const hit = this.findStructureAtPointer(4.0);
-        this._setDemolishHighlight(hit);
+        const no = hit?.isFieldProp && !hit.removable;
+        this.lockedHover = no ? hit : null;
+        this._setDemolishHighlight(no ? null : hit);
       } else if (this.movingRecord) {
         const bp = this._getMovingBlueprint();
         const check = this.validatePlacement(gx, gz, this.targetRotation, bp);
         this.lastValidation = check;
         this._updateGhostMaterial(check.valid);
       } else if (this.moveMode) {
-        const hit = this.findStructureAtPointer(4.0);
+        const hit = this._unlocked(this.findStructureAtPointer(4.0));
         this._setMoveHighlight(hit);
         if (hit) {
           this.lastValidation = {
@@ -2904,7 +3001,7 @@ export class BuildModeManager {
           };
         }
       } else {
-        const hit = this.findStructureAtPointer(4.0);
+        const hit = this._unlocked(this.findStructureAtPointer(4.0, { props: !this.selectedBlueprintId }));
         if (hit && hit.record?.state === 'constructing') {
           this._clearMoveHighlight();
           this.lastValidation = {
