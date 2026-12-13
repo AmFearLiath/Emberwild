@@ -153,51 +153,98 @@ def make_simple_mat(name, base_color, roughness=0.75, metallic=0.0, emission=Non
     return mat
 
 
+def _medieval_ashlar_masonry(size=512, seed=11):
+    """
+    Authentisches mittelalterliches Bruchstein- & Quader-Mauerwerk:
+    - Unregelmäßige Lagenhöhen und versetzte Steinbreiten (kein gleichförmiges Kachelmuster!)
+    - Feine organische Bruchkanten durch Multi-Oktav-Noise
+    - Warmer Kalkmörtel (kein hartes Schwarz-Weiß-Gitter!) mit natürlicher Verwitterung & Moosspuren
+    """
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
+    n_fine = _fbm(size, 18, 4, seed=seed)
+    n_med = _fbm(size, 6, 3, seed=seed + 12)
+    n_macro = _fbm(size, 3, 3, seed=seed + 29)
+    streak = _fbm(size, 12, 3, seed=seed + 41)
+
+    # 9 Lagen mit leicht variierender Höhe (organischer Verzug in Y)
+    rows = 9
+    y_warp = yy + (n_med - 0.5) * 0.018
+    row_idx = np.floor(y_warp * rows).astype(np.int32) % rows
+    fv = (y_warp * rows) - np.floor(y_warp * rows)
+
+    # Je Reihe unterschiedliche Steinzahl (3..5 Steine pro Kachelbreite) & individueller Versatz
+    cols_per_row = np.array([4, 3, 5, 4, 3, 4, 5, 3, 4], dtype=np.float32)
+    off_per_row = np.array([0.0, 0.37, 0.19, 0.61, 0.28, 0.74, 0.12, 0.53, 0.41], dtype=np.float32)
+    row_cols = cols_per_row[row_idx]
+    row_off = off_per_row[row_idx]
+
+    x_warp = xx * row_cols + row_off + (n_fine - 0.5) * 0.14
+    col_idx = np.floor(x_warp).astype(np.int32)
+    fu = x_warp - col_idx
+
+    mortar_u = np.minimum(fu, 1.0 - fu) / np.maximum(row_cols * 0.25, 0.75)
+    mortar_v = np.minimum(fv, 1.0 - fv)
+    edge = np.minimum(mortar_u * 1.15, mortar_v) + (n_fine - 0.5) * 0.032
+
+    # Weiche, natürliche Fuge statt scharfer schwarzer Linien
+    stone_mask = np.clip((edge - 0.022) / 0.048, 0.0, 1.0)
+    bevel_ao = np.clip((edge - 0.015) / 0.16, 0.80, 1.0)
+
+    block_hash = (((row_idx * 73856093) ^ (col_idx * 19349663)) & 0xFF).astype(np.float32) / 255.0
+    # Natürliche mittelalterliche Steinfarben: warmes Graubraun, verwitterter Sandstein & kühler Schiefergrau-Einschlag
+    base_val = (0.38 + block_hash * 0.12 + (n_macro - 0.5) * 0.10 + (n_med - 0.5) * 0.08 + (n_fine - 0.5) * 0.07 - streak * 0.05) * bevel_ao
+
+    # Subtile Farbnuance pro Steinblock (einige etwas wärmer/ocker, einige kühler/grau)
+    warm_shift = (((row_idx * 19 + col_idx * 37) & 0xF).astype(np.float32) / 15.0) - 0.5
+    r_st = base_val * (1.02 + warm_shift * 0.08)
+    g_st = base_val * (0.98 + warm_shift * 0.03)
+    b_st = base_val * (0.91 - warm_shift * 0.06)
+
+    # Dezentes Moos / Flechten in feuchten Fugen
+    moss = np.clip((n_med - 0.55) * 2.0, 0.0, 1.0) * (1.0 - stone_mask * 0.65) * 0.35
+    r_st = r_st * (1.0 - moss) + 0.22 * moss
+    g_st = g_st * (1.0 - moss) + 0.28 * moss
+    b_st = b_st * (1.0 - moss) + 0.16 * moss
+
+    # Warmer Kalkmörtel (~0.32 sRGB, harmoniert natürlich mit den Steinen!)
+    m_r, m_g, m_b = 0.32 + (n_fine - 0.5) * 0.05, 0.305 + (n_fine - 0.5) * 0.05, 0.28 + (n_fine - 0.5) * 0.04
+    albedo = np.stack([
+        r_st * stone_mask + m_r * (1.0 - stone_mask),
+        g_st * stone_mask + m_g * (1.0 - stone_mask),
+        b_st * stone_mask + m_b * (1.0 - stone_mask),
+    ], axis=-1)
+    height = stone_mask * (0.58 + 0.30 * n_fine + 0.12 * block_hash)
+    rough = np.clip(0.84 + (1.0 - stone_mask) * 0.12 - n_fine * 0.10, 0.66, 0.96)
+    return albedo, height, rough
+
+
+def _carved_stone_mat(name, base_rgb, size=256, seed=71, grain_scale=22, rough_base=0.80, metallic=0.02):
+    """Individuelle behauene Naturstein-Textur ohne Mauerfugen (für Sockel, Gesimse & Dekoobjekte)."""
+    n1 = _fbm(size, grain_scale, 4, seed=seed)
+    n2 = _fbm(size, 6, 3, seed=seed + 17)
+    speck = _value_noise(size, size, 48, seed=seed + 33)
+    shade = 0.84 + (n1 - 0.5) * 0.20 + (n2 - 0.5) * 0.14 + (speck - 0.5) * 0.10
+    col = np.stack([base_rgb[0] * shade, base_rgb[1] * shade, base_rgb[2] * shade], axis=-1)
+    hmap = 0.45 + 0.35 * n1 + 0.20 * speck
+    rmap = np.clip(rough_base + (n2 - 0.5) * 0.14 - (speck - 0.5) * 0.08, 0.45, 0.96)
+    return make_pbr_mat(name, col, hmap, rmap, metallic=metallic, normal_strength=2.2)
+
+
 def build_shared_materials(size=512):
-    """Erzeugt alle dunklen, hochstrukturierten PBR-Materialien für die aktuelle Szene."""
+    """Erzeugt mittelalterliche Burgmauer- und individuelle Naturstein-/Holz-/Metall-PBR-Materialien."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
 
-    # 1. NATÜRLICHES BURG-STEINMAUERWERK (warmer Naturstein-Grauton passend zum Hallstein-Stil!)
-    rows = 8
-    cols = 4
-    row_idx = np.floor(yy * rows).astype(np.int32)
-    row_off = (row_idx % 2) * 0.5
-    u_shifted = (xx * cols + row_off) % cols
-    col_idx = np.floor(u_shifted).astype(np.int32)
-    fu = u_shifted - col_idx
-    fv = (yy * rows) - row_idx
+    # 1. MITTELALTERLICHES BURG-STEINMAUERWERK (unregelmäßige Naturstein-Lagen, warmer Kalkmörtel)
+    albedo_stone, height_stone, rough_stone = _medieval_ashlar_masonry(size=size, seed=11)
+    m_stone = make_pbr_mat("MedievalCastleWall", albedo_stone, height_stone, rough_stone, metallic=0.02, normal_strength=2.8)
 
-    # Unregelmäßige Fugen & realistische Steinstruktur
-    n_fine = _fbm(size, 16, 4, seed=11)
-    n_med = _fbm(size, 6, 3, seed=23)
-    mortar_u = np.minimum(fu, 1.0 - fu)
-    mortar_v = np.minimum(fv, 1.0 - fv)
-    wobble = (n_fine - 0.5) * 0.028
-    edge = np.minimum(mortar_u * 1.15 + wobble, mortar_v + wobble)
-    stone_mask = np.clip((edge - 0.032) / 0.042, 0.0, 1.0)
-    # Leichte Kantenabdunklung (Ambient Occlusion um jeden Steinblock)
-    bevel_ao = np.clip((edge - 0.025) / 0.14, 0.72, 1.0)
-
-    # Pro Steinblock eigener warmer Naturstein-Ton (sRGB ~0.40 - 0.58, perfekt abgestimmt auf Hallstein!)
-    block_hash = (((row_idx * 73856093) ^ (col_idx * 19349663)) & 0xFF).astype(np.float32) / 255.0
-    block_tone = (0.40 + block_hash * 0.14 + (n_med - 0.5) * 0.08 + (n_fine - 0.5) * 0.06) * bevel_ao
-    moss = np.clip((n_med - 0.58) * 1.6, 0.0, 1.0) * (1.0 - stone_mask * 0.7)
-
-    r_st = block_tone * 1.04
-    g_st = block_tone * 0.98 + moss * 0.05
-    b_st = block_tone * 0.89
-    # Fugen in warmem Dunkelgrau (~0.19 sRGB), klar sichtbar als Schattenfuge
-    albedo_stone = np.stack([
-        r_st * stone_mask + 0.19 * (1.0 - stone_mask),
-        g_st * stone_mask + 0.185 * (1.0 - stone_mask),
-        b_st * stone_mask + 0.175 * (1.0 - stone_mask),
-    ], axis=-1)
-    height_stone = stone_mask * (0.62 + 0.28 * n_fine + 0.10 * block_hash)
-    rough_stone = np.clip(0.82 + (1.0 - stone_mask) * 0.14 - n_fine * 0.10, 0.65, 0.96)
-    m_stone = make_pbr_mat("DarkMasonry", albedo_stone, height_stone, rough_stone, metallic=0.03, normal_strength=2.6)
-
-    # 1b. GESIMS- & ZIERSTEIN (etwas heller, feiner behauener Sand-/Quaderstein)
-    albedo_trim = np.clip(albedo_stone * np.array([1.14, 1.12, 1.08]), 0.0, 1.0)
+    # 1b. BEHAUENER GESIMS- & SOCKELSTEIN (feiner mittelalterlicher Granit/Sandstein ohne laute Ziegelfugen)
+    n_trim = _fbm(size, 14, 4, seed=31)
+    n_trim_m = _fbm(size, 5, 3, seed=37)
+    trim_seam = np.clip(np.minimum((yy * 3.0) % 1.0, 1.0 - (yy * 3.0) % 1.0) / 0.025, 0.65, 1.0)
+    trim_shade = (0.44 + (n_trim - 0.5) * 0.10 + (n_trim_m - 0.5) * 0.08) * trim_seam
+    albedo_trim = np.stack([trim_shade * 1.03, trim_shade * 0.99, trim_shade * 0.92], axis=-1)
+    m_trim = make_pbr_mat("MedievalTrimStone", albedo_trim, trim_seam * (0.6 + 0.4 * n_trim), np.clip(0.80 - n_trim * 0.10, 0.62, 0.94), metallic=0.03, normal_strength=2.2)
     m_trim = make_pbr_mat("CarvedDarkStone", albedo_trim, height_stone * 0.80, np.clip(rough_stone - 0.06, 0.6, 0.94), metallic=0.05, normal_strength=2.1)
 
     # 2. SCHIEFERDACH (mittel-dunkler Blaugrau-Schiefer, klar erkennbare Schindeln, sRGB ~0.24 - 0.34)
@@ -585,10 +632,11 @@ def build_hallstein_tower():
 def build_decor_wind_vane():
     clear_scene()
     M = build_shared_materials(256)
+    m_pedestal = _carved_stone_mat("DecorGranitePedestal", (0.46, 0.45, 0.42), size=256, seed=301, grain_scale=24)
     root = bpy.data.objects.new("WindVaneRoot", None)
     bpy.context.scene.collection.objects.link(root)
 
-    make_cyl("Vane_Base", 0.50, 0.38, 0.60, 8, M["stone"], location=(0, 0, 0.30), parent=root, uv_scale=0.6)
+    make_cyl("Vane_Base", 0.50, 0.38, 0.60, 8, m_pedestal, location=(0, 0, 0.30), parent=root, uv_scale=0.6)
     make_cyl("Vane_Pole", 0.08, 0.06, 3.2, 8, M["iron"], location=(0, 0, 2.15), parent=root)
     spinner = bpy.data.objects.new("VaneSpinner", None)
     bpy.context.scene.collection.objects.link(spinner)
@@ -603,12 +651,13 @@ def build_decor_wind_vane():
 def build_decor_bell_stand():
     clear_scene()
     M = build_shared_materials(256)
+    m_footing = _carved_stone_mat("DecorMossyFooting", (0.39, 0.40, 0.35), size=256, seed=302, grain_scale=18)
     root = bpy.data.objects.new("BellStandRoot", None)
     bpy.context.scene.collection.objects.link(root)
 
     for sx in (-0.82, 0.82):
         make_box(f"Post_{sx:.1f}", 0.18, 0.18, 2.45, M["wood"], location=(sx, 0, 1.225), bevel=0.02, parent=root, uv_scale=0.6)
-        make_box(f"Foot_{sx:.1f}", 0.30, 0.88, 0.18, M["stone"], location=(sx, 0, 0.09), bevel=0.02, parent=root, uv_scale=0.6)
+        make_box(f"Foot_{sx:.1f}", 0.30, 0.88, 0.18, m_footing, location=(sx, 0, 0.09), bevel=0.02, parent=root, uv_scale=0.6)
     make_box("CrossBeam", 2.05, 0.22, 0.22, M["wood"], location=(0, 0, 2.42), bevel=0.02, parent=root, uv_scale=0.6)
     make_prism_roof("BellRoof", 2.25, 1.05, 0.55, M["slate"], location=(0, 0, 2.52), parent=root, uv_scale=0.6)
 
@@ -625,6 +674,7 @@ def build_decor_bell_stand():
 def build_decor_grindstone():
     clear_scene()
     M = build_shared_materials(256)
+    m_whetstone = _carved_stone_mat("DecorWhetstone", (0.56, 0.50, 0.38), size=256, seed=303, grain_scale=32, rough_base=0.88)
     root = bpy.data.objects.new("GrindstoneRoot", None)
     bpy.context.scene.collection.objects.link(root)
 
@@ -637,7 +687,7 @@ def build_decor_grindstone():
     bpy.context.scene.collection.objects.link(wheel)
     wheel.parent = root
     wheel.location = (0, 0, 1.02)
-    make_cyl("Wheel_Disc", 0.46, 0.46, 0.16, 20, M["trim"], location=(0, 0, 0), rotation=(math.pi / 2, 0, 0), parent=wheel, uv_scale=0.8)
+    make_cyl("Wheel_Disc", 0.46, 0.46, 0.16, 20, m_whetstone, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0), parent=wheel, uv_scale=0.8)
     make_cyl("Wheel_Axle", 0.05, 0.05, 0.72, 8, M["iron"], location=(0, 0, 0), rotation=(math.pi / 2, 0, 0), parent=wheel)
     make_box("Wheel_Crank", 0.22, 0.06, 0.06, M["iron"], location=(0.11, 0.38, 0), parent=wheel)
     export_glb("decor_grindstone.glb")
@@ -646,10 +696,11 @@ def build_decor_grindstone():
 def build_decor_resonance_lantern():
     clear_scene()
     M = build_shared_materials(256)
+    m_basalt = _carved_stone_mat("DecorBasaltBase", (0.28, 0.29, 0.31), size=256, seed=304, grain_scale=28, rough_base=0.76)
     root = bpy.data.objects.new("ResonanceLanternRoot", None)
     bpy.context.scene.collection.objects.link(root)
 
-    make_cyl("Post_Base", 0.36, 0.26, 0.38, 8, M["stone"], location=(0, 0, 0.19), parent=root, uv_scale=0.65)
+    make_cyl("Post_Base", 0.36, 0.26, 0.38, 8, m_basalt, location=(0, 0, 0.19), parent=root, uv_scale=0.65)
     make_cyl("Post_Shaft", 0.09, 0.07, 2.85, 8, M["iron"], location=(0, 0, 1.78), parent=root)
     make_box("Post_Arm", 0.82, 0.09, 0.09, M["iron"], location=(0.36, 0, 3.10), bevel=0.015, parent=root)
 

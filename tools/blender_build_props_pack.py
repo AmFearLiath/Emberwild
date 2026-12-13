@@ -122,24 +122,23 @@ def make_simple_mat(name, base_color, roughness=0.72, metallic=0.0, emission=Non
     return mat
 
 
+def _carved_stone_mat(name, base_rgb, size=256, seed=71, grain_scale=22, rough_base=0.78, metallic=0.02):
+    """Individuelle behauene Naturstein-Textur ohne Ziegel-Gitter."""
+    n1 = _fbm(size, grain_scale, 4, seed=seed)
+    n2 = _fbm(size, 6, 3, seed=seed + 17)
+    speck = _value_noise(size, size, 48, seed=seed + 33)
+    shade = 0.85 + (n1 - 0.5) * 0.18 + (n2 - 0.5) * 0.12 + (speck - 0.5) * 0.10
+    col = np.stack([base_rgb[0] * shade, base_rgb[1] * shade, base_rgb[2] * shade], axis=-1)
+    hmap = 0.45 + 0.35 * n1 + 0.20 * speck
+    rmap = np.clip(rough_base + (n2 - 0.5) * 0.14 - (speck - 0.5) * 0.08, 0.42, 0.95)
+    return make_pbr_mat(name, col, hmap, rmap, metallic=metallic, normal_strength=2.1)
+
+
 def build_materials(size=256):
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
 
-    # Warm natural castle stone (matches Hallstein!)
-    rows, cols = 6, 4
-    ri = np.floor(yy * rows).astype(np.int32)
-    us = (xx * cols + (ri % 2) * 0.5) % cols
-    ci = np.floor(us).astype(np.int32)
-    fu, fv = us - ci, (yy * rows) - ri
-    nf = _fbm(size, 12, 4, seed=11)
-    nm = _fbm(size, 6, 3, seed=23)
-    edge = np.minimum(np.minimum(fu, 1 - fu) * 1.15, np.minimum(fv, 1 - fv)) + (nf - 0.5) * 0.025
-    sm = np.clip((edge - 0.03) / 0.045, 0.0, 1.0)
-    ao = np.clip((edge - 0.02) / 0.14, 0.74, 1.0)
-    bh = (((ri * 73856093) ^ (ci * 19349663)) & 0xFF).astype(np.float32) / 255.0
-    bt = (0.42 + bh * 0.14 + (nm - 0.5) * 0.08 + (nf - 0.5) * 0.05) * ao
-    al_st = np.stack([bt * 1.04 * sm + 0.20 * (1 - sm), bt * 0.98 * sm + 0.195 * (1 - sm), bt * 0.90 * sm + 0.185 * (1 - sm)], axis=-1)
-    m_stone = make_pbr_mat("WarmStone", al_st, sm * (0.65 + 0.35 * nf), np.clip(0.84 - nf * 0.12, 0.65, 0.96), 0.03, 2.3)
+    # Behauener mittelalterlicher Kalk- & Sandstein (ohne lautes Ziegelgitter!)
+    m_stone = _carved_stone_mat("CarvedLimestone", (0.50, 0.47, 0.42), size=size, seed=11, grain_scale=20, rough_base=0.80)
 
     # Warm oak timber
     pi = np.floor(yy * 6).astype(np.int32)
@@ -297,13 +296,14 @@ def build_tavern_table():
 def build_flower_planter():
     clear_scene()
     M = build_materials(256)
+    m_planter = _carved_stone_mat("PlanterSandstone", (0.54, 0.48, 0.39), size=256, seed=401, grain_scale=18, rough_base=0.84)
     rng = random.Random(7)
     root = bpy.data.objects.new("FlowerPlanterRoot", None)
     bpy.context.scene.collection.objects.link(root)
 
-    box("Trough_Base", 1.85, 0.82, 0.18, M["stone"], (0, 0, 0.09), bevel=0.03, parent=root)
-    box("Trough_Body", 1.72, 0.72, 0.48, M["stone"], (0, 0, 0.40), bevel=0.03, parent=root)
-    box("Trough_Rim", 1.88, 0.86, 0.10, M["stone"], (0, 0, 0.66), bevel=0.02, parent=root)
+    box("Trough_Base", 1.85, 0.82, 0.18, m_planter, (0, 0, 0.09), bevel=0.03, parent=root)
+    box("Trough_Body", 1.72, 0.72, 0.48, m_planter, (0, 0, 0.40), bevel=0.03, parent=root)
+    box("Trough_Rim", 1.88, 0.86, 0.10, m_planter, (0, 0, 0.66), bevel=0.02, parent=root)
     box("Soil", 1.56, 0.56, 0.10, M["soil"], (0, 0, 0.64), bevel=0.0, parent=root)
 
     # Üppige Blattbüschel & bunte Ardun-Blüten
@@ -346,14 +346,15 @@ def build_herb_rack():
 def build_stone_fountain():
     clear_scene()
     M = build_materials(256)
+    m_fountain = _carved_stone_mat("FountainTravertine", (0.56, 0.55, 0.52), size=256, seed=402, grain_scale=26, rough_base=0.64)
     root = bpy.data.objects.new("StoneFountainRoot", None)
     bpy.context.scene.collection.objects.link(root)
 
-    cyl("Basin_Step", 2.15, 2.05, 0.22, 8, M["stone"], (0, 0, 0.11), (0, 0, math.pi / 8), parent=root, uv=0.45)
-    cyl("Basin_Wall", 1.82, 1.82, 0.68, 8, M["stone"], (0, 0, 0.52), (0, 0, math.pi / 8), parent=root, uv=0.45)
+    cyl("Basin_Step", 2.15, 2.05, 0.22, 8, m_fountain, (0, 0, 0.11), (0, 0, math.pi / 8), parent=root, uv=0.45)
+    cyl("Basin_Wall", 1.82, 1.82, 0.68, 8, m_fountain, (0, 0, 0.52), (0, 0, math.pi / 8), parent=root, uv=0.45)
     cyl("WaterSurface", 1.62, 1.62, 0.08, 16, M["water"], (0, 0, 0.84), parent=root)
-    cyl("CenterPillar", 0.42, 0.32, 1.65, 8, M["stone"], (0, 0, 1.25), parent=root, uv=0.5)
-    cyl("UpperBowl", 0.34, 0.78, 0.34, 12, M["stone"], (0, 0, 2.05), parent=root, uv=0.5)
+    cyl("CenterPillar", 0.42, 0.32, 1.65, 8, m_fountain, (0, 0, 1.25), parent=root, uv=0.5)
+    cyl("UpperBowl", 0.34, 0.78, 0.34, 12, m_fountain, (0, 0, 2.05), parent=root, uv=0.5)
     cyl("UpperWater", 0.64, 0.64, 0.06, 12, M["water"], (0, 0, 2.21), parent=root)
     cyl("SpireBase", 0.24, 0.14, 0.48, 8, M["bronze"], (0, 0, 2.42), parent=root)
     sphere("WaterCrystal", 0.20, M["crystal"], (0, 0, 2.86), (0.75, 0.75, 1.65), parent=root, sub=1)
@@ -472,13 +473,14 @@ def build_training_dummy():
 def build_sundial_pedestal():
     clear_scene()
     M = build_materials(256)
+    m_marble = _carved_stone_mat("SundialMarble", (0.62, 0.60, 0.56), size=256, seed=403, grain_scale=30, rough_base=0.58)
     root = bpy.data.objects.new("SundialRoot", None)
     bpy.context.scene.collection.objects.link(root)
 
-    cyl("Step1", 0.72, 0.66, 0.18, 8, M["stone"], (0, 0, 0.09), parent=root)
-    cyl("Step2", 0.52, 0.46, 0.16, 8, M["stone"], (0, 0, 0.26), parent=root)
-    cyl("Shaft", 0.24, 0.20, 0.92, 8, M["stone"], (0, 0, 0.80), parent=root)
-    cyl("TopSlab", 0.44, 0.48, 0.12, 8, M["stone"], (0, 0, 1.32), parent=root)
+    cyl("Step1", 0.72, 0.66, 0.18, 8, m_marble, (0, 0, 0.09), parent=root)
+    cyl("Step2", 0.52, 0.46, 0.16, 8, m_marble, (0, 0, 0.26), parent=root)
+    cyl("Shaft", 0.24, 0.20, 0.92, 8, m_marble, (0, 0, 0.80), parent=root)
+    cyl("TopSlab", 0.44, 0.48, 0.12, 8, m_marble, (0, 0, 1.32), parent=root)
     cyl("BronzeDial", 0.36, 0.36, 0.04, 18, M["bronze"], (0, 0, 1.40), parent=root)
     box("Gnomon", 0.03, 0.32, 0.26, M["bronze"], (0, 0.04, 1.54), (0.52, 0, 0), parent=root, bevel=0.004)
     export_glb("decor_sundial_pedestal.glb")
