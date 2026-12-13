@@ -52,17 +52,17 @@ const PRESETS = {
   aura_titan_dust: veil([0x8a6a3a, 0x6f5430], 0x3a2c18, { gravity: 0.05, dir: 'flat', alpha: 0.24 }), aura_titan_mote: mote([0xffd24a, 0xffb020], 0xc06000, { size: [0.085, 0.02], gravity: -0.5 }),
 };
 
-// zone: wo am Körper; rate: Partikel je Sekunde bei voller Stärke; from: ab dieser Stärke
+// zone: wo am Körper; rate: Partikel je Sekunde bei voller Stärke (dezent & edel, damit die Adern in der Haut klar sichtbar bleiben)
 const STYLES = {
-  arcane: { pattern: 'sheen', color: 0x5f86ff, color2: 0xa070ff, trail: 'aura_arcane_trail', emit: [['aura_arcane_mote', 'all', 26], ['aura_arcane_star', 'all', 5]] },
-  gold: { pattern: 'sheen', color: 0xffc050, color2: 0xfff0b8, trail: 'aura_gold_trail', emit: [['aura_gold_mote', 'all', 22], ['aura_gold_star', 'all', 11]] },
-  blaze: { pattern: 'ember', color: 0xff6a18, color2: 0xffc050, trail: 'aura_ember_trail', emit: [['aura_ember_flame', 'top', 85], ['aura_ember_mote', 'all', 20]] },
-  holy: { pattern: 'sheen', color: 0xffb848, color2: 0xfff2cc, trail: 'aura_gold_trail', emit: [['aura_holy_flame', 'top', 75], ['aura_gold_mote', 'all', 20], ['aura_gold_star', 'all', 12]] },
-  shadow: { pattern: 'shadow', color: 0x8a30ff, color2: 0xd06cff, trail: 'aura_shadow_trail', dark: 0.55, emit: [['aura_shadow_veil', 'all', 30], ['aura_shadow_wisp', 'top', 65], ['aura_shadow_mote', 'all', 12]] },
-  ember: { pattern: 'ember', color: 0xff5a10, color2: 0xffb040, trail: 'aura_ember_trail', emit: [['aura_ember_flame', 'top', 110], ['aura_ember_mote', 'all', 24], ['aura_ember_smoke', 'top', 4]] },
-  frost: { pattern: 'frost', color: 0x6fc8ff, color2: 0xdff8ff, trail: 'aura_frost_trail', emit: [['aura_frost_mist', 'legs', 12], ['aura_frost_star', 'all', 12], ['aura_frost_flake', 'top', 14]] },
-  crystal: { pattern: 'crystal', color: 0x30e8bc, color2: 0xc0fff0, trail: 'aura_crystal_trail', emit: [['aura_crystal_shard', 'all', 16], ['aura_crystal_star', 'all', 12]] },
-  titan: { pattern: 'titan', color: 0xffb020, color2: 0xffe080, trail: 'aura_gold_trail', emit: [['aura_titan_dust', 'legs', 10], ['aura_titan_mote', 'all', 24], ['aura_gold_star', 'all', 5]] },
+  arcane: { pattern: 'sheen', color: 0x56a8ff, color2: 0xd0e8ff, trail: 'aura_arcane_trail', emit: [['aura_arcane_mote', 'all', 10], ['aura_arcane_star', 'all', 6]] },
+  gold: { pattern: 'sheen', color: 0xffb838, color2: 0xfff0b0, trail: 'aura_gold_trail', emit: [['aura_gold_mote', 'all', 10], ['aura_gold_star', 'all', 8]] },
+  blaze: { pattern: 'ember', color: 0xff6a18, color2: 0xffd060, trail: 'aura_ember_trail', emit: [['aura_ember_mote', 'all', 14], ['aura_gold_star', 'all', 6]] },
+  holy: { pattern: 'sheen', color: 0xffc448, color2: 0xfff6d2, trail: 'aura_gold_trail', emit: [['aura_gold_mote', 'all', 12], ['aura_gold_star', 'all', 10]] },
+  shadow: { pattern: 'shadow', color: 0x9b3cff, color2: 0xe688ff, trail: 'aura_shadow_trail', dark: 0.25, emit: [['aura_shadow_mote', 'all', 12], ['aura_arcane_star', 'all', 6]] },
+  ember: { pattern: 'ember', color: 0xff5a10, color2: 0xffc850, trail: 'aura_ember_trail', emit: [['aura_ember_mote', 'all', 16], ['aura_ember_flame', 'top', 14]] },
+  frost: { pattern: 'frost', color: 0x4cc4ff, color2: 0xe0f8ff, trail: 'aura_frost_trail', emit: [['aura_frost_star', 'all', 10], ['aura_frost_flake', 'top', 8]] },
+  crystal: { pattern: 'crystal', color: 0x26e8b8, color2: 0xc8fff2, trail: 'aura_crystal_trail', emit: [['aura_crystal_shard', 'all', 8], ['aura_crystal_star', 'all', 10]] },
+  titan: { pattern: 'titan', color: 0xffb828, color2: 0xffe890, trail: 'aura_gold_trail', emit: [['aura_titan_mote', 'all', 14], ['aura_gold_star', 'all', 6]] },
 };
 const RARITY_STYLE = { magic: 'arcane', rare: 'gold', legendary: 'blaze', unique: 'holy' };
 
@@ -73,7 +73,7 @@ function ready() {
   return true;
 }
 
-// ------------------------------------------------------------------ Fell
+// ------------------------------------------------------------------ Fell (Eingebettete Subsurface-Adern)
 const FUR_PARS = /* glsl */`
   uniform float uTime; uniform float uAuI; uniform float uAuSeed; uniform int uAuKind; uniform vec3 uAuA; uniform vec3 uAuB;
   varying vec3 vAuP;
@@ -81,65 +81,100 @@ const FUR_PARS = /* glsl */`
   float auN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
     return mix(mix(mix(auH(i), auH(i + vec3(1,0,0)), f.x), mix(auH(i + vec3(0,1,0)), auH(i + vec3(1,1,0)), f.x), f.y),
                mix(mix(auH(i + vec3(0,0,1)), auH(i + vec3(1,0,1)), f.x), mix(auH(i + vec3(0,1,1)), auH(i + vec3(1,1,1)), f.x), f.y), f.z); }
+  float auFbm(vec3 p) { return auN(p) * 0.58 + auN(p * 2.07 + 11.3) * 0.28 + auN(p * 4.19 + 23.7) * 0.14; }
 `;
 const FUR_MAIN = /* glsl */`
   #include <emissivemap_fragment>
-  {
+  if (uAuI > 0.01) {
     float t = uTime + uAuSeed * 40.0;
     float fr = 1.0 - saturate(dot(normalize(vViewPosition), normal));
-    float slow = auN(vAuP * 3.8 + vec3(0.0, -t * 0.22, t * 0.10));
-    float fine = auN(vAuP * 12.5 + vec3(slow * 1.8, -t * 0.18, 0.0));
-    float pulse = 0.76 + 0.24 * sin(t * 1.8 + vAuP.z * 2.2);
 
-    // Eingebettete magische Adern-Unterstruktur unter normaler Haut/Fell (wie leuchtende Subsurface-Adern)
-    float veinDist = abs(auN(vAuP * 6.5 + slow * 1.45 + 7.0) - 0.5);
-    float capDist = abs(auN(vAuP * 14.0 - slow * 0.85 + 19.0) - 0.5);
-    float veinCore = smoothstep(0.038, 0.005, veinDist);
-    float capCore = smoothstep(0.022, 0.004, capDist) * 0.45;
-    float subHalo = smoothstep(0.14, 0.015, veinDist);
-    float flow = smoothstep(0.25, 0.88, auN(vAuP * 2.4 - vec3(0.0, t * 0.38, t * 0.22)));
+    // Anatomisch entlang des Körpers fließendes Domain-Warped Adern-Geflecht (Rücken, Flanken, Schultern, Läufe)
+    vec3 pBody = vAuP * vec3(3.1, 2.1, 4.6) + vec3(uAuSeed * 7.0, 0.0, 0.0);
+    vec3 warp = vec3(
+      auN(pBody * 1.15 + vec3(0.0, -t * 0.08, 0.0)),
+      auN(pBody * 1.15 + vec3(13.7, 5.2, t * 0.06)),
+      auN(pBody * 1.15 + vec3(29.3, -4.1, 17.9))
+    ) - 0.5;
 
-    vec3 veinCol = mix(uAuA, uAuB, 0.35 + 0.65 * fine);
+    // Haupt-Adernkanäle + feine Seiten-Verzweigungen
+    float fMain = auFbm(pBody * 1.45 + warp * 1.65);
+    float fSub  = auFbm(pBody * 2.85 - warp * 1.25 + 19.4);
+    float dMain = abs(fMain - 0.5);
+    float dSub  = abs(fSub  - 0.5);
+
+    // Skalierung der Adernbreite & Dichte anhand des Tier-Levels / der Stärke (uAuI: 0.25 .. 1.0)
+    float wGroove = mix(0.055, 0.105, uAuI);
+    float wCore   = mix(0.018, 0.040, uAuI);
+
+    // Tiefer, dunkler Hautkanal (erzeugt den realistischen Kontrast der Einbettung in normalem Fell!)
+    float grooveMain = smoothstep(wGroove, wGroove * 0.18, dMain);
+    float grooveSub  = smoothstep(wGroove * 0.55, wGroove * 0.10, dSub) * smoothstep(0.32, 0.85, uAuI) * 0.72;
+    float groove     = max(grooveMain, grooveSub);
+
+    // Leuchtender Energiekern genau in der Mitte des dunklen Kanals
+    float coreMain = smoothstep(wCore, wCore * 0.12, dMain);
+    float coreSub  = smoothstep(wCore * 0.52, wCore * 0.08, dSub) * smoothstep(0.35, 0.85, uAuI) * 0.75;
+    float core     = max(coreMain, coreSub);
+
+    // Sanfter Unterhaut-Durchschein (Subsurface Halo) an den Rändern des Kanals
+    float subHalo = smoothstep(wGroove * 1.55, wCore * 0.5, dMain) * 0.45;
+
+    // Organischer Energie-Fluss & feine Sternen-Funken IM Adernkanal (wie Sternenstaub unter der Haut)
+    float wave = 0.55 + 0.45 * sin(vAuP.z * 5.2 + vAuP.y * 2.6 - t * 2.1 + fMain * 6.0);
+    float fine = auN(vAuP * 22.0 + warp * 3.0);
+    vec3 starCell = floor(vAuP * 48.0);
+    float starH = auH(starCell);
+    float starTwinkle = step(0.935, starH) * pow(0.5 + 0.5 * sin(t * 3.2 + starH * 628.0), 4.0) * groove;
+
+    // 1) Normale Haut/Fell bleibt außerhalb der Adern 100% unverändert!
+    //    Nur IM Adernkanal selbst wird die Haut tief abgedunkelt, damit das Leuchten plastisch eingebettet wirkt.
+    float darkDepth = groove * mix(0.62, 0.88, uAuI);
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.14 + uAuA * 0.08, darkDepth);
+    roughnessFactor = mix(roughnessFactor, 0.24, groove * 0.75);
+
+    // 2) Farbiges Unterhaut-Leuchten entlang der Adern (je nach Element / Seltenheit / Mutation)
+    vec3 colA = uAuA;
+    vec3 colB = uAuB;
     vec3 glow = vec3(0.0);
 
-    // Subtile Unterhaut-Färbung direkt entlang der Adern (die restliche Haut/Fell bleibt 100% natürlich!)
-    diffuseColor.rgb = mix(diffuseColor.rgb, uAuA * 0.72, subHalo * 0.32 * uAuI);
-
-    if (uAuKind == 0) {                       // Arkan / Selten / Legendär / Einzigartig: feine leuchtende Äther-Adern
-      float wave = 0.55 + 0.45 * sin(vAuP.z * 3.2 + vAuP.y * 1.8 - t * 1.6 + slow * 2.4);
-      glow = veinCol * (veinCore * (0.55 + 0.65 * wave) + capCore * 0.5 + subHalo * 0.16 * wave);
-    } else if (uAuKind == 1) {                // Schatten: tiefe violette Adern unter normalem Fell
-      glow = mix(uAuA, uAuB, fine) * (veinCore * (0.65 + 0.65 * flow) + capCore * 0.45 + subHalo * 0.18 * flow);
-    } else if (uAuKind == 2) {                // Glut: glühende Magma-Adern unter der Haut
-      float heat = smoothstep(0.32, 0.85, auN(vAuP * 3.0 - vec3(0.0, t * 0.50, 0.0)));
-      glow = mix(uAuA, uAuB, veinCore * 0.7) * (veinCore * (0.55 + 0.75 * heat) + capCore * 0.45 + subHalo * 0.20 * heat);
-    } else if (uAuKind == 3) {                // Frost: eisblaue Kristall-Adern + dezentes Glitzern entlang der Adern
-      vec3 c = floor(vAuP * 44.0); float tw = auH(c);
-      float sparkle = step(0.968, tw) * pow(0.5 + 0.5 * sin(t * 2.5 + tw * 400.0), 6.0) * subHalo;
-      glow = veinCol * (veinCore * 0.95 + capCore * 0.45 + subHalo * 0.18) + uAuB * sparkle * 0.9;
-    } else if (uAuKind == 4) {                // Kristall: geometrische Facetten-Adern unter normalem Fell
-      vec3 q = vAuP * 7.5, ip = floor(q), fp = fract(q); float f1 = 9.0, f2 = 9.0;
+    if (uAuKind == 4) { // Kristall: geometrische Facetten-Adern in normaler Haut
+      vec3 q = vAuP * 6.8, ip = floor(q), fp = fract(q); float f1 = 9.0, f2 = 9.0;
       for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
         vec3 g = vec3(float(x), float(y), float(z)); float h = auH(ip + g);
         float d = length(g + vec3(h, fract(h * 17.3), fract(h * 71.7)) - fp);
         if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d;
       }
-      float facetVein = smoothstep(0.055, 0.008, f2 - f1);
-      float facetHalo = smoothstep(0.14, 0.015, f2 - f1);
-      glow = mix(uAuA, uAuB, flow) * (facetVein * (0.65 + 0.55 * slow) + facetHalo * 0.16);
-    } else {                                  // Titan: goldene aufsteigende Adern unter der Haut
-      float wave = pow(0.5 + 0.5 * sin(vAuP.y * 3.5 - t * 1.7 + slow * 1.5), 3.0);
-      glow = mix(uAuA, uAuB, wave) * (veinCore * (0.55 + 0.75 * wave) + capCore * 0.4 + subHalo * 0.18 * wave);
+      float fEdge = smoothstep(0.065, 0.008, f2 - f1);
+      float fGroove = smoothstep(0.11, 0.02, f2 - f1);
+      diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.18 + colA * 0.08, fGroove * 0.85 * uAuI);
+      glow = mix(colA, colB, wave) * (fEdge * (1.25 + 0.65 * wave) + fGroove * 0.24) + colB * starTwinkle * 1.4;
+    } else if (uAuKind == 2) { // Glut: glühende Magma-Adern mit heißem Kern
+      float heat = smoothstep(0.28, 0.86, auN(vAuP * 3.4 - vec3(0.0, t * 0.55, 0.0)));
+      glow = mix(colA, colB, core * 0.8) * (core * (1.15 + 0.95 * heat) + subHalo * 0.35 * heat) + colB * starTwinkle * 1.2;
+    } else if (uAuKind == 3) { // Frost: eisblaue Kristall-Adern + starkes Sternen-Glitzern in den Kanälen
+      glow = mix(colA, colB, 0.3 + 0.7 * fine) * (core * (1.2 + 0.55 * wave) + subHalo * 0.32) + colB * starTwinkle * 2.1;
+    } else if (uAuKind == 5) { // Titan: goldene, von den Läufen aufsteigende Energie-Adern
+      float rise = pow(0.5 + 0.5 * sin(vAuP.y * 4.5 - t * 1.9 + fMain * 3.0), 2.5);
+      glow = mix(colA, colB, rise) * (core * (1.15 + 0.85 * rise) + subHalo * 0.32 * rise) + colB * starTwinkle * 1.4;
+    } else { // Arkan / Selten / Legendär / Einzigartig / Schatten: leuchtende Adernbahnen mit Sternen-Unterstruktur
+      glow = mix(colA, colB, 0.25 + 0.75 * core) * (core * (1.15 + 0.75 * wave) + subHalo * 0.30 * wave) + colB * starTwinkle * 1.8;
     }
 
-    // Minimaler Randakzent nur entlang der Adern (kein Ganzkörper-Überstrahlen)
-    glow += veinCol * pow(fr, 4.0) * subHalo * 0.22 * pulse;
-    glow *= pulse;
+    // Subtiler Rand-Schimmer ausschließlich entlang der eingebetteten Adern
+    glow += mix(colA, colB, 0.5) * pow(fr, 3.2) * groove * 0.45;
 
+    // Leuchtende Augen (Markierung aus refine_animals.py: vColor.a < 0.5)
     #ifdef USE_COLOR_ALPHA
-      if (vColor.a < 0.5) glow = mix(uAuA, uAuB, 0.35) * (0.95 + 0.25 * sin(t * 3.0));      // Augen (Markierung aus refine_animals.py)
+      if (vColor.a < 0.5) {
+        diffuseColor.rgb = mix(colA, colB, 0.5);
+        glow = mix(colA, colB, 0.65) * (1.75 + 0.35 * sin(t * 2.8));
+      }
     #endif
-    totalEmissiveRadiance += glow * uAuI;
+
+    // Level-abhängige Helligkeit: schon ab Tier I Magisch / Tier II klar lesbar, auf Tier IV-V majestätisch
+    float emitScale = mix(0.68, 1.45, uAuI);
+    totalEmissiveRadiance += glow * emitScale;
   }
 `;
 
@@ -150,11 +185,11 @@ function enchant(material, U) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uAuS; varying vec3 vAuP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAuP = position * uAuS;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FUR_PARS).replace('#include <emissivemap_fragment>', FUR_MAIN);
   };
-  m.customProgramCacheKey = () => 'animalAura';
+  m.customProgramCacheKey = () => 'animalAuraV2';
   return m;
 }
 
-// ------------------------------------------------------------------ Bodenschimmer
+// ------------------------------------------------------------------ Bodenschimmer (Konzentrische Äther-Ringe)
 let discGeo = null;
 function groundDisc(U, dark) {
   discGeo ??= new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
@@ -164,13 +199,16 @@ function groundDisc(U, dark) {
     fragmentShader: `uniform float uTime, uAuI, uAuSeed, uDark; uniform vec3 uAuA, uAuB; varying vec2 vP; ${FOG_FRAG} ${NOISE_GLSL}
       void main() {
         float d = length(vP); if (d > 1.0) discard;
-        float t = uTime * 0.35 + uAuSeed * 20.0, a = d * 2.6 - t;                       // Schlieren drehen sich nach innen
-        vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a)) * vP;
-        float n = fxFbm(q * 3.2 + uAuSeed * 9.0), streak = smoothstep(0.42, 0.78, n), fall = (1.0 - d) * (1.0 - d);
-        vec3 c = mix(uAuA, uAuB, streak * 0.6) * (fall * 0.3 + streak * smoothstep(1.0, 0.35, d) * 0.4);
-        float al = uDark * smoothstep(1.0, 0.2, d) * (0.45 + 0.55 * n);
+        float t = uTime * 0.45 + uAuSeed * 20.0;
+        // Feine konzentrische Wellen-Ringe unter dem Tier (wie leuchtende Wasser-/Ätherkreise)
+        float ring1 = smoothstep(0.06, 0.0, abs(fract(d * 3.0 - t * 0.35) - 0.5)) * smoothstep(1.0, 0.15, d);
+        float ringOuter = smoothstep(0.045, 0.0, abs(d - 0.82)) * 0.85;
+        float n = fxFbm(vP * 3.6 + vec2(t * 0.18, -t * 0.12));
+        float softPool = (1.0 - d) * (1.0 - d) * (0.22 + 0.18 * n);
+        vec3 c = mix(uAuA, uAuB, ring1 * 0.7 + ringOuter * 0.5) * (softPool + ring1 * 0.52 + ringOuter * 0.45);
+        float al = uDark * smoothstep(1.0, 0.25, d) * 0.25;
         float k = uAuI * (1.0 - vFog);
-        gl_FragColor = vec4(c * k * (1.0 - 0.8 * uDark), al * k);      // dunkle Auren glimmen schwächer, sonst versinkt das Tier darin
+        gl_FragColor = vec4(c * k, al * k);
       }`,
     transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
   }));
@@ -204,12 +242,11 @@ const _v = new THREE.Vector3(), _opts = { count: 1, vel: { x: 0, y: 0, z: 0 }, s
 export function auraOf(animal) {
   const mut = (animal.genetics?.mutations || []).filter((m) => STYLES[m]);
   const tierVal = Math.max(1, animal.tier || 1);
-  const tierPower = (tierVal - 1) * 0.16;               // Tier I: 0, Tier II: 0.16, Tier III: 0.32, Tier IV: 0.48, Tier V: 0.64
-  const lvBonus = Math.min(0.24, (Math.max(1, animal.level || 1) - 1) * 0.02);
+  const tierPower = (tierVal - 1) * 0.20;               // Tier I: 0, Tier II: 0.20, Tier III: 0.40, Tier IV: 0.60, Tier V: 0.80
+  const lvBonus = Math.min(0.25, (Math.max(1, animal.level || 1) - 1) * 0.025);
   const rar = RARITY_POWER[animal.rarity] || 0;
   if (!mut.length && !rar && tierVal <= 1 && (animal.level || 1) <= 1) return null;
-  const power = Math.min(1, (mut.length ? 0.34 : 0.0) + tierPower + lvBonus + rar * 0.65);
-  if (power <= 0.05) return null;
+  const power = Math.min(1, Math.max(0.32, (mut.length ? 0.38 : 0.0) + tierPower + lvBonus + rar * 0.55));
   return { styles: mut.length ? mut.slice(0, 2) : [RARITY_STYLE[animal.rarity] || 'arcane'], power };
 }
 

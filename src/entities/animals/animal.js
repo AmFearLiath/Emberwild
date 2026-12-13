@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import { fitSkinnedBounds } from '../../engine/characters/skinnedBounds.js';
 import { G } from '../../core/G.js';
 import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS, rollCreatureTierAndRarity } from './defs.js';
-import { CreatureGenetics } from './genetics.js';
-import { CreatureAura, auraOf } from './aura.js';
+import { CreatureGenetics } from './genetics.js?v=2';
+import { CreatureAura, auraOf } from './aura.js?v=2';
 import { heroStencil } from '../../render/heroXray.js';
 
 const TAU = Math.PI * 2;
