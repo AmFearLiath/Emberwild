@@ -2,6 +2,8 @@
 // tone, trickling water, lava rumble + hiss, campfire roar, rain) plus randomly scheduled one-shots
 // from the catalog (crows, drips with echo, moans, lava bubbles, steam, embers, distant bells, thunder).
 
+import { library } from './score/library.js';
+
 /** Per-area ambience definition. events: [id, minGap, maxGap, vol, mode?]. */
 export const AMBIENCE = {
   title: { wind: 0.32, windCut: [280, 900], fire: 0.22, events: [['amb_bell_far', 35, 70, 0.8], ['amb_gust', 14, 30, 0.6], ['amb_crackle', 2, 5, 0.5]] },
@@ -15,6 +17,9 @@ export const AMBIENCE = {
   rift: { wind: 0.22, windCut: [400, 1500], warp: 0.16, events: [['amb_rift_whisper', 5, 13, 0.75], ['amb_chains', 18, 40, 0.4]] },
   ending: { wind: 0.22, windCut: [300, 900], fire: 0.16, events: [['amb_bell_far', 25, 50, 0.7], ['amb_gust', 14, 30, 0.5]] },
 };
+
+/** Atmosphäre eines Gebiets samt Änderungen aus dem Audio-Studio. */
+export const ambienceOf = (id) => ({ ...AMBIENCE[id], ...library.over('ambience', id) });
 
 /** Named events for ambience.event(name). */
 const EVENT_IDS = {
@@ -137,7 +142,7 @@ export class Ambience {
     if (!AMBIENCE[id]) id = id === 'cistern' ? 'cistern' : 'greyfields';
     if (id === this.area && this.bed) return;
     this.area = id;
-    const def = AMBIENCE[id];
+    const def = this.def = ambienceOf(id);
     this.host.prefetch?.(def.events.map((e) => e[0]));
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
@@ -153,6 +158,9 @@ export class Ambience {
     for (const e of def.events) this.next[e[0]] = t + e[1] * (0.3 + Math.random() * 0.7);
     if (!def.weather && this.rain) this.setRain(false);
   }
+
+  /** Änderung aus dem Audio-Studio übernehmen. */
+  refresh(id) { if (this.area && (!id || id === this.area)) { const a = this.area; this.area = null; this.setArea(a); } }
 
   /** Rain bed on/off (fades over 3 s). */
   setRain(on, level = 0.45) {
@@ -189,7 +197,7 @@ export class Ambience {
   /** Called ~20×/s by the audio system: bed modulation + random events. */
   tick(dt) {
     if (!this.ctx || !this.bed) return;
-    const t = this.ctx.currentTime, def = AMBIENCE[this.area];
+    const t = this.ctx.currentTime, def = this.def || AMBIENCE[this.area];
     for (const m of this.bed.mods) {
       if (!m.at || t >= m.at) {
         m.param.setTargetAtTime(m.lo + Math.random() * (m.hi - m.lo), t, m.tc);

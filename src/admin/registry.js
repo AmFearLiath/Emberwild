@@ -34,6 +34,8 @@ export const PAGES = [
   { id: 'gegenstaende', group: 'welt', title: 'Gegenstände', sub: 'Waffen, Rüstung, Güter und Relikte.', icon: 'sword', words: 'items relikte waffen', load: () => legacy(import('./modules/itemManager.js'), 'AdminItemManagerModule') },
   { id: 'dungeons', group: 'welt', title: 'Dungeons', sub: 'Dungeons bauen und in 3D ansehen.', icon: 'tower', words: 'editor studio 3d räume', load: () => legacy(import('./modules/dungeonEditor.js'), 'AdminDungeonEditorModule') },
 
+  { id: 'musik', group: 'welt', title: 'Audio-Studio', sub: 'Musik, Klänge und Atmosphäre gestalten. Änderungen gelten sofort im Spiel.', icon: 'note', words: 'audio sound klang song lied instrumente komponieren mischpult noten rhythmus lautstärke ambiente editor', load: () => import('./pages/klang.js') },
+
   { id: 'konten', group: 'spieler', title: 'Konten und Helden', sub: 'Benutzer, Rechte, Helden, Inventar und Verstöße.', icon: 'people', words: 'user benutzer charakter rollen discord inventar', load: () => legacy(import('./modules/userManager.js'), 'AdminUserModule', 'openUserDetail') },
 
   { id: 'regeln', group: 'betrieb', title: 'Spielregeln', sub: 'Stellschrauben, die sofort im Spiel gelten.', icon: 'scales', words: 'einstellungen server konfiguration balance erfahrung beute', load: () => import('./pages/regeln.js') },
@@ -52,4 +54,5 @@ export const SOURCES = [
   async () => (await import('../quests/packs/index.js')).PACKS.map((q) => ({ kind: 'Questakte', title: q.title.de, sub: q.summary.de, words: q.title.en, go: ['akten', q.id] })),
   async () => { const { questCatalogue: C } = await import('../core/catalog/questCatalogue.js'); return C.getAll().filter((q) => !q.pack).map((q) => ({ kind: 'Grundquest', title: C.getTitle(q, 'de'), sub: C.getSummary(q, 'de'), words: `${q.id} ${q.title_en || q.title}`, go: ['grundquests', q.id] })); },
   async () => (await import('../core/catalog/npcCatalogue.js')).npcCatalogue.getAll().map((n) => ({ kind: 'Figur', title: n.name, sub: n.title, words: n.id, go: ['figuren', n.id] })),
+  async () => { const { library: L } = await import('../audio/score/library.js'); return L.ids().map((id) => L.song(id)).filter(Boolean).map((s) => ({ kind: 'Song', title: s.name, sub: s.about, words: `musik ${s.id}`, go: ['musik', `song-${s.id}`] })); },
 ];

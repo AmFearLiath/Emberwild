@@ -83,3 +83,7 @@ gezeigt.
 
 Sie liegen in einer eigenen Datenbank dieses Browsers. Zurückholen sichert zuerst den jetzigen Stand, schreibt dann zurück und
 lädt neu. Benutzerkonten und Anmeldungen sind bewusst nicht enthalten.
+
+## Audio-Studio
+
+Musik, Klänge und Atmosphäre: eigene Anleitung in [AUDIO_STUDIO.md](AUDIO_STUDIO.md).

@@ -32,9 +32,10 @@ export const CATS = {
   loot:    { bus: 'sfx', lufs: -20, vars: 2, cap: 4, interval: 0.03, prio: 6, pos: true },
   world:   { bus: 'sfx', lufs: -19, vars: 1, cap: 3, interval: 0.05, prio: 5, pos: true },
   streak:  { bus: 'ui', lufs: -16, vars: 1, cap: 1, interval: 0.5, prio: 8, pos: false, sr: 24000 },
-  stinger: { bus: 'music', lufs: -10, vars: 1, cap: 1, interval: 0.5, prio: 10, pos: false, sr: 24000 },
+  // stinger und mus gehören zur früheren Musik (legacy/oldMusic.js) und werden nur noch auf Abruf gerechnet
+  stinger: { bus: 'music', lufs: -10, vars: 1, cap: 1, interval: 0.5, prio: 10, pos: false, sr: 24000, lazy: true },
   rift:    { bus: 'sfx', lufs: -15, vars: 1, cap: 1, interval: 0.3, prio: 8, pos: false, sr: 24000, lazy: true },
-  mus:     { bus: 'music', lufs: -14, vars: 2, cap: 16, interval: 0, prio: 1, pos: false, sr: 24000 },
+  mus:     { bus: 'music', lufs: -14, vars: 2, cap: 16, interval: 0, prio: 1, pos: false, sr: 24000, lazy: true },
   amb:     { bus: 'ambience', lufs: -22, vars: 2, cap: 4, interval: 0.05, prio: 1, pos: false, sr: 22050, lazy: true },
 };
 
@@ -83,6 +84,7 @@ export const AREA_PREFETCH = {
   catacombs: ['mini_siltAbbot_', 'boss_mother_'],
   hollow: ['mini_slagjaw_'],
   ashthrone: ['boss_varkhul_'],
+  stromschlund: ['boss_ormrath_', 'boss_phase'],
   rift: ['boss_guardian_', 'boss_phase', 'rift_', 'amb_rift_'],
   town: ['amb_crackle', 'amb_murmur', 'amb_bell_far'],
   title: ['amb_bell_far', 'amb_crackle', 'amb_gust'],
@@ -91,10 +93,7 @@ export const AREA_PREFETCH = {
 // ambience event sets per area (also prefetched)
 AREA_PREFETCH.greyfields.push('amb_crow', 'amb_rustle', 'amb_gust', 'world_bell_distant', 'world_thunder', 'world_lightning',
   'world_rain_loop', 'world_horde_distant');
-for (const a of ['belltower', 'catacombs', 'ashthrone', 'rift']) AREA_PREFETCH[a].push('stinger_boss_intro', 'stinger_boss_defeated', 'mus_gong', 'mus_choir_hit_a3', 'mus_timp_roll');
-AREA_PREFETCH.title.push('mus_bell_a4');
-AREA_PREFETCH.ending.push('mus_bell_a4', 'mus_gong');
-AREA_PREFETCH.belltower.push('amb_gust', 'amb_creak', 'amb_chains', 'mus_bell_toll');
+AREA_PREFETCH.belltower.push('amb_gust', 'amb_creak', 'amb_chains');
 AREA_PREFETCH.catacombs.push('amb_drip', 'amb_moan', 'amb_chains', 'amb_creak');
 AREA_PREFETCH.hollow.push('amb_lava_bubble', 'amb_steam_hiss', 'amb_ember_pop', 'amb_rumble_distant');
 AREA_PREFETCH.ashthrone.push('amb_roar_distant', 'amb_rumble_distant', 'amb_lava_bubble', 'amb_steam_hiss', 'amb_ember_pop');

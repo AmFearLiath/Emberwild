@@ -246,6 +246,27 @@ export default [
     const o = explosion(s, { dur: 2.0, size: 1.3, debris: 0.5, fire: 0.6 });
     return s.add(o, boom(s, { f0: 70, f1: 30, dur: 1.8, t60: 1.4 }), 0, 0.5);
   }, { lufs: -11, cap: 3 }],
+  ['skill_iceSpear', 'Ice Spear: a heavy spear of ice tears loose', (s) => {
+    const o = s.buf(0.6);
+    s.add(o, whoosh(s, { dur: 0.4, f0: 900, f1: 4200, q: 2, at: 0.3, t60: 0.08 }), 0, 0.9);
+    s.add(o, ice(s, { dur: 0.5, pings: 5, crunch: 0.8, hiss: 0.2 }), 0, 0.6);
+    return o;
+  }],
+  ['skill_iceSpear_impact', 'Ice Spear strikes: heavy thunk and shatter', (s) => {
+    const o = thump(s, { f0: 180, f1: 60, dur: 0.25, t60: 0.12, click: 0.5 });
+    return s.add(o, shatter(s, { dur: 0.5, count: 8, fmin: 1800, fmax: 7000, crackAmt: 0.8 }), 0, 0.9);
+  }, { vars: 2, lufs: -14 }],
+  ['skill_threadWard', 'Thread Ward: threads close around the caster', (s) => {
+    const o = s.buf(0.9);
+    s.add(o, whoosh(s, { dur: 0.5, f0: 500, f1: 2600, q: 2, at: 0.7, t60: 0.1 }), 0, 0.6);
+    s.add(o, shimmer(s, { dur: 0.9, count: 16, fmin: 1400, fmax: 5000, t60: 0.3 }), 0.1, 0.6);
+    return o;
+  }, { lufs: -18 }],
+  ['skill_threadWard_break', 'Thread Ward tears: outward snap', (s) => {
+    const o = thump(s, { f0: 260, f1: 70, dur: 0.3, t60: 0.14, click: 0.4 });
+    return s.add(o, shatter(s, { dur: 0.45, count: 7, fmin: 1500, fmax: 6000, crackAmt: 0.6 }), 0, 0.7);
+  }, { lufs: -15 }],
+  ['skill_lightningStitch', 'Lightning Stitch: charge before the strike', (s) => zap(s, { dur: 0.3, t60: 0.18, fmin: 200, fmax: 1800, rate: 90 }), { lufs: -18 }],
   ['skill_shardstorm', 'Shardstorm: cone of piercing ice shards', (s) => {
     const o = s.buf(0.8);
     for (let i = 0; i < 6; i++) s.add(o, whoosh(s, { dur: 0.25, f0: 2000, f1: 6000, q: 3, at: 0.3, color: 'white', t60: 0.05 }), i * 0.04 + s.r(0, 0.02), 0.5);

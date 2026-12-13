@@ -7,7 +7,7 @@ import { G } from '../core/G.js';
 /** Was gesichert wird: Schlüssel im Browserspeicher → Name. */
 export const PARTS = {
   [SAVE_KEY]: 'Helden, Truhe und Siedlung', [SETTINGS_KEY]: 'Einstellungen', 'emberwild.spielregeln': 'Spielregeln', emberwild_custom_quests_v1: 'Geänderte Grundquests', emberwild_deleted_quests_v1: 'Entfernte Grundquests', emberwild_custom_npcs_v1: 'Geänderte Figuren', ew_item_catalogue_custom_v1: 'Geänderte Gegenstände',
-  emberwild_custom_dungeons_v1: 'Eigene Dungeons', 'emberwild.custom_blueprints': 'Eigene Baupläne', emberwild_custom_wall_templates: 'Eigene Mauervorlagen', emberwild_ui_layout_v1: 'Anordnung der Anzeigen', vaelith_admin_todos: 'Aufgaben', 'emberwild.verwaltung.entwurf': 'Questentwurf',
+  'emberwild.klangstudio': 'Musik und Klänge (Audio-Studio)', emberwild_custom_dungeons_v1: 'Eigene Dungeons', 'emberwild.custom_blueprints': 'Eigene Baupläne', emberwild_custom_wall_templates: 'Eigene Mauervorlagen', emberwild_ui_layout_v1: 'Anordnung der Anzeigen', vaelith_admin_todos: 'Aufgaben', 'emberwild.verwaltung.entwurf': 'Questentwurf',
 };
 const open = () => new Promise((res, rej) => { const r = indexedDB.open('emberwild_verwaltung', 1); r.onupgradeneeded = () => r.result.createObjectStore('sicherungen', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 const tx = async (mode, f) => { const db = await open(); try { return await new Promise((res, rej) => { const t = db.transaction('sicherungen', mode), q = f(t.objectStore('sicherungen')); t.oncomplete = () => res(q?.result); t.onerror = t.onabort = () => rej(t.error); }); } finally { db.close(); } };

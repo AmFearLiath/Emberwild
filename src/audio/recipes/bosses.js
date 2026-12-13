@@ -311,4 +311,143 @@ export default [
     s.add(o, tone(s, { dur: 1.2, f0: 600, f1: 90, type: 'saw', t60: 0.8 }), 0, 0.12);
     return o;
   }],
+
+  // ================================================================ Ormrath, der Stromfresser
+  ['boss_ormrath_roar', 'Ormrath roar: cavernous wyrm bellow with ringing crystal', (s) => {
+    const o = s.buf(3.6);
+    s.add(o, roar(s, { dur: 3.1, f0: 40, vowel: ['o', 'a'], shift: 0.58 }), 0, 1);
+    s.add(o, growl(s, { dur: 3.0, f0: 26, fpeak: 34, f1: 22, vowel: ['u', 'a'], rough: 0.9, roughRate: 19, sub: 0.9, shift: 0.5, att: 0.25, drive: 3 }), 0, 0.7);
+    s.add(o, screech(s, { dur: 1.5, f0: 260, f1: 170, fpeak: 420, rough: 0.8, vowel: 'a', shift: 1.0 }), 0.25, 0.25);
+    s.add(o, metal(s, { f: 1240, dur: 2.6, t60: 1.6, n: 8, bright: 0.5 }), 0.3, 0.12);
+    s.add(o, rumble(s, { dur: 3.4, f: 70, t60: 2.6, att: 0.3 }), 0, 0.7);
+    return s.reverb(o, { room: 0.92, wet: 0.34 });
+  }, { lufs: -10, range: 6 }],
+  ['boss_ormrath_growl', 'Ormrath wind-up growl', (s) => growl(s, { dur: 1.1, f0: 38, fpeak: 52, f1: 34, vowel: ['o', 'a'], rough: 0.85, roughRate: 22, sub: 0.7, shift: 0.6, att: 0.1, drive: 3, lp: 3000 }), { vars: 2 }],
+  ['boss_ormrath_rumble', 'Ormrath burrows below: deep quake', (s) => {
+    const o = s.buf(2.6);
+    s.add(o, rumble(s, { dur: 2.6, f: 62, t60: 2.2, att: 0.5, motion: 0.6 }), 0, 1);
+    s.add(o, crumble(s, { dur: 2.4, count: 34, f: 260, rumbleAmt: 0.4 }), 0.1, 0.5);
+    return o;
+  }, { range: 5 }],
+  ['boss_ormrath_burrow', 'Ormrath dives: earth swallows plated coils', (s) => {
+    const o = s.buf(1.8);
+    s.add(o, crumble(s, { dur: 1.7, count: 40, f: 320, rumbleAmt: 1 }), 0, 1);
+    s.add(o, whoosh(s, { dur: 1.3, f0: 600, f1: 120, q: 0.8, at: 0.4, color: 'brown' }), 0, 0.8);
+    return o;
+  }],
+  ['boss_ormrath_erupt', 'Ormrath bursts out of the ground', (s) => {
+    const o = s.buf(2.4);
+    s.add(o, explosion(s, { dur: 2.0, size: 1.4, debris: 1, fire: 0.1 }), 0, 1);
+    s.add(o, boom(s, { f0: 80, f1: 26, dur: 2.0, t60: 1.5 }), 0, 0.8);
+    s.add(o, crumble(s, { dur: 2.2, count: 50, f: 380, rumbleAmt: 0.6 }), 0.05, 0.8);
+    s.add(o, growl(s, { dur: 1.0, f0: 46, fpeak: 70, f1: 40, vowel: 'a', rough: 0.8, sub: 0.6, shift: 0.6, drive: 3 }), 0.1, 0.45);
+    return o;
+  }, { lufs: -11, cap: 3, range: 5 }],
+  ['boss_ormrath_land', 'Ormrath dives back in: crushing impact', (s) => {
+    const o = s.buf(2.0);
+    s.add(o, thump(s, { f0: 120, f1: 24, dur: 1.4, t60: 0.9, click: 0.6, drive: 2.5 }), 0, 1);
+    s.add(o, crumble(s, { dur: 1.9, count: 44, f: 300, rumbleAmt: 0.9 }), 0.02, 0.9);
+    return o;
+  }, { lufs: -11, range: 4 }],
+  ['boss_ormrath_bite', 'Ormrath rams skull and jaws into the ground', (s) => {
+    const o = s.buf(1.7);
+    s.add(o, thump(s, { f0: 170, f1: 30, dur: 1.1, t60: 0.6, click: 0.9, drive: 2.8 }), 0, 1);
+    s.add(o, boneRattle(s, { dur: 0.35 }), 0, 0.6);
+    s.add(o, crack(s, { dur: 0.16, hp: 250, bp: 900, q: 0.7, t60: 0.07 }), 0.01, 0.9);
+    s.add(o, crumble(s, { dur: 1.5, count: 26, f: 420, rumbleAmt: 0.6 }), 0.04, 0.7);
+    return o;
+  }, { lufs: -12 }],
+  ['boss_ormrath_tail', 'Ormrath scythe tail falls', (s) => {
+    const o = s.buf(0.8);
+    s.add(o, whoosh(s, { dur: 0.7, f0: 90, f1: 900, q: 0.9, at: 0.62, color: 'pink' }), 0, 1);
+    s.add(o, metal(s, { f: 880, dur: 0.6, t60: 0.5, n: 6, bright: 0.6 }), 0.12, 0.25);
+    return o;
+  }],
+  ['boss_ormrath_slam', 'Ormrath tail slam along the ground', (s) => {
+    const o = s.buf(1.8);
+    s.add(o, thump(s, { f0: 150, f1: 28, dur: 1.2, t60: 0.7, click: 0.8, drive: 2.6 }), 0, 1);
+    s.add(o, metal(s, { f: 640, dur: 1.4, t60: 1.0, n: 9, bright: 0.7 }), 0, 0.4);
+    s.add(o, crumble(s, { dur: 1.6, count: 30, rumbleAmt: 0.7 }), 0.03, 0.8);
+    return o;
+  }, { cap: 3 }],
+  ['boss_ormrath_inhale', 'Ormrath draws a huge breath', (s) => {
+    const inh = s.noise(1.5, 'pink'); s.bp(inh, [[0, 180], [1.5, 1100, 'e']], 1.1); s.mul(inh, s.swell(1.5, 0.92, 2.2, 0.08));
+    const o = s.buf(1.6); s.add(o, inh, 0, 1);
+    s.add(o, growl(s, { dur: 1.4, f0: 30, f1: 50, vowel: ['u', 'o'], rough: 0.7, sub: 0.6, shift: 0.6, att: 0.5 }), 0, 0.4);
+    return o;
+  }],
+  ['boss_ormrath_breath_start', 'Ormrath ignites the stream in his throat', (s) => {
+    const o = s.buf(1.2);
+    s.add(o, fire(s, { dur: 1.1, att: 0.02, t60: 0.8, crack: 0.6, roar: 1 }), 0, 1);
+    s.add(o, boom(s, { f0: 110, f1: 40, dur: 0.9, t60: 0.6 }), 0, 0.6);
+    return o;
+  }],
+  ['boss_ormrath_breath_loop', 'Ormrath fire breath (loop)', (s) => {
+    const dur = 2.6, o = fire(s, { dur, att: 0.01, t60: 99, crack: 0.5, roar: 1.1, f0: 700, f1: 1000 });
+    s.mul(o, s.randomWalk(dur, 6, 0.7, 1, 0.1));
+    s.add(o, growl(s, { dur, f0: 40, f1: 39, att: 0.01, vowel: 'a', rough: 0.7, sub: 0.6, shift: 0.6 }), 0, 0.3);
+    return o;
+  }, { lufs: -18 }],
+  ['boss_ormrath_crystal', 'Stream crystal strikes and sings', (s) => {
+    const o = s.buf(1.8);
+    s.add(o, metal(s, { f: 1480, dur: 1.7, t60: 1.2, n: 9, bright: 0.75 }), 0, 0.8);
+    s.add(o, shimmer(s, { dur: 1.2, count: 26, t60: 0.35 }), 0, 0.5);
+    s.add(o, thump(s, { f0: 130, f1: 42, dur: 0.6, t60: 0.35, click: 0.6, drive: 2 }), 0, 0.7);
+    return o;
+  }, { cap: 4, interval: 0.08, vars: 2 }],
+  ['boss_ormrath_seed', 'Ormrath sheds his crystals', (s) => {
+    const o = s.buf(1.4);
+    s.add(o, shimmer(s, { dur: 1.3, count: 46, fmin: 1600, rise: true }), 0, 0.7);
+    s.add(o, whoosh(s, { dur: 0.9, f0: 300, f1: 2600, q: 1, at: 0.4 }), 0, 0.8);
+    return o;
+  }],
+  ['boss_ormrath_zap', 'Lightning star leaps from crystal to crystal', (s) => {
+    const o = s.buf(1.5);
+    for (let i = 0; i < 5; i++) s.add(o, crack(s, { dur: 0.14, hp: 900, bp: s.r(1800, 4200), q: 0.8, t60: 0.05 }), i * 0.035, 0.8);
+    s.add(o, crackle(s, { dur: 0.8, rate: 70, decay: 0.4 }), 0.02, 0.6);
+    s.add(o, boom(s, { f0: 120, f1: 45, dur: 1.2, t60: 0.7 }), 0, 0.8);
+    return o;
+  }, { lufs: -12 }],
+  ['boss_ormrath_shatter', 'The crystals burst', (s) => {
+    const o = s.buf(1.1);
+    s.add(o, shimmer(s, { dur: 1.0, count: 60, fmin: 2400, fmax: 8200, t60: 0.12 }), 0, 1);
+    s.add(o, crack(s, { dur: 0.12, hp: 1500, bp: 3800, q: 0.7, t60: 0.05 }), 0, 0.7);
+    return o;
+  }],
+  ['boss_ormrath_coil', 'Coils race around the hero: plates grinding over stone', (s) => {
+    const o = s.buf(2.8);
+    s.add(o, whoosh(s, { dur: 2.6, f0: 140, f1: 700, f2: 240, q: 0.7, at: 0.5, color: 'brown' }), 0, 0.9);
+    s.add(o, chain(s, { dur: 2.6, count: 60 }), 0, 0.45);
+    s.add(o, crumble(s, { dur: 2.6, count: 60, f: 420, rumbleAmt: 0.5 }), 0, 0.7);
+    return o;
+  }],
+  ['boss_ormrath_crush', 'The ring closes: everything inside is crushed', (s) => {
+    const o = s.buf(2.6);
+    s.add(o, explosion(s, { dur: 2.2, size: 1.6, debris: 1, fire: 0.2 }), 0, 1);
+    s.add(o, boom(s, { f0: 70, f1: 22, dur: 2.4, t60: 1.9 }), 0, 1);
+    s.add(o, metal(s, { f: 520, dur: 2.0, t60: 1.4, n: 9 }), 0, 0.35);
+    return s.reverb(o, { room: 0.85, wet: 0.22 });
+  }, { lufs: -10, range: 6 }],
+  ['boss_ormrath_maw_loop', 'Ormrath swallows the wind (loop)', (s) => {
+    const dur = 2.8, w = s.noise(dur, 'pink'); s.bp(w, [[0, 420], [dur * 0.5, 760], [dur, 420]], 1.3);
+    const o = s.buf(dur); s.add(o, w, 0, 1);
+    s.add(o, growl(s, { dur, f0: 28, f1: 28, att: 0.01, vowel: 'u', rough: 0.8, sub: 0.8, shift: 0.5 }), 0, 0.5);
+    return o;
+  }, { lufs: -16 }],
+  ['boss_ormrath_geyser', 'Ember geyser breaks from the crater floor', (s) => {
+    const o = s.buf(1.4);
+    s.add(o, explosion(s, { dur: 1.2, size: 0.8, debris: 0.5, fire: 0.8 }), 0, 1);
+    s.add(o, hiss(s, { dur: 1.2, f: 2600, att: 0.03, t60: 0.8 }), 0, 0.4);
+    return o;
+  }, { cap: 3, interval: 0.07 }],
+  ['boss_ormrath_hurt', 'Ormrath hurt bellow', (s) => growl(s, { dur: 0.9, f0: 60, fpeak: 84, f1: 44, vowel: ['a', 'o'], rough: 0.8, sub: 0.6, shift: 0.62, drive: 3 }), { vars: 2, interval: 0.4 }],
+  ['boss_ormrath_death', 'Ormrath dies: last bellow, crash, turning to stone', (s) => {
+    const o = s.buf(6.2);
+    s.add(o, roar(s, { dur: 2.2, f0: 48, vowel: ['a', 'o'], shift: 0.58 }), 0, 1);
+    s.add(o, thump(s, { f0: 110, f1: 22, dur: 1.8, t60: 1.2, click: 0.6, drive: 2.5 }), 1.75, 1.2);
+    s.add(o, crumble(s, { dur: 3.6, count: 70, f: 300, rumbleAmt: 1 }), 1.75, 1);
+    s.add(o, shimmer(s, { dur: 3.2, count: 60, fmin: 900, fmax: 5200, t60: 0.5 }), 2.2, 0.4);
+    s.add(o, growl(s, { dur: 2.4, f0: 34, f1: 18, vowel: ['o', 'u'], rough: 0.5, breath: 0.8, sub: 0.5, shift: 0.55, att: 0.3 }), 2.6, 0.5);
+    return s.reverb(o, { room: 0.9, wet: 0.3 });
+  }, { lufs: -10, range: 6 }],
 ];

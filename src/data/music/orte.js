@@ -1,0 +1,143 @@
+// Musik unter freiem Himmel und am Feuer. Kurzschrift: audio/score/song.js (build).
+import { in_, kampf } from './lagen.js';
+
+// Das Geflecht-Motiv: steigende Quinte, dann zögernd zurück. Titel, Wendelauen, Endkampf und Abspann gehen darauf zurück.
+export const MOTIV = 'd5:1 a5:2! g5:.5 f5 | g5:1.5 f5:.5 d5:2 | e5:1 g5:2! f5:.5 e5 | c5:1.5 e5:.5 a4:2 | d5:1 a5:2! bb5:.5 c6 | bb5:1.5 a5:.5 g5:1 f5 | e5:1.5 f5:.5 e5:1 c#5 | d5:4';
+export const WEITE = 'a5:2! f5:1 c5 | g5:1.5 f5:.5 e5:2 | bb5:2! g5:1 d5 | a5:1.5 g5:.5 f5:2 | d5:1 f5 bb5:2! | a5:1.5 g5:.5 f5:1 c5 | d5:1 e5 f5 g5 | e5:2 c#5:1 a4';
+
+export const ORTE = [
+  {
+    id: 'geflecht', name: 'Das Geflecht erwacht', about: 'Titelmusik. Das Leitmotiv der Geschichte: erst allein, dann mit allen.', bpm: 72, key: 'd aeolian', hall: 'dom', repeats: 2,
+    parts: { I: ['Vorspiel', 4, 'Dm | Bb | F C | Dm'], A: ['Thema', 8, 'Dm | Bb | C | Am | Dm | Gm | A7 | Dm'], B: ['Weite', 8, 'F | C | Gm | Dm | Bb | F | Gm | A7'], C: ['Thema, alle', 8, 'Dm | Bb | C | Am | Dm | Gm | A7 | Dm'], Z: ['Ausklang', 4, 'Bb | C | Dm | Dm'] },
+    order: 'I A B C I A B C Z',
+    tracks: [
+      { i: 'holzfloete', hall: 0.5, vol: 1, pan: 0.1, A: MOTIV, B: WEITE, C: { l: MOTIV, v: 0.8 }, Z: "d5:2 f5 | e5:3 g5:1 | a5:4' | ~:4" },
+      { i: 'harfe', hall: 0.45, vol: -3, pan: -0.3, I: { p: '0 2 3 4 5 4 3 2', step: 2, lo: 'd2', v: 0.5 }, A: { p: '0 2 3 4 5 4 3 2', step: 2, lo: 'd2', v: 0.5 }, B: { p: '0 1 2 3 4 5 6 5 4 3 2 3 4 5 4 3', step: 4, lo: 'c3', v: 0.42 }, C: { p: '0 1 2 3 4 5 6 5 4 3 2 3 4 5 4 3', step: 4, lo: 'c3', v: 0.48 }, Z: { p: '0 2 3 4 5 - - -', step: 2, lo: 'd2', v: 0.45 } },
+      { i: 'cello', vol: -2, pan: 0.2, hall: 0.4, B: "c4:3 a3:1 | g3:3 c4:1 | d4:2 bb3 | a3:4 | bb3:2 d4 | c4:3 a3:1 | bb3:2 g3 | a3:4", C: 'd3:2 f3:1 a3 | bb3:3 a3:1 | g3:2 e3 | a3:3 g3:1 | f3:2 d3 | g3:2 bb3 | a3:2 g3:1 e3 | d3:4' },
+      { i: 'streicher', vol: -9, hall: 0.5, ...in_('A B C Z', { pad: 3, lo: 'a3', hi: 'e5', v: 0.6 }) },
+      { i: 'celli', vol: -7, hall: 0.4, ...in_('A B C Z', { p: '0-------', step: 2, lo: 'd2', v: 0.6 }), I: { p: '0-------', step: 2, lo: 'd2', v: 0.5 } },
+      { i: 'stillechor', vol: -8, hall: 0.6, ...in_('I B C Z', { pad: 3, lo: 'd4', hi: 'a5', v: 0.6 }) },
+      { i: 'waldhorn', vol: -5, hall: 0.5, pan: -0.2, C: { l: MOTIV, up: -12, v: 0.62 }, Z: 'bb3:4 | c4:4 | d4:4 | ~:4' },
+      { i: 'pauken', vol: -8, C: "d3:1 r:3 | r:4 | c3:1 r:3 | r:4 | d3:1 r:3 | r:4 | a2:.5' a2 a2 a2 a2:1 a2! | d3:4!" },
+      { i: 'turmglocke', vol: -10, hall: 0.6, I: "d4:4 | r:4 | r:4 | a3:4'", C: 'd4:4', Z: "r:4 | r:4 | d4:4'" },
+    ],
+  },
+  {
+    id: 'hallstein', name: 'Hallsteins Feuer', about: 'Der Ort, an dem alle zusammenkommen: Laute, Fiedel und Pfeife am Nachmittag.', bpm: 112, beats: 3, key: 'g major', hall: 'kammer', repeats: 2,
+    parts: { I: ['Vorspiel', 4, 'G | C | G | D'], A: ['Am Brunnen', 8, 'G | C | G | D | Em | C | D | G'], A2: ['Zu zweit', 8, 'G | C | G | D | Em | C | D | G'], B: ['Auf dem Markt', 8, 'Am | D | G | Em | C | G | Am D | G'], C: ['Erinnerung', 8, 'Em | Bm | C | G | Em | Bm | C | D'], Z: ['Schluss', 4, 'C | D | G | G'] },
+    order: 'I A A2 B C A2 B Z',
+    tracks: [
+      { i: 'holzfloete', n: 'Pfeife', pan: 0.15, hall: 0.35, A: 'b4:1 d5 g5 | e5:2 d5:.5 c5 | b4:1 d5 b4 | a4:3 | g4:1 b4 e5 | d5:1 c5 e5 | d5:1 c5:.5 b4 a4:1 | g4:3', A2: '=A', C: 'g5:1.5 f#5:.5 e5:1 | d5:2 f#5:1 | e5:1.5 d5:.5 c5:1 | b4:3 | g5:1.5 a5:.5 b5:1 | f#5:2 d5:1 | e5:1 f#5 g5 | a5:3', Z: "g5:1 e5 c5 | f#5:2 a5:1 | g5:3' | ~:3" },
+      { i: 'fiedel', pan: -0.25, vol: -3, hall: 0.3, A2: 'g4:1 b4 d5 | c5:2 b4:.5 a4 | g4:1 b4 g4 | f#4:3 | e4:1 g4 b4 | g4:1 e4 c5 | b4:1 a4:.5 g4 f#4:1 | d4:3', B: 'c5:1 e5 a5! | f#5:2 e5:.5 d5 | g5:1 d5 b4 | e5:3 | e5:1 d5 c5 | d5:1 b4 g4 | c5:1 b4 a4 | g4:3', C: "b4:3' | f#4:3' | g4:3' | d5:3' | b4:3' | d5:3' | c5:3' | f#5:3'", Z: "e5:1 c5 g4 | a4:2 d5:1 | b4:3' | ~:3" },
+      { i: 'laute', vol: -2, pan: -0.1, hall: 0.25, strum: 8, ...in_('I A A2 C', { p: '0 2 3 4 3 2', step: 2, lo: 'g2', v: 0.58 }), B: { p: '0 . x 3 x .', step: 2, lo: 'g2', v: 0.6 }, Z: { p: '0 2 3 4 - -', step: 2, lo: 'g2', v: 0.5 } },
+      { i: 'cister', vol: -10, pan: 0.35, strum: 14, hall: 0.25, ...in_('A2 B', { p: '. . x . x .', step: 2, lo: 'g3', v: 0.5 }) },
+      { i: 'cello', vol: -5, pan: 0.1, hall: 0.25, ...in_('A A2 B C Z', { p: '0---2-', step: 2, lo: 'd2', v: 0.55 }) },
+      { i: 'hackbrett', vol: -8, pan: 0.4, hall: 0.35, B: { p: '2 4 3 5 4 3', step: 2, lo: 'g3', v: 0.45 } },
+      { i: 'summen', vol: -9, hall: 0.4, C: { pad: 3, lo: 'g2', hi: 'd4', v: 0.6 } },
+      { i: 'rahmentrommeln', vol: -10, A2: { beat: { 36: 'X...........', 37: '....o...o...' } }, B: { beat: { 36: 'X.....o.....', 38: '....x...x...', 41: '....o...x.o.' } } },
+      ...kampf('A A2 B C', { lo: 'g2', pizz: '0 2 3 2 3 2', strich: '0 0 2 0 3 0 2 0 3 0 2 0', hand: { 36: 'X.....x.....', 39: '..o.o...o.o.' }, krieg: { 36: 'X.....x.....', 37: '....x...x.xx' } }),
+    ],
+  },
+  {
+    id: 'lampen', name: 'Lampen am Abend', about: 'Hallstein bei Nacht: Filzklavier, ein Cello, sonst fast nichts.', bpm: 66, beats: 3, key: 'e aeolian', hall: 'kammer', vol: 1.5, repeats: 1,
+    parts: { A: ['Fenster', 8, 'Em | C | G | D | Em | C | Am B7 | Em'], B: ['Über den Dächern', 8, 'C | D | G | Em | C | D | Em | Em'], C: ['Cello allein', 8, 'Em | C | G | D | Em | C | Am B7 | Em'] },
+    order: 'A B C B A',
+    tracks: [
+      { i: 'filzklavier', hall: 0.4, human: 16, A: ['e5:2 b4:1 | c5:1.5 b4:.5 g4:1 | d5:2 b4:1 | a4:3 | g4:1 a4 b4 | e5:2 c5:1 | a4:1.5 c5:.5 b4:1 | g4:3', { p: '0 2 3 4 3 2', step: 2, lo: 'e2', v: 0.42 }], B: ["e5:1 g5:2 | f#5:1.5 e5:.5 d5:1 | b4:1 d5:2 | e5:3 | g5:1.5 f#5:.5 e5:1 | d5:1 e5 f#5 | e5:3 | r:3", { p: '0 2 3 4 3 2', step: 2, lo: 'c2', v: 0.42 }], C: { p: '0 2 3 4 3 2', step: 2, lo: 'e2', v: 0.42 } },
+      { i: 'cello', vol: -1, hall: 0.4, pan: 0.2, B: "c3:3' | d3:3' | g3:3' | b3:3' | e3:3' | f#3:3' | e3:3' | ~:3", C: 'e4:2 b3:1 | c4:1.5 b3:.5 g3:1 | d4:2 b3:1 | a3:3 | g3:1 a3 b3 | e4:2 c4:1 | a3:1.5 c4:.5 b3:1 | g3:3' },
+      { i: 'glasharfe', vol: -12, hall: 0.6, ...in_('B C', { pad: 2, lo: 'e5', hi: 'd6', v: 0.5 }) },
+      { i: 'celesta', vol: -10, hall: 0.6, pan: -0.4, B: "r:2 g6:1' | r:3 | r:2 d6:1' | r:3 | r:2 e6:1' | r:3 | b6:1' g6 e6 | r:3" },
+      ...kampf('A B C', { lo: 'e2', pizz: '0 . 3 . 2 .', strich: '0 0 2 0 3 0 2 0 3 0 2 0', hand: { 36: 'x.....o.....' }, krieg: { 36: 'X...........', 37: '........x.x.' } }),
+    ],
+  },
+  {
+    id: 'wendelauen', name: 'Über die Wendelauen', about: 'Unterwegs im Tal. Im Kampf wachsen Trommeln, Striche und Blech aus demselben Stück.', bpm: 92, key: 'd dorian', hall: 'feld', repeats: 2,
+    parts: { I: ['Aufbruch', 4, 'Dm | C | G | Dm'], A: ['Wiesen', 8, 'Dm | C | G | Dm | F | C | G | Dm'], B: ['Höhen', 8, 'Am | F | C | G | Am | F | G | Dm'], C: ['Alte Steine', 8, 'Dm | Dm | C | C | Dm | Dm | G | Am'], Z: ['Rast', 4, 'F | C | Dm | Dm'] },
+    order: 'I A A B C A B Z',
+    tracks: [
+      { i: 'holzfloete', hall: 0.45, vol: 1, pan: 0.12, A: 'r:1 d5 e5:.5 f5 g5:1! | e5:2 c5:1.5 d5:.5 | b4:1 d5 g5:2! | f5:.5 e5 d5:3 | r:1 a5 g5:.5 f5 a5:1! | g5:2 e5:1.5 c5:.5 | d5:1 b4 a4:.5 b4 g4:1 | a4:1 d5:3', B: 'a5:1.5! g5:.5 e5:2 | f5:1 a5 c6:2! | b5:.5 c6 g5:1 e5:2 | d5:1 g5 b4:2 | c5:1 e5 a5:2! | c6:1.5 b5:.5 a5:1 f5 | g5:1 f5:.5 e5 d5:1 b4 | d5:4', Z: "a5:2 f5 | g5:1.5 e5:.5 c5:2 | d5:4' | ~:4" },
+      { i: 'laute', vol: -3, pan: -0.28, hall: 0.3, ...in_('I A Z', { p: '0 . 3 2 4 . 3 2', step: 2, lo: 'd2', v: 0.58 }), B: { p: '0 2 3 4 5 4 3 2', step: 2, lo: 'd2', v: 0.58 }, C: { p: '0 - 3 - 4 - 3 2', step: 2, lo: 'd2', v: 0.5 } },
+      { i: 'harfe', vol: -7, pan: 0.35, hall: 0.45, B: { p: '1 2 3 4 5 6 5 4', step: 2, lo: 'c4', v: 0.42 }, C: { p: '. . . . . 5 6 8', step: 2, lo: 'd3', v: 0.42 }, Z: { p: '0 2 3 4 5 6 - -', step: 2, lo: 'd3', v: 0.4 } },
+      { i: 'hirtenhorn', vol: -2, hall: 0.45, pan: -0.1, C: 'd4:1 a4:2! g4:.5 f4 | e4:1 f4 d4:2 | e4:1 g4:2 f4:.5 e4 | c4:4 | d4:1 a4:2! c5:.5 b4 | a4:1 f4 d4:2 | g4:1 b4 d5:2 | c5:1 b4 a4:2' },
+      { i: 'streicher', vol: -11, hall: 0.45, ...in_('A B C Z', { pad: 3, lo: 'g3', hi: 'd5', v: 0.6 }) },
+      { i: 'celli', vol: -8, hall: 0.35, ...in_('A B C Z', { p: '0-------', step: 2, lo: 'd2', v: 0.58 }) },
+      { i: 'rahmentrommeln', vol: -13, n: 'Wanderschritt', to: 0, ...in_('A B', { beat: { 36: 'x.......o.......', 43: '....o.......o...' } }) },
+      { i: 'fiedel', vol: -6, pan: -0.35, hall: 0.4, B: "e5:4' | c5:4' | g4:4' | b4:2' d5' | a4:4' | f5:2' c5' | b4:4' | a4:4'" },
+      ...kampf('A B C', { lo: 'd2' }),
+      { i: 'waldhorn', n: 'Horn, Höhepunkt', from: 3, vol: -5, hall: 0.4, ...in_('A C', { l: 'd4:1 a4:2! g4:.5 f4 | e4:2 c4 | d4:1 g4:2 f4:.5 e4 | d4:4 | f4:1 c5:2! bb4:.5 a4 | g4:2 e4 | g4:1 b4 a4 g4 | d4:4' }), B: 'e4:2 a4 | a4:2 f4 | g4:2 e4 | d4:4 | c4:2 e4 | f4:2 a4 | b4:2 g4 | a4:4' },
+    ],
+  },
+  {
+    id: 'tau', name: 'Tau und Sterne', about: 'Das Tal bei Nacht: Okarina über Glas und leisen Stimmen.', bpm: 60, key: 'd aeolian', hall: 'feld', repeats: 1,
+    parts: { A: ['Stille', 8, 'Dm | Am | C | G | Dm | F | Am | Dm'], B: ['Sternbild', 8, 'Bb | F | C | Dm | Bb | F | Am | Am'], C: ['Nachhall', 4, 'Dm | Am | Bb | Dm'] },
+    order: 'C A B A C',
+    tracks: [
+      { i: 'okarina', hall: 0.6, human: 14, A: 'a5:3 g5:.5 e5 | c5:1 e5 a4:2 | g4:1 c5 e5:1.5 d5:.5 | d5:1 b4:3 | f5:2 e5:.5 d5 a4:1 | c5:1.5 d5:.5 f5:2 | e5:1.5 c5:.5 a4:2 | d5:4', B: 'd5:1 f5 bb5:2 | a5:2 f5:1 c5 | e5:1.5 g5:.5 c6:2 | a5:4 | bb5:1.5 a5:.5 f5:1 d5 | c5:1 f5 a5:2 | g5:1 e5 c5 b4 | a4:4' },
+      { i: 'harfe', vol: -4, pan: -0.25, hall: 0.5, human: 14, ...in_('A B C', { p: '0 . 2 . 3 . 5 .', step: 2, lo: 'd2', v: 0.45 }) },
+      { i: 'glasharfe', vol: -12, hall: 0.7, ...in_('A B C', { pad: 2, lo: 'd5', hi: 'd6', v: 0.5 }) },
+      { i: 'stillechor', vol: -11, hall: 0.6, ...in_('B C', { pad: 3, lo: 'd4', hi: 'a5', v: 0.55 }) },
+      { i: 'celli', vol: -10, hall: 0.4, ...in_('A B', { p: '0-------', step: 2, lo: 'c2', v: 0.5 }) },
+      { i: 'celesta', vol: -11, pan: 0.4, hall: 0.7, echo: 0.5, ...in_('A C', { p: '. . . . . . 7 .  . . . 9 . . . .  . . . . . . . .  . . 8 . 6 . . .', step: 2, lo: 'd3', v: 0.45 }) },
+      ...kampf('A B C', { lo: 'd2', pizz: '0 . 2 . 3 . 2 .' }),
+    ],
+  },
+  {
+    id: 'nebelpfad', name: 'Nebelpfad', about: 'Für Moor, Klamm und vergessene Orte: Rohrflöte, Leier, altes Rohr.', bpm: 74, key: 'a aeolian', hall: 'feld', repeats: 2,
+    parts: { I: ['Dunst', 4, 'Am | Am | F | Em'], A: ['Der Pfad', 8, 'Am | Em | F | G | Am | Em | Dm | Am'], B: ['Was hier war', 8, 'F | C | G | Am | F | C | E | Am'], Z: ['Verweht', 4, 'Am | F | Em | Am'] },
+    order: 'I A B A Z',
+    tracks: [
+      { i: 'panfloete', hall: 0.5, pan: 0.15, A: 'a4:1 e5:2! d5:.5 c5 | b4:1.5 c5:.5 g4:2 | a4:1 c5 f5:1.5! e5:.5 | d5:4 | e5:1 a5:2! g5:.5 e5 | g5:1.5 e5:.5 b4:2 | d5:1 f5 e5:.5 d5 c5:1 | a4:4', Z: "e5:2 c5 | a4:4 | b4:2 g4 | a4:4'" },
+      { i: 'hirtenhorn', vol: -1, hall: 0.45, pan: -0.15, B: 'a4:1.5 g4:.5 f4:2 | g4:1 c5 e5:2! | d5:1 b4 g4:2 | a4:4 | c5:1.5 bb4:.5 a4:1 f4 | e4:1 g4 c5:2 | b4:1 d5 g#4:2 | a4:4' },
+      { i: 'leier', vol: -3, pan: -0.3, hall: 0.35, echo: 0.25, ...in_('I A Z', { p: '0 2 . 3 . 2 4 .', step: 2, lo: 'a2', v: 0.55 }), B: { p: '0 2 3 4 3 2 3 2', step: 2, lo: 'f2', v: 0.5 } },
+      { i: 'cello', vol: -5, hall: 0.4, pan: 0.2, ...in_('I A B Z', { p: '0-------', step: 2, lo: 'd2', v: 0.5 }) },
+      { i: 'schluesselfidel', vol: -8, pan: 0.35, hall: 0.5, B: "c5:4' | g4:4' | b4:4' | c5:2' e5' | a4:4' | c5:4' | b4:4' | a4:4'", Z: "a4:4' | c5:4' | g4:4' | a4:4'" },
+      { i: 'kleinzeug', vol: -15, hall: 0.5, n: 'Holz und Steine', ...in_('I A B Z', { beat: { 36: 'x...............................', 37: '..........o.............o.......', 43: 'o...............................', 40: '......................o.........' } }) },
+      ...kampf('I A B Z', { lo: 'a2' }),
+    ],
+  },
+  {
+    id: 'wege', name: 'Weite Wege', about: 'Die Provinzen von Ardun: Aufbruch, Horn und angeschlagene Saiten.', bpm: 104, key: 'd mixolydian', hall: 'feld', repeats: 2,
+    parts: { I: ['Im Sattel', 4, 'D | C | G | D'], A: ['Über Land', 8, 'D | C | G | D | D | C | G | A'], B: ['Der Blick zurück', 8, 'Bm | G | D | A | Bm | G | C | D'], C: ['Lager', 8, 'G | D | C | G | Em | D | C | A'] },
+    order: 'I A B A C B',
+    tracks: [
+      { i: 'waldhorn', vol: 0, hall: 0.45, pan: -0.1, A: { l: 'd5:1.5! e5:.5 f#5:1 a5 | g5:1.5 e5:.5 c5:2 | b4:1 d5 g5:1.5! f#5:.5 | f#5:1 d5:3 | a5:1.5! g5:.5 f#5:1 d5 | e5:1 g5 c5:2 | d5:1 b4 d5 g5 | e5:4', up: -12 } },
+      { i: 'fiedel', vol: -2, pan: 0.25, hall: 0.35, B: 'f#5:1 b5:1.5! a5:.5 f#5:1 | g5:2 d5:1 b4 | a4:1 d5 f#5 a5 | e5:4 | d5:1 f#5 b5:2! | b5:1.5 a5:.5 g5:1 d5 | e5:1 g5 c6 e5 | d5:4' },
+      { i: 'blechfloete', vol: -7, pan: 0.3, hall: 0.4, A: "r:4 | r:2 e5:.5 g5 c6 b5 | b5:2' r | r:1 a5:.5 f#5 d5:2' | r:4 | r:2 g5:.5 c6 e6 d6 | d6:2' r | r:4" },
+      { i: 'holzfloete', vol: -1, pan: 0.1, hall: 0.45, C: 'b4:1.5 d5:.5 g5:2 | f#5:1 d5 a4:2 | c5:1.5 d5:.5 e5:1 g5 | d5:4 | e5:1.5 g5:.5 b5:2 | a5:1 f#5 d5:2 | c5:1 e5 g5 e5 | a5:4' },
+      { i: 'cister', vol: -5, pan: -0.3, strum: 11, hall: 0.25, ...in_('I A B', { p: '0 . x . x 2 x .', step: 2, lo: 'd3', v: 0.55 }), C: { p: '0 2 3 4 5 4 3 2', step: 2, lo: 'd3', v: 0.48 } },
+      { i: 'celli', vol: -8, hall: 0.3, ...in_('A B C', { p: '0---2---', step: 2, lo: 'd2', v: 0.58 }) },
+      { i: 'streicher', vol: -12, hall: 0.4, ...in_('A B C', { pad: 3, lo: 'a3', hi: 'e5', v: 0.6 }) },
+      { i: 'rahmentrommeln', n: 'Hufschlag', vol: -9, to: 1, ...in_('I A B', { beat: { 36: 'X.....x.x.......', 38: '....x.......x...', 42: 'o.o.o.o.o.o.o.o.' } }) },
+      ...kampf('I A B C', { lo: 'd2' }).filter((t) => t.i !== 'rahmentrommeln'),
+    ],
+  },
+  {
+    id: 'frost', name: 'Frostatem', about: 'Hochland, Taiga und Tundra: Schlüsselfidel und Psalter in dünner Luft.', bpm: 80, beats: 3, key: 'f# aeolian', hall: 'feld', repeats: 2,
+    parts: { I: ['Raureif', 4, 'F#m | D | A | E'], A: ['Auf dem Grat', 8, 'F#m | D | A | E | F#m | D | Bm | C#'], B: ['Weißes Licht', 8, 'A | E | D | A | Bm | F#m | D | C#'] },
+    order: 'I A B A I B',
+    tracks: [
+      { i: 'schluesselfidel', hall: 0.5, pan: 0.1, A: 'c#5:2! a4:1 | f#4:1 a4 d5 | c#5:1 e5 a5! | g#5:3 | f#5:1.5 e5:.5 c#5:1 | d5:1 f#5 a4 | b4:1 d5 f#5! | f5:2 c#5:1' },
+      { i: 'sopran', vol: -3, hall: 0.65, pan: -0.1, B: 'e5:1 a5 c#6! | b5:2 g#5:1 | a5:1 f#5 d5 | c#5:3 | d5:1 f#5 b5! | a5:1.5 g#5:.5 f#5:1 | f#5:1 a5 d5 | c#5:3' },
+      { i: 'psalter', vol: -6, pan: -0.35, hall: 0.5, echo: 0.2, ...in_('I A B', { p: '1 3 4 5 4 3', step: 2, lo: 'f#3', v: 0.45 }) },
+      { i: 'stillechor', vol: -10, hall: 0.6, ...in_('A B', { pad: 3, lo: 'c#4', hi: 'g#5', v: 0.55 }) },
+      { i: 'celli', vol: -8, hall: 0.4, ...in_('I A B', { p: '0-----', step: 2, lo: 'd2', v: 0.55 }) },
+      { i: 'kleinzeug', n: 'Eis', vol: -16, hall: 0.6, ...in_('I B', { beat: { 41: 'x.......................', 42: '........................x.......................' } }) },
+      ...kampf('I A B', { lo: 'd2', pizz: '0 . 3 2 3 .', strich: '0 0 2 0 3 0 2 0 3 0 2 0', hand: { 36: 'X.....x.....', 39: '..o.o...o.o.' }, krieg: { 36: 'X.....x.....', 37: '....x...x.xx' } }),
+    ],
+  },
+  {
+    id: 'wasbleibt', name: 'Was bleibt', about: 'Abspann. Das Leitmotiv findet nach Dur.', bpm: 66, key: 'd major', hall: 'dom', repeats: 0,
+    parts: { I: ['Nach dem Sturm', 4, 'D | G | D | A'], A: ['Das Motiv in Dur', 8, 'D | Bm | A | F#m | D | G | A | D'], B: ['Dank', 8, 'G | D | Em | Bm | G | D | Em | A'], C: ['Alle zusammen', 8, 'D | Bm | A | F#m | D | G | A | D'], Z: ['Licht aus', 4, 'G | A | D | D'] },
+    order: 'I A B C B C Z',
+    tracks: [
+      { i: 'filzklavier', hall: 0.45, vol: -3, human: 14, I: { p: '0 2 3 4 5 4 3 2', step: 2, lo: 'd2', v: 0.45 }, A: { p: '0 2 3 4 5 4 3 2', step: 2, lo: 'd2', v: 0.45 }, B: { p: '0 2 3 4 5 4 3 2', step: 2, lo: 'd2', v: 0.5 }, C: { p: '0 2 3 4 5 4 3 2', step: 2, lo: 'd2', v: 0.5 }, Z: { p: '0 2 3 4 5 - - -', step: 2, lo: 'd2', v: 0.42 } },
+      { i: 'altfloete', vol: -1, hall: 0.55, A: 'd5:1 a5:2! g5:.5 f#5 | f#5:1.5 e5:.5 d5:2 | e5:1 a5:2! f#5:.5 e5 | c#5:1.5 e5:.5 a4:2 | d5:1 a5:2! b5:.5 d6 | b5:1.5 a5:.5 g5:1 f#5 | e5:1.5 f#5:.5 e5:1 c#5 | d5:4', C: '=A', Z: "b5:2 g5 | e5:2 c#5 | d5:4' | ~:4" },
+      { i: 'fiedel', vol: -3, pan: 0.2, hall: 0.45, B: 'b5:2! g5:1 d5 | a5:1.5 g5:.5 f#5:2 | g5:2! e5:1 b4 | f#5:1.5 e5:.5 d5:2 | d5:1 g5 b5:2! | a5:1.5 g5:.5 f#5:1 a5 | g5:1 f#5 e5 d5 | e5:2 c#5:1 a4' },
+      { i: 'streicher', vol: -9, hall: 0.5, ...in_('B C Z', { pad: 3, lo: 'a3', hi: 'e5', v: 0.62 }) },
+      { i: 'celli', vol: -7, hall: 0.4, ...in_('A B C Z', { p: '0-------', step: 2, lo: 'd2', v: 0.58 }) },
+      { i: 'frauenchor', vol: -9, hall: 0.6, ...in_('C Z', { pad: 3, lo: 'a4', hi: 'f#5', v: 0.6 }) },
+      { i: 'waldhorn', vol: -6, hall: 0.5, C: 'f#4:3 e4:1 | d4:4 | c#4:3 e4:1 | a4:2 c#4 | f#4:3 a4:1 | b4:2 g4 | e4:4 | f#4:4' },
+      { i: 'roehrenglocken', vol: -12, hall: 0.6, C: "d5:4' | r:4 | a4:4' | r:4 | d5:4' | r:4 | a4:4' | d5:4'", Z: "r:4 | r:4 | d5:4' | r:4" },
+    ],
+  },
+];

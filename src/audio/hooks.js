@@ -73,7 +73,7 @@ export function attachAudioHooks(G, audio = G.audio, opts = {}) {
     const a = p.area || {};
     if (o.music) {
       const cistern = p.id === 'catacombs' && p.level === 3;
-      audio.music.setArea(a.music || (cistern ? 'catacombs' : p.id));
+      audio.music.setArea(a.music || p.id, { place: cistern ? 'cistern' : p.id, biome: p.id === 'province' ? G.playerZone?.biome : null });
       audio.ambience.setArea(a.ambience || (cistern ? 'cistern' : p.id));
     }
     if (a.footstep) audio.setSurface?.(a.footstep);
@@ -192,7 +192,7 @@ export function attachAudioHooks(G, audio = G.audio, opts = {}) {
     on('waypoint:discovered', () => audio.play('world_waypoint_activate', posOf(G.player)));
   }
   if (o.music) {
-    on('boss:intro', () => { audio.music.stinger('boss_intro'); audio.music.boss(1); });
+    on('boss:intro', (p) => { audio.music.stinger('boss_intro'); audio.music.boss(1, p.id); });
     on('boss:phase', (p) => { audio.music.boss(p.phase || 2); audio.play('boss_phase'); });
     on('boss:killed', (p) => {
       audio.music.boss(null); audio.music.stinger('boss_defeated');
@@ -233,6 +233,7 @@ export function attachAudioHooks(G, audio = G.audio, opts = {}) {
         }
       }
       audio.music.autoIntensity(Math.min(1, n / 22 + heat));
+      if (G.dayNight) audio.music.setNight(/night|nacht/i.test(String(G.dayNight.currentPhase)));
       acc = 0;
     }
     for (const [k, h] of beams) if (!h.playing) beams.delete(k);

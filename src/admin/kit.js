@@ -11,6 +11,7 @@ const P = {
   person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 4-7 8-7s8 2 8 7', people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c3 .6 4 3 4 6',
   map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14', sword: 'M20 4l-10 10M20 4h-4L8 12M20 4v4l-8 8M6 12l6 6M4 20l4-4', tower: 'M6 21V8H4V4h3v2h3V4h4v2h3V4h3v4h-2v13zM10 21v-5h4v5',
   scales: 'M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z', pulse: 'M2 12h5l3-8 4 16 3-8h5', lines: 'M5 6h14M5 10h14M5 14h9M5 18h11', chest: 'M4 10a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v9H4zM4 12h16M10 12v3h4v-3', hammer: 'M13 5l6 6-3 3-6-6zM11 10L4 17l3 3 7-7M13 5l-3-1',
+  note: 'M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM19 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z',
   search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21', close: 'M5 5l14 14M19 5L5 19', menu: 'M4 7h16M4 12h16M4 17h16', play: 'M7 4l13 8-13 8z', down: 'M12 4v12M7 11l5 5 5-5M5 20h14', up: 'M12 20V8M7 13l5-5 5 5M5 4h14', copy: 'M8 8h12v12H8zM16 8V4H4v12h4', trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', plus: 'M12 5v14M5 12h14', undo: 'M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3', warn: 'M12 4l9 16H3zM12 10v5M12 17.5v.5',
 };
 /** Strichzeichnung in Textfarbe. */
@@ -75,7 +76,7 @@ export function ask(title, text, o = {}) {
 
 /** Datei auf den Rechner legen. */
 export function download(name, data, type = 'application/json') {
-  const a = el('a', { href: URL.createObjectURL(new Blob([typeof data === 'string' ? data : JSON.stringify(data, null, 2)], { type })), download: name });
+  const a = el('a', { href: URL.createObjectURL(data instanceof Blob ? data : new Blob([typeof data === 'string' ? data : JSON.stringify(data, null, 2)], { type })), download: name });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 /** Datei vom Rechner lesen; löst mit dem Text auf. */

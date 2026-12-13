@@ -10,6 +10,7 @@
 import { CATALOG, IDS, prefetchIds, AREA_PREFETCH } from './catalog.js';
 import { renderEntry } from './render.js';
 import { Music } from './music.js';
+import { library } from './score/library.js';
 import { Ambience } from './ambience.js';
 
 const BUSES = ['music', 'sfx', 'ambience', 'ui'];
@@ -97,14 +98,13 @@ export class AudioSystem {
     this.surface = 'dirt'; this.areaId = null;
     this.counters = { plays: 0, started: 0, droppedInterval: 0, droppedCap: 0, culled: 0, stolen: 0, pendingDropped: 0,
       unknown: 0, renderErrors: 0, renderMs: 0, rendered: 0, stacked: 0, resumes: 0 };
-    this.warned = new Set(); this.resolved = new Map();
+    this.warned = new Set(); this.resolved = new Map(); this.tunes = new Map();
     this.boot = { total: 0, done: 0, t0: 0, ms: 0 };
     this.onUpdate = null;         // set by hooks.js (listener follow, auto intensity)
     this._inited = false;
     // legacy counters (the pre-integration stub exposed `stats` as an object): stats.play, stats.footsteps…
     this.stats = Object.assign(() => this._stats(), { play: 0, footsteps: 0, lastFootstep: null, ids: {} });
     this.music = new Music(this);
-    this.music.stop = () => { const m = this.music; if (m.theme && m.ctx) { m.theme.stop(m.ctx.currentTime, 2); m.old.push(m.theme); m.theme = null; } m.area = null; };
     this.ambience = new Ambience(this);
     const ambSet = this.ambience.setArea.bind(this.ambience);
     this.ambience.setArea = (id) => { ambSet(id); this._onArea(id); };
@@ -120,10 +120,11 @@ export class AudioSystem {
   init(opts = {}) {
     if (!this._inited) {
       this._inited = true;
+      library.on((w) => this._retune(w));
       this.boot.t0 = nowMs();
       this.bootPromise = new Promise((res) => { this._bootResolve = res; });
       this._startRenderers();
-      this._queueBoot();
+      if (opts.quiet) this._bootResolve(this.boot); else this._queueBoot();      // quiet: Verwaltung ohne Spiel, Klänge erst auf Abruf
       this._attachGestures();
       if (typeof setInterval !== 'undefined') this._timer = setInterval(() => this._tick(), 50);
     }
@@ -208,8 +209,9 @@ export class AudioSystem {
       this.bus[b].duck.connect(r); this.bus[b].duck.connect(h); r.connect(this.convRoom); h.connect(this.convHall);
       this.sends[b] = { room: r, hall: h };
     }
-    this.sends.music.hall.gain.value = 0.32;
+    this.sends.music.hall.gain.value = 0;      // jeder Song bringt seinen eigenen Raum mit (score/player.js)
     for (const k of Object.keys(this.vol)) this._applyVolume(k, true);
+    this._applyGlue();
   }
 
   // ================================================================== rendering
@@ -488,10 +490,10 @@ export class AudioSystem {
     const when = Math.max(v.when, c.currentTime);
     const src = c.createBufferSource(); src.buffer = buf;
     const jit = PITCH_JITTER[e.cat] ?? 0.02;
-    src.playbackRate.value = Math.max(0.25, Math.min(4, v.pitch * (1 + (Math.random() * 2 - 1) * jit)));
+    src.playbackRate.value = Math.max(0.25, Math.min(4, v.pitch * this._tune(v.id, e).pitch * (1 + (Math.random() * 2 - 1) * jit)));
     const g = c.createGain(), p = c.createStereoPanner();
     const a = v.positional ? this._atten(v.x, v.z, e.range) : { g: 1, pan: v.pan };
-    g.gain.value = v.vol * dbg(e.gain) * a.g;
+    g.gain.value = v.vol * this._tune(v.id, e).gain * a.g;
     p.pan.value = Math.max(-1, Math.min(1, a.pan));
     src.connect(g); g.connect(p); p.connect(this.bus[v.bus].in);
     src.onended = () => this._release(v);
@@ -512,7 +514,7 @@ export class AudioSystem {
       stop(fade = 0.05) { v.cancelled = true; if (v.src) self._kill(v, fade); },
       setPos(x, z) { v.x = x; v.z = z; self._applyVoice(v); },
       setVolume(vol) { v.vol = vol; self._applyVoice(v); },
-      setPitch(r) { v.pitch = r; if (v.src) v.src.playbackRate.setTargetAtTime(r, self.ctx.currentTime, 0.05); },
+      setPitch(r) { v.pitch = r; if (v.src) v.src.playbackRate.setTargetAtTime(r * self._tune(v.id, v.e).pitch, self.ctx.currentTime, 0.05); },
     };
   }
 
@@ -520,7 +522,7 @@ export class AudioSystem {
     if (!v.g || v.done) return;
     const a = v.positional ? this._atten(v.x, v.z, v.e.range) : { g: 1, pan: v.pan };
     const t = this.ctx.currentTime;
-    v.g.gain.setTargetAtTime(v.vol * dbg(v.e.gain) * a.g * v.stack, t, 0.04);
+    v.g.gain.setTargetAtTime(v.vol * this._tune(v.id, v.e).gain * a.g * v.stack, t, 0.04);
     v.p.pan.setTargetAtTime(Math.max(-1, Math.min(1, a.pan)), t, 0.04);
   }
 
@@ -585,7 +587,7 @@ export class AudioSystem {
       stop(fade = 0.3) { if (!h.alive) return; h.alive = false; self.loops.delete(h); if (h.voice) self._stopLoopVoice(h, fade); },
       setPos(x, z) { h.x = x; h.z = z; },
       setVolume(v) { h.vol = v; },
-      setPitch(r) { h.pitch = r; if (h.voice) h.voice.src.playbackRate.setTargetAtTime(r, self.ctx.currentTime, 0.1); },
+      setPitch(r) { h.pitch = r; if (h.voice) h.voice.src.playbackRate.setTargetAtTime(r * self._tune(h.id, h.e).pitch, self.ctx.currentTime, 0.1); },
     };
   }
 
@@ -612,9 +614,9 @@ export class AudioSystem {
   _startLoopVoice(h) {
     const c = this.ctx, buf = this.buffer(h.id);
     if (!buf) return;
-    const src = c.createBufferSource(); src.buffer = buf; src.loop = true; src.playbackRate.value = h.pitch;
+    const src = c.createBufferSource(); src.buffer = buf; src.loop = true; src.playbackRate.value = h.pitch * this._tune(h.id, h.e).pitch;
     const g = c.createGain(), p = c.createStereoPanner(), t = c.currentTime;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(h.vol * dbg(h.e.gain) * h._a.g, t + h.fadeIn);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(h.vol * this._tune(h.id, h.e).gain * h._a.g, t + h.fadeIn);
     p.pan.value = h._a.pan;
     src.connect(g); g.connect(p); p.connect(this.bus[h.bus].in);
     const off = (((t - h.born) % buf.duration) + buf.duration) % buf.duration;
@@ -626,7 +628,7 @@ export class AudioSystem {
 
   _applyLoop(h) {
     const v = h.voice, t = this.ctx.currentTime;
-    v.g.gain.setTargetAtTime(h.vol * dbg(h.e.gain) * h._a.g, t, 0.08);
+    v.g.gain.setTargetAtTime(h.vol * this._tune(h.id, h.e).gain * h._a.g, t, 0.08);
     v.p.pan.setTargetAtTime(h._a.pan, t, 0.08);
     this.lastUse.set(h.id, t);
   }
@@ -699,7 +701,7 @@ export class AudioSystem {
   _applyVolume(bus, instant = false) {
     if (!this.ctx) return;
     const pm = this.paused ? ({ sfx: 0.2, ambience: 0.2, music: 0.56 }[bus] ?? 1) : 1;
-    const val = MIX[bus] * this.vol[bus] * this.vol[bus] * pm;
+    const val = MIX[bus] * dbg(library.over('mix', bus)?.gain || 0) * this.vol[bus] * this.vol[bus] * pm;
     const param = bus === 'master' ? this.master.gain : this.bus[bus].in.gain;
     if (instant) param.value = val;
     else { const t = this.ctx.currentTime; param.cancelScheduledValues(t); param.setTargetAtTime(val, t, 0.03); }
@@ -746,12 +748,26 @@ export class AudioSystem {
 
   _applyReverb(id) {
     if (!this.ctx) return;
-    const a = AREA_INFO[id] || AREA_INFO.greyfields, t = this.ctx.currentTime;
+    const a = { ...(AREA_INFO[id] || AREA_INFO.greyfields), ...library.over('rooms', id) }, t = this.ctx.currentTime;
     this.sends.sfx.room.gain.setTargetAtTime(a.room, t, 0.6);
     this.sends.sfx.hall.gain.setTargetAtTime(a.hall, t, 0.6);
     this.sends.ambience.room.gain.setTargetAtTime(a.room * 1.5, t, 0.6);
     this.sends.ambience.hall.gain.setTargetAtTime(Math.min(0.8, a.hall * 1.4), t, 0.6);
   }
+
+  /** Lautheit und Tonhöhe eines Klangs samt Änderungen aus dem Audio-Studio (je Klang und je Gruppe). */
+  _tune(id, e) {
+    let t = this.tunes.get(id);
+    if (!t) { const o = library.over('sounds', id) || {}, c = library.over('sounds', `gruppe:${e.cat}`) || {}; t = { gain: o.mute || c.mute ? 0 : dbg(e.gain + (o.gain || 0) + (c.gain || 0)), pitch: Math.pow(2, ((o.pitch || 0) + (c.pitch || 0)) / 12) }; this.tunes.set(id, t); }
+    return t;
+  }
+  _retune(w) {
+    if (w.kind === 'sounds' || w.kind === 'all') { this.tunes.clear(); if (this.ctx) for (const v of this.voices) this._applyVoice(v); }
+    if ((w.kind === 'mix' || w.kind === 'all') && this.ctx) { for (const k of Object.keys(this.vol)) this._applyVolume(k); this._applyGlue(); }
+    if ((w.kind === 'rooms' || w.kind === 'all') && this.areaId) this._applyReverb(this.areaId);
+    if (w.kind === 'ambience' || w.kind === 'all') this.ambience.refresh(w.id);
+  }
+  _applyGlue() { const o = library.over('mix', 'glue') || {}, t = this.ctx.currentTime; this.comp.threshold.setTargetAtTime(o.threshold ?? -16, t, 0.05); this.comp.ratio.setTargetAtTime(o.ratio ?? 3, t, 0.05); }
 
   // ================================================================== housekeeping
   _tick() {
@@ -807,5 +823,4 @@ export const audio = new AudioSystem();
 export default audio;
 export { CATALOG, IDS };
 export { attachAudioHooks, deathSoundFor, hitSoundFor } from './hooks.js';
-export { THEMES, MOTIF } from './music.js';
 export { AMBIENCE } from './ambience.js';
