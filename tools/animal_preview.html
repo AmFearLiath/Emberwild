@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf8"><title>Tiervorschau</title><style>body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="module">
+// Vorschau für Tiermodelle: window.sheet([{url, scale, clip, t, view}], spalten) malt einen Kontaktbogen.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping;
+const out = document.body.appendChild(document.createElement('canvas')), g = out.getContext('2d');
+out.width = 1600; out.height = 900; out.style.width = '100vw';
+const cache = new Map(); window.cache = cache;
+window.THREE = THREE;
+window.load = async (url) => { if (!cache.has(url)) cache.set(url, (async () => { if (/fbx$/i.test(url)) { const f = await new FBXLoader().loadAsync(url); return { scene: f, animations: f.animations }; } return new GLTFLoader().loadAsync(url + '?t=' + Date.now()); })()); return cache.get(url); };
+window.sheet = async (items, cols = 4, { wire = false } = {}) => {
+  const rows = Math.ceil(items.length / cols), w = Math.floor(1600 / cols), h = Math.floor(900 / rows);
+  r.setSize(w, h); g.fillStyle = '#222'; g.fillRect(0, 0, 1600, 900);
+  let i = 0; const info = [];
+  for (const it of items) {
+    const a = await load(it.url), s = new THREE.Scene(); s.background = new THREE.Color(0x8f9aa0);
+    s.add(new THREE.HemisphereLight(0xe8f0ff, 0x7a6a55, 1.7));
+    const d = new THREE.DirectionalLight(0xfff0d8, 2.8); d.castShadow = true; s.add(d);
+    const mx = new THREE.AnimationMixer(a.scene); const clip = a.animations.find((c) => c.name.replace(/^.*\|/, '') === (it.clip || 'Idle')) || a.animations[0];
+    if (clip) { mx.clipAction(clip).play(); mx.update(it.t ?? 0.01); }
+    s.add(a.scene); a.scene.updateMatrixWorld(true);
+    const b = new THREE.Box3(); let tri = 0;
+    a.scene.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; b.expandByObject(o, true); tri += (o.geometry.index?.count || o.geometry.attributes.position.count) / 3; for (const m of [].concat(o.material)) m.wireframe = wire; } });
+    const c = b.getCenter(new THREE.Vector3()), R = b.getSize(new THREE.Vector3()).length() / 2;
+    d.position.copy(c).add(new THREE.Vector3(1, 2, 1.2).multiplyScalar(R)); d.target.position.copy(c); s.add(d.target); Object.assign(d.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 0.01 * R, far: 6 * R }); d.shadow.mapSize.set(1024, 1024); d.shadow.normalBias = R * 0.01;
+    const v = it.view || [1, 0.35, 0.9], z = it.zoom || 1, at = it.at ? new THREE.Vector3(...it.at).multiplyScalar(R).add(c) : c;
+    const cam = new THREE.PerspectiveCamera(28, w / h, R * 0.02, R * 30); cam.position.copy(at).add(new THREE.Vector3(...v).normalize().multiplyScalar(R * 4.3 / z)); cam.lookAt(at);
+    r.render(s, cam); const X = (i % cols) * w, Y = Math.floor(i / cols) * h; g.drawImage(r.domElement, X, Y, w, h);
+    g.fillStyle = '#fff'; g.font = '15px sans-serif'; g.fillText(`${it.url.split('/').pop()} ${it.clip || 'Idle'} ${tri | 0}`, X + 6, Y + 17); mx.stopAllAction(); mx.uncacheRoot(a.scene); i++;
+    info.push([it.url.split('/').pop(), tri | 0, b.min.toArray().map((x) => +x.toFixed(2)), b.max.toArray().map((x) => +x.toFixed(2))]);
+  }
+  return info;
+};
+window.ready = true;
+</script>

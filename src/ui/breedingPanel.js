@@ -191,7 +191,7 @@ export class BreedingPanel {
   }
 
   _isMount(a) {
-    return Boolean(ANIMAL_SPECIES[a?.species]?.rideable);
+    return Boolean(ANIMAL_SPECIES[a?.speciesId]?.rideable);
   }
 
   _releaseCreature(id) {
@@ -207,7 +207,7 @@ export class BreedingPanel {
     this._confirmReleaseId = null;
     G.save?.write?.('character');
     G.events?.emit?.('stables:updated');
-    G.ui?.toast?.(`${removed.name || ANIMAL_SPECIES[removed.species]?.name || 'Kreatur'} wurde in die Wildnis entlassen.`, 3);
+    G.ui?.toast?.(`${removed.name || ANIMAL_SPECIES[removed.speciesId]?.name || 'Kreatur'} wurde in die Wildnis entlassen.`, 3);
     this._render();
   }
 
@@ -235,7 +235,7 @@ export class BreedingPanel {
       return;
     }
     st.samples -= 1;
-    const res = this._speciesResearch(creature.species);
+    const res = this._speciesResearch(creature.speciesId);
     res.xp += 120;
     const need = RESEARCH_XP_STEPS[Math.min(res.level - 1, RESEARCH_XP_STEPS.length - 1)];
     if (res.xp >= need && res.level < 5) {
@@ -245,7 +245,7 @@ export class BreedingPanel {
       if (ins && !res.insights.includes(ins)) res.insights.push(ins);
       G.ui?.toast?.(`Forschungsstufe ${res.level} erreicht! Neue Erkenntnis: ${ins || 'Vertieftes Wissen'}`, 4);
     } else {
-      G.ui?.toast?.(`Probe analysiert (+120 Forschungs-EP für ${ANIMAL_SPECIES[creature.species]?.name || creature.species}).`);
+      G.ui?.toast?.(`Probe analysiert (+120 Forschungs-EP für ${ANIMAL_SPECIES[creature.speciesId]?.name || creature.speciesId}).`);
     }
     G.audio?.play?.('world_shrine_cleansed');
     G.save?.write?.('character');
@@ -313,7 +313,7 @@ export class BreedingPanel {
       if (this.activeFilter === 'mounts' && !this._isMount(c)) return false;
       if (this.activeFilter === 'pets' && this._isMount(c)) return false;
       if (!q) return true;
-      const sp = ANIMAL_SPECIES[c.species]?.name || c.species || '';
+      const sp = ANIMAL_SPECIES[c.speciesId]?.name || c.speciesId || '';
       return `${c.name || ''} ${sp} ${c.rarity || ''}`.toLowerCase().includes(q);
     });
 
@@ -325,7 +325,7 @@ export class BreedingPanel {
       roster.appendChild(el('div', { class: 'bs-empty', text: 'Keine passenden Kreaturen im Bestand. Zähme Tiere in der Welt oder nutze F2 zum Testen.' }));
     } else {
       for (const c of filtered) {
-        const sp = ANIMAL_SPECIES[c.species] || { name: c.species };
+        const sp = ANIMAL_SPECIES[c.speciesId] || { name: c.speciesId };
         const rar = ANIMAL_RARITIES[c.rarity] || ANIMAL_RARITIES.common;
         const isMount = this._isMount(c);
         const roleTag = c.id === desMount ? '★ Reittier' : c.id === desPet ? '★ Begleiter' : (isMount ? 'Reittier' : 'Begleiter');
@@ -334,7 +334,7 @@ export class BreedingPanel {
           class: `bs-roster-item${c.id === this.selectedId ? ' sel' : ''}`,
           onclick: () => { this.selectedId = c.id; this._confirmReleaseId = null; this._render(); },
         },
-          el('div', { class: 'bs-roster-ico', text: getSpeciesIcon(c.species) }),
+          el('div', { class: 'bs-roster-ico', text: getSpeciesIcon(c.speciesId) }),
           el('div', { class: 'bs-roster-meta' },
             el('b', { text: c.name || sp.name }),
             el('span', { style: `color:${rar.color}`, text: `${rar.name} · ${roleTag}` }),
@@ -353,12 +353,12 @@ export class BreedingPanel {
       return;
     }
 
-    const sp = ANIMAL_SPECIES[cur.species] || { name: cur.species, speed: 6, hp: 100 };
+    const sp = ANIMAL_SPECIES[cur.speciesId] || { name: cur.speciesId, speed: 6, hp: 100 };
     const rar = ANIMAL_RARITIES[cur.rarity] || ANIMAL_RARITIES.common;
     const tierDef = ANIMAL_TIERS[cur.tier || 1] || ANIMAL_TIERS[1];
     const isMount = this._isMount(cur);
     const care = this._creatureCare(cur.id);
-    const res = this._speciesResearch(cur.species);
+    const res = this._speciesResearch(cur.speciesId);
     const st = this._bestiaryState();
     const muts = cur.genetics?.mutations || cur.mutations || [];
 
@@ -367,7 +367,7 @@ export class BreedingPanel {
     const heroCard = el('div', { class: 'bs-card bs-hero-card' },
       el('div', { class: 'bs-hero-top' },
         el('div', { class: 'bs-hero-portrait' },
-          el('div', { class: 'bs-portrait-ring', text: getSpeciesIcon(cur.species) }),
+          el('div', { class: 'bs-portrait-ring', text: getSpeciesIcon(cur.speciesId) }),
           el('div', { class: 'bs-mut-badges' },
             muts.length
               ? muts.map((m) => el('span', { class: 'bs-mut-chip', text: MUTATION_DEFS[m]?.name || m }))
@@ -491,7 +491,7 @@ export class BreedingPanel {
   _renderResearch(list) {
     const wrap = el('div', { class: 'bs-two-col' });
     const left = el('div', { class: 'bs-card' }, el('div', { class: 'bs-card-title', text: 'SPEZIES-FORSCHUNGSSTAND' }));
-    const seenSpecies = new Set(list.map((c) => c.species));
+    const seenSpecies = new Set(list.map((c) => c.speciesId));
     for (const [id, sp] of Object.entries(ANIMAL_SPECIES)) {
       const r = this._speciesResearch(id);
       const need = RESEARCH_XP_STEPS[Math.min(r.level - 1, RESEARCH_XP_STEPS.length - 1)];
@@ -529,7 +529,7 @@ export class BreedingPanel {
         list.filter((c) => c.id !== otherId).map((c) => el('option', {
           value: c.id,
           selected: c.id === curId,
-          text: `${c.name || ANIMAL_SPECIES[c.species]?.name} (T${c.tier || 1} · ${c.rarity})`,
+          text: `${c.name || ANIMAL_SPECIES[c.speciesId]?.name} (T${c.tier || 1} · ${c.rarity})`,
         })),
       );
       return el('div', { class: 'bs-card bs-parent-card' },
@@ -550,17 +550,17 @@ export class BreedingPanel {
         disabled: !canBreed,
         text: canBreed ? '🧬 Kreuzung & Zucht starten' : 'Zwei verschiedene Elterntiere wählen',
         onclick: () => {
-          const child = G.animals?.breedStabled?.(a.id, b.id, this.useGlutCatalyst);
+          const child = G.animals?.breedStabled?.(a.id, b.id, this.useGlutCatalyst)?.newborn;
           if (child) {
             this.newbornResult = child;
             this.selectedId = child.id;
-            G.ui?.toast?.(`Neues Jungtier geboren: ${child.name || ANIMAL_SPECIES[child.species]?.name}!`, 4);
+            G.ui?.toast?.(`Neues Jungtier geboren: ${child.name || ANIMAL_SPECIES[child.speciesId]?.name}!`, 4);
             this._render();
           }
         },
       }),
       this.newbornResult ? el('div', { class: 'bs-newborn-box' },
-        el('b', { text: `✨ Neugeboren: ${this.newbornResult.name || ANIMAL_SPECIES[this.newbornResult.species]?.name}` }),
+        el('b', { text: `✨ Neugeboren: ${this.newbornResult.name || ANIMAL_SPECIES[this.newbornResult.speciesId]?.name}` }),
         el('span', { text: `Rarität: ${this.newbornResult.rarity} · Tier ${this.newbornResult.tier || 1}` }),
       ) : null,
     );
@@ -586,10 +586,10 @@ export class BreedingPanel {
         return card;
       }
       for (const c of items) {
-        const sp = ANIMAL_SPECIES[c.species]?.name || c.species;
+        const sp = ANIMAL_SPECIES[c.speciesId]?.name || c.speciesId;
         const isConf = this._confirmReleaseId === c.id;
         card.appendChild(el('div', { class: 'bs-manage-row' },
-          el('span', { class: 'bs-roster-ico', text: getSpeciesIcon(c.species) }),
+          el('span', { class: 'bs-roster-ico', text: getSpeciesIcon(c.speciesId) }),
           el('div', { style: 'flex:1' },
             el('b', { text: c.name || sp }),
             el('div', { class: 'bs-small-note', text: `${sp} · Tier ${c.tier || 1} · ${c.rarity}` }),
@@ -616,7 +616,7 @@ export class BreedingPanel {
 
   // ── TAB 5: SAMMLUNGEN ─────────────────────────────────────────────────────
   _renderCollection(list) {
-    const owned = new Set(list.map((c) => c.species));
+    const owned = new Set(list.map((c) => c.speciesId));
     const grid = el('div', { class: 'bs-col-grid' });
     for (const [id, sp] of Object.entries(ANIMAL_SPECIES)) {
       const has = owned.has(id);

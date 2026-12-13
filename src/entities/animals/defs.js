@@ -1,12 +1,12 @@
 // Animal and mount definitions for Emberwild (Meilenstein 1: Living Kingdoms).
-// Models from CC0 Quaternius pack (assets/animals/*.gltf).
+// Models: CC0 Quaternius pack (assets/animals/*.gltf, farm/*.fbx), rounded and painted by tools/refine_animals.py -> refined/*.glb.
 // Scale values are calibrated to the 1.80m Emberwild hero (~50% smaller than raw GLTF units).
 
 export const ANIMAL_SPECIES = {
   horse_white: {
     id: 'horse_white',
     name: 'Edles Schimmel-Pferd',
-    model: 'assets/animals/Horse_White.gltf',
+    model: 'assets/animals/refined/Horse_White.glb',
     scale: 0.52,
     category: 'herbivore',
     rideable: true,
@@ -24,7 +24,7 @@ export const ANIMAL_SPECIES = {
   horse: {
     id: 'horse',
     name: 'Braunes Wander-Pferd',
-    model: 'assets/animals/Horse.gltf',
+    model: 'assets/animals/refined/Horse.glb',
     scale: 0.50,
     category: 'herbivore',
     rideable: true,
@@ -42,7 +42,7 @@ export const ANIMAL_SPECIES = {
   stag: {
     id: 'stag',
     name: 'Kronen-Hirschbock',
-    model: 'assets/animals/Stag.gltf',
+    model: 'assets/animals/refined/Stag.glb',
     scale: 0.54,
     category: 'herbivore',
     rideable: true,
@@ -60,7 +60,7 @@ export const ANIMAL_SPECIES = {
   deer: {
     id: 'deer',
     name: 'Wald-Reh',
-    model: 'assets/animals/Deer.gltf',
+    model: 'assets/animals/refined/Deer.glb',
     scale: 0.45,
     category: 'herbivore',
     rideable: false,
@@ -75,7 +75,7 @@ export const ANIMAL_SPECIES = {
   wolf: {
     id: 'wolf',
     name: 'Glut-Wolf',
-    model: 'assets/animals/Wolf.gltf',
+    model: 'assets/animals/refined/Wolf.glb',
     scale: 0.48,
     category: 'predator',
     rideable: false,
@@ -91,7 +91,7 @@ export const ANIMAL_SPECIES = {
   fox: {
     id: 'fox',
     name: 'Rotfuchs',
-    model: 'assets/animals/Fox.gltf',
+    model: 'assets/animals/refined/Fox.glb',
     scale: 0.36,
     category: 'predator',
     rideable: false,
@@ -107,7 +107,7 @@ export const ANIMAL_SPECIES = {
   husky: {
     id: 'husky',
     name: 'Wachhund (Husky)',
-    model: 'assets/animals/Husky.gltf',
+    model: 'assets/animals/refined/Husky.glb',
     scale: 0.42,
     category: 'canine',
     rideable: false,
@@ -123,7 +123,7 @@ export const ANIMAL_SPECIES = {
   shiba: {
     id: 'shiba',
     name: 'Hofhund (Shiba)',
-    model: 'assets/animals/ShibaInu.gltf',
+    model: 'assets/animals/refined/ShibaInu.glb',
     scale: 0.35,
     category: 'canine',
     rideable: false,
@@ -139,7 +139,7 @@ export const ANIMAL_SPECIES = {
   bull: {
     id: 'bull',
     name: 'Panzerstier',
-    model: 'assets/animals/Bull.gltf',
+    model: 'assets/animals/refined/Bull.glb',
     scale: 0.58,
     category: 'herbivore',
     rideable: true,
@@ -158,7 +158,7 @@ export const ANIMAL_SPECIES = {
   cow: {
     id: 'cow',
     name: 'Weidekuh',
-    model: 'assets/animals/Cow.gltf',
+    model: 'assets/animals/refined/Cow.glb',
     scale: 0.45,
     category: 'herbivore',
     rideable: false,
@@ -173,7 +173,7 @@ export const ANIMAL_SPECIES = {
   donkey: {
     id: 'donkey',
     name: 'Lastenesel',
-    model: 'assets/animals/Donkey.gltf',
+    model: 'assets/animals/refined/Donkey.glb',
     scale: 0.40,
     category: 'herbivore',
     rideable: true,
@@ -191,7 +191,7 @@ export const ANIMAL_SPECIES = {
   alpaca: {
     id: 'alpaca',
     name: 'Woll-Alpaka',
-    model: 'assets/animals/Alpaca.gltf',
+    model: 'assets/animals/refined/Alpaca.glb',
     scale: 0.30,
     category: 'herbivore',
     rideable: false,
@@ -206,8 +206,8 @@ export const ANIMAL_SPECIES = {
   pig: {
     id: 'pig',
     name: 'Glutland-Hausschwein',
-    model: 'assets/animals/farm/Pig.fbx',
-    scale: 0.0025,
+    model: 'assets/animals/refined/Farm_Pig.glb',
+    scale: 0.25,
     category: 'herbivore',
     rideable: false,
     petable: false,
@@ -221,8 +221,8 @@ export const ANIMAL_SPECIES = {
   sheep: {
     id: 'sheep',
     name: 'Glut-Wollschaf',
-    model: 'assets/animals/farm/Sheep.fbx',
-    scale: 0.0028,
+    model: 'assets/animals/refined/Farm_Sheep.glb',
+    scale: 0.28,
     category: 'herbivore',
     rideable: false,
     petable: false,
@@ -236,15 +236,15 @@ export const ANIMAL_SPECIES = {
   llama: {
     id: 'llama',
     name: 'Anden-Lama',
-    model: 'assets/animals/farm/Llama.fbx',
-    scale: 0.0035,
+    model: 'assets/animals/refined/Farm_Llama.glb',
+    scale: 0.35,
     category: 'herbivore',
     rideable: true,
     petable: false,
     speed: 2.6,
     runSpeed: 7.2,
     mountSpeedMul: 1.45,
-    saddleHeight: 2.9,
+    saddleHeight: 3.8,
     mountOffset: { y: 0.55, z: -0.05 },
     baseHp: 180,
     tameness: 85,
@@ -254,8 +254,8 @@ export const ANIMAL_SPECIES = {
   pug: {
     id: 'pug',
     name: 'Hof-Mops',
-    model: 'assets/animals/farm/Pug.fbx',
-    scale: 0.0035,
+    model: 'assets/animals/refined/Farm_Pug.glb',
+    scale: 0.35,
     category: 'canine',
     rideable: false,
     petable: true,

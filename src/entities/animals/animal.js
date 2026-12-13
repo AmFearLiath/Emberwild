@@ -1,10 +1,10 @@
 // Animal entity class for Emberwild (Living Kingdoms Meilenstein 1 & 5).
 import * as THREE from 'three';
 import { fitSkinnedBounds } from '../../engine/characters/skinnedBounds.js';
-import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { G } from '../../core/G.js';
 import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS, rollCreatureTierAndRarity } from './defs.js';
 import { CreatureGenetics } from './genetics.js';
+import { CreatureAura, auraOf } from './aura.js';
 import { heroStencil } from '../../render/heroXray.js';
 
 const TAU = Math.PI * 2;
@@ -14,23 +14,6 @@ const wrapAngle = (a) => {
   while (a < -Math.PI) a += TAU;
   return a;
 };
-
-let _sharedFarmClipsPromise = null;
-async function getSharedFarmClips() {
-  if (!_sharedFarmClipsPromise) {
-    _sharedFarmClipsPromise = (async () => {
-      try {
-        const loader = new FBXLoader();
-        const fbx = await loader.loadAsync('assets/animals/farm/Cow.fbx');
-        return fbx.animations || [];
-      } catch (err) {
-        console.warn('[Animal] Failed to load shared farm clips from Cow.fbx:', err);
-        return [];
-      }
-    })();
-  }
-  return _sharedFarmClipsPromise;
-}
 
 export class Animal {
   constructor(speciesId, spot = {}) {
@@ -85,34 +68,9 @@ export class Animal {
 
   async load() {
     try {
-      let animations = [];
-      if (this.species.model.toLowerCase().endsWith('.fbx')) {
-        const loader = new FBXLoader();
-        const fbx = await loader.loadAsync(this.species.model);
-        this.root = fbx;
-        animations = [...(fbx.animations || [])];
-
-        // Collect available bone names for clean track filtering
-        const boneNames = new Set();
-        this.root.traverse((o) => { if (o.isBone) boneNames.add(o.name); });
-
-        // If the FBX lacks Walk/Run (like Pig, Sheep, Llama), supplement with shared quadruped clips
-        const hasWalk = animations.some((c) => c.name.toLowerCase().includes('walk'));
-        if (!hasWalk) {
-          const shared = await getSharedFarmClips();
-          for (const clip of shared) {
-            const validTracks = clip.tracks.filter((t) => boneNames.has(t.name.split('.')[0]));
-            if (validTracks.length > 0) {
-              const cleanClip = new THREE.AnimationClip(clip.name, clip.duration, validTracks);
-              animations.push(cleanClip);
-            }
-          }
-        }
-      } else {
-        const gltf = await G.assets.loadGLB(this.species.model, { force: true });
-        this.root = G.assets.cloneSkinned(gltf.scene);
-        animations = gltf.animations || [];
-      }
+      const gltf = await G.assets.loadGLB(this.species.model, { force: true });
+      this.root = G.assets.cloneSkinned(gltf.scene);
+      const animations = gltf.animations || [];
 
       const s = (this.species.scale || 0.5);
       this.root.scale.set(s, s, s);
@@ -179,10 +137,8 @@ export class Animal {
       // Add clickable interaction in the 3D world
       this._registerInteract();
 
-      // If Legendary or Unique, add a radiant rarity glow if no mutation aura exists
-      if ((this.rarity === 'legendary' || this.rarity === 'unique' || this.tier === 4) && !this._auraPoints) {
-        this._addRarityAura();
-      }
+      const aura = auraOf(this);
+      if (aura) this.aura = new CreatureAura(this, aura);
 
       this.ready = true;
       return this;
@@ -234,44 +190,6 @@ export class Animal {
       },
       enabled: () => this.alive && this.state !== 'mounted' && !this.rider,
     });
-  }
-
-  _addRarityAura() {
-    if (!this.root) return;
-    const isUnique = this.rarity === 'unique';
-    const isLeg = this.rarity === 'legendary';
-    const pColor = isUnique ? 0xffdf77 : isLeg ? 0xff8822 : 0x44bbff;
-
-    const pCount = 14;
-    const geo = new THREE.BufferGeometry();
-    const positions = new Float32Array(pCount * 3);
-    const colors = new Float32Array(pCount * 3);
-    const col = new THREE.Color(pColor);
-
-    for (let i = 0; i < pCount; i++) {
-      positions[i * 3 + 0] = (Math.random() - 0.5) * 1.5;
-      positions[i * 3 + 1] = Math.random() * 1.6 + 0.2;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 1.5;
-      colors[i * 3 + 0] = col.r;
-      colors[i * 3 + 1] = col.g;
-      colors[i * 3 + 2] = col.b;
-    }
-
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const mat = new THREE.PointsMaterial({
-      size: 0.16,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.8,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
-    const points = new THREE.Points(geo, mat);
-    this.root.add(points);
-    this._auraPoints = points;
   }
 
   play(clipName, { loop = true, fade = 0.25 } = {}) {
@@ -391,6 +309,9 @@ export class Animal {
     if (this.root && this.root.parent) {
       this.root.parent.remove(this.root);
     }
+    this.aura?.dispose();
+    this.aura = null;
+    G.assets?.disposeSkeletons?.(this.root);
     this.alive = false;
   }
 
@@ -413,6 +334,7 @@ export class Animal {
   update(dt) {
     if (!this.ready || !this.alive) {
       if (this.mixer) this.mixer.update(dt);
+      this.aura?.update(dt);
       return;
     }
 
@@ -439,18 +361,7 @@ export class Animal {
       }
     }
 
-    // Animate mutation aura particles if active
-    if (this._auraPoints) {
-      const posAttr = this._auraPoints.geometry?.attributes?.position;
-      if (posAttr) {
-        const arr = posAttr.array;
-        for (let i = 0; i < arr.length; i += 3) {
-          arr[i + 1] += dt * 0.45;
-          if (arr[i + 1] > 2.2) arr[i + 1] = 0.2 + Math.random() * 0.3;
-        }
-        posAttr.needsUpdate = true;
-      }
-    }
+    this.aura?.update(dt);
   }
 
   _updateMounted(dt) {
@@ -617,10 +528,12 @@ export class Animal {
 
   _updatePetAI(dt, player, distToPlayer) {
     // Companion Combat Pet Logic (e.g. Wolf/Husky)
-    if (distToPlayer > 18) {
-      // Teleport closer if fallen behind
-      this.pos.x = player.pos.x + Math.sin(player.rot + Math.PI) * 2;
-      this.pos.z = player.pos.z + Math.cos(player.rot + Math.PI) * 2;
+    if (distToPlayer > 18 || (this._stuckT > 2.5 && distToPlayer > 4)) {
+      // zu weit zurück oder festgefahren: auf begehbarem Boden neben dem Helden auftauchen (nie in einer Wand)
+      let x = player.pos.x + Math.sin(player.rot + Math.PI) * 2, z = player.pos.z + Math.cos(player.rot + Math.PI) * 2;
+      if (G.nav?.isWalkable && !(G.nav.isWalkable(x, z, 0.45) && G.nav.lineClear(player.pos.x, player.pos.z, x, z, 0.2))) { x = player.pos.x; z = player.pos.z; }
+      this.pos.x = x; this.pos.z = z;
+      this._path = null; this._stuckT = 0;
       return;
     }
 
@@ -697,6 +610,7 @@ export class Animal {
             x: player.pos.x + Math.sin(player.rot + 2.5) * 2.2,
             z: player.pos.z + Math.cos(player.rot + 2.5) * 2.2,
           };
+          if (G.nav?.isWalkable && !G.nav.isWalkable(target.x, target.z, 0.45)) { target.x = player.pos.x; target.z = player.pos.z; }
           this._moveTowards(target, run ? this.species.runSpeed : this.species.speed, run ? 'Gallop' : 'Walk', dt);
         } else {
           this.play('Idle', { loop: true });
@@ -808,8 +722,36 @@ export class Animal {
     }
   }
 
+  /**
+   * Nächster Wegpunkt des Begleiters: freie Sicht → geradeaus, sonst um das Hindernis herum (G.nav.findPath).
+   * Der Weg wird höchstens alle 0,5 s neu gesucht, nur wenn das Ziel gewandert ist oder er nicht vorankommt.
+   */
+  _steer(target, dt) {
+    const nav = G.nav, p = this.pos;
+    if (!nav?.findPath) return target;
+    // Fortschritt messen: kaum bewegt, obwohl er laufen will → festgefahren
+    this._progT = (this._progT || 0) + dt;
+    if (this._progT >= 0.5) {
+      const moved = this._progAt ? Math.hypot(p.x - this._progAt.x, p.z - this._progAt.z) : 9;
+      this._stuckT = moved < 0.25 ? (this._stuckT || 0) + this._progT : 0;
+      this._progAt = { x: p.x, z: p.z }; this._progT = 0;
+    }
+    const now = G.time.now;
+    if (!(this._stuckT > 0) && nav.lineClear(p.x, p.z, target.x, target.z, 0.45)) { this._path = null; return target; }
+    const drift = this._path ? Math.hypot(target.x - this._pathGoal.x, target.z - this._pathGoal.z) : 99;
+    if (now >= (this._pathAt || 0) && (!this._path || drift > 1.5 || this._stuckT > 0)) {
+      this._pathAt = now + 0.5;
+      this._path = nav.findPath(p.x, p.z, target.x, target.z, { radius: 0.45, maxNodes: 9000, goalSnap: 4 });
+      this._pathGoal = { x: target.x, z: target.z };
+    }
+    const path = this._path;
+    while (path && path.length > 1 && (Math.hypot(path[0].x - p.x, path[0].z - p.z) < 0.5 || nav.lineClear(p.x, p.z, path[1].x, path[1].z, 0.45))) path.shift();
+    return path && path.length ? path[0] : target;
+  }
+
   _moveTowards(target, speed, clipName, dt) {
     if (!target) return;
+    if (this.isPet) target = this._steer(target, dt);
     const dx = target.x - this.pos.x;
     const dz = target.z - this.pos.z;
     const len = Math.hypot(dx, dz);

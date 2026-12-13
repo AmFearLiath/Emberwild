@@ -108,7 +108,7 @@ export class MountPanel {
 
   _mountsList() {
     const all = G.animals?.getStabledAnimals?.() || [];
-    return all.filter((c) => Boolean(ANIMAL_SPECIES[c.species]?.rideable));
+    return all.filter((c) => Boolean(ANIMAL_SPECIES[c.speciesId]?.rideable));
   }
 
   _careOf(id) {
@@ -172,7 +172,7 @@ export class MountPanel {
     const q = this.searchQuery.trim().toLowerCase();
     const filtered = mounts.filter((m) => {
       if (!q) return true;
-      const sp = ANIMAL_SPECIES[m.species]?.name || m.species;
+      const sp = ANIMAL_SPECIES[m.speciesId]?.name || m.speciesId;
       return `${m.name || ''} ${sp} ${m.rarity || ''}`.toLowerCase().includes(q);
     });
     const listEl = el('div', { class: 'mp-roster' });
@@ -180,7 +180,7 @@ export class MountPanel {
       listEl.appendChild(el('div', { class: 'mp-empty', text: 'Noch keine Reittiere im Stall.' }));
     } else {
       for (const m of filtered) {
-        const sp = ANIMAL_SPECIES[m.species] || { name: m.species };
+        const sp = ANIMAL_SPECIES[m.speciesId] || { name: m.speciesId };
         const rar = ANIMAL_RARITIES[m.rarity] || ANIMAL_RARITIES.common;
         const isActive = m.id === desId;
         listEl.appendChild(el('button', {
@@ -188,7 +188,7 @@ export class MountPanel {
           class: `mp-roster-item${m.id === this.selectedMountId ? ' sel' : ''}`,
           onclick: () => { this.selectedMountId = m.id; this._confirmRelease = false; this.render(); },
         },
-          el('div', { class: 'mp-roster-ico', text: mountIcon(m.species) }),
+          el('div', { class: 'mp-roster-ico', text: mountIcon(m.speciesId) }),
           el('div', { class: 'mp-roster-meta' },
             el('b', { text: m.name || sp.name }),
             el('span', { style: `color:${rar.color}`, text: `${rar.name} · Tier ${m.tier || 1}` }),
@@ -200,7 +200,7 @@ export class MountPanel {
     left.appendChild(listEl);
 
     // ── CENTER-TOP: MOUNT SHOWCASE + RIGHT: STATUS & PFLEGE ─────────────────
-    const sp = cur ? (ANIMAL_SPECIES[cur.species] || { name: cur.species, speed: 6 }) : null;
+    const sp = cur ? (ANIMAL_SPECIES[cur.speciesId] || { name: cur.speciesId, speed: 6 }) : null;
     const rar = cur ? (ANIMAL_RARITIES[cur.rarity] || ANIMAL_RARITIES.common) : ANIMAL_RARITIES.common;
     const tierDef = cur ? (ANIMAL_TIERS[cur.tier || 1] || ANIMAL_TIERS[1]) : ANIMAL_TIERS[1];
     const care = cur ? this._careOf(cur.id) : { health: 100, hunger: 100, grooming: 100, bond: 1 };
@@ -209,7 +209,7 @@ export class MountPanel {
     const showcase = el('div', { class: 'mp-card mp-showcase' },
       cur ? el('div', { class: 'mp-showcase-grid' },
         el('div', { class: 'mp-portrait-col' },
-          el('div', { class: 'mp-portrait-ring', text: mountIcon(cur.species) }),
+          el('div', { class: 'mp-portrait-ring', text: mountIcon(cur.speciesId) }),
           el('div', { class: 'mp-badges' },
             el('span', { class: 'mp-badge', style: `border-color:${rar.color};color:${rar.color}`, text: rar.name }),
             el('span', { class: 'mp-badge', text: tierDef.name || `Tier ${cur.tier || 1}` }),

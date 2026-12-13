@@ -12,7 +12,6 @@ export const MUTATION_DEFS = {
     tintRgb: [0.65, 0.45, 0.95],
     desc: '+40% Kampfkraft & Chance auf Schatten-Teleport hinter Gegner.',
     statMods: { damageMul: 1.4, speedMul: 1.15 },
-    particleColor: 0x9922ee,
   },
   frost: {
     id: 'frost',
@@ -22,7 +21,6 @@ export const MUTATION_DEFS = {
     tintRgb: [0.6, 0.9, 1.0],
     desc: 'Eisige Aura: Verlangsamt nahe Feinde um 35% und friert Angreifer ein.',
     statMods: { hpMul: 1.25, slowPct: 35 },
-    particleColor: 0x88e5ff,
   },
   ember: {
     id: 'ember',
@@ -32,7 +30,6 @@ export const MUTATION_DEFS = {
     tintRgb: [1.0, 0.65, 0.4],
     desc: 'Brennt vor Glutfeuer: Verbrennt Feinde bei Treffern kontinuierlich.',
     statMods: { damageMul: 1.3, burnDps: 18 },
-    particleColor: 0xff7722,
   },
   crystal: {
     id: 'crystal',
@@ -42,7 +39,6 @@ export const MUTATION_DEFS = {
     tintRgb: [0.7, 1.0, 0.85],
     desc: 'Verhärtetes Quarz-Fell: +50% Rüstung & generiert beim Ernten Erze.',
     statMods: { hpMul: 1.5, armorPct: 40 },
-    particleColor: 0x55ffdd,
   },
   titan: {
     id: 'titan',
@@ -52,7 +48,6 @@ export const MUTATION_DEFS = {
     tintRgb: [1.0, 0.95, 0.7],
     desc: 'Kolossale Statur: +40% Körpergröße, wuchtige Ramm-Wucht und +50% Leben.',
     statMods: { sizeMul: 1.4, hpMul: 1.5, damageMul: 1.2 },
-    particleColor: 0xffd700,
   },
 };
 
@@ -128,11 +123,7 @@ export class CreatureGenetics {
         }
       });
     }
-
-    // 4. Attach 3D Visual Aura for Mutations (Flames, Ice Crystals, Dark Smoke, Shimmer)
-    if (this.mutations.length > 0) {
-      this._attachAuraParticles(animal);
-    }
+    // Leuchten und Partikel der Mutationen: aura.js
   }
 
   getPhenotypeColor() {
@@ -143,50 +134,6 @@ export class CreatureGenetics {
     if (this.mutations.includes('titan')) return new THREE.Color(1.1, 1.0, 0.8);
     if (this.coatTint) return new THREE.Color(this.coatTint);
     return null;
-  }
-
-  _attachAuraParticles(animal) {
-    if (!animal.root) return;
-    const auraGroup = new THREE.Group();
-    auraGroup.name = 'mutation_aura';
-
-    const pCount = 16;
-    const geo = new THREE.BufferGeometry();
-    const positions = new Float32Array(pCount * 3);
-    const colors = new Float32Array(pCount * 3);
-
-    const mainMut = this.mutations[0];
-    const def = MUTATION_DEFS[mainMut] || MUTATION_DEFS.shadow;
-    const col = new THREE.Color(def.particleColor || 0xffaa00);
-
-    for (let i = 0; i < pCount; i++) {
-      positions[i * 3 + 0] = (Math.random() - 0.5) * 1.6;
-      positions[i * 3 + 1] = Math.random() * 1.8 + 0.2;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 1.6;
-      colors[i * 3 + 0] = col.r;
-      colors[i * 3 + 1] = col.g;
-      colors[i * 3 + 2] = col.b;
-    }
-
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const mat = new THREE.PointsMaterial({
-      size: 0.18,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
-    const points = new THREE.Points(geo, mat);
-    auraGroup.add(points);
-    animal.root.add(auraGroup);
-
-    // Save animate hook on animal
-    animal._auraPoints = points;
-    animal._auraDef = def;
   }
 
   toJSON() {

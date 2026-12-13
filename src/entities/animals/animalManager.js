@@ -34,7 +34,7 @@ export class AnimalManager {
 
     // Listen for area transitions to spawn local ecology or clear dungeons
     G.events?.on('area:exit', () => this.clearAll());
-    G.events?.on('area:enter', ({ id }) => this.onAreaLoaded(id));
+    // Tiere eines Gebiets: world.load ruft onAreaLoaded selbst auf (ein zweiter Aufruf hier baute alle doppelt)
     G.events?.on('state:changed', ({ to }) => {
       if (to === 'menu') this.clearAll();
     });
