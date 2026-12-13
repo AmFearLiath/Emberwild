@@ -1,11 +1,11 @@
 // Vaelith – Atem zwischen den Knoten
 // Ruhiger Testsong für das neue Score-System.
 // Zwei Instrumente, langsames Tempo und eine zurückhaltende Variation des Geflecht-Motivs.
-// Zum Einbinden: TESTSONG aus diesem Modul importieren und wie die übrigen Songs registrieren.
+//
+// Dieses Modul exportiert eine Songdefinition im selben Format wie orte.js.
+// src/data/music/index.js registriert sie automatisch in der mitgelieferten Musikbibliothek.
 
-import { build } from '../../audio/score/song.js';
-
-export const TESTSONG = build({
+export const TESTSONG = {
   id: 'vaelith-atmen',
   name: 'Atem zwischen den Knoten',
   about: 'Ein stiller Moment, in dem das Geflecht fern und doch lebendig klingt. Okarina und Harfe tragen eine ruhige, eigenständige Melodie, die das Vaelith-Motiv anklingen lässt.',
@@ -56,6 +56,6 @@ export const TESTSONG = build({
       Z: { p: '0 - 2 - 3 -', step: 2, lo: 'g2', v: 0.3 },
     },
   ],
-});
+};
 
 export default TESTSONG;
