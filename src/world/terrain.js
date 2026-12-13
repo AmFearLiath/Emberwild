@@ -1,10 +1,12 @@
 // Outdoor terrain helpers shared by open areas (Grey Fields, town):
 //   SplatPainter  – paints grass/dirt/road weights into a texture (ash = remainder)
 //   buildGround   – heightfield mesh with a 4-layer splat shader (albedo + detail normals + roughness)
-//   buildGrass    – instanced swaying grass clumps placed from the splat map
+//                   and the meadow on top of it (world/meadow.js)
 //   buildSky      – gradient sky dome with a moon glow (follows the camera)
 import * as THREE from 'three';
 import { G } from '../core/G.js';
+import { WIND } from '../render/foliage.js';
+import { MEADOW_GLSL, meadowUniforms, buildMeadow } from './meadow.js';
 
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export { smooth as smoothstep };
@@ -48,6 +50,7 @@ export class SplatPainter {
     this.res = res; this.minX = minX; this.minZ = minZ; this.size = size;
     this.data = new Float32Array(res * res * 3); // grass, dirt, road
     this.heal = new Float32Array(res * res);     // Erholung des Bodens (geläuterte Schreine), Alpha der Textur
+    this.bare = new Float32Array(res * res);     // vom Spieler freigelegter Boden (Erde, Asche): hier wächst nichts zu
     this.pxPerM = res / size;
   }
 
@@ -84,6 +87,27 @@ export class SplatPainter {
       }
     }
   }
+
+  /** Freigelegten Boden eintragen (mode 'max') oder wieder zuwachsen lassen ('sub'). */
+  bareCircle(x, z, r, soft = 0.4, mode = 'max') {
+    const { res, bare } = this;
+    const i0 = Math.max(0, Math.floor(this._px(x - r))), i1 = Math.min(res - 1, Math.ceil(this._px(x + r)));
+    const j0 = Math.max(0, Math.floor(this._pz(z - r))), j1 = Math.min(res - 1, Math.ceil(this._pz(z + r)));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const d = Math.hypot(this.minX + (i + 0.5) / this.pxPerM - x, this.minZ + (j + 0.5) / this.pxPerM - z) / r;
+      if (d > 1) continue;
+      const v = 1 - smooth(1 - soft, 1, d), k = j * res + i;
+      bare[k] = mode === 'sub' ? Math.max(0, bare[k] - v) : Math.max(bare[k], v);
+    }
+  }
+
+  /** Bodenzustand merken / zurückholen (Rückgängig im Wege-Editor). */
+  snapshot() { return { data: this.data.slice(), bare: this.bare.slice() }; }
+  restore(s) { this.data.set(s.data); this.bare.set(s.bare); this.updateTexture(); }
+
+  /** Zustand ohne selbst angelegte Wege merken: ein anderer Held betritt dasselbe Gebiet mit eigenen Wegen. */
+  keepPristine() { this._pristine = this.data.slice(); }
+  toPristine() { if (this._pristine) { this.data.set(this._pristine); this.bare.fill(0); } }
 
   /** Polyline with width (metres) into channel; soft edge in metres. */
   polyline(ch, pts, width, soft = 1, strength = 1) {
@@ -133,7 +157,7 @@ export class SplatPainter {
   healAt(x, z) {
     const i = Math.floor(this._px(x)), j = Math.floor(this._pz(z));
     if (i < 0 || j < 0 || i >= this.res || j >= this.res) return 0;
-    return this.heal[j * this.res + i];
+    return this.heal[j * this.res + i] * (1 - this.bare[j * this.res + i]);
   }
 
   sample(x, z) {
@@ -143,6 +167,37 @@ export class SplatPainter {
     return { grass: this.data[k], dirt: this.data[k + 1], road: this.data[k + 2] };
   }
 
+  /** Selbst verlegte Beläge (eigenes Bodenmuster über der Karte): dort wächst kein Gras. Textur für die Wiese. */
+  cutTexture() {
+    if (!this._cut) {
+      const r = this._cutRes = Math.min(1024, this.res * (this.size / this.res > 0.4 ? 4 : 1));
+      const t = this._cut = new THREE.DataTexture(new Uint8Array(r * r), r, r, THREE.RedFormat);
+      t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
+      t.addEventListener('dispose', () => { if (this._cut === t) this._cut = null; });
+    }
+    return this._cut;
+  }
+
+  /** Pinselstriche [{x, z, radius, type}] der Reihe nach eintragen; area {x, z, r}: nur der zuletzt gemalte Strich. */
+  cutStrokes(list, area = null) {
+    const t = this.cutTexture(), r = this._cutRes, A = t.image.data, k = r / this.size;
+    if (!area) A.fill(0);
+    for (const s of area ? list.slice(-1) : list) {
+      const grows = s.type === 'grass' || s.type === 'wildflower_meadow', rad = (s.radius || 2.5) * 0.95;
+      const cx = (s.x - this.minX) * k - 0.5, cz = (s.z - this.minZ) * k - 0.5, rp = rad * k;
+      for (let j = Math.max(0, Math.floor(cz - rp)); j <= Math.min(r - 1, Math.ceil(cz + rp)); j++) for (let i = Math.max(0, Math.floor(cx - rp)); i <= Math.min(r - 1, Math.ceil(cx + rp)); i++) {
+        const d = Math.hypot(i - cx, j - cz) / rp;
+        if (d > 1) continue;
+        const v = (1 - smooth(0.78, 1, d)) * 255, o = j * r + i;
+        A[o] = grows ? Math.min(A[o], 255 - v) : Math.max(A[o], v);
+      }
+    }
+    t.needsUpdate = true;
+  }
+
+  /** Alpha der Textur: 0,5 = unberührt, 1 = geläutert, 0 = vom Spieler freigelegt. */
+  _alpha(p) { return (0.5 + this.heal[p] * (1 - this.bare[p]) * 0.5 - this.bare[p] * 0.5) * 255; }
+
   /** Road dominates dirt dominates grass: normalise so the channels sum ≤ 1. */
   texture() {
     const { res, data } = this;
@@ -150,7 +205,7 @@ export class SplatPainter {
     for (let p = 0; p < res * res; p++) {
       let g = data[p * 3], d = data[p * 3 + 1], r = data[p * 3 + 2];
       d = Math.min(d, 1 - r); g = Math.min(g, 1 - r - d);
-      bytes[p * 4] = Math.max(0, g) * 255; bytes[p * 4 + 1] = Math.max(0, d) * 255; bytes[p * 4 + 2] = r * 255; bytes[p * 4 + 3] = this.heal[p] * 255;
+      bytes[p * 4] = Math.max(0, g) * 255; bytes[p * 4 + 1] = Math.max(0, d) * 255; bytes[p * 4 + 2] = r * 255; bytes[p * 4 + 3] = this._alpha(p);
     }
     const t = new THREE.DataTexture(bytes, res, res, THREE.RGBAFormat);
     t.colorSpace = THREE.NoColorSpace;
@@ -163,17 +218,19 @@ export class SplatPainter {
   }
 
   /** Update existing GPU texture in-place for real-time 60 FPS ground painting. */
-  updateTexture() {
+  updateTexture(area = null) {
     if (!this._texture) return this.texture();
     const { res, data } = this;
+    // beim Malen nur den berührten Ausschnitt umrechnen ({x, z, r})
+    const j0 = area ? Math.max(0, Math.floor(this._pz(area.z - area.r)) - 1) : 0, j1 = area ? Math.min(res, Math.ceil(this._pz(area.z + area.r)) + 2) : res;
     const bytes = this._texture.image.data;
-    for (let p = 0; p < res * res; p++) {
+    for (let p = j0 * res; p < j1 * res; p++) {
       let g = data[p * 3], d = data[p * 3 + 1], r = data[p * 3 + 2];
       d = Math.min(d, 1 - r); g = Math.min(g, 1 - r - d);
       bytes[p * 4] = Math.max(0, g) * 255;
       bytes[p * 4 + 1] = Math.max(0, d) * 255;
       bytes[p * 4 + 2] = r * 255;
-      bytes[p * 4 + 3] = this.heal[p] * 255;
+      bytes[p * 4 + 3] = this._alpha(p);
     }
     this._texture.needsUpdate = true;
     return this._texture;
@@ -182,7 +239,8 @@ export class SplatPainter {
 
 /**
  * Heightfield ground with the splat shader.
- * opts: {minX, minZ, size, segments, height(x,z) → y, splat: SplatPainter, tile (m per texture repeat)}
+ * opts: {minX, minZ, size, segments, height(x,z) → y, splat: SplatPainter, tile (m per texture repeat), hilly (height
+ *        ist nicht überall 0), meadow: Farben und Wuchs der Wiese (MEADOW in meadow.js) oder false}
  */
 export function buildGround(opts) {
   const { minX, minZ, size, segments = 160, splat } = opts;
@@ -200,13 +258,14 @@ export function buildGround(opts) {
     uSplat: { value: splat.texture() },
     uSplatMin: { value: new THREE.Vector2(splat.minX, splat.minZ) },
     uSplatSize: { value: splat.size },
-    uAsh: { value: A.tex('groundAsh') }, uGrass: { value: A.tex('groundGrass') },
+    uAsh: { value: A.tex('groundAsh') }, uGrass: { value: A.tex('meadowGround') },
     uDirt: { value: A.tex('groundDirt') }, uRoad: { value: A.tex('groundRoad') },
     uRoadN: { value: A.tex('groundRoadNormal') }, uDetailN: { value: A.tex('detailNormal') },
     uNoise: { value: A.tex('noise') },
     uTile: { value: 1 / (opts.tile ?? 4) },
     // Heilwelle: (x, z, Radius, Breite der Front); Radius < 0 = keine Welle
     uHealWave: { value: new THREE.Vector4(0, 0, -1, 6) },
+    ...meadowUniforms(opts.meadow || { cover: 0 }),
     uTints: { value: [new THREE.Color(opts.tints?.ash ?? 0xffffff), new THREE.Color(opts.tints?.grass ?? 0xffffff), new THREE.Color(opts.tints?.dirt ?? 0xffffff), new THREE.Color(opts.tints?.road ?? 0xffffff)] },
   };
   mat.onBeforeCompile = (sh) => {
@@ -219,39 +278,29 @@ export function buildGround(opts) {
         varying vec3 vGWorld;
         uniform sampler2D uSplat, uAsh, uGrass, uDirt, uRoad, uRoadN, uDetailN, uNoise;
         uniform vec2 uSplatMin; uniform float uSplatSize, uTile; uniform vec3 uTints[4]; uniform vec4 uHealWave;
+        ${MEADOW_GLSL}
         vec4 gW;`)
       .replace('#include <map_fragment>', `
         vec2 wxz = vGWorld.xz;
         vec4 spA = texture2D(uSplat, (wxz - uSplatMin) / uSplatSize);
-        vec3 sp = spA.rgb;
         float nA = texture2D(uNoise, wxz * 0.071).r;
         float nB = texture2D(uNoise, wxz * 0.23 + 0.37).r;
-        // Erholung: gespeicherter Wert (Alpha) oder die laufende Heilwelle mit ausgefranster Front
-        float vit = spA.a;
-        if (uHealWave.z >= 0.0) {
-          float dw = length(wxz - uHealWave.xy) + (nA - 0.5) * 9.0 + (nB - 0.5) * 3.0;
-          vit = max(vit, 1.0 - smoothstep(uHealWave.z - uHealWave.w, uHealWave.z, dw));
-        }
-        // break up splat edges with noise (height-blend style)
-        vec3 hb = sp + (vec3(nA, nB, nA * 0.5 + nB * 0.5) - 0.5) * vec3(0.55, 0.55, 0.32);
-        hb = clamp((hb - 0.25) * 2.2, 0.0, 1.0) * step(0.02, sp);
         float wear = smoothstep(0.42, 0.78, texture2D(uNoise, wxz * 0.13 + 0.71).r);
-        float wR = hb.b * (1.0 - wear * 0.55), wD = max(hb.g, wear * hb.b * 0.8) * (1.0 - wR), wG = hb.r * (1.0 - wR - wD);
-        float wA = max(0.0, 1.0 - wR - wD - wG);
-        // erholter Boden: Asche wird Gras, Erde grünt zum Teil zu; Wege (wR) bleiben unberührt
-        float vg = vit * smoothstep(0.15, 0.85, vit + (nB - 0.5) * 0.5);
-        float toG = wA * vg + wD * vg * 0.55;
-        wG += toG; wA -= wA * vg; wD -= wD * vg * 0.55;
+        float big = texture2D(uNoise, wxz * 0.011).r;
+        float vit; vec4 gw4 = mdGround(wxz, spA, nA, nB, wear, vit);
+        float wA = gw4.x, wG = gw4.y, wD = gw4.z, wR = gw4.w;
         vec2 tuv = wxz * uTile;
         vec2 tuv2 = wxz * uTile * 0.37 + vec2(0.31, 0.17);
         vec3 cA = mix(texture2D(uAsh, tuv).rgb, texture2D(uAsh, tuv2).rgb, 0.35) * uTints[0];
-        vec3 cG = mix(texture2D(uGrass, tuv).rgb, texture2D(uGrass, tuv2).rgb, 0.3) * uTints[1];
-        cG *= mix(vec3(1.0), vec3(0.92, 1.16, 0.84) * (0.95 + nA * 0.2), vg);   // satteres, lebendiges Grün
+        // unter den Halmen dunkler Wurzelgrund, jenseits ihrer Reichweite die Farbe der fertigen Wiese
+        vec3 gt = mix(texture2D(uGrass, tuv).rgb, texture2D(uGrass, tuv2).rgb, 0.35);
+        float mdFar = uMdRange > 0.0 ? smoothstep(uMdRange * 0.25, uMdRange * 0.9, length(vGWorld - cameraPosition)) : 1.0;
+        vec3 mTip = mdTip(vit, big, nA);
+        vec3 cG = mix(mix(mdRoot(vit), mTip, mix(0.54, 0.4, vit)) * (0.36 + gt.g * 1.55), mix(mdRoot(vit), mTip, 0.55) * (0.45 + gt.g * 1.3), mdFar);
         vec3 cD = texture2D(uDirt, tuv).rgb * uTints[2];
         vec3 cR = texture2D(uRoad, tuv * 0.9).rgb * uTints[3];
         vec3 gcol = cA * wA + cG * wG + cD * wD + cR * wR;
-        float big = texture2D(uNoise, wxz * 0.011).r;
-        gcol *= 0.78 + big * 0.44;
+        gcol *= mix(0.78 + big * 0.44, 1.0, wG);
         diffuseColor.rgb *= gcol;
         gW = vec4(wA, wG, wD, wR);
       `)
@@ -268,6 +317,7 @@ export function buildGround(opts) {
   };
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = true;
+  mesh.renderOrder = 0.5;   // nach allem anderen Festen: verdeckter Boden wird gar nicht erst gerechnet
   mesh.name = 'ground';
   mesh.userData.groundUniforms = uniforms;
   splat.groundUniforms = uniforms;
@@ -275,78 +325,7 @@ export function buildGround(opts) {
   splat._heightFn = opts.height || null;
   mesh.matrixAutoUpdate = false;
   mesh.updateMatrix();
-  return mesh;
-}
-
-/** Instanced grass clumps. opts: {count, rng, accept(x,z) → 0..1 density, bounds{minX,minZ,maxX,maxZ}, color, tip} */
-export function buildGrass(opts) {
-  const { rng, bounds } = opts;
-  // clump of 6 blades (two triangles each, tapered)
-  const pos = [], col = [], nrm = [];
-  const base = new THREE.Color(opts.color ?? 0x2a2c1e), tip = new THREE.Color(opts.tip ?? 0x8a8466);
-  for (let b = 0; b < 6; b++) {
-    const a = (b / 6) * Math.PI * 2 + rng.range(-0.4, 0.4);
-    const r = rng.range(0.02, 0.16);
-    const bx = Math.cos(a) * r, bz = Math.sin(a) * r;
-    const h = rng.range(0.32, 0.62);
-    const lean = rng.range(0.08, 0.25);
-    const tx = bx + Math.cos(a) * lean, tz = bz + Math.sin(a) * lean;
-    const w = 0.035;
-    const px = -Math.sin(a) * w, pz = Math.cos(a) * w;
-    const v = [[bx - px, 0, bz - pz], [bx + px, 0, bz + pz], [tx, h, tz], [bx + px, 0, bz + pz], [bx - px, 0, bz - pz], [tx, h, tz]];
-    for (const p of v) {
-      pos.push(...p);
-      const c = p[1] > 0 ? tip : base;
-      col.push(c.r, c.g, c.b);
-      nrm.push(0, 1, 0);
-    }
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide });
-  const timeU = { value: 0 };
-  mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uWindTime = timeU;
-    // thin blades: keep the up-facing normal on both sides (no back-face flip → no black blades)
-    sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal); nonPerturbedNormal = normal;');
-    sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uWindTime;')
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-        {
-          vec3 ip = vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
-          float sway = sin(uWindTime * 1.6 + ip.x * 0.35 + ip.z * 0.21) * 0.6 + sin(uWindTime * 3.1 + ip.x * 1.3) * 0.25;
-          transformed.x += sway * 0.11 * position.y * 2.0;
-          transformed.z += sway * 0.05 * position.y * 2.0;
-        }`);
-  };
-  const n = opts.count;
-  const mesh = new THREE.InstancedMesh(geo, mat, n);
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
-  const c = new THREE.Color();
-  let placed = 0, tries = 0;
-  while (placed < n && tries < n * 12) {
-    tries++;
-    const x = rng.range(bounds.minX, bounds.maxX), z = rng.range(bounds.minZ, bounds.maxZ);
-    const d = opts.accept(x, z);
-    if (d <= 0 || rng.next() > d) continue;
-    const sc = rng.range(0.7, 1.35) * (0.7 + d * 0.5);
-    m.compose(p.set(x, 0, z), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rng.range(0, Math.PI * 2)), s.set(sc, sc * rng.range(0.8, 1.3), sc));
-    mesh.setMatrixAt(placed, m);
-    const tone = rng.range(0.7, 1.15);
-    mesh.setColorAt(placed, c.setRGB(tone, tone * rng.range(0.95, 1.05), tone * 0.95));
-    placed++;
-  }
-  mesh.count = placed;
-  mesh.userData.total = placed;
-  mesh.instanceMatrix.needsUpdate = true;
-  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  mesh.receiveShadow = true;
-  mesh.castShadow = false;
-  mesh.frustumCulled = false;
-  mesh.name = 'grass';
-  mesh.userData.update = (realDt) => { timeU.value += realDt; };
+  if (opts.meadow !== false) mesh.add(buildMeadow(mesh, splat, { minX, minZ, size, segments, hilly: !!opts.hilly }));
   return mesh;
 }
 
@@ -360,24 +339,45 @@ export function buildSky(opts) {
       uMoonDir: { value: new THREE.Vector3(...opts.moonDir).normalize() },
       uMoonColor: { value: new THREE.Color(opts.moonColor ?? 0xdfe8ff) },
       uNoise: { value: G.assets.tex('noise') },
+      uTime: WIND.time,
     },
     vertexShader: /* glsl */`
       varying vec3 vDir;
       void main() { vDir = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }`,
     fragmentShader: /* glsl */`
       uniform vec3 uHorizon, uZenith, uMoonDir, uMoonColor;
-      uniform sampler2D uNoise;
+      uniform sampler2D uNoise; uniform float uTime;
       varying vec3 vDir;
+      // Wolkendichte auf einer Ebene über dem Tal: große Felder, darin Ballen, am Rand ausgefranst
+      float cloud(vec2 p) {
+        vec2 w = vec2(uTime * 0.0011, uTime * 0.0006);
+        float a = texture2D(uNoise, p * 0.045 + w).r, b = texture2D(uNoise, p * 0.13 + w * 1.7 + 0.31).r;
+        float e = texture2D(uNoise, p * 0.41 + w * 2.6 + 0.67).r, f = texture2D(uNoise, p * 1.1 + w * 4.0).r;
+        return a * 0.5 + b * 0.28 + e * 0.15 + f * 0.07;
+      }
       void main() {
         vec3 d = normalize(vDir);
         float h = clamp(d.y, 0.0, 1.0);
-        vec3 c = mix(uHorizon, uZenith, pow(h, 0.55));
+        vec3 c = mix(uHorizon, uZenith, pow(h, 0.5));
         float m = max(dot(d, uMoonDir), 0.0);
-        c += uMoonColor * (pow(m, 1400.0) * 5.0 + pow(m, 60.0) * 0.07 + pow(m, 8.0) * 0.035);
-        // drifting cloud bands
-        vec2 uv = d.xz / (d.y + 0.25);
-        float cl = texture2D(uNoise, uv * 0.18).r * 0.6 + texture2D(uNoise, uv * 0.5 + 0.3).r * 0.4;
-        c = mix(c, uHorizon * 1.15, smoothstep(0.45, 0.85, cl) * 0.5 * (1.0 - h * 0.5));
+        float dark = 1.0 - smoothstep(0.02, 0.16, dot(uZenith, vec3(0.3, 0.5, 0.2)));
+        // Sterne in klaren Nächten
+        if (dark > 0.01 && d.y > 0.02) {
+          vec2 sp = d.xz / (d.y + 0.35) * 46.0, id = floor(sp), q = fract(sp) - 0.5;
+          float r1 = fract(sin(dot(id, vec2(12.9898, 78.233))) * 43758.5453), r2 = fract(r1 * 91.7), r3 = fract(r1 * 417.3);
+          float st = smoothstep(0.10, 0.0, length(q - (vec2(r2, r3) - 0.5) * 0.6)) * step(0.86, r1);
+          c += vec3(0.75, 0.82, 1.0) * st * dark * (0.35 + 0.65 * r2) * (0.75 + 0.25 * sin(uTime * (1.0 + r3 * 3.0) + r1 * 60.0)) * smoothstep(0.02, 0.3, d.y);
+        }
+        vec3 glow = uMoonColor * (pow(m, 1400.0) * 5.0 + pow(m, 60.0) * 0.09 + pow(m, 8.0) * (0.05 - dark * 0.03));
+        c += glow;
+        // Wolken: zur Sonne hin hell, auf der abgewandten Seite und in der Mitte schattig
+        vec2 uv = d.xz / (d.y + 0.16) * 1.7;
+        float n = cloud(uv), cov = smoothstep(0.47, 0.64, n);
+        float lit = clamp(0.5 + (n - cloud(uv + normalize(uMoonDir.xz + 1e-4) * 0.42)) * 5.0, 0.0, 1.0);
+        vec3 shade = mix(uHorizon, uZenith, 0.35) * 0.92, sun = uHorizon * 1.3 + uMoonColor * (0.05 + pow(m, 5.0) * 0.28) * (1.0 - dark * 0.8);
+        vec3 cc = mix(shade, sun, lit * (1.0 - 0.35 * smoothstep(0.6, 0.78, n)));
+        c = mix(c, cc, cov * 0.88 * smoothstep(0.015, 0.2, d.y));
+        c = mix(uHorizon, c, smoothstep(-0.01, 0.12, d.y) * 0.94 + 0.06);   // Dunst über dem Horizont
         if (d.y < 0.0) c = uHorizon;
         gl_FragColor = vec4(c, 1.0);
       }`,

@@ -15,8 +15,16 @@ import * as THREE from 'three';
 
 const cache = new Map();
 
+/** Laubkronen: für den Schatten reicht ein Teil der Zweige (sie liegen in zufälliger Reihenfolge im Netz); Fackeln noch weniger. */
+function thinFoliageShadow(mesh) {
+  if (mesh.material.name !== 'Foliage_Leaves') return;
+  mesh.onBeforeShadow = (r, o, cam, scam, geo, mat) => { geo.setDrawRange(0, Math.floor((geo.index.count * (mat.isMeshDistanceMaterial ? 0.2 : 0.5)) / 12) * 12); };
+  mesh.onAfterShadow = (r, o, cam, scam, geo) => { geo.setDrawRange(0, Infinity); };
+}
+
 /** Assign the kind's shared customDepthMaterial / customDistanceMaterial (no-op for plain meshes). */
 export function shadowMaterialsFor(mesh) {
+  if (mesh?.material?.userData?.foliage && !Object.hasOwn(mesh, 'onBeforeShadow')) thinFoliageShadow(mesh);
   if (!mesh || !mesh.isMesh || mesh.customDepthMaterial || mesh.customDistanceMaterial) return;
   const key = (mesh.isInstancedMesh ? 'i' : '') + (mesh.isSkinnedMesh ? 's' : '');
   if (!key) return;

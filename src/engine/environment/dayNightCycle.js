@@ -12,19 +12,19 @@ import { G } from '../../core/G.js';
 
 export const DAY_PHASES = { DAWN: 'dawn', DAY: 'day', DUSK: 'dusk', NIGHT: 'night' };
 
-/** Gebiete unter freiem Himmel. */
+/** Gebiete unter freiem Himmel; die Schauplätze (areas/site.js) kommen dazu. */
 const OUTDOOR = new Set(['town', 'greyfields', 'province']);
 
 /** Tagesstimmung: klarer, leicht diesiger Himmel über dem Tal (ein Gebiet kann einzelne Werte über palette.day ändern). */
 const DAY = {
-  hemiSky: 0xb4c8dc, hemiGround: 0x5e5040, hemiIntensity: 1.55,
-  sun: 0xfff0d8, sunIntensity: 4.2,
-  fog: 0x9eadbb, fogDensity: 0.0085,
-  horizon: 0xbfcfdd, zenith: 0x4d7db4,
-  saturation: 1.0, vignette: 0.3,
+  hemiSky: 0xb2cbe6, hemiGround: 0x5c5840, hemiIntensity: 1.45,
+  sun: 0xffecca, sunIntensity: 4.7,
+  fog: 0xa6bacb, fogDensity: 0.0068,
+  horizon: 0xc3d6e6, zenith: 0x3b72b6,
+  saturation: 1.04, vignette: 0.26,
 };
 /** Morgen- und Abendrot. */
-const WARM = { sun: 0xffa262, hemiSky: 0xc7a596, fog: 0x9c8078, horizon: 0xe3a27a, zenith: 0x56609a };
+const WARM = { sun: 0xff9a55, hemiSky: 0xc9a494, fog: 0xa5846f, horizon: 0xf0a670, zenith: 0x4f5c9c };
 
 const _a = new THREE.Color(), _b = new THREE.Color(), _w = new THREE.Color();
 const _v = new THREE.Vector3(), _m = new THREE.Vector3();
@@ -69,7 +69,7 @@ export class DayNightCycle {
   /** Mischt die Nachtpalette des Gebiets mit der Tagespalette. */
   _apply() {
     const cur = G.world?.current, p = G.world?.palette;
-    if (!G.scene || !cur || !p || !OUTDOOR.has(cur.id) || !G.lights) return;
+    if (!G.scene || !cur || !p || !(OUTDOOR.has(cur.id) || cur.built?.site) || !G.lights) return;
     const D = p.day ? { ...DAY, ...p.day } : DAY;
     const k = this.daylight, w = this.warmth * 0.85;
     const mix = (night, day, warm) => {

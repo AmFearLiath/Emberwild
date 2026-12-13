@@ -315,7 +315,7 @@ export class TerrainPaintOverlay {
     this.minX = splat.minX;
     this.minZ = splat.minZ;
     this.size = splat.size;
-    this.res = 512;
+    this.res = splat.size > 200 ? 1024 : 512;   // große Gebiete: sonst zerfließen schmale Wege
 
     this.dataA = new Uint8Array(this.res * this.res * 4);
     this.dataB = new Uint8Array(this.res * this.res * 4);

@@ -2,23 +2,25 @@
 // 'quality:changed' {name, preset} and adapt (pixel ratio, shadows, light pool, bloom, budgets).
 import { G } from './G.js';
 
+// maxPixels: Obergrenze der gezeichneten Bildpunkte. Ohne sie zeichnet ein Bildschirm mit 150–200 % Windows-Skalierung das
+// 2,25- bis 4-Fache, und „Mittel"/„Hoch" fielen auf 15–25 Bilder je Sekunde (siehe core/autoResolution.js).
 export const PRESETS = {
   low: {
-    name: 'low', maxPixelRatio: 1, pixelScale: 0.85, msaa: 0,
+    name: 'low', maxPixels: 2.1e6, maxPixelRatio: 1, pixelScale: 0.85, msaa: 0,
     shadows: true, shadowMapSize: 1024, shadowRadius: 1.5, shadowExtent: 26,
     lightPool: 4, pointShadows: 0, pointShadowSize: 256,
     bloom: false, bloomScale: 0.5, grain: false, dof: false,
     particles: 900, ash: 2500, decals: 32, mist: 10, grass: 0.35, drawDistance: 110, anisotropy: 2,
   },
   medium: {
-    name: 'medium', maxPixelRatio: 1.5, pixelScale: 1, msaa: 4,
+    name: 'medium', maxPixels: 2.3e6, maxPixelRatio: 1.5, pixelScale: 1, msaa: 4,
     shadows: true, shadowMapSize: 2048, shadowRadius: 3, shadowExtent: 30,
     lightPool: 8, pointShadows: 1, pointShadowSize: 512,
     bloom: true, bloomScale: 0.5, grain: true, dof: true,
     particles: 2200, ash: 6000, decals: 96, mist: 22, grass: 0.7, drawDistance: 150, anisotropy: 4,
   },
   high: {
-    name: 'high', maxPixelRatio: 2, pixelScale: 1, msaa: 4,
+    name: 'high', maxPixels: 4.2e6, maxPixelRatio: 2, pixelScale: 1, msaa: 4,
     shadows: true, shadowMapSize: 4096, shadowRadius: 4, shadowExtent: 34,
     lightPool: 12, pointShadows: 3, pointShadowSize: 512,
     bloom: true, bloomScale: 0.6, grain: true, dof: true,
@@ -43,7 +45,9 @@ export class Quality {
   pixelRatio() {
     const dpr = window.devicePixelRatio || 1;
     const user = Math.min(1, Math.max(0.5, +G.settings?.get?.('renderScale') || 1)); // Settings → Graphics → Render scale
-    return Math.min(dpr, this.preset.maxPixelRatio) * this.preset.pixelScale * user;
+    const area = Math.max(1, window.innerWidth * window.innerHeight);
+    const cap = Math.min(dpr, this.preset.maxPixelRatio, Math.sqrt(this.preset.maxPixels / area));
+    return cap * this.preset.pixelScale * user * (G.autoResolution?.scale ?? 1);
   }
 
   /** Switch preset at runtime (persists to settings unless persist=false). */

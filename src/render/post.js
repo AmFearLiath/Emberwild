@@ -1,13 +1,16 @@
-// PostFX: RenderPass → Sanitize (NaN/Inf guard) → (Bokeh, photo mode) → UnrealBloom → Grading → OutputPass.
+// PostFX: ScenePass (Szene mit Kantenglättung + NaN/Inf guard) → (Bokeh, photo mode) → UnrealBloom → Grading → OutputPass.
+// Nur das Szenenbild hat MSAA, Tiefe und Schablone; die Puffer der Nachbearbeitung sind einfach. Vorher schrieb jeder Schritt
+// in einen 4-fach-Puffer, der danach wieder aufgelöst wurde (auf eingebauter Grafik mehr als die halbe Bildzeit).
 // Low skips bloom but keeps grading and correct colour space (ARCHITECTURE §13).
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { G } from '../core/G.js';
+import { updateWind } from './foliage.js';
 
 const GradingShader = {
   name: 'EmberwildGrading',
@@ -80,6 +83,33 @@ const SanitizeShader = {
     }`,
 };
 
+/** Zeichnet die Szene in einen eigenen (geglätteten) Puffer und kopiert sie bereinigt in den Lesepuffer der Nachbearbeitung. */
+class ScenePass extends Pass {
+  constructor(width, height, samples) {
+    super();
+    this.needsSwap = false;
+    this.target = new THREE.WebGLRenderTarget(width, height, {
+      type: THREE.HalfFloatType, samples,
+      stencilBuffer: true,   // hero x-ray silhouette (render/heroXray.js) masks the hero's own visible pixels
+      resolveDepthBuffer: false, resolveStencilBuffer: false,
+    });
+    this.material = new THREE.ShaderMaterial({ ...SanitizeShader, uniforms: { tDiffuse: { value: this.target.texture } }, depthTest: false, depthWrite: false });
+    this.quad = new FullScreenQuad(this.material);
+  }
+
+  setSize(w, h) { this.target.setSize(Math.max(1, w), Math.max(1, h)); }
+
+  render(renderer, writeBuffer, readBuffer) {
+    renderer.setRenderTarget(this.target);
+    renderer.clear();
+    renderer.render(G.scene, G.camera);
+    renderer.setRenderTarget(readBuffer);
+    this.quad.render(renderer);
+  }
+
+  dispose() { this.target.dispose(); this.material.dispose(); this.quad.dispose(); }
+}
+
 export class PostFX {
   constructor() {
     this.grading = {};
@@ -102,17 +132,12 @@ export class PostFX {
 
   _build(preset) {
     const r = G.renderer;
-    if (this.composer) { this.composer.dispose(); this.bloom?.dispose(); this.bokeh?.dispose?.(); }
+    if (this.composer) { this.composer.dispose(); this.scenePass?.dispose(); this.bloom?.dispose(); this.bokeh?.dispose?.(); }
     const size = r.getDrawingBufferSize(new THREE.Vector2());
-    const rt = new THREE.WebGLRenderTarget(Math.max(1, size.x), Math.max(1, size.y), {
-      type: THREE.HalfFloatType, samples: preset.msaa || 0,
-      stencilBuffer: true,   // hero x-ray silhouette (render/heroXray.js) masks the hero's own visible pixels
-    });
+    const rt = new THREE.WebGLRenderTarget(Math.max(1, size.x), Math.max(1, size.y), { type: THREE.HalfFloatType, depthBuffer: false });
     const composer = new EffectComposer(r, rt);
-    this.renderPass = new RenderPass(G.scene, G.camera);
-    composer.addPass(this.renderPass);
-    this.sanitizePass = new ShaderPass(SanitizeShader);
-    composer.addPass(this.sanitizePass);
+    this.scenePass = new ScenePass(Math.max(1, size.x), Math.max(1, size.y), preset.msaa || 0);
+    composer.addPass(this.scenePass);
 
     this.bokeh = new BokehPass(G.scene, G.camera, { focus: this.dofParams.focus, aperture: this.dofParams.aperture, maxblur: this.dofParams.maxblur });
     this.bokeh.enabled = this.dofEnabled && preset.dof !== false;
@@ -187,6 +212,8 @@ export class PostFX {
 
   render(realDt) {
     this.gradePass.uniforms.time.value += realDt;
+    updateWind(realDt || 0);
+    G.world?.splat?.grass?.userData.meadow?.prepare(G.renderer, G.camera, realDt || 0);   // sichtbares Gras und seine Karten (world/meadow.js)
     this.composer.render(realDt);
   }
 }

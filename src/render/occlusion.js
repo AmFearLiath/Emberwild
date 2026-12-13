@@ -86,6 +86,8 @@ export function cutoutMaterial(mat) {
   if (!c) {
     c = mat.clone();
     c.name = (mat.name || 'mat') + '_cut';
+    // clone() übernimmt eigene Shader-Zusätze nicht (Rinde, Fels: render/foliage.js)
+    if (Object.hasOwn(mat, 'onBeforeCompile')) { c.onBeforeCompile = mat.onBeforeCompile; c.customProgramCacheKey = mat.customProgramCacheKey; }
     patchCutout(c);
     _clones.set(mat, c);
   }

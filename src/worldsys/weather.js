@@ -11,7 +11,8 @@ import { clamp, rnd } from './common.js';
 
 const BOX = { w: 46, h: 22 };
 const MAX_DROPS = 6000;
-const CYCLE = { ash: [70, 120], rain: [40, 70], storm: [35, 60] };
+// Sekunden je Wetterlage: überwiegend trocken, Regen etwa ein Zehntel der Zeit (vorher fast die Hälfte)
+const CYCLE = { ash: [420, 780], rain: [45, 80], storm: [35, 60] };
 
 const RAIN_VERT = /* glsl */`
   attribute float aEnd;
@@ -147,7 +148,7 @@ export class Weather {
     if (mode === 'storm') this.nextStrike = Math.min(this.nextStrike || 3, 3 + Math.random() * 3);
     if (prev !== mode) {
       G.events.emit('weather:changed', { mode });
-      if (G.state === 'playing' && prev === 'ash' && mode !== 'ash') G.ui?.toast?.(mode === 'storm' ? 'A storm rolls in over the fields.' : 'Rain begins to fall on the meadows.', 2.5);
+      if (G.state === 'playing' && prev === 'ash' && mode !== 'ash') G.ui?.toast?.(G.t(mode === 'storm' ? 'hud.weather_storm' : 'hud.weather_rain'), 2.5);
     }
     return mode;
   }
@@ -176,7 +177,7 @@ export class Weather {
       const forced = G.params && G.params.get('weather');
       this.set(forced || 'ash');
       this.cycling = !forced;
-      this.cycleT = forced ? 0 : rnd(55, 95);
+      this.cycleT = forced ? 0 : rnd(240, 540);
     } else {
       this.cycling = false;
       this.mode = 'ash'; this.target.rain = 0; this.target.wet = 0; this.rain = 0; this.wet = 0; this.flash = 0;
@@ -235,7 +236,7 @@ export class Weather {
     if (this.cycling && G.state === 'playing') {
       this.cycleT -= dt;
       if (this.cycleT <= 0) {
-        const next = this.mode === 'ash' ? (Math.random() < 0.55 ? 'rain' : 'storm') : this.mode === 'rain' ? (Math.random() < 0.4 ? 'storm' : 'ash') : 'ash';
+        const next = this.mode === 'ash' ? (Math.random() < 0.78 ? 'rain' : 'storm') : this.mode === 'rain' ? (Math.random() < 0.2 ? 'storm' : 'ash') : 'ash';
         this.set(next);
         this.cycleT = rnd(...CYCLE[next]);
       }

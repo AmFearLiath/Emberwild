@@ -199,6 +199,32 @@ export function groundGrass(size = 512) {
   return t;
 }
 
+/** Dichter Grasteppich von oben in Graustufen (die Farbe gibt die Wiese vor, world/meadow.js): Horste mit Halmen, dunkel in den Lücken. */
+export function meadowGround(size = 512) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgb(58,58,58)'; g.fillRect(0, 0, size, size);
+  const rng = new Rng('meadowGround');
+  const lay = fbmTile(64, 4, 3, 'meadowlay', 0.5);
+  g.lineCap = 'round';
+  for (let pass = 0; pass < 4; pass++) for (let n = 0; n < 3200; n++) {
+    const x = rng.next() * size, y = rng.next() * size;
+    const l = lay[(Math.floor(y / size * 64) % 64) * 64 + (Math.floor(x / size * 64) % 64)];
+    // Nachbarn liegen ähnlich: Wirbel statt Filz
+    const a = l * 14 + rng.range(-0.7, 0.7), len = rng.range(9, 24), bend = rng.range(-0.5, 0.5);
+    const v = Math.round(60 + pass * 34 + rng.range(-16, 34) + (l - 0.5) * 50);
+    g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = rng.range(1, 2.3);
+    const mx = x + Math.cos(a) * len * 0.5, my = y + Math.sin(a) * len * 0.5;
+    strokeWrapped(g, size, x, y, mx, my);
+    strokeWrapped(g, size, mx, my, mx + Math.cos(a + bend) * len * 0.5, my + Math.sin(a + bend) * len * 0.5);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true;
+  return t;
+}
+
 /** Packed brown-grey earth with stones and ruts. */
 export function groundDirt(size = 512) {
   const base = fbmTile(size, 4, 5, 'dirt', 0.55);

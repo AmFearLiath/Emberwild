@@ -138,6 +138,32 @@ export class LightPool {
     return new LightHandle(this, src);
   }
 
+  /**
+   * Licht, das an einem Objekt hängt (Gebäude, Deko): wandert, dreht und verschwindet mit ihm. Ersetzt `new PointLight` in der
+   * Szene – jedes echte Licht dort kostet je Bildpunkt Rechenzeit und lässt alle Materialien neu übersetzen.
+   * @param {THREE.Object3D} parent  opts: x, y, z (lokal), color, intensity, distance, decay, flicker, priority
+   */
+  attach(parent, opts = {}) {
+    const anchor = new THREE.Object3D();
+    anchor.name = 'lichtanker';
+    anchor.position.set(opts.x || 0, opts.y ?? 2, opts.z || 0);
+    parent.add(anchor);
+    const h = this.add(opts);
+    h.src.anchor = anchor;
+    return h;
+  }
+
+  /** Lage eines angehängten Lichts übernehmen. @returns {boolean} false = gerade nicht in der Szene oder ausgeblendet */
+  _followAnchor(s) {
+    let top = s.anchor, visible = true;
+    for (; top.parent; top = top.parent) if (!top.visible) visible = false;
+    if (top !== G.scene) { if (s._attached) this._remove(s); return false; }   // Gebäude entfernt
+    if (!s._attached) { s._attached = true; s.anchor.updateWorldMatrix(true, false); }
+    const e = s.anchor.matrixWorld.elements;
+    s.x = e[12]; s.y = e[13]; s.z = e[14];
+    return visible;
+  }
+
   /** Short-lived flash light (spells, explosions). */
   flash(x, y, z, color, intensity = 30, ttl = 0.25, distance = 8) {
     return this.add({ x, y, z, color, intensity, ttl, distance, priority: 3 });
@@ -175,7 +201,9 @@ export class LightPool {
     this._shadowSweep = (this._shadowSweep || 0) - (realDt || dt || 0);
     if (this._shadowSweep <= 0 && G.scene) { this._shadowSweep = 2; assignShadowMaterials(G.scene); }
     // focus: player if present, else camera focus
-    const p = G.player && G.player.pos && G.state !== 'menu' ? G.player.pos : G.cam ? G.cam.focus : null;
+    // im Baumodus und in der Kronensicht wandert die Kamera ohne den Helden: die Lichter folgen ihr
+    const roam = G.buildMode?.active || G.settlement?.crownActive;
+    const p = G.player && G.player.pos && G.state !== 'menu' && !roam ? G.player.pos : G.cam ? G.cam.focus : null;
     if (p) this.focus.set(p.x, 0, p.z);
     const t = G.time.realNow;
     const fx = this.focus.x, fz = this.focus.z;
@@ -192,6 +220,7 @@ export class LightPool {
         const fp = s.follow.pos || s.follow.position;
         if (fp) { s.x = fp.x; s.z = fp.z; s.y = (fp.y || 0) + s.offsetY; }
       }
+      if (s.anchor && !this._followAnchor(s)) { s._score = -1; continue; }
       const dx = s.x - fx, dz = s.z - fz;
       const d = Math.sqrt(dx * dx + dz * dz);
       const reach = 34 + s.distance;
@@ -203,9 +232,13 @@ export class LightPool {
     const N = this.lights.length;
     const cand = srcs.filter((s) => s._score > 0).sort((a, b) => b._score - a._score).slice(0, N);
     const chosen = new Set(cand);
+    const urgent = cand.some((s) => s._slot < 0 && s.priority >= 3);
     for (let i = 0; i < N; i++) {
       const s = this.slots[i];
-      if (s && (!chosen.has(s) || !s.alive)) { this.slots[i] = null; s._slot = -1; s._fade = 0; }
+      if (!s || (chosen.has(s) && s.alive)) continue;
+      // verdrängte Lichter blenden kurz aus, statt beim Laufen durchs Dorf zu springen; Kampfblitze bekommen den Platz sofort
+      if (s.alive) s._fade -= realDt * 5;
+      if (!s.alive || s._fade <= 0 || urgent) { this.slots[i] = null; s._slot = -1; s._fade = 0; }
     }
     for (const s of cand) {
       if (s._slot >= 0) {
@@ -223,6 +256,14 @@ export class LightPool {
     }
     if (this._carryFade) { this._carryFade = false; for (const s of srcs) s._carry = 0; }
 
+    // Schatten abwechselnd erneuern: ein Bild der Mond, eins die Punktlichter reihum. Jede Schattenkarte behält ihre eigene
+    // Matrix, stehende Schatten bleiben also exakt; laufende Figuren hinken höchstens ein Bild hinterher.
+    this._turn = (this._turn || 0) + 1;
+    const casters = this.slots.filter((s, i) => s && i < this.shadowSlots && s.castShadow);
+    const alternate = this.key.castShadow && casters.length > 0;
+    const lit = casters.length ? casters[(alternate ? this._turn >> 1 : this._turn) % casters.length] : null;
+    const pointTurn = !alternate || (this._turn & 1) === 1;
+
     // apply to the real lights
     const fadeRate = realDt * 5;
     for (let i = 0; i < N; i++) {
@@ -235,7 +276,7 @@ export class LightPool {
         if (l.castShadow) l.shadow.autoUpdate = !l.shadow.map;
         continue;
       }
-      s._fade = Math.min(1, s._fade + fadeRate);
+      if (chosen.has(s)) s._fade = Math.min(1, s._fade + fadeRate);
       let inten = s.intensity * s._fade;
       if (s.flicker > 0) inten *= 1 + s.flicker * flickerNoise(t, s.seed);
       if (s.ttl > 0) { const k = 1 - s.age / s.ttl; inten *= k * k; }
@@ -245,7 +286,10 @@ export class LightPool {
       l.decay = s.decay;
       l.position.set(s.x, s.y, s.z);
       if (l.castShadow) {
-        l.shadow.autoUpdate = s.castShadow || !l.shadow.map;
+        l.shadow.autoUpdate = !l.shadow.map;
+        // neuer Besitzer des Platzes: seine Schattenkarte gilt noch für die alte Stelle
+        if (s.castShadow && (l.shadow._src !== s || (s === lit && pointTurn))) { l.shadow.needsUpdate = true; l.shadow._src = s; }
+        l.shadow.intensity = s.castShadow ? 1 : 0;   // Licht ohne Schatten auf einem Schattenplatz: keine Reste fremder Schatten
         const cam = l.shadow.camera;
         if (cam.near !== s.shadowNear) { cam.near = s.shadowNear; cam.updateProjectionMatrix(); }
         cam.far = s.distance + 1;
@@ -255,7 +299,9 @@ export class LightPool {
     // key light follows the focus; snap to shadow texels to avoid shimmering
     const key = this.key;
     const sh = key.shadow;
-    const ext = sh.camera.right;
+    const ext = this._keyExtent();
+    sh.autoUpdate = !sh.map;
+    if (!alternate || !pointTurn) sh.needsUpdate = true;
     const texel = (ext * 2) / sh.mapSize.x;
     _v.copy(this.keyDir);
     _right.set(0, 1, 0).cross(_v).normalize();
@@ -267,6 +313,22 @@ export class LightPool {
     key.target.position.copy(snapped);
     key.position.copy(snapped).addScaledVector(this.keyDir, 70);
     key.target.updateMatrixWorld();
+  }
+
+  /**
+   * Halbe Breite des Mondschatten-Ausschnitts: in der Draufsicht nur so weit, wie die Kamera sieht (weniger Schattenwerfer,
+   * schärfere Schatten), sonst der volle Wert der Grafikstufe. In 4-m-Stufen, damit die Schatten beim Zoomen nicht flimmern.
+   */
+  _keyExtent() {
+    const cam = this.key.shadow.camera, full = G.quality.preset.shadowExtent, gc = G.cam;
+    const topDown = gc && gc.mode === 'follow' && gc.activeView !== 'third' && G.state !== 'menu';
+    const wide = Math.max(1, (G.camera?.aspect || 1.78) / 1.78);
+    const ext = topDown ? Math.min(full, Math.max(20, Math.ceil((gc.distance * 1.05 * wide) / 4) * 4)) : full;
+    if (cam.right !== ext) {
+      cam.left = -ext; cam.right = ext; cam.top = ext; cam.bottom = -ext;
+      cam.updateProjectionMatrix();
+    }
+    return ext;
   }
 
   /** Debug info. */
