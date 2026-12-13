@@ -821,8 +821,9 @@ export class PropKit {
   place(kind, x, z, opts = {}) {
     const sw = this.swaps[kind];
     if (sw) {
+      const l0 = this.lights.length, f0 = this.flames.length;
       const rec = sw(this.rng.fork(`${kind}@${x.toFixed(2)},${z.toFixed(2)}`), x, z, opts);
-      if (rec) return rec;
+      if (rec) { this.claimLights(rec, l0, f0); return rec; }
     }
     const b = PROP_BUILDERS[kind];
     if (!b) { console.warn('[props] unknown kind', kind); return null; }
@@ -876,18 +877,25 @@ export class PropKit {
     const ch = this.pieceChunk || CHUNK;   // pass 5: areas may use smaller instancing chunks (tighter culling, e.g. dungeons)
     const key = `${Math.floor(x / ch)},${Math.floor(z / ch)}|${piece.id}`;
     let g = this.inst.get(key);
-    if (!g) { g = { piece, mats: [] }; this.inst.set(key, g); }
+    if (!g) { g = { piece, mats: [], recs: [], meshes: null }; this.inst.set(key, g); }
     g.mats.push(M);
     const c = Math.cos(rot), sn = Math.sin(rot);
     const toW = (lx, lz) => ({ x: x + lx * sx * c + lz * sz * sn, z: z - lx * sx * sn + lz * sz * c });
-    if (!opts.noCollide && opts.collide !== false && this.nav) {
+    // Sperrflächen für einen beliebigen Platz (auch später, wenn das Stück versetzt wird)
+    const block = (nav, px, pz, r) => {
+      const cr = Math.cos(r), sr = Math.sin(r);
       for (const col of piece.colliders) {
-        if (col.type === 'circle') { const p = toW(col.x, col.z); this.nav.blockCircle(p.x, p.z, col.r * Math.max(sx, sz)); }
-        else if (col.type === 'box') { const p = toW(col.x, col.z); this.nav.blockBox(p.x, p.z, col.hw * sx, col.hd * sz, rot + (col.rot || 0)); }
+        const wx = px + col.x * sx * cr + col.z * sz * sr, wz = pz - col.x * sx * sr + col.z * sz * cr;
+        if (col.type === 'circle') nav.blockCircle(wx, wz, col.r * Math.max(sx, sz));
+        else if (col.type === 'box') nav.blockBox(wx, wz, col.hw * sx, col.hd * sz, r + (col.rot || 0));
       }
-    }
+    };
+    const solid = !opts.noCollide && opts.collide !== false && !!this.nav;
     const anchor = (name) => { const a = piece.anchors[name]; if (!a) return null; const p = toW(a[0], a[2]); return { x: p.x, y: y + a[1] * sy, z: p.z }; };
-    const rec = { kind: opts.kind || piece.id, piece: piece.id, x, z, rot, scale: s, sy, tags: opts.tags || null, toWorld: toW, anchor };
+    const rec = { kind: opts.kind || piece.id, piece: piece.id, x, z, rot, scale: s, sy, tags: opts.tags || null, toWorld: toW, anchor,
+      y, dim: [sx, sy, sz], solid, block, slot: { g, i: g.mats.length - 1 } };
+    g.recs.push(rec);
+    if (solid) { this.nav.owner = rec; block(this.nav, x, z, rot); this.nav.owner = null; }
     this.placed.push(rec);
     this.stats.props++;
     this.stats.tris += piece.tris;
@@ -897,6 +905,11 @@ export class PropKit {
   /** World-space light / flame specs collected with the props (the area returns them as lightSources / flames). */
   addLight(L) { this.lights.push({ ...L }); }
   addFlame(F) { this.flames.push({ ...F }); }
+  /** Seit l0 / f0 angemeldete Lichter und Flammen gehören zu diesem Stück (sie wandern mit, wenn es versetzt wird). */
+  claimLights(rec, l0, f0 = this.flames.length) {
+    if (this.lights.length > l0) rec.lights = this.lights.slice(l0);
+    if (this.flames.length > f0) rec.flames = this.flames.slice(f0);
+  }
 
   _worldUV(g, scale) {
     const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
@@ -947,12 +960,14 @@ export class PropKit {
     let instanced = 0;
     for (const [key, g] of this.inst) {
       const n = g.mats.length;
+      g.meshes = [];
       for (const part of g.piece.parts) {
         let mesh;
         if (n === 1) {
           mesh = new THREE.Mesh(part.geo, part.mat);
           mesh.matrixAutoUpdate = false;
           mesh.matrix.copy(g.mats[0]);
+          if (g.recs[0].hidden) mesh.visible = false;
         } else {
           mesh = new THREE.InstancedMesh(part.geo, part.mat, n);
           for (let i = 0; i < n; i++) mesh.setMatrixAt(i, g.mats[i]);
@@ -965,11 +980,13 @@ export class PropKit {
         // kleine Teile (Beschläge, Kerzen, Kleinkram) werfen keine Schatten: in den Schatten-Durchgängen (Sonne + 6 Seiten je
         // Punktlicht) kosten sie Draw-Calls, sichtbar sind ihre Schatten aus der Spielkamera nicht
         if (!part.geo.boundingSphere) part.geo.computeBoundingSphere();
-        const partR = part.geo.boundingSphere.radius * _maxScale(g.mats[0]);
+        const partR = part.geo.boundingSphere.radius * Math.max(...g.recs[0].dim);
         mesh.castShadow = !part.glow && partR >= SMALL_NO_SHADOW_R;
         if (!part.glow && partR < SMALL_NO_SHADOW_R) this.stats.smallNoShadow = (this.stats.smallNoShadow || 0) + 1;
         mesh.receiveShadow = !part.glow;
         mesh.name = 'piece_' + key;
+        mesh.fieldRecs = g.recs;
+        g.meshes.push(mesh);
         this.group.add(mesh);
         meshes++;
       }

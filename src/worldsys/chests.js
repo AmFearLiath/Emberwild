@@ -76,6 +76,19 @@ export class Chests {
       });
     }
     this.list.push(rec);
+    if (opts.propKey) {
+      G.fieldProps?.add({
+        key: opts.propKey, name: 'Truhe', x, z, rot, radius: D.r, col: D.r, obj, removable: () => rec.opened,
+        locked: () => (rec.state === 'ambush' ? 'Erst den Hinterhalt überstehen' : null),
+        move: (e, off) => {
+          Object.assign(rec, { x: e.x, z: e.z, rot: e.rot }); rec.pos.x = e.x; rec.pos.z = e.z;
+          obj.visible = !off; obj.position.set(e.x, 0, e.z); obj.rotation.y = e.rot;
+          Object.assign(rec.collider, { x: e.x, z: e.z, solid: !off });
+          if (rec.handle) { rec.handle.x = e.x; rec.handle.z = e.z; }
+          rec.light?.set({ x: e.x, z: e.z });
+        },
+      });
+    }
     return rec;
   }
 
@@ -132,7 +145,7 @@ export class Chests {
     rec.handle && (rec.handle.label = 'Cursed Chest', rec.handle.sub = 'Slay the ambush');
     G.audio?.play?.('world_chest_cursed', { x: rec.x, z: rec.z });   // the cursed snarl ('chest:opened' fires when it really opens)
     G.events.emit('ambush:start', { chest: rec });
-    G.ui?.banner?.('Ambush!', spec.text || 'The chest was a lure. Something wakes.');
+    G.ui?.notify?.({ kind: 'danger', title: G.t('herald.ambush'), text: G.t('herald.ambush_text'), urgent: true });
     G.audio?.play?.('elite_spawn', { x: rec.x, z: rec.z });
     G.audio?.music?.setIntensity?.(1);
     // warning: the lid snaps, a green shock ring, telegraph circles where they will claw out of the ground

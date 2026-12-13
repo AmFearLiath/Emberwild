@@ -513,14 +513,21 @@ export async function buildWalkableHallsteinWalls(group, H) {
         const dx = (x2 - x1) / count;
         const dz = (z2 - z1) / count;
         const sx = (len / count) / 4.0;
-        for (let i = 0; i < count; i++) {
-          const seg = wallGltf.scene.clone(true);
-          seg.position.set(x1 + dx * (i + 0.5), 0, z1 + dz * (i + 0.5));
-          seg.rotation.y = rotY;
-          seg.scale.set(sx, 1, 1);
-          seg.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-          group.add(seg);
-        }
+        // Alle Segmente eines Mauerabschnitts in je einem Zeichenaufruf pro Material
+        const quat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rotY), scale = new THREE.Vector3(sx, 1, 1);
+        wallGltf.scene.updateMatrixWorld(true);
+        wallGltf.scene.traverse((src) => {
+          if (!src.isMesh) return;
+          const run = new THREE.InstancedMesh(src.geometry, src.material, count);
+          for (let i = 0; i < count; i++) {
+            const at = new THREE.Vector3(x1 + dx * (i + 0.5), 0, z1 + dz * (i + 0.5));
+            run.setMatrixAt(i, new THREE.Matrix4().compose(at, quat, scale).multiply(src.matrixWorld));
+          }
+          run.name = 'hallstein_mauer';
+          run.castShadow = true; run.receiveShadow = true;
+          run.computeBoundingSphere();
+          group.add(run);
+        });
       };
       // Nordmauer links & rechts vom Torhaus
       placeRun(-H + 2, -H, -4.4, -H, 0);

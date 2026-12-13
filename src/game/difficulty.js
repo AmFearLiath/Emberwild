@@ -103,7 +103,7 @@ export class DifficultySystem {
       c.unlockedDifficulty = t.id;
       G.events.emit('difficulty:unlocked', { id: t.id });
       if (!silent) {
-        G.ui?.toast?.(G.t?.('difficulty_ui.unlocked_toast', { name: t.name }) || `New difficulty unlocked: ${t.name}.`, 5);
+        G.ui?.notify?.({ kind: 'achievement', kicker: G.t('herald.difficulty'), title: t.name, text: G.t('herald.difficulty_text') });
         G.audio?.music?.stinger?.('difficulty');
       }
       return t.id;

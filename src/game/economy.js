@@ -20,6 +20,7 @@
 import { G } from '../core/G.js';
 import { makeRng } from '../items/prng.js';
 import { generate, gamble as gambleItem, rerollAffix, canReroll } from '../items/itemGen.js';
+import { itemPower } from '../items/itemStats.js';
 import { sellValue, buyValue, repairCost, salvage as salvageYield, rerollCost, gambleCost } from '../items/economy.js';
 import { potionPrice, scrollPrice, POTION_CAP, GAMBLE_OPTIONS } from '../data/economy.js';
 import { respecCost } from '../data/talents.js';
@@ -448,7 +449,12 @@ export class Economy {
     if (!this._hasMats(cost)) return this._fail('Not enough materials — salvage items for scrap, dust and embers');
     const e = this.state();
     const rng = makeRng(`reroll:${G.character.seed}:${item.uid}:${e.rerolls}`);
-    const next = rerollAffix(item, index, rng, { cls: G.character.cls });
+    let next = rerollAffix(item, index, rng, { cls: G.character.cls });
+    // Tiefenrezepte aus Uldrun: mehrere Würfe, das stärkere Stück bleibt
+    for (let i = G.unlocks?.bonus('rerollTries') || 0; i > 0 && next; i--) {
+      const alt = rerollAffix(item, index, rng, { cls: G.character.cls });
+      if (alt && itemPower(alt) > itemPower(next)) next = alt;
+    }
     if (!next) return this._fail('The affix resists the hammer');
     if (!this._pay(cost.gold)) return this._fail('Not enough gold');
     this._addMats(cost, -1);

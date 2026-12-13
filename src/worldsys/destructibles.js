@@ -35,11 +35,11 @@ function makeDebrisRoom(n) {
 }
 
 export const KINDS = {
-  barrel: { pieces: ['barrel'], label: 'Barrel', r: 0.42, frags: 8, chips: 'wood', dust: 0x8a7a60, y: 1.0 },
-  crate: { pieces: ['crate'], label: 'Crate', r: 0.45, frags: 6, chips: 'wood', dust: 0x8a7a60, y: 0.9 },
-  urn: { pieces: ['urn_a', 'urn_b'], label: 'Burial Urn', r: 0.36, frags: [6, 5], chips: 'stone', dust: 0x9a8670, y: 0.9 },
-  bonePile: { pieces: ['bone_pile'], label: 'Bone Pile', r: 0.55, frags: 6, chips: 'bone', dust: 0xb8b0a0, y: 0.6 },
-  fence: { pieces: ['fence_wood'], label: 'Rotten Fence', r: 0.5, frags: 6, chips: 'wood', dust: 0x7a6a50, y: 1.3, long: true },
+  barrel: { pieces: ['barrel'], label: 'Barrel', de: 'Fass', r: 0.42, frags: 8, chips: 'wood', dust: 0x8a7a60, y: 1.0 },
+  crate: { pieces: ['crate'], label: 'Crate', de: 'Kiste', r: 0.45, frags: 6, chips: 'wood', dust: 0x8a7a60, y: 0.9 },
+  urn: { pieces: ['urn_a', 'urn_b'], label: 'Burial Urn', de: 'Urne', r: 0.36, frags: [6, 5], chips: 'stone', dust: 0x9a8670, y: 0.9 },
+  bonePile: { pieces: ['bone_pile'], label: 'Bone Pile', de: 'Knochenhaufen', r: 0.55, frags: 6, chips: 'bone', dust: 0xb8b0a0, y: 0.6 },
+  fence: { pieces: ['fence_wood'], label: 'Rotten Fence', de: 'Morscher Zaun', r: 0.5, frags: 6, chips: 'wood', dust: 0x7a6a50, y: 1.3, long: true },
 };
 const ALIAS = { barrels: 'barrel', crates: 'crate', urns: 'urn', urn_a: 'urn', urn_b: 'urn', bone: 'bonePile', bones: 'bonePile', bone_pile: 'bonePile', bonepile: 'bonePile', fence_wood: 'fence', fences: 'fence' };
 
@@ -94,11 +94,34 @@ export class Destructibles {
       rec.handle = G.interact.add({
         id: 'd:' + id, x, z, r: K.long ? 0.9 * s : K.r * s, y: K.y * s, label: K.label, color: '#d8c8a8',
         parts: () => b.parts.map((p) => ({ geometry: p.geometry, matrix: new THREE.Matrix4().multiplyMatrices(rec.matrix, p.matrix) })),
-        enabled: () => rec.alive,
+        enabled: () => rec.alive && !rec.hidden,
         onUse: () => this._smash(rec),
       });
     }
+    // im Baugebiet versetzbar und entfernbar (worldsys/fieldProps.js)
+    if (opts.propKey) {
+      rec.entry = G.fieldProps?.add({
+        key: opts.propKey, name: K.de, x, z, rot, radius: K.long ? 1 : K.r, col: K.r * s, linear: !!K.long,
+        parts: b.parts.map((p) => ({ ...p, matrix: new THREE.Matrix4().makeScale(s, s, s).multiply(p.matrix) })),
+        move: (e, off) => this._relocate(rec, e, off),
+      });
+    }
     return rec;
+  }
+
+  _relocate(rec, e, off) {
+    Object.assign(rec, { x: e.x, z: e.z, rot: e.rot, hidden: off });
+    rec.matrix.compose(_p.set(e.x, 0, e.z), _q.setFromAxisAngle(_up, e.rot), _s.set(rec.scale, rec.scale, rec.scale));
+    const K = KINDS[rec.kind], c = Math.cos(e.rot), sn = Math.sin(e.rot);
+    rec.colliders.forEach((col, i) => {
+      const lx = K.long ? (i ? 0.55 : -0.55) : 0;
+      col.x = e.x + lx * c * rec.scale; col.z = e.z - lx * sn * rec.scale; col.solid = !off;
+    });
+    if (rec.handle) { rec.handle.x = e.x; rec.handle.z = e.z; }
+    const i = this.list.indexOf(rec);
+    if (off && i >= 0) this.list.splice(i, 1); else if (!off && i < 0 && rec.alive) this.list.push(rec);
+    const b = this.batches.get(rec.piece);
+    if (b) b.dirty = true;
   }
 
   _batch(piece) {
@@ -147,7 +170,7 @@ export class Destructibles {
       const pm = m.userData.partMatrix;
       for (let i = 0; i < n; i++) {
         const r = b.recs[i];
-        if (r.alive) { _m.multiplyMatrices(r.matrix, pm); m.setMatrixAt(i, _m); } else m.setMatrixAt(i, ZERO);
+        if (r.alive && !r.hidden) { _m.multiplyMatrices(r.matrix, pm); m.setMatrixAt(i, _m); } else m.setMatrixAt(i, ZERO);
       }
       m.count = n;
       m.instanceMatrix.needsUpdate = true;
@@ -174,6 +197,7 @@ export class Destructibles {
     this.broken++;
     for (const c of rec.colliders || []) removeCollider(c);
     rec.handle?.remove();
+    if (rec.entry) G.fieldProps.forget(rec.entry.key);
     const b = this.batches.get(rec.piece);
     if (b) b.dirty = true;
     const K = KINDS[rec.kind];

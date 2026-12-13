@@ -50,6 +50,20 @@ function addInto(out, src) {
 }
 
 /**
+ * Boni der Siedlung (G.settlement.getHeroBonuses) als Heldenwerte. „Alle Werte" erhöht Leben, Rüstung und Schaden.
+ * Erfahrung, Goldfund und Regeneration laufen über dieselben Schlüssel wie Ausrüstung und Geflecht.
+ */
+export function settlementStats(b) {
+  if (!b) return null;
+  const all = b.allStatsPct || 0;
+  return {
+    life: b.maxHp || 0, lifeRegen: b.hpRegen || 0, lifePct: all,
+    armorPct: (b.armorPct || 0) + all, dmgPct: (b.damagePct || 0) + all,
+    critChance: b.critPct || 0, moveSpeedPct: b.moveSpeedPct || 0, goldFind: b.goldFindPct || 0, xpPct: b.xpPct || 0,
+  };
+}
+
+/**
  * Pure stat computation. input: {cls, level, equipment ({slot: item}), talents ({nodeId: rank}),
  * buffs ([{stats, mods}]), extraMods (iterable of mod ids), starter (default true: fill empty starter slots)}.
  */
@@ -64,6 +78,8 @@ export function computeStats(input = {}) {
   addInto(t, growthAt(clsId, level));
   addInto(t, equipmentStats(equipment));
   addInto(t, tal.stats);
+  addInto(t, input.legacy);     // Freischaltungen der Hauptgeschichte (G.unlocks.heroStats)
+  addInto(t, input.settlement); // gebaute Siedlung (settlementStats)
   addInto(t, input.memories);   // Erinnerungen im Resonanzgeflecht (Geschichte, G.talents.memoryStats)
   const mods = new Set(tal.mods);
   for (const b of input.buffs || []) { addInto(t, b.stats); for (const m of b.mods || []) mods.add(m); }
@@ -134,6 +150,8 @@ export class StatsSystem {
     G.events.on('item:unequipped', re);
     G.events.on('talents:changed', re);
     G.events.on('player:levelup', re);
+    // Siedlung: 'settlement:changed' feuert oft (jeder Rohstoff) → nur vormerken, update() vergleicht und rechnet bei Bedarf
+    for (const ev of ['settlement:changed', 'buildmode:structureCompleted', 'buildmode:structureDemolished', 'area:enter']) G.events.on(ev, () => { this._townDirty = true; });
     G.events.on('area:enter', () => this.syncCharacter());
     G.save.addWriter((c) => { if (G.player && c === G.character && G.player.resourceKind === 'essence') c.essence = Math.round(G.player.resource); });
   }
@@ -180,15 +198,29 @@ export class StatsSystem {
     } else this.compute(p);
   }
 
+  /** Siedlungsboni neu lesen; true, wenn sie sich geändert haben. */
+  _readTown() {
+    this._townDirty = false;
+    let b = null;
+    try { b = G.character ? G.settlement?.getHeroBonuses?.() || null : null; } catch (e) { console.warn('[stats] Siedlungsboni', e); }
+    const sig = b ? JSON.stringify(b) : '';
+    if (sig === this._townSig) return false;
+    this._townSig = sig; this._town = settlementStats(b);
+    if (G.player) G.player.settlementBonuses = b;
+    return true;
+  }
+
   /** Recompute player.stats and push the derived fields onto the actor (keeps the hp fraction). */
   compute(p = G.player) {
     if (!p) return null;
     const c = G.character;
+    this._readTown();
     const s = computeStats({
       cls: p.cls, level: p.level,
       equipment: c ? c.equipment : {}, talents: c ? c.talents : {},
       starter: !(c && c.gearInit), // pass 3: once the inventory gave the class starter gear as real items, an empty slot is empty
       buffs: this.buffs, extraMods: this.extraMods, memories: G.talents ? G.talents.memoryStats() : null,
+      legacy: G.unlocks?.heroStats?.(), settlement: this._town,
     });
     const oldMax = p.maxHp || s.maxHp;
     const frac = oldMax > 0 ? Math.max(0, Math.min(1, p.hp / oldMax)) : 1;
@@ -237,6 +269,7 @@ export class StatsSystem {
   update(dt) {
     const p = G.player;
     if (!p || !p.stats || !p.stats.maxHp) return;
+    if (this._townDirty && (this._townT = (this._townT || 0) + 1) >= 20) { this._townT = 0; if (this._readTown()) this.compute(p); }
     // buffs
     for (let i = this.buffs.length - 1; i >= 0; i--) {
       const b = this.buffs[i];

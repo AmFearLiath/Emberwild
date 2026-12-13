@@ -40,6 +40,7 @@ export function makeCharacter(cls, name, opts = {}) {
     manaPotions: 3,
     scrolls: 3,                    // town portal scrolls (G.economy; merchant sells more)
     unlockedBlueprints: [],        // unlocked building & structure blueprint IDs
+    unlocks: { v: 2, granted: {}, all: false }, // core/unlocks.js (UNLOCK_VERSION)
     customBlueprints: [],          // Building Workshop custom blueprint documents
     stats: { kills: 0, deaths: 0, playtime: 0 },
     seed: opts.seed != null ? String(opts.seed) : String(Math.floor(Math.random() * 1e9)),

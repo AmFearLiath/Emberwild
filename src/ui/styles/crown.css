@@ -26,6 +26,8 @@
   backdrop-filter: blur(6px);
 }
 #crown-hud-bar.visible { display: flex; }
+/* im Bosskampf gehört der Platz oben der Bossleiste */
+body:has(#boss-bar.show) #crown-hud-bar { visibility: hidden; }
 
 /* Ornate Filigree Wing Flourishes on left and right */
 .crown-filigree-cap {

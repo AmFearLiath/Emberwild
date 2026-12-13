@@ -38,7 +38,7 @@ export class Progression {
   /** Talent points not yet spent (1 per level from level 2). */
   unspentPoints(c = G.character) {
     if (!c) return 0;
-    return Math.max(0, talentPointsAt(c.level || 1) - pointsSpent(c.talents || {}));
+    return Math.max(0, talentPointsAt(c.level || 1) + Math.max(0, c.talentBonus | 0) - pointsSpent(c.talents || {}));
   }
 
   /** Grant XP (× the hero's xpPct unless opts.raw). Levels up as needed. Returns the XP added. */

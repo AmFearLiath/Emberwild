@@ -92,6 +92,19 @@ export class Shrines {
       }
     }
     this.list.push(rec);
+    if (opts.propKey) {
+      G.fieldProps?.add({
+        key: opts.propKey, name: 'Schrein', x, z, rot, radius: 1, col: 0.95, obj: base, removable: () => false,
+        move: (e, off) => {
+          Object.assign(rec, { x: e.x, z: e.z, rot: e.rot }); rec.pos.x = e.x; rec.pos.z = e.z;
+          base.rotation.y = e.rot;
+          for (const o of [base, crystal, ring]) if (o) { o.position.x = e.x; o.position.z = e.z; o.visible = !off && !(o === ring && rec.used); }
+          Object.assign(rec.collider, { x: e.x, z: e.z, solid: !off });
+          if (rec.handle) { rec.handle.x = e.x; rec.handle.z = e.z; }
+          rec.light?.set({ x: e.x, z: e.z });
+        },
+      });
+    }
     return rec;
   }
 
@@ -130,7 +143,7 @@ export class Shrines {
       this._auraOn(D.duration);
     }
     G.events.emit('shrine:activated', { kind: rec.type, shrine: rec, id: rec.dataId });
-    G.ui?.banner?.(D.banner, D.line);
+    G.ui?.notify?.({ kind: 'shrine', title: D.banner, text: D.line, dur: 3 });
     // effect: column of light, ring, burst, flash; the shrine burns out
     const hex = rec.color.getHex();
     G.fx?.column?.(rec.x, rec.z, { color: hex, height: 9, dur: 1.2, radius: 0.9 });

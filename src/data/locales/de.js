@@ -146,6 +146,8 @@ export default {
       "screen_shake_desc": "Kamerabeben bei Treffern und schweren Schlägen",
       "brightness": "Helligkeit",
       "brightness_desc": "Erhöhen, falls Dungeons und Risse zu finster wirken",
+      "auto_res": "Automatische Auflösung",
+      "auto_res_desc": "Zeichnet weniger Bildpunkte, solange das Spiel zu langsam läuft",
       "render_scale": "Render-Skalierung",
       "render_scale_desc": "Niedriger rendert weniger Pixel: flüssiger auf schwachen GPUs"
     },
@@ -223,7 +225,44 @@ export default {
       }
     }
   },
+  "herald": {
+    "quest": "Auftrag erfüllt",
+    "event": "Ereignis abgeschlossen",
+    "danger": "Gefahr",
+    "boss": "Ein Gegner erhebt sich",
+    "boss_down": "Besiegt",
+    "shrine": "Segen",
+    "unlock": "Freigeschaltet",
+    "achievement": "Errungenschaft",
+    "town": "Hallstein",
+    "tale": "Erzählung",
+    "goal": "Ziel erreicht",
+    "difficulty": "Neuer Schwierigkeitsgrad",
+    "difficulty_text": "Wähle ihn an der Station oder in der Chronik.",
+    "ambush": "Hinterhalt",
+    "ambush_text": "Die Truhe war ein Köder. Etwas erwacht.",
+    "shrine_wakes": "Der Weinende Schrein",
+    "shrine_wakes_text": "Überstehe den Ansturm der durstigen Toten.",
+    "shrine_clean": "Schrein gereinigt",
+    "shrine_clean_text": "Der Stein ist trocken.",
+    "rift_open": "Der Riss öffnet sich",
+    "rift_open_text": "In zehn Minuten stürzt er ein.",
+    "rift_guardian": "Der Wächter des Risses",
+    "rift_done": "Riss geschlossen",
+    "rift_done_text": "In {time} bezwungen. Der Heimweg ist offen.",
+    "rift_fail": "Der Riss stürzt ein",
+    "rift_fail_text": "Die Zeit ist um. Geh durch das Portal.",
+    "gain_xp": "Erfahrung",
+    "gain_gold": "Gold",
+    "gain_wood": "Holz",
+    "gain_stone": "Stein",
+    "gain_iron": "Eisen",
+    "gain_essence": "Essenz",
+    "gain_food": "Nahrung"
+  },
   "hud": {
+    "weather_storm": "Ein Gewitter zieht über die Felder.",
+    "weather_rain": "Regen setzt ein.",
     "gains_life": "+{n} Leben",
     "gains_dmg": "+{n} % Schaden",
     "gains_armor": "+{n} Rüstung",
@@ -815,7 +854,7 @@ export default {
       "title": "Das gebrochene Geflecht",
       "summary": "Hallsteins drei Knoten klingen, doch die äußeren Provinzen der Brannmark schweigen. In zwei fernen Dörfern hinterließ ein Steinmetz mit grauen Augen Mulden genau für deinen Splitter.",
       "description": "Nach Vaeliths Schwur melden Oswins Späher aus der Brannmark: Überall, wo alte Mauern die Hänge halten, fehlt auf Brusthöhe genau ein Stein – und dahinter passt dein Splitter hinein. Bereise beide zugewiesenen Provinzen der Brannmark auf der Weltkarte.",
-      "completeText": "Wer diese Mauern auf der Karte verbindet, erhält keine Straße – sondern den Umriss einer Hand, die sich von unten gegen Ardun stemmt. Hallstein verleiht dir Bauland in den Wendelauen und öffnet Werkstätten.",
+      "completeText": "Wer diese Mauern auf der Karte verbindet, erhält keine Straße – sondern den Umriss einer Hand, die sich von unten gegen Ardun stemmt. Hallstein erweitert dein Bauland in den Wendelauen.",
       "objectives": {
         "hollow": "Untersuche die Mulden des Steinmetzen in zwei Provinzen der Brannmark (Weltkarte)",
         "report": "Berichte Vaelith in Hallstein von deinem Fund"
@@ -825,7 +864,7 @@ export default {
       "title": "Die achte Frau im Register",
       "summary": "Prior Anselm hält Wort und öffnet ein Archiv des Ordens tief in den Stillen Landen – dort zählte das älteste Register acht Gründerinnen, nicht sieben.",
       "description": "Weit entfernt von Hallstein, in einer ruhigen Provinz der Stillen Lande, verwahrte der Orden herausgeschnittene Seiten aus Hesmet Stillwassers erstem Register. Kaelen ahnt, dass der achte Name jene Frau nennt, die neben Wendelhain schrieb: ‚Nicht suchen.‘",
-      "completeText": "Aleits Großmutter sprach nie vom Orden. Jetzt wissen wir, warum sie die achte war – und Maren öffnet dir fortan ihre Elixier-Rezepte, Heiligtümer und die Affix-Prägung.",
+      "completeText": "Aleits Großmutter sprach nie vom Orden. Jetzt wissen wir, warum sie die achte war – und Maren teilt fortan ihre Elixier-Rezepte und die alte Kunst der Prägung mit dir.",
       "objectives": {
         "strip": "Birg das versiegelte Reliquiar in den Stillen Landen (Weltkarte)",
         "report": "Zeig Maren die herausgeschnittene Seite in Hallstein"
@@ -835,7 +874,7 @@ export default {
       "title": "Die Krone hört zu",
       "summary": "Kalte, frisch geprägte Münzen aus Malsken tauchen überall auf, wo ein Knoten klingt. Tamsin hat die Spur einer Kuriertruhe bis ins Königreich Malsken verfolgt.",
       "description": "Am Hof von Malsken hängt eine Karte voller roter Nadeln für jeden klingenden Knoten – und neben dem Thron steht ein zweiter Stuhl aus Kristall. Reise in die zugewiesene Provinz in Malsken und birg das Hauptbuch des Taktmeisters.",
-      "completeText": "‚Für den Chor.‘ Sie glauben, man könne alle Knoten zugleich anschlagen – und haben deinen Namen in die Kristall-Lehne geritzt. Tamsin schaltet dir Provinz-Außenposten, Stallungen und Karawanenrouten frei.",
+      "completeText": "‚Für den Chor.‘ Sie glauben, man könne alle Knoten zugleich anschlagen – und haben deinen Namen in die Kristall-Lehne geritzt. Tamsin vergrößert deine Provinz-Außenposten und schickt ihre Karawanen auf den Weg.",
       "objectives": {
         "ledger": "Birg die Kuriertruhe des Taktmeisters in Malsken (Weltkarte)",
         "report": "Bring Vaelith das Hauptbuch in Hallstein"
@@ -845,7 +884,7 @@ export default {
       "title": "Nähte im Schleier",
       "summary": "Im Fürstbistum Mondrach, nahe dem westlichen Schleier, ticken Uhren lauter und ein trockener, warmer Wind trägt Lichter von der anderen Seite herüber.",
       "description": "Der Schleier ist kein Nebel – er riecht wie ein Zimmer, in dem gerade noch jemand war. Gerlach hat eine dünne Naht in einer Grenzprovinz von Mondrach geortet. Schließe den Riss, bevor der angehaltene Atem ausatmet.",
-      "completeText": "Vierhundert Jahre angehaltener Atem – und Lichter auf der anderen Seite, die suchen. Hallsteins Wehranlagen, Meister-Schmiederezepte und Grenz-Bastionen stehen dir nun offen.",
+      "completeText": "Vierhundert Jahre angehaltener Atem – und Lichter auf der anderen Seite, die suchen. Grenz-Bastionen und die Meister-Rezepte der Schmiede stärken Hallstein von nun an.",
       "objectives": {
         "seam": "Versiegle die Naht im Schleier in Mondrach (Weltkarte)",
         "report": "Berichte Vaelith, was sich hinter dem Schleier bewegt"
@@ -920,6 +959,17 @@ export default {
       "objectives": {
         "chrono": "Aktiviere das Schleier-Chronometer in einem Geflechtriss",
         "report": "Bring Gerlach in Hallstein die Messung"
+      }
+    },
+    "stromfresser": {
+      "title": "Was am Strom trinkt",
+      "summary": "Gerlachs Tintenfass wandert über das Pult. Etwas Großes bewegt sich unter den Wendelauen.",
+      "description": "Seit Tagen zittert in Hallstein der Boden, immer kurz vor Morgengrauen. Gerlach hat die Beben in eine Karte eingetragen. Sie laufen nicht durcheinander, sie ziehen Kreise um einen Krater im Südosten, wo der Glutstrom offen liegt. Die Hirten nennen ihn den Stromschlund.",
+      "completeText": "Ein Wühler. Ein gewöhnlicher Wühler, vierhundert Jahre am Strom. Ich werde nie wieder sagen, dass etwas zu klein ist, um wichtig zu sein.",
+      "objectives": {
+        "reach": "Geh zum Krater am Stromschlund",
+        "boss": "Schlag das Stromherz an und besiege Ormrath",
+        "report": "Erzähl Gerlach, was du gesehen hast"
       }
     },
     "fatherNotes": {
@@ -1138,7 +1188,18 @@ export default {
     "welkmoor": "Das Welkmoor",
     "rabenklamm": "Die Rabenklamm",
     "huegelgraeber": "Die Hügelgräber",
-    "stillfurt": "Ordenshaus Stillfurt"
+    "stillfurt": "Ordenshaus Stillfurt",
+    "stromschlund": "Der Stromschlund"
+  },
+  "boss": {
+    "leash": "{name} verlässt den Kampfplatz nicht und ist von außerhalb unverwundbar.",
+    "ormrath": {
+      "heart": "Stromherz",
+      "strike": "Anschlagen: ruft Ormrath",
+      "rest": "Das Stromherz ist noch matt. Es braucht Zeit, bis der Wurm ihm wieder folgt.",
+      "stuck": "Sein Schädel steckt fest. Schlag jetzt zu!",
+      "coil": "Er zieht den Kreis zu! Raus durch die Lücke oder mit einer Rolle hindurch."
+    }
   },
   "areas_sub": {
     "hallgrub": "Woher der Stein der Siegel kam",
@@ -1147,6 +1208,7 @@ export default {
     "rabenklamm": "Wo die Raben nicht schweigen",
     "huegelgraeber": "Die Alten schlafen unter dem Gras",
     "stillfurt": "Ein Haus des Ordens der Stille",
+    "stromschlund": "Etwas trinkt am Strom",
     "greyfields": "Wo die Ernte nie kam",
     "belltower": "Die Glocke läutet für niemanden",
     "catacombs": "Unter der Kapelle erinnert sich das Wasser",
@@ -1428,6 +1490,9 @@ export default {
     "shardstorm": { "name": "Splittersturm" },
     "stormcall": { "name": "Gewitterknoten" },
     "heavensBreak": { "name": "Himmelsriss" },
+    "iceSpear": { "name": "Eisspeer" },
+    "threadWard": { "name": "Fadenschild" },
+    "lightningStitch": { "name": "Blitzstich" },
     "boneShards": { "name": "Echosplitter" },
     "bonewake": { "name": "Echoruf" },
     "carrionBlast": { "name": "Signaturbruch" },

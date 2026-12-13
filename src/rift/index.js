@@ -114,7 +114,7 @@ export class RiftSystem {
       });
     }
     G.audio?.play?.('rift_open');
-    setTimeout(() => { if (this.run === run) G.ui?.banner?.('The Rift Opens', `Level ${run.level} · ${run.tilesetName} · 10:00 until it collapses`, 3.6); }, 900);
+    setTimeout(() => { if (this.run === run) G.ui?.notify?.({ kind: 'event', kicker: `${G.t('common.level')} ${run.level}`, title: G.t('herald.rift_open'), text: G.t('herald.rift_open_text') }); }, 900);
     G.events.emit('rift:start', { pct: 0, level: run.level, seed: run.seed });
   }
 
@@ -258,7 +258,7 @@ export class RiftSystem {
     G.cam?.shake?.(0.5, 0.6);
     G.audio?.play?.('rift_guardian');
     G.audio?.play?.('boss_guardian_roar', { x: spot.x, z: spot.z });
-    G.ui?.banner?.(run.guardianName, 'The Rift Guardian has come', 3.0, { compact: true });
+    G.ui?.notify?.({ kind: 'boss', kicker: G.t('herald.rift_guardian'), title: run.guardianName, urgent: true, dur: 3, key: 'boss' });
     G.events.emit('rift:guardian', { pct: 1, name: run.guardianName, guardian: g });
     if (!g) this._complete(run, spot.x, spot.z);   // nothing could spawn: never leave the run stuck
   }
@@ -290,8 +290,12 @@ export class RiftSystem {
       if (!c.stats.riftBest || run.elapsed < c.stats.riftBest) c.stats.riftBest = Math.round(run.elapsed);
     }
     this.counters.completed++;
+    const gold = (G.unlocks?.bonus('riftGoldPerLevel') || 0) * run.level, essence = G.unlocks?.bonus('riftEssence') || 0;
+    if (gold) G.inventory?.addGold?.(gold, 'rift');
+    if (essence) G.settlement?.addResources?.({ essence });
+    if (gold || essence) G.ui?.toast?.(`Riss-Einstimmung: +${gold} Gold, +${essence} Essenz`, 4);
     G.audio?.play?.('rift_complete');
-    setTimeout(() => { if (this.run === run) G.ui?.banner?.('Rift Complete', `Cleared in ${Math.floor(run.elapsed / 60)}:${String(Math.floor(run.elapsed % 60)).padStart(2, '0')} — the way home is open`, 2.8, { compact: true }); }, 1300);
+    setTimeout(() => { if (this.run === run) G.ui?.notify?.({ kind: 'event', title: G.t('herald.rift_done'), text: G.t('herald.rift_done_text', { time: `${Math.floor(run.elapsed / 60)}:${String(Math.floor(run.elapsed % 60)).padStart(2, '0')}` }) }); }, 1300);
     this._openPortal(...this._portalSpot(x, z));
     // the rift dies with its guardian: the creatures still around the hero crumble to ash (no loot / XP) a moment
     // after the kill, so the loot explosion can be collected in peace (a teleporting elite no longer blocks the portal)
@@ -312,7 +316,7 @@ export class RiftSystem {
     if (c) { c.stats = c.stats || {}; c.stats.riftsFailed = (c.stats.riftsFailed || 0) + 1; }
     this.counters.failed++;
     G.audio?.play?.('rift_failed');
-    G.ui?.banner?.('The Rift Collapses', 'Time has run out — step into the portal', 4);
+    G.ui?.notify?.({ kind: 'danger', title: G.t('herald.rift_fail'), text: G.t('herald.rift_fail_text'), urgent: true, dur: 4.5 });
     G.cam?.shake?.(0.6, 1.2);
     // the rift's creatures crumble to ash around the hero (no loot); the guardian with them
     const p = G.player, M = G.monsters;

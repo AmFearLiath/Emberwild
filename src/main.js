@@ -9,6 +9,7 @@ import { i18n, t } from './core/i18n.js';
 import deDict from './data/locales/de.js';
 import enDict from './data/locales/en.js';
 import { Settings } from './core/settings.js';
+import { AutoResolution } from './core/autoResolution.js';
 import { Quality } from './core/quality.js';
 import { SaveSystem } from './core/save.js';
 import { UnlockSystem } from './core/unlocks.js';
@@ -199,6 +200,7 @@ async function boot() {
 
   // ---------------------------------------------------------------- frame order (ARCHITECTURE §1)
   const loop = G.loop = new GameLoop();
+  new AutoResolution().init();
   loop.add('input', ORDER.input, () => G.input.update());
   loop.add('spatial', ORDER.spatial, () => G.spatial.update());
   loop.add('player', ORDER.player, (dt) => G.player.update(dt));

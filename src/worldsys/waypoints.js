@@ -125,6 +125,13 @@ export class Waypoints {
     return def;
   }
 
+  /** Der Stein wurde im Baumodus versetzt: Ring, Licht, Klickfläche, Reiseziel und Karte ziehen mit. */
+  relocate(id, x, z) {
+    const h = this.here.find((w) => w.id === id);
+    for (const o of [this.defs.get(id), this._saved().find((w) => w.id === id), h, h?.def, h?.handle, h?.ring?.position, G.ui?.map?.current?.waypoints?.find((w) => w.id === id)]) if (o) { o.x = x; o.z = z; }
+    h?.light?.set({ x, z });
+  }
+
   _applyLook(h) {
     const on = this.isDiscovered(h.id);
     if (h.ring) h.ring.material.opacity = on ? 0.85 : 0.18;

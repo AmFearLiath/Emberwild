@@ -57,6 +57,38 @@ export class NavGrid {
     this.flowWanted = -1;
     this._flowTimer = 0;
     this.finalized = false;
+    // Protokoll der Sperrflächen (startJournal): einzelne Hindernisse lassen sich später wieder herausnehmen
+    this.journal = null;
+    this.owner = null;
+    this._base = null;
+  }
+
+  /** Ab hier jede Sperrfläche mitschreiben; `owner` ordnet sie einem Gegenstand zu. */
+  startJournal() { this._base = this.walk.slice(); this.journal = []; }
+
+  _note(op, x0, z0, x1, z1) { this.journal.push({ owner: this.owner, op, x0, z0, x1, z1 }); }
+
+  /** Sperrflächen eines Gegenstands streichen → betroffener Bereich (danach redraw()). */
+  forgetOps(owner) {
+    let box = null;
+    this.journal = this.journal.filter((o) => {
+      if (o.owner !== owner) return true;
+      box = box ? { x0: Math.min(box.x0, o.x0), z0: Math.min(box.z0, o.z0), x1: Math.max(box.x1, o.x1), z1: Math.max(box.z1, o.z1) } : { x0: o.x0, z0: o.z0, x1: o.x1, z1: o.z1 };
+      return false;
+    });
+    return box;
+  }
+
+  /** Einen Bereich aus Grundzustand und Protokoll neu zeichnen. */
+  redraw({ x0, z0, x1, z1 }) {
+    const c = this.cell, J = this.journal;
+    const i0 = Math.max(0, this.cx(x0 - c)), i1 = Math.min(this.w - 1, this.cx(x1 + c));
+    const j0 = Math.max(0, this.cz(z0 - c)), j1 = Math.min(this.h - 1, this.cz(z1 + c));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) this.walk[j * this.w + i] = this._base[j * this.w + i];
+    this.journal = null;
+    for (const o of J) if (o.x1 >= x0 - c && o.x0 <= x1 + c && o.z1 >= z0 - c && o.z0 <= z1 + c) o.op();
+    this.journal = J;
+    this.finalized = false;
   }
 
   get minX() { return this.ox; }
@@ -94,6 +126,7 @@ export class NavGrid {
    * at all and would otherwise block nothing (walk-through props).
    */
   blockCircle(x, z, r, val = 0) {
+    if (this.journal && !val) this._note(() => this.blockCircle(x, z, r), x - r, z - r, x + r, z + r);
     const i0 = Math.max(0, this.cx(x - r)), i1 = Math.min(this.w - 1, this.cx(x + r));
     const j0 = Math.max(0, this.cz(z - r)), j1 = Math.min(this.h - 1, this.cz(z + r));
     const r2 = r * r;
@@ -121,6 +154,7 @@ export class NavGrid {
   blockBox(cx, cz, hw, hd, rot = 0, val = 0) {
     const c = Math.cos(rot), s = Math.sin(rot);
     const ex = Math.abs(c * hw) + Math.abs(s * hd), ez = Math.abs(s * hw) + Math.abs(c * hd);
+    if (this.journal && !val) this._note(() => this.blockBox(cx, cz, hw, hd, rot), cx - ex, cz - ez, cx + ex, cz + ez);
     const i0 = Math.max(0, this.cx(cx - ex)), i1 = Math.min(this.w - 1, this.cx(cx + ex));
     const j0 = Math.max(0, this.cz(cz - ez)), j1 = Math.min(this.h - 1, this.cz(cz + ez));
     const q = Math.min(hw, hd) < SMALL_SHAPE ? this.cell * 0.25 : 0;

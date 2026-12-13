@@ -27,10 +27,13 @@ export const SKILLS = {
   hexweaver: [
     { id: 'cinderBolt', name: 'Ember Thread', unlock: 1, element: 'fire' },
     { id: 'rimeBurst', name: 'Frost Weave', unlock: 2, element: 'frost' },
+    { id: 'iceSpear', name: 'Ice Spear', unlock: 3, element: 'frost' },
     { id: 'arcLash', name: 'Spark Lash', unlock: 4, element: 'lightning' },
     { id: 'veilStep', name: 'Thread Step', unlock: 6, element: 'shadow' },
     { id: 'pyreLine', name: 'Flame Seam', unlock: 8, element: 'fire' },
+    { id: 'threadWard', name: 'Thread Ward', unlock: 9, element: 'shadow' },
     { id: 'emberComet', name: 'Ember Comet', unlock: 11, element: 'fire' },
+    { id: 'lightningStitch', name: 'Lightning Stitch', unlock: 12, element: 'lightning' },
     { id: 'shardstorm', name: 'Shard Storm', unlock: 14, element: 'frost' },
     { id: 'stormcall', name: 'Storm Node', unlock: 17, element: 'lightning' },
     { id: 'heavensBreak', name: 'Skytear', unlock: 20, element: 'fire' },

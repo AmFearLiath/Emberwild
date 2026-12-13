@@ -17,6 +17,19 @@ import { toRng, randInt, chance, randFloat, pick } from './prng.js';
 import { CLASSES } from '../data/classes.js';
 
 /**
+ * Beute wächst mit dem Fortschritt: Anteil der seltenen/legendären Chancen nach Gegnerstufe.
+ * Anfangs überwiegen gewöhnliche und magische Funde, ab Stufe 15 gilt die volle Chance.
+ * Feste Belohnungen (Endgegner, Aufträge, erste Horde, Truhen mit Zusage) bleiben unberührt.
+ */
+export const PROGRESS_ODDS = [[1, 0.3], [4, 0.45], [8, 0.7], [12, 0.9], [15, 1]];
+export function progressOdds(level) {
+  const T = PROGRESS_ODDS;
+  if (level <= T[0][0]) return T[0][1];
+  for (let i = 1; i < T.length; i++) if (level <= T[i][0]) { const [a, x] = T[i - 1], [b, y] = T[i]; return x + (y - x) * (level - a) / (b - a); }
+  return 1;
+}
+
+/**
  * Per-rank drop table. itemChance per roll; rarityMult multiplies rare+ odds (elites ×4,
  * champions ×2); guaranteed: rarities always dropped; gold: chance, multiplier, pile count.
  */
@@ -68,7 +81,7 @@ function ctxFrom(o) {
   const smart = o.smartLoot ?? 0.75;
   const cls = o.cls && CLASSES[o.cls] ? o.cls : null;
   return {
-    rng, d, level,
+    rng, d, level, progress: d.index > 0 ? 1 : progressOdds(level),
     ilvl: Math.min(99, level + d.ilvlBonus + (o.ilvlBonus || 0)),
     mf: Math.max(0, (o.magicFind || 0) + d.mf),
     goldFind: o.goldFind || 0,
@@ -78,6 +91,7 @@ function ctxFrom(o) {
 }
 
 function itemDrop(c, spec) {
+  if (spec.rarityMult) spec = { ...spec, rarityMult: spec.rarityMult * c.progress };
   return { kind: 'item', item: generate({ ilvl: c.ilvl, magicFind: c.mf, cls: c.clsFor(), rng: c.rng, ...spec }) };
 }
 
@@ -108,10 +122,11 @@ export function rollDrops(o = {}) {
   const out = [];
   const rng = c.rng;
 
-  for (const r of t.guaranteed || []) out.push(itemDrop(c, { rarity: r }));
+  // ein benannter Elite-Gegner lässt immer etwas Gutes fallen; unter Stufe 8 ist das öfter ein magischer Fund
+  for (const r of t.guaranteed || []) out.push(itemDrop(c, { rarity: r === 'rare' && o.rank === 'rare' && !chance(rng, c.progress) ? 'magic' : r }));
   if (t.uniqueChance && chance(rng, t.uniqueChance)) out.push(itemDrop(c, { rarity: 'unique' }));
   if (t.extraLegendaryChance && chance(rng, t.extraLegendaryChance)) out.push(itemDrop(c, { rarity: 'legendary' }));
-  if (t.legendaryChance && chance(rng, t.legendaryChance)) out.push(itemDrop(c, { rarity: 'legendary' }));
+  if (t.legendaryChance && chance(rng, t.legendaryChance * c.progress)) out.push(itemDrop(c, { rarity: 'legendary' }));
   for (let i = count(c, t.rares); i > 0; i--) out.push(itemDrop(c, { rarity: 'rare' }));
   for (let i = count(c, t.magics); i > 0; i--) out.push(itemDrop(c, { rarity: 'magic' }));
   // o.itemChanceMult (pass 3): the loot system raises the item chance of special kills (the first-minute horde)
@@ -132,7 +147,7 @@ export function rollChest(o = {}) {
   const t = CHESTS[o.kind] || CHESTS.normal;
   const out = [];
   for (const r of t.guaranteed || []) out.push(itemDrop(c, { rarity: r }));
-  if (t.legendaryChance && chance(c.rng, t.legendaryChance)) out.push(itemDrop(c, { rarity: 'legendary' }));
+  if (t.legendaryChance && chance(c.rng, t.legendaryChance * c.progress)) out.push(itemDrop(c, { rarity: 'legendary' }));
   const n = count(c, t.items);
   for (let i = 0; i < n; i++) {
     if (i === 0 || chance(c.rng, t.itemChanceExtra)) out.push(itemDrop(c, { rarityMult: t.rarityMult }));

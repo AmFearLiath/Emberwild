@@ -42,6 +42,12 @@ export const HEX = {
     hitStop: 0.06, shake: [0.26, 0.25],
     field: { r: 4.6, tick: 0.5, pct: 14 },                               // novaFrostField legendary (duration/chill: params)
   },
+  iceSpear: {
+    cost: 14, cooldown: 2.2, pct: 300, bonusPct: 50, speed: 30, range: 18, castRange: 15, radius: 0.45, scale: 2.5, homing: 3.5,
+    chill: 60, knockback: 1.1, clipSpeed: 1.35, recover: 0.04, shake: [0.2, 0.2], hitStop: 0.05,
+  },
+  threadWard: { cost: 26, cooldown: 14, dur: 8, absorbPct: 40, breakR: 4.2, breakPct: 90, knockback: 2.4, clipSpeed: 1.4 },
+  lightningStitch: { cost: 28, cooldown: 5.5, pct: 560, bonusPct: 50, range: 16, snapR: 3.2, delay: 0.16, shock: 4, knockback: 0.6, clipSpeed: 1.5, shake: [0.4, 0.3], hitStop: 0.08 },
   arcLash: {
     cost: 11, cooldown: 0, pct: 125, range: 14, bounceR: 7.5, bounces: 5, falloff: 0.93, shock: 3, hop: 0.055,
     clipSpeed: 1.35, recover: 0.05, firstPickR: 3.5, coneDeg: 35,
@@ -903,6 +909,126 @@ function rainImpact(ctx, x, z, frost, first) {
   if (first) spellFeel(hits, H.hitStop, [0.3, 0.25], true);
   else G.cam?.shake(0.16, 0.14);
 }
+
+// ============================================================================================== Ice Spear (Einzelziel)
+const has = (a, key) => !!a?.status?.has?.(key);
+defineSkill({
+  id: 'iceSpear', cls: 'hexweaver', name: 'Ice Spear', unlockLevel: 3, cost: HEX.iceSpear.cost, cooldown: HEX.iceSpear.cooldown, element: 'frost',
+  tags: ['spell', 'projectile'], targeting: 'point', range: HEX.iceSpear.castRange, los: true, clip: 'Attack2', clipSpeed: HEX.iceSpear.clipSpeed, recover: HEX.iceSpear.recover,
+  describe(t) {
+    const S = HEX.iceSpear;
+    return G.i18n?.getLocale?.() === 'en'
+      ? `Hurl a heavy spear of ice at a single target for ${t.dmg(S.pct)} frost damage. Chilled or frozen enemies take ${S.bonusPct}% more.`
+      : `Schleudere einen schweren Speer aus Eis auf ein einzelnes Ziel: ${t.dmg(S.pct)} Frostschaden. Unterkühlte oder erstarrte Gegner erleiden ${S.bonusPct} % mehr.`;
+  },
+  impact(ctx) {
+    const S = HEX.iceSpear, p = ctx.caster, P = G.combat.projectiles;
+    if (P.live.length > 560) return;
+    const o = castOrigin(p, 'Attack2'), d = aimDir(ctx, p.pos.x, p.pos.z);
+    const target = ctx.target && isEnemy(ctx.target) ? ctx.target : null;
+    castFlash(o.x, o.y, o.z, 0x8fd0ff, 1.1, 8);
+    G.fx.burst('frost_sparkle', p.pos.x + d.x * 0.8, 1.2, p.pos.z + d.z * 0.8, { count: 8, speed: 2, light: false });
+    P.spawn({
+      owner: p, faction: 'hero', visual: 'iceShard', pos: { x: p.pos.x + d.x * 0.5, y: 1.2, z: p.pos.z + d.z * 0.5 }, y: 1.2, dir: d,
+      speed: S.speed, range: S.range, radius: S.radius, scale: S.scale, homing: target ? S.homing : 0, homingRange: 3, target, light: true,
+      hit: ctx.hit(S.pct, { element: 'frost', heavy: true, knockback: S.knockback, deathStyle: 'shatter', skillId: 'iceSpear' }),
+      // der Zustand VOR dem Treffer zählt: erst prüfen, dann unterkühlt der Speer selbst
+      onHit: (t) => {
+        const x = t.pos.x, z = t.pos.z;
+        if (t.alive && (has(t, 'chill') || has(t, 'freeze'))) {
+          G.combat.damage(t, ctx.hit(S.pct * S.bonusPct / 100, { element: 'frost', noHitStop: true, deathStyle: 'shatter', skillId: 'iceSpear' }));
+          fx?.crystals.erupt(x, z, { r: 1.1, n: 7, height: 0.9, speed: 30, hold: 0.25 });
+        }
+        if (t.alive) G.combat.status.apply(t, { chill: { pct: S.chill, dur: 3 } }, p);
+        G.fx.ring(x, z, 0x8fd0ff, 1.8, 0.3, { startRadius: 0.3, thickness: 0.24, intensity: 0.8 });
+        G.fx.lightFlash(x, 1.4, z, 0x7fc4ff, 11, 7, 0.25);
+        play('skill_iceSpear_impact', x, z);
+        spellFeel([t], S.hitStop, S.shake);
+      },
+    });
+  },
+});
+
+// ============================================================================================== Thread Ward (Schutz)
+const ward = { on: false, ref: null, until: 0, sigil: null, ctx: null };
+const NOW = () => (G.time ? G.time.now : 0);
+defineSkill({
+  id: 'threadWard', cls: 'hexweaver', name: 'Thread Ward', unlockLevel: 9, cost: HEX.threadWard.cost, cooldown: HEX.threadWard.cooldown, element: 'shadow',
+  tags: ['spell', 'buff'], targeting: 'self', clip: 'CastOmni', clipSpeed: HEX.threadWard.clipSpeed, face: false, noRepeat: true, recover: 0.04,
+  isActive: () => ward.on,
+  describe(t) {
+    const S = HEX.threadWard;
+    return G.i18n?.getLocale?.() === 'en'
+      ? `A ward of threads swallows damage equal to ${S.absorbPct}% of your life for up to ${S.dur} s. When it tears under blows, it strikes everything within ${S.breakR} m for ${t.dmg(S.breakPct)} and throws it back.`
+      : `Ein Schild aus Fäden schluckt bis zu ${S.dur} s lang Schaden in Höhe von ${S.absorbPct} % deines Lebens. Reißt er unter Schlägen, trifft er alles im Umkreis von ${S.breakR} m für ${t.dmg(S.breakPct)} und stößt es zurück.`;
+  },
+  impact(ctx) {
+    const S = HEX.threadWard, p = ctx.caster;
+    wardOff();
+    const amt = Math.round(p.maxHp * S.absorbPct / 100 * ctx.dmgMul);
+    Object.assign(ward, { on: true, ctx, until: NOW() + S.dur, ref: G.combat.addShield(p, amt, S.dur + 0.3, { kind: 'threadWard' }) });
+    ward.sigil = fx?.sigils.add(p.pos.x, p.pos.z, { radius: 1.5, style: 'frost', color: 0xb088ff, intensity: 0.75, dur: S.dur, spin: 1.1, follow: p });
+    const en = G.i18n?.getLocale?.() === 'en';
+    G.stats.addBuff({ id: 'threadWard', name: en ? 'Thread Ward' : 'Fadenschild', icon: 'threadWard', stats: {}, dur: S.dur, desc: en ? `Absorbs ${amt} damage` : `Schluckt ${amt} Schaden` });
+    G.fx.ring(p.pos.x, p.pos.z, 0xb088ff, 2.2, 0.4, { startRadius: 2.4, thickness: 0.2, intensity: 0.8 });
+    G.fx.lightFlash(p.pos.x, 1.6, p.pos.z, 0xa080ff, 8, 6, 0.3);
+    G.skills.addTask(() => {
+      if (!ward.on || ward.ctx !== ctx) return false;
+      if (!p.alive || NOW() >= ward.until) { wardOff(); return false; }
+      if (p.shield === ward.ref) return true;
+      const torn = !p.shield;        // von Schlägen aufgebraucht (nicht durch einen anderen Schild ersetzt)
+      wardOff();
+      if (torn) wardBreak(ctx);
+      return false;
+    }, { end: () => { if (ward.ctx === ctx) wardOff(); } });
+  },
+});
+function wardOff() {
+  if (!ward.on) return;
+  ward.on = false; ward.sigil?.remove?.(); ward.sigil = null;
+  const p = G.player;
+  if (p && p.shield && p.shield === ward.ref) p.shield = null;
+  ward.ref = null;
+  if (G.stats?.hasBuff('threadWard')) G.stats.removeBuff('threadWard');
+}
+function wardBreak(ctx) {
+  const S = HEX.threadWard, p = ctx.caster, x = p.pos.x, z = p.pos.z;
+  const hits = G.combat.aoe(x, z, S.breakR, 'enemy', () => ctx.hit(S.breakPct, { element: 'shadow', knockback: S.knockback, noHitStop: true, noShake: true, origin: { x, z }, skillId: 'threadWard' }), { numbers: 4 });
+  G.fx.shockwave(x, z, { radius: S.breakR + 0.4, color: 0x9a6aff, dur: 0.35, intensity: 0.7, height: 0.5, light: false });
+  G.fx.lightFlash(x, 1.6, z, 0xa080ff, 12, 8, 0.3);
+  play('skill_threadWard_break', x, z);
+  spellFeel(hits, 0.04, [0.25, 0.22], true);
+}
+
+// ============================================================================================== Lightning Stitch (Einzelziel)
+defineSkill({
+  id: 'lightningStitch', cls: 'hexweaver', name: 'Lightning Stitch', unlockLevel: 12, cost: HEX.lightningStitch.cost, cooldown: HEX.lightningStitch.cooldown, element: 'lightning',
+  tags: ['spell'], targeting: 'point', range: HEX.lightningStitch.range, clip: 'Cast', clipSpeed: HEX.lightningStitch.clipSpeed, recover: 0.04,
+  describe(t) {
+    const S = HEX.lightningStitch;
+    return G.i18n?.getLocale?.() === 'en'
+      ? `A single bolt drives into the target for ${t.dmg(S.pct)} lightning damage and shocks it for ${S.shock} s. Already shocked enemies take ${S.bonusPct}% more.`
+      : `Ein einziger Blitz fährt in das Ziel: ${t.dmg(S.pct)} Blitzschaden und ${S.shock} s Schock. Bereits geschockte Gegner erleiden ${S.bonusPct} % mehr.`;
+  },
+  impact(ctx) {
+    const S = HEX.lightningStitch;
+    let t = ctx.target && isEnemy(ctx.target) ? ctx.target : null, bd = Infinity;
+    if (!t) for (const a of enemiesIn(ctx.x, ctx.z, S.snapR)) { const d = (a.pos.x - ctx.x) ** 2 + (a.pos.z - ctx.z) ** 2; if (d < bd) { bd = d; t = a; } }
+    fx?.sigils.add(t ? t.pos.x : ctx.x, t ? t.pos.z : ctx.z, { radius: 1.1, style: 'frost', color: 0xb0c4ff, intensity: 0.8, dur: S.delay + 0.25, spin: 4, grow: 0.1 });
+    ctx.after(S.delay, () => {
+      const live = t && isEnemy(t), x = live ? t.pos.x : ctx.x, z = live ? t.pos.z : ctx.z;
+      for (let i = 0; i < 2; i++) G.fx.bolt(x + (Math.random() - 0.5) * 2, 5.6, z + (Math.random() - 0.5) * 2, x, 0.15, z, { color: 0xb4c6ff, width: i ? 0.16 : 0.32, branches: i ? 1 : 3, dur: 0.28, intensity: i ? 0.7 : 0.95, lightIntensity: i ? 0 : 14, light: !i, jag: 0.5 });
+      G.fx.decal('scorch', x, z, { size: 1.6, life: 6 });
+      G.fx.burst('shock_spark', x, 0.6, z, { count: 14, light: false });
+      G.fx.ring(x, z, 0xb0c4ff, 2, 0.3, { startRadius: 0.3, thickness: 0.2, intensity: 0.9 });
+      play('skill_stormcall_strike', x, z);
+      if (!live) { G.cam?.shake(0.1, 0.12); return; }
+      const pct = S.pct * (has(t, 'shock') ? 1 + S.bonusPct / 100 : 1);
+      G.combat.damage(t, ctx.hit(pct, { element: 'lightning', heavy: true, status: { shock: { dur: S.shock } }, knockback: S.knockback, stagger: 0.3, origin: { x, z }, noHitStop: true, noShake: true, skillId: 'lightningStitch' }));
+      spellFeel([t], S.hitStop, S.shake);
+    });
+  },
+});
 
 // ============================================================================================== install
 /** Hooks + visuals the Hexweaver needs once G.combat / G.skills exist (called by installSkills). */

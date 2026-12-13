@@ -507,7 +507,7 @@ export class Npc {
     G.fx?.burst?.('sparks', ax, 0.92, az, { count: 5 });
   }
 
-  dispose() { this.disposed = true; this.stopMoving(false); this.mixer.stopAllAction(); this.mixer.uncacheRoot(this.root); this.root.parent?.remove(this.root); }
+  dispose() { this.disposed = true; this.stopMoving(false); this.mixer.stopAllAction(); this.mixer.uncacheRoot(this.root); this.root.parent?.remove(this.root); G.assets.disposeSkeletons(this.root); }
 }
 
 export class NpcSystem {

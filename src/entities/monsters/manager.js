@@ -17,7 +17,7 @@ import { G } from '../../core/G.js';
 import { Rng } from '../../core/rng.js';
 import { MONSTER_TYPES, RIG_IDS, monsterSound } from './types.js';
 import { MonsterRenderer } from './render.js';
-import { updateMonster, assignSlots, play, cancelAttack, advanceAnim, angleDelta, ATK_STATS } from './ai.js';
+import { updateMonster, assignSlots, play, cancelAttack, advanceAnim, angleDelta, ATK_STATS, LEASH } from './ai.js';
 import { Elites, RANKS } from './elites.js';
 import { CB } from './combatBridge.js';
 import { installSpawns } from '../../world/spawns.js';
@@ -61,6 +61,18 @@ const DEATH_FX = {
   stone: (x, z) => { G.fx.burst('dust', x, 0.6, z, { count: 18 }); G.fx.debris('stone', x, 1, z, { count: 8, strength: 3 }); },
   dust: (x, z) => { G.fx.burst('dust', x, 0.4, z, { count: 12 }); },
 };
+
+/**
+ * Revier-Radius eines Gegners in Metern (0 = verfolgt unbegrenzt). Wer in der Welt steht, bleibt in seinem Revier; was für
+ * einen Kampf gerufen wurde (Hinterhalt, Auftrag, Krise, Riss, Endgegner, Bosswache), folgt dem Helden weiter überallhin.
+ */
+function leashFor(m, def, opts) {
+  if (m.faction !== 'enemy' || opts.noLeash || opts.aggro || opts.emerge || opts.clone || opts.summoner || opts.owner) return 0;
+  if (G.world?.id === 'rift' || def.ai === 'burrower' || m.rank === 'boss' || m.rank === 'guardian') return 0;
+  return Math.max(LEASH.min, (def.aggroRange || 16) * LEASH.perAggro) * (m.rank && m.rank !== 'normal' ? LEASH.elite : 1);
+}
+/** Wieder nah genug am Revier, um auf den Helden zu reagieren? */
+function backInTerritory(m) { return !m.home || Math.hypot(m.pos.x - m.home.x, m.pos.z - m.home.z) < m.leashR * 0.4; }
 
 export class MonsterManager {
   constructor() {
@@ -146,6 +158,7 @@ export class MonsterManager {
     const amount = p.amount > 0 ? p.amount : 0;
     if (!amount && !p.blocked) return;
     if (m.faction === 'enemy') {
+      m.hitAt = G.time ? G.time.now : 0;
       this.aggroPack(m, src);
       if (src && src !== G.player && src.faction === 'hero' && src.alive && Math.random() < 0.5) { m.target = src; m.thinkT = 1.5; }
     }
@@ -271,6 +284,7 @@ export class MonsterManager {
     }
     m.pos.set(x, 0, z);
     m.home = { x, z };
+    m.leashR = leashFor(m, def, opts); m.homing = false; m.hitAt = -99;
     m.rot = opts.rot ?? Math.random() * TAU;
     const rig = this.renderer.rig(def.rig);
     if (rig) { m.height = rig.height; }
@@ -378,6 +392,8 @@ export class MonsterManager {
   // ------------------------------------------------------------------------------------------- aggro
   _aggro(m, src, silent) {
     if (m.aggro || !m.alive || m.faction !== 'enemy') return;
+    if (m.homing && !backInTerritory(m)) return;   // auf dem Heimweg lässt er sich nicht sofort wieder weglocken
+    m.homing = false;
     m.aggro = true;
     m.target = (src && src.faction === 'hero' && src.alive !== false && src.pos) ? src : G.player;
     m.thinkT = Math.random() * 0.4;
@@ -419,6 +435,12 @@ export class MonsterManager {
     // social aggro: idle neighbours join in
     G.spatial.queryCircle(m.pos.x, m.pos.z, 7, 'enemy', _q);
     for (const a of _q.slice()) if (a._mon && !a.aggro) { if (a.pack && a.pack !== pk) this.aggroPack(a, src); else this._aggro(a, src, true); }
+  }
+
+  /** Verfolgung abbrechen und ins eigene Revier zurücklaufen (Rückweg + Erholung: ai.js homeward). */
+  returnHome(m) {
+    this.deaggro(m);
+    m.homing = true;
   }
 
   deaggro(m) {

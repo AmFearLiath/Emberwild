@@ -25,6 +25,7 @@ import { TownStructuresManager } from './townStructures.js?v=137';
 import { AIDirector } from './director.js?v=79';
 import { DungeonResetManager } from './dungeonReset.js';
 import { placeGreyfields } from './placements.js';
+import { fieldProps } from './fieldProps.js';
 import { WaypointPanel } from '../ui/waypoints.js';
 import { SettlementPanel } from '../ui/settlementPanel.js?v=137';
 import { BuildModeUI } from '../ui/buildModeUI.js?v=135';
@@ -144,6 +145,7 @@ export function installWorldsys(loop) {
 
   // area lifecycle
   G.events.on('area:exit', () => {
+    fieldProps.clear();
     interact.clear(); destructibles.clear(); chests.clear(); shrines.clear(); waypoints.clear(); signposts.clear(); portal.clear(); weather.onExit();
     townStructures.clear();
     state.colliders.clear();

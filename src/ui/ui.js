@@ -2,6 +2,7 @@
 // area banners and toasts. Panels are plain objects: {el, modal, escClose, onOpen(arg), onClose(), pauses}.
 import { G, setState } from '../core/G.js';
 import { el, injectCSS } from './dom.js';
+import { Herald } from './herald.js';
 
 const CSS = `
 #ui-banner { position: absolute; left: 0; right: 0; top: 17%; text-align: center; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
@@ -73,6 +74,7 @@ export class UIManager {
     this.bannerEl = el('div', { id: 'ui-banner' }, el('div', { class: 't' }), el('div', { class: 's' }), el('div', { class: 'rule' }));
     this.toastsEl = el('div', { id: 'ui-toasts' });
     this.root.append(this.bannerEl, this.toastsEl);
+    this.herald = new Herald(); this.herald.init(this.root);
     this._installSounds();
   }
 
@@ -157,6 +159,11 @@ export class UIManager {
     return false;
   }
 
+  /** Schmale Einblendung für Ereignisse, Aufträge, Bosse … (src/ui/herald.js). Das große Banner gehört dem Betreten von Orten. */
+  notify(n) { this.herald.notify(n); }
+  whenCalm(fn) { return this.herald.whenCalm(fn); }
+  fighting() { return this.herald.fighting(); }
+
   /** Big centred area/announcement banner. */
   banner(title, subtitle = '', dur = 3.2, opts = null) {
     this.bannerEl.classList.toggle('compact', !!(opts && opts.compact));   // compact: smaller, keeps world labels readable
@@ -177,12 +184,12 @@ export class UIManager {
 
   /**
    * Eigene DOM-Fenster außerhalb des Panel-Stapels (Weltkarte, Reisen, Tierbegegnung, Reittier, Zucht, Gebäude,
-   * Krisen, Siegesmeldung). Offene geben die eingefangene Maus frei und schließen mit Esc oder Leertaste.
+   * Krisen). Offene geben die eingefangene Maus frei und schließen mit Esc oder Leertaste.
    */
   popups() {
     const list = [];
     for (const o of [this.travelModal, this.worldMap, this.animalInteractModal, this.mountPanel, this.tamingModal,
-      this.breedingPanel, G.buildingWindow, G.crisisModal, G.director?.victoryPopup, G.provinceQuests]) {
+      this.breedingPanel, G.buildingWindow, G.crisisModal, G.provinceQuests]) {
       if (!o || typeof o.close !== 'function') continue;
       let open = false;
       try { open = typeof o.isOpen === 'function' ? !!o.isOpen() : !!o.isOpen; } catch (e) { open = false; }
@@ -235,6 +242,7 @@ export class UIManager {
     }
     if (this._bannerT > 0) { this._bannerT -= realDt; if (this._bannerT <= 0) this.bannerEl.classList.remove('show'); }
     for (const p of this.panels.values()) if (p.update && this.isOpen(p.id)) p.update(realDt);
+    this.herald.update(realDt);
     this.overlay.draw();
   }
 }

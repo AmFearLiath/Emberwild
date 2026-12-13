@@ -92,6 +92,11 @@ export class DialoguePanel {
     G.dialogue = {
       open: (id, o) => api.open(id, o),
       close: () => api.close(),
+      /** Seite id zeigen und then() erst nach dem Schließen ausführen (ohne Text sofort). */
+      before: (id, then) => {
+        if (!id || api.open(id) === false || !G.ui.isOpen('dialogue')) { then(); return; }
+        const off = G.events.on('dialogue:close', () => { off?.(); then(); });
+      },
       get isOpen() { return G.ui.isOpen('dialogue'); },
       get npcId() { return api.npcId; },
       get line() { return api.full; },

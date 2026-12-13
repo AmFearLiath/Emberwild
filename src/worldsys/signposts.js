@@ -46,7 +46,7 @@ export class Signposts {
     return reg.places.filter((p) => exists(p.area)).map((p) => {
       const visited = this._visited().includes(p.area);
       const isQuest = quest.has(p.area);
-      return { ...p, here: p.area === cur, visited, quest: isQuest, known: visited || isQuest,
+      return { ...p, here: p.area === cur, visited, quest: isQuest, known: visited || isQuest || (p.rumor > 0 && (G.character?.level || 1) >= p.rumor),
         questVia: !p.travel && isQuest ? parentOf(p)?.area : null };
     });
   }
@@ -99,6 +99,17 @@ export class Signposts {
       onUse: () => G.ui?.open?.('regionMap'),
     });
     this.here.push(h);
+    if (obj) {
+      G.fieldProps?.add({
+        key: 'travelpost', name: 'Wegweiser der Reisekarte', x: spot.x, z: spot.z, rot, radius: 0.6, col: 0.45, obj, removable: () => false,
+        move: (e, off) => {
+          h.x = e.x; h.z = e.z;
+          obj.visible = !off; obj.position.set(e.x, 0, e.z); obj.rotation.y = e.rot;
+          Object.assign(h.collider, { x: e.x, z: e.z, solid: !off });
+          if (h.handle) { h.handle.x = e.x; h.handle.z = e.z; }
+        },
+      });
+    }
   }
 
   /** Reise zu einem bekannten Reiseort der Provinz. */

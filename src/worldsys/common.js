@@ -25,6 +25,8 @@ export function preloadKits(paths = []) {
   if (!Array.isArray(paths)) return Promise.resolve([]);
   return Promise.all(paths.filter(Boolean).map((p) => loadKit(p)));
 }
+/** True, sobald ein Kasten geladen ist (oder endgültig fehlt). */
+export const isKitSettled = (path) => path in _gltf;
 /** The gltf of a loaded kit (null until loaded). */
 export const kit = (path = PROPS_GLB) => _gltf[path] || null;
 
@@ -205,7 +207,15 @@ export function root() {
 }
 
 export function addCollider(x, z, r) { const c = { x, z, r, solid: true }; state.colliders.add(c); return c; }
-export function removeCollider(c) { if (c) state.colliders.delete(c); }
+/**
+ * Hindernis aus mehreren Kreisen (Haus mit Mauern, Zaun und Garten). `circles` sind relativ zu (x, z) und werden mit rot gedreht.
+ * Das Ergebnis verhält sich beim Entfernen wie ein einzelnes Hindernis.
+ */
+export function addColliderGroup(x, z, rot, circles, r) {
+  const cos = Math.cos(rot), sin = Math.sin(rot);
+  return { x, z, r, solid: true, parts: circles.map((c) => addCollider(x + c.x * cos + c.z * sin, z - c.x * sin + c.z * cos, c.r)) };
+}
+export function removeCollider(c) { if (!c) return; state.colliders.delete(c); c.parts?.forEach((p) => state.colliders.delete(p)); }
 
 /** Is (x, z) at least r metres away from every solid worldsys object? */
 export function clearOfObjects(x, z, r) {

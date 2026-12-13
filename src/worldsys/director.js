@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { el, loadCSS } from '../ui/dom.js';
+import { gainsOf } from '../ui/herald.js';
 
 
 export class AIDirector {
@@ -12,16 +13,13 @@ export class AIDirector {
     this.checkInterval = 75; // Evaluate emergent crises every 75s
     this.activeCrisis = null;
     this.bannerEl = null;
-    this.victoryEl = null;
     this.crisisCount = 0;
     this.queuedWildernessCrisis = null;
-    this._victoryTimeout = null;
   }
 
   init() {
-    loadCSS('director-crisis', './src/ui/styles/director.css');
+    loadCSS('director-crisis', './src/ui/styles/director.css?v=2');
     this._buildBanner();
-    this._buildVictoryModal();
     G.director = this;
 
     // Area transitions: check if queued wilderness crisis should trigger upon leaving town
@@ -61,76 +59,13 @@ export class AIDirector {
   _buildBanner() {
     this.bannerEl = el('div', { id: 'crisis-banner' }, [
       el('div', { class: 'crisis-head' }, [
-        el('span', {}, 'EMERGENZ-EVENT:'),
         el('span', { id: 'crisis-title' }, 'Glutbrut-Invasion'),
       ]),
-      el('div', { id: 'crisis-location', style: 'font-size: 11.5px; color: #ff9977; font-weight: 600; display: flex; align-items: center; gap: 4px;' }, 'Ort: Die Wendelauen'),
+      el('div', { id: 'crisis-location', class: 'crisis-timer' }, 'Ort: Die Wendelauen'),
       el('div', { id: 'crisis-objective', class: 'crisis-obj' }, 'Besiege die Angreifer: 0 / 3'),
       el('div', { id: 'crisis-timer', class: 'crisis-timer' }, 'Verbleibende Zeit: 120s'),
     ]);
     document.body.appendChild(this.bannerEl);
-  }
-
-  _buildVictoryModal() {
-    const btn = el('button', { class: 'cv-btn' }, 'Ruhm & Ehre');
-    btn.addEventListener('click', () => this._hideVictoryModal());
-
-    this.victoryEl = el('div', { id: 'crisis-victory-modal' }, [
-      el('div', { class: 'cv-crest' }),
-      el('div', { class: 'cv-title' }, 'ANGRIFF ABGEWEHRT!'),
-      el('div', { class: 'cv-sub' }, 'Die Verteidiger triumphieren! Das Dorf Hallstein ist in Sicherheit.'),
-      el('div', { id: 'cv-event-name', class: 'cv-crisis-name' }, 'Event: Wilder Glutwolf-Überfall'),
-      el('div', { class: 'cv-rewards-box' }, [
-        el('div', { class: 'cv-rewards-label' }, 'Erhaltene Belohnungen für Heldentum & Bauwerk:'),
-        el('div', { id: 'cv-rewards', class: 'cv-rewards-grid' }),
-      ]),
-      btn,
-    ]);
-    document.body.appendChild(this.victoryEl);
-    // für G.ui.popups(): Esc / Leertaste schließen die Siegesmeldung, die Maus wird solange frei
-    this.victoryPopup = {
-      isOpen: () => !!this.victoryEl?.classList.contains('active'),
-      close: () => this._hideVictoryModal(),
-    };
-  }
-
-  _showVictoryModal(c, rew) {
-    if (!this.victoryEl) return;
-    const nameEl = document.getElementById('cv-event-name');
-    const gridEl = document.getElementById('cv-rewards');
-    if (nameEl) nameEl.textContent = `Event: ${c.name || c.title || 'Glutbrut-Invasion'}`;
-
-    if (gridEl) {
-      gridEl.innerHTML = '';
-      const items = [
-        { label: 'Holz', icon: '🪵', val: rew.wood },
-        { label: 'Stein', icon: '🪨', val: rew.stone },
-        { label: 'Eisen', icon: '⛏️', val: rew.iron },
-        { label: 'Essenz', icon: '🌿', val: rew.essence },
-        { label: 'Gold', icon: '💰', val: rew.gold },
-        { label: 'XP', icon: '⭐', val: rew.xp },
-      ];
-      for (const it of items) {
-        if (!it.val) continue;
-        const pill = el('div', { class: 'cv-pill' }, [
-          el('span', {}, it.icon),
-          el('span', { class: 'num' }, `+${it.val}`),
-          el('span', {}, it.label),
-        ]);
-        gridEl.appendChild(pill);
-      }
-    }
-
-    this.victoryEl.classList.add('active');
-    clearTimeout(this._victoryTimeout);
-    this._victoryTimeout = setTimeout(() => {
-      this._hideVictoryModal();
-    }, 6500);
-  }
-
-  _hideVictoryModal() {
-    clearTimeout(this._victoryTimeout);
-    if (this.victoryEl) this.victoryEl.classList.remove('active');
   }
 
   update(dt) {
@@ -235,8 +170,7 @@ export class AIDirector {
 
     this._showBanner();
     G.audio?.play?.('world_thunder');
-    G.ui?.banner?.('Glutbrut-Invasion!', 'Welle 1 von 3 formiert sich vor den Toren');
-    G.ui?.toast?.('KRISEN-ALARM: Glutbrut-Angriff in den Wendelauen! Schlage Welle 1 zurück!', 5.5);
+    G.ui?.notify?.({ kind: 'danger', kicker: 'Welle 1 von 3', title: 'Glutbrut-Invasion', text: 'Die Angreifer sammeln sich vor den Toren.', urgent: true, key: 'crisis' });
 
     // Spawn first wave
     this._spawnWave(1);
@@ -312,8 +246,7 @@ export class AIDirector {
         const cur = this.activeCrisis.currentWave;
         const tot = this.activeCrisis.totalWaves;
         G.audio?.play?.('world_thunder');
-        G.ui?.banner?.(`Welle ${cur} von ${tot}!`, cur === tot ? 'Der Kriegsfürst betritt das Schlachtfeld!' : 'Die Hauptmacht greift an');
-        G.ui?.toast?.(`Welle ${cur} von ${tot} ist da! Schlage die Angreifer zurück!`, 4.5);
+        G.ui?.notify?.({ kind: 'danger', kicker: `Welle ${cur} von ${tot}`, title: cur === tot ? 'Der Kriegsfürst betritt das Schlachtfeld' : 'Die Hauptmacht greift an', urgent: true, key: 'crisis' });
         this.activeCrisis.duration = Math.max(this.activeCrisis.duration + 70, 180);
         this._spawnWave(cur);
       }
@@ -354,7 +287,7 @@ export class AIDirector {
         // Start intermission before next wave
         this.activeCrisis.waveIntermission = 2.8;
         G.audio?.play?.('ui_confirm');
-        G.ui?.toast?.(`✨ Welle ${this.activeCrisis.currentWave} von ${this.activeCrisis.totalWaves} abgewehrt! Nächste Welle formiert sich...`, 3.0);
+        G.ui?.notify?.({ kind: 'event', kicker: `Welle ${this.activeCrisis.currentWave} von ${this.activeCrisis.totalWaves}`, title: 'Abgewehrt', dur: 1.8, key: 'crisis' });
       } else {
         // Final wave cleared -> VICTORY!
         this.resolveActiveCrisis();
@@ -416,7 +349,7 @@ export class AIDirector {
 
     this._showBanner();
     G.audio?.play?.('world_thunder');
-    G.ui?.toast?.('HILFERUF: Handelskarawane in den Wendelauen überfallen! Rette den Lastenesel und sichere die Vorräte!', 5.5);
+    G.ui?.notify?.({ kind: 'danger', kicker: 'Hilferuf', title: 'Handelskarawane überfallen', text: 'Rette den Lastesel und sichere die Vorräte.', urgent: true, key: 'crisis' });
   }
 
   /** Crisis 3: Spore Infestation in The Grey Fields */
@@ -560,7 +493,7 @@ export class AIDirector {
 
     this._showBanner();
     G.audio?.play?.('skill_teleport');
-    G.ui?.toast?.('KRISEN-ALARM: Glut-Sporen breiten sich in den Wendelauen aus! Zerstöre die Sporenknollen!', 5.5);
+    G.ui?.notify?.({ kind: 'danger', title: 'Glutsporen breiten sich aus', text: 'Zerstöre die Sporenknollen.', urgent: true, key: 'crisis' });
   }
 
   _showBanner() {
@@ -591,7 +524,7 @@ export class AIDirector {
 
     if (titleEl) titleEl.textContent = this.activeCrisis.name;
     if (locEl) {
-      locEl.innerHTML = `📍 <b>Ort:</b> ${this.activeCrisis.locationName || 'Die Wendelauen (außerhalb der Burg)'} · <span style="color:#ffd87a;">(Siehe rotes Warnsignal auf Minimap)</span>`;
+      locEl.textContent = `${this.activeCrisis.locationName || 'Die Wendelauen'} · rot auf der Karte markiert`;
     }
     if (objEl) {
       if (this.activeCrisis.isWaveEvent) {
@@ -637,23 +570,13 @@ export class AIDirector {
       G.worldsys.settlement.addResources(rew);
     }
     if (rew.xp && G.character) {
-      G.events?.emit?.('xp:gained', { amount: rew.xp });
+      G.progression?.addXp?.(rew.xp, { raw: true, reason: 'event' });
     }
 
     G.audio?.play?.('player_levelup');
     G.fx?.burst?.('magic', G.player?.pos?.x || 0, 1.2, G.player?.pos?.z || 0, { count: 35, scale: 1.6 });
 
-    const parts = [];
-    if (rew.wood) parts.push(`+${rew.wood} Holz`);
-    if (rew.stone) parts.push(`+${rew.stone} Stein`);
-    if (rew.iron) parts.push(`+${rew.iron} Eisen`);
-    if (rew.essence) parts.push(`+${rew.essence} Natur-Essenz`);
-    if (rew.gold) parts.push(`+${rew.gold} Gold`);
-    if (rew.xp) parts.push(`+${rew.xp} XP`);
-
-    G.ui?.toast?.(`Krise erfolgreich abgewehrt! Beute: ${parts.join(' · ')}`, 6.0);
-    this._showVictoryModal(c, rew);
-    G.ui?.banner?.('Angriff abgewehrt!', 'Hallstein ist in Sicherheit');
+    G.ui?.notify?.({ kind: 'event', title: c.name || c.title || 'Glutbrut-Invasion', gains: gainsOf(rew), key: 'crisis' });
     this.crisisCount++;
     this.timer = this.checkInterval; // reset cooldown so player has breathing room
   }
@@ -662,7 +585,6 @@ export class AIDirector {
     if (!this.activeCrisis) return;
     const c = this.activeCrisis;
     this.activeCrisis = null;
-    this._hideVictoryModal();
     if (c.cleanups) {
       for (const fn of c.cleanups) { try { fn(); } catch (e) {} }
       c.cleanups = null;
@@ -672,13 +594,12 @@ export class AIDirector {
     if (c.group && c.group.parent) c.group.parent.remove(c.group);
 
     G.audio?.play?.('player_death');
-    G.ui?.toast?.(`Krise fehlgeschlagen: Die Glutbrut hat Beute geraubt!`, 4.0);
+    G.ui?.notify?.({ kind: 'danger', kicker: 'Ereignis gescheitert', title: c.name || 'Glutbrut-Invasion', text: 'Die Glutbrut hat Beute geraubt.', key: 'crisis' });
     this.timer = this.checkInterval;
   }
 
   clearCrisis(silent = true) {
     if (!this.activeCrisis) return;
-    this._hideVictoryModal();
     if (this.activeCrisis.cleanups) {
       for (const fn of this.activeCrisis.cleanups) { try { fn(); } catch (e) {} }
       this.activeCrisis.cleanups = null;

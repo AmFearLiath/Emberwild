@@ -51,7 +51,7 @@ export class BagPanel {
     this.embers = cur('embers', materialURL('embers'), 'Embers');
     this.potionImg = el('img', { alt: '' });
     this.potionN = el('b', { text: '0' });
-    this.potionLabel = el('span', {}, this.potionN, ` / ${POTION_CAP} ${G.t?.('inventory.potions') || 'potions'}`);
+    this.potionLabel = el('span', {}, this.potionN, ` / ${G.potions?.max || POTION_CAP} ${G.t?.('inventory.potions') || 'potions'}`);
     this.space = el('span', { class: 'bg-space' });
     const sortBtnText = G.t?.('inventory.sort') || 'Sort';
     const sortBtnTip = G.t?.('inventory.sort_tip') || 'Sort and pack the bag';
@@ -95,7 +95,7 @@ export class BagPanel {
     set(this.embers, m.embers | 0, 'embers');
     this.potionN.textContent = String(G.potions ? G.potions.count : c.potions | 0);
     if (this.potionLabel) {
-      this.potionLabel.lastChild.textContent = ` / ${POTION_CAP} ${G.t?.('inventory.potions') || 'potions'}`;
+      this.potionLabel.lastChild.textContent = ` / ${G.potions?.max || POTION_CAP} ${G.t?.('inventory.potions') || 'potions'}`;
     }
     const free = G.inventory.freeCells();
     this.space.textContent = free === 1 ? (G.t?.('inventory.one_free_cell') || '1 free cell') : (G.t?.('inventory.free_cells', { n: free }) || `${free} free cells`);

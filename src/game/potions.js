@@ -10,7 +10,6 @@ export class Potions {
   constructor() {
     this.cd = 0;
     this.cdMax = POTION.cooldown;
-    this.max = POTION.max;
     this.hot = null;       // {left, perSec}
     this.drunk = 0;
 
@@ -47,6 +46,9 @@ export class Potions {
     G.events.emit('potion:changed', { count: c.potions });
     G.events.emit('manaPotion:changed', { count: c.manaPotions });
   }
+
+  /** Plätze im Gürtel; Elixier-Rezepte (core/unlocks.js) geben zwei dazu. */
+  get max() { return POTION.max + (G.unlocks?.bonus('potionCap') || 0); }
 
   get count() { return G.character ? G.character.potions | 0 : 0; }
   get ready() { return this.cd <= 0 && this.count > 0; }

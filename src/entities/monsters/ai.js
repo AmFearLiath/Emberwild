@@ -15,6 +15,12 @@ import { G } from '../../core/G.js';
 import { CB } from './combatBridge.js';
 import { monsterSound } from './types.js';
 
+/**
+ * Revier: min/perAggro/elite ergeben den Radius (m), ein Treffer dehnt ihn für hitGrace Sekunden um hitMul;
+ * der Heimweg läuft mit speed × Tempo und heilt regenPctPerSec % je Sekunde.
+ */
+export const LEASH = { min: 26, perAggro: 1.7, elite: 1.25, hitGrace: 3, hitMul: 1.35, speed: 1.35, regenPctPerSec: 18 };
+
 const TAU = Math.PI * 2;
 const _out = [];
 const _flow = { x: 0, z: 0 };
@@ -1143,11 +1149,35 @@ export function updateMonster(m, dt, M, full) {
 
   if (m.faction === 'hero') { minionAI(m, dt, M); locomote(m, M); advanceAnim(m, dt); return; }
 
+  // Heimweg nach abgebrochener Verfolgung: zügig ins Revier, dabei erholen, dann wieder normal leben
+  if (m.homing && !m.aggro) {
+    const d = m.home ? Math.hypot(m.home.x - m.pos.x, m.home.z - m.pos.z) : 0;
+    if (m.hp < m.maxHp) m.hp = Math.min(m.maxHp, m.hp + m.maxHp * LEASH.regenPctPerSec / 100 * dt);
+    m.homeT = (m.homeT || 0) + dt;
+    if (d < 2 || m.homeT > 25) { m.homing = false; m.homeT = 0; m.wanderTo = null; }
+    else {
+      goTo(m, m.home.x, m.home.z, m.def.speed * LEASH.speed, dt, { arrive: 1 });
+      m.state = 'chase';
+      locomote(m, M); advanceAnim(m, dt);
+      return;
+    }
+  }
+
   if (!m.aggro) {
     if (full) idleAI(m, dt); else m.moveSpeed = 0;
     m.state = 'idle';
     locomote(m, M); advanceAnim(m, dt);
     return;
+  }
+
+  // Reviergrenze: ist der Gegner zu weit von daheim und der Held auch nicht mehr dort, bricht er ab
+  if (m.leashR > 0 && m.home && m.state !== 'attack' && !m._crisisEvent && !(m.tauntT > 0)) {
+    const limit = m.leashR * (G.time.now - m.hitAt < LEASH.hitGrace ? LEASH.hitMul : 1);
+    const hx = m.pos.x - m.home.x, hz = m.pos.z - m.home.z;
+    if (hx * hx + hz * hz > limit * limit) {
+      const p = G.player;
+      if (!p || Math.hypot(p.pos.x - m.home.x, p.pos.z - m.home.z) > limit * 0.9) { m.homeT = 0; M.returnHome(m); return; }
+    }
   }
 
   // aggro: (re)acquire a target

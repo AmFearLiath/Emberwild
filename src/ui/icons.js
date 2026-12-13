@@ -656,6 +656,43 @@ const ART = {
     dots(ctx, [[14, 86, 1.6], [50, 86, 1.4], [10, 72, 1.2], [56, 76, 1.1], [62, 40, 1.2], [70, 30, 1]], '#ffc060');
   },
 
+  iceSpear(ctx) {
+    glowBlob(ctx, 66, 34, 30, '#8fd8ff', 0.65);
+    const wake = P(); wake.moveTo(4, 96); wake.lineTo(50, 40); wake.lineTo(60, 50); wake.closePath();
+    addFill(ctx, wake, vgrad(ctx, ['rgba(160,220,255,0.75)', 'rgba(90,160,255,0)'], 40, 96), 0.8);
+    const spear = P();
+    spear.moveTo(0, -50); spear.lineTo(9, -24); spear.lineTo(4, 34); spear.lineTo(0, 42); spear.lineTo(-4, 34); spear.lineTo(-9, -24); spear.closePath();
+    paint(ctx, place(spear, 50, 50, 45, 0.98), { fill: ICE, glow: '#7fd0ff', blur: 10, glowAlpha: 0.9, lw: 1.8 });
+    ctx.save(); ctx.translate(50, 50); ctx.rotate(45 * D2R); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(0, 34); ctx.moveTo(-8, -23); ctx.lineTo(0, -16); ctx.lineTo(8, -23); ctx.stroke(); ctx.restore();
+    dots(ctx, [[84, 34, 1.5], [66, 12, 1.2], [30, 58, 1.3], [46, 76, 1.1], [20, 70, 1]], '#d0f0ff');
+  },
+
+  threadWard(ctx) {
+    glowBlob(ctx, 50, 50, 42, '#9a6aff', 0.55);
+    const sh = P();
+    sh.moveTo(50, 10); sh.lineTo(82, 21); sh.lineTo(80, 52); sh.quadraticCurveTo(74, 78, 50, 91); sh.quadraticCurveTo(26, 78, 20, 52); sh.lineTo(18, 21); sh.closePath();
+    paint(ctx, sh, { fill: ['#6a4ab0', '#33205e', '#160c2c'], glow: '#b088ff', blur: 10, glowAlpha: 0.8, lw: 2, y0: 10, y1: 91 });
+    ctx.save(); ctx.clip(sh); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 1.5;
+    for (let i = -5; i <= 5; i++) {
+      ctx.strokeStyle = i % 2 ? 'rgba(190,150,255,0.5)' : 'rgba(255,214,140,0.5)';
+      ctx.beginPath(); ctx.moveTo(50 + i * 13 - 30, 6); ctx.lineTo(50 + i * 13 + 30, 94); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(50 + i * 13 + 30, 6); ctx.lineTo(50 + i * 13 - 30, 94); ctx.stroke();
+    }
+    ctx.restore();
+    glowBlob(ctx, 50, 48, 13, '#ffe0a0', 0.9);
+  },
+
+  lightningStitch(ctx) {
+    glowBlob(ctx, 50, 82, 30, '#b0c8ff', 0.8);
+    lightningBolt(ctx, zigzag(58, 2, 50, 84, 6, 9, 2.3), { w: 6 });
+    lightningBolt(ctx, zigzag(50, 84, 22, 92, 3, 3, 1.3), { w: 2 });
+    lightningBolt(ctx, zigzag(50, 84, 80, 90, 3, 3, 3.7), { w: 2 });
+    ctx.save(); ctx.strokeStyle = 'rgba(200,220,255,0.85)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(50, 84, 30, 8, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    dots(ctx, [[30, 70, 1.5], [70, 66, 1.4], [38, 54, 1.1], [66, 40, 1.1]], '#fff6a0');
+  },
+
   shardstorm(ctx) {
     glowBlob(ctx, 20, 80, 26, '#8fd8ff', 0.6);
     const shard = P();
@@ -1126,6 +1163,7 @@ const ICON_ELEM = {
   earthsplitter: 'fire', chainHook: 'iron', anvilDrop: 'physical', wrathOfIron: 'fire',
   cinderBolt: 'fire', rimeBurst: 'frost', arcLash: 'lightning', veilStep: 'shadow', pyreLine: 'fire', emberComet: 'fire',
   shardstorm: 'frost', stormcall: 'lightning', heavensBreak: 'fire',
+  iceSpear: 'frost', threadWard: 'shadow', lightningStitch: 'lightning',
   boneShards: 'bone', bonewake: 'bone', carrionBlast: 'bone', marrowLance: 'bone', wiltingCurse: 'shadow',
   ossuaryShell: 'bone', barrowGolem: 'bone', dreadWail: 'shadow', paleLegion: 'bone',
   potion: 'blood', empty: 'iron', locked: 'iron',
@@ -1147,6 +1185,7 @@ const ALIAS = {
 export const SKILL_ICON_IDS = [
   'sunder', 'bulwarkRush', 'ironCyclone', 'skyfall', 'warCry', 'earthsplitter', 'chainHook', 'anvilDrop', 'wrathOfIron',
   'cinderBolt', 'rimeBurst', 'arcLash', 'veilStep', 'pyreLine', 'emberComet', 'shardstorm', 'stormcall', 'heavensBreak',
+  'iceSpear', 'threadWard', 'lightningStitch',
   'boneShards', 'bonewake', 'carrionBlast', 'marrowLance', 'wiltingCurse', 'ossuaryShell', 'barrowGolem', 'dreadWail', 'paleLegion',
 ];
 export const ICON_IDS = Object.keys(ART);

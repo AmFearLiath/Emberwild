@@ -1,15 +1,15 @@
-// Unspent talent points badge (contract pass3: "unspent-points indicator on the HUD"): an ember seal at the right end of
-// the XP bar, inside the HUD's scaled bar element (so it follows the HUD scale and hides with the HUD). Shows the number
-// of unspent points, pulses after a level-up, click (or N) opens the talents page. Hidden while no point is unspent.
+// Offene Punkte: ein goldener Pfeil oben rechts neben der Karte mit der Zahl der freien Punkte. Er bleibt, bis alle verteilt
+// sind, leuchtet nach einem Stufenaufstieg auf und öffnet per Klick (oder Taste N) das Resonanzgeflecht.
 import { G } from '../../core/G.js';
 import { el, loadCSS } from '../dom.js';
 
 export class TalentBadge {
   init() {
-    loadCSS('talents-panel', './src/ui/styles/talents.css?v=2');
+    loadCSS('talents-panel', './src/ui/styles/talents.css?v=3');
+    const arrow = el('span', { class: 'a', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 9h-5v10h-7v-10h-5z"/></svg>' });
     this.num = el('span', { class: 'n', text: '0' });
     this.key = el('span', { class: 'k', text: 'N' });
-    this.el = el('div', { id: 'talent-badge', class: 'interactive hidden', onclick: () => G.ui.open('talents') }, this.num, this.key);
+    this.el = el('div', { id: 'talent-badge', class: 'interactive hidden', onclick: () => G.ui.open('talents') }, arrow, this.num, this.key);
     this.el.dataset.sound = 'none';
     this.el.addEventListener('pointerenter', () => G.audio?.play('ui_hover'));
     this.el.addEventListener('click', () => G.audio?.play('ui_click'));
@@ -17,10 +17,10 @@ export class TalentBadge {
     this._attach();
   }
 
-  /** Mount inside the HUD bar (created by src/ui/hud.js before installTalents runs; retried lazily). */
+  /** Mount inside the HUD (created by src/ui/hud.js before installTalents runs; retried lazily). */
   _attach() {
     if (this.el.isConnected) return true;
-    const bar = document.querySelector('#hud .hud-bar');
+    const bar = document.getElementById('hud');
     if (!bar) return false;
     bar.appendChild(this.el);
     return true;

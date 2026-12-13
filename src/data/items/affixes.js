@@ -120,6 +120,7 @@ const SKILL_SUFFIX = {
   chainHook: 'of the Gaoler', anvilDrop: 'of the Anvil', wrathOfIron: 'of Iron Wrath',
   cinderBolt: 'of Cinders', rimeBurst: 'of the Rime', arcLash: 'of the Lash',
   veilStep: 'of the Veil', pyreLine: 'of the Pyre', emberComet: 'of Falling Stars',
+  iceSpear: 'of the Ice Spear', threadWard: 'of the Ward', lightningStitch: 'of the Stitch',
   shardstorm: 'of Splinters', stormcall: 'of the Stormcaller', heavensBreak: 'of Broken Heavens',
   boneShards: 'of Shards', bonewake: 'of the Wakened', carrionBlast: 'of Carrion',
   marrowLance: 'of the Lance', wiltingCurse: 'of Wilting', ossuaryShell: 'of the Ossuary',

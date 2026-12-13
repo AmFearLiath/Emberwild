@@ -169,7 +169,7 @@ Da [`src/core/assets.js`](file:///f:/ASHFALL-ultracode/src/core/assets.js) berei
 
 ```js
 // Laden & Clonen über die bestehende AssetLibrary (G.assets)
-const gltf = await G.assets.loadGLB('assets/animals/Wolf.gltf', { force: true });
+const gltf = await G.assets.loadGLB('assets/animals/refined/Wolf.glb', { force: true });
 const mesh = G.assets.cloneSkinned(gltf.scene);
 
 // AnimationMixer für Idle, Walk, Gallop, Attack, Eating, Death

@@ -29,7 +29,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export class Hud {
   init() {
-    loadCSS('hud', './src/ui/styles/hud.css?v=2');
+    loadCSS('hud', './src/ui/styles/hud.css?v=3');
     this.scale = 1;
     this.showsLevelUp = true;   // progression skips its fallback banner
     this.fakeBar = null;
@@ -167,10 +167,6 @@ export class Hud {
     this.levelEl.classList.add('show');
   }
 
-  /**
-   * Top-centre banners never overlap: kill streak (top) → area banner → Level Up stack downward when they show at the
-   * same time (an area entry right after a level-up, debug level jumps).
-   */
   /** fix round: an open panel that overlaps the minimap / quest tracker hides them (they were clipped at the panel edge). */
   _coverCheck(dt) {
     this._covT = (this._covT || 0) - dt;
@@ -196,37 +192,16 @@ export class Hud {
     }
   }
 
+  /** Höhe des Banners in der Mitte; Serien sitzen links oben, der Stufenaufstieg rechts unten. */
   _stackBanners() {
     const ban = G.ui && G.ui.bannerEl;
     if (!ban) return;
     const vh = window.innerHeight || 900;
-    const s = this.scale || 1;
-    const streakOn = false;   // the streak lives at the upper-left now: nothing at top-centre has to stack under it
-    const bannerOn = ban.classList.contains('show');
-    const streakTop = this.bossBar.visible ? 118 * s : vh * 0.09;
-    let streakBottom = streakTop + 112 * s;                   // word + number + timer + bonus line
-    // measured while it shows (a ×900 WORLDBURNER streak with its bonus line is taller than the nominal box)
-    if (streakOn && this.levelEl.classList.contains('show')) {
-      const r = this.streak.el.getBoundingClientRect();
-      if (r.height > 0) streakBottom = Math.max(streakBottom, r.bottom);
-    }
-    let bannerTop = vh * 0.17;
     // compact banners (rift guardian / rift complete) sit high — under the boss bar or near the top — so the loot and
     // portal labels around the hero stay readable
-    if (ban.classList.contains('compact')) bannerTop = this.bossBar.visible ? 122 * s : vh * 0.075;
-    if (streakOn) bannerTop = Math.max(bannerTop, streakBottom + 8);
-    const bannerBottom = bannerTop + 100;                      // title + subtitle + rule
-    // the Level Up banner never drops into the band around the hero (he stands at ~40 % of the screen height): it sits
-    // under the streak banner, and an area banner showing at the same time yields to it (fades) instead of pushing it down
-    let lvTop = this.bossBar.visible ? 118 * s : vh * 0.055;   // above the pack (was 15 vh, right over the enemies up-screen)
-    if (streakOn) lvTop = Math.max(lvTop, streakBottom + 10);
-    lvTop = Math.min(lvTop, vh * 0.25);
-    const lvOn = this.levelEl.classList.contains('show');
-    const yieldBan = bannerOn && lvOn;
-    if (yieldBan !== this._banYield) { this._banYield = yieldBan; ban.style.opacity = yieldBan ? '0' : ''; ban.style.transition = 'opacity .3s'; }
-    const bt = `${Math.round(bannerTop)}px`, lt = `${Math.round(lvTop)}px`;
+    const top = !ban.classList.contains('compact') ? vh * 0.17 : this.bossBar.visible ? 122 * (this.scale || 1) : vh * 0.075;
+    const bt = `${Math.round(top)}px`;
     if (bt !== this._banTop) { this._banTop = bt; ban.style.top = bt; }
-    if (lt !== this._lvTop) { this._lvTop = lt; this.levelEl.style.top = lt; }
   }
 
   // ---------------------------------------------------------------------------------------------- frame

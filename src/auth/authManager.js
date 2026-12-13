@@ -972,6 +972,7 @@ export class AuthManager {
       equipment: {},
       quests: {},
       stats: { kills: 0, deaths: 0, playtime: 0 },
+      unlocks: { v: 2, granted: {}, all: false },
       created: Date.now(),
       updated: Date.now(),
     };

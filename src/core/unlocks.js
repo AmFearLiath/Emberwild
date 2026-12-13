@@ -2,10 +2,16 @@
 // Hält den Freischalt-Stand im aktuellen Charakter (character.unlocks) und stellt eine einheitliche API
 // für Quests, Bau-UI, Handwerk und die F2-Admin-Werkzeuge bereit.
 import { G } from './G.js';
+import { setEconomyBonus } from '../items/economy.js';
+
+/** Stand der Regeln: 2 = Baukategorien kommen über Akt I. Neue Helden starten damit (core/save.js). */
+export const UNLOCK_VERSION = 2;
 
 /**
  * Verbindliche Definition aller spielerischen Freischaltungen.
  * `starter: true` gilt ab Spielbeginn als freigeschaltet; alle übrigen werden über Quests aktiviert.
+ * `bonus` sind die Werte, die eine Freischaltung wirklich ändert (Abfrage über G.unlocks.bonus(key)), `effect` sagt
+ * dasselbe für den Spieler. Eine Freischaltung ohne Kategorie, Zugang oder bonus wäre ein leeres Versprechen.
  */
 export const UNLOCK_DEFS = {
   // ── Baugebiete ──────────────────────────────────────────────────────────────
@@ -16,23 +22,31 @@ export const UNLOCK_DEFS = {
   },
   zone_wendelauen: {
     id: 'zone_wendelauen', kind: 'zone', quest: 'brokenWeave',
-    name: 'Bauland der Wendelauen',
+    name: 'Größeres Bauland in den Wendelauen',
     hint: 'Freigeschaltet durch „Das gebrochene Geflecht“ (Brannmark).',
+    effect: 'Bauland +6 m',
+    bonus: { claimRadius_greyfields: 6 },
   },
   zone_provinces: {
     id: 'zone_provinces', kind: 'zone', quest: 'crownListens',
-    name: 'Provinz-Außenposten',
+    name: 'Größere Provinz-Außenposten',
     hint: 'Freigeschaltet durch „Die Krone hört zu“ (Malsken).',
+    effect: 'Bauland in Provinzen +8 m',
+    bonus: { claimRadius_province: 8 },
   },
   zone_bastion: {
     id: 'zone_bastion', kind: 'zone', quest: 'beyondTheVeil',
     name: 'Grenz-Bastionen am Schleier',
     hint: 'Freigeschaltet durch „Nähte im Schleier“ (Mondrach).',
+    effect: 'Wehrkraft +15 %',
+    bonus: { defensePct: 15 },
   },
   zone_uldrun_citadel: {
     id: 'zone_uldrun_citadel', kind: 'zone', quest: 'songFromTheDeep',
-    name: 'Zitadellen-Meisterausbau & Uldrun-Schwelle',
+    name: 'Meisterausbau nach Uldrun-Art',
     hint: 'Freigeschaltet durch „Das Lied aus der Tiefe“ (Uldrun).',
+    effect: 'Bauwerke kosten 15 % weniger',
+    bonus: { buildCostPct: 15 },
   },
 
   // ── Gebäude- & Deko-Kategorien (verknüpft mit BLUEPRINT_CATEGORIES) ──────────
@@ -47,34 +61,34 @@ export const UNLOCK_DEFS = {
     hint: 'Von Beginn an verfügbar.',
   },
   cat_production: {
-    id: 'cat_production', kind: 'building_cat', catId: 'production', quest: 'brokenWeave',
+    id: 'cat_production', kind: 'building_cat', catId: 'production', quest: 'aleitsHint',
     name: 'Werkstätten & Rohstoffbetriebe',
-    hint: 'Freigeschaltet durch „Das gebrochene Geflecht“.',
+    hint: 'Freigeschaltet durch „Aleits letztes Wort“.',
   },
   cat_sanctuary: {
-    id: 'cat_sanctuary', kind: 'building_cat', catId: 'sanctuary', quest: 'eightNames',
+    id: 'cat_sanctuary', kind: 'building_cat', catId: 'sanctuary', quest: 'whatSleeps',
     name: 'Heiligtümer, Schreine & Wissen',
-    hint: 'Freigeschaltet durch „Die achte Frau im Register“.',
+    hint: 'Freigeschaltet durch „Die Flutwächterin“.',
   },
   cat_decor: {
-    id: 'cat_decor', kind: 'building_cat', catId: 'decor', quest: 'eightNames',
+    id: 'cat_decor', kind: 'building_cat', catId: 'decor', quest: 'silentBell',
     name: 'Dekorationen, Banner & Lichter',
-    hint: 'Freigeschaltet durch „Die achte Frau im Register“.',
+    hint: 'Freigeschaltet durch „Der Turm, der von selbst läutet“.',
   },
   cat_husbandry: {
-    id: 'cat_husbandry', kind: 'building_cat', catId: 'husbandry', quest: 'crownListens',
+    id: 'cat_husbandry', kind: 'building_cat', catId: 'husbandry', quest: 'beneathChapel',
     name: 'Stallungen, Gehege & Karawanen',
-    hint: 'Freigeschaltet durch „Die Krone hört zu“.',
+    hint: 'Freigeschaltet durch „Unter dem Klangturm“.',
   },
   cat_defense: {
-    id: 'cat_defense', kind: 'building_cat', catId: 'defense', quest: 'beyondTheVeil',
+    id: 'cat_defense', kind: 'building_cat', catId: 'defense', quest: 'ashAtTheGate',
     name: 'Wehranlagen, Türme & Mauern',
-    hint: 'Freigeschaltet durch „Nähte im Schleier“.',
+    hint: 'Freigeschaltet durch „Sturm auf Hallstein“.',
   },
   cat_workshop: {
-    id: 'cat_workshop', kind: 'building_cat', catId: 'workshop', quest: 'songFromTheDeep',
-    name: 'Meister-Baupläne & Uldrun-Stil',
-    hint: 'Freigeschaltet durch „Das Lied aus der Tiefe“.',
+    id: 'cat_workshop', kind: 'building_cat', catId: 'workshop', quest: 'intoHollow',
+    name: 'Baupläne & Bibliothek',
+    hint: 'Freigeschaltet durch „In die Glutschächte“.',
   },
 
   // ── Funktionen, Rezepte & Handwerk ──────────────────────────────────────────
@@ -82,21 +96,29 @@ export const UNLOCK_DEFS = {
     id: 'feat_reforge', kind: 'feature', quest: 'eightNames',
     name: 'Affix-Prägung & Veredelung',
     hint: 'Freigeschaltet durch „Die achte Frau im Register“.',
+    effect: 'Umschmieden kostet 25 % weniger Gold',
+    bonus: { rerollCostPct: 25 },
   },
   feat_alchemy: {
     id: 'feat_alchemy', kind: 'feature', quest: 'eightNames',
     name: 'Kräutergarten & Elixier-Rezepte',
     hint: 'Freigeschaltet durch „Die achte Frau im Register“.',
+    effect: 'Gürtel fasst 2 Tränke mehr',
+    bonus: { potionCap: 2 },
   },
   feat_caravan: {
     id: 'feat_caravan', kind: 'feature', quest: 'crownListens',
     name: 'Karawanen-Handelsrouten',
     hint: 'Freigeschaltet durch „Die Krone hört zu“.',
+    effect: 'Goldertrag der Siedlung +25 %',
+    bonus: { settlementGoldPct: 25 },
   },
   feat_master_recipes: {
     id: 'feat_master_recipes', kind: 'feature', quest: 'beyondTheVeil',
-    name: 'Meister- & Unique-Schmiederezepte',
+    name: 'Meister-Rezepte der Schmiede',
     hint: 'Freigeschaltet durch „Nähte im Schleier“.',
+    effect: 'Zerlegen bringt 50 % mehr Material',
+    bonus: { salvagePct: 50 },
   },
   feat_uldrun_access: {
     id: 'feat_uldrun_access', kind: 'feature', quest: 'songFromTheDeep',
@@ -107,21 +129,29 @@ export const UNLOCK_DEFS = {
     id: 'feat_uldrun_forge', kind: 'feature', quest: 'uldrunChorus',
     name: 'Uldrun-Kristallschmiede & Tiefenrezepte',
     hint: 'Freigeschaltet durch „Die Lampen von Uldrun“ (Akt IV).',
+    effect: 'Umschmieden würfelt zweimal und behält das bessere Ergebnis',
+    bonus: { rerollTries: 1 },
   },
   feat_rift_attunement: {
     id: 'feat_rift_attunement', kind: 'feature', quest: 'handUnderArdun',
     name: 'Geflechtriss-Einstimmung & Echo-Resonanz',
     hint: 'Freigeschaltet durch „Der Umriss einer Hand“ (Akt IV).',
+    effect: 'Jeder geschlossene Riss bringt zusätzlich Gold und Essenz',
+    bonus: { riftGoldPerLevel: 40, riftEssence: 20 },
   },
   feat_royal_charter: {
     id: 'feat_royal_charter', kind: 'feature', quest: 'tactmasterChoir',
-    name: 'Freibrief der Provinzen (Handel & Schutz)',
+    name: 'Freibrief der Provinzen',
     hint: 'Freigeschaltet durch „Der Taktmeister von Malsken“ (Akt IV).',
+    effect: 'Verkaufspreise +20 %',
+    bonus: { sellPct: 20 },
   },
   feat_ulrek_legacy: {
     id: 'feat_ulrek_legacy', kind: 'feature', quest: 'kingBeneathStone',
-    name: 'Ulreks Vermächtnis (Meisterstufe Uldrun)',
+    name: 'Ulreks Vermächtnis',
     hint: 'Freigeschaltet durch „Der König unter dem Stein“ (Akt IV).',
+    effect: 'Leben und Schaden +5 %',
+    bonus: { hero_lifePct: 5, hero_dmgPct: 5 },
   },
 };
 
@@ -132,6 +162,18 @@ const CAT_TO_UNLOCK = Object.fromEntries(
 );
 
 export class UnlockSystem {
+  constructor() { setEconomyBonus((key) => this.bonus(key)); }
+
+  /** Summe eines Bonuswerts über alle aktiven Freischaltungen (0, wenn keine ihn gibt). */
+  bonus(key) {
+    let n = 0;
+    for (const def of Object.values(UNLOCK_DEFS)) if (def.bonus?.[key] && this.has(def.id)) n += def.bonus[key];
+    return n;
+  }
+
+  /** Dauerhafte Heldenwerte aus Freischaltungen, in den Schlüsseln von data/items/stats.js. */
+  heroStats() { return { lifePct: this.bonus('hero_lifePct'), dmgPct: this.bonus('hero_dmgPct') }; }
+
   _ensure(c = G.character) {
     if (!c) return null;
     if (!c.unlocks || typeof c.unlocks !== 'object') {
@@ -139,6 +181,11 @@ export class UnlockSystem {
     }
     if (!c.unlocks.granted || typeof c.unlocks.granted !== 'object') {
       c.unlocks.granted = {};
+    }
+    // Helden von vor der Staffelung konnten alles bauen: Ihnen bleiben alle Baukategorien offen
+    if (!(c.unlocks.v >= UNLOCK_VERSION)) {
+      for (const def of Object.values(UNLOCK_DEFS)) if (def.kind === 'building_cat') c.unlocks.granted[def.id] = true;
+      c.unlocks.v = UNLOCK_VERSION;
     }
     return c.unlocks;
   }
@@ -169,6 +216,8 @@ export class UnlockSystem {
     return uid ? UNLOCK_DEFS[uid] : null;
   }
 
+  _changed() { G.stats?.compute?.(); }
+
   /** Schaltet eine einzelne ID dauerhaft frei und benachrichtigt den Spieler. */
   grant(id, { silent = false } = {}) {
     const def = UNLOCK_DEFS[id];
@@ -177,8 +226,9 @@ export class UnlockSystem {
     if (u.granted[id]) return false;
     u.granted[id] = true;
     if (!silent) {
-      G.ui?.toast?.(`Freigeschaltet: ${def.name}`, 4.5);
+      G.ui?.notify?.({ kind: 'unlock', title: def.name, text: def.effect });
     }
+    this._changed();
     G.events?.emit?.('unlock:granted', { id, def });
     G.save?.write?.('character');
     return true;
@@ -189,6 +239,7 @@ export class UnlockSystem {
     const u = this._ensure();
     if (!u || !u.granted[id]) return false;
     delete u.granted[id];
+    this._changed();
     G.events?.emit?.('unlock:revoked', { id });
     G.save?.write?.('character');
     return true;
@@ -199,6 +250,7 @@ export class UnlockSystem {
     const u = this._ensure();
     if (!u) return;
     u.all = !!flag;
+    this._changed();
     G.events?.emit?.('unlock:all', { all: u.all });
     G.save?.write?.('character');
   }

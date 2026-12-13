@@ -67,6 +67,7 @@ export const DEFAULTS = {
   screenShake: 1,                  // 0..1 multiplier
   brightness: 1,                   // 0.6..1.6 gamma/exposure on top of the area grading (1 = neutral)
   renderScale: 1,                  // 0.5..1 multiplier on the preset's pixel ratio
+  autoResolution: true,            // lower the resolution automatically while frames take too long
   lootFilter: false,               // hide common items on the ground
   dungeonResetTimer: 15,           // Dungeon reset timer in minutes (15, 30, 60 or 0 for instant)
   keybinds: defaultKeybinds(),

@@ -186,6 +186,11 @@ export class SettingsPanel {
           this.slider(() => S.get('brightness') ?? 1, (v) => { S.set('brightness', v); G.post?.setBrightness?.(v); }, { min: 0.6, max: 1.6, step: 0.05, id: 'set-brightness' })
         ),
         this.row(
+          G.t?.('settings.graphics.auto_res') || 'Automatic resolution',
+          G.t?.('settings.graphics.auto_res_desc') || 'Draws fewer pixels while the game runs too slowly',
+          toggle('', () => S.get('autoResolution') !== false, (v) => S.set('autoResolution', v))
+        ),
+        this.row(
           G.t?.('settings.graphics.render_scale') || 'Render scale',
           G.t?.('settings.graphics.render_scale_desc') || 'Lower renders fewer pixels: faster on weak GPUs, softer image',
           this.slider(() => S.get('renderScale') ?? 1, (v) => { S.set('renderScale', v); this._resizeSoon(); }, { min: 0.5, max: 1, step: 0.05, id: 'set-renderscale' })

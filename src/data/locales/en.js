@@ -146,6 +146,8 @@ export default {
       "screen_shake_desc": "Camera shake and punch strength",
       "brightness": "Brightness",
       "brightness_desc": "Raise it if dungeons and rifts look too dark",
+      "auto_res": "Automatic resolution",
+      "auto_res_desc": "Draws fewer pixels while the game runs too slowly",
       "render_scale": "Render scale",
       "render_scale_desc": "Lower renders fewer pixels: faster on weak GPUs, softer image"
     },
@@ -223,7 +225,44 @@ export default {
       }
     }
   },
+  "herald": {
+    "quest": "Quest complete",
+    "event": "Event complete",
+    "danger": "Danger",
+    "boss": "A foe rises",
+    "boss_down": "Defeated",
+    "shrine": "Blessing",
+    "unlock": "Unlocked",
+    "achievement": "Achievement",
+    "town": "Hallstein",
+    "tale": "Tale",
+    "goal": "Goal reached",
+    "difficulty": "New difficulty",
+    "difficulty_text": "Choose it at a station or in the chronicle.",
+    "ambush": "Ambush",
+    "ambush_text": "The chest was a lure. Something wakes.",
+    "shrine_wakes": "The Weeping Shrine",
+    "shrine_wakes_text": "Survive the thirsting dead.",
+    "shrine_clean": "Shrine cleansed",
+    "shrine_clean_text": "The stone is dry.",
+    "rift_open": "The rift opens",
+    "rift_open_text": "It collapses in ten minutes.",
+    "rift_guardian": "The rift guardian",
+    "rift_done": "Rift complete",
+    "rift_done_text": "Cleared in {time}. The way home is open.",
+    "rift_fail": "The rift collapses",
+    "rift_fail_text": "Time has run out. Step into the portal.",
+    "gain_xp": "experience",
+    "gain_gold": "gold",
+    "gain_wood": "wood",
+    "gain_stone": "stone",
+    "gain_iron": "iron",
+    "gain_essence": "essence",
+    "gain_food": "food"
+  },
   "hud": {
+    "weather_storm": "A storm rolls in over the fields.",
+    "weather_rain": "Rain begins to fall on the meadows.",
     "gains_life": "+{n} life",
     "gains_dmg": "+{n}% damage",
     "gains_armor": "+{n} armor",
@@ -815,7 +854,7 @@ export default {
       "title": "The Broken Weave",
       "summary": "Hallstein's three nodes ring, yet the outer provinces of Brannmark stay silent. In two distant villages, a grey-eyed mason left hollows sized for your shard.",
       "description": "After Vaelith's oath, Oswin's scouts bring word from across Brannmark: wherever old walls hold back the hills, a single brick was left out at chest height—and behind each gap rests a hollow your shard fits. Visit both assigned Brannmark provinces on the world map.",
-      "completeText": "Connect those walls on a map and you do not get a road. You get the outline of a hand pushing up against Ardun from below. Hallstein grants you build rights in the Wendelauen and unlocks workshops.",
+      "completeText": "Connect those walls on a map and you do not get a road. You get the outline of a hand pushing up against Ardun from below. Hallstein widens your building land in the Wendelauen.",
       "objectives": {
         "hollow": "Inspect the mason's hollows in two Brannmark provinces (world map)",
         "report": "Report your findings to Vaelith in Hallstein"
@@ -825,7 +864,7 @@ export default {
       "title": "The Eighth Name",
       "summary": "Prior Anselm keeps his oath and opens an Order archive deep in the Still Lands—where the oldest register held eight founders, not seven.",
       "description": "Far beyond Hallstein, in a quiet province of the Still Lands, the Order hid pages cut from Hesmet Stillwasser's first register. Kaelen suspects the eighth name belongs to someone who wrote \"do not search\" beside Wendelhain.",
-      "completeText": "Aleit's grandmother never spoke of the Order. Now we know why she was the eighth—and why Maren can now share her elixirs, sanctuaries, and reforging craft with you.",
+      "completeText": "Aleit's grandmother never spoke of the Order. Now we know why she was the eighth—and why Maren can now share her elixirs and the old craft of reforging with you.",
       "objectives": {
         "strip": "Recover the sealed reliquary in the Still Lands (world map)",
         "report": "Show the cut page to Maren in Hallstein"
@@ -835,7 +874,7 @@ export default {
       "title": "The Crown Listens",
       "summary": "Cold, newly minted coins from Malsken appear wherever a node begins to ring. Tamsin traced a royal courier's chest into the Kingdom of Malsken.",
       "description": "Someone at the court of Malsken keeps a map studded with red pins for every ringing node—and a second crystal chair beside the throne. Travel to the assigned province in Malsken and seize the Tactmaster's ledger.",
-      "completeText": "\"For the Choir.\" They believe enough ringing nodes can be struck at once—and carved your name into the crystal chair. Tamsin opens province outposts, stables, and caravan routes to outpace them.",
+      "completeText": "\"For the Choir.\" They believe enough ringing nodes can be struck at once—and carved your name into the crystal chair. Tamsin enlarges your province outposts and sends her caravans out to outpace them.",
       "objectives": {
         "ledger": "Recover the Tactmaster's chest in Malsken (world map)",
         "report": "Bring the ledger to Vaelith in Hallstein"
@@ -845,7 +884,7 @@ export default {
       "title": "Seams in the Veil",
       "summary": "In the Prince-Bishopric of Mondrach, near the western Veil, clocks tick louder and warm wind carries light from the far side.",
       "description": "The Veil is not mist—it is dry and warm, like a room someone just left. Gerlach traced a thinning seam to a border province of Mondrach. Seal the breach before the breath on the other side exhales.",
-      "completeText": "Four hundred years of held breath—and lights on the other side, searching. Hallstein's defenses, master smithing recipes, and border bastions are now yours to command.",
+      "completeText": "Four hundred years of held breath—and lights on the other side, searching. Border bastions and the smiths' master recipes now strengthen Hallstein.",
       "objectives": {
         "seam": "Seal the Veil seam in Mondrach (world map)",
         "report": "Tell Vaelith what moved beyond the Veil"
@@ -1138,7 +1177,18 @@ export default {
     "welkmoor": "The Witherfen",
     "rabenklamm": "Raven Gorge",
     "huegelgraeber": "The Barrows",
-    "stillfurt": "Stillford Priory"
+    "stillfurt": "Stillford Priory",
+    "stromschlund": "The Streammaw"
+  },
+  "boss": {
+    "leash": "{name} will not leave the arena, and cannot be harmed from beyond it.",
+    "ormrath": {
+      "heart": "Stream Heart",
+      "strike": "Strike it: calls Ormrath",
+      "rest": "The Stream Heart is still dull. The wyrm will not answer it yet.",
+      "stuck": "Its skull is stuck. Strike now!",
+      "coil": "It is closing the circle! Out through the gap, or roll through its body."
+    }
   },
   "areas_sub": {
     "hallgrub": "Where the stone of the seals was cut",
@@ -1147,6 +1197,7 @@ export default {
     "rabenklamm": "Where the ravens never fall silent",
     "huegelgraeber": "The old ones sleep beneath the grass",
     "stillfurt": "A house of the Order of Silence",
+    "stromschlund": "Something drinks from the stream",
     "greyfields": "Where the harvest never came",
     "belltower": "The bell still tolls for no one",
     "catacombs": "Below the chapel, the water remembers",
@@ -1428,6 +1479,9 @@ export default {
     "shardstorm": { "name": "Shard Storm" },
     "stormcall": { "name": "Storm Node" },
     "heavensBreak": { "name": "Skytear" },
+    "iceSpear": { "name": "Ice Spear" },
+    "threadWard": { "name": "Thread Ward" },
+    "lightningStitch": { "name": "Lightning Stitch" },
     "boneShards": { "name": "Echo Shards" },
     "bonewake": { "name": "Echo Call" },
     "carrionBlast": { "name": "Signature Burst" },
