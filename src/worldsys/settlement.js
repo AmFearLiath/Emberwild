@@ -1055,20 +1055,26 @@ export class SettlementManager {
       if (promotedMaster) return promotedMaster;
     }
     // 4. Fallback to default resident master of the building
-    return BUILDING_MASTER_DEFAULTS[buildingId] || null;
+    const resident = BUILDING_MASTER_DEFAULTS[buildingId];
+    return this.workerAvailable(resident) ? resident : null;
+  }
+
+  workerAvailable(id) {
+    const worker = TOWN_WORKERS[id], flags = G.character?.flags;
+    return !!worker && (!worker.questReq || G.character?.unlocks?.all ||
+      G.quests?.state?.(worker.questReq) === 'done' || !!flags?.[worker.questReq + 'Unlocked'] || !!flags?.[id + 'Rescued']);
   }
 
   setBuildingMaster(buildingId, workerId) {
+    if (!this.workerAvailable(workerId) || !this.getBuildingLevel(buildingId)) return false;
     const prog = this.getWorkerProgress(workerId, buildingId);
     if (prog.rank < 3) {
       G.ui?.toast?.('Nur ein Handwerker mit Meister-Rang (Stufe 3) in diesem Fachgebiet kann die Werkstatt leiten!', 3.2);
       return false;
     }
     const cfg = this.getBuildingConfig(buildingId);
+    if (!cfg.workers?.includes(workerId) && !this.assignWorker(buildingId, workerId)) return false;
     cfg.master = workerId;
-    if (workerId && (!cfg.workers || !cfg.workers.includes(workerId))) {
-      this.assignWorker(buildingId, workerId);
-    }
     G.events?.emit('settlement:changed', { buildingId, masterId: workerId });
     const wInfo = TOWN_WORKERS[workerId];
     if (wInfo) {
@@ -1088,6 +1094,7 @@ export class SettlementManager {
   }
 
   assignWorker(buildingId, workerId) {
+    if (!this.workerAvailable(workerId) || !this.getBuildingLevel(buildingId)) return false;
     const targetCfg = this.getBuildingConfig(buildingId);
     if (!targetCfg.workers) targetCfg.workers = [];
     if (targetCfg.workers.length >= 3 && !targetCfg.workers.includes(workerId)) {
@@ -1136,6 +1143,7 @@ export class SettlementManager {
     G.events?.emit('settlement:changed', { buildingId, workerId });
     this.updateMorale();
     G.ui?.toast?.(`${wInfo?.name || workerId} (${rDef.name}) arbeitet nun an ${def?.name || buildingId}! (${bonusText})`, 3.0);
+    return true;
   }
 
   unassignWorker(buildingId, workerId) {
@@ -1479,7 +1487,7 @@ export class SettlementManager {
 
     // Overall Morale
     const weights = cfg?.weights || { satiety: 0.35, rest: 0.25, safety: 0.20, hope: 0.20 };
-    const overall = Math.round(weights.satiety * S + weights.rest * E + weights.safety * W + weights.hope * H);
+    const overall = (this.getState().questMorale || 0) + Math.round(weights.satiety * S + weights.rest * E + weights.safety * W + weights.hope * H);
     const prevTierId = m.tierId;
 
     m.overall = Math.max(0, Math.min(100, overall));
@@ -1557,6 +1565,9 @@ export class SettlementManager {
           out[k] = (out[k] || 0) + Math.round(v * moraleMul);
         }
       }
+    }
+    if (out.food > 0 && G.character?.quests?.theAshHarvest?.state === 'done' && !this.getBuildingConfig('ember_farm').paused) {
+      out.food += Math.min(3, this.getBuildingLevel('ember_farm'));
     }
     out.gold = Math.round((out.gold || 0) * (1 + (G.unlocks?.bonus('settlementGoldPct') || 0) / 100));
     return out;
@@ -1882,7 +1893,14 @@ export class SettlementManager {
   }
 
   /** Build or upgrade a building plot (`free = true` bypasses resource costs for DevPanel). */
+  upgradeLock(plotId) {
+    return G.unlocks?.lock?.('plot:' + plotId) ||
+      G.unlocks?.lock?.('upgrade:' + (this.getBuildingLevel(plotId) + 1));
+  }
+
   async buildOrUpgrade(plotId, free = false) {
+    const lock = !free && this.upgradeLock(plotId);
+    if (lock) { G.ui?.toast?.(lock); return false; }
     const def = this.getPlotDef(plotId);
     if (!def) return false;
     const curLv = this.getBuildingLevel(plotId);

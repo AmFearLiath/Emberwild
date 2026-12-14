@@ -1,6 +1,8 @@
 // Progressions- und Freischaltsystem für Baugebiete, Gebäudekategorien, Funktionen und Rezepte.
 // Hält den Freischalt-Stand im aktuellen Charakter (character.unlocks) und stellt eine einheitliche API
 // für Quests, Bau-UI, Handwerk und die F2-Admin-Werkzeuge bereit.
+import { SKILL_BY_ID } from '../data/classes.js';
+import { CAMPAIGN, permitted } from '../data/campaign.js';
 import { G } from './G.js';
 import { setEconomyBonus } from '../items/economy.js';
 
@@ -256,12 +258,49 @@ export class UnlockSystem {
   }
 
   /** Alle zu einer Quest gehörenden Freischaltungen aktivieren. */
-  grantForQuest(questId, opts = {}) {
-    let n = 0;
-    for (const def of Object.values(UNLOCK_DEFS)) {
-      if (def.quest === questId && this.grant(def.id, opts)) n++;
+  lock(id) {
+    if (permitted(id, G.character)) return null;
+    const en = G.i18n?.getLocale?.() === 'en';
+    const rule = CAMPAIGN[id];
+    if (!rule.quest) return en ? rule.en : rule.de;
+    const names = [rule.quest, rule.alternative].filter(Boolean).map(q =>
+      G.t?.(`quests.${q}.title`) || G.quests?.def?.(q)?.title || q);
+    return (en ? 'Complete ' : 'Abschließen – ') + names.join(en ? ' or ' : ' oder ');
+  }
+
+  preview(questId, fresh = false) {
+    const labels = new Set();
+    if (!fresh) for (const def of Object.values(UNLOCK_DEFS)) {
+      if (def.quest === questId) labels.add(def.name);
     }
-    return n;
+    if (!G.character?.unlocks?.campaign || G.character.unlocks.all) return [...labels].join(' · ');
+    for (const [id, rule] of Object.entries(CAMPAIGN)) {
+      if (rule.quest !== questId && rule.alternative !== questId) continue;
+      const other = rule.quest === questId ? rule.alternative : rule.quest;
+      if (fresh && other && G.character.quests?.[other]?.state === 'done') continue;
+      const en = G.i18n?.getLocale?.() === 'en';
+      if (id.startsWith('skill:')) {
+        const skill = SKILL_BY_ID[id.slice(6)];
+        if (skill?.cls === G.character.cls) labels.add(`${G.t?.('skills.' + skill.id + '.name') || skill.name} (${en ? 'level' : 'Stufe'} ${skill.unlock})`);
+      } else labels.add(en ? rule.en : rule.de);
+    }
+    return [...labels].join(' · ');
+  }
+
+  grantForQuest(questId, opts = {}) {
+    const paths = this.preview(questId, true);
+    G.skills?.syncUnlocks?.(!opts.silent);
+    const granted = [];
+    for (const def of Object.values(UNLOCK_DEFS)) {
+      if (def.quest === questId && this.grant(def.id, { silent: true })) granted.push(def);
+    }
+    if (!opts.silent && (paths || granted.length)) {
+      const en = G.i18n?.getLocale?.() === 'en';
+      const title = granted[0]?.name || (en ? 'New paths' : 'Neue Möglichkeiten');
+      const text = [granted[0]?.effect, ...granted.slice(1).map(d => d.name), paths].filter(Boolean).join(' · ');
+      G.ui?.notify?.({ kind: 'unlock', key: 'paths-' + questId, title, text, dur: text.length > 80 ? 6 : 4 });
+    }
+    return granted.length;
   }
 
   /** Übersicht aller Freischaltungen inkl. aktuellem Status. */

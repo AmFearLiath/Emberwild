@@ -745,7 +745,7 @@ export class SettlementPanel {
 
   renderKPIs(sm) {
     const assignedCount = sm.getAssignedWorkersCount ? sm.getAssignedWorkersCount() : 0;
-    const totalPop = Object.keys(TOWN_WORKERS).length + (sm.population || 0);
+    const totalPop = Object.keys(TOWN_WORKERS).filter(id => sm.workerAvailable(id)).length + (sm.population || 0);
 
     const builtCount = BUILDING_DEFS.filter(d => sm.getBuildingLevel(d.id) > 0).length;
     const totalCount = BUILDING_DEFS.length;
@@ -1195,7 +1195,7 @@ export class SettlementPanel {
       const cfg = sm.getBuildingConfig(def.id) || { workers: [] };
       totalAssigned += (cfg.workers || []).length;
       totalSlots += Math.max(1, lv);
-      if (lv < 3 && def.tiers && def.tiers[lv] && sm.canAfford(def.tiers[lv].cost)) {
+      if (lv < 3 && def.tiers && def.tiers[lv] && !sm.upgradeLock(def.id) && sm.canAfford(def.tiers[lv].cost)) {
         upgradesReady++;
       }
     }
@@ -1362,7 +1362,8 @@ export class SettlementPanel {
             }
           }
 
-          const canAfford = sm.canAfford(nextTier.cost);
+          const lock = sm.upgradeLock(def.id);
+          const canAfford = !lock && sm.canAfford(nextTier.cost);
           const btnText = lv === 0
             ? (G.t?.('settlement_command.build_action') || 'Gebäude errichten')
             : (G.t?.('settlement_command.upgrade_action', { lvl: lv + 1 }) || `Auf Stufe ${lv + 1} ausbauen`);
@@ -1378,7 +1379,7 @@ export class SettlementPanel {
               this.refresh();
               this.renderBuildingsTab(sm);
             },
-          }, btnText);
+          }, lock || btnText);
 
           upgradePanelContent = el('div', { class: 'ca-deck-cost-row' },
             el('div', { class: 'ca-deck-pills' }, ...costPills),
@@ -1489,14 +1490,14 @@ export class SettlementPanel {
 
     // Demographic Statistics
     const assignedCount = sm.getAssignedWorkersCount ? sm.getAssignedWorkersCount() : 0;
-    const totalCitizens = Object.keys(TOWN_WORKERS).length + (sm.population || 0);
+    const totalCitizens = Object.keys(TOWN_WORKERS).filter(id => sm.workerAvailable(id)).length + (sm.population || 0);
     const weeklyGrowth = 4;
     const moraleObj = sm.calculateMorale ? sm.calculateMorale() : { overall: 94 };
 
     // Calculate Master & Journeyman counts
     let masterCount = 0;
     let journeymanCount = 0;
-    const workerIds = Object.keys(TOWN_WORKERS);
+    const workerIds = Object.keys(TOWN_WORKERS).filter(id => sm.workerAvailable(id));
     for (const wId of workerIds) {
       const assignedBId = sm.getAssignedBuildingForWorker(wId);
       const prog = sm.getWorkerProgress(wId, assignedBId);
@@ -1609,7 +1610,7 @@ export class SettlementPanel {
     const renderRoster = () => {
       rosterEl.innerHTML = '';
 
-      let list = Object.entries(TOWN_WORKERS).map(([wId, wInfo]) => {
+      let list = Object.entries(TOWN_WORKERS).filter(([id]) => sm.workerAvailable(id)).map(([wId, wInfo]) => {
         const assignedBId = sm.getAssignedBuildingForWorker(wId);
         const prog = sm.getWorkerProgress(wId, assignedBId);
         const rankDef = sm.getRankDef(prog.rank);
@@ -2853,14 +2854,15 @@ export class SettlementPanel {
         (lv < 3)
           ? el('button', {
             class: 'ca-prod-ws-action-btn upgrade',
-            onclick: () => {
-              if (sm.buildOrUpgrade(def.id)) {
+            disabled: !!sm.upgradeLock(def.id),
+            onclick: async () => {
+              if (await sm.buildOrUpgrade(def.id)) {
                 this.renderProductionTab(sm);
                 this.renderKPIs(sm);
               }
             }
           },
-            el('span', { text: `★ ${G.t?.('settlement_command.ws_btn_upgrade') || 'Werkstatt verbessern'} (Stufe ${lv + 1})` })
+            el('span', { text: sm.upgradeLock(def.id) || `★ ${G.t?.('settlement_command.ws_btn_upgrade') || 'Werkstatt verbessern'} (Stufe ${lv + 1})` })
           )
           : el('div', { class: 'ca-prod-ws-action-btn maxed' },
             el('span', { text: `★ ${G.t?.('settlement_command.ws_btn_maxed') || 'Meisterwerk vollendet'}` })
@@ -2931,7 +2933,7 @@ export class SettlementPanel {
             },
               el('option', { value: '', text: '— Bürger zuweisen —' }),
               ...Object.keys(TOWN_WORKERS)
-                .filter(id => !sm.getAssignedBuildingForWorker(id))
+                .filter(id => sm.workerAvailable(id) && !sm.getAssignedBuildingForWorker(id))
                 .map(id => el('option', { value: id, text: `${TOWN_WORKERS[id].name} (${TOWN_WORKERS[id].title})` }))
             )
           )

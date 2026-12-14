@@ -1,6 +1,6 @@
 // BossActor (src/bosses/**, pass 5, DESIGN §7, Brief #64–#69, #111): one GLB rig (rigs/<rig>.glb, rigid parts, no
 // skinning) driven by a THREE.AnimationMixer, registered as an actor (G.spatial / G.combat / statuses) with rank 'boss'
-// scaling. A boss definition (thale.js, mother.js, varkhul.js, guardians.js) supplies the attacks per phase; this
+// scaling. A boss definition (thale.js, nereth.js, varkhul.js, guardians.js) supplies the attacks per phase; this
 // base runs the intro, the attack scheduler (clip-timed actions whose telegraph delays = the clip's anticipation),
 // phase transitions, the hero separation, hover targeting and the death sequence (slow-mo, loot explosion, flags).
 import * as THREE from 'three';
@@ -520,7 +520,7 @@ export class BossActor {
     } else if (this.state === 'dead') {
       this.deadT += dt;
       // death moment: the camera leans onto the collapsing body + loot burst for a few seconds (ranged / rim kills)
-      if (this.deadT < 4 && this.rank !== 'guardian' && G.cam && G.cam.attend && this.playerDist() < 32) this._frame(0.2, 0.6, 14);
+      if (this.deadT < (this.def.deathView ?? 4) && this.rank !== 'guardian' && G.cam && G.cam.attend && this.playerDist() < 32) this._frame(0.2, 0.6, 14);
       if (this.deadT > 20) this.pos.y = -(this.deadT - 20) * 0.6;   // the corpse sinks before it is removed (25 s)
     }
     if (this.mixer && dt > 0) this.mixer.update(dt);
@@ -699,8 +699,13 @@ export class BossActor {
     try { this.def.onDeath?.(this); } catch (e) { console.error('[bosses] onDeath', e); }
     const x = this.pos.x, z = this.pos.z;
     // loot explosion at the body's collapse (death impact), real-time so the slow-mo frames show the build-up
-    const lootT = Math.min(d * 0.75, (this.ex.impact_Death ?? 2) * 0.6 + 0.2);
-    setTimeout(() => this._lootExplosion(x, z), lootT * 1000);
+    const lootT = this.def.lootDelay ?? Math.min(d * 0.75, (this.ex.impact_Death ?? 2) * 0.6 + 0.2), area = G.world?.current;   // lootDelay: a quiet farewell first
+    const drop = () => {
+      if (!this.def.lootDelay || G.world?.current === area) { this._lootExplosion(x, z); return; }
+      if (!G.world?.current || G.world.loadingPromise || !G.player) { setTimeout(drop, 1000); return; }
+      this._lootExplosion(G.player.pos.x, G.player.pos.z, true);   // left early: the reward follows the hero
+    };
+    setTimeout(drop, lootT * 1000);
     if (!guardian) {
       const c = G.character;
       if (c) { c.flags = c.flags || {}; c.flags[this.id] = true; }
@@ -720,8 +725,8 @@ export class BossActor {
     this._zoomPrev = undefined;
   }
 
-  _lootExplosion(x, z) {
-    if (this.state === 'removed' || this.opts.noLoot || !G.items || !G.loot) return;
+  _lootExplosion(x, z, late = false) {
+    if ((this.state === 'removed' && !late) || this.opts.noLoot || !G.items || !G.loot) return;
     const rank = this.rank === 'guardian' ? 'guardian' : 'boss';
     const p = G.player, s = (p && p.stats) || {};
     const ctx = { rank, level: this.level, difficulty: G.character?.difficulty || 'normal', magicFind: s.magicFind || 0, goldFind: s.goldFind || 0, cls: p?.cls };

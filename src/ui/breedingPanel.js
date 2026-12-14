@@ -234,8 +234,9 @@ export class BreedingPanel {
       G.ui?.toast?.('Keine Proben verfügbar – entnimm zuerst eine Probe von einer Kreatur.');
       return;
     }
-    st.samples -= 1;
     const res = this._speciesResearch(creature.speciesId);
+    if (res.level >= 5) return;
+    st.samples -= 1;
     res.xp += 120;
     const need = RESEARCH_XP_STEPS[Math.min(res.level - 1, RESEARCH_XP_STEPS.length - 1)];
     if (res.xp >= need && res.level < 5) {
@@ -455,6 +456,7 @@ export class BreedingPanel {
         el('button', {
           class: 'bs-btn main full',
           text: '⚗ Forschung vertiefen (1 Probe)',
+          disabled: res.level >= 5,
           onclick: () => this._analyzeSample(cur),
         }),
       ),
@@ -538,17 +540,22 @@ export class BreedingPanel {
       );
     };
 
-    const canBreed = Boolean(a && b && a.id !== b.id);
+    const status = G.animals.breedingStatus(a, b, this.useGlutCatalyst);
+    const canBreed = Boolean(a && b && a.id !== b.id && !status.reason);
     const altar = el('div', { class: 'bs-card bs-altar-card' },
       el('div', { class: 'bs-card-title', text: 'GENETIK- & MUTATIONS-ALTAR' }),
+      el('div', { text: status.info }),
+      el('small', { text: G.i18n?.getLocale?.() === 'en'
+        ? 'Both species · 2 Tier III · 3 catalyst · 4 less food · 5 Tier IV with story progress'
+        : 'Beide Arten · 2 Rang III · 3 Katalyse · 4 weniger Futter · 5 Rang IV mit Storyfortschritt' }),
       el('label', { class: 'bs-check' },
-        el('input', { type: 'checkbox', checked: this.useGlutCatalyst, onchange: (e) => { this.useGlutCatalyst = e.target.checked; } }),
+        el('input', { type: 'checkbox', checked: this.useGlutCatalyst, onchange: (e) => { this.useGlutCatalyst = e.target.checked; this._render(); } }),
         el('span', { text: 'Glut-Katalysator einsetzen (erhöhte Chance auf Ur-Mutationen & höhere Rarität)' }),
       ),
       el('button', {
         class: 'bs-btn main full',
         disabled: !canBreed,
-        text: canBreed ? '🧬 Kreuzung & Zucht starten' : 'Zwei verschiedene Elterntiere wählen',
+        text: canBreed ? '🧬 Kreuzung & Zucht starten' : status.reason || 'Zwei verschiedene Elterntiere wählen',
         onclick: () => {
           const child = G.animals?.breedStabled?.(a.id, b.id, this.useGlutCatalyst)?.newborn;
           if (child) {

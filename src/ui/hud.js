@@ -20,7 +20,7 @@ import { StreakBanner } from './hud/streak.js';
 import { Nameplates } from './nameplates.js';
 import { BossBar } from './bossBar.js';
 import { MapSystem } from './map.js?v=2';
-import { Minimap } from './minimap.js?v=2';
+import { Minimap } from './minimap.js?v=3';
 import { WorldMapUI } from './worldMap.js?v=4';
 import { TravelModalUI } from './travelModal.js?v=3';
 

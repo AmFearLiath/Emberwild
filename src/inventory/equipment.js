@@ -6,6 +6,8 @@
 // chest / shoulders, G.stats recomputes) and inventory:changed.
 import { G } from '../core/G.js';
 
+const T = (k, p) => G.t?.(`inventory.msg.${k}`, p) || k;
+
 export const EQUIP_SLOTS = ['weapon', 'offhand', 'helm', 'chest', 'shoulders', 'gloves', 'boots', 'belt', 'ring1', 'ring2', 'amulet'];
 /** Display names of the paper-doll slots. */
 export const SLOT_LABELS = {
@@ -52,11 +54,11 @@ export class Equipment {
 
   /** Why an item cannot go into a slot ('' when it can). */
   reasonFor(item, slot) {
-    if (!item) return 'Nothing to equip';
+    if (!item) return T('nothing');
     const ok = slotsForItem(item);
-    if (!ok.length) return 'This item cannot be equipped';
-    if (slot && !ok.includes(slot)) return `${item.name} does not fit there`;
-    if ((item.reqLevel || 1) > this.level()) return `Requires level ${item.reqLevel}`;
+    if (!ok.length) return T('not_equippable');
+    if (slot && !ok.includes(slot)) return T('wrong_slot', { name: item.name });
+    if ((item.reqLevel || 1) > this.level()) return T('level', { n: item.reqLevel });
     return '';
   }
 
@@ -98,33 +100,25 @@ export class Equipment {
    */
   equip(item, slot, opts = {}) {
     const res = { ok: false, swapped: [], displaced: [], reason: '' };
-    if (!G.character || !item) { res.reason = 'No character'; return res; }
+    if (!G.character || !item) { res.reason = T('nothing'); return res; }
     slot = slot || this.slotFor(item);
-    const reason = opts.force ? (slotsForItem(item).includes(slot) ? '' : 'Wrong slot') : this.reasonFor(item, slot);
+    const reason = opts.force ? (slotsForItem(item).includes(slot) ? '' : T('wrong_slot', { name: item.name })) : this.reasonFor(item, slot);
     if (reason) { res.reason = reason; this._fail(reason, opts); return res; }
     if (this.data[slot] && this.data[slot].uid === item.uid) { res.ok = true; return res; }
 
     const inv = this.inventory;
-    const bagEntry = opts.from === 'none' ? null : inv.find(item.uid);
-    if (bagEntry) inv.grid.remove(item.uid);
+    const at = opts.from === 'none' ? -1 : inv.pack.indexOf(item.uid);
     const displaced = this.displacedBy(item, slot);
     const bagMode = opts.bag || 'all';
     const toBag = displaced.filter((d, i) => bagMode === 'all' || (bagMode === 'extra' && !(i === 0 && d.slot === slot)));
-    const placed = [];
-    let failed = false;
-    for (const d of toBag) {
-      // the first displaced item prefers the cell the new item came from
-      const okHere = bagEntry && placed.length === 0 && inv.grid.canPlace(d.item, bagEntry.x, bagEntry.y) && inv.grid.place(d.item, bagEntry.x, bagEntry.y);
-      if (okHere || inv.grid.add(d.item)) placed.push(d.item);
-      else { failed = true; break; }
-    }
-    if (failed) {
-      for (const it of placed) inv.grid.remove(it.uid);
-      if (bagEntry) inv.grid.place(item, bagEntry.x, bagEntry.y);
-      res.reason = 'Not enough room in your inventory';
+    if (inv.free + (at >= 0 ? 1 : 0) < toBag.length) {
+      res.reason = T('bag_full');
       this._fail(res.reason, opts);
       return res;
     }
+    if (at >= 0) inv.pack.remove(item.uid);
+    // das abgelegte Stück rückt an den Platz des neuen
+    const placed = toBag.map((x, i) => { inv.pack.add(x.item, { at: at >= 0 ? at + i : -1 }); return x.item; });
     const d = this.data;
     for (const x of displaced) delete d[x.slot];
     d[slot] = item;
@@ -138,7 +132,7 @@ export class Equipment {
   }
 
   /**
-   * Take an item off. opts: bag (default true: put it in the bag, at (x, y) when given, else auto; fails when full),
+   * Take an item off. opts: bag (default true: put it in the bag; fails when full),
    * silent. → the item, or null when the slot is empty / the bag is full.
    */
   unequip(slot, opts = {}) {
@@ -146,9 +140,7 @@ export class Equipment {
     const item = d[slot];
     if (!item) return null;
     if (opts.bag !== false) {
-      const g = this.inventory.grid;
-      const ok = Number.isInteger(opts.x) ? g.place(item, opts.x, opts.y) : g.add(item);
-      if (!ok) { this._fail('Not enough room in your inventory', opts); return null; }
+      if (!this.inventory.pack.add(item)) { this._fail(T('bag_full'), opts); return null; }
     }
     delete d[slot];
     G.events.emit('item:unequipped', { slot, item });
@@ -170,7 +162,7 @@ export class Equipment {
         const target = !d.ring1 ? 'ring1' : !d.ring2 ? 'ring2' : null;
         if (target) { d[target] = it; continue; }
       }
-      if (!this.inventory.grid.add(it)) G.stash?.add(it);
+      if (!this.inventory.pack.add(it)) G.stash?.add(it);
     }
   }
 

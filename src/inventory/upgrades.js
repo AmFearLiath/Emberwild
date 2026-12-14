@@ -43,6 +43,6 @@ export class Upgrades {
     c.upgradeHinted = true;
     const code = G.settings && G.settings.data && G.settings.data.keybinds && G.settings.data.keybinds.inventory && G.settings.data.keybinds.inventory[0];
     const key = code ? keyLabel(code) : 'I';
-    setTimeout(() => G.ui?.toast?.(`Upgrade found: ${item.name} — press ${key}, then right-click it to equip`), 450);
+    setTimeout(() => G.ui?.toast?.(G.t?.('inventory.msg.upgrade', { name: item.name, key }) || item.name), 450);
   }
 }

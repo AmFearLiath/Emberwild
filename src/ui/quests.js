@@ -1,3 +1,4 @@
+import { FIELD_NOTES } from '../data/campaign.js';
 // Die Chronik (Fenster 'quests', Taste J): bronzener Rahmen, links die Kapitel, daneben jede Aufgabe als Knoten an einem
 // Faden, rechts ein Pergamentblatt mit getuschter Landschaft, Auftraggeber, Zielen am Faden und Belohnungen.
 // Kapitel: Saga (Hauptgeschichte) · Aufgaben (Dorf und Provinz) · Erzählungen (src/quests/sagas) · Bruchstücke und Ansehen.
@@ -285,6 +286,12 @@ export class QuestLog {
     const done = st === 'done' && (G.t?.(`quests.${id}.completeText`) || q.completeText);
     if (done) this._text(done, 'quote');
     if (q.rewards) { this._h(T('rewards')); this.pageEl.appendChild(rewardCards(q.rewards)); }
+    const note = FIELD_NOTES[q.id];
+    if (note && G.character?.unlocks?.campaign && G.quests.state(q.id) === 'done') {
+      this.pageEl.appendChild(el('p', { text: note[G.i18n?.getLocale?.() === 'en' ? 1 : 0] }));
+    }
+    const paths = G.unlocks?.preview?.(q.id);
+    if (paths) this.pageEl.appendChild(el('p', { class: 'gold', text: '✦ ' + paths }));
     const tracked = Q.focus()?.id === id && !G.sagas?.tracked;
     if (st === 'active') this._acts(
       this._btn(T(tracked ? 'tracked' : 'track'), 'quest', () => { G.sagas?.track(null); Q.track(id); this.render(); }, { off: tracked }),
@@ -312,6 +319,8 @@ export class QuestLog {
     if (j.notes.length) { this._h(T('choices')); this.pageEl.appendChild(el('div', { class: 'jr-clues' }, ...j.notes.map((c) => el('div', { text: c })))); }
     if (st === 'done' && j.end?.text) this._text(j.end.text, 'quote');
     if (q.rewards) { this._h(T('rewards')); this.pageEl.appendChild(rewardCards(q.rewards)); }
+    const paths = G.unlocks?.preview?.(q.id);
+    if (paths) this.pageEl.appendChild(el('p', { class: 'gold', text: '✦ ' + paths }));
     if (st !== 'active') return;
     const tracked = Q.focus()?.id === id && !G.sagas?.tracked;
     let armed = false;

@@ -782,12 +782,7 @@ export class BuildingWindow {
       return wInfo.prefBuilding === def.id || BUILDING_MASTER_DEFAULTS[def.id] === wId;
     };
 
-    const isWorkerLocked = (wInfo, wId) => {
-      return !!wInfo.questReq &&
-        !(typeof G.quests?.state === 'function' && G.quests.state(wInfo.questReq) === 'done') &&
-        !G.character?.flags?.[wInfo.questReq + 'Unlocked'] &&
-        !G.character?.flags?.[wId + 'Rescued'];
-    };
+    const isWorkerLocked = (_, id) => !sm?.workerAvailable(id);
 
     const availableHead = el('div', { class: 'bw-available-head' }, [
       el('div', { class: 'bw-box-heading' }, t('building_window.available_heading', 'Bürger & Gesellen')),
@@ -1024,7 +1019,8 @@ export class BuildingWindow {
 
     if (nextTier) {
       this.footerEl.style.display = 'flex';
-      const canAfford = sm ? sm.canAfford(nextTier.cost) : false;
+      const lock = sm?.upgradeLock(def.id);
+      const canAfford = !lock && sm?.canAfford(nextTier.cost);
 
       const costParts = [];
       if (nextTier.cost.wood) costParts.push(`${nextTier.cost.wood} ${t('common.wood', 'Holz')}`);
@@ -1037,7 +1033,7 @@ export class BuildingWindow {
       const leftFoot = el('div', { class: 'bw-upgrade-wrap' }, [
         el('div', { style: 'font-size: 12px; color: #baa48a;' }, [
           el('span', {}, t('building_window.upgrade_req', 'Nächste Stufe erfordert: ')),
-          el('b', { style: canAfford ? 'color: #ffd87a;' : 'color: #ff6666;' }, costParts.join(' · ')),
+          el('b', { style: canAfford ? 'color: #ffd87a;' : 'color: #ff6666;' }, lock || costParts.join(' · ')),
         ]),
       ]);
 

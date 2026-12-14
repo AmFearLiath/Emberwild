@@ -44,7 +44,7 @@ export class DungeonResetManager {
   }
 
   checkAndReset(areaId) {
-    if (!areaId) return false;
+    if (!areaId || !G.character) return false;
     const cdMin = this.getCooldownMinutes();
     const resets = G.character?.dungeonResets || (G.character.dungeonResets = {});
     const lastT = resets[areaId] || 0;

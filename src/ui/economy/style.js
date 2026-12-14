@@ -1,7 +1,12 @@
 // Shared look of the economy panels (merchant, blacksmith, healer): the inventory's wrought-iron frame / leather /
 // plaque (src/ui/inventory/panelStyle.js) plus tabs, service cards, price tags, the purse ledger and the drop-zone glow.
+import { G } from '../../core/G.js';
 import { el, injectCSS } from '../dom.js';
 import { coinURL, materialURL } from '../inventory/art.js';
+import { nf } from '../inventory/tooltipView.js';
+
+/** Text aus shop.* in der eingestellten Sprache; der Parameter n bekommt Tausendertrennung. */
+export const T = (k, p) => G.t(`shop.${k}`, p && typeof p.n === 'number' ? { ...p, n: nf(p.n) } : p);
 
 export const ECO_W = 744;
 export const ECO_H = 590;
@@ -82,12 +87,12 @@ export function setPrice(t, n, gold) {
   if (t._k === key) return;
   t._k = key;
   t.className = 'eco-price' + (free ? ' free' : gold < n ? ' poor' : '');
-  t.innerHTML = free ? 'Free' : `<i style="background-image:url(${coinURL()})"></i>${Number(n).toLocaleString('en-US')}`;
+  t.innerHTML = free ? T('free') : `<i style="background-image:url(${coinURL()})"></i>${nf(n)}`;
 }
 
 /** Material amount chip ("have/need" coloured when need is given). */
 export function matChip(kind, n, have) {
-  const c = el('span', { class: 'eco-mat' + (have !== undefined && have < n ? ' poor' : ''), title: kind[0].toUpperCase() + kind.slice(1) });
+  const c = el('span', { class: 'eco-mat' + (have !== undefined && have < n ? ' poor' : ''), title: G.t(`inventory.cur.${kind}`) });
   c.innerHTML = `<i style="background-image:url(${materialURL(kind)})"></i>${n}`;
   return c;
 }
@@ -101,7 +106,7 @@ export function makeLedger(G, withMats = true) {
     return c;
   };
   const boxes = { gold: mk('gold', coinURL(), 'Gold') };
-  if (withMats) for (const k of ['scrap', 'dust', 'embers']) boxes[k] = mk(k, materialURL(k), k[0].toUpperCase() + k.slice(1));
+  if (withMats) for (const k of ['scrap', 'dust', 'embers']) boxes[k] = mk(k, materialURL(k), G.t(`inventory.cur.${k}`));
   const root = el('div', { class: 'eco-ledger' }, ...Object.values(boxes));
   const last = {};
   return {

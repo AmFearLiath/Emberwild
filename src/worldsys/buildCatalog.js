@@ -79,12 +79,15 @@ export function catalogFor(areaId) {
 
 /** null, wenn baubar; sonst der Satz, der sagt, wie man den Bauplan bekommt. */
 export function lockOf(bp) {
+  const story = G.unlocks?.lock?.('plan:' + bp.id);
+  if (story) return story;
   if (G.unlocks && !G.unlocks.isCategoryUnlocked(bp.category)) return G.unlocks.categoryDef(bp.category)?.hint || 'Wird durch eine Aufgabe freigeschaltet.';
   return isBlueprintUnlocked(bp) ? null : getUnlockRequirementText(bp);
 }
 
 /** Preis eines verkäuflichen Bauplans, solange er noch nicht gekauft ist; sonst 0. */
 export function priceOf(bp) {
+  if (G.unlocks?.lock?.('plan:' + bp.id)) return 0;
   if (bp.unlock?.type !== 'merchant' || isBlueprintUnlocked(bp) || (G.unlocks && !G.unlocks.isCategoryUnlocked(bp.category))) return 0;
   return bp.unlock.costGold || 0;
 }

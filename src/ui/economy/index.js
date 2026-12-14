@@ -1,18 +1,13 @@
-// Economy UI (pass-5 contract "economy"): panels 'merchant' (Wares / Buy-back / Gamble) and 'blacksmith' (Salvage /
-// Repair / Temper) open LEFT of the bag inside the inventory sheet (#inv-sheet, same scale + layout as the character /
-// stash panels); 'healer' opens its own centred sheet. The HUD shows the town portal scroll count next to the potions.
-// Town NPCs call G.ui.open('merchant' | 'blacksmith' | 'healer'); until then: G.debug.openShop(id) or F2 → Economy.
-//
-// Integration with the inventory UI (no edits to src/ui/inventory/**; instance-level wrappers installed here):
-//  • G.ui.inventory.gridTargets() also returns the open shop panel as a drop target → dropping a held item on the merchant
-//    sells it, on the blacksmith puts it on the anvil;
-//  • G.ui.inventory.insidePanel() counts the shop panels (a drop there never falls to the ground);
-//  • the bag grid's right-click sells (merchant) / selects for the anvil (blacksmith) while a shop is open, else equips.
+// Economy UI: 'merchant' (Wares / Buy-back / Gamble) and 'blacksmith' (Salvage / Repair / Temper) fill the left half of the
+// inventory view (ui/inventory), next to the bag; 'healer' opens its own centred sheet. The HUD shows the town portal scroll
+// count next to the potions. Town NPCs call G.ui.open('merchant' | 'blacksmith' | 'healer'); tests: G.debug.openShop(id).
+// The inventory view asks `inv.shop` what a use (right-click, double-click, E) or a drop on the shop does.
 import { G } from '../../core/G.js';
 import { ORDER } from '../../engine/core/gameLoop.js';
 import { el } from '../dom.js';
 import { makePanel } from '../inventory/panelStyle.js';
-import { injectEcoCSS } from './style.js';
+import { T, injectEcoCSS } from './style.js';
+import { nf } from '../inventory/tooltipView.js';
 import { MerchantPanel } from './merchant.js';
 import { BlacksmithPanel } from './blacksmith.js';
 import { HealerPanel } from './healer.js';
@@ -34,14 +29,14 @@ export class EconomyUI {
     this.dirty = true;
     this._t = 0;
 
-    const pm = makePanel('eco-merchant', 'Merchant', () => G.ui.close('merchant'));
-    const pb = makePanel('eco-smith', 'Blacksmith', () => G.ui.close('blacksmith'));
+    const pm = makePanel('eco-merchant', T('merchant'), () => G.ui.close('merchant'));
+    const pb = makePanel('eco-smith', T('blacksmith'), () => G.ui.close('blacksmith'));
     const ph = makePanel('eco-healer', 'Healer', () => G.ui.close('healer'));
     for (const p of [pm, pb, ph]) p.root.classList.add('eco-panel');
-    inv.sheet.prepend(pb.root);
-    inv.sheet.prepend(pm.root);
+    inv.shopHost.append(pm.root, pb.root);
     this.healSheet = el('div', { id: 'eco-heal-sheet', class: 'empty' }, ph.root);
     (document.getElementById('ui') || document.body).appendChild(this.healSheet);
+    this._skeleton = { pm, pb };
     this.merchant = new MerchantPanel(this, pm);
     this.smith = new BlacksmithPanel(this, pb);
     this.healer = new HealerPanel(this, ph);
@@ -51,8 +46,8 @@ export class EconomyUI {
 
   init(loop) {
     G.ui.economy = this;
-    G.ui.register('merchant', { el: this.merchant.root, modal: false, pauses: false, onOpen: (arg) => this._openSide('merchant', arg), onClose: () => this._closeSide('merchant') });
-    G.ui.register('blacksmith', { el: this.smith.root, modal: false, pauses: false, onOpen: (arg) => this._openSide('blacksmith', arg), onClose: () => this._closeSide('blacksmith') });
+    G.ui.register('merchant', { el: this.merchant.root, modal: true, pauses: true, onOpen: (arg) => this._openSide('merchant', arg), onClose: () => this._closeSide('merchant') });
+    G.ui.register('blacksmith', { el: this.smith.root, modal: true, pauses: true, onOpen: (arg) => this._openSide('blacksmith', arg), onClose: () => this._closeSide('blacksmith') });
     G.ui.register('healer', { el: this.healer.root, modal: false, pauses: false, onOpen: () => this._openHealer(), onClose: () => this._closeHealer() });
     G.events.on('ui:close', ({ id } = {}) => { if (id === 'inventory') for (const s of SIDE) G.ui.close(s); });
     G.events.on('ui:open', ({ id } = {}) => {
@@ -65,6 +60,13 @@ export class EconomyUI {
     const mark = () => { this.dirty = true; };
     for (const ev of ['gold:changed', 'inventory:changed', 'materials:changed', 'economy:changed', 'potion:changed', 'scrolls:changed',
       'talents:changed', 'item:equipped', 'item:unequipped', 'player:levelup', 'stats:changed']) G.events.on(ev, mark);
+    // Die Läden bauen ihre Texte einmal; beim Sprachwechsel entstehen sie neu.
+    G.events.on('locale:changed', () => {
+      const { pm, pb } = this._skeleton;
+      for (const [p, k] of [[pm, 'merchant'], [pb, 'blacksmith']]) { p.body.innerHTML = ''; p.plaque.textContent = T(k); }
+      this.panels.merchant = this.merchant = new MerchantPanel(this, pm);
+      this.panels.blacksmith = this.smith = new BlacksmithPanel(this, pb);
+    });
     this._hookInventory();
     window.addEventListener('resize', () => this.layoutHealer());
     loop.add('economyUi', ORDER.ui - 0.45, (rdt) => { try { this.update(rdt); } catch (e) { console.error('[economy-ui]', e); throw e; } }, { real: true });
@@ -78,25 +80,21 @@ export class EconomyUI {
     const inv = this.inv;
     this._switch = true;
     try { for (const o of ALL) if (o !== id) G.ui.close(o); } finally { this._switch = false; }
-    if (inv.drag.hand) inv.drag.cancel();
+    inv.drag.cancel();
     inv._linking = true;   // open the bag alone (its own link would open the character panel too)
     try { G.ui.close('character'); G.ui.close('stash'); G.ui.open('inventory'); } finally { inv._linking = false; }
-    inv.bagGrid.context = id === 'merchant' ? 'sell' : 'forge';   // unknown contexts → no 'Right-click: equip' hint
     this.panels[id].onOpen?.(arg);
-    inv.layout();
-    inv.onShow();
     this.dirty = true;
     this.render();
+    inv.onShow();
   }
 
   _closeSide(id) {
     const inv = this.inv;
-    this.drop.clearPreview();
     G.ui.itemTooltip?.hide?.();
-    if (!this.sideOpen()) inv.bagGrid.context = 'bag';
     if (id === 'blacksmith') this.smith.markBag(null);
     if (this._switch) return;
-    if (G.ui.isOpen('inventory')) G.ui.close('inventory');
+    if (inv.anyOpen()) inv.closeAll();
   }
 
   _openHealer() {
@@ -125,75 +123,30 @@ export class EconomyUI {
 
   // ------------------------------------------------------------------------------ inventory integration
   _hookInventory() {
-    const inv = this.inv;
-    const self = this;
-    // drop target: the whole open shop panel (sell / put on the anvil)
-    this.drop = {
-      kind: 'eco',
-      grid: {
-        cols: 1, rows: 1, items: [],
-        overlapping: () => [],
-        place: (item) => self.onDrop(item),
-        remove: () => null,
-      },
-      active: () => !!self.sideOpen(),
-      el: () => { const id = self.sideOpen(); return id ? self.panels[id].root : null; },
-      hit(cx, cy) {
-        const p = this.el();
-        if (!p) return null;
-        const r = p.getBoundingClientRect();
-        return cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom ? { x: 0, y: 0, w: 1, h: 1 } : null;
-      },
-      preview() {
-        const p = this.el();
-        if (!p) return;
-        const h = inv.drag.hand;
-        const id = self.sideOpen();
-        p.dataset.drop = id === 'merchant' ? (h ? `Sell for ${sellValue(h.item).toLocaleString('en-US')} gold` : 'Sell') : 'Place on the anvil';
-        p.classList.add('drop-hot');
-      },
-      clearPreview() { for (const s of SIDE) self.panels[s].root.classList.remove('drop-hot'); },
-      cellPx: () => inv.bagGrid.cellPx(),
+    const self = this, label = (h) => {
+      if (self.sideOpen() !== 'merchant') return G.t('inventory.act.anvil');
+      return h ? G.t('inventory.act.sell_for', { n: nf(sellValue(h.item)) }) : G.t('inventory.act.sell');
     };
-    const origTargets = inv.gridTargets.bind(inv);
-    inv.gridTargets = () => { const out = origTargets(); if (self.drop.active()) out.push(self.drop); return out; };
-    const origInside = inv.insidePanel.bind(inv);
-    inv.insidePanel = (cx, cy) => origInside(cx, cy) || self.insidePanel(cx, cy);
-    const bg = inv.bagGrid;
-    const origRight = bg.onRightClick;
-    bg.onRightClick = (entry, e) => { if (self.onBagRightClick(entry, e)) return; if (origRight) origRight(entry, e); };
+    this.inv.shop = {
+      id: () => this.sideOpen(),
+      label: () => G.t(self.sideOpen() === 'merchant' ? 'inventory.act.sell' : 'inventory.act.anvil_short'),
+      use: (entry) => (self.sideOpen() === 'merchant' ? !!self.merchant.sell(entry.item.uid).ok : self.smith.onBagRightClick(entry)),
+      target: {
+        el: this.inv.shopHost,
+        test: (h) => ({ ok: !(h.item.fav && self.sideOpen() === 'merchant'), label: h.item.fav && self.sideOpen() === 'merchant' ? G.t('inventory.msg.fav') : label(h) }),
+        drop: (h) => self.onDrop(h),
+        over: (h) => { const p = self.panels[self.sideOpen()]?.root; if (!p) return; p.dataset.drop = h ? label(h) : ''; p.classList.toggle('drop-hot', !!h); },
+      },
+    };
   }
 
-  insidePanel(cx, cy) {
-    const id = this.sideOpen();
-    if (!id) return false;
-    const r = this.panels[id].root.getBoundingClientRect();
-    const pad = 26 * (this.inv.scale || 1);
-    return cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
-  }
-
-  /** A held item was dropped on the open shop panel. → true when consumed (sold / back in place + selected). */
-  onDrop(item) {
-    const id = this.sideOpen();
-    if (!item || !id) return false;
-    if (id === 'merchant') return !!this.merchant.sell(item, true).ok;
-    // blacksmith: the item goes back where it came from and onto the anvil
-    const o = this.inv.drag.hand && this.inv.drag.hand.origin;
-    let ok = false;
-    if (o && o.kind === 'bag') ok = G.inventory.grid.place(item, o.x, o.y) || G.inventory.add(item);
-    else if (o && o.kind === 'stash') ok = G.inventory.add(item) || G.stash.grid(o.tab).place(item, o.x, o.y) || G.stash.add(item) >= 0;
-    else if (o && o.kind === 'equip') ok = G.equipment.equip(item, o.slot, { from: 'none', bag: 'all', silent: true }).ok;
-    else ok = G.inventory.add(item);
-    if (!ok) return false;
-    this.smith.select(item.uid);
-    return true;
-  }
-
-  onBagRightClick(entry) {
-    const id = this.sideOpen();
-    if (!id || !entry || !entry.item) return false;
-    if (id === 'merchant') { this.merchant.sell(entry.item.uid); return true; }
-    return this.smith.onBagRightClick(entry);
+  /** A bag or worn item was dropped on the open shop: sell it, or put it on the anvil (worn items stay worn). */
+  onDrop({ item, src }) {
+    if (this.sideOpen() === 'merchant') {
+      if (src.kind === 'equip' && !G.equipment.unequip(src.slot)) return false;
+      return !!this.merchant.sell(item.uid).ok;
+    }
+    return this.smith.select(item.uid);
   }
 
   preloadIcons(items) { for (const it of items) this.icons.get(it); }

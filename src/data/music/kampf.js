@@ -77,7 +77,27 @@ export const KAMPF = [
     ],
   },
   {
-    id: 'ertrunkene', kind: 'boss', name: 'Mutter der Ertrunkenen', about: 'Ein Wiegenlied unter Wasser, das sich wehrt.', bpm: 104, beats: 3, rush: 0.1, key: 'e harmonic', hall: 'gruft', repeats: 0,
+    id: 'letztekerze', kind: 'boss', name: 'Die letzte Kerze', about: 'Nereth im Versunkenen Archiv: ein Schlaflied, das eine Frau allein singt. Mit der Flut steigt alles andere um sie herum, bis nur noch ihre Stimme darüber liegt.', bpm: 132, beats: 3, rush: 0.12, key: 'a harmonic', hall: 'gruft', repeats: 0,
+    parts: { I: ['Stilles Wasser', 8, 'Am | Am | F | F | Dm | Dm | E | E'], A: ['Schlaflied', 16, 'Am | Am | F | F | C | C | G | E | Am | Am | F | Dm | Bb | Bb | E | E'], B: ['Die Flut steigt', 16, 'F | F | Am | Am | Dm | Dm | E | E | F | G | Am | F | Bb | Bb | E | E'] },
+    order: 'I A B A B',
+    tracks: [
+      { i: 'sopran', n: 'Nereth', vol: 2, hall: 0.7, I: 'a4:2 c5:1 | b4:3 | a4:2 f4:1 | c5:3 | d5:2 c5:1 | a4:3 | b4:3 | ~:3', A: 'a4:2 c5:1 | e5:3 | d5:2 c5:1 | a4:3 | c5:2 e5:1 | g5:3 | f5:1 e5 d5 | b4:3 | a4:2 c5:1 | e5:2 a5:1 | g5:1 f5 c5 | d5:2 f5:1 | f5:1 d5 bb4 | d5:3 | c5:1 b4 g#4 | b4:3', B: 'c5:2 f5:1 | a5:3! | g5:1 e5 c5 | e5:3 | f5:2 a5:1 | d5:3 | e5:1 d5 c5 | b4:3 | a5:2! g5:1 | b5:2 a5:1 | c6:3! | a5:2 f5:1 | d6:2! c6:1 | bb5:1 a5 f5 | g#5:3 | e5:3' },
+      { i: 'harfe', n: 'Tropfen', vol: -4, pan: -0.3, hall: 0.55, I: { p: '0 . 2 . 4 .', step: 2, lo: 'a2', v: 0.5 }, ...in_('A B', { p: '0 2 3 4 3 2', step: 2, lo: 'a2', v: 0.56 }) },
+      { i: 'stillechor', n: 'Wasser', vol: -7, hall: 0.75, ...in_('I A B', { pad: 3, lo: 'e4', hi: 'a5', v: 0.6 }) },
+      { i: 'celli', n: 'Dünung', vol: -4, hall: 0.4, I: { p: '0--', step: 1, lo: 'a2', v: 0.55 }, ...in_('A B', { p: '0---2-', step: 2, lo: 'a2', v: 0.7 }) },
+      { i: 'kriegstrommeln', vol: -4, human: 4, hall: 0.4, I: { beat: { 47: 'X.......................' } }, ...in_('A B', { beat: { 36: 'X...........X.......x...', 37: '........x...........x.x.' } }) },
+      { i: 'streicherkurz', n: 'Strömung', vol: -8, human: 4, pan: 0.15, ...in_('A B', { p: '0 . 2 . 3 .', step: 2, lo: 'a2', v: 0.5, gate: 0.7 }) },
+      { i: 'streicherkurz', n: 'Flut', from: 2, vol: -5, human: 5, pan: -0.15, ...in_('A B', { p: '0 2 3 2 4 2 3 2 5 4 3 2', step: 4, lo: 'a2', v: 0.62, gate: 0.8 }) },
+      { i: 'maennerchor', from: 2, vol: -5, hall: 0.6, ...in_('A B', { pad: 3, lo: 'e3', hi: 'g4', v: 0.75 }) },
+      { i: 'waldhorn', from: 2, vol: -5, hall: 0.5, pan: 0.2, A: 'r:3 | a3:1 c4 e4 | f4:3! | r:3 | r:3 | g3:1 c4 e4 | g4:3! | e4:3 | r:3 | a3:1 c4 e4 | f4:3! | f4:2 d4:1 | bb3:3 | d4:1 f4 bb4 | b4:3! | g#4:3', B: 'f4:3! | c4:3 | e4:3 | c4:3 | d4:3 | a4:3! | g#4:3 | e4:3 | f4:3! | g4:3 | a4:3! | c5:3 | bb4:3! | d5:3 | b4:3! | e4:3' },
+      { i: 'posaunen', from: 3, vol: -6, hall: 0.4, ...in_('A B', { pad: 3, lo: 'a2', hi: 'f4', v: 0.76 }) },
+      { i: 'frauenchor', from: 3, vol: -4.5, hall: 0.6, A: { pad: 3, lo: 'a4', hi: 'g5', v: 0.7 }, B: 'f5:3 | f5:3 | e5:3 | e5:3 | f5:3 | f5:3 | e5:3 | g#5:3 | a5:3! | b5:3 | c6:3! | a5:3 | bb5:3! | d6:3 | b5:3! | g#5:3' },
+      { i: 'streicher', from: 3, vol: -6, hall: 0.45, A: { l: 'a4:2 c5:1 | e5:3 | d5:2 c5:1 | a4:3 | c5:2 e5:1 | g5:3 | f5:1 e5 d5 | b4:3 | a4:2 c5:1 | e5:2 a5:1 | g5:1 f5 c5 | d5:2 f5:1 | f5:1 d5 bb4 | d5:3 | c5:1 b4 g#4 | b4:3', up: 12, v: 0.64 }, B: { pad: 3, lo: 'e4', hi: 'a5', v: 0.66 } },
+      { i: 'turmglocke', n: 'Versunkene Glocke', from: 3, vol: -8, hall: 0.7, ...in_('A B', 'a2:3! | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | e3:3 | a2:3! | r:3 | r:3 | r:3 | bb2:3! | r:3 | e3:3 | r:3') },
+    ],
+  },
+  {
+    id: 'ertrunkene', kind: 'boss', name: 'Mutter der Ertrunkenen', about: 'Ein Wiegenlied unter Wasser, das sich wehrt. Frühere Kampfmusik des Archivs, derzeit frei.', bpm: 104, beats: 3, rush: 0.1, key: 'e harmonic', hall: 'gruft', repeats: 0,
     parts: { I: ['Unter der Oberfläche', 4, 'Em | C | Am | B'], A: ['Wiegenlied', 8, 'Em | C | Am | B | Em | G | F | B'], B: ['Die Flut', 8, 'Am | Em | F | C | Am | Em | B | B'] },
     order: 'I A B A B',
     tracks: [

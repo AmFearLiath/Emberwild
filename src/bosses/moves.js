@@ -1,6 +1,6 @@
 // Shared boss moves (src/bosses/**): every attack is telegraphed (G.combat.telegraph / WaveRing) and dodgeable. A move
 // starts a clip-timed action on the boss; the marker delay = the clip's anticipation (impact time / speed), so the
-// ground marker fills exactly when the strike lands. Bosses compose these per phase (thale.js, mother.js,
+// ground marker fills exactly when the strike lands. Bosses compose these per phase (thale.js, nereth.js,
 // varkhul.js, guardians.js).
 import { G } from '../core/G.js';
 import { WaveRing } from './fxkit.js';

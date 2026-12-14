@@ -59,7 +59,10 @@ export class TalentSystem {
   rank(nodeId) { return this.alloc[nodeId] | 0; }
   node(nodeId) { return TALENT_BY_ID[nodeId] || null; }
   branchPoints(branchId) { return branchPoints(this.cls, this.alloc, branchId); }
-  gate(nodeId) { return nodeGate(this.cls, this.alloc, nodeId, this.story()); }
+  gate(nodeId) {
+    const lock = G.unlocks?.lock?.('talent:' + nodeId);
+    return lock ? { ok: false, code: 'campaign', lock } : nodeGate(this.cls, this.alloc, nodeId, this.story());
+  }
   nameOf(id) { const n = this.node(id) || MEMORIES.find((m) => m.id === id); return n ? talentName(n) : id; }
 
   /** Was die Geschichte freigibt. */
@@ -97,6 +100,8 @@ export class TalentSystem {
 
   canLearn(nodeId) {
     if (!G.character) return { ok: false, code: 'cls' };
+    const lock = G.unlocks?.lock?.('talent:' + nodeId);
+    if (lock) return { ok: false, code: 'campaign', lock };
     return canLearn(this.cls, this.alloc, nodeId, this.level, this.total(), this.story());
   }
   canUnlearn(nodeId) { return canUnlearn(this.cls, this.alloc, nodeId, this.story()); }
@@ -106,6 +111,7 @@ export class TalentSystem {
     if (!chk || chk.ok) return '';
     const t = (k, p) => G.t(`talents.why.${k}`, p) || k;
     switch (chk.code) {
+      case 'campaign': return chk.lock;
       case 'row': return t('row', { n: chk.need - chk.have, branch: branchName(chk.branch) });
       case 'cross': return t('cross', { need: chk.need, parts: chk.parts.map((p) => `${branchName(p.branch)} ${p.have}/${chk.need}`).join(', ') });
       case 'node': return t('node', { names: chk.requires.map((r) => this.nameOf(r.id)).join(t('or')) });

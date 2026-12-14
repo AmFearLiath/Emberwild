@@ -1,4 +1,4 @@
-// Inventory pass wiring (Brief #9, #81–#83, #87; pass-3 contract): G.inventory (10 × 6 bag), G.equipment (11 slots),
+// Inventory pass wiring (Brief #9, #81–#83, #87; pass-3 contract): G.inventory (120 slots), G.equipment (11 slots),
 // G.stash (shared tabs), the G.gold / G.materials accessors, save persistence (debounced write on every change), the
 // class starter gear as real items, debug hooks (give, fillInventory, openStash …), the F2 'Inventory' section and the UI.
 // One call from main.js: installInventory(loop) — after installDebug so `G.debug.give` is ours.
@@ -65,11 +65,6 @@ class InventorySystem {
     const dirty = () => { this._saveT = SAVE_DELAY; };
     for (const ev of ['inventory:changed', 'item:equipped', 'item:unequipped', 'gold:changed', 'stash:changed', 'materials:changed']) G.events.on(ev, dirty);
     G.events.on('area:enter', () => this.bind());
-    // the item on the cursor is never lost: a save while dragging stores it, the next load puts it back into the bag
-    G.save.addWriter((c) => {
-      const hand = G.ui && G.ui.inventory && G.ui.inventory.drag && G.ui.inventory.drag.hand;
-      if (hand && hand.item && c === G.character) c.cursorItem = hand.item; else delete c.cursorItem;
-    });
   }
 
   /** The active character changed (new game / continue): repair its data, give real starter gear, preload icons. */
@@ -83,10 +78,10 @@ class InventorySystem {
     for (const k of ['scrap', 'dust', 'embers']) c.materials[k] = Math.max(0, c.materials[k] | 0);
     c.gold = Math.max(0, Math.floor(c.gold || 0));
     this.stash.sanitize();
-    const lost = this.inventory.grid.sanitize();
+    const lost = this.inventory.pack.sanitize();
     for (const it of lost) if (this.stash.add(it) < 0) console.warn('[inventory] no room for', it.name);
     this.equipment.normalize();
-    if (c.cursorItem) {
+    if (c.cursorItem) {   // Altlast: früher konnte ein Gegenstand beim Speichern am Mauszeiger hängen
       const it = c.cursorItem;
       delete c.cursorItem;
       if (!this.inventory.find(it.uid) && !this.equipment.slotOf(it.uid) && !this.stash.find(it.uid)) {
@@ -162,7 +157,7 @@ function installDebug(sys) {
   /** Put an item in the bag; when it is full: the stash, else the ground in front of the hero. → where it went */
   const stow = (item) => {
     if (inv.add(item)) return 'bag';
-    if (stash.add(item) >= 0) { G.ui?.toast?.(`Inventory full — ${item.name} went to the stash`); return 'stash'; }
+    if (stash.add(item) >= 0) { G.ui?.toast?.(G.t?.('inventory.msg.to_stash', { name: item.name }) || item.name); return 'stash'; }
     if (G.loot?.drop && G.player) { G.loot.drop(item, G.player.pos.x + 1, G.player.pos.z + 1); return 'ground'; }
     return null;
   };
@@ -189,14 +184,14 @@ function installDebug(sys) {
     fillInventory(opts = {}) {
       if (!G.character) return null;
       const rng = makeRng('fill:' + (opts.seed ?? 7));
-      if (opts.clear) inv.grid.clear();
+      if (opts.clear) inv.clear();
       if (opts.equip) d.equipSet({ ilvl: opts.ilvl, seed: opts.seed });
       let added = 0;
       for (const p of FILL_PLAN) {
         const it = genItem({ ...p, ilvl: opts.ilvl ?? Math.max(4, G.player?.level || 1) }, rng);
         if (inv.add(it)) added++;
       }
-      return { added, items: inv.count, free: inv.freeCells() };
+      return { added, items: inv.count, free: inv.free };
     },
     /** Equip a complete seeded set (all 11 slots). Old gear goes to the bag when it fits, else it is discarded. */
     equipSet(opts = {}) {
@@ -213,7 +208,7 @@ function installDebug(sys) {
     },
     openStash() { return G.ui ? G.ui.open('stash') : false; },
     openInventory() { return G.ui ? G.ui.open('inventory') : false; },
-    clearInventory() { return inv.grid.clear().length; },
+    clearInventory() { return inv.clear().length; },
     addGold(n = 1000) { return inv.addGold(n, 'debug'); },
     addMaterials(n = 10) {
       const m = G.materials;
@@ -226,10 +221,10 @@ function installDebug(sys) {
       const c = G.character;
       if (!c) return null;
       return {
-        bag: inv.items.map((e) => ({ uid: e.item.uid, name: e.item.name, rarity: e.item.rarity, type: e.item.type, x: e.x, y: e.y, w: e.item.w, h: e.item.h })),
+        bag: inv.items.map((e) => ({ uid: e.item.uid, name: e.item.name, rarity: e.item.rarity, type: e.item.type, fav: !!e.item.fav, junk: !!e.item.junk })),
         equipment: Object.fromEntries(EQUIP_SLOTS.map((s) => [s, eqp.get(s) ? { uid: eqp.get(s).uid, name: eqp.get(s).name, visual: eqp.get(s).visual?.model } : null])),
         stash: stash.tabs.map((t) => t.length), stashUids: stash.tabs.map((t) => t.map((e) => e.item.uid)),
-        gold: inv.gold, materials: { ...G.materials }, free: inv.freeCells(), power: gearPower(c.equipment), saves: sys.saves,
+        gold: inv.gold, materials: { ...G.materials }, free: inv.free, power: gearPower(c.equipment), saves: sys.saves,
       };
     },
     equipFromBag(uid, slot) { const e = inv.find(uid); return e ? eqp.equip(e.item, slot) : { ok: false, reason: 'not in bag' }; },
@@ -263,7 +258,7 @@ function installDevSection(sys) {
     const lvl = (G.player && G.player.level) || 1;
     const pw = gearPower(G.character.equipment);
     const ups = inv.items.filter((e) => G.upgrades && G.upgrades.isUpgrade(e.item)).length;
-    return `bag ${inv.count} items (${ups} upgrades ▲) · ${inv.freeCells()} free cells · stash ${sys.stash.size} items in ${sys.stash.count} tabs\n`
+    return `bag ${inv.count} items (${ups} upgrades ▲) · ${inv.free} free slots · stash ${sys.stash.size} items in ${sys.stash.count} tabs\n`
       + `gold ${inv.gold} · scrap ${m.scrap} · dust ${m.dust} · embers ${m.embers}\n`
       + (sc ? `item power ${pw} / expected ${sc.expectedPower(lvl)} at L${lvl} · elite life ×${sc.eliteHpMul('rare', undefined, pw, lvl).toFixed(2)} · monster curve '${sc.GEAR.mode}'` : `item power ${pw}`);
   });

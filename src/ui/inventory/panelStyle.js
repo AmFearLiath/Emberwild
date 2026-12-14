@@ -1,6 +1,5 @@
-// Shared look of the inventory / character / stash panels: wrought-iron 9-slice frame, tooled leather, title plaque with
-// ember filigree, iron close button, section headings. Panels live inside one scaled sheet (#inv-sheet) laid out side
-// by side above the HUD bar.
+// Gemeinsames Aussehen der gerahmten Fenster (Händler, Schmied, Heiler, Zucht, Bauen, Werkstatt …): Schmiederahmen, Leder,
+// Titelschild und Schließknopf. Die Heldenansicht selbst hat ein eigenes Aussehen (styles/inventory.css).
 import { el, injectCSS } from '../dom.js';
 import { G } from '../../core/G.js';
 import { frameURL, leatherURL, plaqueURL, flourishURL } from './art.js';
@@ -19,10 +18,6 @@ export function injectPanelCSS() {
   if (injected) return;
   injected = true;
   injectCSS('inv-panels', `
-#inv-sheet { position: absolute; left: 50%; top: var(--inv-top, 40px); transform: translateX(-50%) scale(var(--inv-s, 1)); transform-origin: 50% 0;
-  display: flex; gap: 12px; align-items: flex-start; z-index: 25; pointer-events: none; }
-#inv-sheet.empty { display: none; }
-html.inv-open #ui-toasts { left: 50%; bottom: auto; top: var(--inv-bottom, 70%); transform: translateX(-50%); align-items: center; z-index: 31; }
 .inv-panel { position: relative; box-sizing: border-box; pointer-events: auto; color: var(--parch);
   border: 28px solid transparent; border-image: url(${frameURL()}) 56 / 28px round;
   background: radial-gradient(ellipse at 50% 30%, rgba(60,40,26,.25), rgba(0,0,0,0) 60%), radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%),

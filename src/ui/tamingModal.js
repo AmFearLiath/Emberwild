@@ -160,9 +160,7 @@ export class TamingModal {
     );
 
     // OPTION 3: VILLAGE ECONOMY / SLAUGHTERHOUSE
-    const rMul = rDef.speedMul || 1.0;
-    const goldYield = Math.round(100 * a.tier * rMul);
-    const essenceYield = Math.round(50 * a.tier * rMul);
+    const { gold, essence, food } = G.animals.villageYield(a);
 
     const opt3 = el('div', { class: 'taming-option-card' },
       el('div', { class: 'taming-option-icon' }, '🥩'),
@@ -170,7 +168,7 @@ export class TamingModal {
       el('div', { class: 'taming-option-desc' },
         'Wird dem Schlachthof und den Handwerkerhöfen übergeben für wertvolle Fleischvorräte, Leder und Siedlungsgold.'
       ),
-      el('div', { class: 'taming-option-yield' }, `+${goldYield} 🪙 Gold · +${essenceYield} 🌿 Essenz · +Fleisch & Leder`),
+      el('div', { class: 'taming-option-yield' }, `+${gold} Gold · +${essence} Essenz · +${food} Nahrung`),
       el('div', { class: 'taming-actions' },
         el('button', {
           class: 'taming-btn',

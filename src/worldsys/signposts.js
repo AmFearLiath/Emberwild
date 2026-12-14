@@ -22,15 +22,18 @@ export class Signposts {
   }
 
   /** Gebiete, die laufende Quests gerade als Ziel nennen (auch über Story-Objekte in anderen Gebieten). */
-  questPlaces() {
-    const out = new Set(), Q = G.quests;
+  questPlaces() { return new Set(this.questTargets().map((t) => t.area)); }
+
+  /** Laufende Quests mit dem Gebiet, in dem es weitergeht: [{quest, objective, area}]. */
+  questTargets() {
+    const out = [], Q = G.quests;
     if (!Q?.active) return out;
     for (const q of Q.active()) {
       const o = Q.objective?.(q.id);
       if (!o) continue;
       let area = o.marker?.area || o.area;
       if (o.type === 'interact' && Q.world?.act2?.story?.handles?.(o.target)) area = Q.world.act2.story.areaOf?.(o.target)?.area || area;
-      if (area) out.add(area);
+      if (area) out.push({ quest: q, objective: o, area });
     }
     return out;
   }
@@ -112,15 +115,21 @@ export class Signposts {
     }
   }
 
+  /** Warum der Held gerade nicht reisen kann (Text) oder null. */
+  blocked() {
+    const P = G.player?.pos;
+    const foes = P && (G.monsters?.list || []).some((m) => m && m.alive && m.faction !== 'hero' && Math.hypot(m.pos.x - P.x, m.pos.z - P.z) < 14);
+    if (foes) return G.t?.('travel.foes') || 'Nicht, solange Feinde in der Nähe sind.';
+    if (G.chests?.ambush) return G.t?.('travel.ambush') || 'Nicht, solange der Hinterhalt dich jagt.';
+    return null;
+  }
+
   /** Reise zu einem bekannten Reiseort der Provinz. */
   async travel(area) {
     const p = placeOf(area);
     if (!p?.travel || !exists(area) || this.traveling) return false;
-    if (!this.known(area)) { G.ui?.toast?.(G.t?.('travel.unknown') || 'Diesen Weg kennst du noch nicht.', 2); return false; }
-    const P = G.player?.pos;
-    const foes = P && (G.monsters?.list || []).some((m) => m && m.alive && m.faction !== 'hero' && Math.hypot(m.pos.x - P.x, m.pos.z - P.z) < 14);
-    if (foes) { G.ui?.toast?.(G.t?.('travel.foes') || 'Nicht, solange Feinde in der Nähe sind.', 2.5); G.audio?.play?.('ui_error'); return false; }
-    if (G.chests?.ambush) { G.ui?.toast?.('You cannot travel while the ambush hunts you.', 2.5); G.audio?.play?.('ui_error'); return false; }
+    const no = this.known(area) || p.rumor ? this.blocked() : G.t?.('travel.unknown') || 'Diesen Weg kennst du noch nicht.';
+    if (no) { G.ui?.toast?.(no, 2.5); G.audio?.play?.('ui_error'); return false; }
     G.ui?.close?.('regionMap');
     if (G.world?.id === area) return false;
     this.arrival = { area };

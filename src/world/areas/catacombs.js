@@ -13,6 +13,7 @@
 // Arena hooks for the boss system: flood(zones, on) renders deep-water discs (bosses apply the slow / DoT; use
 // hooks.flooded(x, z) to test a point), exits [{id, x, z}], debrisSpots [{x, z}], centre platform {x, z, r}, waterY.
 // Debug: EMBERWILD.debug.catacombs.{info(), breakWalls(), openChests(), killAbbot(), toArena(), flood(on), openPassage()}.
+import { FloodHall } from '../../bosses/nerethLair.js';
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { PropKit, loadEnvLibrary } from '../props.js';
@@ -422,7 +423,10 @@ export default {
     if (d.arena) {
       const A = d.arena, ax = A.x, az = A.z;
       const has = (id) => lib.has(id);
-      if (has('cistern_platform')) kit.placePiece(lib.piece('cistern_platform'), ax, az, { noCollide: true });
+      // Halle der Flutwächterin: Becken, Säulen, Regale, Podeste, Leuchter und steigendes Wasser kommen aus bosses/nerethLair.js
+      const lair = isProvinceDungeon ? null : await FloodHall.build({ group, nav, ax, az, won: !!flags().motherDrowned });
+      if (lair) disposers.push(() => lair.dispose());
+      if (!lair && has('cistern_platform')) kit.placePiece(lib.piece('cistern_platform'), ax, az, { noCollide: true });
       for (let k = 0; k < 12; k++) {
         const th = k * PI / 6;
         if (has('cistern_rim_segment')) kit.placePiece(lib.piece('cistern_rim_segment'), ax, az, { rot: th, noCollide: true });
@@ -437,12 +441,12 @@ export default {
         nav.blockBox(ax + sgn * 3.6, az + 19.75, 1.6, 0.3, 0);
       }
       // broken pillars standing in the water + culvert outlets on the far rim
-      for (const a of [PI / 4, 3 * PI / 4, 5 * PI / 4, 7 * PI / 4]) if (has('cistern_pillar_broken')) kit.placePiece(lib.piece('cistern_pillar_broken'), ax + Math.sin(a) * 10, az + Math.cos(a) * 10, { rot: a * 1.7 });
+      for (const a of [PI / 4, 3 * PI / 4, 5 * PI / 4, 7 * PI / 4]) if (!lair && has('cistern_pillar_broken')) kit.placePiece(lib.piece('cistern_pillar_broken'), ax + Math.sin(a) * 10, az + Math.cos(a) * 10, { rot: a * 1.7 });
       for (const a of [PI - 0.75, PI + 0.75, -PI / 2 - 0.3]) {
         if (!has('cistern_pipe_outlet')) break;
         const rec = kit.placePiece(lib.piece('cistern_pipe_outlet'), ax + Math.sin(a) * 19.0, az + Math.cos(a) * 19.0, { rot: a + PI });
         const l = rec.anchor('light_1');
-        if (l) lightSources.push({ x: l.x, y: l.y, z: l.z, color: GREEN, intensity: 12, distance: 8, flicker: 0.12, priority: 0.9 });
+        if (l) lightSources.push({ x: l.x, y: l.y, z: l.z, color: lair ? 0x3fb8c4 : GREEN, intensity: lair ? 7 : 12, distance: 8, flicker: 0.12, priority: 0.9 });
       }
       for (const a of [PI / 2 + 0.75, -PI / 2 - 0.75]) if (has('cistern_stairs')) kit.placePiece(lib.piece('cistern_stairs'), ax + Math.sin(a) * 16.4, az + Math.cos(a) * 16.4, { rot: a + PI, noCollide: true });
       // the sluice stairs down to the Burning Hollow (north rim), choked with rubble until the Mother is dead
@@ -455,18 +459,20 @@ export default {
       group.add(rubble2);
       if (!isProvinceDungeon) {
         passage = { id: 'hollow', to: 'hollow', level: 1, entry: 'catacombs', x: sx, z: sz + 1.25, r: 0.85, locked: !flags().motherDrowned,
-          spawn: { x: sx, z: sz + 5, rot: 0 }, hint: 'Rubble and a sealed sluice choke the stairs. Something in the water holds them shut.' };
+          spawn: { x: sx, z: sz + 5, rot: 0 }, hint: G.t('boss.nereth.sealed') };
         if (passage.locked) sealMouth(passage, sx, sz);
         entrances.push(passage);
       }
-      // water: the pool (wading depth) + a dark bed below it, sickly green glow
-      const pool = new THREE.Mesh(new THREE.CircleGeometry(15.05, 72).rotateX(-PI / 2), makeWaterMaterial({ color: 0x0b302a, emissive: 0x06301c, opacity: 0.86, repeat: 0.35, flow: [0.012, 0.02] }));
-      pool.position.set(ax, 0.06, az); pool.renderOrder = 2; pool.receiveShadow = true; group.add(pool);
-      const bed = new THREE.Mesh(new THREE.CircleGeometry(15.2, 48).rotateX(-PI / 2), new THREE.MeshStandardMaterial({ color: 0x0c1a16, roughness: 1 }));
-      bed.position.set(ax, -0.9, az); group.add(bed);
-      disposers.push(() => { pool.geometry.dispose(); pool.material.normalMap?.dispose(); pool.material.dispose(); bed.geometry.dispose(); bed.material.dispose(); });
-      lightSources.push({ x: ax, y: 0.9, z: az, color: GREEN, intensity: 22, distance: 14, flicker: 0.06, priority: 1 });
-      for (const a of [PI / 3, PI, -PI / 3]) lightSources.push({ x: ax + Math.sin(a) * 9, y: 0.6, z: az + Math.cos(a) * 9, color: 0x3cff9a, intensity: 12, distance: 11, flicker: 0.08, priority: 0.7 });
+      if (!lair) {
+        // water: the pool (wading depth) + a dark bed below it, sickly green glow
+        const pool = new THREE.Mesh(new THREE.CircleGeometry(15.05, 72).rotateX(-PI / 2), makeWaterMaterial({ color: 0x0b302a, emissive: 0x06301c, opacity: 0.86, repeat: 0.35, flow: [0.012, 0.02] }));
+        pool.position.set(ax, 0.06, az); pool.renderOrder = 2; pool.receiveShadow = true; group.add(pool);
+        const bed = new THREE.Mesh(new THREE.CircleGeometry(15.2, 48).rotateX(-PI / 2), new THREE.MeshStandardMaterial({ color: 0x0c1a16, roughness: 1 }));
+        bed.position.set(ax, -0.9, az); group.add(bed);
+        disposers.push(() => { pool.geometry.dispose(); pool.material.normalMap?.dispose(); pool.material.dispose(); bed.geometry.dispose(); bed.material.dispose(); });
+        lightSources.push({ x: ax, y: 0.9, z: az, color: GREEN, intensity: 22, distance: 14, flicker: 0.06, priority: 1 });
+        for (const a of [PI / 3, PI, -PI / 3]) lightSources.push({ x: ax + Math.sin(a) * 9, y: 0.6, z: az + Math.cos(a) * 9, color: 0x3cff9a, intensity: 12, distance: 11, flicker: 0.08, priority: 0.7 });
+      }
       lightSources.push({ x: sx, y: 1.6, z: sz + 2.4, color: 0xffb257, intensity: 10, distance: 6, flicker: 0.3, priority: 0.6 });
       // flood hook: telegraphed zones turn into deep water (visual; the boss applies slow / damage)
       floodMat = makeWaterMaterial({ color: 0x061a18, emissive: 0x0a3a22, opacity: 0.9, repeat: 0.5, flow: [0.05, 0.08] });
@@ -501,7 +507,7 @@ export default {
         platform: { x: ax, z: az, r: 3.4 },
         waterY: 0.06,
       };
-      arena = { x: ax, z: az, r: 19, hooks, started: false, rubble: [rubble, rubble2] };
+      arena = { x: ax, z: az, r: 19, hooks, started: false, rubble: [rubble, rubble2], lair };
       const openPassage = (announce) => {
         if (!passage || (!passage.locked && !arena.rubble[0].visible)) return;
         passage.locked = false;
@@ -512,7 +518,7 @@ export default {
           G.fx?.burst?.('dust', sx, 1, sz + 2, { count: 50, scale: 2.4 });
           G.cam?.shake?.(0.5, 0.8);
           G.audio?.play?.('world_quake', { x: sx, z: sz });
-          setTimeout(() => G.ui?.toast?.('The sluice collapses. Heat breathes up from the stairs below — the way to the Ember Shafts is open.', 6), 1600);
+          setTimeout(() => G.ui?.toast?.(G.t('boss.nereth.open'), 6), 1600);
         }
       };
       arena.openPassage = openPassage;
@@ -633,7 +639,7 @@ export default {
     await ctx.progress(0.9, 'Listening to the water…');
 
     const surfaceAt = (x, z) => {
-      if (arena && Math.hypot(x - arena.x, z - arena.z) < 15) return 'water';
+      if (arena && Math.hypot(x - arena.x, z - arena.z) < 15) return !arena.lair || arena.lair.wetAt(x, z) > 0.03 ? 'water' : 'stone';
       const s = nav.surfaceAt(x, z);
       return s === 'water' ? 'water' : 'stone';
     };
@@ -658,8 +664,9 @@ export default {
         dripT = 0.3 + Math.random() * 0.45;
         let spot = null;
         if (arena && Math.hypot(p.pos.x - arena.x, p.pos.z - arena.z) < 24) {
-          const a = Math.random() * Math.PI * 2, r = 3.8 + Math.random() * 10.5;
-          spot = { x: arena.x + Math.sin(a) * r, z: arena.z + Math.cos(a) * r, y: 0.06 };
+          const a = Math.random() * Math.PI * 2, r = 3.8 + Math.random() * 10.5, w = arena.lair;
+          const sx = arena.x + Math.sin(a) * r, sz = arena.z + Math.cos(a) * r;
+          if (w) { if (w.wetAt(sx, sz) > 0.05) w.ripple(sx, sz, 0.22); } else spot = { x: sx, z: sz, y: 0.06 };
         } else if (wetCells.length) {
           for (let t = 0; t < 5 && !spot; t++) {
             const w = wetCells[(Math.random() * wetCells.length) | 0];
@@ -684,6 +691,7 @@ export default {
       areaLevel: L.mlvl, monsterLevel: L.mlvl,
       update(dt, realDt) {
         dk.update(realDt);
+        arena?.lair?.update(dt, realDt);
         if (arena) {
           const m = arena.hooks && floodMat?.normalMap; if (m) { m.offset.x += 0.05 * realDt; m.offset.y += 0.08 * realDt; }
           for (let i = floods.length - 1; i >= 0; i--) {
@@ -756,7 +764,7 @@ export default {
               G.bosses.start('motherDrowned', {
                 level: bLevel,
                 onDeath: onBossDefeated,
-                arena: { x: arena.x, z: arena.z, r: arena.r, level: bLevel, hooks: arena.hooks }
+                arena: { x: arena.x, z: arena.z, r: arena.r, level: bLevel, hooks: arena.hooks, lair: arena.lair }
               });
             }
           } else if (!flags().motherDrowned) {
@@ -764,9 +772,9 @@ export default {
             G.audio?.ambience?.setArea?.('cistern');
             if (G.bosses?.start) {
               // the boss level follows the area's monster level (L3 = 15), not the dungeon level number
-              try { G.bosses.start('motherDrowned', { level: L.mlvl + 1, arena: { x: arena.x, z: arena.z, r: arena.r, level: L.mlvl + 1, hooks: arena.hooks } }); } catch (e) { console.error('[catacombs] bosses.start failed', e); }
+              try { G.bosses.start('motherDrowned', { level: L.mlvl + 1, arena: { x: arena.x, z: arena.z, r: arena.r, level: L.mlvl + 1, hooks: arena.hooks, lair: arena.lair } }); } catch (e) { console.error('[catacombs] bosses.start failed', e); }
             } else {
-              G.ui?.toast?.('The black water stirs… but nothing rises. (Nereth, the Flood Warden is not here yet.)', 5);
+              console.warn('[catacombs] Nereth fehlt');
             }
           }
         }

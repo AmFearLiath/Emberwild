@@ -8,7 +8,6 @@ export { SAVE_KEY };
 export const IDB_SAVE_KEY = 'emberwild_save_v1';
 export const SAVE_VERSION = 1;
 const AUTOSAVE_INTERVAL = 30;
-const RESETS_BEFORE = Date.UTC(2026, 11, 9);      // ältere Helden brauchen die Rücksetzungen in migrate()
 
 export const CLASSES = ['ironclad', 'hexweaver', 'gravecaller'];
 
@@ -40,7 +39,7 @@ export function makeCharacter(cls, name, opts = {}) {
     manaPotions: 3,
     scrolls: 3,                    // town portal scrolls (G.economy; merchant sells more)
     unlockedBlueprints: [],        // unlocked building & structure blueprint IDs
-    unlocks: { v: 2, granted: {}, all: false }, // core/unlocks.js (UNLOCK_VERSION)
+    unlocks: { campaign: 1, v: 2, granted: {}, all: false }, // core/unlocks.js (UNLOCK_VERSION)
     customBlueprints: [],          // Building Workshop custom blueprint documents
     stats: { kills: 0, deaths: 0, playtime: 0 },
     seed: opts.seed != null ? String(opts.seed) : String(Math.floor(Math.random() * 1e9)),
@@ -200,37 +199,12 @@ export class SaveSystem {
       if (out.manaPotions === undefined) out.manaPotions = 3;
       out.unlockedBlueprints = Array.isArray(c.unlockedBlueprints) ? c.unlockedBlueprints : [];
       out.customBlueprints = Array.isArray(c.customBlueprints) ? c.customBlueprints : [];
-
-      // Die einmaligen Rücksetzungen gelten nur alten Helden. Früher trafen sie auch jeden neuen Helden beim ersten
-      // Laden und löschten ihm den Questfortschritt.
-      const fresh = (c.created || 0) >= RESETS_BEFORE;
-      // One-time reset for bounty quests so players can experience the new 3D threat hunts fresh
-      if (!fresh && !out.flags?._bounty_wolves_reset_v1) {
-        if (!out.flags) out.flags = {};
-        out.flags._bounty_wolves_reset_v1 = true;
-        delete out.flags['alphaAshWolfSlain'];
-        delete out.flags['alphaWolfSkullCollected'];
-        delete out.flags['alphaWolfSkull'];
-        if (out.quests && out.quests['bounty_wolves_hunger']) {
-          delete out.quests['bounty_wolves_hunger'];
-        }
-        if (out.settlement?.defense?.threats?.['wolves_hunger']) {
-          const w = out.settlement.defense.threats['wolves_hunger'];
-          w.status = 'approaching';
-          w.dangerLevel = 82;
-          w.severity = 'critical';
-          w.etaHours = 6;
-        }
+      // Alte Helden behalten den bisherigen Zugang. Keine abgeschlossenen Aufgaben zurücksetzen.
+      if (!c.unlocks || typeof c.unlocks !== 'object') out.unlocks = { granted: {}, all: false };
+      out.claimedQuests = { ...c.claimedQuests };
+      for (const [id, record] of Object.entries(c.quests || {})) {
+        if (record?.state === 'done') out.claimedQuests[id] = true;
       }
-
-      // One-time Global Quest System Lore & Engine Migration Reset (Phase 2.23)
-      if (!fresh && !out.flags?._global_quest_lore_reset_v2) {
-        if (!out.flags) out.flags = {};
-        out.flags._global_quest_lore_reset_v2 = true;
-        // Reset all quest states to start fresh with new lore, NPCs, and rewards
-        out.quests = {};
-      }
-
       return out;
     });
     d.version = SAVE_VERSION;

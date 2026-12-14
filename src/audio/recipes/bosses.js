@@ -2,7 +2,7 @@
 import {
   thump, burst, crack, whoosh, riser, metal, bell, wood, boneRattle, chain, thud, crumble, rumble, crackle, fire,
   splash, bubbles, squelch, gurgle, hiss, explosion, shimmer, swirl, darkSwell, whisper, choir, chord, tone, growl,
-  roar, screech, boom, hz,
+  roar, screech, boom, hz, ice, shatter, chime, stone,
 } from '../instruments.js';
 
 /** The cracked bronze bell: two detuned bell bodies (rough beating) + buzzing crack. */
@@ -22,6 +22,11 @@ function crackedBell(s, { f = 98, dur = 4.5, t60 = 3.5, strike = 0.6 } = {}) {
 function strings(s, freqs, dur, t60) {
   return s.modal(dur, freqs.flatMap((f0) => { const f = f0 * s.j(0.006); return [1, 2.003, 3.01, 4.03, 5.06].map((r, i) => ({ f: f * r, a: (0.5 / freqs.length) / (i + 1), t60: t60 / (1 + i * 0.45) })); }));
 }
+
+/** Nereth's lullaby: one woman, close to the ear, half humming. */
+function lull(s, m, d) { return choir(s, { notes: [hz(m)], dur: d + 0.5, vowel: 'u', att: 0.18, rel: 0.5, voices: 1, shift: 1.12, vibrato: 0.008 }); }
+/** Wet paper in the air: many short flaps. */
+function flutter(s, dur, n, att) { const o = s.buf(dur); for (let i = 0; i < n; i++) { const u = s.r(), at = u * (dur - 0.15), g = att ? Math.min(1, at / (att + 0.01)) : 1; s.add(o, burst(s, { dur: 0.12, color: 'pink', bp: s.r(900, 3400), q: 0.8, att: 0.012, t60: s.r(0.03, 0.09) }), at, 0.5 * g * s.r(0.4, 1)); } return o; }
 
 function wetSlam(s, dur = 1.0) {
   const o = s.buf(dur);
@@ -159,30 +164,109 @@ export default [
     return s.reverb(o, { room: 0.92, wet: 0.35 });
   }, { lufs: -12, range: 5 }],
 
-  // ================================================================ Mother of the Drowned
-  ['boss_mother_rise', 'Nereth, the Flood Warden rises from the cistern: surge and gurgling roar', (s) => {
-    const o = s.buf(3.6);
-    const surge = s.noise(3.2, 'pink'); s.lp(surge, [[0, 300], [1.5, 2500, 'e'], [3.2, 400, 'e']]); s.mul(surge, s.env(3.2, [[0, 0], [1.2, 1], [3.2, 0]]));
-    s.add(o, surge, 0, 0.9);
-    s.add(o, bubbles(s, { dur: 3.0, count: 50, fmin: 100, fmax: 600, t60: 0.1 }), 0, 0.5);
-    s.add(o, roar(s, { dur: 2.0, f0: 58, vowel: ['o', 'u'] }), 1.3, 0.8);
-    s.add(o, gurgle(s, { dur: 2.0, f: 60 }), 1.3, 0.5);
-    return s.reverb(o, { room: 0.9, wet: 0.35 });
+  // ================================================================ Nereth, die Flutwächterin
+  ['boss_nereth_still', 'Silence over the water: a woman hums three notes of a lullaby', (s) => {
+    const o = s.buf(5.2);
+    s.add(o, bubbles(s, { dur: 4.2, count: 9, fmin: 500, fmax: 1500, t60: 0.12 }), 0, 0.2);
+    for (const [m, at, d] of [[69, 0.2, 1.2], [72, 1.2, 0.8], [71, 1.8, 1.5]]) s.add(o, lull(s, m, d), at, 0.7);
+    return s.reverb(o, { room: 0.97, wet: 0.6 });
+  }, { lufs: -20, range: 5 }],
+  ['boss_nereth_drain', 'All water runs to the middle: long sucking rush over stone', (s) => {
+    const o = s.buf(3.4), w = s.noise(3.2, 'pink');
+    s.bp(w, [[0, 2200], [2.6, 320, 'e'], [3.2, 200, 'e']], 0.7); s.mul(w, s.env(3.2, [[0, 0], [0.9, 0.7], [2.5, 1], [3.2, 0]]));
+    s.add(o, w, 0, 1); s.add(o, gurgle(s, { dur: 2.4, f: 70 }), 0.7, 0.5); s.add(o, bubbles(s, { dur: 2.8, count: 50, fmin: 160, fmax: 900, t60: 0.07 }), 0.3, 0.5); s.add(o, rumble(s, { dur: 3, f: 70, t60: 2.4, att: 1.2 }), 0, 0.5);
+    return s.reverb(o, { room: 0.88, wet: 0.28 });
+  }, { lufs: -14, range: 5 }],
+  ['boss_nereth_rise', 'The water stands up and becomes a woman', (s) => {
+    const o = s.buf(5.0), w = s.noise(3.6, 'pink');
+    s.lp(w, [[0, 220], [2.0, 3000, 'e'], [3.6, 500, 'e']]); s.mul(w, s.env(3.6, [[0, 0], [1.7, 1], [3.6, 0]]));
+    s.add(o, w, 0, 0.9); s.add(o, riser(s, { dur: 2.6, f0: 70, f1: 420, tone: 0.2 }), 0, 0.35); s.add(o, splash(s, { dur: 1.8, size: 2.2, bubblesN: 30 }), 2.0, 0.8);
+    s.add(o, choir(s, { notes: [hz(45), hz(57), hz(64), hz(69)], dur: 3.4, vowel: 'u', att: 1.6, rel: 1.2 }), 0.9, 0.5); s.add(o, boom(s, { f0: 70, f1: 34, dur: 2.2, t60: 1.6 }), 2.1, 0.6);
+    return s.reverb(o, { room: 0.95, wet: 0.4 });
   }, { lufs: -12, range: 5 }],
-  ['boss_mother_roar', 'Nereth, the Flood Warden wet bellow', (s) => {
-    const o = roar(s, { dur: 2.0, f0: 60, vowel: ['o', 'a'] });
-    return s.add(o, gurgle(s, { dur: 2.0, f: 65 }), 0, 0.6);
-  }],
-  ['boss_mother_tentacle_slam', 'Tentacle slam along a line: heavy wet slap', (s) => wetSlam(s, 1.1), { cap: 3, interval: 0.08, lufs: -14 }],
-  ['boss_mother_undertow_loop', 'Undertow pull: sucking vortex of water (loop)', (s) => {
-    const dur = 3.3, o = s.noise(dur, 'pink');
-    s.bp(o, s.randomWalk(dur, 2, 250, 900, 0.3), 1.2);
-    s.mul(o, s.randomWalk(dur, 3, 0.6, 1, 0.2));
-    s.add(o, bubbles(s, { dur, count: 40, fmin: 120, fmax: 500, t60: 0.08 }), 0, 0.6);
-    const lo = s.noise(dur, 'brown'); s.lp(lo, 120);
-    return s.add(o, lo, 0, 0.6);
-  }, { lufs: -21 }],
-  ['boss_mother_bile', 'Mother spits a bile pool: hork, splash and sizzle', (s) => {
+  ['boss_nereth_eyes', 'Her eyes open: a cold glassy chord', (s) => s.reverb(s.add(shimmer(s, { dur: 2.2, count: 26, fmin: 1400, fmax: 5200, t60: 0.6 }), metal(s, { f: 620, dur: 2.2, t60: 1.6, n: 5, bright: 0.4 }), 0, 0.5), { room: 0.94, wet: 0.45 }), { lufs: -17, range: 4 }],
+  ['boss_nereth_roar', 'Nereth cries out: many drowned voices through water', (s) => {
+    const o = s.buf(3.4);
+    s.add(o, choir(s, { notes: [hz(57), hz(58), hz(64), hz(69), hz(70)], dur: 2.4, vowel: 'a', att: 0.12, rel: 1.0, voices: 3, vibrato: 0.02 }), 0, 0.75);
+    s.add(o, roar(s, { dur: 2.2, f0: 88, vowel: ['o', 'a'], shift: 1.05 }), 0, 0.45); s.add(o, gurgle(s, { dur: 2.2, f: 60 }), 0, 0.5); s.add(o, splash(s, { dur: 1.6, size: 2, bubblesN: 18 }), 0.05, 0.5);
+    return s.reverb(o, { room: 0.95, wet: 0.4 });
+  }, { lufs: -12, range: 5 }],
+  ['boss_nereth_gather', 'She lifts her hands and the pool follows', (s) => {
+    const o = s.buf(1.6); s.add(o, whoosh(s, { dur: 1.3, f0: 160, f1: 900, q: 0.6, at: 0.8, color: 'brown' }), 0, 0.9); s.add(o, bubbles(s, { dur: 1.3, count: 26, fmin: 200, fmax: 900, t60: 0.06 }), 0, 0.5); s.add(o, choir(s, { notes: [hz(57), hz(60)], dur: 1.4, vowel: 'u', att: 0.7, rel: 0.5 }), 0, 0.3);
+    return s.reverb(o, { room: 0.85, wet: 0.25 });
+  }, { lufs: -18 }],
+  ['boss_nereth_wave', 'A ring wave rolls out across the hall', (s) => {
+    const o = s.buf(2.4), w = s.noise(2.3, 'pink'); s.lp(w, [[0, 700], [0.25, 4200, 'e'], [2.3, 380, 'e']]); s.mul(w, s.env(2.3, [[0, 0], [0.12, 1], [0.8, 0.6], [2.3, 0]]));
+    s.add(o, w, 0, 1); s.add(o, boom(s, { f0: 80, f1: 38, dur: 1.2, t60: 0.7 }), 0, 0.5); s.add(o, splash(s, { dur: 1.2, size: 1.6, bubblesN: 14 }), 0.08, 0.5);
+    return o;
+  }, { vars: 2, cap: 4, interval: 0.1, lufs: -15, range: 3 }],
+  ['boss_nereth_erupt', 'A fist of water breaks out of the pool', (s) => {
+    const o = s.buf(1.1); s.add(o, splash(s, { dur: 0.9, size: 1.4, bubblesN: 12 }), 0, 0.9); s.add(o, whoosh(s, { dur: 0.6, f0: 220, f1: 1300, q: 0.7, at: 0.5 }), 0, 0.6); s.add(o, gurgle(s, { dur: 0.5, f: 95 }), 0.05, 0.4); return o;
+  }, { vars: 3, cap: 4, interval: 0.06, lufs: -18 }],
+  ['boss_nereth_slam', 'Tons of water strike the stone floor', (s) => {
+    const o = wetSlam(s, 1.3); s.add(o, crack(s, { dur: 0.06, hp: 900 }), 0, 0.4); s.add(o, boom(s, { f0: 85, f1: 36, dur: 1.1, t60: 0.6 }), 0, 0.5); return s.reverb(o, { room: 0.8, wet: 0.18 });
+  }, { vars: 3, cap: 4, interval: 0.06, lufs: -14, range: 3 }],
+  ['boss_nereth_pages', 'A thousand wet pages lift off and circle', (s) => flutter(s, 1.7, 46, 0.6), { vars: 2, lufs: -17 }],
+  ['boss_nereth_cut', 'Pages shoot through the hall like blades', (s) => {
+    const o = flutter(s, 0.9, 30, 0.1); s.add(o, whoosh(s, { dur: 0.45, f0: 900, f1: 5200, f2: 1200, q: 1.4, at: 0.35, color: 'white' }), 0, 0.8); s.add(o, shimmer(s, { dur: 0.5, count: 8, fmin: 3000, fmax: 7600, t60: 0.07 }), 0.05, 0.3); return o;
+  }, { vars: 2, cap: 3, interval: 0.08, lufs: -15 }],
+  ['boss_nereth_vortex', 'The pool turns into a maw (about four seconds)', (s) => {
+    const dur = 4.6, o = s.noise(dur, 'pink'); s.bp(o, s.randomWalk(dur, 2, 240, 1000, 0.3), 1.1); s.mul(o, s.randomWalk(dur, 3, 0.6, 1, 0.2));
+    s.add(o, bubbles(s, { dur, count: 60, fmin: 120, fmax: 560, t60: 0.08 }), 0, 0.6); const lo = s.noise(dur, 'brown'); s.lp(lo, 130); s.add(o, lo, 0, 0.8); s.add(o, riser(s, { dur: 4.2, f0: 60, f1: 300, tone: 0.25 }), 0, 0.35);
+    s.mul(o, s.env(dur, [[0, 0], [0.5, 0.6], [4.0, 1], [4.6, 0]])); return o;
+  }, { lufs: -16, range: 4 }],
+  ['boss_nereth_sweep', 'An arm of water sweeps flat across the hall', (s) => {
+    const o = s.buf(1.3); s.add(o, whoosh(s, { dur: 0.8, f0: 260, f1: 1700, f2: 300, q: 0.6, at: 0.4, color: 'brown' }), 0, 1); s.add(o, splash(s, { dur: 1.0, size: 1.5, bubblesN: 10 }), 0.2, 0.7); return o;
+  }, { vars: 2, lufs: -15 }],
+  ['boss_nereth_submerge', 'She falls back into the flood', (s) => {
+    const o = s.buf(2.6); s.add(o, splash(s, { dur: 1.6, size: 2.2, bubblesN: 24 }), 0, 1); s.add(o, thump(s, { f0: 100, f1: 34, dur: 0.9, t60: 0.6 }), 0, 0.7); s.add(o, bubbles(s, { dur: 2.2, count: 40, fmin: 100, fmax: 460, t60: 0.1 }), 0.3, 0.6); return s.reverb(o, { room: 0.85, wet: 0.2 });
+  }, { lufs: -14, range: 3 }],
+  ['boss_nereth_emerge', 'She breaks out from below', (s) => {
+    const o = s.buf(2.6); s.add(o, wetSlam(s, 1.5), 0, 0.9); s.add(o, choir(s, { notes: [hz(57), hz(64), hz(70)], dur: 1.6, vowel: 'a', att: 0.06, rel: 0.9, vibrato: 0.02 }), 0.05, 0.55); s.add(o, splash(s, { dur: 1.8, size: 2.3, bubblesN: 20 }), 0.1, 0.8); return s.reverb(o, { room: 0.88, wet: 0.25 });
+  }, { vars: 2, lufs: -13, range: 4 }],
+  ['boss_nereth_rattle', 'Chains wake inside her', (s) => { const o = s.buf(1.2); s.add(o, chain(s, { dur: 1.1, count: 26 }), 0, 0.9); s.add(o, gurgle(s, { dur: 0.9, f: 80 }), 0, 0.4); return o; }, { lufs: -19 }],
+  ['boss_nereth_chain', 'A chain shoots out and snaps tight', (s) => { const o = s.buf(1.1); s.add(o, whoosh(s, { dur: 0.22, f0: 500, f1: 2600, q: 1, at: 0.6 }), 0, 0.6); s.add(o, chain(s, { dur: 0.7, count: 22 }), 0.08, 0.8); s.add(o, metal(s, { f: 420, dur: 0.8, t60: 0.4, n: 6, bright: 0.7 }), 0.14, 0.7); return s.reverb(o, { room: 0.8, wet: 0.2 }); }, { vars: 2, cap: 3, interval: 0.08, lufs: -15 }],
+  ['boss_nereth_deep', 'The flood grows cold: a held breath that climbs', (s) => {
+    const o = s.buf(3.4); s.add(o, riser(s, { dur: 3.0, f0: 110, f1: 880, tone: 0.5 }), 0, 0.5); s.add(o, choir(s, { notes: [hz(57), hz(63), hz(69)], dur: 3.0, vowel: 'i', att: 2.2, rel: 0.4 }), 0, 0.5); s.add(o, ice(s, { dur: 2.6, pings: 26, crunch: 0.3 }), 0.5, 0.4); return s.reverb(o, { room: 0.9, wet: 0.35 });
+  }, { lufs: -15, range: 5 }],
+  ['boss_nereth_freeze', 'Needles of ice stand up everywhere at once', (s) => {
+    const o = s.buf(2.4); s.add(o, shatter(s, { dur: 1.6, count: 44, fmin: 1600, fmax: 7800 }), 0, 0.7); s.add(o, ice(s, { dur: 1.4, pings: 20 }), 0.02, 0.8); s.add(o, boom(s, { f0: 90, f1: 36, dur: 1.6, t60: 1.0 }), 0, 0.7); return s.reverb(o, { room: 0.92, wet: 0.35 });
+  }, { lufs: -12, range: 5 }],
+  ['boss_nereth_swell', 'Behind the wall the whole water piles up', (s) => {
+    const o = s.buf(4.0), w = s.noise(3.8, 'brown'); s.lp(w, [[0, 90], [3.4, 900, 'e'], [3.8, 400, 'e']]); s.mul(w, s.env(3.8, [[0, 0], [3.4, 1], [3.8, 0]])); s.add(o, w, 0, 1.2); s.add(o, choir(s, { notes: [hz(45), hz(52), hz(58), hz(64)], dur: 3.6, vowel: 'o', att: 3.0, rel: 0.4 }), 0, 0.55); return s.reverb(o, { room: 0.9, wet: 0.3 });
+  }, { lufs: -14, range: 5 }],
+  ['boss_nereth_surge', 'The great wave comes', (s) => {
+    const o = s.buf(4.2), w = s.noise(4.0, 'pink'); s.lp(w, [[0, 600], [0.5, 5200, 'e'], [2.6, 2400, 'e'], [4.0, 300, 'e']]); s.mul(w, s.env(4.0, [[0, 0], [0.3, 1], [2.4, 0.9], [4.0, 0]])); s.add(o, w, 0, 1); s.add(o, rumble(s, { dur: 3.8, f: 70, t60: 3.2, att: 0.1 }), 0, 0.9); s.add(o, boom(s, { f0: 65, f1: 28, dur: 2.4, t60: 1.8 }), 0, 0.7); s.add(o, crumble(s, { dur: 1.6, count: 24, f: 240 }), 1.0, 0.5); return s.reverb(o, { room: 0.9, wet: 0.25 });
+  }, { lufs: -10, range: 6 }],
+  ['boss_nereth_flood', 'The archive runs full', (s) => {
+    const o = s.buf(4.6), w = s.noise(4.4, 'pink'); s.lp(w, [[0, 400], [1.0, 3000, 'e'], [4.4, 500, 'e']]); s.mul(w, s.env(4.4, [[0, 0], [0.9, 1], [4.4, 0]])); s.add(o, w, 0, 1); s.add(o, rumble(s, { dur: 4.2, f: 95, t60: 3.6, att: 0.4 }), 0, 0.6); s.add(o, gurgle(s, { dur: 3.0, f: 60 }), 0.8, 0.5); return s.reverb(o, { room: 0.85, wet: 0.2 });
+  }, { lufs: -13, range: 5 }],
+  ['boss_nereth_dark', 'One after another the lights go out', (s) => {
+    const o = s.buf(4.4); for (let i = 0; i < 5; i++) s.add(o, hiss(s, { dur: 0.5, f: 3200 - i * 300, att: 0.01, t60: 0.25 }), i * 0.28, 0.4); s.add(o, darkSwell(s, { dur: 2.8, f: 49, at: 0.6, cutoff: 700, whisperAmt: 0.5 }), 0.8, 0.9); for (const [m, at, d] of [[69, 1.5, 0.9], [72, 2.1, 0.7], [71, 2.6, 1.3]]) s.add(o, lull(s, m, d), at, 0.35); return s.reverb(o, { room: 0.96, wet: 0.45 });
+  }, { lufs: -14, range: 5 }],
+  ['boss_nereth_boil', 'Her water meets the flame and boils', (s) => {
+    const o = s.buf(3.4); s.add(o, hiss(s, { dur: 3.0, f: 4200, att: 0.02, t60: 2.4, q: 0.5 }), 0, 1); s.add(o, hiss(s, { dur: 2.2, f: 1500, att: 0.05, t60: 1.5, q: 0.6 }), 0, 0.6); s.add(o, bubbles(s, { dur: 2.8, count: 90, fmin: 300, fmax: 1600, t60: 0.04 }), 0, 0.6); s.add(o, boom(s, { f0: 100, f1: 45, dur: 0.9, t60: 0.5 }), 0, 0.5); return o;
+  }, { lufs: -13, range: 4 }],
+  ['boss_nereth_close', 'The flood closes over the sleeper again', (s) => { const o = s.buf(1.8); s.add(o, whoosh(s, { dur: 1.0, f0: 1600, f1: 240, q: 0.6, at: 0.5, color: 'pink' }), 0, 0.8); s.add(o, gurgle(s, { dur: 1.0, f: 70 }), 0.3, 0.5); s.add(o, splash(s, { dur: 1.0, size: 1.6 }), 0.5, 0.6); return o; }, { lufs: -16 }],
+  ['boss_nereth_hurt', 'She gasps under water', (s) => { const o = s.buf(0.9); s.add(o, choir(s, { notes: [hz(64 + s.r(-1, 1))], dur: 0.6, vowel: 'a', att: 0.03, rel: 0.35, vibrato: 0.03 }), 0, 0.7); s.add(o, gurgle(s, { dur: 0.6, f: 90 }), 0, 0.6); return s.reverb(o, { room: 0.85, wet: 0.3 }); }, { vars: 3, interval: 0.4, lufs: -18 }],
+  ['boss_nereth_ignite', 'A wall candelabrum catches fire', (s) => { const o = s.buf(1.4); s.add(o, fire(s, { dur: 1.1, f0: 300, f1: 2000, att: 0.04, t60: 0.6, crack: 0.5 }), 0, 0.9); s.add(o, chime(s, { notes: [hz(81), hz(84)], gap: 0.07, dur: 1.2, t60: 0.8 }), 0.05, 0.3); return o; }, { vars: 2, lufs: -17 }],
+  ['boss_nereth_douse', 'Water puts a flame out', (s) => hiss(s, { dur: 0.7, f: 3400, att: 0.005, t60: 0.35 }), { vars: 2, cap: 4, interval: 0.04, lufs: -20 }],
+  ['boss_nereth_crumble', 'A pillar breaks under the wave', (s) => { const o = s.buf(2.6); s.add(o, crack(s, { dur: 0.12, hp: 500, t60: 0.06 }), 0, 0.9); s.add(o, crumble(s, { dur: 2.2, count: 40, f: 220, rumbleAmt: 1 }), 0.03, 1); s.add(o, boom(s, { f0: 75, f1: 32, dur: 1.6, t60: 1.1 }), 0.35, 0.7); s.add(o, splash(s, { dur: 1.4, size: 2 }), 0.45, 0.6); return o; }, { vars: 2, lufs: -12, range: 4 }],
+  ['boss_nereth_creak', 'A bookshelf starts to lean', (s) => { const o = s.buf(1.6); for (let i = 0; i < 9; i++) s.add(o, wood(s, { f: 170 + i * 14, dur: 0.3, t60: 0.08, crackAmt: 0.7 }), 0.05 + Math.pow(i / 9, 0.7) * 1.3, 0.3 + i * 0.07); return o; }, { vars: 2, cap: 4, lufs: -18 }],
+  ['boss_nereth_shelf', 'It crashes into the water, books everywhere', (s) => { const o = s.buf(2.0); s.add(o, wood(s, { f: 120, dur: 0.7, t60: 0.22, crackAmt: 1, n: 6 }), 0, 1); s.add(o, thud(s, { dur: 0.7, f: 55 }), 0, 0.8); s.add(o, splash(s, { dur: 1.6, size: 2, bubblesN: 18 }), 0.03, 0.8); s.add(o, flutter(s, 1.0, 24, 0.1), 0.1, 0.4); return o; }, { vars: 2, cap: 3, lufs: -13, range: 3 }],
+  ['boss_nereth_spark', 'A flame crackles up', (s) => crackle(s, { dur: 0.5, rate: 34, decay: 0.2 }), { vars: 2, cap: 3, lufs: -24 }],
+  ['boss_nereth_collapse', 'The whole woman falls apart into water', (s) => {
+    const o = s.buf(5.0), w = s.noise(4.6, 'pink'); s.lp(w, [[0, 5000], [1.2, 2600, 'e'], [4.6, 260, 'e']]); s.mul(w, s.env(4.6, [[0, 0], [0.08, 1], [1.4, 0.6], [4.6, 0]])); s.add(o, w, 0, 1); s.add(o, splash(s, { dur: 2.2, size: 2.6, bubblesN: 36 }), 0, 0.9); s.add(o, boom(s, { f0: 70, f1: 28, dur: 2.2, t60: 1.6 }), 0, 0.7); s.add(o, bubbles(s, { dur: 3.4, count: 40, fmin: 200, fmax: 900, t60: 0.1 }), 1.0, 0.35); return s.reverb(o, { room: 0.92, wet: 0.3 });
+  }, { lufs: -12, range: 5 }],
+  ['boss_nereth_candle', 'A candle is set down on stone', (s) => { const o = s.buf(1.2); s.add(o, stone(s, { f: 420, dur: 0.2, t60: 0.05 }), 0, 0.8); s.add(o, crackle(s, { dur: 0.9, rate: 14 }), 0.1, 0.4); return s.reverb(o, { room: 0.92, wet: 0.4 }); }, { lufs: -21, range: 4 }],
+  ['boss_nereth_fade', 'She goes out with the last line of the lullaby', (s) => {
+    const o = s.buf(7.0); for (const [m, at, d] of [[69, 0, 1.0], [72, 0.8, 0.8], [71, 1.4, 1.0], [64, 2.2, 1.2], [69, 3.2, 2.6]]) s.add(o, lull(s, m, d), at, 0.75 * (1 - at * 0.1)); s.add(o, shimmer(s, { dur: 3.0, count: 24, fmin: 1600, fmax: 5000, t60: 0.5, rise: true }), 2.2, 0.16); return s.reverb(o, { room: 0.97, wet: 0.55 });
+  }, { lufs: -18, range: 6 }],
+  ['boss_nereth_death', 'The water loses its voice', (s) => {
+    const o = s.buf(4.6); s.add(o, choir(s, { notes: [hz(57), hz(64), hz(69), hz(72)], dur: 3.0, vowel: 'a', att: 0.1, rel: 2.0, voices: 3, vibrato: 0.025 }), 0, 0.8); s.add(o, gurgle(s, { dur: 2.4, f: 55 }), 0.4, 0.6); s.add(o, roar(s, { dur: 1.8, f0: 84, vowel: ['a', 'u'], shift: 1.05 }), 0, 0.3); return s.reverb(o, { room: 0.95, wet: 0.42 });
+  }, { lufs: -13, range: 5 }],
+
+  ['boss_bile', 'A boss spits a bile pool: hork, splash and sizzle', (s) => {
     const o = s.buf(1.2);
     s.add(o, gurgle(s, { dur: 0.4, f: 80 }), 0, 0.6);
     s.add(o, whoosh(s, { dur: 0.4, f0: 300, f1: 1400, q: 1, at: 0.3 }), 0.2, 0.5);
@@ -190,40 +274,6 @@ export default [
     s.add(o, hiss(s, { dur: 0.7, f: 3000, att: 0.05, t60: 0.5 }), 0.5, 0.4);
     return o;
   }],
-  ['boss_mother_flood', 'Phase 2 Flood: water rushes into the arena zones', (s) => {
-    const o = s.buf(3.0);
-    const w = s.noise(2.9, 'pink'); s.lp(w, [[0, 400], [0.8, 3000, 'e'], [2.9, 800, 'e']]); s.mul(w, s.env(2.9, [[0, 0], [0.7, 1], [2.9, 0]]));
-    s.add(o, w, 0, 1);
-    s.add(o, rumble(s, { dur: 2.8, f: 100, t60: 2.4, att: 0.4 }), 0, 0.6);
-    s.add(o, splash(s, { dur: 1.0, size: 1.8 }), 0.5, 0.6);
-    return o;
-  }],
-  ['boss_mother_submerge', 'Mother submerges: huge gulp and splash', (s) => {
-    const o = s.buf(2.0);
-    s.add(o, splash(s, { dur: 1.4, size: 2, bubblesN: 20 }), 0, 1);
-    s.add(o, thump(s, { f0: 100, f1: 35, dur: 0.8, t60: 0.6 }), 0, 0.7);
-    s.add(o, bubbles(s, { dur: 1.8, count: 30, fmin: 100, fmax: 400, t60: 0.1 }), 0.3, 0.6);
-    return o;
-  }],
-  ['boss_mother_emerge', 'Mother emerges elsewhere: water eruption and roar', (s) => {
-    const o = s.buf(2.0);
-    s.add(o, wetSlam(s, 1.2), 0, 0.9);
-    s.add(o, roar(s, { dur: 1.4, f0: 62, vowel: ['o', 'a'] }), 0.2, 0.6);
-    return o;
-  }],
-  ['boss_mother_hurt', 'Mother hurt: wet screech', (s) => {
-    const o = screech(s, { dur: 0.6, f0: 300, fpeak: 420, f1: 250, vowel: 'a', shift: 1.0, drive: 2 });
-    return s.add(o, gurgle(s, { dur: 0.6, f: 80 }), 0, 0.5);
-  }, { vars: 2, interval: 0.4 }],
-  ['boss_mother_death', 'Nereth, the Flood Warden dies: gurgling wail and collapsing splash', (s) => {
-    const o = s.buf(5.0);
-    s.add(o, roar(s, { dur: 2.8, f0: 64, vowel: ['a', 'u'] }), 0, 0.8);
-    s.add(o, screech(s, { dur: 1.8, f0: 350, fpeak: 450, f1: 150, vowel: 'a', shift: 1.0, drive: 2 }), 0.2, 0.4);
-    s.add(o, gurgle(s, { dur: 2.5, f: 55 }), 0.8, 0.6);
-    s.add(o, splash(s, { dur: 2.0, size: 2.2, bubblesN: 30 }), 2.4, 1);
-    s.add(o, boom(s, { f0: 70, f1: 30, dur: 2.0, t60: 1.6 }), 2.4, 0.6);
-    return s.reverb(o, { room: 0.9, wet: 0.3 });
-  }, { lufs: -11, range: 5 }],
 
   // ================================================================ Varkhul, the Ash King
   ['boss_varkhul_roar', 'Ystra roar: deep demonic bellow wreathed in fire', (s) => {

@@ -157,8 +157,8 @@ export class CreatureGenetics {
  * Implements Mendelian inheritance with slight genetic drift and mutation chances.
  */
 export function breedCreatures(parentA, parentB, opts = {}) {
-  const genA = parentA.genetics || new CreatureGenetics();
-  const genB = parentB.genetics || new CreatureGenetics();
+  const genA = CreatureGenetics.fromJSON(parentA.genetics || {});
+  const genB = CreatureGenetics.fromJSON(parentB.genetics || {});
 
   const nextGen = Math.max(genA.generation, genB.generation) + 1;
 
@@ -179,12 +179,13 @@ export function breedCreatures(parentA, parentB, opts = {}) {
   // Inherit existing parent mutations
   const childMutations = new Set();
   for (const m of [...genA.mutations, ...genB.mutations]) {
+    if (childMutations.size >= 2) break;
     if (Math.random() < 0.65) childMutations.add(m); // 65% chance to pass down
   }
 
   // Roll for spontaneous fantastic mutation (boosted by mutability & essence)
   const mutationRoll = Math.random();
-  const mutationThreshold = childMutability * (opts.catalystEssence ? 1.4 : 0.85);
+  const mutationThreshold = Math.min(0.35, childMutability * (opts.catalystEssence ? 1.4 : 0.85));
 
   let newMutationDiscovered = null;
   if (mutationRoll < mutationThreshold && childMutations.size < 2) {

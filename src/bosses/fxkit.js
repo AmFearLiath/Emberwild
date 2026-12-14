@@ -2,7 +2,6 @@
 //   WaveRing   expanding damage ring (Toll stun rings, flame waves with gaps, guardian shockwaves) — the visual band and
 //              the hit test use the SAME radius every frame, so what you see is exactly what hits you; a dodge roll's
 //              i-frames pass through it (Brief #64 "dodge-roll through the ring").
-//   WaterDisc  dark water surface drawn over the Mother's submerged body (fallback when the arena has no water at y = 0)
 //   Darkness   ash-storm screen darkening (Varkhul phase 3): a vignette that closes in around the hero
 import * as THREE from 'three';
 import { G } from '../core/G.js';
@@ -112,33 +111,6 @@ export class WaveRing {
 }
 
 // ------------------------------------------------------------------ water disc
-const WATER_FS = /* glsl */`
-uniform float uTime, uR, uAlpha;
-varying vec2 vP;
-void main() {
-  float d = length(vP);
-  float edge = 1.0 - smoothstep(uR * 0.72, uR, d);
-  float rip = 0.5 + 0.5 * sin(d * 3.2 - uTime * 2.4);
-  vec3 col = mix(vec3(0.015, 0.045, 0.05), vec3(0.06, 0.16, 0.15), rip * 0.5) + vec3(0.1, 0.45, 0.25) * pow(rip, 8.0) * 0.25 * edge;
-  gl_FragColor = vec4(col, edge * uAlpha);
-}`;
-
-export class WaterDisc {
-  constructor(r = 6) {
-    this.mat = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uR: { value: r }, uAlpha: { value: 0.92 }, uSize: { value: r * 2 } },
-      vertexShader: RING_VS, fragmentShader: WATER_FS, transparent: true, depthWrite: false,
-    });
-    this.mesh = new THREE.Mesh(PLANE, this.mat);
-    this.mesh.scale.set(r * 2, 1, r * 2);
-    this.mesh.position.y = 0.03;
-    this.mesh.renderOrder = 2;
-    this.mesh.name = 'bossMark';
-    G.scene.add(this.mesh);
-  }
-  update(dt, x, z) { this.mat.uniforms.uTime.value += dt; this.mesh.position.set(x, groundY(x, z) + 0.03, z); }
-  dispose() { G.scene.remove(this.mesh); this.mat.dispose(); }
-}
 
 // ------------------------------------------------------------------ ash-storm darkness
 export class Darkness {

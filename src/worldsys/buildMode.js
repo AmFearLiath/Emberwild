@@ -4,6 +4,7 @@
 // moving existing structures ("Gebäude Versetzen"), demolition with 75% refund,
 // dynamic NavMesh/spatial colliders, and savegame persistence across Emberwatch & The Grey Fields.
 import * as THREE from 'three';
+import { lockOf } from './buildCatalog.js';
 import { G } from '../core/G.js';
 import {
   isKitSettled,
@@ -24,7 +25,6 @@ import {
   adaptCustomBlueprint,
   isBlueprintUnlocked,
   unlockBlueprint,
-  getUnlockRequirementText,
   getBlueprintAssetPaths,
   buildBlueprintMeshes,
   buildScaffoldingMeshes,
@@ -311,6 +311,7 @@ export class BuildModeManager {
       heroBuff: { maxHp: 0, hpRegen: 0, damagePct: 0, armorPct: 0, critPct: 0, xpPct: 0, goldFindPct: 0, allStatsPct: 0 },
     };
 
+    const copies = new Map();
     const blessed = new Set();   // Heldenboni zählen je Bauplan einmal: zehn Kasernen machen den Helden nicht zehnmal so stark
     for (const st of list) {
       summary.totalCount++;
@@ -326,8 +327,11 @@ export class BuildModeManager {
       summary.defense += bp.stats.defense || 0;
 
       if (bp.stats.production) {
+        const count = copies.get(bp.id) || 0;
+        copies.set(bp.id, count + 1);
+        const scale = G.character?.unlocks?.campaign ? ([1, 0.5, 0.25][count] || 0) : 1;
         for (const [k, v] of Object.entries(bp.stats.production)) {
-          summary.production[k] = (summary.production[k] || 0) + v;
+          summary.production[k] = (summary.production[k] || 0) + v * scale;
         }
       }
       if (bp.stats.heroBuff && !blessed.has(bp.id)) {
@@ -523,6 +527,7 @@ export class BuildModeManager {
   /** Einen verkäuflichen Bauplan (unlock.type 'merchant') bezahlen. Das gilt auch dann, wenn die Bausitzung verworfen wird. */
   buyBlueprint(bp) {
     const price = bp?.unlock?.type === 'merchant' ? bp.unlock.costGold || 0 : null;
+    if (!bp || G.unlocks && (!G.unlocks.isCategoryUnlocked(bp.category) || G.unlocks.lock?.('plan:' + bp.id))) return false;
     if (price === null || !G.character || isBlueprintUnlocked(bp)) return false;
     if ((G.character.gold || 0) < price) { G.audio?.play?.('ui_deny'); G.ui?.toast?.(`Dafür fehlen ${price - (G.character.gold || 0)} Gold.`, 2.6); return false; }
     G.character.gold -= price;
@@ -576,8 +581,8 @@ export class BuildModeManager {
     const bp = getBlueprintById(blueprintId);
     if (!bp) return;
 
-    if (!isBlueprintUnlocked(bp)) {
-      const req = getUnlockRequirementText(bp);
+    const req = lockOf(bp);
+    if (req) {
       G.audio?.play?.('ui_deny');
       G.ui?.toast?.(`[Gesperrt] ${bp.name} — ${req}`, 3.2);
       return;
@@ -1473,6 +1478,8 @@ export class BuildModeManager {
   // ---------------------------------------------------------------------------
   validatePlacement(x, z, rot, bp = (this.movingRecord ? this._getMovingBlueprint() : this.getSelectedBlueprint())) {
     if (!bp) return { valid: false, reason: 'Kein Bauplan gewählt', code: 'no_bp' };
+    const locked = !this.movingRecord && lockOf(bp);
+    if (locked) return { valid: false, reason: locked, code: 'locked' };
 
     const areaId = G.world?.id || 'greyfields';
 
@@ -2011,7 +2018,7 @@ export class BuildModeManager {
     */
   placeStructure(blueprintId, x, z, rot = 0, { instant = false, free = false } = {}) {
     const bp = getBlueprintById(blueprintId);
-    if (!bp) return null;
+    if (!bp || (!free && lockOf(bp))) return null;
 
     const cost = this.costOf(bp);
     if (!free && G.settlement && bp.cost) {

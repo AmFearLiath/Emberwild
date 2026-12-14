@@ -348,14 +348,14 @@ export class Player {
       }
     }
     this._syncVisual();
-    if (this.model) {
+    if (this.model && !this.model.staged) {   // staged: das Modell steht gerade auf der Bühne der Heldenansicht
       const mount = G.animals?.activeMount || null;
       this.model.setLocomotion((this.rolling || mount) ? 0 : this.speed);
       this.model.update(dt);
       this.model.applyMountPose(mount);
     }
     const st = G.state;
-    this.xray?.update(G.time.realDt || dt, this.alive && (st === 'playing' || st === 'paused') && !(G.ui && G.ui.photo && G.ui.photo.active) && (!G.cam || G.cam.mode === 'follow'));
+    if (!this.model?.staged) this.xray?.update(G.time.realDt || dt, this.alive && (st === 'playing' || st === 'paused') && !(G.ui && G.ui.photo && G.ui.photo.active) && (!G.cam || G.cam.mode === 'follow'));
   }
 
   _syncVisual() {

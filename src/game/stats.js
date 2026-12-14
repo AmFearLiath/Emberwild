@@ -210,18 +210,23 @@ export class StatsSystem {
     return true;
   }
 
+  /** Werte des Helden mit einer bestimmten Ausrüstung, ohne etwas zu ändern (Vergleich im Inventar). */
+  preview(equipment, p = G.player) {
+    const c = G.character;
+    return computeStats({
+      cls: p.cls, level: p.level, equipment, talents: c ? c.talents : {},
+      starter: !(c && c.gearInit), // pass 3: once the inventory gave the class starter gear as real items, an empty slot is empty
+      buffs: this.buffs, extraMods: this.extraMods, memories: G.talents ? G.talents.memoryStats() : null,
+      legacy: G.unlocks?.heroStats?.(), settlement: this._town,
+    });
+  }
+
   /** Recompute player.stats and push the derived fields onto the actor (keeps the hp fraction). */
   compute(p = G.player) {
     if (!p) return null;
     const c = G.character;
     this._readTown();
-    const s = computeStats({
-      cls: p.cls, level: p.level,
-      equipment: c ? c.equipment : {}, talents: c ? c.talents : {},
-      starter: !(c && c.gearInit), // pass 3: once the inventory gave the class starter gear as real items, an empty slot is empty
-      buffs: this.buffs, extraMods: this.extraMods, memories: G.talents ? G.talents.memoryStats() : null,
-      legacy: G.unlocks?.heroStats?.(), settlement: this._town,
-    });
+    const s = this.preview(c ? c.equipment : {}, p);
     const oldMax = p.maxHp || s.maxHp;
     const frac = oldMax > 0 ? Math.max(0, Math.min(1, p.hp / oldMax)) : 1;
     p.stats = s;

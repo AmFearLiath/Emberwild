@@ -5,9 +5,9 @@ import { getNpcPortrait } from '../../items/itemIcons.js';
 
 const TAU = Math.PI * 2;
 const cache = new Map();
-const once = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
-const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
-const rng = (seed) => { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
+export const once = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
+export const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+export const rng = (seed) => { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
 const hash = (t) => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
 const PAPER = '#cdb48a';
@@ -61,9 +61,9 @@ export function deckleURL() {
 // ------------------------------------------------------------------------------------------------ Landschaften
 const VW = 1120, VH = 300;
 /** Welche Landschaft zu einem Gebiet gehört. */
-const SCENE = { greyfields: 'fields', town: 'town', belltower: 'tower', catacombs: 'archive', hollow: 'shafts', ashthrone: 'station', hallgrub: 'quarry', klause: 'spring', welkmoor: 'moor', rabenklamm: 'gorge', huegelgraeber: 'barrows', stillfurt: 'order', stromschlund: 'gorge', province: 'road', rift: 'rift' };
+const SCENE = { greyfields: 'fields', town: 'town', belltower: 'tower', catacombs: 'archive', hollow: 'shafts', ashthrone: 'station', uldrun: 'station', hallgrub: 'quarry', klause: 'spring', welkmoor: 'moor', rabenklamm: 'gorge', huegelgraeber: 'barrows', stillfurt: 'order', stromschlund: 'gorge', province: 'road', rift: 'rift' };
 
-class Ink {
+export class Ink {
   constructor(x, seed) { this.x = x; this.r = rng(seed); }
   /** Geschwungene Tuschelinie, leicht zittrig. */
   line(pts, w = 1.6, a = 0.75) {
@@ -119,7 +119,7 @@ class Ink {
   water(x0, x1, y, rows = 5, col = '54,112,126') { for (let k = 0; k < rows; k++) for (let i = 0; i < 12; i++) { const px = x0 + this.r() * (x1 - x0), py = y + k * 9 + this.r() * 4, l = 12 + this.r() * 40; this.x.strokeStyle = `rgba(${col},.5)`; this.x.lineWidth = 1.2; this.x.beginPath(); this.x.moveTo(px, py); this.x.quadraticCurveTo(px + l / 2, py - 2.5, px + l, py); this.x.stroke(); } }
   stream(pts, w0, w1, col = '70,140,152') { const { x } = this; for (let i = 0; i < pts.length - 1; i++) { const t = i / (pts.length - 1), w = w0 + (w1 - w0) * t; x.lineCap = 'round'; x.strokeStyle = `rgba(${INK},.5)`; x.lineWidth = w + 3; x.beginPath(); x.moveTo(...pts[i]); x.lineTo(...pts[i + 1]); x.stroke(); } for (let i = 0; i < pts.length - 1; i++) { const t = i / (pts.length - 1), w = w0 + (w1 - w0) * t; x.strokeStyle = `rgba(${col},.95)`; x.lineWidth = w; x.beginPath(); x.moveTo(...pts[i]); x.lineTo(...pts[i + 1]); x.stroke(); } }
 }
-const curve = (f, n = 26) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+export const curve = (f, n = 26) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 
 const SCENES = {
   fields(k) {

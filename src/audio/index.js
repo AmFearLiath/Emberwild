@@ -368,7 +368,7 @@ export class AudioSystem {
     return b;
   }
 
-  /** Request rendering of ids / id prefixes ('boss_mother_') / an area id ('catacombs'). */
+  /** Request rendering of ids / id prefixes ('boss_nereth_') / an area id ('catacombs'). */
   prefetch(what) {
     if (!this._inited) this.init();
     let ids = [];

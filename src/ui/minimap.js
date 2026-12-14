@@ -1,7 +1,7 @@
 // Minimap (Brief #99): top-right, round, in a wrought-iron ring. Shows the revealed part of the area around the hero
 // (camera-aligned, so screen-up on the map = up on screen), waypoints, entrances, quest markers (clamped to the rim
 // as pointers when off the map), visible elites, allies and the hero arrow, with the area name on a plate below.
-// Click it to open the full map (Tab).
+// The bezel carries the compass points and turns with the camera. Click the map to open the full one (Tab).
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
 import { makeProjection, drawMarker, drawQuestMarker, drawRimPointer, drawPlayerArrow, MARKER_COLORS } from './hud/areaMap.js?v=2';
@@ -30,6 +30,7 @@ export class Minimap {
     loadCSS('hud-map', './src/ui/styles/map.css?v=112');
     this.canvas = el('canvas');
     this.frame = el('canvas');
+    this.dial = el('canvas');
     this.nameEl = el('div', { class: 'mm-name' });
     this.hit = el('div', { class: 'mm-hit interactive', title: 'Gebietskarte [Tab] · Rechtsklick: Weltkarte [M]' });
     this.hit.addEventListener('click', () => this.sys.toggle());
@@ -54,12 +55,13 @@ export class Minimap {
       },
     }, this.clockIcon, this.clockTime, this.clockDiv, this.clockDay, this.clockPhase);
 
-    this.el = el('div', { id: 'hud-minimap' }, this.canvas, this.frame, this.hit, this.nameEl, this.clockEl);
+    this.el = el('div', { id: 'hud-minimap' }, this.canvas, this.frame, this.dial, this.hit, this.nameEl, this.clockEl);
     root.appendChild(this.el);
     this.ctx = this.canvas.getContext('2d');
     this.resize(1);
     G.events?.on?.('locale:changed', () => {
       this.hit.title = 'Gebietskarte [Tab] · Rechtsklick: Weltkarte [M]';
+      this._yaw = null;
       this._name = ''; // force re-render area title
     });
   }
@@ -68,8 +70,9 @@ export class Minimap {
     this.scale = s;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.k = s * dpr;
-    for (const c of [this.canvas, this.frame]) { c.width = c.height = Math.round(SIZE * this.k); }
-    this._drawFrame();
+    this._yaw = null;
+    for (const c of [this.canvas, this.frame, this.dial]) { c.width = c.height = Math.round(SIZE * this.k); }
+    this._drawFrame(); this._drawBezel();
     this._t = 0;
   }
 
@@ -99,7 +102,7 @@ export class Minimap {
     this._t -= realDt;
     if (this._t > 0) return;
     this._t = 1 / 30;
-    this._draw();
+    this._draw(); this._drawDial();
   }
 
   _drawFrame() {
@@ -129,31 +132,59 @@ export class Minimap {
     g.beginPath(); g.arc(C, C, R + 13.5, Math.PI * 0.95, Math.PI * 1.65); g.stroke();
     g.strokeStyle = 'rgba(0,0,0,0.65)'; g.lineWidth = 1.5;
     g.beginPath(); g.arc(C, C, R + 7.5, 0, Math.PI * 2); g.stroke();
-    // ember filigree in the groove
-    g.save(); g.strokeStyle = 'rgba(255,150,60,0.75)'; g.lineWidth = 1; g.shadowColor = '#ff7a1a'; g.shadowBlur = 5;
-    for (let i = 0; i < 4; i++) { const a0 = i * Math.PI / 2 + 0.28, a1 = a0 + Math.PI / 2 - 0.56; g.beginPath(); g.arc(C, C, R + 7.5, a0, a1); g.stroke(); }
-    g.restore();
-    // four studs (where the filigree breaks) + rivets
-    for (let i = 0; i < 4; i++) {
-      const a = i * Math.PI / 2;
-      const x = C + Math.cos(a) * (R + 7.5), y = C + Math.sin(a) * (R + 7.5);
-      g.save(); g.translate(x, y); g.rotate(a + Math.PI / 4);
-      g.fillStyle = 'rgba(0,0,0,0.8)'; g.fillRect(-6, -6, 12, 12);
-      g.fillStyle = lin(g, -5, -5, 5, 5, [[0, '#d6c8b0'], [1, '#3a342e']]); g.fillRect(-4.6, -4.6, 9.2, 9.2);
-      g.restore();
-    }
-    for (let i = 0; i < 8; i++) {
-      const a = Math.PI / 4 + i * Math.PI / 2 * 0.5 + Math.PI / 8;
-      if (i % 2) continue;
-      const x = C + Math.cos(a) * (R + 7.5), y = C + Math.sin(a) * (R + 7.5);
-      g.fillStyle = 'rgba(0,0,0,0.7)'; g.beginPath(); g.arc(x + 0.5, y + 0.8, 2.6, 0, 7); g.fill();
-      g.fillStyle = lin(g, x - 2, y - 2, x + 2, y + 2, [[0, '#c9bfb0'], [1, '#221e1a']]); g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill();
-    }
     // crest at the top
     g.save(); g.translate(C, C - R - 15);
     g.beginPath(); g.moveTo(-18, 5); g.lineTo(-11, -3); g.lineTo(-6, 2); g.lineTo(0, -10); g.lineTo(6, 2); g.lineTo(11, -3); g.lineTo(18, 5); g.closePath();
     g.fillStyle = lin(g, 0, -10, 0, 5, [[0, '#a89a86'], [1, '#1a1714']]); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.95)'; g.lineWidth = 1.3; g.stroke();
     g.restore();
+  }
+
+  /** The turning part of the ring (north up): ember filigree, degree ticks, studs between the compass points. */
+  _drawBezel() {
+    const c = this.bezel ||= document.createElement('canvas'), M = R + 7.5;
+    c.width = c.height = Math.round(SIZE * this.k);
+    const g = c.getContext('2d');
+    g.setTransform(this.k, 0, 0, this.k, 0, 0); g.translate(C, C);
+    g.save(); g.strokeStyle = 'rgba(255,150,60,0.75)'; g.lineWidth = 1; g.shadowColor = '#ff7a1a'; g.shadowBlur = 5;
+    for (let i = 0; i < 8; i++) { const a0 = i * Math.PI / 4 + (i % 2 ? 0.1 : 0.16), a1 = (i + 1) * Math.PI / 4 - (i % 2 ? 0.16 : 0.1); g.beginPath(); g.arc(0, 0, M, a0, a1); g.stroke(); }
+    g.restore();
+    for (let i = 0; i < 72; i++) {
+      if (i % 9 === 0) continue;
+      g.save(); g.rotate(i * Math.PI / 36); g.fillStyle = 'rgba(232,208,170,0.5)'; g.fillRect(R + 11.5, -0.4, 2.2, 0.8); g.restore();
+    }
+    for (let i = 0; i < 4; i++) {
+      g.save(); g.rotate(Math.PI / 4 + i * Math.PI / 2); g.translate(M, 0); g.rotate(Math.PI / 4);
+      g.fillStyle = 'rgba(0,0,0,0.8)'; g.fillRect(-4.6, -4.6, 9.2, 9.2);
+      g.fillStyle = lin(g, -3.4, -3.4, 3.4, 3.4, [[0, '#d6c8b0'], [1, '#3a342e']]); g.fillRect(-3.4, -3.4, 6.8, 6.8);
+      g.restore();
+    }
+  }
+
+  /** Compass points: the bezel follows the camera, the letters stay upright. North is -z. Only redrawn when the view turns. */
+  _drawDial() {
+    const f = G.cam?.forward2D?.();
+    const a = f ? Math.atan2(f.x, -f.z) : 0;          // heading of "up": 0 = north, clockwise
+    if (this._yaw !== null && Math.abs(a - this._yaw) < 0.002) return;
+    this._yaw = a;
+    const g = this.dial.getContext('2d'), M = R + 7.5;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.dial.width, this.dial.height);
+    g.setTransform(this.k, 0, 0, this.k, 0, 0); g.translate(C, C);
+    g.save(); g.rotate(-a); g.drawImage(this.bezel, -C, -C, SIZE, SIZE); g.restore();
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    ['n', 'e', 's', 'w'].forEach((d, i) => {
+      const b = i * Math.PI / 2 - a, x = Math.sin(b) * M, y = -Math.cos(b) * M, n = !i, r = n ? 11 : 9.5;
+      if (n) {          // ember tip towards the pole
+        g.save(); g.translate(x, y); g.rotate(b); g.beginPath(); g.moveTo(-6, r - 1.5); g.lineTo(0, r + 6.5); g.lineTo(6, r - 1.5); g.closePath();
+        g.fillStyle = '#ff9a3c'; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 1.4; g.stroke(); g.fill(); g.restore();
+      }
+      g.save(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+      g.fillStyle = lin(g, x, y - r, x, y + r, n ? [[0, '#a8481a'], [1, '#42150a']] : [[0, '#3c3128'], [1, '#14100d']]);
+      if (n) { g.shadowColor = '#ff7a1a'; g.shadowBlur = 9; } else { g.shadowColor = '#000'; g.shadowBlur = 4; }
+      g.fill(); g.restore();
+      g.strokeStyle = n ? '#ffc27a' : '#a07a4e'; g.lineWidth = 1.3; g.beginPath(); g.arc(x, y, r - 0.6, 0, Math.PI * 2); g.stroke();
+      g.font = `700 ${n ? 14 : 12}px ${FONT_DISPLAY}`; g.fillStyle = n ? '#fff2d4' : '#ecd8b4';
+      g.fillText(G.t?.('travel.dir_' + d) || 'NESW'[i], x, y + 0.8);
+    });
   }
 
   _draw() {

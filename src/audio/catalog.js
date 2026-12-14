@@ -81,7 +81,7 @@ export function idsByCategory() {
 export const AREA_PREFETCH = {
   greyfields: ['mini_harrowgast_'],
   belltower: ['boss_thale_', 'boss_phase'],
-  catacombs: ['mini_siltAbbot_', 'boss_mother_'],
+  catacombs: ['mini_siltAbbot_', 'boss_nereth_'],
   hollow: ['mini_slagjaw_'],
   ashthrone: ['boss_varkhul_'],
   stromschlund: ['boss_ormrath_', 'boss_phase'],

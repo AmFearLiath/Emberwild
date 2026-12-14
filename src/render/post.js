@@ -137,10 +137,11 @@ class ScenePass extends Pass {
   setSize(w, h) { this.target.setSize(Math.max(1, w), Math.max(1, h)); }
 
   render(renderer, writeBuffer, readBuffer) {
-    this.material.uniforms.clipRange?.value.set(G.camera.near, G.camera.far);
+    const { scene, camera } = G.view || G;   // G.view: Bühne eines bildschirmfüllenden Fensters statt der Welt (ui/inventory/heroStage.js)
+    this.material.uniforms.clipRange?.value.set(camera.near, camera.far);
     renderer.setRenderTarget(this.target);
     renderer.clear();
-    renderer.render(G.scene, G.camera);
+    renderer.render(scene, camera);
     renderer.setRenderTarget(readBuffer);
     this.quad.render(renderer);
   }
@@ -250,8 +251,26 @@ export class PostFX {
 
   render(realDt) {
     this.gradePass.uniforms.time.value += realDt;
+    if (G.view) return this._renderView(realDt);
     updateWind(realDt || 0);
     G.world?.splat?.grass?.userData.meadow?.prepare(G.renderer, G.camera, realDt || 0);   // sichtbares Gras und seine Karten (world/meadow.js)
     this.composer.render(realDt);
+  }
+
+  /** Eine fremde Bühne zeichnen: gleiche Durchgänge, aber neutrale Farbstimmung und eigener Lichtschein. */
+  _renderView(realDt) {
+    const u = this.gradePass.uniforms, b = this.bloom, v = G.view, keep = {}, bloom = [b.strength, b.radius, b.threshold], dof = this.bokeh.enabled;
+    for (const k of ['exposure', 'contrast', 'saturation', 'vignette']) { keep[k] = u[k].value; u[k].value = v.grading?.[k] ?? (k === 'vignette' ? 0 : 1); }
+    const vec = ['lift', 'gamma', 'gain'].map((k) => [u[k].value, u[k].value.clone()]), tint = u.tint.value.clone();
+    vec[0][0].set(0, 0, 0); vec[1][0].set(1, 1, 1); vec[2][0].set(1, 1, 1); u.tint.value.set(0xffffff);
+    [b.strength, b.radius, b.threshold] = v.bloom || bloom;
+    this.bokeh.enabled = false;
+    try { this.composer.render(realDt); } finally {
+      for (const k in keep) u[k].value = keep[k];
+      for (const [a, o] of vec) a.copy(o);
+      u.tint.value.copy(tint);
+      [b.strength, b.radius, b.threshold] = bloom;
+      this.bokeh.enabled = dof;
+    }
   }
 }

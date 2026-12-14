@@ -7,6 +7,7 @@
  * Aligned with documents/story/emberwild-grundlagen.md.
  */
 
+import { levelForXp } from '../../data/progression.js';
 import { QUESTS as BASE_QUESTS, QUEST_BY_ID as BASE_QUEST_BY_ID } from '../../data/text/quests.js';
 import { i18n, t } from '../i18n.js';
 import { PACKS, PACK_QUESTS } from '../../quests/packs/index.js';
@@ -200,14 +201,19 @@ export class QuestCatalogue {
 
   _initializeBaseCatalog() {
     // 1. Register canonical base quests
+    const earned = {};
+    let xp = 0;
     for (const q of BASE_QUESTS) {
       const defaultAct = 1;   // Akt I „Das Vermächtnis“ umfasst alle bisherigen Hauptquests (Ystra ist die Mitte, Vaelith das Ende)
-      const defaultLvl = q.order ? Math.max(1, (q.order - 1) * 3 + 1) : 5;
+      const before = q.kind === 'main' ? xp : Math.max(0, ...(q.requires || []).map(id => earned[id] || 0));
+      const defaultLvl = levelForXp(before);
+      earned[q.id] = before + (q.rewards?.xp || 0);
+      if (q.kind === 'main') xp = earned[q.id];
       this.registerQuest({
         ...q,
         act: q.act || defaultAct,
         minLevel: q.minLevel || defaultLvl,
-        recommendedLevel: q.recommendedLevel || defaultLvl + 1,
+        recommendedLevel: q.recommendedLevel || defaultLvl,
         questline: q.questline || (q.kind === 'main' ? 'Hauptchronik von Emberwild' : 'Wendelauen & Grenzland'),
         civilization: q.civilization || 'oberwelt',
       });
@@ -321,6 +327,8 @@ export class QuestCatalogue {
         text_en: o.text_en || '',
       })) : (existing.objectives || []),
       rewards: {
+        ...existing.rewards,
+        ...questDef.rewards,
         xp: Number(questDef.rewards?.xp ?? existing.rewards?.xp ?? 250),
         gold: Number(questDef.rewards?.gold ?? existing.rewards?.gold ?? 100),
         item: questDef.rewards?.item !== undefined ? questDef.rewards.item : (existing.rewards?.item || null),

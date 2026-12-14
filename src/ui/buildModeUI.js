@@ -460,6 +460,9 @@ export class BuildModeUI {
       bp.subtitle ? el('p', { class: 'bm-sub', text: bp.subtitle }) : null,
       lock ? el('p', { class: 'bm-seal' }, svg(BLUEPRINT_SVGS.lock), lock) : null,
       el('p', { text: bp.desc }),
+      ...(bp.stats?.production && G.character?.unlocks?.campaign ? [el('p', { text: G.i18n?.getLocale?.() === 'en'
+        ? 'Production per completed copy of this plan across all regions · 100%, 50%, 25%, then 0%.'
+        : 'Ertrag je fertigem Bau dieses Plans in allen Gebieten zusammen · 100 %, 50 %, 25 %, danach 0 %.' })] : []),
       eff.length ? el('h3', { text: 'Wirkung' }) : null,
       eff.length ? el('ul', { class: 'bm-eff' }, eff.map((e) => el('li', {}, svg(EFFECT_SVG[e.kind] || EFFECT_SVG.use), e.text))) : null,
       el('h3', { text: 'Kosten' }), this.costEl,

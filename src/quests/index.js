@@ -163,7 +163,7 @@ export class QuestSystem {
   // ------------------------------------------------------------------------------------------------ flow
   accept(id, opts = {}) {
     const q = this.def(id), r = this.rec(id);
-    if (!q || !r || r.state === 'done' || r.state === 'active') return false;
+    if (!q || r?.state !== 'available') return false;
     r.state = 'active'; r.step = 0; r.count = 0;
     if (q.pack) G.packs?.begin(id);
     if (!opts.silent) {
@@ -182,7 +182,7 @@ export class QuestSystem {
   progress(id, step) {
     const q = this.def(id), r = this.rec(id);
     if (!q || !r || r.state === 'done') return false;
-    if (r.state !== 'active') this.accept(id, { silent: true });
+    if (r.state !== 'active' && !this.accept(id, { silent: true })) return false;
     if (q.pack) { G.debug?.packs?.skip(id); return true; }
     let target = r.step + 1;
     if (typeof step === 'number') target = step + 1;
@@ -253,7 +253,12 @@ export class QuestSystem {
   _complete(q, opts = {}) {
     const r = this.rec(q.id);
     r.state = 'done'; r.step = q.objectives.length; r.count = 0;
-    if (!opts.noReward) this._reward(q);
+    const claims = G.character.claimedQuests ||= {};
+    if (claims[q.id]) opts = { ...opts, noReward: true };
+    if (!opts.noReward) {
+      claims[q.id] = true;
+      this._reward(q);
+    }
     if (!opts.noReward && q.thread && G.sagas?.data) {
       const sd = G.sagas.data;
       const frag = nextFragment(sd.threads, q.thread);
@@ -265,7 +270,7 @@ export class QuestSystem {
     }
     if (!opts.noReward) G.unlocks?.grantForQuest?.(q.id, { silent: this._quiet });
     if (!this._quiet) {
-      G.ui?.notify?.({ kind: 'quest', title: G.t?.(`quests.${q.id}.title`) || q.title, text: q.completeText, gains: opts.noReward ? null : gainsOf(q.rewards) });
+      G.ui?.notify?.({ kind: 'quest', title: G.t?.(`quests.${q.id}.title`) || q.title, text: G.t?.(`quests.${q.id}.completeText`) || q.completeText, gains: opts.noReward ? null : gainsOf(q.rewards) });
       const p = G.player;
       if (p && G.fx?.burst && G.state !== 'cinematic') { G.fx.burst('levelup', p.pos.x, 1.0, p.pos.z, { count: 24, scale: 0.8 }); G.fx.burst('gold', p.pos.x, 1.4, p.pos.z, { count: 14 }); }
       G.audio?.music?.stinger?.('quest');
@@ -282,6 +287,16 @@ export class QuestSystem {
   _reward(q) {
     const rw = q.rewards || {};
     const p = G.player, c = G.character;
+    const settlement = G.settlement || G.worldsys?.settlement;
+    if (rw.wood || rw.stone || rw.iron || rw.essence || rw.food) {
+      const { wood, stone, iron, essence, food } = rw;
+      settlement?.addResources({ wood, stone, iron, essence, food });
+    }
+    if (rw.settlementMorale && settlement) {
+      const state = settlement.getState();
+      state.questMorale = Math.min(8, (state.questMorale || 0) + rw.settlementMorale);
+      settlement.updateMorale();
+    }
     if (rw.xp && G.progression) G.progression.addXp(rw.xp, { raw: true, reason: 'quest' });
     if (rw.gold) {
       if (G.inventory?.addGold) G.inventory.addGold(rw.gold, 'quest');

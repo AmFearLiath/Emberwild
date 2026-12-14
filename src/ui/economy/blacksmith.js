@@ -1,14 +1,14 @@
-// Blacksmith panel (Brief #84, #87): Aldric Venn's forge, left of the bag. Tabs:
+// Blacksmith panel (Brief #84, #87): Hedda Brunnhart's forge, left of the bag. Tabs:
 //  • Salvage — put an item on the anvil (right-click it in the bag or drag it onto the forge) → scrap / dust / embers by
 //              rarity, with sparks; bulk buttons salvage every common / magic / rare item (never ▲ upgrades).
 //  • Repair  — worn and bagged items with lost durability; repair one or all for gold.
 //  • Temper  — reroll ONE chosen affix of a magic / rare / legendary item (bag or worn) for gold + materials.
 import { G } from '../../core/G.js';
 import { el, injectCSS, clear } from '../dom.js';
-import { priceTag, setPrice, matChip, makeLedger, makeTabs, floatText } from './style.js';
+import { T, priceTag, setPrice, matChip, makeTabs, floatText } from './style.js';
 import { SALVAGE } from '../../data/economy.js';
-import { affixText } from '../../items/tooltip.js';
-import { EQUIP_SLOTS, SLOT_LABELS } from '../../inventory/equipment.js';
+import { affixLine } from '../inventory/tooltipView.js';
+import { EQUIP_SLOTS } from '../../inventory/equipment.js';
 
 const CSS = `
 #eco-smith .bs-left { width: 236px; flex: none; align-items: center; }
@@ -65,17 +65,11 @@ const CSS = `
 #eco-smith .tp-result .old { color: #8f7f66; text-decoration: line-through; }
 #eco-smith .tp-result .new { color: #aee08a; }
 #eco-smith .tp-block { color: #e8b060; font-style: italic; font-size: 12.5px; }
-.inv-item.eco-anvil { box-shadow: 0 0 0 2px #ff9a3a, inset 0 0 18px rgba(255,140,50,.55), 0 0 12px rgba(255,120,40,.6); }
 `;
 
-const LINES = [
-  'Bring me iron. The fire does the talking.',
-  'Broken things can be mended. Most of them.',
-  'Hold still and let the hammer think.',
-  'My boy swung his first blade on this anvil. Make yours count.',
-];
 const RC = { common: '#c8c0b0', magic: '#6f8dff', rare: '#ffd54a', legendary: '#ff8a2a', unique: '#d9b46a' };
-const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const rar = (r) => G.t(`item.rarity.${r}`);
+const mat = (k) => G.t(`inventory.cur.${k}`);
 
 export class BlacksmithPanel {
   constructor(host, panel) {
@@ -85,42 +79,41 @@ export class BlacksmithPanel {
     this.root = panel.root;
     this.sel = null;          // uid of the item on the anvil
     this.affix = 0;           // temper: chosen affix index
-    panel.sub.innerHTML = '<b>Hedda Brunnhart</b> — blacksmith';
-    this.ledger = makeLedger(G, true);
+    panel.sub.innerHTML = T('smith_sub');
     this.quote = el('div', { class: 'eco-quote' });
-    this.tabs = makeTabs(['Salvage', 'Repair', 'Temper'], (i) => this._tab(i));
+    this.tabs = makeTabs([T('salvage'), T('repair'), T('temper')], (i) => this._tab(i));
 
     // ---------------------------------------------------------------------------- salvage
     this.anvilS = this._anvil();
     this.salName = el('div', { class: 'bs-selname' });
     this.salYield = el('div', { class: 'bs-yield' });
-    this.salBtn = el('button', { class: 'eco-btn big hot', text: 'Salvage', onclick: () => this.salvage() });
+    this.salBtn = el('button', { class: 'eco-btn big hot', text: T('salvage'), onclick: () => this.salvage() });
     this.bulk = el('div', { class: 'bs-bulk' });
     this.bulkRows = ['common', 'magic', 'rare'].map((r) => {
       const label = el('div', { class: 'r', style: { color: RC[r] } });
       const y = el('div', { class: 'y' });
-      const b = el('button', { class: 'eco-btn', text: `Salvage all ${r}`, onclick: () => this.salvageAll(r) });
+      const b = el('button', { class: 'eco-btn', text: T('bulk_btn'), onclick: () => this.salvageAll(r) });
       this.bulk.append(label, y, b);
       return { r, label, y, b };
     });
-    const table = el('div', { class: 'bs-table' }, el('span', { class: 'h', text: 'Rarity' }), el('span', { class: 'h', text: 'Scrap' }), el('span', { class: 'h', text: 'Dust' }), el('span', { class: 'h', text: 'Embers' }));
-    for (const [r, s] of Object.entries(SALVAGE)) table.append(el('span', { text: cap(r), style: { color: RC[r] } }), el('span', { text: String(s.scrap) }), el('span', { text: String(s.dust) }), el('span', { text: String(s.embers) }));
+    const table = el('div', { class: 'bs-table' }, el('span', { class: 'h', text: T('rarity') }), el('span', { class: 'h', text: mat('scrap') }), el('span', { class: 'h', text: mat('dust') }), el('span', { class: 'h', text: mat('embers') }));
+    for (const [r, s] of Object.entries(SALVAGE)) table.append(el('span', { text: rar(r), style: { color: RC[r] } }), el('span', { text: String(s.scrap) }), el('span', { text: String(s.dust) }), el('span', { text: String(s.embers) }));
     this.pages = [el('div', { class: 'eco-page' },
       el('div', { class: 'eco-row' },
         el('div', { class: 'eco-col bs-left' }, this.anvilS.el, this.salName, this.salYield, this.salBtn),
         el('div', { class: 'eco-col bs-right' },
-          el('div', { class: 'eco-h', text: 'Salvage in bulk' }), this.bulk,
-          el('div', { class: 'eco-note', html: 'Upgrades (<b style="color:#6be05a">▲</b>) are never salvaged in bulk.' }),
-          el('div', { class: 'eco-h', text: 'Yields' }), table,
-          el('div', { class: 'eco-note', html: 'Item level 20+ and 35+ add a scrap and a dust each. Materials pay for tempering.<br><b>Right-click</b> a bag item or drag it onto the forge.' }))))];
+          el('div', { class: 'eco-h', text: T('bulk') }), this.bulk,
+          el('div', { class: 'eco-note', html: T('bulk_note') }),
+          el('div', { class: 'eco-h', text: T('yields') }), table,
+          el('div', { class: 'eco-note', html: T('yield_note') }))))];
 
     // ---------------------------------------------------------------------------- repair
     this.rpList = el('div', { class: 'rp-list' });
     this.rpAllPrice = priceTag(0, 0);
-    this.rpAll = el('button', { class: 'eco-btn big hot', text: 'Repair all', onclick: () => this.repair('all') });
+    this.rpAll = el('button', { class: 'eco-btn big hot', text: T('repair_all'), onclick: () => this.repair('all') });
     this.pages.push(el('div', { class: 'eco-page hidden' },
-      el('div', { class: 'eco-h', text: 'Damaged gear' }), this.rpList,
-      el('div', { class: 'rp-foot' }, el('div', { class: 'eco-note', html: 'Your gear wears down each time you fall. <b>Broken</b> items give no stats.' }),
+      el('div', { class: 'eco-h', text: T('damaged') }), this.rpList,
+      el('div', { class: 'rp-foot' }, el('div', { class: 'eco-note', html: T('wear_note') }),
         el('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, this.rpAllPrice, this.rpAll))));
 
     // ---------------------------------------------------------------------------- temper
@@ -129,32 +122,32 @@ export class BlacksmithPanel {
     this.worn = el('div', { class: 'tp-worn' });
     this.wornEls = EQUIP_SLOTS.map((slot) => {
       const img = el('img', { alt: '' });
-      const w = el('div', { class: 'w none', title: SLOT_LABELS[slot] || slot, onclick: () => { const it = G.equipment.get(slot); if (it) this.select(it.uid); } }, img);
+      const w = el('div', { class: 'w none', title: G.t(`item.slots.${slot}`), onclick: () => { const it = G.equipment.get(slot); if (it) this.select(it.uid); } }, img);
       w._img = img; w._slot = slot;
       this.worn.appendChild(w);
       return w;
     });
     this.tpAff = el('div', { class: 'tp-affixes' });
     this.tpCost = el('div', { class: 'tp-cost' });
-    this.tpBtn = el('button', { class: 'eco-btn big hot', text: 'Reroll affix', onclick: () => this.reroll() });
+    this.tpBtn = el('button', { class: 'eco-btn big hot', text: T('reroll'), onclick: () => this.reroll() });
     this.tpResult = el('div', { class: 'tp-result' });
     this.pages.push(el('div', { class: 'eco-page hidden' },
       el('div', { class: 'eco-row' },
-        el('div', { class: 'eco-col bs-left' }, this.anvilT.el, this.tpName, el('div', { class: 'eco-h', text: 'Worn gear' }), this.worn),
+        el('div', { class: 'eco-col bs-left' }, this.anvilT.el, this.tpName, el('div', { class: 'eco-h', text: T('worn') }), this.worn),
         el('div', { class: 'eco-col bs-right' },
-          el('div', { class: 'eco-h', text: 'Choose one affix to reroll' }), this.tpAff,
+          el('div', { class: 'eco-h', text: T('pick_affix') }), this.tpAff,
           el('div', { class: 'tp-cost-wrap' }, this.tpCost),
           el('div', { style: { display: 'flex', justifyContent: 'center' } }, this.tpBtn), this.tpResult,
-          el('div', { class: 'eco-note', html: 'The chosen affix becomes a new one of the same kind, rolled at the item\'s level. Other affixes stay. <b>Uniques</b> cannot be tempered.' })))));
+          el('div', { class: 'eco-note', html: T('temper_note') })))));
 
-    panel.body.append(this.quote, this.ledger.el, this.tabs.el, ...this.pages);
+    panel.body.append(this.quote, this.tabs.el, ...this.pages);
     this.tabs.set(0);
     this._sig = '';
   }
 
   _anvil() {
     const img = el('img', { class: 'slotimg', alt: '' });
-    const empty = el('div', { class: 'empty', html: 'Right-click an item in your bag<br>or drag it onto the forge' });
+    const empty = el('div', { class: 'empty', html: T('anvil_empty') });
     const a = el('div', { class: 'bs-anvil' }, img, empty);
     img.addEventListener('mouseenter', () => { const it = this.item(); if (it) G.ui.itemTooltip.show(it, img.getBoundingClientRect(), { context: 'shop', compare: false, hint: '' }); });
     img.addEventListener('mouseleave', () => G.ui.itemTooltip.hide());
@@ -169,7 +162,7 @@ export class BlacksmithPanel {
 
   /** arg: {tab: 'salvage' | 'repair' | 'temper'} */
   onOpen(arg) {
-    this.quote.textContent = `“${LINES[Math.floor(Math.random() * LINES.length)]}”`;
+    this.quote.textContent = T(`smith_lines.${Math.floor(Math.random() * 4)}`);
     const t = arg && arg.tab;
     if (t) this.tabs.set(t === 'repair' ? 1 : t === 'temper' || t === 'reroll' ? 2 : 0);
     this._sig = '';
@@ -198,7 +191,7 @@ export class BlacksmithPanel {
     if (!entry || !entry.item) return false;
     if (this.tabs.i === 1) {
       if (G.economy.repairCost(entry.item) > 0) this.repair(entry.item.uid);
-      else { G.audio?.play?.('ui_error'); G.ui.toast('That item is in perfect condition', 1.6); }
+      else { G.audio?.play?.('ui_error'); G.ui.toast(T('intact'), 1.6); }
       return true;
     }
     return this.select(entry.item.uid);
@@ -222,21 +215,21 @@ export class BlacksmithPanel {
   }
 
   _matsText(m) {
-    return ['scrap', 'dust', 'embers'].filter((k) => m[k] > 0).map((k) => `+${m[k]} ${cap(k)}`).join('  ');
+    return ['scrap', 'dust', 'embers'].filter((k) => m[k] > 0).map((k) => `+${m[k]} ${mat(k)}`).join('  ');
   }
 
   salvage() {
     const it = this.item();
-    if (!it) { G.audio?.play?.('ui_error'); G.ui.toast('Put an item on the anvil first', 1.6); return null; }
+    if (!it) { G.audio?.play?.('ui_error'); G.ui.toast(T('need_item'), 1.6); return null; }
     if ((it.rarity === 'legendary' || it.rarity === 'unique') && this._confirm !== it.uid) {
       this._confirm = it.uid;
-      this.salBtn.textContent = 'Click again to confirm';
+      this.salBtn.textContent = T('confirm');
       G.audio?.play?.('ui_error');
-      setTimeout(() => { if (this._confirm === it.uid) { this._confirm = null; this.salBtn.textContent = 'Salvage'; } }, 2500);
+      setTimeout(() => { if (this._confirm === it.uid) { this._confirm = null; this.salBtn.textContent = T('salvage'); } }, 2500);
       return null;
     }
     this._confirm = null;
-    this.salBtn.textContent = 'Salvage';
+    this.salBtn.textContent = T('salvage');
     const r = G.economy.salvage(it.uid);
     if (r.ok) {
       this._hit(this.anvilS);
@@ -252,7 +245,7 @@ export class BlacksmithPanel {
     if (r.ok) {
       this._hit(this.anvilS);
       floatText(this.root, this._matsText(r.mats), this.anvilS.el.offsetLeft + 120, this.anvilS.el.offsetTop + 150);
-      G.ui.toast(`Salvaged ${r.n} ${rarity} item${r.n === 1 ? '' : 's'}`, 2);
+      G.ui.toast(T('salvaged_n', { c: r.n }), 2);
       if (this.sel && !G.economy.locate(this.sel)) this.sel = null;
     }
     this.host.refresh();
@@ -261,7 +254,7 @@ export class BlacksmithPanel {
 
   repair(target) {
     const r = G.economy.repair(target);
-    if (r.ok) G.ui.toast(`Repaired ${r.n} item${r.n === 1 ? '' : 's'} for ${r.cost.toLocaleString('en-US')} gold`, 2);
+    if (r.ok) G.ui.toast(T('repaired_n', { c: r.n, n: r.cost }), 2);
     this._sig = '';
     this.host.refresh();
     return r;
@@ -269,11 +262,11 @@ export class BlacksmithPanel {
 
   reroll() {
     const it = this.item();
-    if (!it) { G.audio?.play?.('ui_error'); G.ui.toast('Put an item on the anvil first', 1.6); return null; }
+    if (!it) { G.audio?.play?.('ui_error'); G.ui.toast(T('need_item'), 1.6); return null; }
     const r = G.economy.reroll(it.uid, this.affix);
     if (r.ok) {
       this._hit(this.anvilT);
-      this.tpResult.innerHTML = `<span class="old">${esc(r.before.text)}</span><br>→ <span class="new">${esc(r.after.text)}</span>`;
+      this.tpResult.innerHTML = `<span class="old">${esc(affixLine(r.before))}</span><br>→ <span class="new">${esc(affixLine(r.after))}</span>`;
       this._freshAffix = r.index;
     }
     this._sig = '';
@@ -292,13 +285,12 @@ export class BlacksmithPanel {
   /** Mark the bag item that sits on the anvil (or clear the mark with null). */
   markBag(uid) {
     const bg = G.ui.inventory?.bagGrid;
-    if (bg) for (const [u, d] of bg.els) d.classList.toggle('eco-anvil', !!uid && u === uid);
+    if (bg) for (const [u, d] of bg.els) d.classList.toggle('anvil', !!uid && u === uid);
   }
 
   render() {
     const eco = G.economy;
     if (!eco || !G.character) return;
-    this.ledger.render();
     const it = this.item();
     this.markBag(it ? it.uid : null);
     const gold = G.inventory.gold;
@@ -314,7 +306,7 @@ export class BlacksmithPanel {
         if (it) { const m = eco.salvageYield(it); for (const k of ['scrap', 'dust', 'embers']) if (m[k] > 0) this.salYield.appendChild(matChip(k, m[k])); }
         for (const row of this.bulkRows) {
           const list = eco.salvageCandidates(row.r);
-          row.label.textContent = `${cap(row.r)} · ${list.length}`;
+          row.label.textContent = `${rar(row.r)} · ${list.length}`;
           const sum = { scrap: 0, dust: 0, embers: 0 };
           for (const x of list) { const m = eco.salvageYield(x); for (const k in sum) sum[k] += m[k]; }
           clear(row.y);
@@ -324,14 +316,14 @@ export class BlacksmithPanel {
       }
       const equipped = it && G.economy.locate(it.uid)?.where === 'equip';
       this.salBtn.disabled = !it || equipped;
-      this.salBtn.title = equipped ? 'Take it off before salvaging it' : '';
+      this.salBtn.title = equipped ? T('take_off') : '';
     } else if (i === 1) {
       const dmg = eco.damaged();
       const sig = dmg.map((d) => `${d.item.uid}:${d.item.durability}:${d.cost}`).join(',') + '|' + gold;
       if (sig !== this._sig) {
         this._sig = sig;
         clear(this.rpList);
-        if (!dmg.length) this.rpList.appendChild(el('div', { class: 'eco-note', style: { marginTop: '40px' }, text: 'Everything you carry is in good repair.' }));
+        if (!dmg.length) this.rpList.appendChild(el('div', { class: 'eco-note', style: { marginTop: '40px' }, text: T('all_good') }));
         for (const d of dmg) {
           const img = el('img', { alt: '' });
           this.host.icons.apply(img, d.item);
@@ -339,8 +331,8 @@ export class BlacksmithPanel {
           const bar = el('div', { class: 'rp-bar' + (d.item.durability <= 0 ? ' broken' : '') }, el('i', { style: { width: Math.round(f * 100) + '%' } }));
           const row = el('div', { class: 'rp-row' }, img,
             el('div', { class: 'tx' }, el('div', { class: 'nm', text: d.item.name, style: { color: RC[d.item.rarity] } }),
-              el('div', { class: 'wh', text: `${d.where === 'equip' ? 'Worn · ' + (SLOT_LABELS[d.slot] || d.slot) : 'In your bag'} · durability ${Math.max(0, d.item.durability)}/${d.item.maxDurability}` }), bar),
-            priceTag(d.cost, gold), el('button', { class: 'eco-btn', text: 'Repair', onclick: () => this.repair(d.item.uid) }));
+              el('div', { class: 'wh', text: `${d.where === 'equip' ? T('worn_at', { slot: G.t(`item.slots.${d.slot}`) }) : T('bagged')} · ${G.t('item.durability')} ${Math.max(0, d.item.durability)}/${d.item.maxDurability}` }), bar),
+            priceTag(d.cost, gold), el('button', { class: 'eco-btn', text: T('repair'), onclick: () => this.repair(d.item.uid) }));
           img.addEventListener('mouseenter', () => G.ui.itemTooltip.show(d.item, img.getBoundingClientRect(), { context: 'shop', compare: false, hint: '' }));
           img.addEventListener('mouseleave', () => G.ui.itemTooltip.hide());
           this.rpList.appendChild(row);
@@ -365,7 +357,7 @@ export class BlacksmithPanel {
       if (sig !== this._sig) {
         this._sig = sig;
         clear(this.tpAff); clear(this.tpCost);
-        const block = it ? eco.rerollBlock(it) : 'Put an item on the anvil — from your bag or your worn gear';
+        const block = it ? eco.rerollBlock(it) : T('need_temper');
         if (block) {
           this.tpAff.appendChild(el('div', { class: 'tp-block', text: block }));
           this.tpBtn.disabled = true;
@@ -373,12 +365,12 @@ export class BlacksmithPanel {
           if (this.affix >= it.affixes.length) this.affix = 0;
           it.affixes.forEach((a, k) => {
             const row = el('div', { class: 'tp-aff' + (k === this.affix ? ' on' : '') + (k === this._freshAffix ? ' fresh' : ''), onclick: () => { this.affix = k; this._freshAffix = -1; this.render(); } },
-              el('span', { class: 'dot' }), el('span', { text: affixText(a) }));
+              el('span', { class: 'dot' }), el('span', { text: affixLine(a) }));
             this.tpAff.appendChild(row);
           });
           this._freshAffix = -1;
           const c = eco.rerollCost(it);
-          this.tpCost.append(el('span', { class: 'eco-h', style: { margin: 0 }, text: 'Cost' }), priceTag(c.gold, gold));
+          this.tpCost.append(el('span', { class: 'eco-h', style: { margin: 0 }, text: T('cost') }), priceTag(c.gold, gold));
           for (const k of ['scrap', 'dust', 'embers']) if (c[k] > 0) this.tpCost.appendChild(matChip(k, c[k], m[k] | 0));
           this.tpBtn.disabled = false;
         }

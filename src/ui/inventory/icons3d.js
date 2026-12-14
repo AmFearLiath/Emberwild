@@ -10,8 +10,8 @@
 //   icons.silhouette(modelId, w, h) → Promise<url>  (engraved empty-slot glyph)
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
-import { itemSize } from '../../inventory/grid.js';
 import { getItemIcon } from '../../items/itemIcons.js';
+import { thumb, thumbNow } from './thumbs.js';
 
 const EQUIP_GLB = 'assets/models/equipment.glb';
 export const ICON_CELL_PX = 96;
@@ -77,6 +77,8 @@ function glowify(src, g) {
 /** Per-model pose + framing. Rotations in degrees, applied as Euler XYZ on a holder around the mesh. */
 function poseFor(id, w, h) {
   if (id.startsWith('wpn_')) {
+    // quadratische Kachel: Waffen liegen schräg und füllen so das ganze Feld
+    if (w === h) return { pre: [0, 90, 0], rot: [-6, 24, -42], pad: 0.04 };
     const twoH = h >= 4;
     // blade +Y, edge +Z: turn the flat of the blade to the camera, a little 3/4 twist, diagonal for 2×4 cells
     return { pre: [0, 90, 0], rot: [-6, 24, twoH ? -24 : (h <= 2 ? -14 : -9)], pad: twoH ? 0.06 : 0.1 };
@@ -146,13 +148,13 @@ export class ItemIconRenderer {
     if (!item) return { key: 'none', url: null, state: 'failed', waiters: [] };
     const icon2d = getItemIcon(item);
     if (icon2d) {
+      thumb(icon2d);
       const e = { key: icon2d, url: icon2d, state: 'ready', waiters: [] };
       if (cb) cb(e);
       return e;
     }
     const v = item && item.visual || {};
-    const s = itemSize(item);
-    return this.request(v.model, v.tint, s.w, s.h, cb, item && RARITY_GLOW[item.rarity] ? item.rarity : null);
+    return this.request(v.model, v.tint, 2, 2, cb, item && RARITY_GLOW[item.rarity] ? item.rarity : null);
   }
 
   /** glow: a rarity id from RARITY_GLOW (magic … unique) → a rarity-coloured halo (+ ember sheen for legendary / unique). */
@@ -174,9 +176,10 @@ export class ItemIconRenderer {
     if (!img || !item) return;
     const icon2d = getItemIcon(item);
     if (icon2d) {
-      if (img.src !== icon2d) img.src = icon2d;
-      img.classList.remove('pending');
       img.dataset.iconKey = icon2d;
+      const show = (u) => { if (img.dataset.iconKey !== icon2d) return; if (img.src !== u) img.src = u; img.classList.remove('pending'); };
+      const now = thumbNow(icon2d);
+      if (now) show(now); else { img.classList.add('pending'); thumb(icon2d).then(show); }
       return;
     }
     const e = this.get(item);

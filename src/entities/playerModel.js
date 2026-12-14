@@ -20,6 +20,7 @@ export const SLOT_SOCKETS = {
   weapon: ['socket_weapon_R'], offhand: ['socket_offhand_L'], helm: ['socket_helm'], chest: ['socket_chest'],
   shoulders: ['socket_shoulder_L', 'socket_shoulder_R'],
 };
+const STAGE_SMOULDER = 0.035;   // Eigenleuchten legendärer Teile in der Heldenansicht (in der Welt 0.3)
 const LOOPING = new Set(['Idle', 'Run', 'Walk', 'Channel']);
 const CLIP_LEN = { Roll: 0.45, Attack1: 0.45, Attack2: 0.5, Attack3: 0.6, Cast: 0.5, CastOmni: 0.6, Leap: 0.7, Hit: 0.3, Death: 1.1, Summon: 0.7, Shout: 0.7 };
 const RUN_REF_SPEED = 6.2;
@@ -340,7 +341,7 @@ export class PlayerModel {
     // fix round: a worn legendary / unique smoulders (ember / gold emissive on its Body material — blooms in the post pass)
     const glow = opts.rarity === 'legendary' ? 0xff4a0c : opts.rarity === 'unique' ? 0xd99a2a : 0;
     if (glow) {
-      for (const m of meshes) m.traverse((o) => { if (o.isMesh && o.userData.heroRimCloned) for (const x of Array.isArray(o.material) ? o.material : [o.material]) if (/body/i.test(x.name || '') && x.emissive) { x.emissive.setHex(glow); x.emissiveIntensity = 0.3; } });
+      for (const m of meshes) m.traverse((o) => { if (o.isMesh && o.userData.heroRimCloned) for (const x of Array.isArray(o.material) ? o.material : [o.material]) if (/body/i.test(x.name || '') && x.emissive) { x.emissive.setHex(glow); x.userData.smoulder = 0.3; x.emissiveIntensity = this.staged ? STAGE_SMOULDER : 0.3; } });
     }
     this.equipment[slot] = pair ? base : visualId;
     if (slot === 'helm') this._updateHeadgear();
@@ -469,6 +470,12 @@ export class PlayerModel {
       const ref = this._baseName === 'Run' ? (this.meta.speed_Run || RUN_REF_SPEED) : (this.meta.speed_Walk || WALK_REF_SPEED);
       this._baseAction.setEffectiveTimeScale(Math.max(0.5, Math.min(1.6, speed / ref)));
     }
+  }
+
+  /** Auf der Bühne der Heldenansicht: aus der Nähe glimmt Legendäres nur noch leise, sonst überstrahlt es seine eigene Form. */
+  setStaged(on) {
+    this.staged = on;
+    this.root.traverse((o) => { if (o.isMesh) for (const x of Array.isArray(o.material) ? o.material : [o.material]) if (x.userData?.smoulder) x.emissiveIntensity = on ? STAGE_SMOULDER : x.userData.smoulder; });
   }
 
   /** Brief emissive hit flash. */

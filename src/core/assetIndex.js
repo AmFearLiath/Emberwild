@@ -38,7 +38,7 @@ export const ASSET_INDEX = [
   'assets/models/rigs/imp.glb',
   'assets/models/rigs/knight.glb',
   'assets/models/rigs/knightMolten.glb',
-  'assets/models/rigs/motherDrowned.glb',
+  'assets/models/rigs/nereth.glb',
   'assets/models/rigs/npcCaptain.glb',
   'assets/models/rigs/npcChild.glb',
   'assets/models/rigs/npcElder.glb',

@@ -49,7 +49,7 @@ export const BALANCE_PROFILES = {
         gold: 15,
       },
       // Multiplikatoren auf Basis-Ausbaukosten der Werkstufen (Stufe 1, 2, 3)
-      buildingGoldMultiplier: { 1: 30.0, 2: 60.0, 3: 110.0 }, // z.B. Stufe 1: ~1.500g, Stufe 2: ~6.000g, Stufe 3: ~24.000g
+      buildingGoldMultiplier: { 1: 12.0, 2: 40.0, 3: 85.0 }, // z.B. Stufe 1: ~600g, Stufe 2: ~4.000g, Stufe 3: ~18.700g
       buildingResourceMultiplier: { 1: 1.4, 2: 1.8, 3: 2.2 },
       // Multiplikatoren auf Basis-Meisterstückkosten
       masterpieceCostMultiplier: {

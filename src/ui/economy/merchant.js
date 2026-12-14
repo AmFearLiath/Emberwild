@@ -1,4 +1,4 @@
-// Merchant panel (Brief #85, #86, #87): Mirela Sorn's stall, left of the bag. Tabs:
+// Merchant panel (Brief #85, #86, #87): Tamsin Weel's stall, left of the bag. Tabs:
 //  • Wares    — health potions (+1 to the belt, cap 8), town portal scrolls, a small seeded rotating stock (click to buy);
 //               sell by dragging a bag item onto the panel or right-clicking it in the bag (price = economy value).
 //  • Buy-back — the last items sold, for what she paid.
@@ -6,14 +6,14 @@
 import { G } from '../../core/G.js';
 import { el, injectCSS } from '../dom.js';
 import { ShopGrid } from './shopGrid.js';
-import { priceTag, setPrice, makeLedger, makeTabs, floatText } from './style.js';
+import { T, priceTag, setPrice, makeTabs, floatText } from './style.js';
+import { rarityName, typeName } from '../inventory/tooltipView.js';
 import { GAMBLE_OPTIONS, GAMBLE_ODDS } from '../../data/economy.js';
 import { sellValue } from '../../items/economy.js';
-import { itemSize } from '../../inventory/grid.js';
 
 const CSS = `
-#eco-merchant .mc-stock { flex: none; }
-#eco-merchant .mc-side { width: 238px; flex: none; }
+#eco-merchant .mc-stock, #eco-merchant .bb-stock { flex: 1; }
+#eco-merchant .mc-side { width: 278px; flex: none; } #eco-merchant .mc-side .ct { white-space: nowrap; } #eco-merchant .mc-sell .eco-btn { width: 100%; }
 #eco-merchant .mc-side .eco-card { display: grid; grid-template-columns: 44px 1fr auto; grid-template-rows: auto auto; gap: 2px 10px; align-items: center; }
 #eco-merchant .mc-side .eco-card .ic { grid-row: 1 / 3; }
 #eco-merchant .mc-side .eco-card .nm { grid-column: 2 / 4; white-space: nowrap; font-size: 13px; }
@@ -62,12 +62,6 @@ const CSS = `
 #eco-merchant .bb-side { width: 238px; flex: none; }
 `;
 
-const LINES = [
-  'Coin first, questions never. The withering takes the curious.',
-  'Knock twice on the counter, love. It keeps the dead from haggling.',
-  'Every sealed parcel holds a fortune or a curse. I sell both at a fair price.',
-  'Potions, scrolls, a blade with a past. Mind the price; the past is free.',
-];
 const RC = { common: '#c8c0b0', magic: '#6f8dff', rare: '#ffd54a', legendary: '#ff8a2a', unique: '#d9b46a' };
 const GLYPH = {
   weapon1h: 'wpn_sword1h_b', weapon2h: 'wpn_axe2h_b', offhand: 'shield_b', helm: 'helm_b', chest: 'chest_d', shoulders: 'shoulder_c',
@@ -83,54 +77,52 @@ export class MerchantPanel {
     this.root = panel.root;
     const eco = G.economy;
     const icons = host.icons;
-    panel.sub.innerHTML = '<b>Tamsin Weel</b> — merchant &amp; gambler';
-    this.ledger = makeLedger(G, false);
+    panel.sub.innerHTML = T('merchant_sub');
     this.quote = el('div', { class: 'eco-quote' });
-    this.tabs = makeTabs(['Wares', 'Buy-back', 'Gamble'], (i) => this._tab(i));
+    this.tabs = makeTabs([T('wares'), T('buyback'), T('gamble')], (i) => this._tab(i));
 
     // ---------------------------------------------------------------------------- wares
     this.stock = new ShopGrid({
-      grid: eco.stockGrid, cell: 44, kind: 'shop', icons, drag: host.drag, context: 'shop',
+      pack: eco.stockGrid, kind: 'shop', icons, drag: host.drag,
       price: (it) => eco.stockPrice(it), onPick: (e) => this.buyItem(e),
-      hint: (it) => `Click: buy for ${eco.stockPrice(it).toLocaleString('en-US')} gold`,
+      hint: (it) => T('buy_for', { n: eco.stockPrice(it) }),
     });
     this.potion = this._consumable(
-      G.t ? G.t('merchant.health_potion', 'Heiltrank') : 'Heiltrank',
-      'Stellt sofort 35% Leben wieder her, weitere 25% über 3 s [Taste Q].',
+      T('potion'), T('potion_tip'),
       'drop_potion',
       () => this.buy('potion')
     );
     this.scroll = this._consumable(
-      G.t ? G.t('merchant.portal_scroll', 'Teleportrolle') : 'Teleportrolle',
-      'Öffnet ein blaues Stadtportal zurück nach Hallstein [Taste T].',
+      T('scroll'), T('scroll_tip'),
       'drop_scroll',
       () => this.buy('scroll')
     );
     this.lastSold = el('div', { class: 'last' });
     this.sellBox = el('div', { class: 'mc-sell' },
-      el('div', { class: 't', text: 'Verkaufen' }),
-      el('div', { class: 'd', html: 'Ziehe Gegenstände hierher oder <b>Rechtsklick</b> im Beutel zum Verkaufen.' }),
+      el('div', { class: 't', text: T('sell') }),
+      el('div', { class: 'd', html: T('sell_how') }),
       this.lastSold,
-      this.sellCommon = el('button', { class: 'eco-btn', style: { marginTop: '8px' }, text: 'Alle gewöhnlichen verkaufen', onclick: () => this.sellAll('common') }));
+      this.sellCommon = el('button', { class: 'eco-btn', style: { marginTop: '8px' }, text: T('sell_common', { n: 0 }), onclick: () => this.sellAll('common') }),
+      this.sellJunk = el('button', { class: 'eco-btn', style: { marginTop: '6px' }, text: G.t('inventory.sell_junk', { n: 0 }), onclick: () => this.sellAll('junk') }));
     this.foot = el('div', { class: 'mc-foot' });
     this.pages = [
       el('div', { class: 'eco-page' },
         el('div', { class: 'eco-row' },
-          el('div', { class: 'eco-col mc-stock' }, el('div', { class: 'eco-h', text: 'Waren — Klick zum Kaufen' }), this.stock.el, this.foot),
-          el('div', { class: 'eco-col mc-side' }, el('div', { class: 'eco-h', text: 'Vorräte & Rollen' }), this.potion.el, this.scroll.el, this.sellBox))),
+          el('div', { class: 'eco-col mc-stock' }, el('div', { class: 'eco-h', text: T('stock') }), this.stock.el, this.foot),
+          el('div', { class: 'eco-col mc-side' }, el('div', { class: 'eco-h', text: T('supplies') }), this.potion.el, this.scroll.el, this.sellBox))),
     ];
 
     // ---------------------------------------------------------------------------- buy-back
     this.bb = new ShopGrid({
-      grid: eco.buybackGrid, cell: 44, kind: 'buyback', icons, drag: host.drag, context: 'shop',
+      pack: eco.buybackGrid, kind: 'buyback', icons, drag: host.drag,
       price: (it) => this._bbPrice(it), onPick: (e) => this.buyBack(e),
-      hint: (it) => `Click: buy back for ${this._bbPrice(it).toLocaleString('en-US')} gold`,
+      hint: (it) => T('back_for', { n: this._bbPrice(it) }),
     });
     this.bbNote = el('div', { class: 'eco-note' });
     this.pages.push(el('div', { class: 'eco-page hidden' },
       el('div', { class: 'eco-row' },
-        el('div', { class: 'eco-col' }, el('div', { class: 'eco-h', text: 'Sold recently' }), this.bb.el),
-        el('div', { class: 'eco-col bb-side' }, el('div', { class: 'eco-h', text: 'Buy-back' }), this.bbNote))));
+        el('div', { class: 'eco-col bb-stock' }, el('div', { class: 'eco-h', text: T('sold_recently') }), this.bb.el),
+        el('div', { class: 'eco-col bb-side' }, el('div', { class: 'eco-h', text: T('buyback') }), this.bbNote))));
 
     // ---------------------------------------------------------------------------- gamble
     this.opts = GAMBLE_OPTIONS.map((o) => {
@@ -139,7 +131,7 @@ export class MerchantPanel {
       icons.silhouette(GLYPH[o.id], w, h).then((url) => { if (url) img.src = url; });
       const price = priceTag(0, 0);
       const b = el('button', { class: 'gm-opt', dataset: { slot: o.id }, onclick: () => this.gamble(o.id) },
-        el('div', { class: 'gl' }, img), el('div', {}, el('div', { class: 'lb', text: o.label }), price));
+        el('div', { class: 'gl' }, img), el('div', {}, el('div', { class: 'lb', text: G.t(`shop.gamble_slot.${o.id}`) || G.t(`item.types.${o.id === 'offhand' ? 'shield' : o.id}`) }), price));
       b._price = price; b._id = o.id;
       return b;
     });
@@ -148,17 +140,17 @@ export class MerchantPanel {
       el('div', { class: 'gm-imgs' }, this.sil = el('img', { class: 'gm-sil', alt: '' }), this.revImg = el('img', { class: 'gm-item', alt: '' })),
       el('div', { class: 'gm-q', text: '?' }),
       this.revName = el('div', { class: 'gm-name' }), this.revType = el('div', { class: 'gm-type' }));
-    this.revImg.addEventListener('mouseenter', () => { if (this.revealed && this.stage.classList.contains('show')) G.ui.itemTooltip.show(this.revealed, this.revImg.getBoundingClientRect(), { context: 'shop', hint: 'In your inventory' }); });
+    this.revImg.addEventListener('mouseenter', () => { if (this.revealed && this.stage.classList.contains('show')) G.ui.itemTooltip.show(this.revealed, this.revImg.getBoundingClientRect(), { context: 'shop', hint: T('in_bag') }); });
     this.revImg.addEventListener('mouseleave', () => G.ui.itemTooltip.hide());
     this.gmInfo = el('div', { class: 'gm-info' });
-    const odds = Object.entries(GAMBLE_ODDS).map(([r, p]) => `<b style="color:${RC[r]}">${r[0].toUpperCase() + r.slice(1)} ${Math.round(p * 100)}%</b>`).join(' · ');
+    const odds = Object.entries(GAMBLE_ODDS).map(([r, p]) => `<b style="color:${RC[r]}">${G.t(`item.rarity.${r}`)} ${Math.round(p * 100)} %</b>`).join(' · ');
     this.pages.push(el('div', { class: 'eco-page hidden' },
       el('div', { class: 'eco-row' },
-        el('div', { class: 'eco-col' }, el('div', { class: 'eco-h', text: 'Choose a mystery item' }), el('div', { class: 'gm-opts' }, ...this.opts),
-          this.gmInfo, el('div', { class: 'gm-info', html: `Odds: ${odds}` })),
-        el('div', { class: 'eco-col' }, el('div', { class: 'eco-h', text: 'Revealed' }), this.stage))));
+        el('div', { class: 'eco-col' }, el('div', { class: 'eco-h', text: T('mystery') }), el('div', { class: 'gm-opts' }, ...this.opts),
+          this.gmInfo, el('div', { class: 'gm-info', html: T('odds', { list: odds }) })),
+        el('div', { class: 'eco-col' }, el('div', { class: 'eco-h', text: T('revealed') }), this.stage))));
 
-    panel.body.append(this.quote, this.ledger.el, this.tabs.el, ...this.pages);
+    panel.body.append(this.quote, this.tabs.el, ...this.pages);
     this.tabs.set(0);
     this._timers = [];
   }
@@ -168,7 +160,7 @@ export class MerchantPanel {
     this.host.icons.request(model, null, 1, 1, (e) => { if (e.url) img.src = e.url; });
     const price = priceTag(0, 0);
     const count = el('div', { class: 'ct' });
-    const btn = el('button', { class: 'eco-btn', text: G.t ? G.t('merchant.buy', 'Kaufen') : 'Kaufen', onclick: onBuy });
+    const btn = el('button', { class: 'eco-btn', text: T('buy'), onclick: onBuy });
     const card = el('div', { class: 'eco-card', title: desc }, img,
       el('div', { class: 'nm', text: name }), el('div', { class: 'tx' }, count, price), btn);
     return { el: card, price, count, btn };
@@ -187,7 +179,7 @@ export class MerchantPanel {
   /** arg: {tab: 'buy' | 'wares' | 'buyback' | 'gamble'} (dialogue services pass it). */
   onOpen(arg) {
     G.economy.stock();
-    this.quote.textContent = `“${LINES[Math.floor(Math.random() * LINES.length)]}”`;
+    this.quote.textContent = T(`merchant_lines.${Math.floor(Math.random() * 4)}`);
     const t = arg && arg.tab;
     const want = t === 'gamble' ? 2 : t === 'buyback' ? 1 : t ? 0 : (this.tabs.i || 0);
     this.tabs.set(want);
@@ -199,7 +191,7 @@ export class MerchantPanel {
     const r = G.economy.buy(kind);
     if (r.ok) {
       const card = kind === 'potion' ? this.potion.el : this.scroll.el;
-      floatText(this.root, `+${r.n} ${kind === 'potion' ? 'Potion' : 'Scroll'}`, card.offsetLeft + card.offsetWidth / 2 + 8, card.offsetTop + 70);
+      floatText(this.root, `+${r.n} ${T(kind)}`, card.offsetLeft + card.offsetWidth / 2 + 8, card.offsetTop + 70);
     }
     this.render();
     return r;
@@ -207,14 +199,14 @@ export class MerchantPanel {
 
   buyItem(entry) {
     const r = G.economy.buy({ uid: entry.item.uid });
-    if (r.ok) G.ui.toast(`Bought ${r.item.name} for ${r.cost.toLocaleString('en-US')} gold`, 2);
+    if (r.ok) G.ui.toast(T('bought', { name: r.item.name, n: r.cost }), 2);
     this.host.refresh();
     return r;
   }
 
   buyBack(entry) {
     const r = G.economy.buyback(entry.item.uid);
-    if (r.ok) G.ui.toast(`Bought back ${r.item.name}`, 2);
+    if (r.ok) G.ui.toast(T('bought_back', { name: r.item.name }), 2);
     this.host.refresh();
     return r;
   }
@@ -223,8 +215,8 @@ export class MerchantPanel {
   sell(itemOrUid, loose = false) {
     const r = G.economy.sell(itemOrUid, { loose });
     if (r.ok) {
-      this.lastSold.textContent = `Sold ${r.item.name} · +${r.price.toLocaleString('en-US')} gold`;
-      floatText(this.root, `+${r.price.toLocaleString('en-US')} gold`, this.sellBox.offsetLeft + this.sellBox.offsetWidth / 2 + 8, this.sellBox.offsetTop + 60);
+      this.lastSold.textContent = T('sold', { name: r.item.name, n: r.price });
+      floatText(this.root, T('plus_gold', { n: r.price }), this.sellBox.offsetLeft + this.sellBox.offsetWidth / 2 + 8, this.sellBox.offsetTop + 60);
     }
     this.host.refresh();
     return r;
@@ -233,8 +225,8 @@ export class MerchantPanel {
   sellAll(rarity) {
     const r = G.economy.sellAll(rarity);
     if (r.ok) {
-      this.lastSold.textContent = `Sold ${r.n} ${rarity} item${r.n === 1 ? '' : 's'} · +${r.gold.toLocaleString('en-US')} gold`;
-      floatText(this.root, `+${r.gold.toLocaleString('en-US')} gold`, this.sellBox.offsetLeft + this.sellBox.offsetWidth / 2 + 8, this.sellBox.offsetTop + 60);
+      this.lastSold.textContent = T('sold_n', { c: r.n, n: r.gold });
+      floatText(this.root, T('plus_gold', { n: r.gold }), this.sellBox.offsetLeft + this.sellBox.offsetWidth / 2 + 8, this.sellBox.offsetTop + 60);
     }
     this.host.refresh();
     return r;
@@ -259,14 +251,13 @@ export class MerchantPanel {
     this.revealed = item;
     this._revealing = true;
     const st = this.stage;
-    const s = itemSize(item);
     st.style.setProperty('--rc', RC[item.rarity] || '#fff');
     this.sil.removeAttribute('src');
     this.revImg.removeAttribute('src');
-    this.host.icons.silhouette(item.visual?.model, s.w, s.h).then((url) => { if (url && this.revealed === item) this.sil.src = url; });
+    this.host.icons.silhouette(item.visual?.model, 2, 2).then((url) => { if (url && this.revealed === item) this.sil.src = url; });
     this.host.icons.apply(this.revImg, item);
     this.revName.textContent = item.name;
-    this.revType.textContent = `${item.rarity[0].toUpperCase() + item.rarity.slice(1)} ${G.items?.typeLabel ? G.items.typeLabel(item) : item.type} · ilvl ${item.ilvl}`;
+    this.revType.textContent = `${rarityName(item)} · ${typeName(item)}`;
     st.className = 'gm-stage';
     void st.offsetWidth;
     st.classList.add('veil');
@@ -278,7 +269,6 @@ export class MerchantPanel {
       if (item.rarity === 'legendary' || item.rarity === 'unique') G.audio?.play?.(item.rarity === 'unique' ? 'loot_drop_unique' : 'loot_drop_legendary');
       if (this._veiled) { this._veiled.style.opacity = ''; this._veiled = null; }
       G.ui.inventory?.bagGrid?.elementOf(item.uid)?.classList.add('fresh');
-      G.ui.toast(`Revealed: ${item.name}`, 2.2);
       this.render();
     }, 1250));
     this.render();
@@ -290,30 +280,30 @@ export class MerchantPanel {
     if (!eco || !G.character) return;
     const gold = G.inventory.gold;
     const P = eco.prices();
-    this.ledger.render();
     const i = this.tabs.i;
     if (i === 0) {
       this.stock.render();
       setPrice(this.potion.price, P.potion, gold);
       setPrice(this.scroll.price, P.scroll, gold);
       const pc = eco.potionCount(), cap = eco.potionCap();
-      this.potion.count.textContent = `Am Gürtel: ${pc} / ${cap}`;
+      this.potion.count.textContent = T('on_belt', { a: pc, b: cap });
       this.potion.btn.disabled = pc >= cap;
-      this.scroll.count.textContent = `Im Besitz: ${eco.scrolls} / 20`;
+      this.scroll.count.textContent = T('owned', { a: eco.scrolls });
       this.scroll.btn.disabled = eco.scrolls >= 20;
       const n = eco.stock().length;
       const nc = eco.salvageCandidates('common').length;
+      const nj = eco.junk().length;
+      this.sellJunk.disabled = !nj; this.sellJunk.textContent = G.t('inventory.sell_junk', { n: nj });
       this.sellCommon.disabled = !nc;
-      this.sellCommon.textContent = nc ? `Alle gewöhnlichen (${nc}) verkaufen` : 'Alle gewöhnlichen verkaufen';
-      this.foot.textContent = n ? `${n} Gegenstände · Neues Angebot nach nächster Reise` : 'Ausverkauft — Neues Angebot nach nächster Reise';
+      this.sellCommon.textContent = T('sell_common', { n: nc });
+      this.foot.textContent = T(n ? 'restock' : 'sold_out');
     } else if (i === 1) {
       this.bb.render();
       const n = eco.buybackList().length;
-      this.bbNote.innerHTML = n ? `Tamsin keeps the last <b>${n}</b> item${n === 1 ? '' : 's'} you sold. Click one to buy it back for what she paid.`
-        : 'Nothing sold yet. Items you sell appear here for a while — buy them back for what she paid.';
+      this.bbNote.textContent = T(n ? 'back_some' : 'back_none');
     } else {
       for (const b of this.opts) { setPrice(b._price, P.gamble[b._id], gold); b.disabled = !!this._revealing; }
-      this.gmInfo.innerHTML = `Item level <b>${eco.ilvl()}</b> · never common · the item goes straight into your bag.`;
+      this.gmInfo.innerHTML = T('gamble_note', { n: eco.ilvl() });
     }
   }
 }

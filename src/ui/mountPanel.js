@@ -329,8 +329,8 @@ export class MountPanel {
             const bagItems = [...(G.inventory?.items || [])];
             let moved = 0;
             for (const e of bagItems) {
-              if (e.item && G.animals?.hasMountRoomFor?.(e.item)) {
-                G.inventory.grid.remove(e.item.uid);
+              if (e.item && !e.item.fav && G.animals?.hasMountRoomFor?.(e.item)) {
+                G.inventory.remove(e.item.uid);
                 G.animals.addToMountStorage(e.item);
                 moved++;
               }

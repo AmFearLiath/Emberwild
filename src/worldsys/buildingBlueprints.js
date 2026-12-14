@@ -1,6 +1,7 @@
 // Blueprint Catalog & Modular 3D Kit Composer for the Emberwild 3D Building System ("Zitadelle & Weiler").
 // Uses authentic 3D meshes from env_town.glb, env_fields.glb, and env_props.glb, plus pure vector SVG icons.
 import * as THREE from 'three';
+import { permitted } from '../data/campaign.js';
 import { G } from '../core/G.js';
 import { cloneNode, PROPS_GLB, TOWN_GLB } from './common.js';
 import { buildCustomBlueprintMeshes, buildMergedHouse } from '../workshop/buildingAssembly.js';
@@ -3535,6 +3536,7 @@ export function getBlueprintById(id) {
 export function isBlueprintUnlocked(bpOrId, character = (typeof G !== 'undefined' ? G.character : null), settlement = (typeof G !== 'undefined' ? G.settlement : null)) {
   const bp = typeof bpOrId === 'string' ? getBlueprintById(bpOrId) : bpOrId;
   if (!bp) return false;
+  if (!permitted('plan:' + bp.id, character)) return false;
   if (!bp.unlock || bp.unlock.type === 'free') return true;
 
   // 1. Check if explicitly in character's unlocked list
@@ -3551,7 +3553,7 @@ export function isBlueprintUnlocked(bpOrId, character = (typeof G !== 'undefined
   if (bp.unlock.type === 'quest' && bp.unlock.id) {
     const qSystem = typeof G !== 'undefined' ? G.quests : null;
     if (qSystem?.state?.(bp.unlock.id) === 'done' || qSystem?.isComplete?.(bp.unlock.id) || qSystem?.isDone?.(bp.unlock.id)) return true;
-    if (character?.quests?.[bp.unlock.id]?.state === 'completed') return true;
+    if (['done', 'completed'].includes(character?.quests?.[bp.unlock.id]?.state)) return true;
   }
 
   // 3. Automated Settlement Town Tier check
@@ -3567,7 +3569,7 @@ export function isBlueprintUnlocked(bpOrId, character = (typeof G !== 'undefined
  * Unlocks a blueprint for the current character and emits event.
  */
 export function unlockBlueprint(bpId, character = (typeof G !== 'undefined' ? G.character : null)) {
-  if (!character) return false;
+  if (!character || !permitted('plan:' + bpId, character)) return false;
   if (!character.unlockedBlueprints) {
     character.unlockedBlueprints = [];
   }

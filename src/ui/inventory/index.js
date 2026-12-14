@@ -1,329 +1,303 @@
-// Inventory UI (Brief #9, #78, #81–#83, #87; pass-3 contract "Inventory UI"): panels `inventory` (I, also B while no
-// companion exists), `character` (C) — opening either shows both side by side, paper doll + stats left, bag right — and
-// `stash` (stash left, bag right; F2 / G.debug.openStash() until the town chest of pass 6). Owns the 3D icon cache, the
-// live hero portrait, drag & drop, tooltips and the HUD gold readout. G.ui.inventory = this; G.ui.itemTooltip.
+// Heldenansicht (I oder C): bildschirmfüllend, das Spiel hält an. Rechts immer das Inventar (satchel.js), links je nach Anlass
+//   'hero'   der Held auf seiner Bühne mit Ausrüstung und Werten (heroView.js, heroStage.js)
+//   'stash'  die Truhe, 'saddle' die Satteltaschen (chest.js)
+//   'shop'   Händler oder Schmied (ui/economy, meldet sich über `shop` an)
+// Für das Spiel bleiben es die Fenster 'inventory', 'character' und 'stash' von G.ui. G.ui.inventory = diese Klasse.
 import { G } from '../../core/G.js';
 import { ORDER } from '../../engine/core/gameLoop.js';
-import { el, injectCSS } from '../dom.js';
+import { el, loadCSS } from '../dom.js';
+import { getClass } from '../../data/classes.js';
+import { getDefaultClassPortrait } from '../../items/itemIcons.js';
 import { ItemIconRenderer } from './icons3d.js';
-import { HeroPortrait } from './portrait.js';
+import { HeroStage } from './heroStage.js';
+import { HeroView } from './heroView.js';
+import { Satchel } from './satchel.js';
+import { Chest } from './chest.js';
 import { DragController } from './drag.js';
-import { makePanel, injectPanelCSS } from './panelStyle.js';
-import { CharacterPanel } from './characterPanel.js';
-import { BagPanel } from './bagPanel.js';
-import { StashPanel } from './stashPanel.js';
 import { GoldHud } from './goldHud.js';
+import { setArtVars } from './panelStyle.js';
 import { coinURL } from './art.js';
 import { itemTooltip, hideItemTooltip, showItemTooltip as showTip, setTooltipCoin } from './tooltipView.js';
 
-export { showItemTooltip, hideItemTooltip } from './tooltipView.js';
-
-const SIZES = { char: [744, 590], bag: [556, 590], stash: [556, 690] };
+const t = (k, p) => G.t?.(k, p) ?? k;
+const GLOW = { common: '#e8dcc4', magic: '#6f8dff', rare: '#ffd54a', legendary: '#ff7a1a', unique: '#f0c060' };
 
 export class InventoryUI {
   constructor() {
-    injectPanelCSS();
-    // invisible prewarm (prewarm / _warmPortraitStep): nothing inside the ~transparent sheet may take the mouse
-    injectCSS('inv-warming', '#inv-sheet.inv-warming, #inv-sheet.inv-warming * { pointer-events: none !important; }');
+    loadCSS('inventory', './src/ui/styles/inventory.css?v=5');
+    setArtVars();
     setTooltipCoin(coinURL());
+    this.shop = null;          // ui/economy: {id(), target, label(), use(entry), host()}
+    this.saddle = false;
     this.icons = new ItemIconRenderer();
-    this.portrait = new HeroPortrait();
+    this.stage = new HeroStage();
     this.drag = new DragController(this);
-    this.sheet = el('div', { id: 'inv-sheet', class: 'empty' });
-    (document.getElementById('ui') || document.body).appendChild(this.sheet);
-    const close = (id) => () => G.ui.close(id);
-    const pc = makePanel('inv-char', 'Character', close('character'));
-    const pb = makePanel('inv-bag', 'Inventory', close('inventory'));
-    const ps = makePanel('inv-stash', 'Stash', close('stash'));
-    this.sheet.append(ps.root, pc.root, pb.root);
-    this.char = new CharacterPanel(this, pc);
-    this.doll = this.char;
-    this.bag = new BagPanel(this, pb);
-    this.bagGrid = this.bag.grid;
-    this.stash = new StashPanel(this, ps);
+    this.hero = new HeroView(this);
+    this.satchel = new Satchel(this);
+    this.side = new Chest(this);
+    this.bagGrid = this.satchel.grid;
+    this.shopHost = el('div', { class: 'iv-shop hidden' });
+
+    this.face = el('img', { class: 'iv-face', alt: '' });
+    this.nameEl = el('b'); this.lvlEl = el('span'); this.xp = el('i'); this.powerEl = el('div', { class: 'iv-power' }, el('b'), el('i'), el('span'));
+    this.left = el('div', { class: 'iv-left' }, this.hero.el, this.side.el, this.shopHost);
+    this.root = el('div', { id: 'inventory', class: 'iv interactive hidden' }, this.hero.svg,
+      el('header', { class: 'iv-head' }, this.face, el('div', { class: 'iv-who' }, this.nameEl, this.lvlEl, el('div', { class: 'iv-xp' }, this.xp)), this.powerEl),
+      this.left, this.satchel.el,
+      el('button', { class: 'iv-close', text: '×', onclick: () => this.closeAll() }));
+    (document.getElementById('ui') || document.body).appendChild(this.root);
+    this.root.addEventListener('contextmenu', (e) => e.preventDefault());
     this.goldHud = new GoldHud();
     this.dirty = true;
     this._linking = false;
-    this._register(pc.root, pb.root, ps.root);
+    this._register();
+
     const mark = () => { this.dirty = true; };
-    for (const ev of ['inventory:changed', 'stash:changed', 'item:equipped', 'item:unequipped', 'stats:changed', 'gold:changed',
-      'potion:changed', 'potion:drink', 'player:levelup', 'materials:changed', 'talents:changed']) G.events.on(ev, mark);
-    const fresh = (p) => { const it = p && p.item; if (it && it.uid) this.bagGrid.flash(it.uid); mark(); };
-    G.events.on('loot:picked', fresh);
-    G.events.on('item:pickup', fresh);
+    for (const ev of ['inventory:changed', 'stash:changed', 'mount:storageChanged', 'item:unequipped', 'stats:changed', 'gold:changed', 'potion:changed', 'potion:drink',
+      'player:levelup', 'materials:changed', 'talents:changed', 'locale:changed']) G.events.on(ev, mark);
+    G.events.on('locale:changed', () => { this.hero.relabel(); this.satchel.relabel(); });
+    G.events.on('item:equipped', ({ slot, item } = {}) => { this.stage.noteWorn(slot, item); this.stage.pulse(GLOW[item?.rarity]); mark(); });
+    G.events.on('item:unequipped', ({ slot } = {}) => this.stage.noteWorn(slot, null));
     G.events.on('state:changed', ({ to }) => { if (to === 'menu' || to === 'dead' || to === 'loading' || to === 'photo' || to === 'cinematic') this.closeAll(); });
-    G.events.on('item:equipped', () => this.portrait.prewarm());
-    // pass 3 lead: pay the sheet's first-open cost (style / layout / raster of the art, ~50 ms) and the first ground tooltip
-    // (~12 ms) once, invisibly, while the loading screen is still up (area:enter fires before it hides)
     G.events.on('area:enter', () => { if (G.character && G.state !== 'menu') this.prewarm(); });
     window.addEventListener('resize', () => this.layout());
   }
 
-  /** Prewarm helper: one invisible portrait render (the character panel is shown at ~0 opacity while it runs). */
-  _warmPortraitStep() {
-    const P = this.portrait;
-    this._warmPortrait--;
-    if (this.anyOpen() || P.renders > 0) { this._warmPortrait = 0; return; }
-    const els = ['inv-char', 'inv-bag'].map((id) => document.getElementById(id)).filter(Boolean);
-    const st = this.sheet.style;
-    st.opacity = '0.01'; this.sheet.classList.add('inv-warming');
-    this.sheet.classList.remove('empty');
-    for (const e of els) e.classList.remove('hidden');
-    const vis = P.visible;
-    P.visible = true;
-    try { P.render(); } catch (e) { /* warm-up only */ }
-    P.visible = vis;
-    if (P.renders > 0 || this._warmPortrait <= 0) {
-      this._warmPortrait = 0;
-      if (!this.anyOpen()) { for (const e of els) e.classList.add('hidden'); this.sheet.classList.add('empty'); }
-      st.opacity = ''; this.sheet.classList.remove('inv-warming');
-    }
-  }
-
-  /** Render the sheet + a tooltip once at ~0 opacity for two frames, then hide them again (no events, no sounds). */
-  prewarm() {
-    if (this._warm || !G.character || this.anyOpen() || G.params?.get('invwarm') === '0') return;
-    this._warm = true;
-    const els = ['inv-char', 'inv-bag'].map((id) => document.getElementById(id)).filter(Boolean);
-    const st = this.sheet.style;
-    st.opacity = '0.01'; this.sheet.classList.add('inv-warming');
-    this.sheet.classList.remove('empty');
-    for (const e of els) e.classList.remove('hidden');
-    try {
-      this.layout();
-      this.bag.render(); this.char.render();
-      const any = G.inventory.items[0]?.item || G.equipment.list()[0]?.item;
-      this._warmPortrait = 90;   // update(): render the portrait once (its first render costs ~17 ms) as soon as it compiled
-      if (any) {
-        showTip(any, { x: -2000, y: -2000 }, { context: 'bag' });
-        const tip = document.getElementById('item-tip');
-        if (tip) tip.style.opacity = '0.01';
-      }
-      void this.sheet.offsetHeight;
-    } catch (e) { /* warm-up only */ }
-    // three frames at ~1 % opacity: style, layout, raster and image upload all happen once (paint is skipped at 0)
-    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (!itemTooltip.visible || itemTooltip.context === 'bag') hideItemTooltip();
-      const tip = document.getElementById('item-tip');
-      if (tip) tip.style.opacity = '';
-      if (!this.anyOpen()) { for (const e of els) e.classList.add('hidden'); this.sheet.classList.add('empty'); }
-      st.opacity = ''; this.sheet.classList.remove('inv-warming');
-      this.layout();
-      this.dirty = true;
-    })));
-  }
-
-  _register(charEl, bagEl, stashEl) {
+  _register() {
     const link = (fn) => { if (this._linking) return; this._linking = true; try { fn(); } finally { this._linking = false; } };
-    G.ui.register('character', {
-      el: charEl, modal: false, pauses: false,
-      onOpen: () => { link(() => { G.ui.close('stash'); G.ui.open('inventory'); }); this.onShow(); },
-      onClose: () => { link(() => G.ui.close('inventory')); this.onHide(); },
-    });
-    G.ui.register('inventory', {
-      el: bagEl, modal: false, pauses: false,
-      onOpen: () => { link(() => { if (!G.ui.isOpen('stash') && !G.ui.isOpen('character')) G.ui.open('character'); }); this.onShow(); },
-      onClose: () => { link(() => { G.ui.close('character'); G.ui.close('stash'); }); this.onHide(); },
-    });
-    G.ui.register('stash', {
-      el: stashEl, modal: false, pauses: false,
-      onOpen: () => { link(() => { G.ui.close('character'); G.ui.open('inventory'); }); this.stash.setTab(this.stash.tab); this.preload(true); this.onShow(); },
-      onClose: () => { link(() => G.ui.close('inventory')); this.onHide(); },
-    });
+    const reg = (id, open, close) => G.ui.register(id, { modal: true, pauses: true, onOpen: () => { link(open); this.onShow(); }, onClose: () => { link(close); this.onShow(); } });
+    reg('character', () => { G.ui.close('stash'); G.ui.open('inventory'); }, () => G.ui.close('inventory'));
+    reg('inventory', () => { if (!G.ui.isOpen('stash')) G.ui.open('character'); }, () => { G.ui.close('character'); G.ui.close('stash'); });
+    reg('stash', () => { G.ui.close('character'); G.ui.open('inventory'); }, () => G.ui.close('inventory'));
   }
 
-  get stashTab() { return this.stash.tab; }
-  isCharOpen() { return G.ui.isOpen('character'); }
-  anyOpen() { return G.ui.isOpen('inventory') || G.ui.isOpen('character') || G.ui.isOpen('stash'); }
-  closeAll() { if (this.drag.hand) this.drag.cancel(); for (const id of ['stash', 'character', 'inventory']) G.ui.close(id); }
+  anyOpen() { return G.ui.isOpen('inventory'); }
+  mode() { return this.shop?.id() ? 'shop' : G.ui.isOpen('stash') ? 'stash' : this.saddle ? 'saddle' : 'hero'; }
+  closeAll() { this.drag.cancel(); for (const id of ['stash', 'character', 'inventory']) G.ui.close(id); }
 
+  /** Sichtbarkeit und Aufteilung an die offenen Fenster anpassen. */
   onShow() {
-    const any = this.anyOpen();
-    this.sheet.classList.toggle('empty', !any);
-    this.portrait.visible = this.isCharOpen();
-    if (this.portrait.visible) this.portrait.prewarm();
-    this.layout();
-    this.dirty = true;
-    this.renderAll();
-  }
-
-  onHide() {
-    if (this.drag.hand) this.drag.cancel();
+    const open = this.anyOpen(), mode = this.mode(), was = this._mode;
+    this.drag.cancel();
     hideItemTooltip();
-    this.onShow();
-  }
-
-  /** Scale + position the sheet: as large as fits (≤ 1.1), above the HUD bar while adventuring. */
-  layout() {
-    const W = window.innerWidth, H = window.innerHeight;
-    const stash = G.ui.isOpen('stash');
-    const left = stash ? SIZES.stash : SIZES.char;
-    const dw = left[0] + 12 + SIZES.bag[0];
-    const dh = Math.max(left[1], SIZES.bag[1]);
-    const hudS = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hud-s')) || 1;
-    const reserve = stash ? 0 : 184 * hudS;
-
-    // Check if the Top-HUD-Bar is visible (e.g. in Emberwatch) to prevent overlapping
-    const topBar = document.getElementById('crown-hud-bar');
-    const inTownWithTopBar = topBar && topBar.classList.contains('visible');
-    const topMargin = inTownWithTopBar ? 76 : 14;
-    const availH = Math.max(200, H - reserve - topMargin - 12);
-
-    let s = Math.min((W - 28) / dw, availH / dh, 1.1);
-    s = Math.max(0.5, s);
-    const top = Math.max(topMargin, topMargin + (availH - dh * s) / 2);
-    this.sheet.style.setProperty('--inv-s', s.toFixed(4));
-    this.sheet.style.setProperty('--inv-top', Math.round(top) + 'px');
-    this.scale = s;
-    // toasts ("Inventory full", "Requires level 18" …) move under the sheet while it is open, so panels never cover them
-    const de = document.documentElement;
-    de.classList.toggle('inv-open', this.anyOpen());
-    const below = top + dh * s + 8;
-    de.style.setProperty('--inv-bottom', Math.round(below + 96 < H ? below : Math.max(6, top - 92)) + 'px');
-  }
-
-  /** Every grid that can receive a drop right now. */
-  gridTargets() {
-    const out = [];
-    if (G.ui.isOpen('inventory')) out.push(this.bagGrid);
-    if (G.ui.isOpen('stash')) out.push(this.stash.grid);
-    return out;
-  }
-
-  /** Is a screen point over one of the open panels (not the world)? */
-  insidePanel(cx, cy) {
-    for (const id of ['inv-char', 'inv-bag', 'inv-stash']) {
-      const p = document.getElementById(id);
-      if (!p || p.classList.contains('hidden')) continue;
-      const r = p.getBoundingClientRect();
-      const pad = 26 * (this.scale || 1);   // the iron frame border counts as panel
-      if (cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad) return true;
+    document.documentElement.classList.toggle('iv-open', open);
+    this.root.classList.toggle('hidden', !open);
+    if (!open) {
+      if (this._mode) for (const e of G.inventory.items) delete e.fresh;
+      this._mode = null; this.saddle = false; this.satchel.sel = this.satchel.hot = this.bagGrid.selected = null; this.satchel.slot = null;
+      this.hero.trial = null; this.stage.hide();
+      return;
     }
-    return false;
+    this._mode = mode;
+    this.root.dataset.mode = mode;
+    this.hero.el.classList.toggle('hidden', mode !== 'hero');
+    this.hero.svg.classList.toggle('hidden', mode !== 'hero');
+    this.side.el.classList.toggle('hidden', mode !== 'stash' && mode !== 'saddle');
+    this.shopHost.classList.toggle('hidden', mode !== 'shop');
+    if (!was) { this.stage.show(); this.stage.settle(); this.hero._last = null; }
+    this.renderAll();
+    this.layout();
   }
 
-  onHandChanged(hand) {
-    this.char.onHand(hand);
-    this.dirty = true;
+  layout() {
+    if (!this.anyOpen()) return;
+    const L = this.left.getBoundingClientRect(), mode = this.mode();
+    if (mode === 'hero') this.hero.layout();
+    else if (mode === 'shop') {
+      const p = [...this.shopHost.children].find((c) => !c.classList.contains('hidden'));
+      if (p) this.shopHost.style.setProperty('--sc', Math.min(1.25, (L.width - 24) / p.offsetWidth, (L.height - 16) / p.offsetHeight).toFixed(4));
+      this.stage.place(-L.width, L.height * 0.6, L.height * 0.7);
+    } else {
+      const r = this.side.el.getBoundingClientRect(), gap = r.left - L.left;   // die Figur steht neben der Truhe, wenn Platz ist
+      if (gap > 170) this.stage.place(L.left + gap / 2, L.top + L.height * 0.52, Math.min(L.height * 0.78, gap * 1.9)); else this.stage.place(-400, L.height / 2, L.height * 0.7);
+    }
   }
 
   renderAll() {
     this.dirty = false;
-    if (!G.character) return;
-    if (G.ui.isOpen('inventory')) this.bag.render();
-    if (G.ui.isOpen('character')) this.char.render();
-    if (G.ui.isOpen('stash')) this.stash.render();
+    const c = G.character;
+    if (!c || !this.anyOpen()) return;
+    const mode = this.mode(), src = c.portrait || G.player?.portrait || getDefaultClassPortrait(c.cls), pr = G.progression;
+    if (this.face.getAttribute('src') !== src) this.face.src = src;
+    this.nameEl.textContent = c.name;
+    this.lvlEl.textContent = `${G.t?.(`create.classes.${c.cls}.name`) || getClass(c.cls).name} · ${t('map.level')} ${G.player?.level || c.level}`;
+    this.xp.style.width = `${((pr?.progress ?? 0) * 100).toFixed(1)}%`;
+    this.xp.parentElement.title = pr?.xpToNext ? t('inventory.xp_tip', { a: pr.xpInLevel, b: pr.xpToNext }) : '';
+    this.satchel.render();
+    if (mode === 'stash' || mode === 'saddle') this.side.render();
+    this.hero.render();
   }
 
-  // ------------------------------------------------------------------------------------------------ actions
-  /** Right-click on a bag item: equip it into its slot (displaced gear goes into the bag). */
-  equipFromBag(entry) {
-    if (!entry || !entry.item) return false;
-    const r = G.equipment.equip(entry.item, G.equipment.slotFor(entry.item));
+  setPower(v, d) {
+    const [b, i, s] = this.powerEl.children;
+    b.textContent = v; i.textContent = Math.round(d) ? `${d > 0 ? '+' : '−'}${Math.abs(Math.round(d))}` : ''; i.className = d > 0 ? 'up' : 'down'; s.textContent = t('item.power');
+  }
+
+  // ------------------------------------------------------------------------------------------------ Aktionen
+  deny(msg) { G.audio?.play?.('ui_error'); if (msg) G.ui.toast(msg); return false; }
+  _done(uid) { G.audio?.play?.('ui_drop'); this.renderAll(); if (uid) this.bagGrid.flash(uid); return true; }
+
+  hasSaddle() { const a = G.animals; return !!a?.getMountStorage && !this.shop?.id() && !G.ui.isOpen('stash') && (a.getMountStorage().length > 0 || !!a.getDesignatedMountId?.()); }
+  toggleSaddle() { this.saddle = !this.saddle; this.onShow(); }
+
+  /** Was Rechtsklick, Doppelklick und „E" gerade tun. */
+  useLabel() { const m = this.mode(); return m === 'shop' ? this.shop.label() : t(m === 'hero' ? 'inventory.act.equip' : 'inventory.act.store'); }
+  useFromBag(entry) {
+    if (!entry?.item) return false;
+    const m = this.mode();
+    if (m === 'shop') return this.shop.use(entry);
+    return m === 'hero' ? this.equip(entry.item) : this.store({ kind: 'bag', item: entry.item });
+  }
+
+  /** Anlegen, gleich woher das Stück kommt. Ringe am Helden tauschen die Hand. */
+  equip(item, slot, src) {
+    const E = G.equipment, kind = src?.kind || 'bag';
+    if (kind === 'equip') {
+      if (src.slot === slot) return false;
+      const d = E.data, other = d[slot];
+      d[slot] = item; if (other) d[src.slot] = other; else delete d[src.slot];
+      G.events.emit('inventory:changed', { reason: 'equip' });
+      return this._done();
+    }
+    const r = E.equip(item, slot || G.upgrades?.info(item)?.slot || E.slotFor(item), kind === 'bag' ? {} : { from: 'none' });
+    if (r.ok && kind !== 'bag') this._take(src);
     this.renderAll();
     return r.ok;
   }
 
-  /** Ctrl/Shift-click (or right-click in the stash): bag ↔ stash, paper doll → bag. */
+  unequip(slot) { const it = G.equipment.unequip(slot); return it ? this._done(it.uid) : false; }
+
+  /** Gegenstand aus seiner Quelle nehmen (ohne ihn irgendwo abzulegen). */
+  _take({ kind, item, slot }) {
+    if (kind === 'bag') return G.inventory.remove(item.uid);
+    if (kind === 'stash') return G.stash.remove(item.uid);
+    if (kind === 'mount') return G.animals.removeFromMountStorage(item.uid);
+    return G.equipment.unequip(slot, { bag: false, silent: true });
+  }
+
+  toBag(src) {
+    if (src.kind === 'equip') return this.unequip(src.slot);
+    if (!G.inventory.hasRoomFor(src.item)) return this.deny(t('inventory.msg.bag_full'));
+    if (!this._take(src)) return false;
+    G.inventory.add(src.item, {});
+    return this._done(src.item.uid);
+  }
+
+  /** In die offene Truhe oder die Satteltaschen. */
+  store(src, quiet = false) {
+    const mount = this.mode() === 'saddle', A = G.animals;
+    if (mount ? !A?.hasMountRoomFor?.(src.item) : !G.stash.hasRoom()) return quiet ? false : this.deny(t(mount ? 'inventory.msg.saddle_full' : 'inventory.msg.stash_full'));
+    if (!this._take(src)) return false;
+    if (mount) A.addToMountStorage(src.item);
+    else { const tab = G.stash.add(src.item, this.side.tab); if (tab !== this.side.tab && !quiet) this.side.setTab(tab); }
+    return quiet || this._done();
+  }
+
+  /** Alles einlagern, was nicht als „Behalten" markiert ist. */
+  storeAll() {
+    let n = 0;
+    for (const e of G.inventory.items.slice()) if (!e.item.fav && !e.item.quest && this.store({ kind: 'bag', item: e.item }, true)) n++;
+    if (!n) return this.deny(t('inventory.msg.nothing_moved'));
+    G.ui.toast(t('inventory.msg.stored', { n }));
+    return this._done();
+  }
+
+  takeAll() {
+    const kind = this.side.kind;
+    let n = 0;
+    for (const e of this.side.grid.items().slice()) { if (!G.inventory.free) break; this._take({ kind, item: e.item }); G.inventory.add(e.item, {}); n++; }
+    if (!n) return this.deny(t('inventory.msg.nothing_moved'));
+    G.ui.toast(t('inventory.msg.taken', { n }));
+    return this._done();
+  }
+
+  /** Strg- oder Umschalt-Klick: auf die andere Seite. */
   quickMove(src) {
-    const item = src.entry ? src.entry.item : src.item;
-    if (!item) return false;
-    const deny = (msg) => { G.audio?.play?.('ui_error'); if (msg) G.ui.toast(msg); return false; };
-    let ok = false;
-    if (src.kind === 'bag') {
-      if (G.ui?.mountPanel?.isOpen?.()) {
-        if (!G.animals?.hasMountRoomFor?.(item)) return deny('Die Satteltaschen sind voll!');
-        G.inventory.grid.remove(item.uid);
-        G.animals.addToMountStorage(item);
-        G.ui.mountPanel.render();
-        ok = true;
-      } else if (!G.ui.isOpen('stash')) {
-        return deny('Open the stash to store items');
-      } else {
-        if (!this._roomAnywhere(item)) return deny('The stash is full');
-        G.inventory.grid.remove(item.uid);
-        const tab = G.stash.add(item, this.stash.tab);
-        if (tab < 0) { G.inventory.grid.add(item); return deny('The stash is full'); }
-        if (tab !== this.stash.tab) this.stash.setTab(tab);
-        ok = true;
-      }
-    } else if (src.kind === 'mount') {
-      if (!G.inventory.hasRoomFor(item)) return deny('Dein Rucksack ist voll!');
-      G.animals?.removeFromMountStorage?.(item.uid);
-      ok = G.inventory.add(item);
-      if (ok) this.bagGrid.flash(item.uid);
-      G.ui?.mountPanel?.render?.();
-    } else if (src.kind === 'stash') {
-      if (!G.inventory.hasRoomFor(item)) return deny('Your inventory is full');
-      G.stash.remove(item.uid);
-      ok = G.inventory.add(item);
-      if (ok) this.bagGrid.flash(item.uid);
-    } else if (src.kind === 'equip') {
-      ok = !!G.equipment.unequip(src.slot);
+    const m = this.mode();
+    if (src.kind === 'stash' || src.kind === 'mount' || src.kind === 'equip') return this.toBag(src);
+    return m === 'hero' ? this.equip(src.item) : this.useFromBag({ item: src.item });
+  }
+
+  /** Neben dem Helden auf den Boden legen. */
+  toGround({ item, src }) {
+    const p = G.player;
+    if (!G.loot?.drop || !p) return this.deny(t('inventory.msg.no_drop'));
+    if (item.quest || item.fav) return this.deny(t(item.fav ? 'inventory.msg.fav' : 'inventory.msg.no_drop'));
+    let x = p.pos.x + Math.sin(p.rot) * 1.3, z = p.pos.z + Math.cos(p.rot) * 1.3;
+    const s = G.nav?.nearestWalkable?.(x, z, 0.3, 3);
+    if (s) { x = s.x; z = s.z; }
+    if (!this._take(src)) return false;
+    try { G.loot.drop(item, x, z, { fromX: p.pos.x, fromZ: p.pos.z, burst: false, fromPlayer: true }); } catch (e) {
+      console.error('[inventory] ground drop failed', e);
+      if (!G.inventory.add(item)) G.stash.add(item);
+      return this.deny(t('inventory.msg.no_drop'));
     }
-    if (ok) G.audio?.play?.('ui_drop');
-    this.renderAll();
-    return ok;
+    G.ui.toast(t('inventory.msg.dropped', { name: item.name }));
+    return this._done();
   }
 
-  _roomAnywhere(item) {
-    for (let i = 0; i < G.stash.count; i++) if (G.stash.grid(i).hasRoomFor(item)) return true;
-    return false;
+  // ------------------------------------------------------------------------------------------------ Verbindungen der Hälften
+  dropTargets() {
+    const m = this.mode(), out = [this.satchel.target];
+    if (m === 'hero') out.push(...this.hero.dropTargets());
+    else if (m === 'shop') out.push(this.shop.target);
+    else out.push(this.side.target);
+    return out;
+  }
+  onHand(hand) { this.hero.onHand(hand); this.hero.tryOn(hand && hand.src.kind !== 'equip' ? hand.item : null); }
+  filterSlot(slot) { this.satchel.setSlot(slot); }
+  /** Leerer Platz überfahren: passende Stücke im Inventar leuchten. */
+  suggest(slot) { for (const d of this.bagGrid.els.values()) d.classList.toggle('fits', !!slot && !G.equipment.reasonFor(d._entry.item, slot)); }
+
+  /** Symbole von allem, was der Held trägt, im Hintergrund laden. */
+  preload() {
+    clearTimeout(this._pre);
+    this._pre = setTimeout(() => { if (G.character) for (const it of [...G.equipment.list(), ...G.inventory.items]) this.icons.get(it.item); }, 3000);
   }
 
-  /** Queue icons of everything the hero carries (and the stash) so the first open is instant. */
-  preload(stash = false) {
-    if (!G.character) return;
-    for (const e of G.inventory.items) this.icons.get(e.item);
-    for (const { item } of G.equipment.list()) this.icons.get(item);
-    if (stash) for (const t of G.stash.tabs) for (const e of t) this.icons.get(e.item);
+  /** Beim Betreten eines Gebiets: Shader der Bühne übersetzen und die Kacheln einmal unsichtbar aufbauen. */
+  prewarm() {
+    this.stage.prewarm().catch((e) => console.warn('[inventory] prewarm', e));
+    if (!this._warm) { this._warm = true; setTimeout(() => { if (G.character && !this.anyOpen()) { this.satchel.render(); this.hero.render(); } }, 1200); }
   }
 
-  // ----------------------------------------------------------------------------------------------- per frame
+  // ------------------------------------------------------------------------------------------------ je Bild
   update(realDt) {
-    const inp = G.input;
-    if (G.state === 'playing' && inp) {
-      if (inp.pressed('inventory') || (!G.companion && inp.pressed('companion'))) {
-        inp.consume('inventory'); inp.consume('companion');
-        if (this.anyOpen()) this.closeAll(); else G.ui.open('inventory');
-      } else if (inp.pressed('character')) {
-        inp.consume('character');
-        if (G.ui.isOpen('character')) this.closeAll(); else G.ui.open('character');
-      }
+    const inp = G.input, open = this.anyOpen();
+    if (inp && (G.state === 'playing' || open)) {
+      const bag = inp.pressed('inventory') || (!G.companion && inp.pressed('companion'));
+      if (bag || inp.pressed('character')) {
+        for (const a of ['inventory', 'companion', 'character']) inp.consume(a);
+        if (open) this.closeAll(); else G.ui.open(bag ? 'inventory' : 'character');
+      } else if (open && !this.drag.hand) for (const [code, id] of [['KeyE', 'equip'], ['KeyF', 'fav'], ['KeyX', 'junk'], ['KeyG', 'drop']]) if (inp.keyPressed(code)) this.satchel.act(id);
     }
     this.icons.update();
-    if (this._warmPortrait > 0) this._warmPortraitStep();
     if (this.anyOpen()) {
       if (this.dirty) this.renderAll();
-      if (this.portrait.visible) this.portrait.render();
+      this.stage.update(realDt);
+      if (this._mode === 'hero') this.hero.update();
     }
     this.goldHud.update(realDt);
     this._groundTooltip();
   }
 
   /**
-   * Items on the ground use the same tooltip (Brief #78): while a loot label / drop is hovered (G.loot.labels.hovered),
-   * show its tooltip with the comparison next to the label. The loot system can also call showItemTooltip itself.
+   * Items on the ground use the same tooltip: while a loot label / drop is hovered (G.loot.labels.hovered), show its card
+   * next to the label. Hidden while the attack / move button is held; a drop's BODY (not its label) must be hovered for
+   * 250 ms; a drop that comes to a resting cursor stays quiet until the mouse moves.
    */
   _groundTooltip() {
-    const lab = G.loot && G.loot.labels;
-    const rec = lab && lab.hovered;
+    const lab = G.loot && G.loot.labels, rec = lab && lab.hovered;
     const cur = itemTooltip.visible ? this._groundRec : null;
-    // fix round 5: no big tooltip over a fight — hidden while the attack / move (LMB) or RMB is held, and a drop's BODY
-    // (not its label) must be hovered for 250 ms before its tooltip opens (a sweep across drops stays clean)
-    const now = performance.now();
-    // a drop that comes to a resting cursor (it landed there, or the camera followed the walking hero) is a passive
-    // hover: no tooltip until the mouse moves — the player did not point at it
-    const ms = G.input && G.input.mouse;
+    const now = performance.now(), ms = G.input && G.input.mouse;
     if (ms && (this._gmx === undefined || Math.abs(ms.x - this._gmx) + Math.abs(ms.y - this._gmy) > 2)) { this._gmx = ms.x; this._gmy = ms.y; this._gMoveT = now; }
     const recentMove = now - (this._gMoveT || 0) < 400;
     if (rec !== this._gHovRec) { this._gHovRec = rec; this._gHovT = now; this._gPassive = !!rec && !recentMove; }
     else if (this._gPassive && now - (this._gMoveT || 0) < 50) this._gPassive = false;
-    const wd = G.input && G.input.mouse.worldDown;
-    const kh = G.input && G.input.keys;
+    const wd = ms && ms.worldDown, kh = G.input && G.input.keys;
     const held = !!(wd && (wd[0] || wd[2])) || !!(kh && (kh.has('Mouse0') || kh.has('Mouse2')));
     const dwell = !!rec && !this._gPassive && ((lab && lab.hoveredLabel) || now - (this._gHovT || 0) >= 250);
-    const ok = rec && rec.item && rec.kind !== 'gold' && G.state === 'playing' && !this.drag.hand && G.input && !G.input.mouse.overUI && !held && dwell;
+    const ok = rec && rec.item && rec.kind !== 'gold' && G.state === 'playing' && ms && !ms.overUI && !held && dwell;
     if (!ok) {
       if (this._groundRec) { if (itemTooltip.visible && itemTooltip.context === 'ground') hideItemTooltip(); this._groundRec = null; }
       return;
@@ -331,8 +305,7 @@ export class InventoryUI {
     if (cur === rec && itemTooltip.item === rec.item) return;
     if (itemTooltip.visible && itemTooltip.context !== 'ground') return;
     const r = (lab.rects || []).find((q) => q.rec === rec);
-    const anchor = r ? { left: r.x, top: r.y, right: r.x + r.w, bottom: r.y + r.h, width: r.w, height: r.h } : { x: G.input.mouse.x, y: G.input.mouse.y };
-    showTip(rec.item, anchor, { context: 'ground' });
+    showTip(rec.item, r ? { left: r.x, top: r.y, right: r.x + r.w, bottom: r.y + r.h } : { x: ms.x, y: ms.y }, { context: 'ground' });
     this._groundRec = rec;
   }
 }

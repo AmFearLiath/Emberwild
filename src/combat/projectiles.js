@@ -73,7 +73,7 @@ const VIS = {
   iceShard: { glow: 0x9fdcff, intensity: 2.6, halo: [0x5aaaff, 0.9], light: 0x8fd0ff, trail: [['frost_sparkle|frost', 0.035, 1], ['chill_mist|', 0.09, 1]], impact: 'ice_shatter', sound: 'skill_shardstorm_impact', spin: 4 },
   marrowLance: { lit: true, emissive: 0x3a3428, halo: [0x6a6250, 1.0], trail: [['dust', 0.05, 1]], impact: 'bone', sound: 'skill_marrowLance_impact' },
   waterBolt: { glow: 0x5ad8c8, intensity: 2.8, halo: [0x2aa8a0, 1.2], light: 0x4ad0c0, trail: [['frost_sparkle|frost', 0.03, 1, 0x6ae0d0], ['chill_mist|', 0.08, 1, 0x3a9a90]], impact: 'water', sound: 'world_water_splash' },
-  bile: { lit: true, emissive: 0x2a4a08, halo: [0x6a9a1a, 1.1], trail: [['poison_mist|smoke', 0.05, 1]], impact: 'poison', sound: 'boss_mother_bile', decal: 'poison' },
+  bile: { lit: true, emissive: 0x2a4a08, halo: [0x6a9a1a, 1.1], trail: [['poison_mist|smoke', 0.05, 1]], impact: 'poison', sound: 'boss_bile', decal: 'poison' },
   crow: { lit: true, emissive: 0x0a080a, trail: [['smoke', 0.12, 1]], impact: 'shadow', sound: null, flap: true },
   orb: { glow: 0xb070ff, intensity: 3.2, halo: [0x8a40e0, 1.2], light: 0xa060ff, trail: [['weaken_wisp|shadow', 0.03, 1]], impact: 'shadow', sound: 'hit_magic' },
 };

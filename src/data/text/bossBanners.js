@@ -15,8 +15,8 @@ export const BOSS_BANNERS = {
   },
   motherDrowned: {
     id: 'motherDrowned', name: 'Nereth', title: 'die Flutwächterin', kind: 'boss', area: 'catacombs',
-    intro: 'Wer das Archiv betritt, ertrinkt im Wissen. Ich lasse niemanden durch.',
-    phases: { 2: 'Die Flutkammer läuft voll.', 3: 'Nereth versinkt im dunklen Wasser.' },
+    intro: 'Sie brachte ihm jeden Abend eine Kerze. Dann bat er sie, das Wasser zu rufen.',
+    phases: { 2: 'Die Flutkammer läuft voll.', 3: 'Alle Lichter gehen aus. Nur ihre Kerze brennt noch.' },
     death: 'Das Wasser kommt zur Ruhe. Zum ersten Mal seit dem Bruch sinkt der Pegel.',
     color: '#7fd0c0',
   },

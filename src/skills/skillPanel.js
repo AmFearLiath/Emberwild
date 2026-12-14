@@ -96,7 +96,8 @@ export class SkillPanel {
       const c2 = S._cdFor(def);
       cd = c2 > 0 ? `${num(c2 >= 10 ? Math.round(c2) : +c2.toFixed(1))} s` : T('none');
     }
-    return { id, def, foreign: !!meta.cls && meta.cls !== G.character?.cls, name: G.t?.(`skills.${id}.name`) || def?.name || meta.name || id, unlock, locked: lv < unlock, element: def?.element || meta.element || 'physical', cost, cd, rank,
+    const story = G.unlocks?.lock?.('skill:' + id);
+    return { id, def, story, foreign: !!meta.cls && meta.cls !== G.character?.cls, name: G.t?.(`skills.${id}.name`) || def?.name || meta.name || id, unlock, locked: lv < unlock || !!story, element: def?.element || meta.element || 'physical', cost, cd, rank,
       desc: (def && S.describe(id)) || skillText(id), available: !!def };
   }
 
@@ -140,7 +141,7 @@ export class SkillPanel {
         title: m.text,
       }, el('i'), m.talent ? m.talent.name : (m.legendaries[0] || m.mod), el('b', { text: T(m.kind === 'talent' ? 'tag_talent' : 'tag_item') }))));
       const lines = inf.locked
-        ? [el('div', { class: 'ln lock', text: T('unlocks_at', { level: inf.unlock }) }), el('div', { class: 'ln', text: inf.available ? `${inf.cost}` : '' })]
+        ? [el('div', { class: 'ln lock', text: inf.story || T('unlocks_at', { level: inf.unlock }) }), el('div', { class: 'ln', text: inf.available ? `${inf.cost}` : '' })]
         : [el('div', { class: 'ln', html: `<span class="c">${inf.cost}</span>` }), el('div', { class: 'ln', text: inf.foreign ? T('foreign') : inf.cd === T('none') || inf.cd === '—' ? T('no_cd') : `${T('cooldown')} ${inf.cd}` })];
       const icw = el('div', { class: 'icw' }, iconElement(s.id, 64, 52), where >= 0 ? el('span', { class: 'kb', text: S._keyLabel(where) }) : null);
       const card = el('div', {
@@ -175,7 +176,7 @@ export class SkillPanel {
     this.detailEl.appendChild(el('div', { class: 'sd-stats' }, stat(tCost, inf.cost), stat(tCd, inf.cd), stat(tRank, String(inf.rank)), stat(tUnlock, String(inf.unlock))));
     const scroll = el('div', { class: 'sd-scroll' });
     const desc = el('div', { class: 'sd-desc' });
-    if (inf.locked) desc.appendChild(el('div', { class: 'sd-lock', text: T('locked', { level: inf.unlock }) }));
+    if (inf.locked) desc.appendChild(el('div', { class: 'sd-lock', text: inf.story || T('locked', { level: inf.unlock }) }));
     if (!inf.available) desc.appendChild(el('div', { class: 'sd-lock', text: T('unavailable') }));
     desc.appendChild(document.createTextNode(inf.desc));
     scroll.appendChild(desc);

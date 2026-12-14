@@ -93,7 +93,7 @@ export function formatStat(key, value, skillNameLookup) {
   switch (m.fmt) {
     case 'pct': return `${sign}${fmtNum(abs)}% ${label}`;
     case 'dec': return key === 'lifeSteal' ? `${sign}${fmtNum(abs, true)}% ${label}` : `${sign}${fmtNum(abs, true)} ${label}`;
-    case 'rank': return `${sign}${abs} ${G.t?.('stats.to_skill') || 'zu'} ${label}`;
+    case 'rank': return `${sign}${abs} ${(typeof G !== 'undefined' && G.t?.('stats.to_skill')) || 'to'} ${label}`;
     default: return `${sign}${abs} ${label}`;
   }
 }

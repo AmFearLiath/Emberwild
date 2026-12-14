@@ -77,7 +77,7 @@ export class AutoLootCoordinator {
     const L = G.loot;
     if (L) {
       // 2. High-rarity equipment & items
-      const hasBagSpace = !G.character?.inventory || G.character.inventory.length < (G.character.inventoryCapacity || 40);
+      const hasBagSpace = !G.inventory || G.inventory.free > 0;
       if (hasBagSpace && L.items?.length) {
         for (const itemRec of L.items) {
           if (!itemRec || itemRec.removed || itemRec.phase === 'wait' || itemRec.phase === 'pick') continue;

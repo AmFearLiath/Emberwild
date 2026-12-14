@@ -249,7 +249,7 @@ async function boot() {
   installDialogue(); // G.dialogue + panel 'dialogue' (src/ui/dialogue.js)
   installEconomy(loop); // G.economy + panels merchant / blacksmith / healer + HUD scroll count (after installInventory: reuses its sheet)
   installProgression(loop); // G.difficulty + G.quests (ORDER.quests) + quest log J, HUD tracker, markers, difficulty selector, ending (src/quests/install.js)
-  installBosses(loop); // G.bosses (ORDER.monsters + 2): Corvin Thale, Mother of the Drowned, Varkhul, rift guardians (src/bosses/)
+  installBosses(loop); // G.bosses (ORDER.monsters + 2): Corvin Thale, Nereth, Ormrath, Varkhul, rift guardians (src/bosses/)
   installInteractKey(loop);
   installWorldsys(loop); // G.interact, G.waypoints (+ panel 'waypoints'), G.portal (T), G.destructibles, G.chests, G.shrines, G.weather (src/worldsys/)
 

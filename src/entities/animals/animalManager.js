@@ -352,8 +352,15 @@ export class AnimalManager {
     }
   }
 
+  villageYield(animal) {
+    const tier = Math.max(1, Math.min(4, animal.tier || 1));
+    const rarity = Math.max(0, ['common', 'magic', 'rare', 'legendary', 'unique'].indexOf(animal.rarity));
+    return { gold: 12 + tier * 8 + rarity * 5, essence: tier + rarity, food: 4 + tier * 2 };
+  }
+
   transferTamedAnimal(animal, destination, opts = {}) {
-    if (!animal) return;
+    if (!animal || animal.transferred || !['stables', 'breeding', 'slaughterhouse'].includes(destination)) return;
+    animal.transferred = true;
     const stabled = this.getStabledAnimals();
     const rName = ANIMAL_RARITIES[animal.rarity]?.name || 'Gewöhnlich';
 
@@ -391,15 +398,10 @@ export class AnimalManager {
       G.audio?.play?.('ui_confirm');
       G.ui?.toast?.(`🧬 ${animal.name} steht ab sofort im Bestiarium für Zucht & Kreuzung bereit!`, 4.0);
     } else if (destination === 'slaughterhouse') {
-      const rMul = ANIMAL_RARITIES[animal.rarity]?.speedMul || 1.0;
-      const goldYield = Math.round(100 * animal.tier * rMul);
-      const essenceYield = Math.round(50 * animal.tier * rMul);
-      const woodYield = 30 * animal.tier;
-      const stoneYield = 30 * animal.tier;
-
-      G.settlement?.addResources?.({ gold: goldYield, essence: essenceYield, wood: woodYield, stone: stoneYield });
+      const yieldData = this.villageYield(animal);
+      G.settlement.addResources(yieldData);
       G.audio?.play?.('ui_confirm');
-      G.ui?.toast?.(`🥩 ${animal.name} der Dorfwirtschaft übergeben: +${goldYield} 🪙 Gold, +${essenceYield} 🌿 Essenz, +Fleisch & Leder für Hallstein!`, 4.5);
+      G.ui?.toast?.(`${animal.name} · +${yieldData.gold} Gold · +${yieldData.essence} Essenz · +${yieldData.food} Nahrung`, 4.5);
     }
 
     // Effect on removal
@@ -639,11 +641,29 @@ export class AnimalManager {
     return st.creatures;
   }
 
+  breedingStatus(a, b, catalyst = false) {
+    const en = G.i18n?.getLocale?.() === 'en';
+    const research = c => G.character?.bestiary?.species?.[c?.speciesId]?.level || 1;
+    const knowledge = Math.min(research(a), research(b));
+    const legacy = !G.character?.unlocks?.campaign || G.character.unlocks.all;
+    const lock = id => G.unlocks?.lock?.(id);
+    const tier = legacy || (knowledge >= 5 && !lock('breed4')) ? 4 : knowledge >= 2 ? 3 : 2;
+    const cost = { food: knowledge >= 4 ? 6 : 8, essence: catalyst ? 5 : 0 };
+    const reason = lock('breed') || (catalyst && (lock('catalyst') || (!legacy && knowledge < 3 &&
+      (en ? 'Research both species to level 3' : 'Beide Arten bis Stufe 3 erforschen')))) ||
+      (!G.settlement?.canAfford(cost) && (en ? 'Insufficient supplies' : 'Vorräte fehlen'));
+    const info = en ? `Tier ≤ ${tier} · ${cost.food} food · ${cost.essence} essence`
+      : `Rang ≤ ${tier} · ${cost.food} Nahrung · ${cost.essence} Essenz`;
+    return { tier, cost, reason, info };
+  }
+
   breedStabled(parentAId, parentBId, useEssence = false) {
     const list = this.getStabledAnimals();
     const pA = list.find((c) => c.id === parentAId);
     const pB = list.find((c) => c.id === parentBId);
-    if (!pA || !pB) return null;
+    if (!pA || !pB || pA === pB || !parentAId || !parentBId) return null;
+    const status = this.breedingStatus(pA, pB, useEssence);
+    if (status.reason) return null;
 
     const speciesId = Math.random() < 0.5 ? pA.speciesId : pB.speciesId;
     const { genetics, newMutation } = breedCreatures(pA, pB, { catalystEssence: useEssence });
@@ -655,10 +675,10 @@ export class AnimalManager {
       name = `${mutName} ${speciesDef.name}`;
     }
 
-    const newbornTier = Math.min(4, Math.max(pA.tier || 1, pB.tier || 1) + (Math.random() < 0.35 ? 1 : 0));
+    const newbornTier = Math.min(status.tier, Math.max(pA.tier || 1, pB.tier || 1) + (Math.random() < 0.35 ? 1 : 0));
     const rarityPool = ['common', 'magic', 'rare', 'legendary', 'unique'];
     const pMaxRIdx = Math.max(rarityPool.indexOf(pA.rarity || 'common'), rarityPool.indexOf(pB.rarity || 'common'));
-    const newbornRarity = rarityPool[Math.min(4, pMaxRIdx + (newMutation ? 1 : 0))];
+    const newbornRarity = rarityPool[Math.min(status.tier - 1, pMaxRIdx + (newMutation ? 1 : 0))];
 
     const newborn = {
       id: `creature_${Math.random().toString(36).slice(2, 9)}`,
@@ -670,7 +690,9 @@ export class AnimalManager {
       genetics: genetics.toJSON(),
     };
 
+    G.settlement.spendResources(status.cost);
     list.push(newborn);
+    G.save?.write?.('stables');
     G.events?.emit('stables:updated', { newborn, list });
     return { newborn, newMutation };
   }

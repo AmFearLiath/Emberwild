@@ -122,7 +122,7 @@ export class SkillSystem {
     const bar = this.bar;
     const fresh = [];
     for (const s of SKILLS[c.cls] || []) {
-      if (s.unlock > p.level || this.known.has(s.id)) continue;
+      if (s.unlock > p.level || this.known.has(s.id) || !this.usable(s.id)) continue;
       this.known.add(s.id);
       fresh.push(s.id);
       if (!bar.includes(s.id)) { const i = bar.indexOf(null); if (i >= 0) bar[i] = s.id; }
@@ -142,7 +142,7 @@ export class SkillSystem {
   assign(slot, id) {
     const bar = this.bar;
     if (slot < 0 || slot > 5) return false;
-    if (id && (!this.defs.has(id) || !this.usable(id))) return false;
+    if (id && !this.isUnlocked(id)) return false;
     const prev = bar[slot];
     const at = id ? bar.indexOf(id) : -1;
     if (at >= 0 && at !== slot) bar[at] = prev;
@@ -156,7 +156,7 @@ export class SkillSystem {
   /** Gehört die Fähigkeit zum Pfad des Helden, oder hat er sie über Vaeliths Faden gelernt? */
   usable(id) {
     const d = this.defs.get(id), c = G.character;
-    return !!d && (!c || d.cls === c.cls || !!G.talents?.foreign(id));
+    return !!d && !G.unlocks?.lock?.("skill:" + id) && (!c || d.cls === c.cls || !!G.talents?.foreign(id));
   }
 
   /** Alle Fähigkeiten des Helden: die seines Pfades und die fremden. */
@@ -221,7 +221,7 @@ export class SkillSystem {
       e.channel = !!d.channel;
       e.affordable = !p || p.resource + 1e-6 >= this.costOf(d, rank);
       e.active = !!((this.chan && this.chan.def === d) || (d.isActive && d.isActive()));
-      e.locked = !p || p.level < d.unlockLevel;
+      e.locked = !p || !this.isUnlocked(id);
       e.unlock = d.unlockLevel; e.rank = rank;
     }
     return out;
@@ -299,6 +299,7 @@ export class SkillSystem {
     const def = this.defs.get(id);
     const p = G.player;
     if (!def || !p || !p.alive) return false;
+    if (!this.usable(id)) return false;
     if (!opts.force && !this._ready(def, opts.interrupt || false)) return false;
     if (opts.force && (p.level < def.unlockLevel && !opts.ignoreLevel)) return false;
     // generic pre-cast check (pass 3, added for the Gravecaller): def.canCast(point, target, opts) === false refuses the cast
@@ -468,7 +469,7 @@ export class SkillSystem {
     if (lab && lab.hoveredLabel && lab.hovered && lab.hovered.kind !== 'gold' && !lab.hovered.removed) return false;
     const id = this.bar[0];
     const def = id && this.defs.get(id);
-    if (!def || G.player.level < def.unlockLevel) return false;
+    if (!def || !this.isUnlocked(def.id)) return false;
     const t = this._enemyAt(e.x, e.z);
     if (!t) return false;
     this._setAttack({ target: t, t: 0, bestD: Infinity, since: 0 });
@@ -492,7 +493,7 @@ export class SkillSystem {
     const def = this.defs.get(id);
     const p = G.player;
     if (!def) return false;
-    if (p.level < def.unlockLevel) { if (pressed) this._deny('locked'); return false; }
+    if (!this.isUnlocked(def.id)) { if (pressed) this._deny('locked'); return false; }
     if (this.chan && this.chan.def === def) return true;
     const cdLeft = this.cds.get(id) || 0;
     if (cdLeft > 0) { if (pressed) this._deny('cooldown'); return false; }
@@ -585,7 +586,7 @@ export class SkillSystem {
   /** LMB attack mode: walk into range of the target and use the LMB skill while held. */
   _pursue(dt, def) {
     const p = G.player, at = this.attack, inp = G.input;
-    if (!def || p.level < def.unlockLevel) { this._setAttack(null); return; }
+    if (!def || !this.isUnlocked(def.id)) { this._setAttack(null); return; }
     at.t += dt;
     const hov = this._hovered();
     if (hov && hov !== at.target) { at.target = hov; at.bestD = Infinity; at.since = 0; }

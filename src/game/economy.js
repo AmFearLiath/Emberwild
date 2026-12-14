@@ -25,22 +25,23 @@ import { sellValue, buyValue, repairCost, salvage as salvageYield, rerollCost, g
 import { potionPrice, scrollPrice, POTION_CAP, GAMBLE_OPTIONS } from '../data/economy.js';
 import { respecCost } from '../data/talents.js';
 import { getDifficulty } from '../data/difficulty.js';
-import { Grid } from '../inventory/grid.js';
+import { Pack } from '../inventory/pack.js';
 import { affixText } from '../items/tooltip.js';
+
+const T = (k, p) => G.t?.(`shop.${k}`, p) || k;
 
 export const SCROLL_START = 3;
 export const SCROLL_CAP = 20;
-export const BUYBACK_MAX = 8;
-export const STOCK_COLS = 10;
-export const STOCK_ROWS = 6;
+export const BUYBACK_MAX = 18;
+export const STOCK_SLOTS = 18;
 const STOCK_REFRESH_S = 6 * 60;   // stock rotates when the hero comes back to town after 6 min of play (or a new level)
 const STOCK_PLAN = ['rare', 'magic', 'magic', 'rare', 'magic', 'magic', 'rare', 'magic', 'magic', 'magic', 'rare', 'magic'];
 
 export class Economy {
   constructor() {
     this.counters = { bought: 0, sold: 0, salvaged: 0, repaired: 0, rerolled: 0, gambled: 0, healed: 0, refused: 0 };
-    this.stockGrid = new Grid(STOCK_COLS, STOCK_ROWS, () => this.state()?.stock?.entries || null, () => this.changed('stock'));
-    this.buybackGrid = new Grid(STOCK_COLS, STOCK_ROWS, () => this._buybackEntries(), null);
+    this.stockGrid = new Pack(STOCK_SLOTS, () => this.state()?.stock?.entries || null, () => this.changed('stock'));
+    this.buybackGrid = new Pack(BUYBACK_MAX, () => this._buybackEntries());
     this._bbCache = { key: '', entries: [] };
   }
 
@@ -196,10 +197,10 @@ export class Economy {
     if (kind === 'potion') {
       const n = Math.max(1, (entry && entry.n) | 0 || 1);
       const room = this.potionCap() - this.potionCount();
-      if (room <= 0) return this._fail(`Your potion belt is full (${this.potionCap()})`);
+      if (room <= 0) return this._fail(T('belt_full', { n: this.potionCap() }));
       const k = Math.min(n, room);
       const cost = k * potionPrice(this.level());
-      if (!this._pay(cost)) return this._fail('Not enough gold');
+      if (!this._pay(cost)) return this._fail(T('no_gold'));
       if (G.potions) G.potions.add(k);
       else { G.character.potions = (G.character.potions | 0) + k; G.events.emit('potion:changed', { count: G.character.potions }); }
       return this._bought('potion', cost, { n: k });
@@ -207,21 +208,21 @@ export class Economy {
     if (kind === 'scroll') {
       const n = Math.max(1, (entry && entry.n) | 0 || 1);
       const room = SCROLL_CAP - this.scrolls;
-      if (room <= 0) return this._fail(`You cannot carry more than ${SCROLL_CAP} scrolls`);
+      if (room <= 0) return this._fail(T('scrolls_full', { n: SCROLL_CAP }));
       const k = Math.min(n, room);
       const cost = k * scrollPrice(this.level());
-      if (!this._pay(cost)) return this._fail('Not enough gold');
+      if (!this._pay(cost)) return this._fail(T('no_gold'));
       this.addScrolls(k);
       return this._bought('scroll', cost, { n: k });
     }
     const uid = typeof entry === 'string' ? entry : entry && entry.uid;
     const se = uid && this.stockGrid.find(uid);
-    if (!se) return this._fail('That item is no longer for sale');
+    if (!se) return this._fail(T('gone'));
     const item = se.item;
     const cost = this.stockPrice(item);
-    if (this.gold < cost) return this._fail('Not enough gold');
-    if (!G.inventory.hasRoomFor(item)) return this._fail('Not enough room in your inventory');
-    if (!this._pay(cost)) return this._fail('Not enough gold');
+    if (this.gold < cost) return this._fail(T('no_gold'));
+    if (!G.inventory.hasRoomFor(item)) return this._fail(T('no_room'));
+    if (!this._pay(cost)) return this._fail(T('no_gold'));
     this.stockGrid.remove(uid);
     G.inventory.add(item);
     G.ui?.inventory?.bagGrid?.flash?.(item.uid);
@@ -243,11 +244,12 @@ export class Economy {
     if (uidOrItem && typeof uidOrItem === 'object' && opts.loose) item = uidOrItem;
     else {
       const loc = this.locate(uidOrItem);
-      if (!loc) return this._fail('Nothing to sell');
-      if (loc.where !== 'bag') return this._fail('Take it off before selling it');
+      if (!loc) return this._fail(T('nothing_sell'));
+      if (loc.where !== 'bag') return this._fail(T('take_off'));
       item = loc.item;
     }
-    if (item.quest || item.noSell) return this._fail('Tamsin will not buy that');
+    if (item.quest || item.noSell) return this._fail(T('refuse_buy'));
+    if (item.fav) return this._fail(G.t('inventory.msg.fav'));
     const price = sellValue(item);
     if (!opts.loose) G.inventory.remove(item.uid);
     G.inventory.addGold(price, 'sell');
@@ -261,10 +263,10 @@ export class Economy {
     return { ok: true, price, item };
   }
 
-  /** Sell every bag item of a rarity (never ▲ upgrades). → {ok, n, gold} */
+  /** Sell every bag item of a rarity (never ▲ upgrades or favourites), or everything marked as junk ('junk'). → {ok, n, gold} */
   sellAll(rarity = 'common') {
-    const list = this.salvageCandidates(rarity);
-    if (!list.length) return this._fail(`No ${rarity} items to sell`);
+    const list = rarity === 'junk' ? this.junk() : this.salvageCandidates(rarity);
+    if (!list.length) return this._fail(T('nothing_sell'));
     let gold = 0;
     const e = this.state();
     for (const item of list) {
@@ -284,15 +286,12 @@ export class Economy {
 
   buybackList() { return this.state()?.buyback || []; }
 
-  /** Entries for the buy-back grid (auto-laid out, cached per list state). */
+  /** Entries for the buy-back shelf (cached per list state). */
   _buybackEntries() {
     const list = this.buybackList();
     const key = list.map((b) => b.item.uid).join(',');
     if (key !== this._bbCache.key) {
-      const entries = [];
-      const g = new Grid(STOCK_COLS, STOCK_ROWS, () => entries, null);
-      for (const b of list) g.add(b.item);
-      this._bbCache = { key, entries };
+      this._bbCache = { key, entries: list.map((b) => ({ item: b.item })) };
     }
     return this._bbCache.entries;
   }
@@ -301,11 +300,11 @@ export class Economy {
     if (!G.character) return this._fail('No hero', true);
     const e = this.state();
     const i = e.buyback.findIndex((b) => b.item.uid === uid);
-    if (i < 0) return this._fail('That item is gone');
+    if (i < 0) return this._fail(T('gone'));
     const { item, price } = e.buyback[i];
-    if (this.gold < price) return this._fail('Not enough gold');
-    if (!G.inventory.hasRoomFor(item)) return this._fail('Not enough room in your inventory');
-    if (!this._pay(price)) return this._fail('Not enough gold');
+    if (this.gold < price) return this._fail(T('no_gold'));
+    if (!G.inventory.hasRoomFor(item)) return this._fail(T('no_room'));
+    if (!this._pay(price)) return this._fail(T('no_gold'));
     e.buyback.splice(i, 1);
     G.inventory.add(item);
     G.ui?.inventory?.bagGrid?.flash?.(item.uid);
@@ -320,16 +319,16 @@ export class Economy {
     if (!G.character || !G.inventory) return this._fail('No hero', true);
     const opt = GAMBLE_OPTIONS.find((o) => o.id === slot) || GAMBLE_OPTIONS[0];
     const cost = this.gambleCost(opt.id);
-    if (this.gold < cost) return this._fail('Not enough gold');
+    if (this.gold < cost) return this._fail(T('no_gold'));
     const e = this.state();
     const rng = makeRng(`gamble:${G.character.seed}:${e.gambles}`);
     let item;
     try { item = gambleItem(opt.id, this.ilvl(), rng, { cls: rng.next() < 0.75 ? G.character.cls : undefined }); } catch (err) {
       console.error('[economy] gamble failed', err);
-      return this._fail('Tamsin shakes her head: not today');
+      return this._fail(T('not_today'));
     }
-    if (!G.inventory.hasRoomFor(item)) return this._fail('Not enough room in your inventory');
-    if (!this._pay(cost)) return this._fail('Not enough gold');
+    if (!G.inventory.hasRoomFor(item)) return this._fail(T('no_room'));
+    if (!this._pay(cost)) return this._fail(T('no_gold'));
     e.gambles++;
     G.inventory.add(item);
     this.counters.gambled++;
@@ -344,10 +343,11 @@ export class Economy {
   salvage(uid, opts = {}) {
     if (!G.character) return this._fail('No hero', true);
     const loc = this.locate(uid);
-    if (!loc) return this._fail('Nothing to salvage');
-    if (loc.where !== 'bag') return this._fail('Take it off before salvaging it');
+    if (!loc) return this._fail(T('nothing_salvage'));
+    if (loc.where !== 'bag') return this._fail(T('take_off'));
     const item = loc.item;
-    if (item.quest) return this._fail('Hedda will not break that');
+    if (item.quest) return this._fail(T('refuse_break'));
+    if (item.fav) return this._fail(G.t('inventory.msg.fav'));
     const mats = salvageYield(item);
     G.inventory.remove(item.uid);
     this._addMats(mats);
@@ -361,7 +361,7 @@ export class Economy {
   /** Salvage every bag item of a rarity (never items that are upgrades ▲). → {ok, n, mats} */
   salvageAll(rarity = 'common') {
     const list = this.salvageCandidates(rarity);
-    if (!list.length) return this._fail(`No ${rarity} items to salvage`);
+    if (!list.length) return this._fail(T('nothing_salvage'));
     const sum = { scrap: 0, dust: 0, embers: 0 };
     for (const it of list) {
       const r = this.salvage(it.uid, { quiet: true, noSave: true });
@@ -373,9 +373,12 @@ export class Economy {
     return { ok: true, n: list.length, mats: sum };
   }
 
+  /** Im Inventar als Plunder markierte Gegenstände. */
+  junk() { return (G.inventory?.items || []).map((e) => e.item).filter((it) => it && it.junk && !it.fav && !it.quest && !it.noSell); }
+
   salvageCandidates(rarity) {
     if (!G.inventory) return [];
-    return G.inventory.items.map((e) => e.item).filter((it) => it && it.rarity === rarity && !it.quest && !(G.upgrades && G.upgrades.isUpgrade(it)));
+    return G.inventory.items.map((e) => e.item).filter((it) => it && it.rarity === rarity && !it.quest && !it.fav && !(G.upgrades && G.upgrades.isUpgrade(it)));
   }
 
   /** Damaged items (equipped first, then the bag): [{item, where, slot?, cost}] */
@@ -402,17 +405,17 @@ export class Economy {
     let list;
     if (target === 'all') {
       list = this.damaged();
-      if (!list.length) return this._fail('Nothing needs repair');
+      if (!list.length) return this._fail(T('no_repair'));
     } else {
       const loc = this.locate(target);
-      if (!loc) return this._fail('Nothing to repair');
+      if (!loc) return this._fail(T('no_repair'));
       const cost = repairCost(loc.item);
-      if (!cost) return this._fail('That item is in perfect condition');
+      if (!cost) return this._fail(T('intact'));
       list = [{ item: loc.item, cost }];
     }
     const total = list.reduce((s, d) => s + d.cost, 0);
-    if (this.gold < total) return this._fail(`Not enough gold — repair costs ${total.toLocaleString('en-US')}`);
-    if (!this._pay(total)) return this._fail('Not enough gold');
+    if (this.gold < total) return this._fail(T('repair_cost', { n: total }));
+    if (!this._pay(total)) return this._fail(T('no_gold'));
     for (const d of list) d.item.durability = d.item.maxDurability;
     this.counters.repaired += list.length;
     G.stats?.compute?.();
@@ -428,10 +431,10 @@ export class Economy {
 
   /** Why an item cannot be tempered ('' when it can). */
   rerollBlock(item) {
-    if (!item) return 'Choose an item';
-    if (item.rarity === 'unique') return 'Uniques are fixed — Hedda will not touch them';
-    if (item.rarity === 'common' || !(item.affixes || []).length) return 'Common items have no affixes to reroll';
-    if (!rerollCost(item)) return 'This item cannot be tempered';
+    if (!item) return T('need_item');
+    if (item.rarity === 'unique') return T('unique_fixed');
+    if (item.rarity === 'common' || !(item.affixes || []).length) return T('no_affix');
+    if (!rerollCost(item)) return T('no_temper');
     return '';
   }
 
@@ -439,14 +442,14 @@ export class Economy {
   reroll(uid, index = 0) {
     if (!G.character) return this._fail('No hero', true);
     const loc = this.locate(uid);
-    if (!loc) return this._fail('Choose an item first');
+    if (!loc) return this._fail(T('need_item'));
     const item = loc.item;
     const block = this.rerollBlock(item);
     if (block) return this._fail(block);
-    if (!canReroll(item, index)) return this._fail('Choose an affix to reroll');
+    if (!canReroll(item, index)) return this._fail(T('pick_affix'));
     const cost = rerollCost(item);
-    if (this.gold < cost.gold) return this._fail('Not enough gold');
-    if (!this._hasMats(cost)) return this._fail('Not enough materials — salvage items for scrap, dust and embers');
+    if (this.gold < cost.gold) return this._fail(T('no_gold'));
+    if (!this._hasMats(cost)) return this._fail(T('no_mats'));
     const e = this.state();
     const rng = makeRng(`reroll:${G.character.seed}:${item.uid}:${e.rerolls}`);
     let next = rerollAffix(item, index, rng, { cls: G.character.cls });
@@ -455,8 +458,8 @@ export class Economy {
       const alt = rerollAffix(item, index, rng, { cls: G.character.cls });
       if (alt && itemPower(alt) > itemPower(next)) next = alt;
     }
-    if (!next) return this._fail('The affix resists the hammer');
-    if (!this._pay(cost.gold)) return this._fail('Not enough gold');
+    if (!next) return this._fail(T('resists'));
+    if (!this._pay(cost.gold)) return this._fail(T('no_gold'));
     this._addMats(cost, -1);
     e.rerolls++;
     const before = { ...item.affixes[index], text: affixText(item.affixes[index], { ranges: false }) };
@@ -506,7 +509,7 @@ export class Economy {
     const e = this.state();
     const cost = this.refillCost();
     if (this.gold < cost) return this._fail(`Not enough gold — a refill costs ${cost}`);
-    if (!this._pay(cost)) return this._fail('Not enough gold');
+    if (!this._pay(cost)) return this._fail(T('no_gold'));
     const free = e.freeRefill;
     e.freeRefill = false;
     if (G.potions) G.potions.add(missing);
@@ -525,7 +528,7 @@ export class Economy {
     if (!spent) return this._fail(G.t('talents.nothing'));
     const cost = this.respecCost();
     if (cost > 0 && this.gold < cost) return this._fail(G.t('talents.respecCost', { gold: cost, have: this.gold }));
-    if (!this._pay(cost)) return this._fail('Not enough gold');
+    if (!this._pay(cost)) return this._fail(T('no_gold'));
     const n = T.respec();
     this.state().respecs++;
     this.changed('respec', { n, cost });
