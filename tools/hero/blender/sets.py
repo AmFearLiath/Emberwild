@@ -316,3 +316,110 @@ def base_shoes(b):
         kit.weigh(p, b)
     o = kit.join([o, *tops, *straps], 'base_shoes')
     return kit.shade(o, 50)
+
+
+# ================================================================================================ Rüstungs-Bausteine
+def plate(b, mask, name, offset=0.03, thick=0.007, smooth=40, ch=CH2, rim=None, rivets=0, rivet_r=0.0055, edge_ch=None, keel=0.0, bevel=0.0025):
+    """Gewölbte Platte aus einem Körperbereich: stark geglättet, aufgedickt, Rollkante (rim), Nieten entlang der Kante."""
+    o = kit.shell(b, mask, name, offset=offset, smooth=smooth, ch=ch)
+    if not len(o.data.polygons):
+        import bpy
+        bpy.data.objects.remove(o)
+        return None, []
+    extras = []
+    loops = kit.boundary_loops(o)
+    if keel:
+        kit.deform(o, lambda v: v + Vector((0, -keel * max(0.0, 1 - abs(v.x) / 0.06) ** 2, 0)) if v.y < 0 else v)
+    for L in loops:
+        if len(L) < 6:
+            continue
+        L2 = kit.smooth_path(kit.resample(L, max(12, int(kit.perimeter(L) / 0.008))), 2)
+        if rim:
+            extras.append(kit.piping(name + '_rim', L2, rim, edge_ch if edge_ch is not None else ch))
+        if rivets:
+            inner = inset(L2, 0.014)
+            extras.append(kit.studs(name + '_rivets', kit.resample(inner, max(4, int(kit.perimeter(inner) / rivets))), rivet_r, ch, center=sum(L2, Vector()) / len(L2) - Vector((0, 0, 0)) + normal_hint(L2) * -0.3))
+    kit.thicken(o, thick)
+    if bevel:
+        kit.bevel(o, bevel, 1, 50)
+    return o, extras
+
+
+def normal_hint(L):
+    c = sum(L, Vector()) / len(L)
+    return c.normalized() if c.length > 1e-6 else Vector((0, -1, 0))
+
+
+def inset(L, d):
+    """Pfad um d zur Mitte hin versetzen (Nietenreihe innerhalb der Kante)."""
+    c = sum(L, Vector()) / len(L)
+    return [p + (c - p).normalized() * d for p in L]
+
+
+def limb_tube(name, a, b_, radii, seg=20, ch=CH2, rows=None, flare_out=None, cap=False):
+    """Röhre entlang einer Achse von a nach b_; radii(t) → (rx, ry) Radien quer (rx = seitlich, ry = vorn/hinten)."""
+    import bmesh
+    a, b_ = Vector(a), Vector(b_)
+    d = (b_ - a)
+    L = d.length
+    M = kit.aim_matrix(a, d, up=(0, -1, 0) if abs(d.normalized().z) > 0.7 else (0, 0, 1))
+    rows = rows or max(6, int(L / 0.02))
+    bm = bmesh.new()
+    rings = []
+    for k in range(rows + 1):
+        t = k / rows
+        rx, ry = radii(t)
+        rings.append([bm.verts.new(M @ Vector((math.cos(q) * rx, math.sin(q) * ry, t * L))) for q in [i / seg * math.tau for i in range(seg)]])
+    for k in range(rows):
+        for i in range(seg):
+            j = (i + 1) % seg
+            bm.faces.new((rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i]))
+    if cap:
+        bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    return kit.new_object(name, bm, ch)
+
+
+def sweep_bands(b, name, zs, w, h, ch=CH2, offset=0.02, near=(0, 0.02, 1.0), tilt=(0, 0, 1), grow=0.006):
+    """Waagrechte Ringbänder (Lendenreifen, Halsberge): je Höhe ein Band, nach unten leicht weiter."""
+    out = []
+    for i, z in enumerate(zs):
+        pts = kit.ring(b, (0, 0, z), tilt, (near[0], near[1], z), offset=offset + grow * i)
+        out.append(kit.sweep(name, pts, kit.strap_profile(w, h), True, ch))
+    return out
+
+
+def surface_point(b, x, z, front=True, off=0.0):
+    """Punkt auf der Körperoberfläche vorn (−Y) oder hinten (+Y) bei (x, z)."""
+    sy = -1 if front else 1
+    hit = b.bvh.ray_cast(Vector((x, sy * 0.6, z)), Vector((0, -sy, 0)))
+    if hit[0] is None:
+        return None
+    return hit[0] + hit[1] * off
+
+
+def emblem(name, outline, depth, at, normal, scale=1.0, ch=GLOW, frame_ch=CH2, frame=0.004):
+    """Flaches Zeichen (Umriss in x/z, Meter) auf einer Fläche: Leuchtkern mit Metallfassung."""
+    core = kit.extrude_shape(name, [(x * scale, z * scale) for x, z in outline], depth, ch)
+    ring_pts = [Vector((x * scale, 0, z * scale)) for x, z in outline]
+    fr = kit.piping(name + '_frame', kit.resample(ring_pts, max(12, len(outline) * 3)), frame, frame_ch)
+    kit.transform(fr, (0, -depth * 0.5, 0))
+    o = kit.join([core, fr], name)
+    n = Vector(normal).normalized()
+    M = kit.aim_matrix(at, -n, up=(0, 0, 1))
+    # Umriss liegt in XZ, Tiefe entlang Y → Y auf −Normalen drehen
+    R = M @ kit.Matrix.Rotation(-math.pi / 2, 4, 'X')
+    o.data.transform(R)
+    o.data.update()
+    return o
+
+
+def weigh_all(objs, b, **kw):
+    for o in objs:
+        if o is not None and len(o.data.vertices):
+            kit.weigh(o, b, **kw)
+    return objs
+
+
+import set_ember  # noqa: E402,F401
+import set_weaver  # noqa: E402,F401

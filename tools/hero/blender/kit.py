@@ -16,6 +16,8 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
+
+Matrix = Matrix
 from mathutils.bvhtree import BVHTree
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
@@ -538,7 +540,7 @@ def round_profile(r, seg=8, squash=1.0):
     return [(math.cos(a) * r, math.sin(a) * r * squash + r * squash) for a in [i / seg * math.tau for i in range(seg)]]
 
 
-def piping(name, pts, r=0.006, ch=CH1, closed=True, seg=6):
+def piping(name, pts, r=0.006, ch=CH1, closed=True, seg=5):
     return sweep(name, pts, round_profile(r, seg, 0.8), closed, ch)
 
 
@@ -660,7 +662,7 @@ def mirror_x(o):
 
 
 def join(objs, name=None):
-    objs = [o for o in objs if o is not None]
+    objs = [o for o in objs if o is not None and len(o.data.vertices)]
     for o in objs:
         ensure_mats(o)
     bpy.ops.object.select_all(action='DESELECT')
@@ -869,3 +871,202 @@ def preview(path, views=(0, 90, 180), size=700, hide_body=False, focus=None, sca
         cam.rotation_euler = (math.radians(90), 0, -a)
         scn.render.filepath = f'{path}_{i}.png'
         bpy.ops.render.render(write_still=True)
+
+
+# ================================================================================================ Radiale Felder (harte Rüstung)
+def _radial_build(body, name, origins, dirs, uv, quads, offset, smooth, post, ch, keep, extra, max_dist=0.6):
+    n = len(origins)
+    h = np.full(n, np.nan)
+    for i in range(n):
+        hit = body.bvh.ray_cast(origins[i], dirs[i], max_dist)
+        if hit[0] is not None:
+            h[i] = (hit[0] - origins[i]).length
+    nbr = [[] for _ in range(n)]
+    for q in quads:
+        for k in range(len(q)):
+            a, c = q[k], q[(k + 1) % len(q)]
+            if c not in nbr[a]:
+                nbr[a].append(c)
+            if a not in nbr[c]:
+                nbr[c].append(a)
+    # Lücken (kein Treffer) aus Nachbarn füllen
+    for _ in range(60):
+        miss = np.isnan(h)
+        if not miss.any():
+            break
+        for i in np.nonzero(miss)[0]:
+            v = [h[j] for j in nbr[i] if not np.isnan(h[j])]
+            if v:
+                h[i] = max(v)
+    h = np.nan_to_num(h, nan=0.1)
+    off = np.array([offset(*uv[i]) if callable(offset) else offset for i in range(n)])
+    base = h + off
+    r = base.copy()
+    for _ in range(smooth):
+        avg = np.array([r[nb].mean() if nb else r[i] for i, nb in enumerate(nbr)])
+        r = np.maximum(0.5 * r + 0.5 * avg, base)
+    for _ in range(post):
+        avg = np.array([r[nb].mean() if nb else r[i] for i, nb in enumerate(nbr)])
+        r = 0.5 * r + 0.5 * avg
+    if extra:
+        r = r + np.array([extra(*uv[i]) for i in range(n)])
+    bm = bmesh.new()
+    verts = [bm.verts.new(origins[i] + dirs[i] * r[i]) for i in range(n)]
+    for q in quads:
+        cu = math.atan2(sum(math.sin(uv[i][0]) for i in q), sum(math.cos(uv[i][0]) for i in q))
+        cv = sum(uv[i][1] for i in q) / len(q)
+        if keep is None or keep(cu, cv):
+            try:
+                bm.faces.new([verts[i] for i in q])
+            except ValueError:
+                pass
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges[:])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    o = new_object(name, bm, ch)
+    # Normalen nach außen
+    me = o.data
+    flip = 0
+    for p in me.polygons:
+        c = p.center
+        i = me.polygons[0].vertices[0]
+        flip += 1 if p.normal.dot(c - _nearest_origin(c, origins)) < 0 else -1
+    if flip > 0:
+        me.flip_normals()
+    smooth_outline(o, 6)
+    return o
+
+
+def _nearest_origin(c, origins):
+    best, bd = origins[0], 1e9
+    for o in origins[::max(1, len(origins) // 64)]:
+        d = (o - c).length_squared
+        if d < bd:
+            bd, best = d, o
+    return best
+
+
+def smooth_outline(o, iters=6):
+    """Randpunkte entlang des Randes glätten (Treppen aus dem Gitter verschwinden)."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    for _ in range(iters):
+        moves = {}
+        for v in bm.verts:
+            if not v.is_boundary:
+                continue
+            nb = [e.other_vert(v) for e in v.link_edges if e.is_boundary]
+            if len(nb) == 2:
+                moves[v] = (nb[0].co + nb[1].co) * 0.25 + v.co * 0.5
+        for v, c in moves.items():
+            v.co = c
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
+
+
+def dome(body, name, center, offset=0.02, nu=48, nv=28, v_min=-1.2, v_max=1.45, smooth=30, post=4, ch=CH2, keep=None, extra=None, axis_scale=(1, 1, 1), reach=0.3):
+    """Kuppel um einen Mittelpunkt (Helm, Schulterkappe, Kniekachel). u = Azimut (0 = vorn, −Y; π/2 = links, +X),
+    v = Höhe (rad, 0 = waagrecht). keep(u, v) wählt Flächen, extra(u, v) verschiebt den Radius."""
+    center = Vector(center)
+    origins, dirs, uv, quads = [], [], [], []
+    for j in range(nv + 1):
+        v = v_min + (v_max - v_min) * j / nv
+        for i in range(nu):
+            u = i / nu * math.tau
+            d = Vector((math.sin(u) * math.cos(v) * axis_scale[0], -math.cos(u) * math.cos(v) * axis_scale[1], math.sin(v) * axis_scale[2])).normalized()
+            origins.append(center)
+            dirs.append(d)
+            uv.append((u if u <= math.pi else u - math.tau, v))
+    for j in range(nv):
+        for i in range(nu):
+            a = j * nu + i
+            b2 = j * nu + (i + 1) % nu
+            quads.append((a, b2, b2 + nu, a + nu))
+    o = _radial_build(body, name, origins, dirs, uv, quads, offset, smooth, post, ch, keep, extra, reach)
+    return o
+
+
+def tube(body, name, a, b_, offset=0.02, nu=40, nv=None, t0=0.0, t1=1.0, smooth=30, post=4, ch=CH2, keep=None, extra=None, ref=(0, -1, 0), reach=0.3):
+    """Röhre um die Achse a→b_ (Rumpf, Arm, Bein). u = Winkel um die Achse (0 = Richtung ref, meist vorn),
+    v = Lage entlang der Achse (0..1)."""
+    a, b_ = Vector(a), Vector(b_)
+    ax_ = (b_ - a)
+    L = ax_.length
+    ax_.normalize()
+    r0 = Vector(ref)
+    r0 = (r0 - ax_ * r0.dot(ax_)).normalized()
+    r1 = ax_.cross(r0)
+    nv = nv or max(8, int(L * (t1 - t0) / 0.012))
+    origins, dirs, uv, quads = [], [], [], []
+    for j in range(nv + 1):
+        t = t0 + (t1 - t0) * j / nv
+        o = a + ax_ * (L * t)
+        for i in range(nu):
+            u = i / nu * math.tau
+            origins.append(o)
+            dirs.append((r0 * math.cos(u) + r1 * math.sin(u)).normalized())
+            uv.append((u if u <= math.pi else u - math.tau, t))
+    for j in range(nv):
+        for i in range(nu):
+            p = j * nu + i
+            q = j * nu + (i + 1) % nu
+            quads.append((p, q, q + nu, p + nu))
+    return _radial_build(body, name, origins, dirs, uv, quads, offset, smooth, post, ch, keep, extra, reach)
+
+
+def adeg(u):
+    """Winkel in Grad (−180..180) für keep/extra-Funktionen."""
+    return math.degrees(u)
+
+
+def armor_edges(o, rim=0.006, rim_ch=None, rivets=None, rivet_r=0.005, inset_d=0.016, ch=CH2, min_len=0.05):
+    """Rollkante entlang der Ränder und eine Nietenreihe knapp innerhalb (vor dem Aufdicken aufrufen)."""
+    from mathutils.bvhtree import BVHTree
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bvh = BVHTree.FromBMesh(bm)
+    bm.free()
+    out = []
+    for L in boundary_loops(o):
+        if perimeter(L) < min_len:
+            continue
+        L2 = smooth_path(resample(L, max(12, int(perimeter(L) / 0.012))), 2)
+        rr = rim(L2) if callable(rim) else rim
+        if rr:
+            out.append(piping(o.name + '_rim', L2, rr, rim_ch if rim_ch is not None else ch))
+        if rivets and perimeter(L2) > 0.4:
+            c = sum(L2, Vector()) / len(L2)
+            pts = resample(L2, max(3, int(perimeter(L2) / rivets)))
+            bm2 = bmesh.new()
+            for p in pts:
+                q = p + (c - p).normalized() * inset_d
+                loc, nrm, _, _ = bvh.find_nearest(q)
+                if loc is None:
+                    continue
+                g = bmesh.ops.create_uvsphere(bm2, u_segments=6, v_segments=4, radius=rivet_r)
+                rot = nrm.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+                low = [v for v in g['verts'] if v.co.z < -1e-6]
+                for v in g['verts']:
+                    v.co.z = max(v.co.z, 0.0) * 0.55
+                    v.co = rot @ v.co + loc
+                bmesh.ops.delete(bm2, geom=low, context='VERTS')
+            out.append(new_object(o.name + '_rivets', bm2, ch))
+    return out
+
+
+def surf_points(o, starts, dirs, off=0.0):
+    """Strahlen auf ein Objekt werfen (Kamm, Bänder auf einem Helm): Treffer + Normale * off."""
+    from mathutils.bvhtree import BVHTree
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bvh = BVHTree.FromBMesh(bm)
+    bm.free()
+    out = []
+    for s, d in zip(starts, dirs):
+        hit = bvh.ray_cast(Vector(s), Vector(d))
+        if hit[0] is not None:
+            n = hit[1] if hit[1].dot(Vector(d)) < 0 else -hit[1]
+            out.append(hit[0] + n * off)
+    return out

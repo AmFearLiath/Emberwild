@@ -13,6 +13,30 @@ export default {
     "shared_stash_note": "All heroes share the stash in Hallstein.",
     "choose_hero_title": "Choose Your Hero"
   },
+  "outfit": {
+    "set": {
+      "base": "Basic Clothing",
+      "glutwacht": "Emberwatch",
+      "sternfaden": "Starthread"
+    },
+    "part": {
+      "base_shirt": "Linen Tunic",
+      "base_trousers": "Wool Trousers",
+      "base_shoes": "Leather Shoes",
+      "glw_helm": "Emberwatch Visored Helm",
+      "glw_chest": "Emberwatch Harness",
+      "glw_legs": "Emberwatch Legplates",
+      "glw_boots": "Emberwatch Greaved Boots",
+      "glw_gloves": "Emberwatch Gauntlets",
+      "glw_sword": "Emberblade",
+      "fdw_hat": "Starthread Hat",
+      "fdw_robe": "Starthread Robe",
+      "fdw_leggings": "Starthread Leggings",
+      "fdw_boots": "Starthread Slippers",
+      "fdw_gloves": "Starthread Bracers",
+      "fdw_staff": "Starthread Staff"
+    }
+  },
   "create": {
     "header": "Choose Your Path",
     "name_placeholder": "Your Hero Name",

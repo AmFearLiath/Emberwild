@@ -14,6 +14,8 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blender'))
 import kit  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glbio  # noqa: E402
 import sets  # noqa: E402
 
 OUT = os.path.join(kit.ROOT, 'assets', 'models', 'hero', 'parts')
@@ -70,6 +72,7 @@ def main(argv):
                 info = kit.finish_rigid(obj, path)
             else:
                 info = kit.finish(obj, body, path)
+            glbio.pack(path)
             info['kb'] = os.path.getsize(path) // 1024
             manifest[key] = info
             print(f'TEIL {key:28s} {info["verts"]:6d} Punkte {info["tris"]:6d} Dreiecke {info["kb"]:5d} KB  {time.time() - t0:5.1f}s', flush=True)

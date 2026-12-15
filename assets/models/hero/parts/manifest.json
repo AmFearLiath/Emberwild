@@ -1,32 +1,142 @@
 {
  "base_shirt_f": {
-  "verts": 6748,
-  "tris": 13408,
-  "kb": 706
+  "verts": 6367,
+  "tris": 12646,
+  "kb": 394
  },
  "base_shirt_m": {
-  "verts": 6934,
-  "tris": 13784,
-  "kb": 741
+  "verts": 6520,
+  "tris": 12956,
+  "kb": 412
  },
  "base_shoes_f": {
-  "verts": 2418,
-  "tris": 4834,
-  "kb": 283
+  "verts": 2364,
+  "tris": 4726,
+  "kb": 170
  },
  "base_shoes_m": {
-  "verts": 2490,
-  "tris": 4972,
-  "kb": 285
+  "verts": 2432,
+  "tris": 4856,
+  "kb": 171
  },
  "base_trousers_f": {
   "verts": 2082,
   "tris": 4194,
-  "kb": 187
+  "kb": 121
  },
  "base_trousers_m": {
   "verts": 2124,
   "tris": 4280,
-  "kb": 185
+  "kb": 120
+ },
+ "fdw_boots_f": {
+  "verts": 2578,
+  "tris": 5150,
+  "kb": 181
+ },
+ "fdw_boots_m": {
+  "verts": 2664,
+  "tris": 5320,
+  "kb": 183
+ },
+ "fdw_gloves_f": {
+  "verts": 5812,
+  "tris": 11648,
+  "kb": 365
+ },
+ "fdw_gloves_m": {
+  "verts": 6038,
+  "tris": 12100,
+  "kb": 383
+ },
+ "fdw_hat_f": {
+  "verts": 2356,
+  "tris": 4620,
+  "kb": 167
+ },
+ "fdw_hat_m": {
+  "verts": 2356,
+  "tris": 4620,
+  "kb": 167
+ },
+ "fdw_leggings_f": {
+  "verts": 2184,
+  "tris": 4380,
+  "kb": 125
+ },
+ "fdw_leggings_m": {
+  "verts": 2220,
+  "tris": 4454,
+  "kb": 124
+ },
+ "fdw_robe_f": {
+  "verts": 21439,
+  "tris": 42734,
+  "kb": 1203
+ },
+ "fdw_robe_m": {
+  "verts": 21870,
+  "tris": 43596,
+  "kb": 1230
+ },
+ "fdw_staff": {
+  "verts": 1297,
+  "tris": 2558,
+  "kb": 76
+ },
+ "glw_boots_f": {
+  "verts": 8378,
+  "tris": 16422,
+  "kb": 540
+ },
+ "glw_boots_m": {
+  "verts": 8580,
+  "tris": 16784,
+  "kb": 544
+ },
+ "glw_chest_f": {
+  "verts": 19449,
+  "tris": 37930,
+  "kb": 1238
+ },
+ "glw_chest_m": {
+  "verts": 19962,
+  "tris": 38872,
+  "kb": 1280
+ },
+ "glw_gloves_f": {
+  "verts": 7510,
+  "tris": 14732,
+  "kb": 499
+ },
+ "glw_gloves_m": {
+  "verts": 8035,
+  "tris": 15770,
+  "kb": 549
+ },
+ "glw_helm_f": {
+  "verts": 5427,
+  "tris": 10518,
+  "kb": 310
+ },
+ "glw_helm_m": {
+  "verts": 5615,
+  "tris": 10838,
+  "kb": 324
+ },
+ "glw_legs_f": {
+  "verts": 6760,
+  "tris": 13088,
+  "kb": 422
+ },
+ "glw_legs_m": {
+  "verts": 6914,
+  "tris": 13396,
+  "kb": 428
+ },
+ "glw_sword": {
+  "verts": 898,
+  "tris": 1760,
+  "kb": 52
  }
 }

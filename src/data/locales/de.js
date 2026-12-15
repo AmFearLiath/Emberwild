@@ -13,6 +13,30 @@ export default {
     "shared_stash_note": "Alle Helden teilen sich die Beutetruhe in Hallstein.",
     "choose_hero_title": "Wähle deinen Helden"
   },
+  "outfit": {
+    "set": {
+      "base": "Grundkleidung",
+      "glutwacht": "Glutwacht",
+      "sternfaden": "Sternfaden"
+    },
+    "part": {
+      "base_shirt": "Leinentunika",
+      "base_trousers": "Wollhose",
+      "base_shoes": "Lederschuhe",
+      "glw_helm": "Glutwacht-Visierhelm",
+      "glw_chest": "Glutwacht-Harnisch",
+      "glw_legs": "Glutwacht-Beinzeug",
+      "glw_boots": "Glutwacht-Schienenstiefel",
+      "glw_gloves": "Glutwacht-Stulpen",
+      "glw_sword": "Glutklinge",
+      "fdw_hat": "Sternfadenhut",
+      "fdw_robe": "Sternfadenrobe",
+      "fdw_leggings": "Sternfaden-Beinkleid",
+      "fdw_boots": "Sternfaden-Spitzschuhe",
+      "fdw_gloves": "Sternfaden-Armschienen",
+      "fdw_staff": "Sternfadenstab"
+    }
+  },
   "create": {
     "header": "Wähle deinen Pfad",
     "name_placeholder": "Dein Heldenname",
