@@ -3,28 +3,29 @@ import { ORTE } from './orte.js';
 import { TIEFEN } from './tiefen.js';
 import { KAMPF, SIGNALE } from './kampf.js';
 import { TESTSONG } from './vaelith-test.js';
+import { STIMMUNGEN } from './stimmungen.js';
 
-export const DEFS = [...ORTE, ...TIEFEN, ...KAMPF, ...SIGNALE, TESTSONG];
+export const DEFS = [...ORTE, ...TIEFEN, ...KAMPF, ...SIGNALE, TESTSONG, ...STIMMUNGEN];
 
 // Orte der Reihe nach: id (Gebiet, provinz:Landschaft, boss:Boss, signal:Anlass), songs am Tag, night bei Nacht (leer = wie am Tag),
 // fight eigener Kampfsong (sonst steigern sich die Schichten des laufenden), pause Stille zwischen zwei Songs in Sekunden
 const o = (group, id, title, songs, night = [], x = {}) => ({ group, id, title, songs, night, ...x });
 const kurz = { pause: 0 };
 const LANDSCHAFT = [
-  ['ember_woods', 'Glutwälder', ['wege', 'nebelpfad']], ['dark_forest', 'Dunkler Wald', ['nebelpfad']], ['whispering_groves', 'Flüsterhaine', ['wendelauen', 'nebelpfad']], ['barren_crags', 'Karge Klippen', ['wege', 'frost']],
+  ['ember_woods', 'Glutwälder', ['wege', 'nebelpfad']], ['dark_forest', 'Dunkler Wald', ['nebelpfad', 'schatten']], ['whispering_groves', 'Flüsterhaine', ['wendelauen', 'nebelpfad', 'runenkreis']], ['barren_crags', 'Karge Klippen', ['wege', 'frost']],
   ['scorched_wastes', 'Verbrannte Öde', ['wege', 'station']], ['cinder_tundra', 'Aschtundra', ['frost']], ['frost_peaks', 'Frostgipfel', ['frost']], ['iron_taiga', 'Eisentaiga', ['frost', 'wege']],
-  ['blight_fen', 'Faulfenn', ['nebelpfad']], ['moss_fens', 'Moosfenn', ['nebelpfad', 'wendelauen']], ['coastal_waters', 'Küste', ['wege', 'wendelauen']], ['grey_steppes', 'Graue Steppe', ['wege']],
+  ['blight_fen', 'Faulfenn', ['nebelpfad', 'traumnetz']], ['moss_fens', 'Moosfenn', ['nebelpfad', 'wendelauen']], ['coastal_waters', 'Küste', ['wege', 'wendelauen', 'stillwasser']], ['grey_steppes', 'Graue Steppe', ['wege', 'regenbogen']],
 ];
 export const PLACES = [
   o('Rahmen', 'title', 'Titelbild', ['geflecht'], [], { pause: 4 }),
   o('Rahmen', 'ending', 'Abspann', ['wasbleibt'], [], kurz),
-  o('Wendelauen', 'town', 'Hallstein', ['hallstein', 'lampen'], ['lampen'], { pause: 30 }),
+  o('Wendelauen', 'town', 'Hallstein', ['hallstein', 'lampen'], ['lampen', 'heimweh'], { pause: 30 }),
   o('Wendelauen', 'greyfields', 'Wendelauen', ['wendelauen', 'nebelpfad'], ['tau']),
   o('Wendelauen', 'hallgrub', 'Hallgrub', ['nebelpfad', 'wendelauen'], ['tau']),
-  o('Wendelauen', 'klause', 'Klause', ['tau'], [], { pause: 40 }),
+  o('Wendelauen', 'klause', 'Klause', ['tau', 'moosbank'], ['tau', 'wiegenlied'], { pause: 40 }),
   o('Wendelauen', 'welkmoor', 'Welkmoor', ['nebelpfad']),
   o('Wendelauen', 'rabenklamm', 'Rabenklamm', ['nebelpfad', 'frost'], ['tau']),
-  o('Wendelauen', 'huegelgraeber', 'Hügelgräber', ['nebelpfad'], ['archiv']),
+  o('Wendelauen', 'huegelgraeber', 'Hügelgräber', ['nebelpfad', 'nebelorakel'], ['archiv']),
   o('Wendelauen', 'stillfurt', 'Stillfurt', ['lampen', 'nebelpfad'], ['station']),
   o('Wendelauen', 'stromschlund', 'Stromschlund', ['station', 'nebelpfad'], ['station'], { pause: 35 }),
   o('Tiefen', 'belltower', 'Klangturm', ['laeutwerk'], [], { pause: 15 }),

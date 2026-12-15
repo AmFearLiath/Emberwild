@@ -12,6 +12,7 @@ import { NAMES, SCALES } from '../../../audio/score/theory.js';
 import { release, bounce } from '../../../audio/score/player.js';
 import { encodeWav } from '../../../audio/dsp.js';
 import { DEFS } from '../../../data/music/index.js';
+import { MOODS } from '../../../data/music/stimmungen.js';
 
 const OLD = [['title', 'Titel'], ['town', 'Hallstein'], ['greyfields', 'Wendelauen'], ['belltower', 'Klangturm'], ['catacombs', 'Archiv'], ['cistern', 'Zisterne'], ['hollow', 'Glutschächte'], ['ashthrone', 'Stille Station'], ['rift', 'Riss'], ['ending', 'Abspann']];
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -40,14 +41,14 @@ export function compose(root, ctx) {
   }
 
   // ------------------------------------------------------------------------------------------------ Songliste
-  const groups = { own: 'Eigene Songs', song: 'Orte und Wege', boss: 'Bosskämpfe', signal: 'Signale' };
+  const groups = { own: 'Eigene Songs', song: 'Orte und Wege', ...Object.fromEntries(Object.entries(MOODS).map(([k, n]) => [`mood:${k}`, `Stimmung: ${n}`])), boss: 'Bosskämpfe', signal: 'Signale' };
   const free = async () => !ses.dirty || await ask('Änderungen verwerfen?', `„${ses.song.name}“ hat Änderungen, die noch nicht im Spiel sind.`, { yes: 'Verwerfen', danger: true });
   async function openSong(id) { if (id === ses.song?.id) return; if (!(await free())) return; ses.dirty = false; ses._draft(); ses.open(id); ctx.address(`song-${id}`); }
   function drawLib() {
     const y = lib.querySelector('.list')?.scrollTop || 0, list = el('div', { class: 'list' }), all = ses.lib.ids().map((id) => ({ id, s: ses.lib.song(id), st: ses.lib.state(id) })).filter((x) => x.s && (!filter || `${x.s.name} ${x.s.about}`.toLowerCase().includes(filter))); clear(lib);
     add(lib, el('div', { class: 'top' }, el('input', { class: 'ks-input', type: 'search', placeholder: 'Song suchen', value: filter, oninput: (e) => { filter = e.target.value.toLowerCase(); const p = e.target.selectionStart; drawLib(); const i = lib.querySelector('input'); i.focus(); i.setSelectionRange(p, p); }, onkeydown: (e) => e.stopPropagation() }), el('div', { class: 'row' }, button('Neuer Song', async () => (await free()) && wizard((s) => { ses.open(s.id, s); ctx.address(`song-${s.id}`); note('Angelegt. Mit „Im Spiel übernehmen“ wird er gespeichert.'); }), { icon: 'plus', main: true }), button('', importSong, { icon: 'up', title: 'Song aus Datei laden', quiet: true }))), list);
     for (const [g, title] of Object.entries(groups)) {
-      const l = all.filter((x) => (g === 'own' ? x.st === 'own' : x.st !== 'own' && x.s.kind === g)); if (g === 'own' && ses.song && !all.some((x) => x.id === ses.song.id) && !ses.lib.song(ses.song.id)) l.push({ id: ses.song.id, s: ses.song, st: 'own' }); if (!l.length) continue;
+      const l = all.filter((x) => (g === 'own' ? x.st === 'own' : x.st !== 'own' && (g.startsWith('mood:') ? x.s.kind === 'song' && `mood:${x.s.mood}` === g : x.s.kind === g && !(g === 'song' && MOODS[x.s.mood])))); if (g === 'own' && ses.song && !all.some((x) => x.id === ses.song.id) && !ses.lib.song(ses.song.id)) l.push({ id: ses.song.id, s: ses.song, st: 'own' }); if (!l.length) continue;
       add(list, el('h3', { text: title }), l.map(({ id, s, st }) => el('button', { type: 'button', class: `ks-song${id === ses.song?.id ? ' on' : ''}`, title: s.about, onclick: () => openSong(id) }, el('b', { text: s.name.replace(/^Signal: /, '') }), el('small', { text: `${mmss(songSeconds(s))}, ${s.bpm} bpm` }), (st === 'changed' || (id === ses.song?.id && ses.dirty)) && el('i', { class: id === ses.song?.id && ses.dirty ? 'd' : 'c', title: id === ses.song?.id && ses.dirty ? 'Noch nicht übernommen' : 'Von dir geändert' }))));
     }
     add(list, el('h3', { text: 'Frühere Musik (beiseitegelegt)' }), el('p', { class: 'hint', text: 'Wird im Spiel nicht mehr benutzt. Zum Anhören:' }), el('div', { class: 'ks-old' }, OLD.map(([id, n]) => el('button', { type: 'button', class: ses.oldie === id ? 'on' : '', text: n, onclick: async () => { try { if (ses.oldie === id) { ses.audio.music.legacy(null); ses.oldie = null; } else { if (ses.playing) ses.stop(); await ses.power(); ses.audio.prefetch(['mus_']); await ses.audio.music.legacy(id); ses.oldie = id; } drawLib(); } catch (e) { fail(e); } } }))));

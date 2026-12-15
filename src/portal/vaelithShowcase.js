@@ -777,7 +777,7 @@ export class VaelithShowcase {
               ${songs.map((s) => `
                 <button class="vs-song" data-vs-song="${s.id}">
                   <strong>${esc(s.name)}</strong>
-                  <small>${s.kind === 'fight' || s.kind === 'boss' ? '⚔️ Kampf · ' : ''}${esc(where(s.id).slice(0, 2).join(' · ') || 'Studio')}</small>
+                  <small>${s.kind === 'fight' || s.kind === 'boss' ? '⚔️ Kampf · ' : ''}${s.mood ? esc(s.mood[0].toUpperCase() + s.mood.slice(1)) + ' · ' : ''}${esc(where(s.id).slice(0, 2).join(' · ') || 'Studio')}</small>
                 </button>`).join('') || '<p class="vs-muted">Die Musik konnte nicht geladen werden.</p>'}
             </div>
           </div>
