@@ -6,6 +6,11 @@
 //   Schreine, Stationen, Tiere …)
 // Liegt das Ziel außerhalb der Benutzreichweite, läuft der Held hin und benutzt es bei Ankunft (die vorhandenen
 // Lauf-Aufträge der jeweiligen Systeme). Unten in der Bildmitte steht ein Hinweis „[F] Name“.
+//
+// Third-Person mit Zielmarke: ein Linksklick auf ein anvisiertes NPC, Weltobjekt oder Beuteschild benutzt es wie die
+// Interaktionstaste (statt die Linksklick-Fertigkeit auszulösen). Läuft vor dem Helden (ORDER.player - 1), verbraucht
+// den Klick und lässt die Maustaste los, damit weder Bewegung noch Fertigkeit denselben Klick noch einmal sehen.
+// Liegt etwas Benutzbares unter der Zielmarke, leuchtet sie (#ew-crosshair.hot).
 import { G } from '../core/G.js';
 import { ORDER } from '../engine/core/gameLoop.js';
 
@@ -101,25 +106,51 @@ class InteractKey {
   }
 
   _prompt(t) {
-    const text = t ? `[${keyLabel()}] ${String(t.label || '').replace(/^[\p{Extended_Pictographic}️\s]+/u, '')}` : '';
+    const label = t ? String(t.label || '').replace(/^[\p{Extended_Pictographic}️\s]+/u, '') : '';
+    const text = t ? `${keyLabel()}|${label}` : '';
     if (text === this._shown) return;
     this._shown = text;
     if (!this._el) {
       const el = document.createElement('div');
       el.id = 'ew-interact-prompt';
-      el.style.cssText = 'position:fixed;left:50%;bottom:150px;transform:translateX(-50%);pointer-events:none;z-index:40;'
-        + 'padding:5px 14px;border:1px solid rgba(200,160,90,.7);border-radius:3px;background:rgba(10,8,7,.8);'
-        + 'color:#f0dcb4;font:600 14px Georgia,"Times New Roman",serif;text-shadow:0 1px 2px #000;display:none;white-space:nowrap;';
+      el.className = 'ewk-prompt';
+      el.innerHTML = '<kbd></kbd><span></span>';
       document.body.append(el);
       this._el = el;
     }
-    this._el.textContent = text;
-    this._el.style.display = text ? 'block' : 'none';
+    if (t) { this._el.firstChild.textContent = keyLabel(); this._el.lastChild.textContent = label; }
+    this._el.classList.toggle('on', !!t);
+  }
+
+  /** Third-Person: was liegt unter der Zielmarke? (kein Gegner – der wird angegriffen) */
+  aimTarget() {
+    const inp = G.input;
+    if (!inp?.aiming || G.cam?.activeView !== 'third' || G.state !== 'playing' || G.ui?.hover) return null;
+    return G.loot?.labels?.hovered || G.npcs?.hover || G.interact?.hovered || null;
+  }
+
+  /** Vor dem Helden: Linksklick auf ein anvisiertes Ziel benutzt es. */
+  aimClick() {
+    const inp = G.input;
+    const t = this.aimTarget();
+    const cross = document.getElementById('ew-crosshair');
+    if (cross && cross.classList.contains('hot') !== !!t) cross.classList.toggle('hot', !!t);
+    if (!t || !inp.pressed('slot1') || inp.mouse.overUI || G.ui?.stack?.length) return;
+    const p = G.player;
+    if (!p || !p.alive) return;
+    const e = { x: inp.ground.x, z: inp.ground.z, button: 0, held: false };
+    let used = false;
+    for (const h of p.clickHandlers || []) { try { if (h.fn(e)) { used = true; break; } } catch (err) { console.error('[interactKey] aim click', err); } }
+    if (!used) return;
+    inp.consume('slot1');
+    inp.mouse.worldDown[0] = false;
+    if ('_heldT' in p) p._heldT = -1e9;
   }
 }
 
 export function installInteractKey(loop) {
   const k = G.interactKey = new InteractKey();
   loop.add('interactKey', ORDER.ui - 0.4, () => k.update(), { real: true });
+  loop.add('aimClick', ORDER.player - 1, () => k.aimClick());   // Spielschritt: sieht den Klick im selben Teilschritt wie der Held
   return k;
 }

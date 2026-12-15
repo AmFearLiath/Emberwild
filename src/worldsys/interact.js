@@ -86,8 +86,12 @@ export class Interact {
       const ry = Math.max(18, Math.abs((-_v.y * 0.5 + 0.5) * H - cy) * 1.25);
       const ex = (mx - cx) / rpx, ey = (my - cy) / ry;
       let d = ex * ex + ey * ey;
-      // ground test as well (cursor on the object's footprint)
-      if (inp.groundValid) {
+      // Third-Person-Zielmarke: der Bodentreffer liegt weit hinter dem Objekt – dort zählt nur das Bild um den
+      // Körper (nicht für reine Bodenflächen ohne Modell, und nur in Reichweite des Blicks)
+      if (inp.aiming && G.cam?.activeView === 'third') {
+        if ((!h.object && !h.parts) || dx * dx + dz * dz > 26 * 26) d = 1e9;
+      } else if (inp.groundValid) {
+        // ground test as well (cursor on the object's footprint)
         const gx = inp.ground.x - h.x, gz = inp.ground.z - h.z;
         const gDistSq = gx * gx + gz * gz;
         const footprintR = h.r + 0.35;

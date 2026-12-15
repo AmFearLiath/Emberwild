@@ -21,7 +21,8 @@ const ISO_YAW = 45 * DEG;
 /** Darstellungsprofile je Ansicht. min/max: Zoomgrenzen in Metern. */
 const PROFILES = {
   iso: { pitch: 52 * DEG, fov: 30, focusY: 0.9, shoulder: 0, followRate: 7 },
-  third: { pitch: 17 * DEG, fov: 55, focusY: 1.55, shoulder: 0.55, followRate: 14, min: 3.5, max: 12, pitchMin: 3 * DEG, pitchMax: 62 * DEG },
+  // pitchMin < 0: die Kamera sinkt bis zum Boden und neigt den Blick nach oben – so sieht man in den Himmel
+  third: { pitch: 17 * DEG, fov: 55, focusY: 1.55, shoulder: 0.55, followRate: 14, min: 3.5, max: 12, pitchMin: -42 * DEG, pitchMax: 62 * DEG, skyFrom: 6 * DEG, skyMax: 68 * DEG },
 };
 export const VIEWS = Object.keys(PROFILES);
 
@@ -410,9 +411,11 @@ export class ViewCamera {
     }
     this.focus.y = this.target.y + prof.focusY;
 
-    // Kamera auf der Kugel um den Blickpunkt
+    // Kamera auf der Kugel um den Blickpunkt (Third-Person unter dem Horizont: näher heran, am Boden entlang)
+    const below = third ? Math.max(0, -this.pitch) / -prof.pitchMin : 0;
+    const dist = this.distance * (1 - 0.45 * below);
     const cp = Math.cos(this.pitch);
-    const back = tmpB.set(Math.sin(this.yaw) * cp, Math.sin(this.pitch), Math.cos(this.yaw) * cp).multiplyScalar(this.distance);
+    const back = tmpB.set(Math.sin(this.yaw) * cp, Math.sin(this.pitch), Math.cos(this.yaw) * cp).multiplyScalar(dist);
     this.camera.position.copy(this.focus).add(back);
 
     // Third-Person: über die rechte Schulter blicken, nie unter den Boden
@@ -421,10 +424,21 @@ export class ViewCamera {
       const r = this.right2D();
       tmpC.set(r.x * sh, 0, r.z * sh);
       this.camera.position.add(tmpC);
-      this.camera.position.y = Math.max(this.camera.position.y, this.target.y + 0.35);
+      const cpos = this.camera.position;
+      const gy = G.nav?.ground ? G.nav.ground(cpos.x, cpos.z) : this.target.y;
+      cpos.y = Math.max(cpos.y, this.target.y + 0.35, (Number.isFinite(gy) ? gy : this.target.y) + 0.3);
       // Blick etwas über den Kopf: der Held steht unter dem Fadenkreuz in der Bildmitte
       const over = 0.35 + this.distance * 0.05;
-      this.camera.lookAt(tmpA.copy(this.focus).add(tmpC).setY(this.focus.y + over));
+      tmpA.copy(this.focus).add(tmpC).setY(this.focus.y + over);
+      // flache Neigung: den Blick zusätzlich anheben (in den Himmel schauen)
+      const tilt = Math.max(0, prof.skyFrom - this.pitch) * 1.35;
+      if (tilt > 1e-4) {
+        const dx = tmpA.x - cpos.x, dy = tmpA.y - cpos.y, dz = tmpA.z - cpos.z;
+        const h = Math.hypot(dx, dz) || 1e-4;
+        const e = Math.min(prof.skyMax, Math.atan2(dy, h) + tilt);
+        tmpA.set(cpos.x + (dx / h) * Math.cos(e) * 10, cpos.y + Math.sin(e) * 10, cpos.z + (dz / h) * Math.cos(e) * 10);
+      }
+      this.camera.lookAt(tmpA);
     } else {
       this.camera.lookAt(this.focus);
     }
