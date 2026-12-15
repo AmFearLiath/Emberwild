@@ -154,7 +154,7 @@ export class UIManager {
   closeTop() {
     for (let i = this.stack.length - 1; i >= 0; i--) {
       const p = this.panels.get(this.stack[i]);
-      if (p && p.escClose) { this.close(p.id); return true; }
+      if (p && p.escClose) { if (!p.onEsc?.()) this.close(p.id); return true; }
     }
     return false;
   }
@@ -183,13 +183,13 @@ export class UIManager {
   }
 
   /**
-   * Eigene DOM-Fenster außerhalb des Panel-Stapels (Weltkarte, Reisen, Tierbegegnung, Reittier, Zucht, Gebäude,
+   * Eigene DOM-Fenster außerhalb des Panel-Stapels (Weltkarte, Reisen, Tierbegegnung, Gebäude,
    * Krisen). Offene geben die eingefangene Maus frei und schließen mit Esc oder Leertaste.
    */
   popups() {
     const list = [];
-    for (const o of [this.travelModal, this.worldMap, this.animalInteractModal, this.mountPanel, this.tamingModal,
-      this.breedingPanel, G.buildingWindow, G.crisisModal, G.provinceQuests]) {
+    for (const o of [this.travelModal, this.worldMap, this.animalInteractModal, this.tamingModal,
+      G.buildingWindow, G.crisisModal, G.provinceQuests]) {
       if (!o || typeof o.close !== 'function') continue;
       let open = false;
       try { open = typeof o.isOpen === 'function' ? !!o.isOpen() : !!o.isOpen; } catch (e) { open = false; }
@@ -199,6 +199,31 @@ export class UIManager {
   }
 
   popupOpen() { return this.popups().length > 0; }
+
+  /** True when a gameplay-covering panel or popup is open (excludes dev tools). */
+  hasBlockingPanel() {
+    if (this.popupOpen()) return true;
+    for (const id of this.stack) {
+      if (id === 'dev' || id === 'devWorkbench') continue;
+      return true;
+    }
+    return !!G.settlement?.crownActive;
+  }
+
+  /** Synchronize global HUD visibility classes on document.body (zero DOM thrashing). */
+  syncHudVisibility() {
+    const inGame = G.state === 'playing' && !G.buildMode?.active && !this.photo?.active;
+    const hideAll = !inGame;
+    const modal = inGame && this.hasBlockingPanel();
+    if (hideAll !== this._hudHideAll) {
+      this._hudHideAll = hideAll;
+      document.body.classList.toggle('ew-hud-hidden', hideAll);
+    }
+    if (modal !== this._hudModal) {
+      this._hudModal = modal;
+      document.body.classList.toggle('ew-hud-modal', modal);
+    }
+  }
 
   /** Kurzlebige Einblendungen (Banner, Stufenaufstieg, Meldungen) sofort ausblenden. */
   dismissNotices() {
@@ -242,6 +267,7 @@ export class UIManager {
     }
     if (this._bannerT > 0) { this._bannerT -= realDt; if (this._bannerT <= 0) this.bannerEl.classList.remove('show'); }
     for (const p of this.panels.values()) if (p.update && this.isOpen(p.id)) p.update(realDt);
+    this.syncHudVisibility();
     this.herald.update(realDt);
     this.overlay.draw();
   }

@@ -18,7 +18,7 @@ export class AIDirector {
   }
 
   init() {
-    loadCSS('director-crisis', './src/ui/styles/director.css?v=2');
+    loadCSS('director-crisis', './src/ui/styles/director.css?v=3');
     this._buildBanner();
     G.director = this;
 

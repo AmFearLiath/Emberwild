@@ -108,8 +108,10 @@ export class SkillPanel {
     const bar = S.bar;
     const clsName = G.t?.(`create.classes.${c.cls}.name`) || getClass(c.cls).name;
     this.clsEl.textContent = clsName;
+    const maxSlots = S.activeSlotCount || 6;
     clear(this.barEl);
-    bar.forEach((id, i) => {
+    for (let i = 0; i < maxSlots; i++) {
+      const id = bar[i];
       const sName = id ? this._info(id).name : '';
       const emptyTip = T('empty_slot');
       const slotTip = id ? T('slot_tip', { name: sName }) : emptyTip;
@@ -128,7 +130,7 @@ export class SkillPanel {
       }, ico, el('div', { class: 'sp-key', text: S._keyLabel(i) || SLOT_KEYS[i] }));
       this.barEl.appendChild(slot);
       if (i === 1) this.barEl.appendChild(el('div', { class: 'sep' }));
-    });
+    }
     clear(this.listEl);
     const list = S.available();
     this.listEl.classList.toggle('many', list.length > 9);
@@ -207,7 +209,8 @@ export class SkillPanel {
     const bar = S.bar;
     const tAssign = T('assign');
     const row = el('div', { class: 'sd-assign' }, el('span', { class: 'lb', text: tAssign }));
-    for (let i = 0; i < 6; i++) {
+    const maxSlots = S.activeSlotCount || 6;
+    for (let i = 0; i < maxSlots; i++) {
       row.appendChild(el('button', {
         class: `ip-btn${bar[i] === id ? ' here' : ''}`, text: S._keyLabel(i), disabled: inf.locked || !inf.available,
         onclick: () => this._assign(i, id),

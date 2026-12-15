@@ -1,64 +1,85 @@
-// HUD (Brief #41, #48, #54, #98–#100): wrought-iron bottom bar with animated life / resource globes, 6-slot skill bar,
-// potion socket, segmented XP bar and buff row; kill-streak + level-up banners; low-life edge pulse; minimap + Tab map;
-// nameplates (G.ui.hover); boss bar. Module map:
-//   hud/layout.js   design constants          hud/frame.js    static iron art (drawn once per resize)
-//   hud/globes.js   liquid globes             hud/skillbar.js slots, potion, xp, tooltips
-//   hud/buffs.js    buff / status row         hud/streak.js   kill-streak banner
-//   hud/areaMap.js  map image + fog of war    minimap.js / map.js / nameplates.js / bossBar.js / icons.js
-// Performance: the bar's static layers are cached canvases; only the globe layer redraws every frame, the skill layer
-// redraws when something visible changes; DOM text is touched only on change; nameplates / numbers share #overlay2d.
+// Combat HUD (ARCHITECTURE §15): Integrated Arcane Actionbar (forged obsidian & burnished gold),
+// seamlessly embedded liquid Health & Mana channels, Hero Crest Medallion, Unified Consumables Dock
+// (Health Potion + Mana Potion + Town Portal Scroll), 4–8 expandable priority Skill Slots (1–8, LMB/RMB hidden),
+// Segmented XP Plinth, Buffs/Debuffs, Nameplates, Boss Bar, Kill Streak, Minimap & Full Map.
 import { G } from '../core/G.js';
 import { el, loadCSS } from './dom.js';
-import { getClass, SKILLS } from '../data/classes.js';
+import { getClass, SKILLS, SKILL_BY_ID } from '../data/classes.js';
 import { CLASS_GROWTH } from '../data/progression.js';
-import { BAR, GLOBE, PLATE, SLOTS } from './hud/layout.js';
-import { drawBack, drawFront, drawFiligree, drawLowHealthAura } from './hud/frame.js';
-import { Globe } from './hud/globes.js';
-import { SkillBar } from './hud/skillbar.js';
+import { keyLabel } from '../core/settings.js';
+import { iconURL } from './icons.js';
+import { SLOTS } from './hud/layout.js';
 import { BuffBar } from './hud/buffs.js';
 import { StreakBanner } from './hud/streak.js';
+import { skillText } from './hud/skillText.js';
 import { Nameplates } from './nameplates.js';
 import { BossBar } from './bossBar.js';
 import { MapSystem } from './map.js?v=2';
-import { Minimap } from './minimap.js?v=3';
+import { Minimap } from './minimap.js?v=4';
 import { WorldMapUI } from './worldMap.js?v=4';
 import { TravelModalUI } from './travelModal.js?v=3';
-
+import { arcaneEffects } from './arcaneEffects.js';
+import { SLOT_ACTIONS, SLOT_KEYS } from '../skills/skillSystem.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmtCd = (s) => (s >= 10 ? String(Math.ceil(s)) : s >= 1 ? String(Math.ceil(s)) : s.toFixed(1));
+const EL_COLOR = { fire: '#ff8a3a', frost: '#70ceff', lightning: '#c8a6ff', shadow: '#b57cff', physical: '#f0c97c' };
 
 export class Hud {
   init() {
-    loadCSS('hud', './src/ui/styles/hud.css?v=3');
+    arcaneEffects.init();
+    loadCSS('hud', './src/ui/styles/hud.css?v=4');
     this.scale = 1;
     this.showsLevelUp = true;   // progression skips its fallback banner
     this.fakeBar = null;
     this.perf = { update: 0, overlay: 0, globes: 0 };
     this._fpsT = 0;
 
-    // ---- bottom bar
-    this.layers = {};
-    const mk = (name, cls) => (this.layers[name] = el('canvas', { class: cls || name }));
-    this.bar = el('div', { class: 'hud-bar' }, mk('back'), mk('globes'), mk('skills'), mk('front'), mk('glow', 'glow'));
-    // click blockers: the plate is UI (no world click / move under the bar)
-    this.bar.appendChild(el('div', { class: 'hud-block interactive', style: { left: `${PLATE.x0}px`, top: `${PLATE.top}px`, width: `${PLATE.x1 - PLATE.x0}px`, height: `${BAR.H - PLATE.top}px` } }));
+    // ------------------------------------------------------------------ Actionbar Chassis
+    this.bar = el('div', { class: 'hud-bar' });
+    this.chassis = el('div', { class: 'hud-bar-chassis ew-arcane-shell' });
+    this.chassis.appendChild(el('div', { class: 'ew-shimmer-track' }));
+    this.chassis.appendChild(el('span', { class: 'hud-wing left' }));
+    this.chassis.appendChild(el('span', { class: 'hud-wing right' }));
 
-    // Sleek Health (Red) and Mana/Resource (Blue) Gauge Lines above top border, divided by center spire
-    this.hpGaugeFill = el('div', { class: 'hud-gauge-fill hp-fill', style: 'width: 100%;' });
-    this.hpGaugeLabel = el('div', { class: 'hud-gauge-num' });
+    // ---- 1. Integrated Top Vital Wing: [Health Bar] [Hero Medallion] [Mana/Resource Bar]
+    this.hpGaugeFill = el('div', { class: 'hud-vital-fill ew-liquid-fill hp-fill' });
+    this.hpGaugeLabel = el('span', { class: 'hud-vital-text' });
     this.hpGaugeWrap = el('div', {
-      class: 'hud-gauge-wrap hp-wrap interactive',
       id: 'hud-gauge-hp',
-      title: G.t?.('hud.health') || 'Lebensenergie'
-    }, this.hpGaugeFill, this.hpGaugeLabel);
+      class: 'hud-vital-channel hp-channel interactive',
+      onclick: () => this.el.classList.toggle('nums'),
+    },
+      el('div', { class: 'hud-vital-track' }, this.hpGaugeFill),
+      this.hpGaugeLabel
+    );
 
-    this.mpGaugeFill = el('div', { class: 'hud-gauge-fill mp-fill', style: 'width: 100%;' });
-    this.mpGaugeLabel = el('div', { class: 'hud-gauge-num' });
+    this.heroAvatar = el('img', {
+      id: 'hud-hero-portrait',
+      class: 'hud-hero-portrait',
+      alt: 'Hero',
+      draggable: false,
+    });
+    this.heroLevelEl = el('span', { class: 'hud-hero-lv', text: '1' });
+    this.heroCrest = el('div', {
+      class: 'hud-hero-crest interactive',
+      title: G.t?.('hud.char_title') || 'Charakter & Ausrüstung [C]',
+      onclick: () => G.ui?.toggle?.('character'),
+    },
+      el('div', { class: 'hud-hero-ring' }, this.heroAvatar),
+      this.heroLevelEl
+    );
+
+    this.mpGaugeFill = el('div', { class: 'hud-vital-fill ew-liquid-fill mp-fill' });
+    this.mpGaugeLabel = el('span', { class: 'hud-vital-text' });
     this.mpGaugeWrap = el('div', {
-      class: 'hud-gauge-wrap mp-wrap interactive',
       id: 'hud-gauge-mp',
-      title: G.t?.('hud.mana') || 'Mana & Zauberenergie'
-    }, this.mpGaugeFill, this.mpGaugeLabel);
+      class: 'hud-vital-channel mp-channel interactive',
+      onclick: () => this.el.classList.toggle('nums'),
+    },
+      el('div', { class: 'hud-vital-track' }, this.mpGaugeFill),
+      this.mpGaugeLabel
+    );
 
     // Backward-compatibility references for test harnesses
     this.hpNum = this.hpGaugeLabel;
@@ -66,30 +87,80 @@ export class Hud {
     this.hpHit = this.hpGaugeWrap;
     this.resHit = this.mpGaugeWrap;
 
-    this.heroAvatar = el('img', {
-      class: 'hud-hero-portrait interactive',
-      id: 'hud-hero-portrait',
-      alt: 'Hero',
-      title: G.t?.('hud.char_title') || 'Charakter & Ausrüstung [C]',
-      onclick: () => G.ui?.toggle?.('character')
+    const vitalsRow = el('div', { class: 'hud-vitals-row' },
+      this.hpGaugeWrap,
+      this.heroCrest,
+      this.mpGaugeWrap
+    );
+
+    // ---- 2. Action Row: [Unified Consumables Dock] | [4–8 Expandable Skill Slots]
+    this.hpPot = this._makeConsumable('hp', 'potion', 'Q', () => {
+      if (G.state === 'playing') G.player?.usePotion?.();
     });
-    this.bar.append(this.hpGaugeWrap, this.mpGaugeWrap, this.heroAvatar);
+    this.mpPot = this._makeConsumable('mp', 'manaPotion', 'E', () => {
+      if (G.state === 'playing') G.player?.useManaPotion?.();
+    });
+    this.scrollSlotHost = el('div', { class: 'hud-scroll-host' });
+
+    this.consumablesDock = el('div', { class: 'hud-consumables' },
+      this.hpPot.el,
+      this.mpPot.el,
+      this.scrollSlotHost
+    );
+
+    this.skillsRow = el('div', { class: 'hud-skills-row' });
+    this.slotNodes = [];
+    for (let s = 0; s < 8; s++) {
+      const barIdx = s + 2; // bar[2..9] = keys 1..8 (LMB/RMB intentionally hidden)
+      this.slotNodes.push(this._makeSkillSlot(barIdx, s));
+    }
+
+    const actionRow = el('div', { class: 'hud-action-row' },
+      this.consumablesDock,
+      el('div', { class: 'hud-row-divider' }, el('span', { class: 'ew-gem-stud' })),
+      this.skillsRow
+    );
+
+    // ---- 3. Integrated Segmented XP Plinth
+    this.xpFillEl = el('div', { class: 'hud-xp-fill ew-liquid-fill' });
+    const ticks = el('div', { class: 'hud-xp-ticks' });
+    for (let i = 0; i < 9; i++) ticks.appendChild(el('span'));
+    this.xpWrap = el('div', { class: 'hud-xp-plinth interactive' },
+      el('div', { class: 'hud-xp-track' }, this.xpFillEl, ticks)
+    );
+    this.xpWrap.addEventListener('pointerenter', () => this._showXpTip());
+    this.xpWrap.addEventListener('pointerleave', () => this._hideTip());
+
+    this.chassis.append(vitalsRow, actionRow, this.xpWrap);
+    this.bar.appendChild(this.chassis);
+
     this.fpsEl = el('div', { class: 'fps hidden' });
     this.lowEl = el('div', { id: 'hud-lowhp' });
-    this.levelTitleEl = el('div', { class: 'lu-t', text: G.t?.('hud.levelup') || 'Level Up' });
+    this.levelTitleEl = el('div', { class: 'lu-t', text: G.t?.('hud.levelup') || 'Stufenaufstieg' });
     this.levelEl = el('div', { id: 'hud-levelup' }, this.levelTitleEl, el('div', { class: 'lu-s' }), el('div', { class: 'lu-rule' }));
     this.levelEl.addEventListener('animationend', () => this.levelEl.classList.remove('show'));
-    this.el = el('div', { id: 'hud', class: 'hidden' }, this.lowEl, this.bar, this.levelEl, this.fpsEl);
+    this.tipEl = el('div', { class: 'hud-tip hidden' });
+
+    this.el = el('div', { id: 'hud', class: 'hidden' }, this.lowEl, this.bar, this.levelEl, this.fpsEl, this.tipEl);
     document.getElementById('ui').appendChild(this.el);
 
-    this.hp = new Globe('hp', 'health');
-    this.res = new Globe('res', 'rage');
-    this.skillbar = new SkillBar(this);
-    this.skillbar.mount(this.bar, this.el);
+    // Buffs & Streak
     this.buffs = new BuffBar();
     this.buffs.mount(this.bar, this.el);
     this.streak = new StreakBanner();
     this.streak.mount(this.el);
+
+    // Compatibility shim for skillbar references
+    this._prevCds = new Float32Array(10);
+    this._activeSlotCount = 0;
+    this.skillbar = {
+      entries: [],
+      keys: SLOT_KEYS.slice(),
+      sig: '',
+      refreshKeys: () => this._refreshKeys(),
+      warm: () => {},
+      onXpGain: () => this._flashXp(),
+    };
 
     // ---- map, minimap, worldmap, nameplates, boss bar
     this.map = new MapSystem();
@@ -112,14 +183,18 @@ export class Hud {
     this._wrapOverlay();
 
     // ---- events
-    G.events.on('settings:changed', ({ key }) => { if (key === 'keybinds') this.skillbar.refreshKeys(); });
+    G.events.on('settings:changed', ({ key }) => { if (key === 'keybinds') this._refreshKeys(); });
     G.events.on('player:levelup', ({ level } = {}) => this.levelUp(level));
-    G.events.on('player:xp', () => this.skillbar.onXpGain());
-    // first-use warm-up of the bar's lazy canvas paths, under the loading screen (carry, pass 3)
-    G.events.on('area:enter', () => { if (G.character) { try { this.skillbar.warm(this.k); } catch (e) { console.warn('[hud] warm', e); } } });
+    G.events.on('player:xp', () => this._flashXp());
+    G.events.on('skill:cast', ({ skillId }) => this._onSkillCast(skillId));
+    G.events.on('potion:used', () => arcaneEffects.burst(this.hpPot.el, 'health', 5));
+    G.events.on('manaPotion:used', () => arcaneEffects.burst(this.mpPot.el, 'mana', 5));
+    G.events.on('skills:bar', () => this._refreshKeys());
+    G.events.on('area:enter', () => this._refreshKeys());
     G.events.on('quality:changed', () => this.resize());
     window.addEventListener('resize', () => this.resize());
     this.resize();
+    this._refreshKeys();
     this.installDebug();
   }
 
@@ -130,44 +205,217 @@ export class Hud {
     ov.draw = () => { const t0 = performance.now(); draw(); this.perf.overlay += (performance.now() - t0 - this.perf.overlay) * 0.1; };
   }
 
-  show(on) { this.el.classList.toggle('hidden', !on); }
+  show(on) {
+    this.el.classList.toggle('hidden', !on);
+    if (!on) this._hideTip();
+  }
 
-  // ---------------------------------------------------------------------------------------------- layout
+  // ------------------------------------------------------------------ DOM Builders
+  _makeConsumable(kind, actionId, defaultKey, onClick) {
+    const img = el('img', {
+      class: 'hud-cons-img',
+      src: iconURL(kind === 'hp' ? 'potion' : 'mana_potion', 64),
+      alt: '',
+      draggable: false,
+    });
+    const cdVeil = el('div', { class: 'hud-cd-veil' });
+    const cdTxt = el('span', { class: 'hud-cd-txt' });
+    const keyEl = el('i', { class: 'hud-key-pill', text: defaultKey });
+    const countEl = el('b', { class: 'hud-cons-count', text: '0' });
+    const node = el('button', {
+      type: 'button',
+      class: `hud-cons-slot cons-${kind} interactive`,
+      onclick: (e) => { e.stopPropagation(); onClick(); },
+    }, img, cdVeil, cdTxt, keyEl, countEl);
+
+    node.addEventListener('pointerenter', () => this._showConsumableTip(kind, node));
+    node.addEventListener('pointerleave', () => this._hideTip());
+
+    return { kind, actionId, el: node, img, cdVeil, cdTxt, keyEl, countEl, lastCount: -1, lastCd: -1 };
+  }
+
+  _makeSkillSlot(barIdx, visualIdx) {
+    const img = el('img', { class: 'hud-slot-img hidden', alt: '', draggable: false });
+    const emptyRune = el('span', { class: 'hud-slot-empty' });
+    const cdVeil = el('div', { class: 'hud-cd-veil' });
+    const cdTxt = el('span', { class: 'hud-cd-txt' });
+    const keyEl = el('i', { class: 'hud-key-pill', text: String(visualIdx + 1) });
+    const lockEl = el('span', { class: 'hud-slot-lock hidden' });
+
+    const node = el('button', {
+      type: 'button',
+      class: 'hud-slot interactive',
+      dataset: { barIdx: String(barIdx) },
+      onclick: (e) => {
+        e.stopPropagation();
+        if (G.state !== 'playing') return;
+        const p = G.player;
+        const pt = G.input?.groundValid ? G.input.ground : (p ? { x: p.pos.x + Math.sin(p.rot) * 3, z: p.pos.z + Math.cos(p.rot) * 3 } : null);
+        G.skills?.cast?.(barIdx, pt, G.ui.hover);
+      },
+      oncontextmenu: (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (G.state === 'playing' && G.ui?.panels?.has('skills')) G.ui.open('skills', { slot: barIdx });
+      },
+    }, emptyRune, img, cdVeil, cdTxt, keyEl, lockEl);
+
+    node.addEventListener('pointerenter', () => this._showSkillTip(barIdx, node));
+    node.addEventListener('pointerleave', () => this._hideTip());
+
+    this.skillsRow.appendChild(node);
+    return {
+      barIdx, visualIdx, el: node, img, emptyRune, cdVeil, cdTxt, keyEl, lockEl,
+      lastId: null, lastCdKey: '', lastStateKey: '',
+    };
+  }
+
+  _refreshKeys() {
+    const kb = G.settings?.data?.keybinds || {};
+    const fmt = (act, fb) => {
+      const code = kb[act]?.[0];
+      return code ? keyLabel(code) : fb;
+    };
+    this.hpPot.keyEl.textContent = fmt('potion', 'Q');
+    this.mpPot.keyEl.textContent = fmt('manaPotion', 'E');
+    for (const s of this.slotNodes) {
+      const act = SLOT_ACTIONS[s.barIdx];
+      s.keyEl.textContent = fmt(act, SLOT_KEYS[s.barIdx]);
+    }
+  }
+
+  _onSkillCast(skillId) {
+    if (!skillId) return;
+    const bar = G.skills?.bar || [];
+    for (const s of this.slotNodes) {
+      if (bar[s.barIdx] === skillId && !s.el.classList.contains('hidden')) {
+        const elCol = G.skills?.defs?.get(skillId)?.element || 'physical';
+        s.el.classList.remove('cast-pulse');
+        void s.el.offsetWidth;
+        s.el.classList.add('cast-pulse');
+        arcaneEffects.ring(s.el, elCol);
+        break;
+      }
+    }
+  }
+
+  _flashXp() {
+    this.xpWrap.classList.remove('xp-flash');
+    void this.xpWrap.offsetWidth;
+    this.xpWrap.classList.add('xp-flash');
+    arcaneEffects.burst(this.xpWrap, 'gold', 4);
+  }
+
+  // ------------------------------------------------------------------ Tooltips
+  _placeTip(anchorEl) {
+    const r = anchorEl.getBoundingClientRect();
+    const tw = this.tipEl.offsetWidth || 240;
+    const th = this.tipEl.offsetHeight || 90;
+    const x = clamp(r.left + r.width * 0.5 - tw * 0.5, 10, window.innerWidth - tw - 10);
+    const y = Math.max(10, r.top - th - 12);
+    this.tipEl.style.left = `${Math.round(x)}px`;
+    this.tipEl.style.top = `${Math.round(y)}px`;
+  }
+
+  _showSkillTip(barIdx, anchorEl) {
+    const entries = this._getBarEntries();
+    const e = entries[barIdx];
+    const keyLbl = this.slotNodes[barIdx - 2]?.keyEl?.textContent || SLOT_KEYS[barIdx];
+    if (!e || !e.id) {
+      this.tipEl.innerHTML = `<div class="tt-name">Leerer Platz [${keyLbl}]</div><div class="tt-desc">Rechtsklick oder Taste <b>K</b> drücken, um eine Fertigkeit zuzuweisen.</div>`;
+      this.tipEl.classList.remove('hidden');
+      this._placeTip(anchorEl);
+      return;
+    }
+    const def = G.skills?.defs?.get(e.id);
+    const meta = SKILL_BY_ID[e.id] || {};
+    const name = G.t?.(`skills.${e.id}.name`) || e.name || def?.name || meta.name || e.id;
+    const desc = G.skills?.describe?.(e.id) || skillText(e.id) || '';
+    const resLbl = e.costKind === 'mana' ? 'Mana' : e.costKind === 'essence' ? 'Essenz' : 'Wut';
+    const costStr = e.cost > 0 ? `${e.cost} ${resLbl}${e.channel ? '/s' : ''}` : 'Keine Kosten';
+    const cdVal = def ? G.skills._cdFor(def) : e.cdMax;
+    const cdStr = cdVal > 0 ? `${cdVal >= 10 ? Math.round(cdVal) : +cdVal.toFixed(1)} s` : 'Sofort';
+    const warn = e.locked ? `<div class="tt-warn">Ab Stufe ${e.unlock || '?'} freigeschaltet</div>` : (!e.affordable ? `<div class="tt-warn">Nicht genügend ${resLbl}</div>` : '');
+    this.tipEl.innerHTML = `
+      <div class="tt-head">
+        <img src="${iconURL(e.icon || e.id, 64)}" alt="">
+        <div>
+          <div class="tt-name">${name}</div>
+          <div class="tt-sub">Taste <b>${keyLbl}</b>${e.rank > 1 ? ` · Rang <b>${e.rank}</b>` : ''}</div>
+        </div>
+      </div>
+      <div class="tt-line"><span>Kosten: <b>${costStr}</b></span><span>Abklingzeit: <b>${cdStr}</b></span></div>
+      ${desc ? `<div class="tt-desc">${desc}</div>` : ''}
+      ${warn}
+    `;
+    this.tipEl.classList.remove('hidden');
+    this._placeTip(anchorEl);
+  }
+
+  _showConsumableTip(kind, anchorEl) {
+    const p = G.player;
+    const isHp = kind === 'hp';
+    const count = isHp ? (p?.potions ?? 0) : (p?.manaPotions ?? 0);
+    const max = isHp ? (p?.potionMax ?? 10) : (p?.manaPotionMax ?? 10);
+    const keyLbl = isHp ? this.hpPot.keyEl.textContent : this.mpPot.keyEl.textContent;
+    const title = isHp ? 'Heiltrank' : 'Manatrank';
+    const desc = isHp ? 'Stellt sofort einen großen Teil deines Lebens wieder her.' : 'Stellt sofort Mana / arkanen Vorrat wieder her.';
+    this.tipEl.innerHTML = `
+      <div class="tt-name">${title} [${keyLbl}]</div>
+      <div class="tt-line"><span>Vorrat</span><b>${count} / ${max}</b></div>
+      <div class="tt-desc">${desc}</div>
+    `;
+    this.tipEl.classList.remove('hidden');
+    this._placeTip(anchorEl);
+  }
+
+  _showXpTip() {
+    const p = G.player;
+    if (!p) return;
+    const xp = Math.floor(p.xp || 0);
+    const need = Math.max(1, Math.floor(p.xpNext || 100));
+    const pct = ((xp / need) * 100).toFixed(1);
+    this.tipEl.innerHTML = `
+      <div class="tt-name">Erfahrung · Stufe ${p.level || 1}</div>
+      <div class="tt-line"><span>Fortschritt</span><b>${xp.toLocaleString('de-DE')} / ${need.toLocaleString('de-DE')} (${pct}%)</b></div>
+    `;
+    this.tipEl.classList.remove('hidden');
+    this._placeTip(this.xpWrap);
+  }
+
+  _hideTip() { this.tipEl.classList.add('hidden'); }
+
+  // ------------------------------------------------------------------ Layout / Scale
   resize() {
     const W = window.innerWidth, H = window.innerHeight;
-    this.scale = clamp(Math.min(W / 1480, H / 832), 0.62, 1.4);
+    this.scale = clamp(Math.min(W / 1480, H / 832), 0.68, 1.25);
     document.documentElement.style.setProperty('--hud-s', this.scale.toFixed(4));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const k = this.k = this.scale * dpr;
-    for (const c of Object.values(this.layers)) { c.width = Math.round(BAR.W * k); c.height = Math.round(BAR.H * k); }
-    const draw = (name, fn) => { const ctx = this.layers[name].getContext('2d'); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, BAR.W, BAR.H); fn(ctx); };
-    draw('back', drawBack);
-    draw('front', (c) => drawFront(c, this._frontKind || 'rage'));
-    draw('glow', drawFiligree);
-    this.hp._grad = null; this.res._grad = null;
-    this.skillbar.sig = '';
+    this.k = this.scale * Math.min(window.devicePixelRatio || 1, 2);
     this.minimap?.resize(this.scale);
     this.bossBar?.resize(this.scale);
   }
 
-  // ---------------------------------------------------------------------------------------------- banners
+  // ------------------------------------------------------------------ Banners
   levelUp(level) {
     const lv = level || G.player?.level || 1;
-    // what the level actually gave (class growth table): no promise of systems that are not in the game yet
-    const g = CLASS_GROWTH[G.player?.cls] || CLASS_GROWTH.ironclad;
-    const lifeTxt = G.t?.('hud.gains_life', { n: g.life }) || `+${g.life} life`;
-    const dmgTxt = G.t?.('hud.gains_dmg', { n: g.dmgPct }) || `+${g.dmgPct}% damage`;
-    const gains = [lifeTxt, dmgTxt];
-    if (g.armor) gains.push(G.t?.('hud.gains_armor', { n: g.armor }) || `+${g.armor} armour`);
-    if (this.levelTitleEl) this.levelTitleEl.textContent = G.t?.('hud.levelup') || 'Level Up';
-    const lvPrefix = G.t?.('common.level') || 'Level';
-    this.levelEl.querySelector('.lu-s').textContent = lv > 1 ? `${lvPrefix} ${lv} · ${gains.join(' · ')}` : `${lvPrefix} ${lv}`;
+    const g = CLASS_GROWTH[G.player?.cls] || {};
+    const gains = [];
+    if (g.hp) gains.push(G.t?.('hud.gains_hp', { n: g.hp }) || `+${g.hp} Leben`);
+    if (g.dmg) gains.push(G.t?.('hud.gains_dmg', { n: g.dmg }) || `+${g.dmg} Schaden`);
+    if (g.armor) gains.push(G.t?.('hud.gains_armor', { n: g.armor }) || `+${g.armor} Rüstung`);
+    if (this.levelTitleEl) this.levelTitleEl.textContent = G.t?.('hud.levelup') || 'Stufenaufstieg';
+    const lvPrefix = G.t?.('common.level') || 'Stufe';
+    this.levelEl.querySelector('.lu-s').textContent = lv > 1 && gains.length ? `${lvPrefix} ${lv} · ${gains.join(' · ')}` : `${lvPrefix} ${lv}`;
     this.levelEl.classList.remove('show');
     void this.levelEl.offsetWidth;
     this.levelEl.classList.add('show');
   }
 
-  /** fix round: an open panel that overlaps the minimap / quest tracker hides them (they were clipped at the panel edge). */
+  _getBarEntries() {
+    if (this.fakeBar) return this.fakeBar() || [];
+    return G.skills?.barInfo?.() || [];
+  }
+
   _coverCheck(dt) {
     this._covT = (this._covT || 0) - dt;
     if (this._covT > 0) return;
@@ -178,10 +426,9 @@ export class Hud {
     if (ui && ui.stack && ui.stack.length && tgt.length) {
       const rs = tgt.map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
       for (const id of ui.stack) {
-        if (id === 'dev') continue;
+        if (id === 'dev' || id === 'devWorkbench') continue;
         const pe = ui.panels.get(id)?.el;
         if (!pe) continue;
-        // the panel's visible frame: its first child for full-screen wrappers, else the element itself
         const boxes = [pe, ...pe.children].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.width < window.innerWidth * 0.98);
         if (boxes.some((b) => rs.some((r) => b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top))) { cover = true; break; }
       }
@@ -192,24 +439,25 @@ export class Hud {
     }
   }
 
-  /** Höhe des Banners in der Mitte; Serien sitzen links oben, der Stufenaufstieg rechts unten. */
   _stackBanners() {
     const ban = G.ui && G.ui.bannerEl;
     if (!ban) return;
     const vh = window.innerHeight || 900;
-    // compact banners (rift guardian / rift complete) sit high — under the boss bar or near the top — so the loot and
-    // portal labels around the hero stay readable
-    const top = !ban.classList.contains('compact') ? vh * 0.17 : this.bossBar.visible ? 122 * (this.scale || 1) : vh * 0.075;
+    const top = !ban.classList.contains('compact') ? vh * 0.16 : this.bossBar.visible ? 118 * (this.scale || 1) : vh * 0.08;
     const bt = `${Math.round(top)}px`;
     if (bt !== this._banTop) { this._banTop = bt; ban.style.top = bt; }
   }
 
-  // ---------------------------------------------------------------------------------------------- frame
+  // ------------------------------------------------------------------ Frame Update
   update(realDt) {
     const t0 = performance.now();
     const st = G.state;
-    const playing = (st === 'playing' || st === 'paused' || st === 'dead') && !G.buildMode?.active;
-    if (playing !== !this.el.classList.contains('hidden')) { this.show(playing); if (playing) { this.skillbar.sig = ''; this._snapGlobes = true; } }
+    const playing = (st === 'playing' || st === 'paused' || st === 'dead') && !G.buildMode?.active && !G.ui?.photo?.active;
+    if (playing !== !this.el.classList.contains('hidden')) {
+      this.show(playing);
+      if (playing) this._refreshKeys();
+    }
+
     const showFps = G.settings.get('showFps');
     if (showFps !== this._showFps) { this._showFps = showFps; this.fpsEl.classList.toggle('hidden', !showFps); }
     if (showFps) {
@@ -220,59 +468,83 @@ export class Hud {
         this.fpsEl.textContent = `${s.fps.toFixed(0)} fps · ${s.cpuTotal.toFixed(1)} ms · hud ${(this.perf.update + this.perf.overlay).toFixed(2)} ms`;
       }
     }
+
     this.bossBar.update(realDt);
-    if (!playing) { this.nameplates.update(realDt); this._lowHealth(0); this.perf.update += (performance.now() - t0 - this.perf.update) * 0.1; return; }
+    if (!playing) {
+      this.nameplates.update(realDt);
+      this._lowHealth(0);
+      arcaneEffects.tick(realDt, false);
+      this.perf.update += (performance.now() - t0 - this.perf.update) * 0.1;
+      return;
+    }
+
     const dt = Math.min(realDt, 0.1);
     const p = G.player;
 
+    // Hero Portrait & Level
     if (this.heroAvatar) {
       const wantPortrait = G.character?.portrait || p?.portrait;
-      if (wantPortrait && !this.heroAvatar.src.endsWith(wantPortrait)) {
-        this.heroAvatar.src = wantPortrait;
-      }
+      if (wantPortrait && !this.heroAvatar.src.endsWith(wantPortrait)) this.heroAvatar.src = wantPortrait;
+    }
+    const lvStr = String(p?.level || G.character?.level || 1);
+    if (lvStr !== this._lastLvStr) {
+      this._lastLvStr = lvStr;
+      this.heroLevelEl.textContent = lvStr;
     }
 
-    // ---- gauge lines (health red left, mana/energy blue right)
+    // ---- Integrated Liquid Health & Mana Channels
     const tg = performance.now();
     const hpFrac = p && p.maxHp ? clamp(p.hp / p.maxHp, 0, 1) : 0;
     const kind = p?.resourceKind || getClass(p?.cls).resource.id;
-    if (kind !== this._frontKind) {
-      this._frontKind = kind;
-      const fctx = this.layers.front.getContext('2d');
-      fctx.setTransform(this.k, 0, 0, this.k, 0, 0); fctx.clearRect(0, 0, BAR.W, BAR.H); drawFront(fctx, kind);
-    }
     const rmax = p?.resourceMax || getClass(p?.cls).resource.max || 100;
     const rv = Number.isFinite(p?.resource) ? p.resource : (getClass(p?.cls).resource.start ?? 0);
     const resFrac = clamp(rv / rmax, 0, 1);
 
     const hpWidth = `${(hpFrac * 100).toFixed(1)}%`;
-    if (this.hpGaugeFill && hpWidth !== this._lastHpWidth) {
-      this._lastHpWidth = hpWidth;
-      this.hpGaugeFill.style.width = hpWidth;
-    }
+    if (hpWidth !== this._lastHpWidth) { this._lastHpWidth = hpWidth; this.hpGaugeFill.style.width = hpWidth; }
     const mpWidth = `${(resFrac * 100).toFixed(1)}%`;
-    if (this.mpGaugeFill && mpWidth !== this._lastMpWidth) {
-      this._lastMpWidth = mpWidth;
-      this.mpGaugeFill.style.width = mpWidth;
-    }
-
-    if (this.mpGaugeFill && kind !== this._lastResKind) {
+    if (mpWidth !== this._lastMpWidth) { this._lastMpWidth = mpWidth; this.mpGaugeFill.style.width = mpWidth; }
+    if (kind !== this._lastResKind) {
       this._lastResKind = kind;
-      this.mpGaugeFill.className = `hud-gauge-fill mp-fill res-${kind}`;
+      this.mpGaugeFill.className = `hud-vital-fill ew-liquid-fill mp-fill res-${kind}`;
+      this.mpGaugeWrap.dataset.resKind = kind;
     }
 
     const low = clamp((0.35 - hpFrac) / 0.35, 0, 1) * (p?.alive === false ? 0 : 1);
+    this.hpGaugeWrap.classList.toggle('low-pulse', low > 0.05);
+    arcaneEffects.tick(dt, low > 0.05);
     this.perf.globes = +(performance.now() - tg).toFixed(2);
     this._gaugeNumbers(p, rv, rmax, kind);
     this._lowHealth(low);
 
-    // ---- skill bar (redraw only when dirty)
-    if (this.skillbar.update(dt)) {
-      const sctx = this.layers.skills.getContext('2d');
-      sctx.setTransform(this.k, 0, 0, this.k, 0, 0);
-      sctx.clearRect(0, 0, BAR.W, BAR.H);
-      this.skillbar.draw(sctx, this.k);
+    // ---- Unified Consumables (Health & Mana Potions; Scroll updates itself via ScrollHud)
+    this._updateConsumable(this.hpPot, p?.potions ?? 0, p?.potionCd ?? 0, p?.potionCdMax ?? 8);
+    this._updateConsumable(this.mpPot, p?.manaPotions ?? 0, p?.manaPotionCd ?? 0, p?.manaPotionCdMax ?? 8);
+
+    // ---- Priority Skill Slots (4 base, expandable to 8 by progression)
+    const unlockedSlots = this.fakeBar ? 4 : (G.skills?.unlockedBarSlots?.() || 4);
+    if (unlockedSlots !== this._activeSlotCount) {
+      this._activeSlotCount = unlockedSlots;
+      this.bar.dataset.slots = String(unlockedSlots);
+      for (let s = 0; s < 8; s++) {
+        this.slotNodes[s].el.classList.toggle('hidden', s >= unlockedSlots);
+      }
     }
+
+    const entries = this._getBarEntries();
+    this.skillbar.entries = entries;
+    for (let s = 0; s < unlockedSlots; s++) {
+      const slot = this.slotNodes[s];
+      const e = entries[slot.barIdx] || { id: null };
+      this._updateSkillSlot(slot, e);
+    }
+
+    // ---- XP Plinth
+    const xpFrac = p && p.xpNext > 0 ? clamp((p.xp || 0) / p.xpNext, 0, 1) : 0;
+    const xpW = `${(xpFrac * 100).toFixed(2)}%`;
+    if (xpW !== this._lastXpW) { this._lastXpW = xpW; this.xpFillEl.style.width = xpW; }
+
+    // ---- Buffs, Streak, Banners, Map, Minimap, Nameplates
     this._buffT = (this._buffT || 0) - realDt;
     if (this._buffT <= 0) { this._buffT = 1 / 15; this.buffs.update(); }
     this.streak.update(dt);
@@ -283,9 +555,83 @@ export class Hud {
     this.map.update(realDt);
     this.minimap.update(realDt);
     this.nameplates.update(realDt);
-    // Tab: full map overlay (does not pause; Esc also closes it)
     if (G.input.pressed('map') && st === 'playing') { G.input.consume('map'); this.map.toggle(); }
     this.perf.update += (performance.now() - t0 - this.perf.update) * 0.1;
+  }
+
+  _updateConsumable(c, count, cd, cdMax) {
+    if (count !== c.lastCount) {
+      c.lastCount = count;
+      c.countEl.textContent = String(count);
+      c.el.classList.toggle('empty', count <= 0);
+    }
+    const cdQ = cd > 0.05 ? Math.round(cd * 10) : 0;
+    if (cdQ !== c.lastCd) {
+      c.lastCd = cdQ;
+      if (cdQ > 0 && cdMax > 0) {
+        const deg = Math.min(360, (cd / cdMax) * 360);
+        c.cdVeil.style.background = `conic-gradient(rgba(6, 5, 4, 0.76) ${deg.toFixed(1)}deg, transparent 0)`;
+        c.cdTxt.textContent = fmtCd(cd);
+      } else {
+        c.cdVeil.style.background = 'none';
+        c.cdTxt.textContent = '';
+      }
+    }
+  }
+
+  _updateSkillSlot(slot, e) {
+    const id = e.id || null;
+    if (id !== slot.lastId) {
+      slot.lastId = id;
+      if (id) {
+        slot.img.src = iconURL(e.icon || id, 64);
+        slot.img.classList.remove('hidden');
+        slot.emptyRune.classList.add('hidden');
+        slot.el.style.setProperty('--slot-el', EL_COLOR[e.element] || '#f0c97c');
+      } else {
+        slot.img.classList.add('hidden');
+        slot.emptyRune.classList.remove('hidden');
+      }
+    }
+
+    const prevCd = this._prevCds[slot.barIdx];
+    const curCd = e.cd || 0;
+    if (prevCd > 0.05 && curCd <= 0.01 && id && !e.locked) {
+      slot.el.classList.remove('ready-flash');
+      void slot.el.offsetWidth;
+      slot.el.classList.add('ready-flash');
+      arcaneEffects.burst(slot.el, e.element || 'gold', 5);
+    }
+    this._prevCds[slot.barIdx] = curCd;
+
+    const cdQ = curCd > 0.05 ? Math.round(curCd * 10) : 0;
+    const cdKey = `${cdQ}|${Math.round((e.cdMax || 0) * 10)}`;
+    if (cdKey !== slot.lastCdKey) {
+      slot.lastCdKey = cdKey;
+      if (cdQ > 0 && e.cdMax > 0 && !e.locked) {
+        const deg = Math.min(360, (curCd / e.cdMax) * 360);
+        slot.cdVeil.style.background = `conic-gradient(rgba(6, 5, 4, 0.76) ${deg.toFixed(1)}deg, transparent 0)`;
+        slot.cdTxt.textContent = fmtCd(curCd);
+      } else {
+        slot.cdVeil.style.background = 'none';
+        slot.cdTxt.textContent = '';
+      }
+    }
+
+    const stateKey = `${!!id}|${!!e.locked}|${!!e.affordable}|${!!e.active}|${e.unlock || 0}`;
+    if (stateKey !== slot.lastStateKey) {
+      slot.lastStateKey = stateKey;
+      slot.el.classList.toggle('is-empty', !id);
+      slot.el.classList.toggle('is-locked', !!e.locked);
+      slot.el.classList.toggle('is-unaffordable', !!id && !e.locked && e.affordable === false);
+      slot.el.classList.toggle('is-active', !!e.active);
+      if (e.locked && e.unlock) {
+        slot.lockEl.textContent = `LV ${e.unlock}`;
+        slot.lockEl.classList.remove('hidden');
+      } else {
+        slot.lockEl.classList.add('hidden');
+      }
+    }
   }
 
   _gaugeNumbers(p, rv, rmax, kind) {
@@ -293,31 +639,23 @@ export class Hud {
     const hpCur = Math.ceil(Math.max(0, p.hp));
     const hpMax = Math.round(p.maxHp);
     const hpTxt = `${hpCur} / ${hpMax}`;
-    const lifeLabel = G.t?.('hud.health') || 'Leben';
-    if (hpTxt !== this._hpTxt || lifeLabel !== this._lastLifeLabel) {
+    if (hpTxt !== this._hpTxt) {
       this._hpTxt = hpTxt;
-      this._lastLifeLabel = lifeLabel;
-      if (this.hpGaugeLabel) this.hpGaugeLabel.innerHTML = `${hpTxt} <small>${lifeLabel}</small>`;
+      this.hpGaugeLabel.textContent = hpTxt;
     }
-    const resName = kind === 'mana' ? (G.t?.('hud.mana') || 'Mana') : kind === 'essence' ? (G.t?.('hud.essence') || 'Essenz') : (G.t?.('hud.rage') || 'Wut');
     const resCur = Math.floor(Math.max(0, rv));
     const resMax = Math.round(rmax);
     const resTxt = `${resCur} / ${resMax}`;
-    if (resTxt !== this._resTxt || resName !== this._lastResName) {
+    if (resTxt !== this._resTxt) {
       this._resTxt = resTxt;
-      this._lastResName = resName;
-      if (this.mpGaugeLabel) this.mpGaugeLabel.innerHTML = `${resTxt} <small>${resName}</small>`;
+      this.mpGaugeLabel.textContent = resTxt;
     }
   }
 
-  _globeNumbers(p, rv, rmax, kind) {
-    this._gaugeNumbers(p, rv, rmax, kind);
-  }
+  _globeNumbers(p, rv, rmax, kind) { this._gaugeNumbers(p, rv, rmax, kind); }
 
   _lowHealth(k) {
     if (typeof G.fx?.lowHealth === 'function') {
-      // the FX screen vignette owns the edge pulse when it exists (it follows the hero's life automatically and
-      // combat drives it explicitly), so the HUD only keeps its own fallback vignette off
       if (this._lowCss !== 0) { this._lowCss = 0; this.lowEl.style.opacity = '0'; }
       return;
     }
@@ -325,7 +663,7 @@ export class Hud {
     if (q !== this._lowCss) { this._lowCss = q; this.lowEl.style.opacity = String(q); }
   }
 
-  // ---------------------------------------------------------------------------------------------- debug
+  // ------------------------------------------------------------------ Debug API
   installDebug() {
     const hud = this;
     const demoBar = (cls) => {
@@ -339,23 +677,20 @@ export class Hud {
           const cdMax = cds[i];
           const cyc = cdMax ? (t + offs[i]) % (cdMax + 1.5) : 0;
           const cd = cdMax ? Math.max(0, cdMax - cyc) : 0;
-          return { slot: ['LMB', 'RMB', '1', '2', '3', '4'][i], id, name: undefined, icon: id, cd, cdMax, cost: [0, 15, 25, 30, 20, 60][i], affordable: i !== 3, active: i === 2 && (t % 4) < 2, locked: i === 5 };
+          return { slot: SLOT_KEYS[i], id, icon: id, element: SKILL_BY_ID[id]?.element || 'fire', cd, cdMax, cost: [0, 15, 25, 30, 20, 60][i], affordable: i !== 3, active: i === 2 && (t % 4) < 2, locked: i === 5, unlock: 12 };
         });
       };
     };
     G.debug.hud = {
-      /** Inject a fake barInfo: true = animated demo of the current class, array = static entries, false = off. */
       fakeBar(spec = true) {
         if (!spec) hud.fakeBar = null;
         else if (Array.isArray(spec)) hud.fakeBar = () => spec;
         else if (typeof spec === 'function') hud.fakeBar = spec;
         else hud.fakeBar = demoBar(G.player?.cls || 'ironclad');
-        hud.skillbar.sig = '';
         return !!hud.fakeBar;
       },
       setHp(frac) { const p = G.player; p.hp = Math.max(1, p.maxHp * frac); return p.hp; },
       setResource(frac) { const p = G.player; if (p.resourceMax) p.resource = p.resourceMax * frac; else p.resource = 100 * frac; return p.resource; },
-      /** Simulate a kill streak: emits `killstreak` n times (rate per second), then optionally `killstreak:end`. */
       streak(n = 30, { rate = 40, end = false, bonus = 0 } = {}) {
         let i = 0;
         return new Promise((res) => {
@@ -369,7 +704,6 @@ export class Hud {
       },
       levelUp(level) { hud.levelUp(level); },
       boss(name = 'Corvin Thale', title = 'der Fadenzieher', pct = 0.72, phase = 1) { G.ui.bossBar.show({ name, title, phases: [0.6, 0.25] }); G.ui.bossBar.set(pct, phase); return true; },
-      /** Test actors for nameplates (straw dummies from combat when available, else plain actors). */
       dummies(n = 8, r = 6) {
         const p = G.player.pos;
         const ranks = ['normal', 'champion', 'rare', 'normal', 'miniboss', 'normal', 'normal', 'champion'];
@@ -403,7 +737,6 @@ export class Hud {
         };
       },
     };
-    // the dev panel is created right after the HUD at boot: add the section once it exists
     const addDev = () => {
       if (!G.dev || hud._devDone) return;
       hud._devDone = true;
@@ -416,14 +749,10 @@ export class Hud {
       G.dev.addButton(S, 'Nameplate dummies', () => G.debug.hud.dummies(8));
       G.dev.addInfo(S, () => { const i = G.debug.hud.info(); return `hud ${i.perf.update} ms · overlay ${i.perf.overlay} ms · globes ${i.perf.globes} ms\nplates ${i.plates.drawn}/${i.plates.actors} · hover ${i.hover || '-'} · explored ${(i.explored * 100).toFixed(0)}%`; });
     };
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      window.requestIdleCallback(addDev, { timeout: 1000 });
-    } else {
-      setTimeout(addDev, 120);
-    }
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) window.requestIdleCallback(addDev, { timeout: 1000 });
+    else setTimeout(addDev, 120);
     G.events.on('game:ready', addDev);
   }
 }
 
-/** Slot rects (tests / other UIs). */
 export const HUD_SLOTS = SLOTS;

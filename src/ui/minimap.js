@@ -8,10 +8,10 @@ import { makeProjection, drawMarker, drawQuestMarker, drawRimPointer, drawPlayer
 import { FONT_DISPLAY } from './hud/layout.js';
 import { CLOCK_SUN_SVG, CLOCK_MOON_SVG } from './crownIcons.js';
 
-const SIZE = 236;           // canvas (design px)
+const SIZE = 204;           // canvas (design px — ~14% more compact)
 const C = SIZE / 2;         // centre
-const R = 96;               // map radius
-const ZOOM = 2.3;           // px per metre
+const R = 82;               // map radius
+const ZOOM = 2.05;          // px per metre
 
 function lin(ctx, x0, y0, x1, y1, stops) { const g = ctx.createLinearGradient(x0, y0, x1, y1); stops.forEach(([t, c]) => g.addColorStop(t, c)); return g; }
 
@@ -27,7 +27,7 @@ export class Minimap {
   }
 
   mount(root) {
-    loadCSS('hud-map', './src/ui/styles/map.css?v=112');
+    loadCSS('hud-map', './src/ui/styles/map.css?v=113');
     this.canvas = el('canvas');
     this.frame = el('canvas');
     this.dial = el('canvas');
@@ -39,23 +39,7 @@ export class Minimap {
       G.ui.worldMap?.toggle?.();
     });
 
-    // Ingame Clock HUD Capsule
-    this.clockIcon = el('div', { class: 'mm-clock-icon day', html: CLOCK_SUN_SVG });
-    this.clockTime = el('span', { class: 'mm-clock-time', text: '06:00' });
-    this.clockDiv = el('span', { class: 'mm-clock-divider', text: '·' });
-    this.clockDay = el('span', { class: 'mm-clock-day', text: 'Tag 1' });
-    this.clockPhase = el('span', { class: 'mm-clock-phase', text: 'Morgen-Schicht' });
-    this.clockEl = el('div', {
-      class: 'mm-clock interactive',
-      id: 'hud-clock',
-      title: 'Siedlung & Befehle öffnen [K]',
-      onclick: (e) => {
-        e.stopPropagation();
-        G.ui?.toggle?.('settlement');
-      },
-    }, this.clockIcon, this.clockTime, this.clockDiv, this.clockDay, this.clockPhase);
-
-    this.el = el('div', { id: 'hud-minimap' }, this.canvas, this.frame, this.dial, this.hit, this.nameEl, this.clockEl);
+    this.el = el('div', { id: 'hud-minimap' }, this.canvas, this.frame, this.dial, this.hit, this.nameEl);
     root.appendChild(this.el);
     this.ctx = this.canvas.getContext('2d');
     this.resize(1);
@@ -82,20 +66,23 @@ export class Minimap {
     const name = m ? ((G.world?.id === 'province' && provName) ? provName : (G.t?.(`areas.${G.world?.id}`) || m.name)) : '';
     if (name !== this._name) { this._name = name; this.nameEl.textContent = name; this.nameEl.style.display = name ? '' : 'none'; }
 
-    // Ingame Clock Update
+    // Ingame Clock Update (routed into the unified Top-Bar clock medallion)
     const t = G.clock?.getTime?.() || G.npcs?.clock?.getTime?.();
-    if (t && this.clockEl) {
+    if (t && G.ui?.updateTopClock) {
       if (this._lastClockTime !== t.timeStr || this._lastClockDay !== t.day || this._lastClockPhase !== t.phase?.id) {
         this._lastClockTime = t.timeStr;
         this._lastClockDay = t.day;
         this._lastClockPhase = t.phase?.id;
-        this.clockTime.textContent = t.timeStr;
-        this.clockDay.textContent = `Tag ${t.day}`;
-        this.clockPhase.textContent = t.phase?.label || '';
-        this.clockIcon.className = `mm-clock-icon ${t.isNight ? 'night' : 'day'}`;
-        this.clockIcon.innerHTML = t.isNight ? CLOCK_MOON_SVG : CLOCK_SUN_SVG;
-        const tooltip = `Zeit: ${t.timeStr} Uhr · Tag ${t.day} (${t.phase?.label || ''})\n${t.phase?.sub || ''}\nKlick: Siedlungsverwaltung [K]`;
-        this.clockEl.title = tooltip;
+        const tooltip = `Zeit: ${t.timeStr} Uhr · Tag ${t.day} (${t.phase?.label || ''})${t.phase?.sub ? `\n${t.phase.sub}` : ''}`;
+        G.ui.updateTopClock({
+          iconHtml: t.isNight ? CLOCK_MOON_SVG : CLOCK_SUN_SVG,
+          isNight: !!t.isNight,
+          hour: t.hour,
+          timeStr: t.timeStr,
+          dayStr: `TAG ${t.day}`,
+          phaseStr: t.phase?.label || '',
+          tooltip,
+        });
       }
     }
 

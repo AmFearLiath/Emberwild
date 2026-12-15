@@ -20,8 +20,10 @@ import { skillText } from '../ui/hud/skillText.js';
 import { Motion } from './motion.js';
 import { SkillFx } from './skillFx.js';
 
-export const SLOT_KEYS = ['LMB', 'RMB', '1', '2', '3', '4'];
-export const SLOT_ACTIONS = ['slot1', 'slot2', 'slot3', 'slot4', 'slot5', 'slot6'];
+export const SLOT_KEYS = ['LMB', 'RMB', '1', '2', '3', '4', '5', '6', '7', '8'];
+export const SLOT_ACTIONS = ['slot1', 'slot2', 'slot3', 'slot4', 'slot5', 'slot6', 'slot7', 'slot8', 'slot9', 'slot10'];
+/** Hero levels that unlock extra actionbar skill slots 5, 6, 7, 8 (bar indices 6, 7, 8, 9). */
+export const EXTRA_SLOT_LEVELS = [5, 10, 16, 22];
 
 /** Global skill registry (every class file defines into it). */
 export const SKILL_DEFS = new Map();
@@ -93,10 +95,28 @@ export class SkillSystem {
   }
 
   // ======================================================================================= character / bar
+  /** How many primary actionbar slots (keys 1..N) are unlocked (4 base, expandable to 8 via level/unlocks). */
+  unlockedBarSlots() {
+    const lv = G.player?.level || G.character?.level || 1;
+    let count = 4;
+    for (let i = 0; i < EXTRA_SLOT_LEVELS.length; i++) {
+      const slotNum = 5 + i;
+      if (lv >= EXTRA_SLOT_LEVELS[i] || G.unlocks?.has?.(`bar_slot_${slotNum}`)) count = slotNum;
+    }
+    return count;
+  }
+
+  /** Total active slots including hidden LMB/RMB (2 + unlockedBarSlots, i.e. 6..10). */
+  get activeSlotCount() {
+    return 2 + this.unlockedBarSlots();
+  }
+
   get bar() {
     const c = G.character;
-    if (!c) return [null, null, null, null, null, null];
-    if (!Array.isArray(c.bar) || c.bar.length !== 6) c.bar = [null, null, null, null, null, null];
+    if (!c) return new Array(10).fill(null);
+    if (!Array.isArray(c.bar)) c.bar = new Array(10).fill(null);
+    while (c.bar.length < 10) c.bar.push(null);
+    if (c.bar.length > 10) c.bar.length = 10;
     return c.bar;
   }
 
@@ -110,7 +130,7 @@ export class SkillSystem {
     const bar = this.bar;
     const cls = getClass(c.cls);
     if (bar.every((s) => !s)) (cls.defaultBar || []).forEach((id, i) => { if (id && this.defs.has(id)) bar[i] = id; });
-    for (let i = 0; i < 6; i++) if (bar[i] && (!this.defs.has(bar[i]) || !this.usable(bar[i]))) bar[i] = null;
+    for (let i = 0; i < 10; i++) if (bar[i] && (!this.defs.has(bar[i]) || !this.usable(bar[i]))) bar[i] = null;
     this.known = new Set(Array.isArray(c.skillsKnown) ? c.skillsKnown : []);
     this.syncUnlocks(false);
   }
@@ -120,12 +140,16 @@ export class SkillSystem {
     const c = G.character, p = G.player;
     if (!c || !p || c.id !== this._charId) return;
     const bar = this.bar;
+    const maxSlots = this.activeSlotCount;
     const fresh = [];
     for (const s of SKILLS[c.cls] || []) {
       if (s.unlock > p.level || this.known.has(s.id) || !this.usable(s.id)) continue;
       this.known.add(s.id);
       fresh.push(s.id);
-      if (!bar.includes(s.id)) { const i = bar.indexOf(null); if (i >= 0) bar[i] = s.id; }
+      if (!bar.includes(s.id)) {
+        const i = bar.slice(0, maxSlots).indexOf(null);
+        if (i >= 0) bar[i] = s.id;
+      }
     }
     if (announce && fresh.length) {
       const names = fresh.map((id) => {
@@ -141,7 +165,7 @@ export class SkillSystem {
   /** Put a skill into a bar slot (swaps if it already sits in another slot). id null clears the slot. */
   assign(slot, id) {
     const bar = this.bar;
-    if (slot < 0 || slot > 5) return false;
+    if (slot < 0 || slot >= this.activeSlotCount) return false;
     if (id && !this.isUnlocked(id)) return false;
     const prev = bar[slot];
     const at = id ? bar.indexOf(id) : -1;
@@ -203,19 +227,19 @@ export class SkillSystem {
   }
 
   // ======================================================================================= HUD + text
-  /** 6 entries for the HUD skill bar (contract "what the HUD reads"). */
+  /** Up to 10 entries for the HUD skill bar (0-1 = LMB/RMB, 2-9 = Actionbar 1-8). */
   barInfo() {
     const p = G.player, bar = this.bar;
     const out = this._bi || (this._bi = SLOT_KEYS.map((k) => ({ slot: k, key: k })));
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 10; i++) {
       const id = bar[i];
       const e = out[i];
       e.slot = SLOT_KEYS[i]; e.key = SLOT_KEYS[i];
-      if (!id || !this.defs.has(id)) { e.id = null; e.name = ''; e.icon = null; e.cd = 0; e.cdMax = 0; e.cost = 0; e.affordable = true; e.active = false; e.locked = false; continue; }
+      if (!id || !this.defs.has(id)) { e.id = null; e.name = ''; e.icon = null; e.cd = 0; e.cdMax = 0; e.cost = 0; e.affordable = true; e.active = false; e.locked = false; e.element = 'physical'; continue; }
       const d = this.defs.get(id);
       const rank = this.rank(id);
       const cost = d.channel ? d.channel.costPerSec : this.costOf(d, rank);
-      e.id = id; e.name = d.name; e.icon = d.icon || id;
+      e.id = id; e.name = d.name; e.icon = d.icon || id; e.element = d.element || 'physical';
       e.cd = this.cds.get(id) || 0; e.cdMax = this.cdMaxes.get(id) || this._cdFor(d);
       e.cost = Math.round(cost); e.costKind = p ? p.resourceKind : 'rage';
       e.channel = !!d.channel;
@@ -534,8 +558,9 @@ export class SkillSystem {
         this._trySlot(q.slot, false, 'queued');
       }
     }
-    // RMB, 1–4: press = cast (buffered / cancels a recovery), hold = repeat when ready
-    for (let i = 1; i < 6; i++) {
+    // RMB, 1–8 (up to activeSlotCount): press = cast (buffered / cancels a recovery), hold = repeat when ready
+    const maxSlot = this.activeSlotCount;
+    for (let i = 1; i < maxSlot; i++) {
       const a = SLOT_ACTIONS[i];
       if (inp.pressed(a)) this._trySlot(i, true);
       else if (inp.down(a) && !this.queued && (!this.busy || this._holdCancel(i))) {

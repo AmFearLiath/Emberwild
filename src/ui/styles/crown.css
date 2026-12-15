@@ -8,26 +8,118 @@
   top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 30;
+  z-index: 15;
   display: none;
   align-items: center;
-  height: 54px;
+  height: 46px;
   box-sizing: border-box;
-  padding: 0 16px;
-  border: 14px 28px solid transparent;
-  background-clip: padding-box;
-  background-origin: padding-box;
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.88),
-              0 4px 12px rgba(0, 0, 0, 0.72);
+  padding: 0 18px;
+  border-radius: 7px;
+  border: 1px solid rgba(196, 152, 86, 0.56);
+  background:
+    radial-gradient(ellipse 60% 90% at 50% 0%, rgba(168, 108, 44, 0.18), transparent 72%),
+    linear-gradient(180deg, rgba(24, 18, 14, 0.93) 0%, rgba(11, 9, 7, 0.96) 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.92),
+    0 12px 30px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 228, 174, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.88);
   color: #f4e4c6;
   font-family: var(--font-display, "Cinzel", "Palatino Linotype", Georgia, serif);
   pointer-events: auto;
   user-select: none;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 #crown-hud-bar.visible { display: flex; }
 /* im Bosskampf gehört der Platz oben der Bossleiste */
 body:has(#boss-bar.show) #crown-hud-bar { visibility: hidden; }
+
+/* Integrated Ingame Clock Medallion inside Top-Bar */
+.crown-clock-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 6px 2px 2px;
+  cursor: default;
+  transition: filter 0.2s ease;
+}
+.crown-clock-orb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212, 166, 92, 0.62);
+  background: radial-gradient(circle at 38% 32%, rgba(56, 40, 22, 0.95), rgba(16, 11, 8, 0.98));
+  box-shadow: 0 0 10px rgba(255, 198, 92, 0.25), inset 0 1px 2px rgba(255, 232, 176, 0.2);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+.crown-clock-section.phase-dawn .crown-clock-orb {
+  border-color: rgba(244, 152, 92, 0.72);
+  box-shadow: 0 0 12px rgba(244, 146, 86, 0.35), inset 0 1px 2px rgba(255, 220, 180, 0.24);
+}
+.crown-clock-section.phase-day .crown-clock-orb {
+  border-color: rgba(242, 196, 98, 0.76);
+  box-shadow: 0 0 12px rgba(255, 206, 92, 0.38), inset 0 1px 2px rgba(255, 240, 190, 0.26);
+}
+.crown-clock-section.phase-dusk .crown-clock-orb {
+  border-color: rgba(224, 118, 88, 0.72);
+  box-shadow: 0 0 12px rgba(226, 108, 72, 0.36), inset 0 1px 2px rgba(255, 200, 170, 0.2);
+}
+.crown-clock-section.phase-night .crown-clock-orb {
+  border-color: rgba(120, 172, 232, 0.7);
+  background: radial-gradient(circle at 38% 32%, rgba(22, 34, 56, 0.95), rgba(10, 13, 22, 0.98));
+  box-shadow: 0 0 12px rgba(102, 168, 244, 0.36), inset 0 1px 2px rgba(190, 224, 255, 0.22);
+}
+.crown-clock-icon {
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.crown-clock-icon svg { width: 100%; height: 100%; display: block; }
+.crown-clock-icon.day { color: #ffd97d; filter: drop-shadow(0 0 5px rgba(255, 214, 108, 0.65)); }
+.crown-clock-icon.night { color: #96cbff; filter: drop-shadow(0 0 5px rgba(130, 192, 255, 0.65)); }
+.crown-clock-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.crown-clock-top {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+.crown-clock-time {
+  font-family: Consolas, var(--font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff4d8;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px #000;
+}
+.crown-clock-sep { color: #8c6e4b; font-size: 11px; }
+.crown-clock-day {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e9c472;
+  letter-spacing: 0.08em;
+}
+.crown-clock-phase {
+  font-family: var(--font-body, Georgia, serif);
+  font-size: 10.5px;
+  color: #bba587;
+  letter-spacing: 0.03em;
+  margin-top: 1px;
+  white-space: nowrap;
+}
 
 /* Ornate Filigree Wing Flourishes on left and right */
 .crown-filigree-cap {

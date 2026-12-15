@@ -1,0 +1,271 @@
+/* ==========================================================================
+   EMBERWILD ARCANE UI DESIGN SYSTEM (Reusable Tokens, Frames & Animations)
+   Shared visual language for HUD, Top-Bar, Minimap, Quest Tracker, Companion
+   Medallions, Events, and all future dialogs / windows.
+   ========================================================================== */
+
+:root {
+  --ew-obsidian-950: #090807;
+  --ew-obsidian-900: #110e0c;
+  --ew-obsidian-800: #1c1612;
+  --ew-obsidian-700: #2a211a;
+
+  --ew-gold-dim: #745634;
+  --ew-gold-mid: #b88b4a;
+  --ew-gold-bright: #e8c47a;
+  --ew-gold-hot: #fff0c2;
+
+  --ew-ember-deep: #9e3810;
+  --ew-ember: #e86e24;
+  --ew-ember-hot: #ffb85c;
+  --ew-ember-glow: rgba(255, 138, 42, 0.55);
+
+  --ew-hp-hi: #ff6b6b;
+  --ew-hp-mid: #c92424;
+  --ew-hp-lo: #6b0d0d;
+  --ew-hp-glow: rgba(220, 42, 42, 0.65);
+
+  --ew-mp-hi: #7cc4ff;
+  --ew-mp-mid: #1a76d2;
+  --ew-mp-lo: #0a356e;
+  --ew-mp-glow: rgba(45, 148, 255, 0.65);
+
+  --ew-rage-hi: #ffd17a;
+  --ew-rage-mid: #d95a1e;
+  --ew-rage-lo: #6e1c06;
+  --ew-rage-glow: rgba(235, 106, 36, 0.65);
+
+  --ew-ess-hi: #9df5ef;
+  --ew-ess-mid: #16a8a2;
+  --ew-ess-lo: #07474a;
+  --ew-ess-glow: rgba(32, 206, 198, 0.65);
+
+  --ew-xp-hi: #ffe699;
+  --ew-xp-mid: #d49532;
+  --ew-xp-lo: #70430e;
+
+  --ew-glass: linear-gradient(180deg, rgba(28, 22, 17, 0.92) 0%, rgba(13, 10, 8, 0.96) 100%);
+  --ew-glass-soft: linear-gradient(180deg, rgba(24, 18, 14, 0.82) 0%, rgba(11, 9, 7, 0.88) 100%);
+  --ew-shadow-deep: 0 12px 32px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.72);
+  --ew-border-bevel: inset 0 1px 0 rgba(255, 228, 172, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   Reusable Forged-Gold & Obsidian Container
+   -------------------------------------------------------------------------- */
+.ew-arcane-shell {
+  position: relative;
+  background: var(--ew-glass);
+  border: 1px solid rgba(184, 139, 74, 0.58);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.92),
+    var(--ew-shadow-deep),
+    var(--ew-border-bevel);
+  backdrop-filter: blur(8px);
+}
+
+/* Subtle gilded top hairline & ambient shimmer sweep */
+.ew-arcane-shell::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 205, 128, 0.85) 35%, rgba(255, 244, 210, 0.98) 50%, rgba(244, 205, 128, 0.85) 65%, transparent);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.ew-shimmer-track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ew-shimmer-track::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 34%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 224, 152, 0.04) 40%, rgba(255, 232, 176, 0.13) 50%, rgba(255, 224, 152, 0.04) 60%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: ewArcaneSweep 9.5s ease-in-out infinite;
+}
+
+/* Corner diamond filigree studs */
+.ew-gem-stud {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #fff2c8, #e8862e 55%, #4a1704 100%);
+  border: 1px solid #160903;
+  box-shadow: 0 0 6px rgba(255, 146, 52, 0.75);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Reusable Liquid Animated Bar
+   -------------------------------------------------------------------------- */
+.ew-liquid-fill {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  transition: width 0.18s cubic-bezier(0.22, 0.85, 0.32, 1);
+}
+
+.ew-liquid-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.18) 48%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 220% 100%;
+  animation: ewLiquidFlow 3.4s linear infinite;
+  pointer-events: none;
+}
+
+.ew-liquid-fill::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  right: 3px;
+  height: 32%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0));
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Animated Micro-Sparks & Situational Effects
+   -------------------------------------------------------------------------- */
+.ew-fx-spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 95;
+  background: radial-gradient(circle, #fff9e6 0%, var(--sp-col, #ffbd59) 55%, transparent 100%);
+  box-shadow: 0 0 8px var(--sp-col, #ffbd59);
+  animation: ewSparkRise var(--sp-dur, 0.72s) cubic-bezier(0.18, 0.72, 0.28, 1) forwards;
+}
+
+.ew-fx-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 94;
+  border: 1.5px solid var(--rg-col, #ffd47a);
+  box-shadow: 0 0 14px var(--rg-col, #ffd47a), inset 0 0 8px var(--rg-col, #ffd47a);
+  transform: translate(-50%, -50%) scale(0.45);
+  animation: ewRingExpand 0.48s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+}
+
+/* Situational body states */
+body.ew-low-hp #hud .hud-bar-chassis {
+  border-color: rgba(235, 64, 52, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.95),
+    0 0 28px rgba(210, 28, 22, 0.48),
+    var(--ew-shadow-deep);
+}
+
+body.ew-in-combat #hud .hud-bar-chassis::before {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 146, 56, 0.95) 35%, rgba(255, 238, 186, 1) 50%, rgba(255, 146, 56, 0.95) 65%, transparent);
+}
+
+/* Global HUD Visibility Suppression (Menu, Loading, Intro, Build Mode, Modals) */
+body.ew-hud-hidden #crown-hud-bar,
+body.ew-hud-hidden #hud-minimap,
+body.ew-hud-hidden #hud-quests,
+body.ew-hud-hidden #beast-hud,
+body.ew-hud-hidden #crisis-banner,
+body.ew-hud-hidden #hud .hud-bar {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body.ew-hud-modal #crown-hud-bar,
+body.ew-hud-modal #hud-minimap,
+body.ew-hud-modal #hud-quests,
+body.ew-hud-modal #crisis-banner {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Keyframes */
+@keyframes ewArcaneSweep {
+  0%, 72% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+  78% { opacity: 1; }
+  94% { transform: translateX(460%) skewX(-18deg); opacity: 1; }
+  100% { transform: translateX(520%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes ewLiquidFlow {
+  0% { background-position: 220% 0; }
+  100% { background-position: -220% 0; }
+}
+
+@keyframes ewSparkRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--sp-dx, 0px) * 0.25), calc(-50% + var(--sp-dy, -22px) * 0.25)) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sp-dx, 0px)), calc(-50% + var(--sp-dy, -36px))) scale(0.2);
+  }
+}
+
+@keyframes ewRingExpand {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.55);
+  }
+}
+
+@keyframes ewBreathGlow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes ewHeartbeat {
+  0%, 100% { filter: brightness(1); }
+  18% { filter: brightness(1.38) drop-shadow(0 0 10px rgba(255, 58, 48, 0.85)); }
+  34% { filter: brightness(1.06); }
+  52% { filter: brightness(1.28) drop-shadow(0 0 8px rgba(255, 58, 48, 0.65)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ew-shimmer-track::after,
+  .ew-liquid-fill::before,
+  .ew-fx-spark,
+  .ew-fx-ring {
+    animation: none !important;
+  }
+}

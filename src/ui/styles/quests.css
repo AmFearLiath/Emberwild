@@ -183,42 +183,78 @@
 #hud-quests {
   position: absolute;
   right: 16px;
-  top: calc(14px + 292px * var(--hud-s, 1));   /* unter Gebietsname und Uhr (#hud-clock, top 256 px) */
-  width: 270px;
+  top: calc(14px + 228px * var(--hud-s, 1));   /* direkt unter kompakter Minikarte + Gebietsname */
+  width: 266px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 6;
   transform-origin: 100% 0;
   transform: scale(var(--hud-s, 1));
   text-align: right;
   font-family: var(--font-body);
+  transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
 #hud-quests .hd {
   font-family: var(--font-display);
-  font-size: 11px;
-  letter-spacing: .24em;
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--parch-dim);
-  text-shadow: 0 1px 2px #000;
-  margin-bottom: 4px;
+  color: #c8ad84;
+  text-shadow: 0 1px 3px #000;
+  margin-bottom: 6px;
+  padding-right: 4px;
 }
 
 #hud-quests .hd kbd {
   font-family: var(--font-display);
-  font-size: 10px;
-  color: var(--parch-dim);
-  border: 1px solid rgba(160,140,110,.4);
-  padding: 0 4px;
-  border-radius: 2px;
+  font-size: 9.5px;
+  color: #e9c987;
+  background: rgba(16, 12, 9, 0.85);
+  border: 1px solid rgba(188, 143, 76, 0.5);
+  padding: 1px 5px;
+  border-radius: 3px;
   margin-left: 6px;
 }
 
-#hud-quests .tq { position: relative; margin-bottom: 7px; padding: 6px 24px 8px 14px; background: linear-gradient(270deg, rgba(14,9,6,.78), rgba(14,9,6,.42) 55%, rgba(14,9,6,0)); transition: background .3s; }
-#hud-quests .tq::before { content: ""; position: absolute; right: 8px; top: 12px; bottom: -14px; width: 2px; background: linear-gradient(180deg, #7d5430, #4a331f); }
-#hud-quests .tq:last-child::before { bottom: 6px; background: linear-gradient(180deg, #7d5430, transparent); }
-#hud-quests .tq::after { content: ""; position: absolute; right: 4px; top: 11px; width: 10px; height: 10px; transform: rotate(45deg); background: #2a1c11; box-shadow: 0 0 0 1px #0d0805, 0 0 0 2px #8a5f38; }
-#hud-quests .tq.focus { background: linear-gradient(270deg, rgba(64,32,12,.82), rgba(30,17,9,.5) 55%, rgba(14,9,6,0)); }
-#hud-quests .tq.focus::after { background: radial-gradient(circle, #fff0c8, #ff9a3a 60%, #b8460e); box-shadow: 0 0 0 1px #0d0805, 0 0 0 2px #e0a060, 0 0 12px 2px rgba(255,140,50,.75); }
+#hud-quests .tq {
+  position: relative;
+  margin-bottom: 8px;
+  padding: 7px 24px 8px 14px;
+  border-radius: 0 4px 4px 0;
+  border-right: 1px solid rgba(188, 143, 76, 0.32);
+  background: linear-gradient(270deg, rgba(16, 11, 8, 0.84), rgba(14, 10, 7, 0.46) 62%, rgba(14, 9, 6, 0));
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+#hud-quests .tq::before {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 13px;
+  bottom: -14px;
+  width: 1.5px;
+  background: linear-gradient(180deg, #9c6c3b, #4a331f);
+}
+#hud-quests .tq:last-child::before { bottom: 6px; background: linear-gradient(180deg, #9c6c3b, transparent); }
+#hud-quests .tq::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 11px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: #2a1c11;
+  box-shadow: 0 0 0 1px #0d0805, 0 0 0 2px #9c6f3f;
+}
+#hud-quests .tq.focus {
+  border-right-color: rgba(242, 168, 76, 0.65);
+  background: linear-gradient(270deg, rgba(58, 30, 12, 0.86), rgba(24, 14, 8, 0.52) 64%, rgba(14, 9, 6, 0));
+}
+#hud-quests .tq.focus::after {
+  background: radial-gradient(circle, #fff3cc, #ff9a3a 60%, #b8460e);
+  box-shadow: 0 0 0 1px #0d0805, 0 0 0 2px #e6aa62, 0 0 12px 2px rgba(255, 146, 52, 0.78);
+  animation: ewBreathGlow 2.8s ease-in-out infinite;
+}
 #hud-quests .tq.flash { background: linear-gradient(270deg, rgba(255,138,42,.45), rgba(255,138,42,0)); }
 #hud-quests .t {
   font-family: var(--font-display);

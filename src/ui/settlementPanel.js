@@ -400,32 +400,27 @@ export function walkHeroToVillager(workerId) {
 
 export class SettlementPanel {
   init() {
-    loadCSS('settlement-crown', './src/ui/styles/crown.css?v=97');
+    loadCSS('settlement-crown', './src/ui/styles/crown.css?v=98');
     loadCSS('settlement-defense', './src/ui/styles/settlementDefense.css?v=111');
 
     injectCSS('crown-art-vars', `
-#crown-hud-bar {
-  border-image: url("${crownBarFrameURL()}") 26 60 fill / 14px 28px round;
-  background-image: radial-gradient(ellipse at 50% 15%, rgba(90, 58, 30, 0.4), rgba(0, 0, 0, 0) 70%),
-                    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.65) 100%),
-                    url("${leatherURL()}");
-  background-size: 100% 100%, 100% 100%, 256px 256px;
-}
 .crown-filigree-cap.left {
   background: url("${flourishURL()}") center / 100% 100% no-repeat;
-  width: 90px;
-  height: 18px;
-  left: -82px;
+  width: 78px;
+  height: 16px;
+  left: -72px;
   transform: translateY(-50%) scaleX(-1);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.92));
+  opacity: 0.9;
 }
 .crown-filigree-cap.right {
   background: url("${flourishURL()}") center / 100% 100% no-repeat;
-  width: 90px;
-  height: 18px;
-  right: -82px;
+  width: 78px;
+  height: 16px;
+  right: -72px;
   transform: translateY(-50%);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.92));
+  opacity: 0.9;
 }
 .crown-icon-btn {
   border-image: url("${slotFrameURL()}") 14 / 6px stretch;
@@ -440,58 +435,40 @@ export class SettlementPanel {
 }
 `);
 
-    // 1. Top Resource & Crown Mode Bar (shown in Emberwatch)
+    // 1. Top Resource & Ingame Clock Bar (streamlined arcane obsidian + burnished gold)
     const leftFiligree = el('div', { class: 'crown-filigree-cap left' });
     const rightFiligree = el('div', { class: 'crown-filigree-cap right' });
+    const shimmerEl = el('div', { class: 'ew-shimmer-track' });
 
-    this.tierSectionEl = el('div', { class: 'crown-section crown-tier-section' });
-    this.moraleSectionEl = el('div', { class: 'crown-section crown-morale-section' });
-    this.resGroupEl = el('div', { class: 'crown-res-group' });
-
-    this.mountBtnEl = el('button', {
-      class: 'crown-icon-btn crown-btn-mount',
-      html: BTN_MOUNT_SVG,
-      'data-crown-tip': G.t?.('settlement_hud.mount_tip') || 'Reittier & Satteltaschen öffnen [Taste H]',
-      onclick: () => G.ui?.mountPanel?.toggle(),
-    });
-    this.breedingBtnEl = el('button', {
-      class: 'crown-icon-btn crown-btn-breed',
-      html: BTN_BREEDING_SVG,
-      'data-crown-tip': G.t?.('settlement_hud.breeding_tip') || 'Bestiarium & Zucht-Station öffnen [Taste Z]',
-      onclick: () => G.breeding?.toggle(),
-    });
-    this.toggleBtnEl = el('button', {
-      class: 'crown-icon-btn crown-btn-settle',
-      html: BTN_SETTLE_SVG,
-      'data-crown-tip': G.t?.('settlement_hud.build_tip') || 'Architekten-Modus von Hallstein [Taste V]',
-      onclick: () => G.settlement?.toggleCrownMode(),
-    });
-    this.buildModeBtnEl = el('button', {
-      class: 'crown-icon-btn crown-btn-build3d',
-      html: ICON_UPGRADE_HAMMER_SVG,
-      'data-crown-tip': '3D-Baumodus (Zitadelle & Weiler) öffnen [Taste B]',
-      onclick: () => G.buildMode?.toggle(),
-    });
-
-    const actionsGroup = el('div', { class: 'crown-actions-group' },
-      this.mountBtnEl,
-      this.breedingBtnEl,
-      this.buildModeBtnEl,
-      this.toggleBtnEl
+    this.clockIconEl = el('span', { class: 'crown-clock-icon day' });
+    this.clockTimeEl = el('span', { class: 'crown-clock-time', text: '08:00' });
+    this.clockDayEl = el('span', { class: 'crown-clock-day', text: 'TAG 1' });
+    this.clockPhaseEl = el('span', { class: 'crown-clock-phase', text: 'Morgen' });
+    this.clockSectionEl = el('div', {
+      id: 'crown-clock',
+      class: 'crown-clock-section phase-day',
+      'data-crown-tip': 'Tageszeit & Siedlungszyklus von Hallstein',
+    },
+      el('div', { class: 'crown-clock-orb' }, this.clockIconEl),
+      el('div', { class: 'crown-clock-meta' },
+        el('div', { class: 'crown-clock-top' }, this.clockTimeEl, el('span', { class: 'crown-clock-sep', text: '·' }), this.clockDayEl),
+        this.clockPhaseEl
+      )
     );
 
-    this.hudBarEl = el('div', { id: 'crown-hud-bar', class: 'interactive' },
+    this.resGroupEl = el('div', { class: 'crown-res-group' });
+
+    this.hudBarEl = el('div', { id: 'crown-hud-bar', class: 'ew-arcane-shell interactive' },
+      shimmerEl,
       leftFiligree,
-      this.tierSectionEl,
-      el('div', { class: 'crown-divider' }),
-      this.moraleSectionEl,
+      this.clockSectionEl,
       el('div', { class: 'crown-divider' }),
       this.resGroupEl,
-      el('div', { class: 'crown-divider' }),
-      actionsGroup,
       rightFiligree
     );
     document.body.appendChild(this.hudBarEl);
+
+    if (G.ui) G.ui.updateTopClock = (info) => this.updateClock(info);
 
     // Custom Tooltip Event Delegation (Zero Browser Native Tooltips)
     ensureCrownTooltipDOM();
@@ -578,9 +555,34 @@ export class SettlementPanel {
     G.events?.on('area:enter', () => this.refresh());
     G.events?.on('area:exit', () => this.refresh());
     G.events?.on('state:changed', () => this.refresh());
+    G.events?.on('ui:open', () => this.refresh());
+    G.events?.on('ui:close', () => this.refresh());
 
     this._lastResourceValues = null;
     this.refresh();
+  }
+
+  /** Update integrated clock + day + time-of-day atmospheric phase in the Top-Bar. */
+  updateClock({ iconHtml, isNight, hour, timeStr, dayStr, phaseStr, tooltip }) {
+    if (!this.clockSectionEl) return;
+    if (timeStr !== undefined) this.clockTimeEl.textContent = timeStr;
+    if (dayStr !== undefined) this.clockDayEl.textContent = dayStr;
+    if (phaseStr !== undefined) this.clockPhaseEl.textContent = phaseStr;
+    if (iconHtml !== undefined && this.clockIconEl.innerHTML !== iconHtml) {
+      this.clockIconEl.innerHTML = iconHtml;
+    }
+    this.clockIconEl.className = `crown-clock-icon ${isNight ? 'night' : 'day'}`;
+    let phaseCls = 'phase-day';
+    if (hour !== undefined) {
+      if (hour >= 5 && hour < 8) phaseCls = 'phase-dawn';
+      else if (hour >= 8 && hour < 17) phaseCls = 'phase-day';
+      else if (hour >= 17 && hour < 21) phaseCls = 'phase-dusk';
+      else phaseCls = 'phase-night';
+    } else if (isNight) {
+      phaseCls = 'phase-night';
+    }
+    this.clockSectionEl.className = `crown-clock-section ${phaseCls}`;
+    if (tooltip) this.clockSectionEl.setAttribute('data-crown-tip', tooltip);
   }
 
   /**
@@ -603,6 +605,9 @@ export class SettlementPanel {
     });
 
     cardEl.appendChild(pill);
+    if (isPositive) {
+      G.uiEffects?.burst?.(cardEl, resKey === 'essence' ? 'arcane' : 'gold', 3);
+    }
     setTimeout(() => {
       try { pill.remove(); } catch (_) {}
     }, 1250);
@@ -610,10 +615,11 @@ export class SettlementPanel {
 
   refresh() {
     const sm = G.settlement;
-    const canShow = (G.state === 'playing' || G.state === 'paused') && !G.buildMode?.active;
+    const blocked = G.ui?.hasBlockingPanel?.() || false;
+    const canShow = G.state === 'playing' && !G.buildMode?.active && !blocked && !G.ui?.photo?.active;
     if (!sm || !canShow) {
       this.hudBarEl.classList.remove('visible');
-      this.dockEl.classList.remove('open');
+      if (G.state !== 'playing' && G.state !== 'paused') this.dockEl.classList.remove('open');
       G.inventoryUI?.layout?.();
       return;
     }
@@ -622,52 +628,6 @@ export class SettlementPanel {
     G.inventoryUI?.layout?.();
 
     const fmt = (val) => Number(val || 0).toLocaleString('de-DE');
-
-    const townTier = sm.getTownTier();
-    const totalLv = sm.getTotalLevels();
-    const maxLv = BUILDING_DEFS.length * 3;
-    const lvWord = G.t?.('common.level') || 'Stufe';
-
-    this.tierSectionEl.innerHTML = `
-      <div class="crown-medallion">
-        ${CROWN_MEDALLION_SVG}
-      </div>
-      <div class="crown-meta-col">
-        <div class="crown-meta-primary">
-          <span>${lvWord} ${townTier.tier}</span>
-          <span class="crown-tier-progress">(${totalLv}/${maxLv})</span>
-        </div>
-        <div class="crown-meta-secondary">${townTier.title}</div>
-      </div>
-    `;
-    const tierTipText = G.t?.('settlement_hud.tier_tip', { tier: townTier.tier, title: townTier.title, current: totalLv, max: maxLv }) ||
-      `Siedlungsstufe ${townTier.tier}: ${townTier.title} — ${totalLv} von ${maxLv} Ausbaustufen errichtet`;
-    this.tierSectionEl.setAttribute('data-crown-tip', tierTipText);
-
-    const m = sm.getMoraleState ? sm.getMoraleState() : { overall: 80, satiety: 100, rest: 80, safety: 75, hope: 70 };
-    const tier = sm.getMoraleTier ? sm.getMoraleTier() : { id: 'content', prodMul: 1.0, nameKey: 'settlement_morale.tier_content' };
-    const tierName = G.t?.(tier.nameKey) || 'Zufrieden';
-    const bonusPercent = Math.round((tier.prodMul - 1.0) * 100);
-    const bonusText = bonusPercent > 0 ? `+${bonusPercent}%` : `${bonusPercent}%`;
-    const bonusStr = bonusPercent !== 0 ? ` (${bonusText})` : '';
-
-    const tooltip = `${G.t?.('settlement_morale.title') || 'Siedlungsmoral'}: ${m.overall}%\n` +
-      `• ${G.t?.('settlement_morale.pillar_satiety') || 'Sättigung'}: ${m.satiety}%\n` +
-      `• ${G.t?.('settlement_morale.pillar_rest') || 'Erholung'}: ${m.rest}%\n` +
-      `• ${G.t?.('settlement_morale.pillar_safety') || 'Sicherheit'}: ${m.safety}%\n` +
-      `• ${G.t?.('settlement_morale.pillar_hope') || 'Hoffnung'}: ${m.hope}%\n` +
-      `• ${G.t?.('settlement_morale.production_bonus', { val: bonusText }) || 'Produktion: ' + bonusText}`;
-
-    this.moraleSectionEl.setAttribute('data-crown-tip', tooltip);
-    this.moraleSectionEl.innerHTML = `
-      <div class="crown-morale-icon-wrap">
-        ${MORALE_SUN_SVG}
-      </div>
-      <div class="crown-meta-col">
-        <div class="crown-meta-primary crown-morale-score ${tier.id}">${m.overall} %</div>
-        <div class="crown-meta-secondary crown-morale-tier ${tier.id}">${tierName}${bonusStr}</div>
-      </div>
-    `;
 
     const r = sm.resources;
     const woodTxt = G.t?.('common.wood') || 'Holz';
@@ -733,7 +693,7 @@ export class SettlementPanel {
       </div>
     `;
 
-    this.toggleBtnEl.classList.toggle('active', sm.crownActive);
+    this.toggleBtnEl?.classList.toggle('active', sm.crownActive);
     this.dockEl.classList.toggle('open', sm.crownActive);
 
     if (!sm.crownActive) return;

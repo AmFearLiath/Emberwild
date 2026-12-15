@@ -33,6 +33,9 @@ export class BuffBar {
 
   mount(barEl, rootEl) {
     this.row = el('div', { class: 'hud-buffs' });
+    this.buffGroup = el('div', { class: 'hud-buff-group pos' });
+    this.debuffGroup = el('div', { class: 'hud-buff-group neg' });
+    this.row.append(this.buffGroup, this.debuffGroup);
     barEl.appendChild(this.row);
     this.tip = el('div', { class: 'hud-tip small hidden' });
     rootEl.appendChild(this.tip);
@@ -70,13 +73,10 @@ export class BuffBar {
         node.addEventListener('pointerleave', () => { if (this.tipFor === b.id) { this.tipFor = null; this.tip.classList.add('hidden'); } });
         it = { node, veil, time, stack, lastT: '', lastV: -1, lastX: -1, lastS: '' };
         this.items.set(b.id, it);
-        this.row.appendChild(node);
+        (b.debuff ? this.debuffGroup : this.buffGroup).appendChild(node);
         node.classList.add('pop');
       }
       it.data = b;
-      // position: buffs grow from the left, debuffs from the right
-      const x = b.debuff ? BUFFS.right - BUFFS.size - di++ * (BUFFS.size + BUFFS.gap) : BUFFS.x + bi++ * (BUFFS.size + BUFFS.gap);
-      if (x !== it.lastX) { it.node.style.left = `${x}px`; it.lastX = x; }
       const tt = b.t > 0 ? (b.t >= 60 ? `${Math.ceil(b.t / 60)}m` : b.t >= 10 ? `${Math.ceil(b.t)}` : b.t.toFixed(1)) : '';
       if (tt !== it.lastT) { it.time.textContent = tt; it.lastT = tt; }
       const v = b.dur > 0 ? Math.round((1 - Math.max(0, Math.min(1, b.t / b.dur))) * 40) / 40 : 0;

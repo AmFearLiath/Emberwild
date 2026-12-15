@@ -14,6 +14,10 @@ export const ACTIONS = [
   { id: 'slot4', label: 'Skill slot 4', group: 'Combat', keys: ['Digit2'] },
   { id: 'slot5', label: 'Skill slot 5', group: 'Combat', keys: ['Digit3'] },
   { id: 'slot6', label: 'Skill slot 6', group: 'Combat', keys: ['Digit4'] },
+  { id: 'slot7', label: 'Skill slot 7', group: 'Combat', keys: ['Digit5'] },
+  { id: 'slot8', label: 'Skill slot 8', group: 'Combat', keys: ['Digit6'] },
+  { id: 'slot9', label: 'Skill slot 9', group: 'Combat', keys: ['Digit7'] },
+  { id: 'slot10', label: 'Skill slot 10', group: 'Combat', keys: ['Digit8'] },
   { id: 'dodge', label: 'Dodge roll', group: 'Combat', keys: ['Space'] },
   { id: 'potion', label: 'Health potion', group: 'Combat', keys: ['KeyQ'] },
   { id: 'manaPotion', label: 'Mana potion', group: 'Combat', keys: ['KeyE'] },
@@ -43,8 +47,8 @@ export const ACTIONS = [
   { id: 'companion', label: 'Companion toggle', group: 'Interface', keys: ['F4'] },
   { id: 'dev', label: 'Developer panel', group: 'Interface', keys: ['F2'] },
   { id: 'demo', label: 'Demo mode', group: 'Interface', keys: ['F3'] },
-  { id: 'breeding', label: 'Bestiarium & Zucht', group: 'Interface', keys: ['KeyZ'] },
-  { id: 'mount', label: 'Reittier & Satteltaschen', group: 'Interface', keys: ['KeyH'] },
+  { id: 'breeding', label: 'Tierforschung', group: 'Interface', keys: ['KeyU'] },
+  { id: 'mount', label: 'Bestiarium', group: 'Interface', keys: ['KeyH'] },
   { id: 'toggleMount', label: 'Aufsitzen / Absitzen', group: 'Movement', keys: ['KeyX'] },
 ];
 
@@ -107,9 +111,11 @@ export class Settings {
       this.data.keybinds.companion = ['F4'];
       this.data.keybinds.buildMode = ['KeyB'];
     }
-    // Migrate breeding to 'KeyZ' for Zucht
-    if (Array.isArray(this.data.keybinds.breeding) && !this.data.keybinds.breeding.includes('KeyZ')) {
-      this.data.keybinds.breeding = ['KeyZ'];
+    // H öffnet das Bestiarium, U die Forschung. Früher lag sie auf KeyZ: das ist auf deutschen Tastaturen das Y.
+    if (['["KeyZ"]', '["KeyU"]'].includes(JSON.stringify(this.data.keybinds.breeding))) {
+      this.data.keybinds.breeding = ['KeyU'];
+      if (this.data.keybinds.mount.includes('KeyU')) this.data.keybinds.mount = this.data.keybinds.mount.filter((k) => k !== 'KeyU');
+      if (!this.data.keybinds.mount.length) this.data.keybinds.mount = ['KeyH'];
     }
     if (!['low', 'medium', 'high'].includes(this.data.quality)) this.data.quality = 'medium';
     return this;
