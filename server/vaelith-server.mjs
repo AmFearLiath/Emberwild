@@ -70,15 +70,51 @@ const ENV = { ...loadEnvFile(path.join(ROOT, '.env')), ...process.env };
 let FILE_CONFIG = {};
 try { FILE_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8')); } catch { /* optional */ }
 
-const PORT = Number(ENV.PORTAL_PORT || ENV.WEB_PORT || 8000);
-const HOST = ENV.PORTAL_HOST || '127.0.0.1';
-const PUBLIC_ORIGIN = (ENV.PORTAL_PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
+const PORT = Number(ENV.SERVER_PORT || ENV.WEB_PORT || 8000);
+const HOST = ENV.SERVER_HOST || '127.0.0.1';
+const PUBLIC_ORIGIN = (ENV.SERVER_PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
 const COOKIE_SECURE = PUBLIC_ORIGIN.startsWith('https://');
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 14; // 14 days
 const GITHUB_OWNER = (ENV.GITHUB_OWNER || FILE_CONFIG.github?.owner || 'AmFearLiath').trim();
 const GITHUB_REPO = (ENV.GITHUB_REPO || FILE_CONFIG.github?.repo || 'Emberwild').trim();
 const GITHUB_TOKEN = (ENV.GITHUB_TOKEN || '').trim();
 const GITHUB_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
+const UPDATER_PORT = Number(ENV.UPDATER_PORT || 8090);
+const UPDATER_HOST = ENV.UPDATER_HOST || '127.0.0.1';
+
+let managedUpdaterChild = null;
+const managedUpdaterLogs = [];
+function pushUpdaterLog(line) {
+  const clean = String(line || '').trim();
+  if (!clean) return;
+  for (const l of clean.split(/\r?\n/)) {
+    managedUpdaterLogs.push(`[${new Date().toLocaleTimeString('de-DE')}] ${l}`);
+    if (managedUpdaterLogs.length > 50) managedUpdaterLogs.shift();
+  }
+}
+
+async function probeUpdaterHealth() {
+  const controller = new AbortController();
+  const t = setTimeout(() => controller.abort(), 1600);
+  try {
+    const res = await fetch(`http://${UPDATER_HOST === '0.0.0.0' ? '127.0.0.1' : UPDATER_HOST}:${UPDATER_PORT}/health`, { signal: controller.signal });
+    if (res.ok) {
+      const j = await res.json();
+      if (j?.ok) return { running: true, ...j, managed: !!managedUpdaterChild, logs: managedUpdaterLogs.slice(-30) };
+    }
+  } catch { /* not running */ } finally {
+    clearTimeout(t);
+  }
+  return {
+    running: false,
+    port: UPDATER_PORT,
+    pid: null,
+    uptimeSec: 0,
+    startedAt: null,
+    managed: !!managedUpdaterChild,
+    logs: managedUpdaterLogs.slice(-30),
+  };
+}
 
 const DISCORD = {
   clientId: ENV.DISCORD_CLIENT_ID || FILE_CONFIG.discord?.clientId || '',
@@ -833,9 +869,9 @@ async function collectGitHubUpdateStatus({ doFetch = false } = {}) {
         : [];
       local.stashList = stashRes.ok && stashRes.stdout
         ? stashRes.stdout.split(/\r?\n/).filter(Boolean).slice(0, 12).map((l) => {
-            const [ref, msg, date] = l.split('\x1f');
-            return { ref, message: msg || '', date: date || null };
-          })
+          const [ref, msg, date] = l.split('\x1f');
+          return { ref, message: msg || '', date: date || null };
+        })
         : [];
       local.branches = branchList.ok && branchList.stdout ? branchList.stdout.split(/\r?\n/).filter(Boolean) : [];
       local.recentCommits = recentRes.ok ? parseGitLog(recentRes.stdout) : [];
@@ -1613,6 +1649,75 @@ async function handleApi(req, res, url) {
     }
     const status = await collectGitHubUpdateStatus({ doFetch: false });
     return sendJson(res, 200, { ok: true, output: popRes.stdout || popRes.stderr || 'Stash wiederhergestellt.', status });
+  }
+
+  // ---- Standalone Update-Server Start / Stop / Live-Status (Admin only)
+  if (p === '/api/admin/updater/status' && m === 'GET') {
+    requirePermission(req, 'canAccessAdmin');
+    return sendJson(res, 200, { ok: true, ...(await probeUpdaterHealth()) });
+  }
+
+  if (p === '/api/admin/updater/start' && m === 'POST') {
+    const admin = requirePermission(req, 'canAccessAdmin');
+    const current = await probeUpdaterHealth();
+    if (current.running) {
+      return sendJson(res, 200, { ok: true, alreadyRunning: true, message: `Update-Server läuft bereits auf Port ${UPDATER_PORT} (PID ${current.pid}).`, ...current });
+    }
+    const scriptPath = path.join(ROOT, 'server', 'vaelith-updater.mjs');
+    if (!fs.existsSync(scriptPath)) {
+      throw new HttpError(404, 'updater_missing', 'server/vaelith-updater.mjs wurde nicht gefunden.');
+    }
+    pushUpdaterLog(`Start angefordert von ${publicUser(admin).displayName} (Port ${UPDATER_PORT}) …`);
+    const child = spawn(process.execPath, [scriptPath], {
+      cwd: ROOT,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+      env: { ...process.env, UPDATER_PORT: String(UPDATER_PORT), UPDATER_HOST },
+    });
+    managedUpdaterChild = child;
+    child.stdout?.on('data', (d) => pushUpdaterLog(d.toString('utf8')));
+    child.stderr?.on('data', (d) => pushUpdaterLog('[err] ' + d.toString('utf8')));
+    child.on('exit', (code, sig) => {
+      pushUpdaterLog(`Prozess beendet (code=${code ?? 'null'}, sig=${sig ?? 'none'}).`);
+      if (managedUpdaterChild === child) managedUpdaterChild = null;
+    });
+
+    // Kurz warten bis /health antwortet (max. 4 Sekunden)
+    let status = await probeUpdaterHealth();
+    for (let i = 0; i < 12 && !status.running; i += 1) {
+      await new Promise((r) => setTimeout(r, 320));
+      status = await probeUpdaterHealth();
+    }
+    return sendJson(res, status.running ? 200 : 500, {
+      ok: status.running,
+      message: status.running
+        ? `Update-Server erfolgreich auf Port ${UPDATER_PORT} gestartet (PID ${status.pid}).`
+        : 'Update-Server wurde gestartet, antwortet aber noch nicht auf /health. Prüfe das Protokoll.',
+      ...status,
+    });
+  }
+
+  if (p === '/api/admin/updater/stop' && m === 'POST') {
+    const admin = requirePermission(req, 'canAccessAdmin');
+    const current = await probeUpdaterHealth();
+    const pid = managedUpdaterChild?.pid || current.pid;
+    if (!current.running && !managedUpdaterChild) {
+      return sendJson(res, 200, { ok: true, alreadyStopped: true, message: 'Update-Server läuft derzeit nicht.', ...current });
+    }
+    pushUpdaterLog(`Stopp angefordert von ${publicUser(admin).displayName} (PID ${pid || '–'}).`);
+    try {
+      if (managedUpdaterChild) managedUpdaterChild.kill('SIGTERM');
+      else if (pid) process.kill(pid, 'SIGTERM');
+    } catch { /* ignore */ }
+    for (let i = 0; i < 10; i += 1) {
+      await new Promise((r) => setTimeout(r, 250));
+      const check = await probeUpdaterHealth();
+      if (!check.running) {
+        return sendJson(res, 200, { ok: true, message: 'Update-Server wurde sauber beendet.', ...check });
+      }
+    }
+    const finalStatus = await probeUpdaterHealth();
+    return sendJson(res, 200, { ok: !finalStatus.running, message: finalStatus.running ? 'Update-Server läuft noch.' : 'Update-Server gestoppt.', ...finalStatus });
   }
 
   // ---- Server & Service Control (Admin only)

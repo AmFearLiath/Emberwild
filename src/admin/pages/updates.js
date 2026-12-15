@@ -34,6 +34,14 @@ function saveUpdaterConfig(url, token) {
   } catch { /* ignore */ }
 }
 
+function generateSecureToken() {
+  const bytes = new Uint8Array(20);
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `vlth_${hex}`;
+}
+
 function toast(msg) {
   let box = document.getElementById('adm-toasts');
   if (!box) {
@@ -305,7 +313,116 @@ export default {
     let strategy = 'ff-only';
     let showDirtyList = false;
     let showConnSettings = false;
+    let showTokenPlain = false;
+    let showUpdaterLogs = false;
+    let generatedToken = '';
     let lastAction = null; // { tone: 'ok'|'warn'|'bad', title, detail, logs, serverChanged, reloadRecommended }
+    let live = {
+      checkedAt: null,
+      php: { online: false, info: null },
+      updater: { online: false, pid: null, port: 8090, uptimeSec: 0, tokenRequired: false, managed: false, logs: [] },
+      node: { online: false, pid: null, uptimeSec: 0, processManager: null, canControlUpdater: false },
+    };
+
+    const refreshLiveServices = async ({ silent = true } = {}) => {
+      const base = getSavedUpdaterUrl();
+      const [rPhp, rUpd, rNode, rNodeUpd] = await Promise.all([
+        fetch('api/github-update.php?action=health', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        base ? fetch(`${base}/health`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
+        fetch('/api/health', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        apiJson('/api/admin/updater/status').catch(() => ({ ok: false, data: null })),
+      ]);
+
+      const phpOnline = !!(rPhp && rPhp.ok && rPhp.service === 'vaelith-php-updater');
+      const nodeOnline = !!(rNode && rNode.ok && rNode.server === 'vaelith-portal');
+      const updOnline = !!(rUpd && rUpd.ok && rUpd.service === 'vaelith-updater') || !!(rNodeUpd.ok && rNodeUpd.data?.running);
+
+      live = {
+        checkedAt: new Date().toISOString(),
+        php: { online: phpOnline, info: phpOnline ? rPhp : null },
+        updater: {
+          online: updOnline,
+          pid: rUpd?.pid || rNodeUpd.data?.pid || null,
+          port: rUpd?.port || rNodeUpd.data?.port || 8090,
+          uptimeSec: rUpd?.uptimeSec ?? rNodeUpd.data?.uptimeSec ?? 0,
+          tokenRequired: !!(rUpd?.tokenRequired || rNodeUpd.data?.tokenRequired),
+          managed: !!(rNodeUpd.ok && rNodeUpd.data?.managed),
+          logs: (rNodeUpd.ok && Array.isArray(rNodeUpd.data?.logs)) ? rNodeUpd.data.logs : live.updater.logs,
+        },
+        node: {
+          online: nodeOnline,
+          pid: rNode?.pid || null,
+          uptimeSec: rNode?.uptimeSec ?? 0,
+          processManager: rNode?.processManager || null,
+          canControlUpdater: !!(rNodeUpd.ok && rNodeUpd.data?.ok),
+        },
+      };
+
+      if (alive && !silent) render();
+      else if (alive) {
+        const host = root.querySelector('[data-live-services]');
+        if (host) {
+          clear(host);
+          host.append(buildLiveServiceCards());
+        }
+      }
+    };
+
+    const startStandaloneUpdater = async () => {
+      if (busy) return;
+      busy = true;
+      showUpdaterLogs = true;
+      renderHeaderActions();
+      render();
+      try {
+        const res = await apiJson('/api/admin/updater/start', { method: 'POST', body: '{}' });
+        if (res.ok && res.data?.ok) {
+          if (Array.isArray(res.data.logs)) live.updater.logs = res.data.logs;
+          lastAction = {
+            tone: 'ok',
+            title: 'Update-Server gestartet',
+            detail: res.data.message || `Update-Server läuft jetzt auf Port ${res.data.port || 8090}.`,
+            logs: (res.data.logs || []).join('\n'),
+          };
+          toast('Update-Server läuft!');
+          await refreshLiveServices({ silent: true });
+          await loadStatus({ doFetch: false });
+          return;
+        }
+        lastAction = {
+          tone: 'bad',
+          title: 'Update-Server konnte nicht gestartet werden',
+          detail: res.data?.message || `HTTP ${res.status} – stelle sicher, dass der Vaelith Node-Server läuft und du als Admin eingeloggt bist.`,
+          logs: (res.data?.logs || []).join('\n'),
+        };
+      } finally {
+        busy = false;
+        if (alive) { renderHeaderActions(); render(); }
+      }
+    };
+
+    const stopStandaloneUpdater = async () => {
+      if (busy) return;
+      const ok = await ask('Update-Server (Port ' + (live.updater.port || 8090) + ') stoppen?', 'Der separate Update-Server wird sauber beendet. Das Spiel läuft weiter.', { yes: 'Stoppen', no: 'Abbrechen', danger: true });
+      if (!ok) return;
+      busy = true;
+      renderHeaderActions();
+      render();
+      try {
+        const res = await apiJson('/api/admin/updater/stop', { method: 'POST', body: '{}' });
+        if (res.ok && res.data?.ok) {
+          if (Array.isArray(res.data.logs)) live.updater.logs = res.data.logs;
+          toast('Update-Server gestoppt.');
+          await refreshLiveServices({ silent: true });
+          await loadStatus({ doFetch: false });
+          return;
+        }
+        toast(res.data?.message || 'Stoppen fehlgeschlagen.');
+      } finally {
+        busy = false;
+        if (alive) { renderHeaderActions(); render(); }
+      }
+    };
 
     const callBackend = (action, bodyObj = null) => {
       if (backendMode === 'php') {
@@ -974,6 +1091,91 @@ export default {
       );
     };
 
+    const buildLiveServiceCards = () => {
+      const phpCard = el('div', { class: `adm-upd-live-card${live.php.online ? ' on' : ''}` },
+        el('div', {},
+          el('div', { class: 'adm-upd-live-head' },
+            el('span', { class: 'adm-upd-live-title' }, el('i', { class: `adm-upd-dot${live.php.online ? ' on' : ''}` }), el('span', { text: 'Webhosting PHP-Updater' })),
+            tag(live.php.online ? 'Bereit' : 'Inaktiv', live.php.online ? 'ok' : '')
+          ),
+          el('p', {
+            class: 'adm-upd-live-meta',
+            text: live.php.online
+              ? `PHP ${live.php.info?.phpVersion || '–'} · ZipArchive: ${live.php.info?.zipAvailable ? 'OK' : 'Fehlt'} · Schreibbar: ${live.php.info?.writable ? 'Ja' : 'Nein'} · Token: ${live.php.info?.tokenRequired ? 'Aktiv' : 'Offen'}`
+              : 'api/github-update.php – auf PHP-Webhosting (ohne .sh/SSH) automatisch bereit.',
+          })
+        ),
+        el('div', { class: 'row wrap' },
+          live.php.online ? button('OPcache leeren', () => reloadServerConfig(), { icon: 'refresh', disabled: busy }) : null,
+          button('Status prüfen', () => refreshLiveServices({ silent: false }), { quiet: true, disabled: busy })
+        )
+      );
+
+      const updCard = el('div', { class: `adm-upd-live-card${live.updater.online ? ' on' : ''}` },
+        el('div', {},
+          el('div', { class: 'adm-upd-live-head' },
+            el('span', { class: 'adm-upd-live-title' }, el('i', { class: `adm-upd-dot${live.updater.online ? ' on' : ''}` }), el('span', { text: `Update-Server (Port ${live.updater.port || 8090})` })),
+            tag(live.updater.online ? 'Online' : 'Offline', live.updater.online ? 'ok' : '')
+          ),
+          el('p', {
+            class: 'adm-upd-live-meta',
+            text: live.updater.online
+              ? `PID ${live.updater.pid || '–'} · Laufzeit ${fmtUptime(live.updater.uptimeSec)} · ${live.updater.tokenRequired ? 'Token geschützt' : 'Nur localhost'}`
+              : (live.node.canControlUpdater
+                ? 'Kann direkt über den Button unten gestartet werden.'
+                : 'Läuft getrennt vom Spiel. Startbar im Admin-Panel (wenn Node-Server läuft) oder per „node server/vaelith-updater.mjs“.'),
+          })
+        ),
+        el('div', { class: 'row wrap' },
+          !live.updater.online && live.node.canControlUpdater
+            ? button(busy ? 'Startet …' : 'Update-Server starten', () => startStandaloneUpdater(), { icon: 'play', main: true, disabled: busy })
+            : null,
+          live.updater.online && live.node.canControlUpdater
+            ? button('Stoppen', () => stopStandaloneUpdater(), { icon: 'close', danger: true, disabled: busy })
+            : null,
+          live.updater.online && backendMode === 'standalone'
+            ? button('Neustarten', () => restartServer('updater'), { icon: 'refresh', disabled: busy })
+            : null,
+          !live.updater.online && !live.node.canControlUpdater
+            ? button('Startbefehl kopieren', async () => { if (await copy('node server/vaelith-updater.mjs')) toast('Startbefehl kopiert: node server/vaelith-updater.mjs'); }, { icon: 'copy' })
+            : null,
+          live.updater.logs.length
+            ? button(showUpdaterLogs ? 'Logs ausblenden' : `Live-Logs (${live.updater.logs.length})`, () => { showUpdaterLogs = !showUpdaterLogs; render(); }, { quiet: true })
+            : null
+        )
+      );
+
+      const nodeCard = el('div', { class: `adm-upd-live-card${live.node.online ? ' on' : ''}` },
+        el('div', {},
+          el('div', { class: 'adm-upd-live-head' },
+            el('span', { class: 'adm-upd-live-title' }, el('i', { class: `adm-upd-dot${live.node.online ? ' on' : ''}` }), el('span', { text: 'Vaelith Haupt-Server' })),
+            tag(live.node.online ? 'Online' : 'Offline', live.node.online ? 'ok' : '')
+          ),
+          el('p', {
+            class: 'adm-upd-live-meta',
+            text: live.node.online
+              ? `PID ${live.node.pid || '–'} · Laufzeit ${fmtUptime(live.node.uptimeSec)} · Modus: ${live.node.processManager || 'direct'}`
+              : 'Kein Node-Hauptserver auf diesem Origin aktiv (z. B. statisches Hosting oder Python).',
+          })
+        ),
+        el('div', { class: 'row wrap' },
+          live.node.online && !status?.fallback
+            ? button('Server neu starten', () => restartServer('game'), { icon: 'pulse', danger: true, disabled: busy })
+            : null,
+          backendMode === 'integrated'
+            ? button('Caches neu laden', () => reloadServerConfig(), { icon: 'refresh', disabled: busy })
+            : null
+        )
+      );
+
+      return el('div', {},
+        el('div', { class: 'adm-upd-live-grid' }, phpCard, updCard, nodeCard),
+        showUpdaterLogs && live.updater.logs.length
+          ? el('pre', { class: 'adm-upd-console', text: live.updater.logs.join('\n') })
+          : null
+      );
+    };
+
     const buildServicesCard = (s) => {
       const rt = s.runtime;
       const pmLabels = {
@@ -986,13 +1188,14 @@ export default {
       const pmLabel = pmLabels[rt?.processManager] || rt?.processManager || 'Direktbetrieb';
 
       const connToggle = button(
-        showConnSettings ? 'Verbindung ausblenden' : 'Update-Server konfigurieren',
+        showConnSettings ? 'Einrichtung & Token ausblenden' : 'Token-Generator & Verbindung',
         () => { showConnSettings = !showConnSettings; render(); },
         { quiet: true }
       );
 
       let connBox = null;
       if (showConnSettings || s.fallback) {
+        const currentTok = generatedToken || getSavedUpdaterToken();
         const urlInp = el('input', {
           class: 'adm-input',
           type: 'url',
@@ -1001,62 +1204,66 @@ export default {
         });
         const tokInp = el('input', {
           class: 'adm-input',
-          type: 'password',
-          value: getSavedUpdaterToken(),
-          placeholder: 'Optional: UPDATER_TOKEN aus .env (für gehostete Server)',
+          type: showTokenPlain ? 'text' : 'password',
+          value: currentTok,
+          placeholder: 'UPDATER_TOKEN aus der .env (oder rechts generieren)',
+          oninput: () => { generatedToken = tokInp.value.trim(); },
         });
+        const envLineCode = el('code', {
+          text: currentTok ? `UPDATER_TOKEN=${currentTok}` : 'UPDATER_TOKEN=<auf „Token generieren“ klicken>',
+        });
+
         connBox = el('div', { class: 'adm-upd-opts', style: 'margin-top:12px;margin-bottom:0;align-items:flex-end' },
-          el('label', { class: 'adm-field', style: 'flex:1.4;min-width:240px' }, el('span', { text: 'Update-Server URL (eigener Port)' }), urlInp),
-          el('label', { class: 'adm-field', style: 'flex:1;min-width:200px' }, el('span', { text: 'Updater-Token (optional)' }), tokInp),
-          button('Speichern & verbinden', () => {
-            saveUpdaterConfig(urlInp.value, tokInp.value);
-            showConnSettings = false;
-            toast('Update-Server-Verbindung gespeichert – prüfe …');
-            loadStatus({ doFetch: false });
-          }, { icon: 'refresh', main: true, disabled: busy })
-        );
-      }
-
-      if (s.fallback || !rt) {
-        return card('Update-Server & Dienste',
-          el('p', { class: 'adm-hint', text: 'Der eigenständige Update-Server läuft auf einem eigenen Port (Standard: 8090) unabhängig vom Spielserver. Starte lokal „start-updater.bat“ oder hinterlege hier die URL deines gehosteten Update-Servers.' }),
-          connBox
-        );
-      }
-
-      const gs = s.gameServer;
-      const gsText = gs
-        ? (gs.type === 'vaelith-node'
-          ? `Vaelith Node-Server auf Port ${gs.port} (PID ${gs.pid || '–'})`
-          : gs.type === 'static-http'
-            ? `Statischer HTTP-Server auf Port ${gs.port} (z. B. Python)`
-            : `Offline (Port ${gs.port} nicht belegt)`)
-        : null;
-
-      return card('Server & Dienste',
-        el('div', { class: 'adm-upd-opts', style: 'justify-content:space-between;margin-bottom:0' },
-          el('div', { style: 'display:grid;gap:5px;min-width:260px;flex:1' },
-            el('div', { class: 'row wrap' },
-              el('b', { text: backendMode === 'standalone' ? `Update-Server (Port ${rt.port || 8090})` : 'Vaelith Portal- & API-Server', style: 'color:var(--parch-bright)' }),
-              tag('Online', 'ok'),
-              tag(pmLabel, 'if'),
-              backendMode === 'standalone' ? tag('Getrennt vom Spiel', 'fx') : null
-            ),
-            el('span', {
-              style: 'color:var(--parch-dim);font-size:13.5px',
-              text: `PID ${rt.pid ?? '–'} · Node ${rt.nodeVersion} · ${rt.memoryMb ?? '–'} MB RAM · Laufzeit ${fmtUptime(rt.uptimeSec)} · ${rt.platform}`,
-            }),
-            gsText ? el('span', { style: 'color:var(--parch-dim);font-size:13.5px', text: `Spielserver: ${gsText}` }) : null
-          ),
+          el('label', { class: 'adm-field', style: 'flex:1.25;min-width:230px' }, el('span', { text: 'Update-Server URL (optional, eigener Port)' }), urlInp),
+          el('label', { class: 'adm-field', style: 'flex:1.15;min-width:220px' }, el('span', { text: 'UPDATER_TOKEN (für gehosteten Server)' }), tokInp),
           el('div', { class: 'row wrap' },
-            (backendMode === 'integrated' || backendMode === 'php') ? button(backendMode === 'php' ? 'OPcache / Server-Cache leeren' : 'Config & Caches neu laden', () => reloadServerConfig(), { icon: 'refresh', disabled: busy }) : null,
-            backendMode !== 'php' ? button('Spielserver neu starten', () => restartServer('game'), { icon: 'pulse', danger: true, disabled: busy }) : null,
-            backendMode === 'standalone' ? button('Update-Server neu starten', () => restartServer('updater'), { icon: 'refresh', disabled: busy }) : null,
-            connToggle
+            button('Token generieren', () => {
+              const t = generateSecureToken();
+              generatedToken = t;
+              showTokenPlain = true;
+              tokInp.value = t;
+              tokInp.type = 'text';
+              envLineCode.textContent = `UPDATER_TOKEN=${t}`;
+              toast('Neuer sicherer Token erzeugt – jetzt in .env kopieren & speichern!');
+              render();
+            }, { icon: 'plus', title: 'Erzeugt einen kryptografisch sicheren Token für deine .env' }),
+            button(showTokenPlain ? 'Verbergen' : 'Anzeigen', () => {
+              showTokenPlain = !showTokenPlain;
+              tokInp.type = showTokenPlain ? 'text' : 'password';
+              render();
+            }, { quiet: true }),
+            button('Speichern & verbinden', () => {
+              saveUpdaterConfig(urlInp.value, tokInp.value);
+              generatedToken = '';
+              showConnSettings = false;
+              toast('Verbindung & Token gespeichert – prüfe …');
+              loadStatus({ doFetch: false });
+            }, { icon: 'refresh', main: true, disabled: busy })
+          ),
+          el('div', { class: 'adm-upd-tokenbar' },
+            el('span', { text: 'Für deine .env auf dem Server:', style: 'color:var(--parch-dim)' }),
+            envLineCode,
+            button('.env-Zeile kopieren', async () => {
+              const tok = tokInp.value.trim() || generatedToken;
+              if (!tok) { toast('Bitte zuerst auf „Token generieren“ klicken.'); return; }
+              if (await copy(`UPDATER_TOKEN=${tok}`)) toast('Kopiert: UPDATER_TOKEN=… (jetzt in .env einfügen)');
+            }, { icon: 'copy' })
           )
-        ),
-        connBox
+        );
+      }
+
+      const liveHost = el('div', { dataset: { liveServices: '1' } }, buildLiveServiceCards());
+      const headerRow = el('div', { class: 'row between wrap', style: 'margin-bottom:10px' },
+        el('span', {
+          style: 'color:var(--parch-dim);font-size:13.5px',
+          text: rt
+            ? `Aktiver Kanal: ${pmLabel} · ${rt.nodeVersion} · ${rt.memoryMb ?? '–'} MB RAM · Live-Status aktualisiert alle 6 Sek.`
+            : 'Live-Status aller Update-Dienste (aktualisiert alle 6 Sek.).',
+        }),
+        connToggle
       );
+
+      return card('Live-Dienste, Server-Steuerung & Token-Generator', headerRow, liveHost, connBox);
     };
 
     const buildDetailTabs = (s) => {
@@ -1193,7 +1400,14 @@ export default {
 
     renderHeaderActions();
     loadStatus({ doFetch: false });
+    refreshLiveServices({ silent: true });
+    const liveTimer = setInterval(() => {
+      if (alive && !busy) refreshLiveServices({ silent: true });
+    }, 6000);
 
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+      clearInterval(liveTimer);
+    };
   },
 };
