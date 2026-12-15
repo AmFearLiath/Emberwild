@@ -5,7 +5,8 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { cloneNode, TOWN_GLB, PROPS_GLB, FIELDS_GLB, addCollider, removeCollider, root, state } from './common.js';
-import { TOWN_POIS } from '../npcs/villagerAI.js?v=82';
+import { TOWN_POIS } from '../npcs/villagerAI.js?v=83';
+import { poiRegistry } from '../npcs/poiRegistry.js';
 
 const PI = Math.PI;
 
@@ -1167,45 +1168,8 @@ export class TownStructuresManager {
 
   _updatePois(id, x, z, rot) {
     if (!TOWN_POIS) return;
-
-    if (id === 'town_campfire') {
-      TOWN_POIS.campfire_n.x = x - 0.2 * Math.cos(rot);
-      TOWN_POIS.campfire_n.z = z - 2.4 * Math.cos(rot);
-      TOWN_POIS.campfire_w.x = x - 2.5 * Math.cos(rot);
-      TOWN_POIS.campfire_w.z = z + 0.2;
-      TOWN_POIS.campfire_s.x = x + 0.9 * Math.cos(rot);
-      TOWN_POIS.campfire_s.z = z + 2.4 * Math.cos(rot);
-      TOWN_POIS.campfire_e.x = x + 2.5 * Math.cos(rot);
-      TOWN_POIS.campfire_e.z = z - 0.8;
-      TOWN_POIS.woodpile_sq.x = x - 4.6 * Math.cos(rot);
-      TOWN_POIS.woodpile_sq.z = z - 4.1;
-    } else if (id === 'town_waypoint') {
-      TOWN_POIS.waypoint.x = x + 1.5;
-      TOWN_POIS.waypoint.z = z - 1.2;
-    } else if (id === 'town_well') {
-      TOWN_POIS.well.x = x;          // Schöpfplatz auf der Gassenseite (Norden) des Brunnens
-      TOWN_POIS.well.z = z - 1.9;
-      TOWN_POIS.well.rot = 0;
-    } else if (id === 'town_notice_board') {
-      TOWN_POIS.notice_board.x = x;
-      TOWN_POIS.notice_board.z = z + 1.2;
-    } else if (id === 'town_stall') {
-      // lokale Versätze mit der Drehung des Stands (er steht auf dem Marktplatz zum Feuer gewandt)
-      const c = Math.cos(rot), sn = Math.sin(rot);
-      const at = (poi, lx, lz, dr) => {
-        TOWN_POIS[poi].x = x + lx * c + lz * sn;
-        TOWN_POIS[poi].z = z - lx * sn + lz * c;
-        if (dr !== undefined) TOWN_POIS[poi].rot = rot + dr;
-      };
-      at('market_stall', -2.3, 1.3, 0.35);
-      at('market_cart', 5.2, 2.5);
-      at('market_crates', -2.7, -1.5);
-    } else if (id === 'town_healer') {
-      TOWN_POIS.healer_hut.x = x - 0.9;
-      TOWN_POIS.healer_hut.z = z + 3.4;
-      TOWN_POIS.healer_herbs.x = x - 2.8;
-      TOWN_POIS.healer_herbs.z = z + 2.6;
-    }
+    // Delegate to dynamic local-to-world socket transform & navmesh snapping
+    poiRegistry.syncAll(TOWN_POIS);
   }
 
   clear(keepExternal = false) {

@@ -4,6 +4,11 @@
 import { G } from '../core/G.js';
 import { rules } from '../core/rules.js';
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
+import { poiRegistry } from './poiRegistry.js';
+import { npcMemory } from './npcMemory.js';
+import { npcSocial } from './npcSocial.js';
+import { getPersonality, TASK_CHAINS } from './npcProfiles.js';
+import { npcDialogue } from './npcDialogueEngine.js';
 
 // Named Points of Interest (POIs) across Emberwatch (town) — calibrated to exact 3D prop positions in town.js
 export const TOWN_POIS = {
@@ -44,8 +49,11 @@ export const TOWN_POIS = {
   building_royal_stables:   { x: 28.5,  z: 11.0,  rot: 0,              exact: true,  label: 'Gestüt-Werkbank',          clip: 'Work' },
   building_grand_tavern:    { x: 22.5,  z: -4.0,  rot: Math.PI / 2,    exact: true,  label: 'Tavernen-Tresen',          clip: 'Work' },
   building_watch_bastion:   { x: -11.5, z: -34.0, rot: -1.2,           exact: true,  label: 'Bastion-Wachposten',       clip: 'Work' },
-  building_ember_farm:      { x: 32.5,  z: 31.5,  rot: 0.3,            exact: true,  label: 'Kornhof-Feldstation',      clip: 'Work' },
-  building_ember_plantation:{ x: 10.0,  z: 30.5,  rot: 0.7,            exact: true,  label: 'Plantage-Gartenstation',   clip: 'Work' },
+  building_ember_farm:      { x: 26.2,  z: 30.6,  rot: 1.01,           exact: true,  label: 'Kornhof-Feldstation',      clip: 'Work' },
+  farm_paddock:             { x: 24.4,  z: 32.8,  rot: 1.35,           exact: true,  label: 'Viehgehege am Gutshof',    clip: 'Work' },
+  building_ember_plantation:{ x: 10.0,  z: 30.5,  rot: 0.93,           exact: true,  label: 'Plantage-Gartenstation',   clip: 'Work' },
+  plantation_trellis:       { x: 13.8,  z: 29.2,  rot: -0.5,           exact: true,  label: 'Rebspalier & Obsthain',    clip: 'Work' },
+  monument_plaza:           { x: 0.0,   z: 21.8,  rot: 0.0,            exact: true,  label: 'Monument des Ordens',      clip: 'Idle' },
 };
 
 // Werkstatt-spezifische 3D-Arbeitspläne (Meilenstein 3 & Siedlungsausbau)
@@ -932,9 +940,17 @@ export class VillagerAI {
     this.targetPoiKey = firstTask ? firstTask.poi : null;
     this.targetCoords = { x: npc.pos.x, z: npc.pos.z, rot: npc.rot };
     this.activeClip = firstTask?.clip || (npc.mode === 'work' ? 'Work' : 'Idle');
+    this.personality = getPersonality(npc.id);
+    this.activeChain = TASK_CHAINS[this.personality.chainId] || null;
+    this.chainStep = 0;
+    this._socialTickT = 4 + Math.random() * 8;
+    this._observeT = 2 + Math.random() * 4;
     this.atWorkstation = true;
     this._pendingBarks = [];
     this._workedTime = 0;
+    if (this.targetPoiKey && this.targetPoi?.exact !== false) {
+      poiRegistry.reserve(this.targetPoiKey, npc.id);
+    }
   }
 
   /** Dynamic work tasks: if worker is assigned to a workshop, return that workshop's schedule! */
@@ -978,6 +994,7 @@ export class VillagerAI {
     }
     // Shared social circles (e.g. campfires) are allowed to host multiple villagers
     if (poi.exact === false) return false;
+    if (!poiRegistry.isFree(poiKey, this.npc.id)) return true;
 
     for (const other of G.npcs.list) {
       if (other === this.npc) continue;
@@ -1088,6 +1105,34 @@ export class VillagerAI {
     } else if (this.state === 'social' && !n.moving) {
       this.social = Math.min(100, this.social + dt * (SETTLEMENT_BALANCE?.ai?.recoveryRates?.socialSocial ?? 5.0));
       this.hunger = Math.min(100, this.hunger + dt * (SETTLEMENT_BALANCE?.ai?.recoveryRates?.socialHunger ?? 3.5));
+    }
+
+    // 1b. Living Minds: observe nearby player, contextual response barks & 2-NPC ping-pong chats
+    this._observeT = (this._observeT || 0) - dt;
+    if (this._observeT <= 0) {
+      this._observeT = 3.5 + Math.random() * 2.5;
+      const pNear = G.player && Math.hypot(G.player.pos.x - n.pos.x, G.player.pos.z - n.pos.z) < 9.5;
+      if (pNear) {
+        npcMemory.observePlayer(n);
+        const bark = npcDialogue.pickContextualBark(n);
+        if (bark) n.say(bark.text, 4.2, bark.tone);
+      }
+    }
+
+    this._socialTickT = (this._socialTickT || 0) - dt;
+    if (this._socialTickT <= 0) {
+      this._socialTickT = 9 + Math.random() * 9;
+      if (!n.moving && !n.talking && !n.bark && (this.state === 'social' || this.state === 'warmth' || this.state === 'rest')) {
+        const list = G.npcs?.list || [];
+        let partner = null;
+        let bestD = 4.8;
+        for (const other of list) {
+          if (other === n || !other.ai || other.moving || other.talking || other.bark) continue;
+          const d = Math.hypot(other.pos.x - n.pos.x, other.pos.z - n.pos.z);
+          if (d < bestD) { bestD = d; partner = other; }
+        }
+        if (partner) npcDialogue.startConversation(n, partner);
+      }
     }
 
     // 2. If essential service NPC (Aldric, Mirela, Oda) and the player walks close to their shop, return to main post immediately!
@@ -1209,29 +1254,41 @@ export class VillagerAI {
 
     const phase = clock ? clock.currentPhase.id : 'morning';
     const thresholds = SETTLEMENT_BALANCE?.ai?.needThresholds || { warmth: 68, social: 64, rest: 72 };
+    const pers = this.personality || getPersonality(this.npc.id);
+    const weather = G.weather?.current || G.worldsys?.weather?.current || 'clear';
+    const badWeather = weather === 'rain' || weather === 'storm';
 
-    // Score each Utility action based on Needs + Time of Day
-    const warmthScore = (100 - this.warmth) * 1.25 + (phase === 'evening' ? 25 : 0);
-    const socialScore = (100 - this.social) * 1.15 + (phase === 'evening' ? 45 : 0);
-    const restScore   = (100 - this.energy) * 1.2 + (phase === 'night' && this.npc.id !== 'bram' ? 45 : 0);
-    const workScore   = (phase === 'morning' || phase === 'midday') ? 75 : (this.npc.id === 'bram' ? 70 : 40);
+    // Personality & Chronotype Utility Modifiers (Zero-LLM emergent individuality!)
+    const dilMul = 0.78 + (pers.diligence / 100) * 0.45;
+    const socMul = 0.72 + (pers.sociability / 100) * 0.55;
+    const chronoWork = (pers.chronotype === 'early' && phase === 'morning') ? 16
+      : (pers.chronotype === 'night' && (phase === 'evening' || phase === 'night')) ? 18
+      : 0;
+    const weatherWarmBonus = badWeather && pers.courage < 75 ? 24 : 0;
+
+    // Score each Utility action based on Needs + Time of Day + Personality + Weather
+    const warmthScore = (100 - this.warmth) * 1.25 + (phase === 'evening' ? 24 : 0) + weatherWarmBonus;
+    const socialScore = (100 - this.social) * 1.15 * socMul + (phase === 'evening' ? 38 * socMul : 0);
+    const restScore   = (100 - this.energy) * 1.2 + (phase === 'night' && pers.chronotype !== 'night' && this.npc.id !== 'bram' ? 46 : 0);
+    const workScore   = ((phase === 'morning' || phase === 'midday') ? 74 : (this.npc.id === 'bram' ? 72 : 42)) * dilMul + chronoWork;
 
     if (warmthScore > thresholds.warmth && warmthScore >= socialScore && warmthScore >= restScore) {
       const poi = TOWN_POIS[this.profile.warmPoi] || TOWN_POIS.campfire_w;
       const clip = (this.npc.id === 'aldric' && this.profile.warmPoi === 'anvil') ? 'Work' : 'Idle';
-      this._goToPoi(poi, 'Wärmt sich am Feuer auf', 'warmth', [9, 14], [
+      this._goToPoi(poi, badWeather ? 'Sucht Schutz & Wärme am Feuer' : 'Wärmt sich am Feuer auf', 'warmth', [9, 14], [
         'Ah, die Wärme des Feuers tut gut.',
-        'Draußen treibt der Glutstaub, aber hier am Feuer ist es warm.',
+        'Draußen treibt der Wind, aber hier am Feuer ist es behaglich.',
       ], clip, this.profile.warmPoi);
       return;
     }
 
     if (socialScore > thresholds.social && socialScore >= restScore && socialScore >= workScore) {
-      const poi = TOWN_POIS[this.profile.socialPoi] || TOWN_POIS.campfire_s;
-      this._goToPoi(poi, 'Stärkt sich & plaudert am Ratsfeuer', 'social', [10, 15], [
+      const prefSoc = (phase === 'evening' && pers.eveningPoi && TOWN_POIS[pers.eveningPoi]) ? pers.eveningPoi : (this.profile.socialPoi || 'campfire_s');
+      const poi = TOWN_POIS[prefSoc] || TOWN_POIS.campfire_s;
+      this._goToPoi(poi, 'Stärkt sich & plaudert in Gesellschaft', 'social', [11, 16], [
         'Ein warmer Eintopf am Ratsfeuer gibt neue Kraft!',
         'Schön, dass wir alle in Hallstein zusammenhalten.',
-      ], 'Idle', this.profile.socialPoi);
+      ], 'Idle', prefSoc);
       return;
     }
 
@@ -1244,7 +1301,23 @@ export class VillagerAI {
       return;
     }
 
-    // Default: Pick the next free work task in rotation!
+    // Cohesive Multi-Step Profession Task-Chain (Mini-GOAP Workflow)
+    if (this.activeChain && Array.isArray(this.activeChain.steps) && this.activeChain.steps.length > 0 && !bId) {
+      const steps = this.activeChain.steps;
+      for (let attempt = 0; attempt < steps.length; attempt++) {
+        const idx = (this.chainStep + attempt) % steps.length;
+        const step = steps[idx];
+        const poi = TOWN_POIS[step.poi];
+        if (!poi) continue;
+        if (poi.exact !== false && this._isPoiOccupied(step.poi, poi)) continue;
+        this.chainStep = (idx + 1) % steps.length;
+        const stepLabel = `Schritt ${idx + 1}/${steps.length} · ${step.label}`;
+        this._goToPoi(poi, stepLabel, 'work', step.dur || [12, 18], step.bark ? [step.bark] : [], step.clip || poi.clip, step.poi);
+        return;
+      }
+    }
+
+    // Default: Pick the next free work task in rotation (for assigned workshop workers or fallback)!
     const workTasks = this.getWorkTasks();
     if (!workTasks || workTasks.length === 0) {
       this.decisionTimer = 8;
@@ -1254,7 +1327,8 @@ export class VillagerAI {
     this.taskIdx = idx;
     const poi = TOWN_POIS[task.poi];
     if (poi) {
-      this._goToPoi(poi, task.taskLabel, 'work', task.dur, task.barks, task.clip || poi.clip, task.poi);
+      const stepLabel = workTasks.length > 1 ? `Schritt ${idx + 1}/${workTasks.length} · ${task.taskLabel}` : task.taskLabel;
+      this._goToPoi(poi, stepLabel, 'work', task.dur, task.barks, task.clip || poi.clip, task.poi);
     } else {
       this.decisionTimer = 8;
     }
@@ -1269,6 +1343,11 @@ export class VillagerAI {
     this.taskLabel = label;
     this.targetPoi = poi;
     this.targetPoiKey = poiKey || (poi ? Object.keys(TOWN_POIS).find((k) => TOWN_POIS[k] === poi) : null);
+    if (this.targetPoiKey && poi?.exact !== false) {
+      poiRegistry.reserve(this.targetPoiKey, this.npc.id);
+    } else {
+      poiRegistry.release(this.npc.id);
+    }
     this._workedTime = 0;
     const dur = durRange[0] + Math.random() * (durRange[1] - durRange[0]);
     this.decisionTimer = dur;

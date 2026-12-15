@@ -22,6 +22,12 @@ import { UNLOCK_DEFS } from '../core/unlocks.js';
 import { loadWorld, provinceById } from '../data/worldIndex.js';
 import { provinceNode } from '../data/provinceNodes.js';
 import { QUEST_ROUTE_SPECS, ensureAllAct3Targets, getQuestProvince } from '../quests/worldRouter.js';
+import { TOWN_POIS } from '../npcs/villagerAI.js?v=83';
+import { poiRegistry } from '../npcs/poiRegistry.js';
+import { npcMemory } from '../npcs/npcMemory.js';
+import { npcSocial } from '../npcs/npcSocial.js';
+import { getPersonality } from '../npcs/npcProfiles.js';
+import { npcDialogue } from '../npcs/npcDialogueEngine.js';
 
 const PREF_KEY = 'emberwild.f2panel';
 
@@ -941,6 +947,77 @@ export class DevWorkbench {
         ),
       ),
     ));
+
+    // ---- Bewohner-KI & Arbeitsplatz-Inspektor (Hallstein Living Minds)
+    this._npcMindSel = el('select', { class: 'wb-select', onchange: () => this._renderNpcMindInfo() });
+    this._npcMindBody = el('div', { class: 'wb-kv', style: { marginTop: '8px', whiteSpace: 'pre-wrap', fontSize: '12px', lineHeight: '1.45', color: '#e6d8be' } });
+    pane.appendChild(el('div', { class: 'wb-card', style: { marginTop: '10px' } },
+      el('div', { class: 'wb-card-hdr' }, el('h3', { text: 'Hallstein · Bewohner-KI, Gedächtnis & Arbeitsplätze' })),
+      el('div', { class: 'wb-row' },
+        this._npcMindSel,
+        el('button', { class: 'wb-btn sm main', text: 'Sockets (3D) ein/aus', onclick: () => {
+          const on = poiRegistry.toggleDebugMarkers(TOWN_POIS);
+          G.ui?.toast?.(on ? '3D Arbeitsplatz-Sockets sichtbar (Grün = Frei, Orange = Reserviert)' : '3D Arbeitsplatz-Sockets ausgeblendet');
+        } }),
+        el('button', { class: 'wb-btn sm', text: 'Sockets kalibrieren', onclick: () => {
+          poiRegistry.syncAll(TOWN_POIS);
+          G.ui?.toast?.('Alle Arbeitsplätze an 3D-Gebäuden neu ausgerichtet');
+          this._renderNpcMindInfo();
+        } }),
+        el('button', { class: 'wb-btn sm ok', text: '+20 Zuneigung', onclick: () => {
+          const id = this._npcMindSel.value;
+          if (!id) return;
+          npcSocial.adjustPlayerBond(id, { affinity: 20, trust: 10, respect: 10 });
+          this._renderNpcMindInfo();
+        } }),
+        el('button', { class: 'wb-btn sm', text: 'Gerücht teilen', onclick: () => {
+          const id = this._npcMindSel.value;
+          if (!id) return;
+          npcMemory.remember(id, { type: 'quest_heroics', subject: 'test_rumor', weight: 6, sentiment: 0.85, text: 'Hat den Schatten am Nordtor allein zurückgeschlagen!', tags: ['heroic', 'gossip'] });
+          this._renderNpcMindInfo();
+          G.ui?.toast?.('Erinnerung & Gerücht eingetragen');
+        } }),
+        el('button', { class: 'wb-btn sm', text: '2-NPC-Gespräch', onclick: () => {
+          const list = (G.npcs?.list || []).filter((n) => n.ai && !n.talking && !n.moving);
+          if (list.length >= 2) {
+            const a = list.find((n) => n.id === this._npcMindSel.value) || list[0];
+            const b = list.find((n) => n !== a);
+            if (npcDialogue.startConversation(a, b)) G.ui?.toast?.(`Gespräch gestartet: ${a.name} ↔ ${b.name}`);
+          } else G.ui?.toast?.('Mindestens 2 freie Bewohner in Hallstein nötig.');
+        } }),
+      ),
+      this._npcMindBody,
+    ));
+  }
+
+  _renderNpcMindInfo() {
+    if (!this._npcMindSel || !this._npcMindBody) return;
+    const npcs = (G.npcs?.list || []).filter((n) => n.ai);
+    const prev = this._npcMindSel.value;
+    clear(this._npcMindSel);
+    for (const n of npcs) {
+      this._npcMindSel.appendChild(el('option', { value: n.id, text: `${n.name} (${n.id})` }));
+    }
+    if (prev && npcs.some((n) => n.id === prev)) this._npcMindSel.value = prev;
+    const cur = npcs.find((n) => n.id === this._npcMindSel.value) || npcs[0];
+    if (!cur) {
+      this._npcMindBody.textContent = 'Reise nach Hallstein, um das Gedächtnis und die Beziehungen der Bewohner live zu prüfen.';
+      return;
+    }
+    const p = getPersonality(cur.id);
+    const bond = npcSocial.getPlayerBond(cur.id);
+    const rank = npcSocial.getRank(bond.affinity);
+    const ties = npcSocial.getTopNpcTies(cur.id, 4);
+    const mems = npcMemory.getAll(cur.id).slice(0, 5);
+    const lines = [
+      `Aufgabe: ${cur.ai.taskLabel || '—'}  |  Socket: ${cur.ai.targetPoiKey || '—'}`,
+      `Beziehung zum Spieler: ${rank.label} (Zuneigung ${bond.affinity}, Vertrauen ${bond.trust}, Respekt ${bond.respect})`,
+      `Persönlichkeit: Fleiß ${p.diligence} · Geselligkeit ${p.sociability} · Neugier ${p.curiosity} · Mut ${p.courage} · Typ: ${p.chronotype}`,
+      `Angewohnheit: ${p.habit}`,
+      `Dorf-Bindungen: ${ties.length ? ties.map((t) => `${t.name} (${t.affinity >= 0 ? '+' : ''}${t.affinity} · ${t.label})`).join(' | ') : 'Keine'}`,
+      `Gedächtnis (${mems.length}): ${mems.length ? '\n  • ' + mems.map((m) => `[Tag ${m.day}${m.hearsay ? ' · Gerücht' : ''}] ${m.text}`).join('\n  • ') : 'Noch keine Einträge'}`,
+    ];
+    this._npcMindBody.textContent = lines.join('\n');
   }
 
   async _refreshWorldPane() {
@@ -952,6 +1029,7 @@ export class DevWorkbench {
       } catch { /* ignore */ }
     }
     this._renderProvinces();
+    this._renderNpcMindInfo();
   }
 
   _refreshTeleportList() {
@@ -1497,7 +1575,7 @@ export class DevWorkbench {
       const b = el('button', {
         type: 'button',
         class: 'wb-chip',
-        title: m.desc,
+        title: G.t(`beasts.mut.${m.id}.desc`),
         text: `${m.icon} ${m.name}`,
         onclick: () => {
           if (mutSelected.has(m.id)) mutSelected.delete(m.id); else mutSelected.add(m.id);
@@ -1579,13 +1657,12 @@ export class DevWorkbench {
           el('button', { class: 'wb-btn ok', text: 'Begleiter rufen', onclick: async () => {
             const p = G.player;
             if (!p || !G.animals) return;
-            if (G.animals.activePet) { G.animals.activePet.destroy(); G.animals.activePet = null; }
             const pet = await G.animals.spawn(mountState.petSpecies, p.pos.x + 2, p.pos.z + 1, {
               tameness: 100, isPet: true, tier: mountState.tier, rarity: mountState.rarity, mutations: [...mutSelected],
             });
-            if (pet) { G.animals.activePet = pet; G.ui?.toast?.(`Begleiter gerufen: ${pet.name}`); }
+            if (pet) { G.animals.adoptPet(pet); G.ui?.toast?.(`Begleiter gerufen: ${pet.name}`); }
           } }),
-          el('button', { class: 'wb-btn danger sm', text: 'Entlassen', onclick: () => { if (G.animals?.activePet) { G.animals.activePet.destroy(); G.animals.activePet = null; } } }),
+          el('button', { class: 'wb-btn danger sm', text: 'Entlassen', onclick: () => G.animals?.dismissPet() }),
         ),
       ),
       el('div', { class: 'wb-card' },

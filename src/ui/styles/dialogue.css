@@ -65,6 +65,137 @@
 
 #ui.dialogue-open #ui-toasts { bottom: calc(196px * var(--hud-s, 1) + 270px); }
 
+/* Arcane Resident Relationship Ribbon & Inline Gift Tray */
+#dialogue .dlg-social {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: -2px 0 9px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(28, 21, 15, 0.85), rgba(14, 11, 9, 0.72));
+  border: 1px solid rgba(188, 143, 76, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 174, 0.12);
+}
+#dialogue .dlg-social.hidden { display: none; }
+#dialogue .dlg-soc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#dialogue .dlg-rank-pill {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rk-col, #e8c47a);
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(8, 6, 5, 0.78);
+  border: 1px solid color-mix(in srgb, var(--rk-col, #e8c47a) 55%, transparent);
+  text-shadow: 0 1px 2px #000;
+}
+#dialogue .dlg-meters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+#dialogue .dlg-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #bfa886;
+}
+#dialogue .dlg-meter em { font-style: normal; font-family: var(--font-display); letter-spacing: 0.04em; }
+#dialogue .dlg-meter i {
+  display: inline-block;
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(180, 140, 82, 0.32);
+  overflow: hidden;
+}
+#dialogue .dlg-meter i b { display: block; height: 100%; border-radius: 2px; }
+#dialogue .dlg-meter.aff i b { background: linear-gradient(90deg, #b85428, #ffd472); }
+#dialogue .dlg-meter.trs i b { background: linear-gradient(90deg, #27885a, #7ee8b2); }
+#dialogue .dlg-meter.rsp i b { background: linear-gradient(90deg, #2c6eb8, #88ccff); }
+
+#dialogue .dlg-soc-acts {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: auto;
+}
+#dialogue .dlg-soc-btn {
+  padding: 3px 10px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f6e4be;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 150, 84, 0.6);
+  background: linear-gradient(180deg, #3c2b1c, #1c140e);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+#dialogue .dlg-soc-btn:hover:not(:disabled) {
+  border-color: #ffd980;
+  box-shadow: 0 0 10px rgba(255, 180, 72, 0.45);
+  color: #fff8e6;
+}
+#dialogue .dlg-soc-btn.used,
+#dialogue .dlg-soc-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#dialogue .dlg-mem-line {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12.5px;
+  color: #c9b594;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#dialogue .dlg-gift-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: -3px 0 9px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: rgba(12, 9, 7, 0.9);
+  border: 1px solid rgba(212, 166, 92, 0.45);
+  animation: dlgIn 0.18s ease;
+}
+#dialogue .dlg-gift-tray.hidden { display: none; }
+#dialogue .dlg-gift-card {
+  flex: 1 1 140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #f4e2bc;
+  border: 1px solid rgba(184, 139, 74, 0.45);
+  background: linear-gradient(180deg, rgba(46, 33, 21, 0.92), rgba(20, 14, 10, 0.96));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#dialogue .dlg-gift-card:hover {
+  border-color: #ffe08a;
+  box-shadow: 0 0 10px rgba(255, 196, 86, 0.42);
+}
+#dialogue .dlg-gift-card b { font-family: var(--font-display); font-size: 12px; font-weight: 600; }
+#dialogue .dlg-gift-card span { font-size: 11.5px; color: #ffd472; }
+
 @media (max-width: 900px) {
   #dialogue .dlg-box { padding-left: 142px; min-height: 168px; }
   #dialogue .dlg-arch { left: 30px; width: 118px; height: 156px; }

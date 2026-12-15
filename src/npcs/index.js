@@ -15,7 +15,11 @@ import { G } from '../core/G.js';
 import { NPCS, BARKS } from '../data/text/dialogue.js';
 import { QUESTS } from '../data/text/quests.js';
 import { setGlow } from '../world/areas/townKit.js';
-import { VillagerAI, VillageClock } from './villagerAI.js?v=82';
+import { VillagerAI, VillageClock, TOWN_POIS } from './villagerAI.js?v=83';
+import { poiRegistry } from './poiRegistry.js';
+import { npcMemory } from './npcMemory.js';
+import { npcSocial } from './npcSocial.js';
+import { npcDialogue } from './npcDialogueEngine.js';
 import { pushOutNpc, state as wsState } from '../worldsys/common.js';
 import { hasNpcLook, loadNpcCharacter } from '../engine/characters/characterKit.js';
 import { groundY } from '../world/ground.js';
@@ -218,7 +222,7 @@ export class Npc {
     }
   }
 
-  say(text, dur = 3.5) { this.bark = { text, t: dur }; }
+  say(text, dur = 3.5, tone = 'normal') { this.bark = { text, t: dur, maxT: dur, tone }; }
 
   /** Wave at the hero (once in a while, when they come close). */
   greet() {
@@ -525,6 +529,9 @@ export class NpcSystem {
 
   init(loop) {
     G.clock = this.clock;
+    G.poiRegistry = poiRegistry;
+    npcMemory.init();
+    npcSocial.init();
     G.save?.addWriter?.((c) => {
       if (!c.villageClock) c.villageClock = {};
       c.villageClock.day = this.clock.day || 1;
@@ -540,8 +547,15 @@ export class NpcSystem {
     });
 
     G.player?.addClickHandler((e) => this._onClick(e), 60);   // above loot (50), below enemy attack (100)
-    G.events.on('area:exit', () => this.clear());
-    G.events.on('area:enter', ({ id }) => this._onEnter(id));
+    G.events.on('area:exit', () => { poiRegistry.clearAll(); this.clear(); });
+    G.events.on('area:enter', ({ id }) => {
+      this._onEnter(id);
+      if (id === 'town') {
+        setTimeout(() => poiRegistry.syncAll(TOWN_POIS), 250);
+      }
+    });
+    G.events.on('settlement:changed', () => { if (G.world?.id === 'town') poiRegistry.syncAll(TOWN_POIS); });
+    G.events.on('settlement:buildingBuilt', () => { if (G.world?.id === 'town') poiRegistry.syncAll(TOWN_POIS); });
     G.events.on('state:changed', ({ to }) => { if (to === 'menu') { this.pending = null; } });
     loop.add('npcs', 71, (dt, rdt) => this.update(dt, rdt));
     G.ui?.overlay?.add((ctx) => this._draw(ctx), 6);
@@ -809,6 +823,7 @@ export class NpcSystem {
     const pt = this.pending && this.pending.t && this.pending.t.npc;
     for (const n of this.list) n.hold = n === pt;
     for (const n of this.list) n.update(dt);
+    if (playing) npcDialogue.update(dt);
     // pending walk-to
     const pd = this.pending, p = G.player;
     if (pd && p) {
@@ -916,31 +931,79 @@ export class NpcSystem {
         }
       }
       if (n.bark && !n.talking) {
-        const s = proj(n.pos.x, n.height + 0.55, n.pos.z);
+        const s = proj(n.pos.x, n.height + 0.58, n.pos.z);
         if (s.ok) {
-          ctx.font = `italic 14px ${FONT_BODY}`;
-          const a = Math.min(1, n.bark.t / 0.4);
-          ctx.globalAlpha = a;
+          ctx.font = `italic 13.5px ${FONT_BODY}`;
+          const maxT = n.bark.maxT || 3.5;
+          const fadeIn = Math.min(1, (maxT - n.bark.t) / 0.22);
+          const fadeOut = Math.min(1, n.bark.t / 0.45);
+          ctx.globalAlpha = Math.max(0, Math.min(1, Math.min(fadeIn, fadeOut)));
+
+          const tonePalette = {
+            normal:  { border: 'rgba(208, 162, 92, 0.78)', accent: '#e8c47a', text: '#f8ecd4' },
+            warm:    { border: 'rgba(126, 224, 168, 0.8)',  accent: '#82ebb0', text: '#f4fff6' },
+            gossip:  { border: 'rgba(255, 198, 96, 0.85)',  accent: '#ffd878', text: '#fff5dc' },
+            concern: { border: 'rgba(235, 108, 78, 0.85)',  accent: '#ff8a6b', text: '#ffeae4' },
+            weather: { border: 'rgba(130, 194, 245, 0.8)',  accent: '#9bd2ff', text: '#eef7ff' },
+            wonder:  { border: 'rgba(196, 152, 255, 0.82)', accent: '#d8b4ff', text: '#f7eeff' },
+          };
+          const pal = tonePalette[n.bark.tone] || tonePalette.normal;
+
           const tw = ctx.measureText(n.bark.text).width;
-          const bw = Math.max(90, tw + 24);
-          const bh = 26;
-          const bx = s.x - bw / 2;
-          const by = s.y - bh - 6;
-          ctx.fillStyle = 'rgba(18, 14, 10, 0.92)';
-          ctx.fillRect(bx, by, bw, bh);
-          ctx.strokeStyle = 'rgba(218, 165, 92, 0.78)';
-          ctx.lineWidth = 1.2;
-          ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
-          // Speech bubble pointer triangle
+          const bw = Math.max(108, tw + 34);
+          const bh = 28;
+          const bx = Math.round(s.x - bw / 2);
+          const by = Math.round(s.y - bh - 8);
+
+          // Rounded forged-obsidian speech plaque
+          const r = 6;
           ctx.beginPath();
-          ctx.moveTo(s.x - 5, by + bh);
-          ctx.lineTo(s.x + 5, by + bh);
+          ctx.roundRect(bx, by, bw, bh, r);
+          const bg = ctx.createLinearGradient(0, by, 0, by + bh);
+          bg.addColorStop(0, 'rgba(24, 18, 14, 0.94)');
+          bg.addColorStop(1, 'rgba(11, 9, 8, 0.96)');
+          ctx.fillStyle = bg;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.78)';
+          ctx.shadowBlur = 12;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          // Top gilded accent hairline
+          const hl = ctx.createLinearGradient(bx + 12, 0, bx + bw - 12, 0);
+          hl.addColorStop(0, 'rgba(255,255,255,0)');
+          hl.addColorStop(0.5, pal.accent);
+          hl.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = hl;
+          ctx.fillRect(bx + 12, by + 0.5, bw - 24, 1.2);
+
+          // Pointer chevron
+          ctx.beginPath();
+          ctx.moveTo(s.x - 5.5, by + bh - 0.5);
+          ctx.lineTo(s.x + 5.5, by + bh - 0.5);
           ctx.lineTo(s.x, by + bh + 6);
           ctx.closePath();
-          ctx.fillStyle = 'rgba(18, 14, 10, 0.92)';
+          ctx.fillStyle = 'rgba(12, 10, 8, 0.96)';
           ctx.fill();
-          ctx.fillStyle = '#f8ecd4';
-          ctx.fillText(n.bark.text, s.x, by + 17);
+          ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Tiny left & right diamond studs
+          ctx.fillStyle = pal.accent;
+          for (const dx of [bx + 9, bx + bw - 9]) {
+            ctx.save();
+            ctx.translate(dx, by + bh / 2);
+            ctx.rotate(Math.PI / 4);
+            ctx.fillRect(-2, -2, 4, 4);
+            ctx.restore();
+          }
+
+          ctx.fillStyle = pal.text;
+          ctx.fillText(n.bark.text, s.x, by + 18.5);
           ctx.globalAlpha = 1;
         }
       }
@@ -963,56 +1026,115 @@ export class NpcSystem {
         }
       }
     }
-    // hover label (name + title + Utility-AI status & need bars)
+    // hover label (Forged Arcane Inspection Card: Name, Title, Relationship Rank, Active Task-Chain & Need Bars)
     const h = this.hover;
     if (h) {
-      const hy = (h.h || 1.7) + 0.35;
+      const hy = (h.h || 1.7) + 0.38;
       const s = proj(h.x, hy, h.z);
       if (s.ok) {
         const ai = h.npc?.ai;
-        ctx.font = `600 17px ${FONT_DISPLAY}`;
+        const bond = ai ? npcSocial.getPlayerBond(h.npc.id) : null;
+        const rank = bond ? npcSocial.getRank(bond.affinity) : null;
+        const rankStr = rank ? `${rank.label.toUpperCase()} · ${bond.affinity >= 0 ? '+' : ''}${bond.affinity}` : '';
+
+        ctx.font = `700 16.5px ${FONT_DISPLAY}`;
         const w1 = ctx.measureText(h.label).width;
-        ctx.font = `italic 13px ${FONT_BODY}`;
+        ctx.font = `italic 12.5px ${FONT_BODY}`;
         const w2 = h.sub ? ctx.measureText(h.sub).width : 0;
         const w3 = ai?.taskLabel ? ctx.measureText(ai.taskLabel).width : 0;
-        const boxH = ai ? 82 : (h.sub ? 40 : 26);
-        const w = Math.max(w1, w2, w3, ai ? 228 : 80) + 28;
-        const top = s.y - boxH;
-        const g = ctx.createLinearGradient(0, top, 0, s.y);
-        g.addColorStop(0, 'rgba(18,14,12,0.92)'); g.addColorStop(1, 'rgba(8,7,7,0.92)');
-        ctx.fillStyle = g; ctx.fillRect(s.x - w / 2, top, w, boxH);
-        ctx.strokeStyle = 'rgba(181,66,15,0.82)'; ctx.lineWidth = 1; ctx.strokeRect(s.x - w / 2 + 0.5, top + 0.5, w - 1, boxH - 1);
-        ctx.fillStyle = 'rgba(255,170,90,0.9)'; ctx.fillRect(s.x - w / 2 + 6, s.y - 1.5, w - 12, 1);
-        ctx.font = `600 17px ${FONT_DISPLAY}`;
-        ctx.fillStyle = h.kind === 'npc' ? '#f6d9a4' : '#cfe6ff'; ctx.shadowColor = 'rgba(255,140,60,0.5)'; ctx.shadowBlur = 8;
-        ctx.fillText(h.label, s.x, top + 19); ctx.shadowBlur = 0;
-        if (h.sub) { ctx.font = `italic 13px ${FONT_BODY}`; ctx.fillStyle = '#b9ab93'; ctx.fillText(h.sub, s.x, top + 35); }
+        const boxH = ai ? 104 : (h.sub ? 44 : 28);
+        const w = Math.max(w1, w2, w3, ai ? 250 : 92) + 32;
+        const bx = Math.round(s.x - w / 2);
+        const top = Math.round(s.y - boxH);
+
+        // Rounded arcane obsidian plaque
+        ctx.beginPath();
+        ctx.roundRect(bx, top, w, boxH, 7);
+        const g = ctx.createLinearGradient(0, top, 0, top + boxH);
+        g.addColorStop(0, 'rgba(26, 20, 15, 0.95)');
+        g.addColorStop(1, 'rgba(10, 8, 7, 0.97)');
+        ctx.fillStyle = g;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 16;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.strokeStyle = 'rgba(196, 150, 84, 0.78)';
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+
+        // Top & bottom gilded shimmer hairlines
+        const topLine = ctx.createLinearGradient(bx + 14, 0, bx + w - 14, 0);
+        topLine.addColorStop(0, 'rgba(255,220,150,0)');
+        topLine.addColorStop(0.5, 'rgba(255,228,166,0.9)');
+        topLine.addColorStop(1, 'rgba(255,220,150,0)');
+        ctx.fillStyle = topLine;
+        ctx.fillRect(bx + 14, top + 0.5, w - 28, 1.2);
+        ctx.fillRect(bx + 18, top + boxH - 1.5, w - 36, 1);
+
+        // Name
+        ctx.font = `700 16.5px ${FONT_DISPLAY}`;
+        ctx.fillStyle = h.kind === 'npc' ? '#fce2b0' : '#d2e9ff';
+        ctx.shadowColor = 'rgba(255, 160, 68, 0.45)';
+        ctx.shadowBlur = 8;
+        ctx.fillText(h.label, s.x, top + 20);
+        ctx.shadowBlur = 0;
+
+        if (h.sub) {
+          ctx.font = `italic 12.5px ${FONT_BODY}`;
+          ctx.fillStyle = '#c4b195';
+          ctx.fillText(h.sub, s.x, top + 36);
+        }
+
         if (ai) {
+          // Relationship Rank Badge + Mini Affinity Progress
+          if (rank) {
+            ctx.font = `700 10px ${FONT_DISPLAY}`;
+            ctx.fillStyle = rank.color;
+            ctx.fillText(`✦  ${rankStr}  ✦`, s.x, top + 53);
+          }
+
+          // Active Task-Chain step
           ctx.font = `12.5px ${FONT_BODY}`;
-          ctx.fillStyle = '#8ce6b0';
-          ctx.fillText(ai.taskLabel, s.x, top + 52);
-          // 3 Mini Need Bars: Energie, Wärme, Gemeinschaft (Zero-Emoji-Richtlinie)
+          ctx.fillStyle = '#92ebb6';
+          ctx.fillText(ai.taskLabel || '', s.x, top + 71);
+
+          // 3 Sleek Need Bars: ENG, WRM, SOC
           const bars = [
-            { label: 'ENG', val: ai.energy, col: '#66d9ff' },
-            { label: 'WRM', val: ai.warmth, col: '#ff9a44' },
-            { label: 'SOC', val: ai.social, col: '#77ee99' },
+            { label: 'ENG', val: ai.energy, colA: '#3ba6e6', colB: '#8ee4ff' },
+            { label: 'WRM', val: ai.warmth, colA: '#d96b20', colB: '#ffbe66' },
+            { label: 'SOC', val: ai.social, colA: '#2ea868', colB: '#86f2b4' },
           ];
           const tagW = 28;
-          const barW = 38;
-          const slotW = tagW + barW + 10;
-          const totalBarsW = bars.length * slotW - 10;
-          let bx = s.x - totalBarsW / 2;
-          const by = top + 64;
+          const barW = 42;
+          const slotW = tagW + barW + 11;
+          const totalBarsW = bars.length * slotW - 11;
+          let curX = s.x - totalBarsW / 2;
+          const by = top + 84;
           ctx.font = `700 9px ${FONT_DISPLAY}`;
           ctx.textAlign = 'left';
           for (const b of bars) {
-            ctx.fillStyle = '#bfa780';
-            ctx.fillText(b.label, bx, by + 6);
-            ctx.fillStyle = 'rgba(255,255,255,0.15)';
-            ctx.fillRect(bx + tagW, by, barW, 6);
-            ctx.fillStyle = b.col;
-            ctx.fillRect(bx + tagW, by, Math.round(barW * Math.max(0, Math.min(1, b.val / 100))), 6);
-            bx += slotW;
+            ctx.fillStyle = '#c9b18a';
+            ctx.fillText(b.label, curX, by + 6.5);
+            ctx.beginPath();
+            ctx.roundRect(curX + tagW, by, barW, 6.5, 3);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(180, 140, 82, 0.35)';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+
+            const fillW = Math.max(0, Math.min(barW, Math.round(barW * (b.val / 100))));
+            if (fillW > 1) {
+              const bgGrad = ctx.createLinearGradient(curX + tagW, 0, curX + tagW + barW, 0);
+              bgGrad.addColorStop(0, b.colA);
+              bgGrad.addColorStop(1, b.colB);
+              ctx.beginPath();
+              ctx.roundRect(curX + tagW, by, fillW, 6.5, 3);
+              ctx.fillStyle = bgGrad;
+              ctx.fill();
+            }
+            curX += slotW;
           }
           ctx.textAlign = 'center';
         }

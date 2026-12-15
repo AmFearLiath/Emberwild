@@ -7,7 +7,8 @@ import { G } from '../core/G.js';
 import { t } from '../core/i18n.js';
 import { loadKit, cloneNode, PROPS_GLB, TOWN_GLB, addCollider, removeCollider } from './common.js';
 import { ringTexture } from './waypoints.js';
-import { TOWN_POIS, VILLAGER_PROFILES } from '../npcs/villagerAI.js?v=82';
+import { TOWN_POIS, VILLAGER_PROFILES } from '../npcs/villagerAI.js?v=83';
+import { poiRegistry } from '../npcs/poiRegistry.js';
 import { TOWN_WORKERS, WORKER_RANKS, PROMOTION_COSTS } from './settlementWorkers.js?v=79';
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
 import { SETTLEMENT_INCIDENTS, calculateDefenseScore, pickNextIncident, registerSettlementIncident, getIncidentText, MAJOR_CRISES, pickNextMajorCrisis, registerMajorCrisis, getMajorCrisisText, calculateMasterCrisisChance } from './settlementCrises.js?v=79';
@@ -105,7 +106,7 @@ export const BUILDING_DEFS = [
     z: -31.0,
     rot: -Math.PI / 4,
     radius: 4.0,
-    workSpot: { x: -24.8, z: -33.2, rot: 2.35 },
+    workSpot: { x: -25.1, z: -28.1, rot: -2.36 },
     desc: 'Verarbeitet Stämme aus dem Umland zu edlem Bauholz und versorgt die Werkstätten von Hallstein.',
     tiers: [
       {
@@ -180,7 +181,7 @@ export const BUILDING_DEFS = [
     z: -22.0,
     rot: -Math.PI / 4,
     radius: 4.0,
-    workSpot: { x: 22.8, z: -19.2, rot: 1.15 },
+    workSpot: { x: 23.0, z: -19.0, rot: 2.36 },
     desc: 'Ein blühender Hain im Nordosten von Hallstein, in dem seltene Heilpflanzen und Natur-Essenz kultiviert werden.',
     tiers: [
       {
@@ -419,8 +420,8 @@ export const BUILDING_DEFS = [
     z: 33.0,
     rot: 1.874,
     radius: 4.5,
-    workSpot: { x: 32.5, z: 31.5, rot: 0.3 },
-    spawnsNpc: { id: 'gerwin', x: 32.5, z: 31.5, rot: 0.3 },
+    workSpot: { x: 26.2, z: 30.6, rot: 1.01 },
+    spawnsNpc: { id: 'gerwin', x: 26.2, z: 30.6, rot: 1.01 },
     desc: 'Baut lebenswichtiges Ur-Getreide und Feldfrüchte an und beherbergt Farmtiere wie Kühe, Schafe, Schweine und Alpakas in weitläufigen Koppeln.',
     tiers: [
       {
@@ -2222,8 +2223,8 @@ export class SettlementManager {
         : (nextTier ? `${tierInfo.bonusText} · Klick für Werkstatt & Ausbau` : `${tierInfo.bonusText} · Meisterstufe`);
       if (def.id === 'royal_stables') {
         subText = level === 0
-          ? `Klicken: Bestiarium & Zucht [Taste Z] · Bauen mit [V]`
-          : `${tierInfo.bonusText} · Bestiarium & Zucht-Station [Taste Z]`;
+          ? `Bestiarium [H] · Forschung [U] · Bauen mit [V]`
+          : `${tierInfo.bonusText} · Bestiarium [H] · Forschung [U]`;
       }
 
       record.interactHandle = G.interact.add({
@@ -2284,7 +2285,7 @@ export class SettlementManager {
 
   /** Connect constructed buildings with Villager Utility-AI schedules, new NPCs, and Stables Animals! */
   _integrateWithVillagersAndAnimals(def, level, record) {
-    // 1. Register the constructed building as an active workstation POI in TOWN_POIS
+    // 1. Register & dynamically calibrate the constructed building's workstation sockets
     const poiKey = `plot_${def.id}`;
     TOWN_POIS[poiKey] = {
       x: def.workSpot.x,
@@ -2293,8 +2294,9 @@ export class SettlementManager {
       exact: true,
       label: def.name,
       clip: 'Work',
-    
-};
+    };
+    poiRegistry.syncAll(TOWN_POIS);
+    G.events?.emit?.('settlement:buildingBuilt', { buildingId: def.id, name: def.name, level });
 
     // Dynamic building work tasks are handled reactively by BUILDING_WORK_TASKS & getWorkTasks() in VillagerAI
     // When workers are assigned to this building, their AI automatically transitions to its tasks.

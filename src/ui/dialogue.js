@@ -17,6 +17,10 @@ import { injectPanelCSS, setArtVars } from './inventory/panelStyle.js';
 import { rewardCards } from './quests.js?v=4';
 import { NPCS, pickDialogue } from '../data/text/dialogue.js';
 import { QUESTS } from '../data/text/quests.js';
+import { npcSocial, GIFT_CATALOG } from '../npcs/npcSocial.js';
+import { npcMemory } from '../npcs/npcMemory.js';
+import { NPC_PERSONALITIES, getPersonality } from '../npcs/npcProfiles.js';
+import { npcDialogue } from '../npcs/npcDialogueEngine.js';
 
 const SERVICES = {
   mirela: [['trade', 'Trade'], ['gamble', 'Gamble']],
@@ -55,7 +59,7 @@ function questState(id) {
 
 export class DialoguePanel {
   init() {
-    loadCSS('dialogue', './src/ui/styles/dialogue.css?v=3');
+    loadCSS('dialogue', './src/ui/styles/dialogue.css?v=4');
     injectPanelCSS(); setArtVars();
     this.portrait = el('canvas', { class: 'dlg-portrait', width: 224, height: 272 });
     this.nameEl = el('div', { class: 'dlg-name' });
@@ -78,11 +82,15 @@ export class DialoguePanel {
       else if (e.deltaY < 0) this.prev();
     }, { passive: false });
 
+    this.socialEl = el('div', { class: 'dlg-social hidden' });
+    this.giftTrayEl = el('div', { class: 'dlg-gift-tray hidden' });
     this.optsEl = el('div', { class: 'dlg-opts' });
     this.dealEl = el('div', { class: 'dlg-deals' });
     this.el = el('div', { id: 'dialogue', class: 'interactive' },
       el('div', { class: 'dlg-box' },
         el('div', { class: 'dlg-head' }, this.nameEl, this.titleEl, this.pageEl),
+        this.socialEl,
+        this.giftTrayEl,
         this.textEl, this.dealEl, this.optsEl),
       el('div', { class: 'dlg-arch' }, this.portrait),
       el('button', { class: 'ip-close dlg-close', text: '×', title: T('close', 'Schließen'), onclick: () => this.close() }));
@@ -154,8 +162,137 @@ export class DialoguePanel {
     // lean the camera in a little while talking (restored on close unless the player zoomed meanwhile)
     const cam = G.cam;
     if (cam && cam.setZoom && this._zoomFrom == null) { this._zoomFrom = cam.zoomTarget; cam.setZoom(cam.zoomTarget - 3); this._zoomSet = cam.zoomTarget; }
+    this._renderSocialRibbon();
     this._renderOptions();
     return true;
+  }
+
+  /** Render the Arcane Relationship Ribbon & Daily Social Actions for Hallstein residents. */
+  _renderSocialRibbon() {
+    this.giftTrayEl.classList.add('hidden');
+    this.giftTrayEl.innerHTML = '';
+    const id = this.npcId;
+    const isResident = !!(id && (this.npc?.ai || NPC_PERSONALITIES[id]));
+    if (!isResident || this._script) {
+      this.socialEl.classList.add('hidden');
+      return;
+    }
+
+    const info = npcDialogue.getDialogueGreetingAddon(id);
+    const { rank, bond, topMemory, habit } = info;
+    const canGift = npcSocial.canGiftToday(id);
+    const day = G.clock?.day || 1;
+    const canChat = bond.lastChatDay !== day;
+
+    this.socialEl.classList.remove('hidden');
+    this.socialEl.innerHTML = '';
+
+    const rankPill = el('span', {
+      class: 'dlg-rank-pill',
+      style: { '--rk-col': rank.color },
+      title: rank.perk,
+      text: `✦ ${rank.label}`,
+    });
+
+    const mkMeter = (label, val, cls) => el('span', { class: `dlg-meter ${cls}`, title: `${label}: ${val}` },
+      el('em', { text: label }),
+      el('i', {}, el('b', { style: { width: `${Math.max(0, Math.min(100, val))}%` } }))
+    );
+    const affPct = Math.round(((bond.affinity + 100) / 200) * 100);
+    const meters = el('div', { class: 'dlg-meters' },
+      mkMeter('Band', affPct, 'aff'),
+      mkMeter('Vertrauen', bond.trust, 'trs'),
+      mkMeter('Respekt', bond.respect, 'rsp')
+    );
+
+    const memQuote = topMemory?.text
+      ? `Erinnerung: „${topMemory.text}“`
+      : `Angewohnheit: ${habit}`;
+    const memEl = el('div', { class: 'dlg-mem-line', text: memQuote });
+
+    const chatBtn = el('button', {
+      type: 'button',
+      class: `dlg-soc-btn${canChat ? '' : ' used'}`,
+      disabled: !canChat,
+      title: canChat ? 'Über Hallstein & Neuigkeiten plaudern (1× täglich)' : 'Heute bereits ausführlich geplaudert',
+      text: canChat ? 'Plaudern' : 'Geplaudert',
+      onclick: (e) => {
+        e.stopPropagation();
+        const b = npcSocial.getPlayerBond(id);
+        b.lastChatDay = G.clock?.day || 1;
+        npcSocial.adjustPlayerBond(id, { affinity: 4, trust: 3, respect: 1 });
+        npcMemory.remember(id, {
+          type: 'friendly_chat',
+          subject: 'player',
+          sentiment: 0.6,
+          weight: 3,
+          text: 'Hatte ein warmherziges Gespräch über das Leben in Hallstein.',
+          tags: ['player', 'social'],
+        });
+        const topGossip = npcMemory.getTop(id, { tag: 'gossip', maxAgeDays: 5 });
+        const reply = topGossip
+          ? `„Übrigens, hast du schon mitbekommen? ${topGossip.text} Schön, dass du dir Zeit für ein Wort nimmst.“`
+          : `„${habit} Es tut gut, wenn jemand wie du Anteil an unserem Alltag nimmt.“`;
+        this.lines = [reply];
+        this._show(0);
+        G.uiEffects?.burst?.(chatBtn, 'gold', 6);
+        this._renderSocialRibbon();
+      },
+    });
+
+    const giftBtn = el('button', {
+      type: 'button',
+      class: `dlg-soc-btn gift${canGift ? '' : ' used'}`,
+      disabled: !canGift,
+      title: canGift ? 'Eine kleine Aufmerksamkeit überreichen (1× täglich)' : 'Heute bereits beschenkt',
+      text: canGift ? 'Gabe' : 'Beschenkt',
+      onclick: (e) => {
+        e.stopPropagation();
+        this._toggleGiftTray();
+      },
+    });
+
+    const topRow = el('div', { class: 'dlg-soc-top' },
+      rankPill,
+      meters,
+      el('div', { class: 'dlg-soc-acts' }, chatBtn, giftBtn)
+    );
+    this.socialEl.append(topRow, memEl);
+  }
+
+  _toggleGiftTray() {
+    if (!this.giftTrayEl.classList.contains('hidden')) {
+      this.giftTrayEl.classList.add('hidden');
+      return;
+    }
+    const id = this.npcId;
+    const pers = getPersonality(id);
+    this.giftTrayEl.innerHTML = '';
+    for (const gift of Object.values(GIFT_CATALOG)) {
+      const btn = el('button', {
+        type: 'button',
+        class: 'dlg-gift-card',
+        title: gift.desc,
+        onclick: (e) => {
+          e.stopPropagation();
+          const res = npcSocial.giveGift(id, gift.id, pers.lovedGifts || [], pers.likedGifts || []);
+          if (!res.ok) {
+            G.ui?.toast?.(res.reason, 2.5);
+            G.audio?.play?.('ui_error');
+            return;
+          }
+          this.lines = [res.reaction];
+          this._show(0);
+          G.uiEffects?.burst?.(this.socialEl, res.isLoved ? 'arcane' : 'gold', res.isLoved ? 12 : 7);
+          this._renderSocialRibbon();
+        },
+      },
+        el('b', { text: gift.label }),
+        el('span', { text: `${gift.costGold} Gold` })
+      );
+      this.giftTrayEl.appendChild(btn);
+    }
+    this.giftTrayEl.classList.remove('hidden');
   }
 
   /** Was das Gespräch an Aufgaben bewegt hat: für den Zettel auf der letzten Seite. */
