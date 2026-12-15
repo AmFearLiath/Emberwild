@@ -33,14 +33,14 @@ const LORE_COMPENDIUM_CHAPTERS = [
     id: 'lore_duality',
     category: 'civilizations',
     badge: 'Zivilisationen & Kosmologie',
-    title: 'Die Zwei Welten: Oberwelt (Sonnenglanz) & Unterwelt (Kaelor)',
+    title: 'Die Zwei Welten: Ardun (Oberwelt) & Uldrun (Unterwelt)',
     subtitle: 'Zwei getrennte Kulturen, vereint durch ein vergessenes Erbe',
     summary: 'Seit der Großen Katastrophe entwickelten sich die Oberfläche und die Tiefe völlig unabhängig voneinander – und besitzen doch genau das, was der anderen Seite zum Überleben fehlt.',
     content: `
       <h4>Die Oberwelt – Reich des Sonnenglanzes</h4>
       <p>Die Oberwelt ist geprägt von weiten Wäldern, fruchtbaren Ebenen, mittelalterlichen Wehrstädten wie <strong>Hallstein</strong> und den nebelverhangenen <strong>Wendelauen</strong>. Ihre Bewohner beherrschen Landwirtschaft, Viehzucht, Holzverarbeitung, Naturheilkunde und traditionelle Schmiedekunst. Doch für sie sind die alten Ruinen ihrer Vorfahren bloße Stätten des Aberglaubens.</p>
-      <h4>Die Unterwelt – Die Techno-Magischen Kuppeln von Kaelor</h4>
-      <p>Tief unter der Erdkruste erstrecken sich gigantische, von biolumineszenten Kristallen und Vaelith-Leitungen erleuchtete Kavernen. In <strong>Kaelor</strong> hat eine hochentwickelte Zivilisation überlebt, die Präzisionsmechanik, Kristall-Energietechnik und Resonanz-Schmiedekunst vereint. Doch der Unterwelt mangelt es an organischen Rohstoffen, Saatgut, Holz und frischer Biomasse.</p>
+      <h4>Die Unterwelt – Uldrun, die Stadt unter dem Stein</h4>
+      <p>Tief unter der Erdkruste erstrecken sich gigantische, von biolumineszenten Kristallen und Vaelith-Leitungen erleuchtete Kavernen. In <strong>Uldrun</strong> hat eine hochentwickelte Zivilisation überlebt, die Präzisionsmechanik, Kristall-Energietechnik und Resonanz-Schmiedekunst vereint. Doch der Unterwelt mangelt es an organischen Rohstoffen, Saatgut, Holz und frischer Biomasse.</p>
       <h4>Das Gesetz der Symbiose</h4>
       <p>Der Vater des Helden erkannte als Erster: Keine der beiden Welten kann langfristig allein bestehen. Die Oberwelt braucht das Wissen, die Energie und den Schutz der Tiefe – die Unterwelt braucht die lebendige Natur der Oberfläche.</p>
     `,
@@ -60,7 +60,7 @@ const LORE_COMPENDIUM_CHAPTERS = [
         <li><strong>Stufe 1 – Das Flüstern:</strong> Erste Wahrnehmung von Ley-Linien und verborgenen Siegeln durch das Amulett der Mutter.</li>
         <li><strong>Stufe 2 – Knoten-Impuls:</strong> Fähigkeit, erloschene Feldschreine und kleinere Obelisken wieder zu entzünden.</li>
         <li><strong>Stufe 3 – Harmonische Brücke:</strong> Öffnen versiegelter Tore und uralter Aufzugsschächte zwischen Ober- und Unterwelt.</li>
-        <li><strong>Stufe 4 – Geflecht-Schmiedekunst:</strong> Verschmelzen von Oberwelt-Stahl mit Kaelor-Resonanzkristallen (Seltenheit R4–R5).</li>
+        <li><strong>Stufe 4 – Geflecht-Schmiedekunst:</strong> Verschmelzen von Oberwelt-Stahl mit Resonanzkristallen aus Uldrun (Seltenheit R4–R5).</li>
         <li><strong>Stufe 5 – Äther-Transfer:</strong> Aktivierung des antiken Transport- und Schnellreisenetzwerks.</li>
         <li><strong>Stufe 6 – Architekten-Resonanz:</strong> Rekonstruktion ganzer Siedlungen und monumentaler Bauwerke über das Geflecht.</li>
         <li><strong>Stufe 7 – Krone der Wiedervereinigung:</strong> Vollständige Synchronisation beider Zivilisationen im Neuen Zeitalter (R6-Artefakte).</li>
@@ -80,7 +80,7 @@ const LORE_COMPENDIUM_CHAPTERS = [
       <h4>Zeitalter II: Der Riss des Schleiers (The Fractured Veil)</h4>
       <p>Durch eine katastrophale Resonanz-Überladung zerbrach der Hauptknoten. Um die Welt vor dem völligen Kollaps zu retten, versiegelten die Architekten die Schächte. Die Oberfläche fiel in ein mittelalterliches Zeitalter zurück, während die Tiefe im Verborgenen weiterforschte.</p>
       <h4>Zeitalter III: Die Reise des Vaters</h4>
-      <p>Jahrhunderte später gelang es einem brillanten Ingenieur und Gelehrten aus Kaelor – deinem Vater –, einen vergessenen Aufzug zu reparieren. Er stieg in die Oberwelt auf, verliebte sich in deine Mutter und hinterließ überall in der Welt verschlüsselte Relikte und Tagebücher, die nur ihr gemeinsames Kind aktivieren kann.</p>
+      <p>Vierhundert Jahre nach dem Bruch stieg <strong>König Ulrek von Uldrun</strong> – dein Vater – durch die alten Stationen nach oben. In Wendelhain lernte er die Kräuterkundige Aleit kennen, deine Mutter, und hinterließ überall in der Welt verschlüsselte Relikte und Tagebücher, die nur ihr gemeinsames Kind aktivieren kann.</p>
     `,
   },
   {
@@ -250,7 +250,12 @@ export class VaelithWikiController {
       list = list.filter(qu => qu.kind === this.questKind);
     }
     if (this.questArea !== 'all') {
-      list = list.filter(qu => qu.area === this.questArea);
+      // wie im Spiel: über die Ziel-Gebiete der Aufgaben (Basis-Quests tragen als Startgebiet fast immer die Wendelauen)
+      const want = this.questArea === 'hollow' ? ['hollow', 'uldrun', 'underworld'] : this.questArea === 'throne' ? ['ashthrone', 'throne'] : [this.questArea];
+      list = list.filter(qu => {
+        const areas = (qu.objectives || []).map(o => o.area).filter(Boolean);
+        return (areas.length ? areas : [qu.area]).some(a => want.includes(a));
+      });
     }
     if (q) {
       list = list.filter(qu =>
@@ -439,7 +444,7 @@ export class VaelithWikiController {
             <select id="v-wiki-item-civ" class="v-wsb-select">
               <option value="all" ${this.itemCivilization === 'all' ? 'selected' : ''}>Alle Reiche</option>
               <option value="oberwelt" ${this.itemCivilization === 'oberwelt' ? 'selected' : ''}>☀️ Oberwelt (Sonnenglanz)</option>
-              <option value="unterwelt" ${this.itemCivilization === 'unterwelt' ? 'selected' : ''}>🔥 Unterwelt (Kaelor / Tiefenglut)</option>
+              <option value="unterwelt" ${this.itemCivilization === 'unterwelt' ? 'selected' : ''}>🔥 Unterwelt (Uldrun / Tiefenglut)</option>
               <option value="vaelith" ${this.itemCivilization === 'vaelith' ? 'selected' : ''}>✨ Vaelith-Geflecht</option>
               <option value="both" ${this.itemCivilization === 'both' ? 'selected' : ''}>☯️ Vereinte Reiche</option>
             </select>
@@ -477,7 +482,9 @@ export class VaelithWikiController {
               <option value="all" ${this.npcCivilization === 'all' ? 'selected' : ''}>Alle Fraktionen</option>
               <option value="crown" ${this.npcCivilization === 'crown' ? 'selected' : ''}>👑 Krone & Oberwelt-Garnison</option>
               <option value="oberwelt" ${this.npcCivilization === 'oberwelt' ? 'selected' : ''}>☀️ Freie Siedler der Oberwelt</option>
-              <option value="unterwelt" ${this.npcCivilization === 'unterwelt' ? 'selected' : ''}>⚙️ Kaelor & Unterwelt</option>
+              <option value="unterwelt" ${this.npcCivilization === 'unterwelt' ? 'selected' : ''}>⚙️ Uldrun & Unterwelt</option>
+              <option value="vaelith" ${this.npcCivilization === 'vaelith' ? 'selected' : ''}>✨ Geflecht & Hain</option>
+              <option value="both" ${this.npcCivilization === 'both' ? 'selected' : ''}>🌗 Zwischen beiden Welten</option>
             </select>
           </div>
           <div class="v-wsb-group">
@@ -487,6 +494,8 @@ export class VaelithWikiController {
               <option value="work" ${this.npcRoleFilter === 'work' ? 'selected' : ''}>⚒️ Handwerk & Stationäre Arbeit</option>
               <option value="patrol" ${this.npcRoleFilter === 'patrol' ? 'selected' : ''}>🛡️ Patrouille & Wachdienst</option>
               <option value="idle" ${this.npcRoleFilter === 'idle' ? 'selected' : ''}>📖 Chronik, Handel & Studium</option>
+              <option value="wander" ${this.npcRoleFilter === 'wander' ? 'selected' : ''}>🚶 Unterwegs im Dorf</option>
+              <option value="story" ${this.npcRoleFilter === 'story' ? 'selected' : ''}>📜 Figuren der Hauptgeschichte</option>
             </select>
           </div>
           <div class="v-wsb-info-card">
@@ -529,9 +538,12 @@ export class VaelithWikiController {
               <option value="all" ${this.questArea === 'all' ? 'selected' : ''}>Alle Regionen</option>
               <option value="town" ${this.questArea === 'town' ? 'selected' : ''}>🏰 Hallstein / Sanktuarium</option>
               <option value="greyfields" ${this.questArea === 'greyfields' ? 'selected' : ''}>🌫️ Die Wendelauen</option>
+              <option value="belltower" ${this.questArea === 'belltower' ? 'selected' : ''}>🔔 Der Klangturm</option>
               <option value="catacombs" ${this.questArea === 'catacombs' ? 'selected' : ''}>🏛️ Das versunkene Archiv</option>
-              <option value="hollow" ${this.questArea === 'hollow' ? 'selected' : ''}>🔥 Die Brennende Senke & Kaelor</option>
-              <option value="throne" ${this.questArea === 'throne' ? 'selected' : ''}>👑 Der stille Station & Vaelith-Kern</option>
+              <option value="hollow" ${this.questArea === 'hollow' ? 'selected' : ''}>🔥 Glutschächte & Uldrun</option>
+              <option value="throne" ${this.questArea === 'throne' ? 'selected' : ''}>💠 Die stille Station</option>
+              <option value="stillfurt" ${this.questArea === 'stillfurt' ? 'selected' : ''}>⛪ Ordenshaus Stillfurt</option>
+              <option value="rift" ${this.questArea === 'rift' ? 'selected' : ''}>🌀 Der Riss</option>
             </select>
           </div>
         </div>
@@ -704,7 +716,7 @@ export class VaelithWikiController {
     const chronoLabel = { early: 'Frühaufsteher', balanced: 'Tag-Rhythmus', night: 'Nachteule' };
     return `
       <div class="v-wiki-results-bar">
-        <div><strong>${npcs.length}</strong> lebendige Bewohner & Persönlichkeiten im Hallstein-Register</div>
+        <div><strong>${npcs.length}</strong> lebendige Bewohner & Persönlichkeiten im Hallstein-Register · Namen wie im Spiel</div>
       </div>
       <div class="v-wiki-npcs-grid">
         ${npcs.map(npc => {

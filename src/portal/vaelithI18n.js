@@ -206,7 +206,7 @@ export const EDITORIAL_DICT = {
     'awakening.duality.oberwelt.title': 'Die Oberwelt — Sonnenglanz & Lebendige Reiche',
     'awakening.duality.oberwelt.desc': 'Grüne Grenzlande, lebendige Dörfer, weite Provinzen und uralte Oberflächenruinen. Ihre Bewohner leben im Einklang mit den Jahreszeiten, beherrschen Holz, Heilpflanzen, Tierzucht und natürliche Affinitäten zum Geflecht.',
     'awakening.duality.unterwelt.title': 'Die Unterwelt — Tiefenglut & Kristallarchitektur',
-    'awakening.duality.unterwelt.desc': 'Monumentale Kavernenstädte wie Kaelor, durchzogen von leuchtenden Energieleitungen, Resonanz-Reaktoren, Präzisionsmaschinen und uralten Transportstationen. Eine hochentwickelte Kultur aus Gelehrten, Ingenieuren und Händlern.',
+    'awakening.duality.unterwelt.desc': 'Monumentale Kavernenstädte wie Uldrun, durchzogen von leuchtenden Energieleitungen, Resonanz-Reaktoren, Präzisionsmaschinen und uralten Transportstationen. Eine hochentwickelte Kultur aus Gelehrten, Ingenieuren und Händlern.',
 
     'awakening.weave.label': 'DAS GEFLECHT & DIE RESONANZ',
     'awakening.weave.title': 'Sieben Stufen des Erwachens',
@@ -236,7 +236,7 @@ export const EDITORIAL_DICT = {
     'awakening.duality.oberwelt.title': 'The Overworld — Sunlit Realms & Living Nature',
     'awakening.duality.oberwelt.desc': 'Verdant borderlands, thriving settlements, vast provinces, and overgrown surface ruins. Its people live by agriculture, forestry, animal husbandry, and natural magical affinity.',
     'awakening.duality.unterwelt.title': 'The Underworld — Deep-Ember & Crystal Architecture',
-    'awakening.duality.unterwelt.desc': 'Monumental cavern metropolises like Kaelor, threaded with luminous conduits, resonance reactors, precision machinery, and ancient transit stations. A sophisticated society of scholars, engineers, and merchants.',
+    'awakening.duality.unterwelt.desc': 'Monumental cavern metropolises like Uldrun, threaded with luminous conduits, resonance reactors, precision machinery, and ancient transit stations. A sophisticated society of scholars, engineers, and merchants.',
 
     'awakening.weave.label': 'THE WEAVE & RESONANCE',
     'awakening.weave.title': 'Seven Stages of Awakening',

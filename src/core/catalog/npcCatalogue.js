@@ -2,7 +2,7 @@
  * ============================================================================
  * EMBERWILD CENTRAL NPC CATALOGUE & HALLSTEIN LIVING MINDS REGISTRY
  * ============================================================================
- * Vollständiger Kern-Katalog aller 24 Hallstein-Bewohner & Story-Charaktere
+ * Vollständiger Kern-Katalog aller Hallstein-Bewohner & Story-Figuren (Namen und Titel aus data/text/dialogue.js)
  * inklusive Stammdaten, dynamischer 3D-Arbeitsplatz-Sockets, 5-Achsen-Persönlichkeit,
  * Angewohnheiten, Berufs-Ablaufketten (Task-Chains), Vorlieben, Dorf-Beziehungen,
  * Quest-Verknüpfungen und Live-Synchronisation zwischen Admin-Panel, Spiel & Portal.
@@ -13,6 +13,7 @@ import { G } from '../G.js';
 import { questCatalogue } from './questCatalogue.js';
 import { NPC_PERSONALITIES, TASK_CHAINS, setPersonalityOverride } from '../../npcs/npcProfiles.js';
 import { npcSocial } from '../../npcs/npcSocial.js';
+import { NPCS as GAME_NPCS } from '../../data/text/dialogue.js';
 
 const STORAGE_KEY = 'emberwild_custom_npcs_v2';
 const LEGACY_STORAGE_KEY = 'emberwild_custom_npcs_v1';
@@ -49,19 +50,25 @@ function makeResident(def) {
   };
 }
 
-// Alle 24 Hallstein-Bewohner & Story-Seelen mit kalibrierten Arbeitsplätzen & Living-Minds-Profilen
+/** Name und Titel so, wie das Spiel sie zeigt (data/text/dialogue.js). Der Katalog ergänzt nur Profil, Plätze und Bindungen. */
+function fromGame(def) {
+  const g = GAME_NPCS[def.id];
+  return g ? { ...def, name: g.name, title: g.title } : def;
+}
+
+// Alle Hallstein-Bewohner & Story-Figuren mit kalibrierten Arbeitsplätzen & Living-Minds-Profilen
 export const DEFAULT_NPCS = [
   makeResident({
-    id: 'bram', name: 'Hauptmann Bram', title: 'Wachkommandant von Hallstein', gender: 'male', age: 48, civilization: 'crown', voice: 'gruff',
+    id: 'bram', name: 'Hauptmann Oswin Hagen', title: 'Torhauptmann von Hallstein', gender: 'male', age: 48, civilization: 'crown', voice: 'gruff',
     jobId: 'guard_captain', jobTitle: 'Wachkommandant', workMode: 'patrol', socketId: 'north_gate',
-    lore: 'Veteran der ersten Glut-Welle. Hält seit zwanzig Jahren das Nordtor gegen die Schatten der Wendelauen und vertraut nur jenen, die Taten folgen lassen.',
+    lore: 'Steht seit zwanzig Jahren am Tor von Hallstein und zählt jeden Abend die Leute hinter den Mauern. Verriegelt das Tor, als die Welklinge kommen – und vertraut nur jenen, die Taten folgen lassen.',
     workSpot: { x: 3.4, z: -39.2, rot: -60, label: 'Nordtor-Wachposten' },
     despawnPoint: { x: -11.5, z: -34.0, rot: 0, label: 'Nordtor-Bastion' },
     altSpots: [
       { id: 'bram_west', type: 'inspection', name: 'Westliche Torwache', x: -3.4, z: -38.8, rot: 65 },
       { id: 'bram_board', type: 'inspection', name: 'Schwarzes Brett', x: 4.3, z: -14.4, rot: 165 },
     ],
-    barks: ['Haltet die Klingen scharf, die Wendelauen schlafen nie.', 'Solange ich am Nordtor stehe, bleibt Hallstein sicher.'],
+    barks: ['Haltet die Klingen scharf, die Wendelauen schlafen nie.', 'Zwanzig Jahre stehe ich an diesem Tor. Zum ersten Mal möchte ich es aufmachen.'],
     ties: [{ npcId: 'torin', affinity: 62, label: 'Schildbrüder' }, { npcId: 'lys', affinity: 55, label: 'Schützling' }],
   }),
   makeResident({
@@ -77,15 +84,15 @@ export const DEFAULT_NPCS = [
     ties: [{ npcId: 'darin', affinity: 58, label: 'Meisterin & Geselle' }, { npcId: 'mirela', affinity: 38, label: 'Geschäftspartner' }],
   }),
   makeResident({
-    id: 'oda', name: 'Oda', title: 'Heilerin des Ordens der Stille', gender: 'female', age: 41, civilization: 'crown', voice: 'soft',
-    jobId: 'healer', jobTitle: 'Ordens-Heilerin', workMode: 'work', socketId: 'healer_hut',
-    lore: 'Hütet das geweihte Quellwasser und die Heilkräuter im Nordosten Hallsteins. Erkennt Verletzungen auf zehn Schritt Entfernung.',
+    id: 'oda', name: 'Maren Lichtweg', title: 'Heilerin, Freundin Aleits', gender: 'female', age: 44, civilization: 'crown', voice: 'soft',
+    jobId: 'healer', jobTitle: 'Heilerin', workMode: 'work', socketId: 'healer_hut',
+    lore: 'Aleits engste Freundin und die Heilerin von Hallstein. Erkennt den Kristallsplitter deiner Mutter sofort, schickt dich zum Klangturm und hütet Kräutertische, Elixier-Rezepte und die alte Kunst der Prägung.',
     workSpot: { x: 15.6, z: -15.6, rot: 10, label: 'Heiler-Altar' },
     altSpots: [
       { id: 'oda_herbs', type: 'bush', name: 'Kräutertisch an der Hütte', x: 13.8, z: -16.4, rot: -135 },
       { id: 'oda_garden', type: 'bush', name: 'Kräuterbeet', x: 12.2, z: -17.2, rot: -90 },
     ],
-    barks: ['Zeigt mir eure Wunden, das Sanktuarium spendet Trost.', 'Frische Silbermoose lindern jeden Glutbrand.'],
+    barks: ['Ruh dich aus, Kind. Uldrun wartet seit vierhundert Jahren. Es wartet auch noch einen Abend.', 'Frische Silbermoose lindern jeden Glutbrand.'],
     ties: [{ npcId: 'senna', affinity: 66, label: 'Kräuterschwestern' }, { npcId: 'hesk', affinity: 54, label: 'Alte Weggefährten' }],
   }),
   makeResident({
@@ -197,36 +204,36 @@ export const DEFAULT_NPCS = [
     ties: [{ npcId: 'gerwin', affinity: 48, label: 'Ernte-Nachbarn' }],
   }),
   makeResident({
-    id: 'tobin', name: 'Tobin', title: 'Dorfhelfer & Wasserträger', gender: 'male', age: 24, civilization: 'crown', voice: 'gruff',
-    jobId: 'woodcutter', jobTitle: 'Dorfhelfer', workMode: 'wander', socketId: 'woodpile_sq',
-    lore: 'Packt überall mit an, wo Brennholz gestapelt, Wasser geschöpft oder Kisten verladen werden müssen.',
+    id: 'tobin', name: 'Jorin', title: 'Bauer', gender: 'male', age: 38, civilization: 'crown', voice: 'worried',
+    jobId: 'woodcutter', jobTitle: 'Bauer & Dorfhelfer', workMode: 'wander', socketId: 'woodpile_sq',
+    lore: 'Bauer aus den Wendelauen und Vater der kleinen Ilka. Packt in Hallstein überall mit an – und bittet dich, seine Tochter vom alten Markhof heimzuholen, als die Welklinge kommen.',
     workSpot: { x: -3.6, z: -1.6, rot: -116, label: 'Holzplatz am Feuer' },
-    barks: ['Immer genug Scheite fürs Ratsfeuer!', 'Wo wird heute noch eine kräftige Hand gebraucht?'],
+    barks: ['Immer genug Scheite fürs Ratsfeuer!', 'Ich kann nicht kämpfen. Ich kann nur bitten.'],
     ties: [{ npcId: 'kael', affinity: 44, label: 'Holz- & Feuerkameraden' }],
   }),
   makeResident({
-    id: 'hesk', name: 'Hesk', title: 'Dorfältester & Hüter der Geschichten', gender: 'male', age: 68, civilization: 'crown', voice: 'low',
-    jobId: 'elder', jobTitle: 'Dorfältester', workMode: 'wander', socketId: 'notice_board',
-    lore: 'Erinnert sich noch an die Zeit vor den ersten Rissen. Verbindet die Jungen Hallsteins mit den alten Chroniken.',
+    id: 'hesk', name: 'Gerlach', title: 'Alter Gelehrter', gender: 'male', age: 68, civilization: 'crown', voice: 'old',
+    jobId: 'elder', jobTitle: 'Gelehrter', workMode: 'wander', socketId: 'notice_board',
+    lore: 'Alter Gelehrter mit der größten Karte von Hallstein. Verbindet die Mulden der Steinmetze zu Spuren, liest Geflechtrisse wie Schrift und erinnert sich an die Zeit vor den ersten Verwerfungen.',
     workSpot: { x: 4.3, z: -14.4, rot: 165, label: 'Schwarzes Brett' },
     barks: ['Hallstein hat schon schlimmere Stürme überdauert.', 'Wer seine Wurzeln kennt, verliert im Nebel nicht den Weg.'],
     ties: [{ npcId: 'elena', affinity: 64, label: 'Chronisten-Gefährten' }, { npcId: 'oda', affinity: 54, label: 'Alte Weggefährten' }],
   }),
   makeResident({
-    id: 'lys', name: 'Lys', title: 'Neugieriges Dorfkind', gender: 'female', age: 10, civilization: 'crown', voice: 'child',
+    id: 'lys', name: 'Pim', title: 'Kind aus Hallstein', gender: 'female', age: 10, civilization: 'crown', voice: 'child',
     jobId: 'elder', jobTitle: 'Entdeckerin', workMode: 'wander', socketId: 'campfire_n',
     lore: 'Stets dort zu finden, wo Funken fliegen, ein Reittier ankommt oder ein neuer Held durch das Tor reitet.',
     workSpot: { x: -0.2, z: -0.4, rot: 0, label: 'Lagerfeuer (Nord)' },
-    barks: ['Boah, hast du gesehen wie hoch die Funken geflogen sind?!', 'Wenn ich groß bin, werde ich auch so stark wie Hauptmann Bram!'],
+    barks: ['Boah, hast du gesehen wie hoch die Funken geflogen sind?!', 'Wenn ich groß bin, kämpfe ich auch gegen Verwerfungen. Gegen kleinere.'],
     ties: [{ npcId: 'bram', affinity: 55, label: 'Vorbild' }, { npcId: 'aldric', affinity: 48, label: 'Funken-Staunen' }, { npcId: 'garrick', affinity: 52, label: 'Pferde-Freund' }],
   }),
   makeResident({
-    id: 'wren', name: 'Wren', title: 'Grenzspäherin der Wendelauen', gender: 'female', age: 29, civilization: 'both', voice: 'sly',
-    jobId: 'guard_captain', jobTitle: 'Grenzspäherin', workMode: 'patrol', socketId: 'waypoint',
-    lore: 'Lautlose Kundschafterin zwischen Hallstein und den Grenzpfaden. Meldet jede Bewegung der Glutbrut, ehe sie die Mauern erreicht.',
+    id: 'wren', name: 'Ilka', title: 'Jorins Tochter', gender: 'female', age: 9, civilization: 'crown', voice: 'child',
+    jobId: 'elder', jobTitle: 'Dorfkind', workMode: 'wander', socketId: 'waypoint',
+    lore: 'Jorins Tochter. Schleicht sich in der Dämmerung zum alten Markhof, um das Tuch ihrer Mutter zu holen – und summt seitdem am Feuer das Lied, das ihre Mutter immer sang.',
     workSpot: { x: 1.5, z: 12.3, rot: -52, label: 'Runen-Station' },
-    barks: ['Der Wind aus dem Norden riecht nach Asche – bleibt wachsam.', 'Ich lese Fährten schneller, als andere eine Karte aufschlagen.'],
-    ties: [{ npcId: 'bram', affinity: 50, label: 'Späherin & Hauptmann' }, { npcId: 'senna', affinity: 44, label: 'Waldläufer-Vertraute' }],
+    barks: ['Papa sagt, ich soll nicht mit Fremden reden. Du bist nicht fremd. Oder?', 'Ich summe manchmal, damit das Feuer sich erinnert.'],
+    ties: [{ npcId: 'tobin', affinity: 80, label: 'Vater & Tochter' }, { npcId: 'lys', affinity: 60, label: 'Spielgefährten' }],
   }),
   makeResident({
     id: 'lyra', name: 'Lyra Nachtschatten', title: 'Erz-Alchemistin & Botanikerin', gender: 'female', age: 35, civilization: 'vaelith', voice: 'mystic',
@@ -245,9 +252,9 @@ export const DEFAULT_NPCS = [
     ties: [{ npcId: 'garrick', affinity: 56, label: 'Bestienmeister-Bund' }],
   }),
   makeResident({
-    id: 'kaelen', name: 'Kaelen der Glutwächter', title: 'Flammen-Akolyth', gender: 'male', age: 39, civilization: 'vaelith', voice: 'mystic',
+    id: 'kaelen', name: 'Kaelen', title: 'Glutpfleger, einst Novize des Ordens der Stille', gender: 'male', age: 39, civilization: 'vaelith', voice: 'mystic',
     jobId: 'blacksmith', jobTitle: 'Flammen-Akolyth', workMode: 'work', socketId: 'weapon_rack',
-    lore: 'Bindet feine Resonanzrunen in frisch geschmiedete Klingen und überwacht die arkane Harmonie der Runen-Station.',
+    lore: 'Einst Novize des Ordens der Stille, heute Hüter der Glut in Heddas Schmiede. Kennt das Register am Stillschrein – und die Wahrheit über die Kinder, die der Orden „verwahrt“ hat.',
     workSpot: { x: -22.6, z: 2.65, rot: -90, label: 'Schleifstein & Waffenregal' },
     barks: ['Die Runen summen im Takt der Esse.', 'Stahl und Geflecht sind zwei Seiten derselben Flamme.'],
     ties: [{ npcId: 'aldric', affinity: 42, label: 'Hüter der Esse' }],
@@ -260,7 +267,49 @@ export const DEFAULT_NPCS = [
     barks: ['Jede Tat wird in den Pergamenten der Krone festgehalten.', 'Solange die Glocke läutet, schwindet die Finsternis.'],
     ties: [{ npcId: 'hesk', affinity: 64, label: 'Chronisten-Gefährten' }, { npcId: 'oda', affinity: 52, label: 'Ordensschwestern' }],
   }),
-];
+
+  // ── Story-Figuren: erscheinen in Quest-Szenen (quests/worldQuests.js, act2.js, storyProps.js), nicht im Tagesablauf ──
+  makeResident({
+    id: 'aleit', name: 'Aleit', title: 'Kräuterkundige, deine Mutter', gender: 'female', age: 47, civilization: 'crown', voice: 'soft',
+    jobId: 'story', jobTitle: 'Kräuterkundige', workMode: 'idle', story: true, chainId: null,
+    lore: 'Deine Mutter. Gibt dir am Sterbebett den Kristallsplitter deines Vaters, gefasst in Holz aus ihrem Garten, und verrät dir, wer er war: einer von unten, aus Uldrun.',
+    workSpot: { x: 0, z: 0, rot: 0, label: 'Bank vor der Kräuterhütte' },
+    barks: ['Geh zum Turm, der von selbst läutet. Maren in Hallstein weiß, welchen ich meine.'],
+    ties: [{ npcId: 'oda', affinity: 90, label: 'Engste Freundinnen' }],
+  }),
+  makeResident({
+    id: 'vaelith', name: 'Vaelith', title: 'Der Wanderer, befreit', gender: 'male', age: 400, civilization: 'vaelith', voice: 'soft',
+    jobId: 'story', jobTitle: 'Der Wanderer', workMode: 'idle', story: true, chainId: null,
+    lore: 'Ein Fremder mit hellen Augen, der an Orten wartet, an denen die Welt dünn geworden ist. Vor vierhundert Jahren zerbrach er die Welt – heute bindet er sich mit einem Schwur am Siegel.',
+    workSpot: { x: 0, z: 0, rot: 0, label: 'Klangturm, stille Station & Ahnenhain' },
+    barks: ['Dein Splitter wird warm, wenn ich spreche. Merk dir das. Nicht jeder Wärme ist zu trauen, auch meiner nicht.'],
+    ties: [],
+  }),
+  makeResident({
+    id: 'brida', name: 'Brida Stillmann', title: 'Siegelhüterin des Ordens der Stille', gender: 'female', age: 39, civilization: 'crown', voice: 'low',
+    jobId: 'story', jobTitle: 'Siegelhüterin', workMode: 'idle', story: true, chainId: null,
+    lore: 'Siegelhüterin des Ordens der Stille. Kommt nicht, um zu drohen, sondern um zu bitten: Der Splitter soll zurück, damit das Siegel im Ahnenhain wieder schläft.',
+    workSpot: { x: 0, z: 0, rot: 0, label: 'Ahnenhain, Wendelauen' },
+    barks: ['In Stillfurt laden unsere Brüder bereits die Stillsteine.'],
+    ties: [{ npcId: 'anselm', affinity: 70, label: 'Prior & Siegelhüterin' }],
+  }),
+  makeResident({
+    id: 'anselm', name: 'Prior Anselm Grauwald', title: 'Prior des Ordens der Stille', gender: 'male', age: 71, civilization: 'crown', voice: 'old',
+    jobId: 'story', jobTitle: 'Prior', workMode: 'idle', story: true, chainId: null,
+    lore: 'Prior des Ordens der Stille im Ordenshaus Stillfurt. Hat sein Leben lang Siegel gehütet, ohne zu fragen, was hinter ihnen atmet – und wollte die Station verstummen lassen.',
+    workSpot: { x: 0, z: 0, rot: 0, label: 'Ordenshaus Stillfurt' },
+    barks: ['Ein Wort, das man hören kann, wenn es bricht.'],
+    ties: [{ npcId: 'brida', affinity: 70, label: 'Prior & Siegelhüterin' }, { npcId: 'kaelen', affinity: -20, label: 'Abtrünniger Novize' }],
+  }),
+  makeResident({
+    id: 'varek', name: 'Hauptmann Varek', title: 'Expeditionsleiter & Kommandant', gender: 'male', age: 45, civilization: 'crown', voice: 'gruff',
+    jobId: 'guard_captain', jobTitle: 'Expeditionsleiter', workMode: 'idle', story: true, chainId: null,
+    lore: 'Führt die Garnison der Provinzen. Steht im Feldlager der Provinz-Zonen und leitet mit Torin Ausfälle gegen die Glutbrut.',
+    workSpot: { x: 0, z: 0, rot: 0, label: 'Feldlager der Provinz' },
+    barks: ['Garnison, Formation halten!'],
+    ties: [{ npcId: 'torin', affinity: 50, label: 'Waffenbrüder' }],
+  }),
+].map(fromGame);
 
 export class NpcCatalogue {
   constructor() {
@@ -283,7 +332,7 @@ export class NpcCatalogue {
     }
 
     this._npcs.clear();
-    // 1. Seed all 24 default Hallstein residents with full Living Minds profiles
+    // 1. Seed all default Hallstein residents and story figures with full Living Minds profiles
     for (const def of DEFAULT_NPCS) {
       this._npcs.set(def.id, JSON.parse(JSON.stringify(def)));
     }
@@ -292,6 +341,9 @@ export class NpcCatalogue {
       for (const custom of savedList) {
         if (!custom?.id) continue;
         const base = this._npcs.get(custom.id);
+        // _save() legt immer die ganze Liste ab: Einträge ohne lastModified wurden nie im Editor geändert und sind nur
+        // eine alte Abschrift der Vorgaben. Sie dürfen neue Namen und Texte aus dem Spiel nicht überdecken (Maren hieß dort noch „Oda“).
+        if (base && !custom.lastModified) continue;
         const merged = base
           ? {
               ...base,
