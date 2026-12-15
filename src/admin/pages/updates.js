@@ -4,8 +4,35 @@ import { el, add, clear, card, stat, button, tag, tabs, table, select, empty, as
 const DEFAULT_OWNER = 'AmFearLiath';
 const DEFAULT_REPO = 'Emberwild';
 const DEFAULT_URL = `https://github.com/${DEFAULT_OWNER}/${DEFAULT_REPO}`;
+const LS_UPDATER_URL = 'vaelith_updater_url';
+const LS_UPDATER_TOKEN = 'vaelith_updater_token';
 
 let _peekCache = { at: 0, data: null };
+
+function isLocalBrowser() {
+  return /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname || '');
+}
+
+function getSavedUpdaterUrl() {
+  try {
+    const saved = (localStorage.getItem(LS_UPDATER_URL) || '').trim();
+    if (saved) return saved.replace(/\/$/, '');
+  } catch { /* ignore */ }
+  return isLocalBrowser() ? 'http://127.0.0.1:8090' : `${location.origin}/updater`;
+}
+
+function getSavedUpdaterToken() {
+  try { return (localStorage.getItem(LS_UPDATER_TOKEN) || '').trim(); } catch { return ''; }
+}
+
+function saveUpdaterConfig(url, token) {
+  try {
+    if (url && url.trim()) localStorage.setItem(LS_UPDATER_URL, url.trim().replace(/\/$/, ''));
+    else localStorage.removeItem(LS_UPDATER_URL);
+    if (token && token.trim()) localStorage.setItem(LS_UPDATER_TOKEN, token.trim());
+    else localStorage.removeItem(LS_UPDATER_TOKEN);
+  } catch { /* ignore */ }
+}
 
 function toast(msg) {
   let box = document.getElementById('adm-toasts');
@@ -74,10 +101,32 @@ async function apiJson(url, opts = {}) {
     headers['X-Vaelith-Request'] = '1';
     if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
   }
-  const res = await fetch(url, { credentials: 'same-origin', ...opts, headers });
+  const isExternal = /^https?:\/\//i.test(url) && !url.startsWith(location.origin);
+  const res = await fetch(url, { credentials: isExternal ? 'omit' : 'same-origin', ...opts, headers });
   let payload = null;
   try { payload = await res.json(); } catch { /* ignore */ }
   return { ok: res.ok, status: res.status, data: payload };
+}
+
+function updaterHeaders() {
+  const tok = getSavedUpdaterToken();
+  return tok ? { 'X-Vaelith-Updater-Token': tok } : {};
+}
+
+async function probeStandaloneUpdater(doFetch = false) {
+  const base = getSavedUpdaterUrl();
+  if (!base) return null;
+  try {
+    const url = doFetch ? `${base}/github/fetch` : `${base}/github/status`;
+    const res = await apiJson(url, {
+      method: doFetch ? 'POST' : 'GET',
+      body: doFetch ? '{}' : undefined,
+      headers: updaterHeaders(),
+    });
+    if (res.ok && res.data?.ok) return { ok: true, mode: 'standalone', base, data: res.data };
+    if (res.status === 401 || res.status === 403) return { ok: false, authError: true, status: res.status, base, message: res.data?.message || 'Updater-Token erforderlich.' };
+  } catch { /* standalone updater not running */ }
+  return null;
 }
 
 /** Öffentlicher GitHub-Fallback, wenn der lokale Node-Server nicht erreichbar oder keine Server-Sitzung aktiv ist. */
@@ -189,6 +238,11 @@ async function fetchPublicGitHubFallback(reasonCode, reasonMessage) {
 export async function peekGitHubUpdate() {
   if (_peekCache.data && Date.now() - _peekCache.at < 120_000) return _peekCache.data;
   try {
+    const standalone = await probeStandaloneUpdater(false);
+    if (standalone?.ok && standalone.data?.ok) {
+      _peekCache = { at: Date.now(), data: standalone.data };
+      return standalone.data;
+    }
     const res = await apiJson('/api/admin/github/status');
     if (res.ok && res.data?.ok) {
       _peekCache = { at: Date.now(), data: res.data };
@@ -202,13 +256,48 @@ export default {
   async mount(root, ctx) {
     let alive = true;
     let status = null;
+    let backendMode = 'none'; // 'standalone' | 'integrated' | 'none'
+    let activeBase = getSavedUpdaterUrl();
     let loading = true;
     let busy = false;
     let activeTab = 'pending';
     let autoStash = true;
     let strategy = 'ff-only';
     let showDirtyList = false;
+    let showConnSettings = false;
     let lastAction = null; // { tone: 'ok'|'warn'|'bad', title, detail, logs, serverChanged, reloadRecommended }
+
+    const callBackend = (action, bodyObj = null) => {
+      if (backendMode === 'standalone') {
+        const map = {
+          status: ['GET', `${activeBase}/github/status`],
+          fetch: ['POST', `${activeBase}/github/fetch`],
+          update: ['POST', `${activeBase}/github/update`],
+          stashPop: ['POST', `${activeBase}/github/stash-pop`],
+          restartGame: ['POST', `${activeBase}/service/restart-game`],
+          restartUpdater: ['POST', `${activeBase}/service/restart-updater`],
+        };
+        const [method, url] = map[action];
+        return apiJson(url, {
+          method,
+          headers: updaterHeaders(),
+          body: method === 'POST' ? JSON.stringify(bodyObj || {}) : undefined,
+        });
+      }
+      const map = {
+        status: ['GET', '/api/admin/github/status'],
+        fetch: ['POST', '/api/admin/github/fetch'],
+        update: ['POST', '/api/admin/github/update'],
+        stashPop: ['POST', '/api/admin/github/stash-pop'],
+        reload: ['POST', '/api/admin/server/reload'],
+        restartGame: ['POST', '/api/admin/server/restart'],
+      };
+      const [method, url] = map[action];
+      return apiJson(url, {
+        method,
+        body: method === 'POST' ? JSON.stringify(bodyObj || {}) : undefined,
+      });
+    };
 
     const renderHeaderActions = () => {
       const repoUrl = status?.repo?.url || DEFAULT_URL;
@@ -232,11 +321,43 @@ export default {
       renderHeaderActions();
       render();
       try {
+        // 1. Zuerst getrennten Update-Server (z. B. Port 8090 oder /updater) prüfen
+        const standalone = await probeStandaloneUpdater(doFetch);
+        if (standalone?.ok && standalone.data?.ok) {
+          backendMode = 'standalone';
+          activeBase = standalone.base;
+          status = standalone.data;
+          _peekCache = { at: Date.now(), data: status };
+          if (status.state === 'diverged') strategy = 'merge';
+          else if (status.state === 'update_available') strategy = 'ff-only';
+          if (!status.hasUpdate && activeTab === 'pending') activeTab = 'local';
+          if (status.hasUpdate && activeTab === 'local' && doFetch) activeTab = 'pending';
+          if (doFetch) {
+            toast(status.hasUpdate
+              ? `Update gefunden: ${status.behindCount} neue Commit(s) auf GitHub.`
+              : 'GitHub-Prüfung abgeschlossen – alles abgeglichen.');
+          }
+          return;
+        }
+
+        if (standalone?.authError) {
+          backendMode = 'none';
+          showConnSettings = true;
+          status = await fetchPublicGitHubFallback(
+            'auth',
+            `Update-Server (${standalone.base}) erreichbar, aber Zugriff verweigert: ${standalone.message} Trage unten deinen UPDATER_TOKEN ein.`
+          );
+          activeTab = 'pending';
+          return;
+        }
+
+        // 2. Fallback: integrierter Vaelith Node-Server auf demselben Origin
         const res = doFetch
           ? await apiJson('/api/admin/github/fetch', { method: 'POST', body: '{}' })
           : await apiJson('/api/admin/github/status');
 
         if (res.ok && res.data?.ok) {
+          backendMode = 'integrated';
           status = res.data;
           _peekCache = { at: Date.now(), data: status };
           if (status.state === 'diverged') strategy = 'merge';
@@ -249,22 +370,25 @@ export default {
               : 'GitHub-Prüfung abgeschlossen – alles abgeglichen.');
           }
         } else if (res.status === 401 || res.status === 403) {
+          backendMode = 'none';
           status = await fetchPublicGitHubFallback(
             'auth',
-            'Für Live-Git-Abgleich und 1-Klick-Updates muss eine angemeldete Admin-Sitzung auf dem Vaelith-Server bestehen. Im Lesemodus wird der aktuelle GitHub-Stand angezeigt.'
+            'Für Live-Git-Abgleich und 1-Klick-Updates melde dich als Admin an oder starte den separaten Update-Server (start-updater.bat / Port 8090).'
           );
           activeTab = 'pending';
         } else {
+          backendMode = 'none';
           status = await fetchPublicGitHubFallback(
             'no_server',
-            'Der Vaelith Node-Server (/api/admin/github/status) ist aktuell nicht aktiv. Starte das Spiel über start.bat oder „node server/vaelith-server.mjs“ für lokale Versionsprüfung und 1-Klick-Updates.'
+            'Kein Update-Server erreichbar. Starte „start-updater.bat“ (Port 8090, läuft unabhängig neben dem Spiel!) oder „node server/vaelith-server.mjs“ für lokale Versionsprüfung und 1-Klick-Updates.'
           );
           activeTab = 'pending';
         }
       } catch {
+        backendMode = 'none';
         status = await fetchPublicGitHubFallback(
           'offline',
-          'Keine Verbindung zum lokalen Vaelith-Server. Zeige öffentlichen GitHub-Stand im Lesemodus.'
+          'Keine Verbindung zum Update-Server. Zeige öffentlichen GitHub-Stand im Lesemodus.'
         );
         activeTab = 'pending';
       } finally {
@@ -307,10 +431,7 @@ export default {
       render();
 
       try {
-        const res = await apiJson('/api/admin/github/update', {
-          method: 'POST',
-          body: JSON.stringify({ autoStash, strategy }),
-        });
+        const res = await callBackend('update', { autoStash, strategy });
 
         if (res.ok && res.data?.ok) {
           const d = res.data;
@@ -386,7 +507,7 @@ export default {
       renderHeaderActions();
       render();
       try {
-        const res = await apiJson('/api/admin/github/stash-pop', { method: 'POST', body: '{}' });
+        const res = await callBackend('stashPop');
         if (res.ok && res.data?.ok) {
           if (res.data.status) status = res.data.status;
           lastAction = {
@@ -421,7 +542,7 @@ export default {
       renderHeaderActions();
       render();
       try {
-        const res = await apiJson('/api/admin/server/reload', { method: 'POST', body: '{}' });
+        const res = await callBackend('reload');
         if (res.ok && res.data?.ok) {
           lastAction = {
             tone: 'ok',
@@ -444,12 +565,12 @@ export default {
       }
     };
 
-    const waitForServerBack = async (previousStartedAt) => {
+    const waitForServerBack = async (healthUrl, previousStartedAt) => {
       const deadline = Date.now() + 35_000;
       await new Promise((r) => setTimeout(r, 1200));
       while (alive && Date.now() < deadline) {
         try {
-          const res = await fetch('/api/health', { cache: 'no-store' });
+          const res = await fetch(healthUrl, { cache: 'no-store' });
           if (res.ok) {
             const j = await res.json();
             if (j?.ok && (!previousStartedAt || j.startedAt !== previousStartedAt)) {
@@ -462,24 +583,26 @@ export default {
       return { ok: false, health: null };
     };
 
-    const restartServer = async () => {
+    const restartServer = async (target = 'game') => {
       if (busy || status?.fallback) return;
+      const isUpdater = target === 'updater' && backendMode === 'standalone';
+      const label = isUpdater ? 'Update-Server (Port ' + (status?.updaterPort || 8090) + ')' : 'Vaelith Spiel-/Portal-Server';
       const pm = status?.runtime?.processManager || 'direct';
       const pmHint = pm === 'direct'
-        ? 'Erkannter Modus: Direktbetrieb (Self-Respawn). Der Server startet automatisch eine neue Instanz auf demselben Port.'
-        : `Erkannter Modus: Prozess-Manager (${pm}). Der Dienst beendet sich sauber und wird durch ${pm} automatisch neu gestartet.`;
+        ? 'Erkannter Modus: Direktbetrieb (Self-Respawn). Der Dienst startet automatisch eine neue Instanz.'
+        : `Erkannter Modus: Prozess-Manager (${pm}). Der Dienst wird über ${pm} sauber neu gestartet.`;
       const ok = await ask(
-        'Vaelith-Server jetzt neu starten?',
-        `Alle laufenden Verbindungen werden kurz getrennt (~2–4 Sekunden).\n\n${pmHint}`,
-        { yes: 'Server neu starten', no: 'Abbrechen', danger: true }
+        `${label} jetzt neu starten?`,
+        `Laufende Verbindungen zu diesem Dienst werden kurz unterbrochen (~2–4 Sekunden).\n\n${pmHint}`,
+        { yes: 'Jetzt neu starten', no: 'Abbrechen', danger: true }
       );
       if (!ok) return;
 
       busy = true;
       lastAction = {
         tone: 'warn',
-        title: 'Vaelith-Server wird neu gestartet …',
-        detail: 'Sende Neustart-Signal und warte automatisch, bis der Dienst wieder erreichbar ist.',
+        title: `${label} wird neu gestartet …`,
+        detail: 'Sende Neustart-Signal und warte automatisch auf Rückmeldung.',
         logs: '',
         serverChanged: false,
         reloadRecommended: false,
@@ -488,41 +611,58 @@ export default {
       render();
 
       try {
-        const res = await apiJson('/api/admin/server/restart', { method: 'POST', body: '{}' });
+        const res = await callBackend(isUpdater ? 'restartUpdater' : 'restartGame');
         if (!res.ok || !res.data?.ok) {
           lastAction = {
             tone: 'bad',
-            title: 'Server-Neustart abgelehnt',
+            title: 'Dienst-Neustart nicht ausgeführt',
             detail: res.data?.message || `HTTP ${res.status}`,
-            logs: '',
+            logs: res.data?.output || '',
           };
           busy = false;
           if (alive) { renderHeaderActions(); render(); }
           return;
         }
 
+        // Wenn der getrennte Update-Server den Spielserver neu startet, bleibt der Update-Server selbst online!
+        if (backendMode === 'standalone' && !isUpdater) {
+          lastAction = {
+            tone: 'ok',
+            title: 'Spiel-/Portal-Server neu gestartet',
+            detail: res.data.message || 'Neustart-Befehl erfolgreich ausgeführt.',
+            logs: res.data.output || '',
+            reloadRecommended: true,
+          };
+          toast('Spielserver-Neustart ausgelöst!');
+          busy = false;
+          await new Promise((r) => setTimeout(r, 1200));
+          if (alive) await loadStatus({ doFetch: false });
+          return;
+        }
+
         const prevStartedAt = res.data.previousStartedAt || status?.runtime?.startedAt || null;
+        const healthUrl = isUpdater ? `${activeBase}/health` : '/api/health';
         lastAction = {
           tone: 'warn',
-          title: 'Neustart läuft – warte auf Vaelith-Server …',
+          title: `Neustart läuft – warte auf ${label} …`,
           detail: `${res.data.message || 'Dienst startet neu.'} (Vorherige PID: ${res.data.pid || '–'})`,
           logs: '',
         };
         if (alive) render();
 
-        const back = await waitForServerBack(prevStartedAt);
+        const back = await waitForServerBack(healthUrl, prevStartedAt);
         if (!alive) return;
 
         if (back.ok) {
           lastAction = {
             tone: 'ok',
-            title: `Vaelith-Server erfolgreich neu gestartet (PID ${back.health?.pid || '–'})`,
-            detail: `Dienst ist wieder online (Modus: ${back.health?.processManager || pm}). Du kannst die Seite bei Bedarf neu laden.`,
+            title: `${label} erfolgreich neu gestartet (PID ${back.health?.pid || '–'})`,
+            detail: `Dienst ist wieder online (Modus: ${back.health?.processManager || pm}).`,
             logs: '',
             serverChanged: false,
-            reloadRecommended: true,
+            reloadRecommended: !isUpdater,
           };
-          toast('Vaelith-Server ist wieder online!');
+          toast(`${label} ist wieder online!`);
           busy = false;
           await loadStatus({ doFetch: false });
           return;
@@ -530,8 +670,8 @@ export default {
 
         lastAction = {
           tone: 'warn',
-          title: 'Server noch nicht wieder erreichbar',
-          detail: 'Falls der Server nicht unter systemd/PM2/Docker läuft, starte ihn bitte kurz über die Konsole oder dein Hosting-Panel neu und klicke danach auf „GitHub prüfen“.',
+          title: 'Dienst noch nicht wieder erreichbar',
+          detail: 'Falls der Dienst nicht unter systemd/PM2/Docker läuft, starte ihn kurz über die Konsole neu und klicke danach auf „GitHub prüfen“.',
           logs: '',
           reloadRecommended: true,
         };
@@ -755,7 +895,6 @@ export default {
     };
 
     const buildServicesCard = (s) => {
-      if (s.fallback || !s.runtime) return null;
       const rt = s.runtime;
       const pmLabels = {
         pm2: 'PM2 Prozess-Manager',
@@ -763,26 +902,79 @@ export default {
         docker: 'Docker Container',
         direct: 'Direktbetrieb (Self-Respawn)',
       };
-      const pmLabel = pmLabels[rt.processManager] || rt.processManager || 'Direktbetrieb';
+      const pmLabel = pmLabels[rt?.processManager] || rt?.processManager || 'Direktbetrieb';
+
+      const connToggle = button(
+        showConnSettings ? 'Verbindung ausblenden' : 'Update-Server konfigurieren',
+        () => { showConnSettings = !showConnSettings; render(); },
+        { quiet: true }
+      );
+
+      let connBox = null;
+      if (showConnSettings || s.fallback) {
+        const urlInp = el('input', {
+          class: 'adm-input',
+          type: 'url',
+          value: getSavedUpdaterUrl(),
+          placeholder: 'http://127.0.0.1:8090 oder https://vaelith.gamechiller.de/updater',
+        });
+        const tokInp = el('input', {
+          class: 'adm-input',
+          type: 'password',
+          value: getSavedUpdaterToken(),
+          placeholder: 'Optional: UPDATER_TOKEN aus .env (für gehostete Server)',
+        });
+        connBox = el('div', { class: 'adm-upd-opts', style: 'margin-top:12px;margin-bottom:0;align-items:flex-end' },
+          el('label', { class: 'adm-field', style: 'flex:1.4;min-width:240px' }, el('span', { text: 'Update-Server URL (eigener Port)' }), urlInp),
+          el('label', { class: 'adm-field', style: 'flex:1;min-width:200px' }, el('span', { text: 'Updater-Token (optional)' }), tokInp),
+          button('Speichern & verbinden', () => {
+            saveUpdaterConfig(urlInp.value, tokInp.value);
+            showConnSettings = false;
+            toast('Update-Server-Verbindung gespeichert – prüfe …');
+            loadStatus({ doFetch: false });
+          }, { icon: 'refresh', main: true, disabled: busy })
+        );
+      }
+
+      if (s.fallback || !rt) {
+        return card('Update-Server & Dienste',
+          el('p', { class: 'adm-hint', text: 'Der eigenständige Update-Server läuft auf einem eigenen Port (Standard: 8090) unabhängig vom Spielserver. Starte lokal „start-updater.bat“ oder hinterlege hier die URL deines gehosteten Update-Servers.' }),
+          connBox
+        );
+      }
+
+      const gs = s.gameServer;
+      const gsText = gs
+        ? (gs.type === 'vaelith-node'
+          ? `Vaelith Node-Server auf Port ${gs.port} (PID ${gs.pid || '–'})`
+          : gs.type === 'static-http'
+            ? `Statischer HTTP-Server auf Port ${gs.port} (z. B. Python)`
+            : `Offline (Port ${gs.port} nicht belegt)`)
+        : null;
 
       return card('Server & Dienste',
         el('div', { class: 'adm-upd-opts', style: 'justify-content:space-between;margin-bottom:0' },
-          el('div', { style: 'display:grid;gap:4px;min-width:240px;flex:1' },
+          el('div', { style: 'display:grid;gap:5px;min-width:260px;flex:1' },
             el('div', { class: 'row wrap' },
-              el('b', { text: 'Vaelith Portal- & API-Server', style: 'color:var(--parch-bright)' }),
+              el('b', { text: backendMode === 'standalone' ? `Update-Server (Port ${rt.port || 8090})` : 'Vaelith Portal- & API-Server', style: 'color:var(--parch-bright)' }),
               tag('Online', 'ok'),
-              tag(pmLabel, 'if')
+              tag(pmLabel, 'if'),
+              backendMode === 'standalone' ? tag('Getrennt vom Spiel', 'fx') : null
             ),
             el('span', {
               style: 'color:var(--parch-dim);font-size:13.5px',
               text: `PID ${rt.pid ?? '–'} · Node ${rt.nodeVersion} · ${rt.memoryMb ?? '–'} MB RAM · Laufzeit ${fmtUptime(rt.uptimeSec)} · ${rt.platform}`,
-            })
+            }),
+            gsText ? el('span', { style: 'color:var(--parch-dim);font-size:13.5px', text: `Spielserver: ${gsText}` }) : null
           ),
           el('div', { class: 'row wrap' },
-            button('Config & Caches neu laden', () => reloadServerConfig(), { icon: 'refresh', disabled: busy, title: 'Lädt config.json und JSON-Datencaches ohne Unterbrechung neu' }),
-            button('Vaelith-Server neu starten', () => restartServer(), { icon: 'pulse', danger: true, disabled: busy, title: 'Startet den Node-Server sauber neu (funktioniert mit systemd, PM2, Docker & Direktbetrieb)' })
+            backendMode === 'integrated' ? button('Config & Caches neu laden', () => reloadServerConfig(), { icon: 'refresh', disabled: busy }) : null,
+            button('Spielserver neu starten', () => restartServer('game'), { icon: 'pulse', danger: true, disabled: busy }),
+            backendMode === 'standalone' ? button('Update-Server neu starten', () => restartServer('updater'), { icon: 'refresh', disabled: busy }) : null,
+            connToggle
           )
-        )
+        ),
+        connBox
       );
     };
 
