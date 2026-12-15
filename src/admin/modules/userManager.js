@@ -1166,6 +1166,7 @@ export class AdminUserModule {
         case 'shoulders': return '🦺';
         case 'gloves': return '🧤';
         case 'boots': return '👢';
+        case 'legs': return '👖';
         case 'belt': return '🎗️';
         case 'ring1': case 'ring2': return '💍';
         case 'amulet': return '📿';
@@ -1330,6 +1331,7 @@ export class AdminUserModule {
                 <option value="chest">Brustrüstung</option>
                 <option value="shoulders">Schultern</option>
                 <option value="gloves">Handschuhe</option>
+                <option value="legs">Beine</option>
                 <option value="boots">Stiefel</option>
                 <option value="belt">Gürtel</option>
                 <option value="ring">Ring</option>
@@ -1374,7 +1376,7 @@ export class AdminUserModule {
 
     // Presets
     content.querySelector('.btn-preset-fullset')?.addEventListener('click', () => {
-      const slotsToGen = ['weapon', 'offhand', 'helm', 'chest', 'shoulders', 'gloves', 'boots', 'belt', 'ring', 'ring', 'amulet'];
+      const slotsToGen = ['weapon', 'offhand', 'helm', 'chest', 'legs', 'shoulders', 'gloves', 'boots', 'belt', 'ring', 'ring', 'amulet'];
       for (const s of slotsToGen) {
         const it = generate({ ilvl: 50, rarity: 'legendary', slot: s });
         if (!Array.isArray(c.inventory)) c.inventory = [];

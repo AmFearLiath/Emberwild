@@ -182,7 +182,7 @@ export function rollFirstHorde(o = {}) {
   const affinity = CLASSES[cls].weaponAffinity.filter((t) => t !== 'shield');
   const out = [
     { kind: 'item', item: generate({ ilvl: level, rarity: 'magic', type: pick(c.rng, affinity), cls, rng: c.rng }) },
-    { kind: 'item', item: generate({ ilvl: level, rarity: 'rare', slot: pick(c.rng, ['chest', 'helm', 'gloves', 'boots', 'shoulders']), cls, rng: c.rng }) },
+    { kind: 'item', item: generate({ ilvl: level, rarity: 'rare', slot: pick(c.rng, ['chest', 'legs', 'helm', 'gloves', 'boots', 'shoulders']), cls, rng: c.rng }) },
     { kind: 'gold', amount: goldAmount(level, 6, c.rng, c.goldFind, c.d) },
     { kind: 'potion' },
     { kind: 'scroll' },

@@ -423,3 +423,4 @@ def weigh_all(objs, b, **kw):
 
 import set_ember  # noqa: E402,F401
 import set_weaver  # noqa: E402,F401
+import set_caller  # noqa: E402,F401

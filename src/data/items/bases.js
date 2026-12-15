@@ -3,6 +3,8 @@
 // Visual model ids follow the equipment GLB contract (ARCHITECTURE §12):
 //   'wpn_<type>_<a|b|c>', 'shield_a'…'shield_d', 'helm_a'…'helm_f', 'chest_a'…'chest_e',
 //   'shoulder_<a…e>' (runtime appends _L/_R), ground-only 'drop_gloves|boots|belt|ring|amulet'.
+// Hero parts (src/data/hero/parts.js, e.g. 'glw_chest') are worn on the body and dyed per channel; their ids work as
+// model ids too.
 //
 // Base stats listed here are the values at item level 1. The generator multiplies weapon damage
 // and armor by ilvlCurve(ilvl) (below), so an ilvl-30 Ashsteel Sabre hits ~6.6× harder than an
@@ -15,11 +17,11 @@ export function ilvlCurve(ilvl) {
 }
 
 /** Equipment slots (ring has two equip slots in the paper doll; both accept slot 'ring'). */
-export const SLOTS = ['weapon', 'offhand', 'helm', 'chest', 'shoulders', 'gloves', 'boots', 'belt', 'ring', 'amulet'];
+export const SLOTS = ['weapon', 'offhand', 'helm', 'chest', 'legs', 'shoulders', 'gloves', 'boots', 'belt', 'ring', 'amulet'];
 
 /** Relative drop weight per slot when no slot/type is requested. */
 export const SLOT_WEIGHTS = {
-  weapon: 20, offhand: 6, helm: 9, chest: 9, shoulders: 8, gloves: 8, boots: 8, belt: 7, ring: 9, amulet: 6,
+  weapon: 20, offhand: 6, helm: 9, chest: 9, legs: 8, shoulders: 8, gloves: 8, boots: 8, belt: 7, ring: 9, amulet: 6,
 };
 
 /** Item types → slot, handedness, grid size, display label, and type-level properties. */
@@ -37,6 +39,7 @@ export const TYPES = {
   shield:    { slot: 'offhand', w: 2, h: 3, label: 'Shield', armor: 9, block: [12, 14, 16, 18] },
   helm:      { slot: 'helm', w: 2, h: 2, label: 'Helm', armor: 5 },
   chest:     { slot: 'chest', w: 2, h: 3, label: 'Chest Armor', armor: 10 },
+  legs:      { slot: 'legs', w: 2, h: 3, label: 'Leg Armor', armor: 6 },
   shoulders: { slot: 'shoulders', w: 2, h: 2, label: 'Shoulders', armor: 4 },
   gloves:    { slot: 'gloves', w: 2, h: 2, label: 'Gloves', armor: 3 },
   boots:     { slot: 'boots', w: 2, h: 2, label: 'Boots', armor: 3 },
@@ -163,6 +166,29 @@ const DEFS = [
   ['belt_studded', 'belt', 2, 'Studded Girdle', 'drop_belt', T.iron],
   ['belt_ashsteel', 'belt', 3, 'Ashsteel Girdle', 'drop_belt', T.ashsteel],
   ['belt_cinder', 'belt', 4, 'Cinderforged Cinch', 'drop_belt', T.cinder],
+  // ── hero parts: worn on the body, dyed per channel (src/data/hero/parts.js; tints are unused for them) ──
+  ['legs_wool', 'legs', 1, 'Wool Trousers', 'base_trousers', T.leather],
+  ['legs_threadbound', 'legs', 2, 'Starthread Leggings', 'fdw_leggings', T.leather],
+  ['legs_ravencall', 'legs', 2, 'Ravencall Wrapped Trousers', 'ecr_trousers', T.leather],
+  ['legs_emberwatch', 'legs', 3, 'Emberwatch Legplates', 'glw_legs', T.ashsteel],
+  ['legs_cinderwatch', 'legs', 4, 'Cinderwatch Legplates', 'glw_legs', T.cinder],
+  ['helm_emberwatch', 'helm', 3, 'Emberwatch Visored Helm', 'glw_helm', T.ashsteel],
+  ['helm_starthread', 'helm', 2, 'Starthread Hat', 'fdw_hat', T.leather],
+  ['helm_ravencall', 'helm', 2, 'Ravencall Hood', 'ecr_hood', T.bone],
+  ['chest_emberwatch', 'chest', 3, 'Emberwatch Harness', 'glw_chest', T.ashsteel],
+  ['chest_starthread', 'chest', 2, 'Starthread Robe', 'fdw_robe', T.leather],
+  ['chest_ravencall', 'chest', 2, 'Ravencall Jerkin', 'ecr_jerkin', T.leather],
+  ['chest_linen', 'chest', 1, 'Linen Tunic', 'base_shirt', T.leather],
+  ['gloves_emberwatch', 'gloves', 3, 'Emberwatch Gauntlets', 'glw_gloves', T.ashsteel],
+  ['gloves_starthread', 'gloves', 2, 'Starthread Bracers', 'fdw_gloves', T.silver],
+  ['gloves_ravencall', 'gloves', 2, 'Ravencall Wraps', 'ecr_gloves', T.bone],
+  ['boots_emberwatch', 'boots', 3, 'Emberwatch Greaved Boots', 'glw_boots', T.ashsteel],
+  ['boots_starthread', 'boots', 2, 'Starthread Slippers', 'fdw_boots', T.leather],
+  ['boots_ravencall', 'boots', 2, 'Ravencall Wrapped Boots', 'ecr_boots', T.leather],
+  ['boots_shoes', 'boots', 1, 'Leather Shoes', 'base_shoes', T.leather],
+  ['sword1h_emberblade', 'sword1h', 3, 'Emberblade', 'glw_sword', T.ashsteel],
+  ['staff_starthread', 'staff', 3, 'Starthread Staff', 'fdw_staff', T.silver],
+  ['wand_ravencall', 'wand', 3, 'Ravencall Wand', 'ecr_wand', T.bone],
   // ── jewellery ──
   ['ring_copper', 'ring', 1, 'Copper Ring', 'drop_ring', T.copper],
   ['ring_silver', 'ring', 2, 'Silver Band', 'drop_ring', T.silver],
@@ -175,7 +201,7 @@ const DEFS = [
 ];
 
 const VALUE_MULT = {
-  weapon: 1.2, offhand: 1.0, helm: 0.9, chest: 1.1, shoulders: 0.9, gloves: 0.8, boots: 0.8,
+  weapon: 1.2, offhand: 1.0, helm: 0.9, chest: 1.1, legs: 0.95, shoulders: 0.9, gloves: 0.8, boots: 0.8,
   belt: 0.7, ring: 1.0, amulet: 1.2,
 };
 

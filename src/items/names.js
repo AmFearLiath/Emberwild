@@ -71,6 +71,8 @@ export const NAME_NOUNS = {
     'Pilgrimage', 'Journey', 'Retreat', 'Pursuit', 'Chase', 'Hunt', 'Advance', 'Footfall', 'Wake', 'Striders',
     'Roamers', 'Runners', 'Trudge', 'Slog', 'Spurs', 'Sabatons', 'Shoes', 'Feet', 'Pace', 'Escape',
     'Exile', 'Vagrancy', 'Wayfare', 'Homecoming'],
+  legs: ['Legguards', 'Greaves', 'Tassets', 'Breeches', 'Leggings', 'Cuisses', 'Stride', 'Stance', 'Wraps', 'Kilt',
+    'Chausses', 'Hose', 'Trews', 'Faulds', 'Footing', 'Ground', 'Root', 'Pillars', 'Bulwark', 'Wanderer'],
   belt: ['Girdle', 'Cinch', 'Coil', 'Knot', 'Binding', 'Strap', 'Sash', 'Belt', 'Cord', 'Chain',
     'Band', 'Loop', 'Clasp', 'Buckle', 'Tether', 'Lash', 'Noose', 'Hoop', 'Circle', 'Rope',
     'Garrote', 'Harness', 'Waistguard', 'Wrap', 'Fetter', 'Shackle', 'Leash', 'Bond', 'Pact', 'Promise',
@@ -95,7 +97,7 @@ const FAMILY_BY_TYPE = {
   scythe: 'scythe',
   wand: 'focus', staff: 'focus',
   shield: 'shield', offhand: 'shield',
-  helm: 'helm', chest: 'chest', shoulders: 'shoulders', gloves: 'gloves', boots: 'boots',
+  helm: 'helm', chest: 'chest', legs: 'legs', shoulders: 'shoulders', gloves: 'gloves', boots: 'boots',
   belt: 'belt', ring: 'ring', amulet: 'amulet',
   weapon: 'blade',
 };

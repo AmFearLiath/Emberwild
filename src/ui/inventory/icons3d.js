@@ -12,6 +12,8 @@ import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { getItemIcon } from '../../items/itemIcons.js';
 import { thumb, thumbNow } from './thumbs.js';
+import { PARTS, partFile, partLook } from '../../data/hero/parts.js';
+import { createDyeMaterial } from '../../entities/hero/dye.js';
 
 const EQUIP_GLB = 'assets/models/equipment.glb';
 export const ICON_CELL_PX = 96;
@@ -75,7 +77,20 @@ function glowify(src, g) {
 }
 
 /** Per-model pose + framing. Rotations in degrees, applied as Euler XYZ on a holder around the mesh. */
+// Helden-Teile (Kleidung am Körper, Ruheform = T-Haltung): Blickwinkel je Platz; half = nur die linke Hälfte (ein Handschuh, ein Stiefel)
+const PART_POSE = {
+  helm: { rot: [10, 32, 0], pad: 0.1 }, chest: { rot: [4, 24, 0], pad: 0.06 }, legs: { rot: [4, 22, 0], pad: 0.06 },
+  boots: { half: true, rot: [16, -40, 0], pad: 0.1 }, gloves: { half: true, rot: [70, 0, 90], pad: 0.12 },
+  shoulders: { rot: [16, 0, 0], pad: 0.1 }, belt: { rot: [24, 0, 0], pad: 0.06 },
+};
+const partKey = (dye) => (Array.isArray(dye) ? dye.join(',') : '');
+
 function poseFor(id, w, h) {
+  const part = PARTS[id];
+  if (part) {
+    if (part.rigid) return { part: true, pre: [0, 0, 0], rot: [-6, 24, w === h ? -42 : (h >= 4 ? -24 : -12)], pad: h >= 4 ? 0.06 : 0.1 };
+    return { part: true, ...(PART_POSE[part.slot] || { rot: [8, 24, 0], pad: 0.1 }) };
+  }
   if (id.startsWith('wpn_')) {
     // quadratische Kachel: Waffen liegen schräg und füllen so das ganze Feld
     if (w === h) return { pre: [0, 90, 0], rot: [-6, 24, -42], pad: 0.04 };
@@ -93,6 +108,20 @@ function poseFor(id, w, h) {
   if (id === 'drop_gloves' || id === 'drop_boots') return { drop: true, rot: [38, -22, 0], pad: 0.1 };
   if (id.startsWith('gold_pile')) return { drop: true, rot: [38, 0, 0], pad: 0.1 };
   return { drop: true, rot: [34, -18, 0], pad: 0.12 };
+}
+
+/** Nur Dreiecke mit x > 0 (linke Körperhälfte der Figur): ein Handschuh / Stiefel statt eines Paars im T-Abstand. */
+function halfGeometry(src) {
+  const pos = src.attributes.position, idx = src.index;
+  if (!idx) return src;
+  const keep = [];
+  for (let i = 0; i < idx.count; i += 3) {
+    const a = idx.getX(i), b = idx.getX(i + 1), c = idx.getX(i + 2);
+    if (pos.getX(a) + pos.getX(b) + pos.getX(c) > 0) keep.push(a, b, c);
+  }
+  const g = src.clone();
+  g.setIndex(keep);
+  return g;
 }
 
 export class ItemIconRenderer {
@@ -146,7 +175,7 @@ export class ItemIconRenderer {
   /** Cache entry for an item (queues a render when missing). */
   get(item, cb) {
     if (!item) return { key: 'none', url: null, state: 'failed', waiters: [] };
-    const icon2d = getItemIcon(item);
+    const icon2d = PARTS[item.visual?.model] ? null : getItemIcon(item);
     if (icon2d) {
       thumb(icon2d);
       const e = { key: icon2d, url: icon2d, state: 'ready', waiters: [] };
@@ -154,7 +183,7 @@ export class ItemIconRenderer {
       return e;
     }
     const v = item && item.visual || {};
-    return this.request(v.model, v.tint, 2, 2, cb, item && RARITY_GLOW[item.rarity] ? item.rarity : null);
+    return this.request(v.model, PARTS[v.model] ? partKey(v.dye) : v.tint, 2, 2, cb, item && RARITY_GLOW[item.rarity] ? item.rarity : null);
   }
 
   /** glow: a rarity id from RARITY_GLOW (magic … unique) → a rarity-coloured halo (+ ember sheen for legendary / unique). */
@@ -164,8 +193,9 @@ export class ItemIconRenderer {
     if (!e) {
       e = { key, model, tint, w, h, glow, url: null, canvas: null, state: 'queued', waiters: [] };
       this.cache.set(key, e);
-      this.queue.push(e);
       this.loadLibrary();
+      if (PARTS[model]) this._loadPart(model).then((ok) => { if (ok) this.queue.push(e); else this._resolve(e, null, 'failed'); });
+      else this.queue.push(e);
     }
     if (cb) { if (e.state === 'ready' || e.state === 'failed') cb(e); else e.waiters.push(cb); }
     return e;
@@ -174,7 +204,7 @@ export class ItemIconRenderer {
   /** Point an <img> at the item's icon (now, or as soon as it is rendered). */
   apply(img, item) {
     if (!img || !item) return;
-    const icon2d = getItemIcon(item);
+    const icon2d = PARTS[item.visual?.model] ? null : getItemIcon(item);
     if (icon2d) {
       img.dataset.iconKey = icon2d;
       const show = (u) => { if (img.dataset.iconKey !== icon2d) return; if (img.src !== u) img.src = u; img.classList.remove('pending'); };
@@ -314,7 +344,44 @@ export class ItemIconRenderer {
     return m;
   }
 
+  /** Teil-GLB laden (männlicher Körper als Vorlage für das Symbol). */
+  _loadPart(id) {
+    this.parts = this.parts || new Map();
+    let p = this.parts.get(id);
+    if (!p) {
+      p = G.assets.loadGLB(partFile(id, 'm'), { force: true }).then((g) => { p.gltf = g; return true; }).catch(() => false);
+      this.parts.set(id, p);
+    }
+    return p;
+  }
+
+  /** Ruheform eines Teils als einfache Meshes mit Färbematerial (bei half nur die linke Körperhälfte). */
+  _partClone(id, tint) {
+    const g = this.parts?.get(id)?.gltf;
+    if (!g) return null;
+    const pose = poseFor(id, 2, 2);
+    this.partMats = this.partMats || new Map();
+    const mk = id + '|' + (tint || '');
+    let mat = this.partMats.get(mk);
+    if (!mat) { mat = createDyeMaterial(partLook(id, tint ? { dye: tint.split(',') } : null)); this.partMats.set(mk, mat); }
+    const out = new THREE.Group();
+    g.scene.traverse((m) => {
+      if (!m.isMesh) return;
+      let geo = m.geometry;
+      if (pose.half) {
+        const key = '_half';
+        geo = geo.userData[key] || (geo.userData[key] = halfGeometry(geo));
+      }
+      const mesh = new THREE.Mesh(geo, mat);
+      if (PARTS[id].rigid) mesh.applyMatrix4(m.matrixWorld);
+      mesh.frustumCulled = false;
+      out.add(mesh);
+    });
+    return out;
+  }
+
   _clone(id, tint) {
+    if (PARTS[id]) return this._partClone(id, tint);
     const node = this._node(id);
     if (!node) return null;
     const o = node.clone(true);

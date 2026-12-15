@@ -24,6 +24,7 @@ import { GAMBLE_ODDS } from '../data/economy.js';
 import { rareName } from './names.js';
 import { toRng, pick, weightedPick } from './prng.js';
 import { itemValue } from './economy.js';
+import { PARTS, SETS, paletteDye } from '../data/hero/parts.js';
 
 /** Warm ember tints for legendaries without an authored tint (multiplies the base mesh colours). */
 const LEGENDARY_TINTS = ['#f0a070', '#e88a5c', '#f4b47a', '#d8785a', '#eaa088'];
@@ -249,6 +250,13 @@ function makeBaseItem(base, ilvl, rarity, rng) {
   item.durability = base.durability;
   item.maxDurability = base.durability;
   item.visual = { model: base.model, tint: pick(rng, base.tints) };
+  // Helden-Teil: einen Farbklang seines Satzes würfeln (die Färbung trägt der Gegenstand selbst)
+  const part = PARTS[base.model];
+  if (part) {
+    const n = SETS[part.set]?.palettes?.length || 0;
+    const dye = n ? paletteDye(base.model, Math.floor(rng.next() * n)) : null;
+    item.visual = dye ? { model: base.model, dye } : { model: base.model };
+  }
   item.value = 0;
   return item;
 }

@@ -17,7 +17,8 @@ export default {
     "set": {
       "base": "Basic Clothing",
       "glutwacht": "Emberwatch",
-      "sternfaden": "Starthread"
+      "sternfaden": "Starthread",
+      "rabenruf": "Ravencall"
     },
     "part": {
       "base_shirt": "Linen Tunic",
@@ -34,7 +35,13 @@ export default {
       "fdw_leggings": "Starthread Leggings",
       "fdw_boots": "Starthread Slippers",
       "fdw_gloves": "Starthread Bracers",
-      "fdw_staff": "Starthread Staff"
+      "fdw_staff": "Starthread Staff",
+      "ecr_hood": "Ravencall Hood",
+      "ecr_jerkin": "Ravencall Jerkin",
+      "ecr_trousers": "Ravencall Wrapped Trousers",
+      "ecr_boots": "Ravencall Wrapped Boots",
+      "ecr_gloves": "Ravencall Wraps",
+      "ecr_wand": "Ravencall Bone Wand"
     }
   },
   "create": {
@@ -712,6 +719,7 @@ export default {
       "shield": "Shield",
       "helm": "Helm",
       "chest": "Chest Armor",
+      "legs": "Leg Armor",
       "shoulders": "Shoulders",
       "gloves": "Gloves",
       "boots": "Boots",
@@ -724,6 +732,7 @@ export default {
       "offhand": "Off-Hand",
       "helm": "Helm",
       "chest": "Chest Armor",
+      "legs": "Legs",
       "shoulders": "Shoulders",
       "gloves": "Gloves",
       "boots": "Boots",

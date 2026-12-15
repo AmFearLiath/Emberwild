@@ -12,13 +12,13 @@ import { showItemTooltip, hideItemTooltip, equipmentWith, comparisonTarget, nf }
 
 const t = (k, p) => G.t?.(k, p) ?? k;
 const GLYPH_MODEL = {
-  weapon: 'wpn_sword1h_b', offhand: 'shield_b', helm: 'helm_b', chest: 'chest_d', shoulders: 'shoulder_c', gloves: 'drop_gloves',
+  weapon: 'wpn_sword1h_b', offhand: 'shield_b', helm: 'helm_b', chest: 'chest_d', legs: 'glw_legs', shoulders: 'shoulder_c', gloves: 'drop_gloves',
   boots: 'drop_boots', belt: 'drop_belt', ring1: 'drop_ring', ring2: 'drop_ring', amulet: 'drop_amulet',
 };
-// Bogen um die Figur: Seite (−1 links, 1 rechts) und Zeile; Waffen groß am Boden, die Ringe teilen sich eine Zeile
+// Bogen um die Figur: Seite (−1 links, 1 rechts) und Zeile; Waffen groß am Boden, die Ringe teilen sich eine Zeile, Gürtel und Beine auch
 const PLACE = {
   helm: [-1, 1], shoulders: [-1, 2], chest: [-1, 3], gloves: [-1, 4], weapon: [-1, 5],
-  amulet: [1, 1], ring1: [1, 2], ring2: [1, 2], belt: [1, 3], boots: [1, 4], offhand: [1, 5],
+  amulet: [1, 1], ring1: [1, 2], ring2: [1, 2], belt: [1, 3], legs: [1, 3], boots: [1, 4], offhand: [1, 5],
 };
 const BOW = [0, 0.42, 0.12, 0, 0.12, 0.34];
 const RARITY = { common: '#b9b09c', magic: '#6f8dff', rare: '#ffd54a', legendary: '#ff8a2a', unique: '#f0c878' };

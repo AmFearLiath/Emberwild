@@ -1,4 +1,4 @@
-// Equipment (Brief #35, #82; pass-3 contract "G.inventory / G.equipment / G.stash"): the 11 paper-doll slots of the
+// Equipment (Brief #35, #82; pass-3 contract "G.inventory / G.equipment / G.stash"): the 12 paper-doll slots of the
 // active character (`character.equipment`, {slot: item}). Rules: a two-handed weapon occupies `weapon` and blocks
 // `offhand` (equipping one moves the off-hand to the bag, or fails when there is no room); two ring slots; reqLevel above
 // the hero's level cannot be equipped. Any class can use anything.
@@ -8,10 +8,10 @@ import { G } from '../core/G.js';
 
 const T = (k, p) => G.t?.(`inventory.msg.${k}`, p) || k;
 
-export const EQUIP_SLOTS = ['weapon', 'offhand', 'helm', 'chest', 'shoulders', 'gloves', 'boots', 'belt', 'ring1', 'ring2', 'amulet'];
+export const EQUIP_SLOTS = ['weapon', 'offhand', 'helm', 'chest', 'legs', 'shoulders', 'gloves', 'boots', 'belt', 'ring1', 'ring2', 'amulet'];
 /** Display names of the paper-doll slots. */
 export const SLOT_LABELS = {
-  weapon: 'Main Hand', offhand: 'Off-Hand', helm: 'Helm', chest: 'Chest Armor', shoulders: 'Shoulders', gloves: 'Gloves',
+  weapon: 'Main Hand', offhand: 'Off-Hand', helm: 'Helm', chest: 'Chest Armor', legs: 'Legs', shoulders: 'Shoulders', gloves: 'Gloves',
   boots: 'Boots', belt: 'Belt', ring1: 'Left Ring', ring2: 'Right Ring', amulet: 'Amulet',
 };
 

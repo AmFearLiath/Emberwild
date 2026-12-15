@@ -40,7 +40,7 @@ export const GAMBLE_ODDS = { magic: 0.58, rare: 0.34, legendary: 0.06, unique: 0
 
 /** Gamble price per slot family at a character level. */
 export const GAMBLE_SLOT_MULT = {
-  weapon1h: 1.0, weapon2h: 1.25, offhand: 1.0, helm: 0.9, chest: 1.1, shoulders: 0.9, gloves: 0.85,
+  weapon1h: 1.0, weapon2h: 1.25, offhand: 1.0, helm: 0.9, chest: 1.1, legs: 0.95, shoulders: 0.9, gloves: 0.85,
   boots: 0.85, belt: 0.8, ring: 1.5, amulet: 1.75,
 };
 export function gamblePrice(family, level) {
@@ -53,6 +53,7 @@ export const GAMBLE_OPTIONS = [
   { id: 'offhand', label: 'Shield' },
   { id: 'helm', label: 'Helm' },
   { id: 'chest', label: 'Chest Armor' },
+  { id: 'legs', label: 'Leg Armor' },
   { id: 'shoulders', label: 'Shoulders' },
   { id: 'gloves', label: 'Gloves' },
   { id: 'boots', label: 'Boots' },

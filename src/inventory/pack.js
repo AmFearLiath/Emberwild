@@ -10,7 +10,7 @@
 const EMPTY = Object.freeze([]);
 
 export const RARITY_RANK = { unique: 0, legendary: 1, rare: 2, magic: 3, common: 4 };
-const SLOT_RANK = { weapon: 0, offhand: 1, helm: 2, shoulders: 3, chest: 4, gloves: 5, belt: 6, boots: 7, amulet: 8, ring: 9 };
+const SLOT_RANK = { weapon: 0, offhand: 1, helm: 2, shoulders: 3, chest: 4, legs: 5, gloves: 6, belt: 7, boots: 8, amulet: 9, ring: 10 };
 
 export class Pack {
   /**

@@ -28,7 +28,7 @@ export const ICON = {
   find: I('<circle cx="10.500" cy="10.500" r="5.500"/><path d="m15 15 5 5"/>'),
   size: I('<path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"/>'),
 };
-const ARMOR = ['helm', 'chest', 'shoulders', 'gloves', 'boots', 'belt', 'offhand'];
+const ARMOR = ['helm', 'chest', 'legs', 'shoulders', 'gloves', 'boots', 'belt', 'offhand'];
 const FILTERS = {
   all: () => true, weapon: (it) => it.slot === 'weapon', armor: (it) => ARMOR.includes(it.slot), jewel: (it) => it.slot === 'ring' || it.slot === 'amulet',
   up: (it) => !!G.upgrades?.isUpgrade(it), fav: (it) => !!it.fav, junk: (it) => !!it.junk && !it.fav,

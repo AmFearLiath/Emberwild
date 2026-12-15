@@ -17,7 +17,7 @@ const VISUAL_SLOTS = ['weapon', 'offhand', 'helm', 'chest', 'shoulders', 'legs',
 /** Platz → Knochen; bei zwei Namen gewinnt der, der dem Feld am Bildschirm näher liegt. y: Versatz, f: Höhe ohne Knochen. */
 const JOINTS = {
   helm: { b: ['Head'], y: 0.1, f: 0.94 }, amulet: { b: ['neck_01'], y: -0.03, f: 0.82 }, shoulders: { b: ['upperarm_l', 'upperarm_r'], f: 0.8 },
-  chest: { b: ['spine_03'], f: 0.7 }, gloves: { b: ['hand_l', 'hand_r'], f: 0.5 }, belt: { b: ['pelvis'], f: 0.55 }, boots: { b: ['foot_l', 'foot_r'], f: 0.06 },
+  chest: { b: ['spine_03'], f: 0.7 }, gloves: { b: ['hand_l', 'hand_r'], f: 0.5 }, belt: { b: ['pelvis'], f: 0.55 }, legs: { b: ['calf_l', 'calf_r'], f: 0.3 }, boots: { b: ['foot_l', 'foot_r'], f: 0.06 },
   ring1: { b: ['ring_02_l', 'ring_02_r'], f: 0.46 }, ring2: { b: ['ring_02_r', 'ring_02_l'], f: 0.46 },
   weapon: { b: ['socket_weapon_R'], f: 0.5 }, offhand: { b: ['socket_offhand_L'], f: 0.5 },
 };

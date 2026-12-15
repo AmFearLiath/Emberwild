@@ -64,10 +64,10 @@ const CSS = `
 
 const RC = { common: '#c8c0b0', magic: '#6f8dff', rare: '#ffd54a', legendary: '#ff8a2a', unique: '#d9b46a' };
 const GLYPH = {
-  weapon1h: 'wpn_sword1h_b', weapon2h: 'wpn_axe2h_b', offhand: 'shield_b', helm: 'helm_b', chest: 'chest_d', shoulders: 'shoulder_c',
+  weapon1h: 'wpn_sword1h_b', weapon2h: 'wpn_axe2h_b', offhand: 'shield_b', helm: 'helm_b', chest: 'chest_d', legs: 'glw_legs', shoulders: 'shoulder_c',
   gloves: 'drop_gloves', boots: 'drop_boots', belt: 'drop_belt', ring: 'drop_ring', amulet: 'drop_amulet',
 };
-const GLYPH_SIZE = { weapon1h: [1, 3], weapon2h: [2, 4], offhand: [2, 3], chest: [2, 3], belt: [2, 1], ring: [1, 1], amulet: [1, 1] };
+const GLYPH_SIZE = { weapon1h: [1, 3], weapon2h: [2, 4], offhand: [2, 3], chest: [2, 3], legs: [2, 3], belt: [2, 1], ring: [1, 1], amulet: [1, 1] };
 
 export class MerchantPanel {
   constructor(host, panel) {

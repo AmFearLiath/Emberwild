@@ -134,10 +134,11 @@ const FILL_PLAN = [
   { type: 'dagger', rarity: 'magic' }, { type: 'wand', rarity: 'common' }, { type: 'belt', rarity: 'rare' },
   { type: 'ring', rarity: 'unique' }, { type: 'ring', rarity: 'magic' }, { type: 'amulet', rarity: 'legendary' },
   { type: 'helm', rarity: 'legendary' }, { type: 'amulet', rarity: 'rare' }, { type: 'ring', rarity: 'common' },
+  { type: 'legs', rarity: 'rare' },
 ];
 const SET_PLAN = {
   weapon: { type: 'sword1h', rarity: 'rare' }, offhand: { type: 'shield', rarity: 'magic' }, helm: { type: 'helm', rarity: 'legendary' },
-  chest: { type: 'chest', rarity: 'rare' }, shoulders: { type: 'shoulders', rarity: 'rare' }, gloves: { type: 'gloves', rarity: 'magic' },
+  chest: { type: 'chest', rarity: 'rare' }, legs: { type: 'legs', rarity: 'magic' }, shoulders: { type: 'shoulders', rarity: 'rare' }, gloves: { type: 'gloves', rarity: 'magic' },
   boots: { type: 'boots', rarity: 'rare' }, belt: { type: 'belt', rarity: 'common' }, ring1: { type: 'ring', rarity: 'rare' },
   ring2: { type: 'ring', rarity: 'magic' }, amulet: { type: 'amulet', rarity: 'unique' },
 };

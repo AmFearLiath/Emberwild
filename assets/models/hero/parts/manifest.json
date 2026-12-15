@@ -29,6 +29,61 @@
   "tris": 4280,
   "kb": 120
  },
+ "ecr_boots_f": {
+  "verts": 3170,
+  "tris": 6318,
+  "kb": 223
+ },
+ "ecr_boots_m": {
+  "verts": 3296,
+  "tris": 6560,
+  "kb": 224
+ },
+ "ecr_gloves_f": {
+  "verts": 4492,
+  "tris": 8944,
+  "kb": 298
+ },
+ "ecr_gloves_m": {
+  "verts": 4588,
+  "tris": 9136,
+  "kb": 311
+ },
+ "ecr_hood_f": {
+  "verts": 5306,
+  "tris": 10592,
+  "kb": 309
+ },
+ "ecr_hood_m": {
+  "verts": 5313,
+  "tris": 10602,
+  "kb": 309
+ },
+ "ecr_jerkin_f": {
+  "verts": 12442,
+  "tris": 24392,
+  "kb": 741
+ },
+ "ecr_jerkin_m": {
+  "verts": 12505,
+  "tris": 24518,
+  "kb": 739
+ },
+ "ecr_trousers_f": {
+  "verts": 5636,
+  "tris": 11284,
+  "kb": 362
+ },
+ "ecr_trousers_m": {
+  "verts": 5848,
+  "tris": 11698,
+  "kb": 373
+ },
+ "ecr_wand": {
+  "verts": 821,
+  "tris": 1598,
+  "kb": 44
+ },
  "fdw_boots_f": {
   "verts": 2578,
   "tris": 5150,

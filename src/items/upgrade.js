@@ -11,7 +11,7 @@
 //     delta   — item power gained (power − against); weapons also carry dps / dpsAgainst
 import { itemPower, tooltipDps } from './itemStats.js';
 
-const EQUIPPABLE = new Set(['weapon', 'offhand', 'helm', 'chest', 'shoulders', 'gloves', 'boots', 'belt', 'ring', 'amulet']);
+const EQUIPPABLE = new Set(['weapon', 'offhand', 'helm', 'chest', 'legs', 'shoulders', 'gloves', 'boots', 'belt', 'ring', 'amulet']);
 
 export function upgradeVs(item, equipment = {}, level = 1) {
   const out = { up: false, req: false, slot: null, delta: 0, power: 0, against: 0 };

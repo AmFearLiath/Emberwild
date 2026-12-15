@@ -12,8 +12,8 @@
 import { ALL_SKILLS } from '../classes.js';
 
 const WEAPON = 'weapon';
-const ARMOR = ['helm', 'chest', 'shoulders', 'gloves', 'boots', 'belt', 'offhand'];
-const NON_WEAPON = ['offhand', 'helm', 'chest', 'shoulders', 'gloves', 'boots', 'belt', 'ring', 'amulet'];
+const ARMOR = ['helm', 'chest', 'legs', 'shoulders', 'gloves', 'boots', 'belt', 'offhand'];
+const NON_WEAPON = ['offhand', 'helm', 'chest', 'legs', 'shoulders', 'gloves', 'boots', 'belt', 'ring', 'amulet'];
 const JEWEL = ['ring', 'amulet'];
 const MELEE = ['sword1h', 'axe1h', 'mace1h', 'dagger', 'sword2h', 'axe2h', 'maul2h', 'scythe'];
 const CASTER = ['wand', 'staff', 'dagger', 'scythe'];
@@ -68,7 +68,7 @@ const GENERAL = [
     [[1, 8, 15, 'Hale'], [10, 16, 30, 'Hearty'], [20, 31, 55, 'Vigorous'], [30, 56, 85, 'Oak-hearted'], [40, 86, 120, 'Undying']]),
   A('lifePct', 'prefix', 'lifePct', ['chest', 'helm', 'belt', 'shoulders', 'offhand', 'amulet'],
     [[10, 3, 5, 'Thick-blooded'], [22, 6, 9, 'Iron-veined'], [34, 10, 13, 'Titan-blooded']], { weight: 70 }),
-  A('thorns', 'prefix', 'thorns', ['chest', 'shoulders', 'offhand', 'belt', 'helm', 'boots'],
+  A('thorns', 'prefix', 'thorns', ['chest', 'legs', 'shoulders', 'offhand', 'belt', 'helm', 'boots'],
     [[1, 2, 5, 'Thorned'], [10, 6, 14, 'Brambled'], [20, 15, 30, 'Spined'], [30, 31, 55, 'Impaling'], [40, 56, 90, "Martyr's"]], { weight: 70 }),
   A('resourceMax', 'prefix', 'resourceMax', ['helm', 'chest', 'amulet', 'offhand', 'belt'],
     [[1, 4, 8, 'Deep'], [15, 9, 14, 'Brimming'], [30, 15, 20, 'Overflowing']], { weight: 70 }),
@@ -99,7 +99,7 @@ const GENERAL = [
     [[8, 2, 4, 'of Readiness'], [20, 5, 7, 'of Patience'], [32, 8, 10, 'of Turning Hours'], [42, 11, 12, 'of the Stopped Clock']], { weight: 70 }),
   A('resourceRegen', 'suffix', 'resourceRegen', [WEAPON, 'helm', 'ring', 'amulet', 'offhand', 'chest'],
     [[1, 0.4, 0.8, 'of Wellsprings'], [12, 0.9, 1.5, 'of Rekindling'], [24, 1.6, 2.4, 'of the Deep Well'], [36, 2.5, 3.4, 'of the Unending Spring']], { step: 0.1 }),
-  A('lifeRegen', 'suffix', 'lifeRegen', ['chest', 'helm', 'belt', 'ring', 'amulet', 'shoulders', 'boots'],
+  A('lifeRegen', 'suffix', 'lifeRegen', ['chest', 'legs', 'helm', 'belt', 'ring', 'amulet', 'shoulders', 'boots'],
     [[1, 1, 2, 'of Scarring'], [10, 2.5, 4, 'of Knitting'], [20, 4.5, 8, 'of Mending'], [30, 8.5, 14, 'of Renewal'], [40, 14.5, 22, 'of the Unbleeding']], { step: 0.5 }),
   A('goldFind', 'suffix', 'goldFind', ['ring', 'amulet', 'gloves', 'boots', 'helm', 'belt'],
     [[1, 6, 12, 'of Pennies'], [15, 13, 22, 'of Hoarding'], [30, 23, 35, 'of Avarice']], { weight: 70 }),

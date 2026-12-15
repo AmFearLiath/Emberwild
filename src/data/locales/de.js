@@ -17,7 +17,8 @@ export default {
     "set": {
       "base": "Grundkleidung",
       "glutwacht": "Glutwacht",
-      "sternfaden": "Sternfaden"
+      "sternfaden": "Sternfaden",
+      "rabenruf": "Rabenruf"
     },
     "part": {
       "base_shirt": "Leinentunika",
@@ -34,7 +35,13 @@ export default {
       "fdw_leggings": "Sternfaden-Beinkleid",
       "fdw_boots": "Sternfaden-Spitzschuhe",
       "fdw_gloves": "Sternfaden-Armschienen",
-      "fdw_staff": "Sternfadenstab"
+      "fdw_staff": "Sternfadenstab",
+      "ecr_hood": "Rabenruf-Kapuze",
+      "ecr_jerkin": "Rabenruf-Wams",
+      "ecr_trousers": "Rabenruf-Wickelhose",
+      "ecr_boots": "Rabenruf-Wickelstiefel",
+      "ecr_gloves": "Rabenruf-Handwickel",
+      "ecr_wand": "Rabenruf-Knochenstab"
     }
   },
   "create": {
@@ -712,6 +719,7 @@ export default {
       "shield": "Schild",
       "helm": "Helm",
       "chest": "Brustpanzer",
+      "legs": "Beinschutz",
       "shoulders": "Schulterstücke",
       "gloves": "Handschuhe",
       "boots": "Stiefel",
@@ -724,6 +732,7 @@ export default {
       "offhand": "Nebenhand",
       "helm": "Helm",
       "chest": "Brustpanzer",
+      "legs": "Beine",
       "shoulders": "Schultern",
       "gloves": "Handschuhe",
       "boots": "Stiefel",
