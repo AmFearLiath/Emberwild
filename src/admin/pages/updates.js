@@ -334,15 +334,15 @@ export default {
       ]);
 
       const phpOnline = !!(rPhp && rPhp.ok && rPhp.service === 'vaelith-php-updater');
-      const nodeOnline = !!(rNode && rNode.ok && rNode.server === 'vaelith-portal');
-      const updOnline = !!(rUpd && rUpd.ok && rUpd.service === 'vaelith-updater') || !!(rNodeUpd.ok && rNodeUpd.data?.running);
+      const nodeOnline = !!(rNode && rNode.ok && rNode.server === 'vaelith-portal') || !!(phpOnline && rPhp.gameNodeOnline);
+      const updOnline = !!(rUpd && rUpd.ok && rUpd.service === 'vaelith-updater') || !!(rNodeUpd.ok && rNodeUpd.data?.running) || !!(phpOnline && rPhp.updaterNodeOnline);
 
       live = {
         checkedAt: new Date().toISOString(),
         php: { online: phpOnline, info: phpOnline ? rPhp : null },
         updater: {
           online: updOnline,
-          pid: rUpd?.pid || rNodeUpd.data?.pid || null,
+          pid: rUpd?.pid || rNodeUpd.data?.pid || rPhp?.updaterNodePid || null,
           port: rUpd?.port || rNodeUpd.data?.port || 8090,
           uptimeSec: rUpd?.uptimeSec ?? rNodeUpd.data?.uptimeSec ?? 0,
           tokenRequired: !!(rUpd?.tokenRequired || rNodeUpd.data?.tokenRequired),
@@ -351,10 +351,11 @@ export default {
         },
         node: {
           online: nodeOnline,
-          pid: rNode?.pid || null,
+          pid: rNode?.pid || rPhp?.gameNodePid || null,
           uptimeSec: rNode?.uptimeSec ?? 0,
           processManager: rNode?.processManager || null,
-          canControlUpdater: !!(rNodeUpd.ok && rNodeUpd.data?.ok),
+          canControlUpdater: !!(rNodeUpd.ok && rNodeUpd.data?.ok) || !!(phpOnline && rPhp.canStartNode),
+          canStartNodeViaPhp: !!(phpOnline && rPhp.canStartNode),
         },
       };
 
@@ -375,7 +376,10 @@ export default {
       renderHeaderActions();
       render();
       try {
-        const res = await apiJson('/api/admin/updater/start', { method: 'POST', body: '{}' });
+        const usePhp = backendMode === 'php' || (live.php.online && live.node.canStartNodeViaPhp && !live.node.online);
+        const res = usePhp
+          ? await apiJson('api/github-update.php?action=start-updater', { method: 'POST', body: '{}', headers: updaterHeaders() })
+          : await apiJson('/api/admin/updater/start', { method: 'POST', body: '{}' });
         if (res.ok && res.data?.ok) {
           if (Array.isArray(res.data.logs)) live.updater.logs = res.data.logs;
           lastAction = {
@@ -392,7 +396,7 @@ export default {
         lastAction = {
           tone: 'bad',
           title: 'Update-Server konnte nicht gestartet werden',
-          detail: res.data?.message || `HTTP ${res.status} – stelle sicher, dass der Vaelith Node-Server läuft und du als Admin eingeloggt bist.`,
+          detail: res.data?.message || `HTTP ${res.status}`,
           logs: (res.data?.logs || []).join('\n'),
         };
       } finally {
@@ -409,7 +413,10 @@ export default {
       renderHeaderActions();
       render();
       try {
-        const res = await apiJson('/api/admin/updater/stop', { method: 'POST', body: '{}' });
+        const usePhp = backendMode === 'php' || (live.php.online && live.node.canStartNodeViaPhp);
+        const res = usePhp
+          ? await apiJson('api/github-update.php?action=stop-updater', { method: 'POST', body: '{}', headers: updaterHeaders() })
+          : await apiJson('/api/admin/updater/stop', { method: 'POST', body: '{}' });
         if (res.ok && res.data?.ok) {
           if (Array.isArray(res.data.logs)) live.updater.logs = res.data.logs;
           toast('Update-Server gestoppt.');
@@ -418,6 +425,44 @@ export default {
           return;
         }
         toast(res.data?.message || 'Stoppen fehlgeschlagen.');
+      } finally {
+        busy = false;
+        if (alive) { renderHeaderActions(); render(); }
+      }
+    };
+
+    const controlNodeGameViaPhp = async (action) => {
+      if (busy) return;
+      if (action === 'stop') {
+        const ok = await ask('Vaelith Node-Server stoppen?', 'Der Node-Hintergrunddienst wird beendet.', { yes: 'Stoppen', no: 'Abbrechen', danger: true });
+        if (!ok) return;
+      }
+      busy = true;
+      renderHeaderActions();
+      render();
+      try {
+        const res = await apiJson(`api/github-update.php?action=${action === 'start' ? 'start-node' : 'stop-node'}`, {
+          method: 'POST',
+          body: '{}',
+          headers: updaterHeaders(),
+        });
+        if (res.ok && res.data?.ok) {
+          lastAction = {
+            tone: 'ok',
+            title: action === 'start' ? 'Vaelith Node-Server gestartet' : 'Vaelith Node-Server gestoppt',
+            detail: res.data.message || 'Befehl ausgeführt.',
+            logs: Array.isArray(res.data.logs) ? res.data.logs.join('\n') : '',
+          };
+          toast(res.data.message || 'Ausgeführt.');
+        } else {
+          lastAction = {
+            tone: 'bad',
+            title: action === 'start' ? 'Vaelith Node-Server konnte nicht gestartet werden' : 'Stoppen fehlgeschlagen',
+            detail: res.data?.message || `HTTP ${res.status}`,
+            logs: Array.isArray(res.data?.logs) ? res.data.logs.join('\n') : '',
+          };
+        }
+        await refreshLiveServices({ silent: true });
       } finally {
         busy = false;
         if (alive) { renderHeaderActions(); render(); }
@@ -1101,7 +1146,7 @@ export default {
           el('p', {
             class: 'adm-upd-live-meta',
             text: live.php.online
-              ? `PHP ${live.php.info?.phpVersion || '–'} · ZipArchive: ${live.php.info?.zipAvailable ? 'OK' : 'Fehlt'} · Schreibbar: ${live.php.info?.writable ? 'Ja' : 'Nein'} · Token: ${live.php.info?.tokenRequired ? 'Aktiv' : 'Offen'}`
+              ? `PHP ${live.php.info?.phpVersion || '–'} · Git: ${live.php.info?.gitAvailable ? (live.php.info?.hasGitDir ? 'OK (git pull)' : 'Installiert (Delta-Sync)') : 'Delta-Sync'} · Node.js: ${live.php.info?.nodeAvailable ? (live.php.info?.nodeVersion || 'OK') : 'Nicht verfügbar'} · Schreibbar: ${live.php.info?.writable ? 'Ja' : 'Nein'}`
               : 'api/github-update.php – auf PHP-Webhosting (ohne .sh/SSH) automatisch bereit.',
           })
         ),
@@ -1155,11 +1200,23 @@ export default {
             class: 'adm-upd-live-meta',
             text: live.node.online
               ? `PID ${live.node.pid || '–'} · Laufzeit ${fmtUptime(live.node.uptimeSec)} · Modus: ${live.node.processManager || 'direct'}`
-              : 'Kein Node-Hauptserver auf diesem Origin aktiv (z. B. statisches Hosting oder Python).',
+              : (live.node.canStartNodeViaPhp
+                ? `Node ${live.php.info?.nodeVersion || ''} auf dem Hosting erkannt – kann direkt gestartet werden.`
+                : (live.php.online && !live.php.info?.execAvailable
+                  ? 'PHP exec() ist vom Hoster deaktiviert – Node-Prozesse können hier nicht gestartet werden.'
+                  : (live.php.online && !live.php.info?.nodeAvailable
+                    ? 'Node.js ist auf diesem Webhosting nicht installiert (PHP-Updater übernimmt alle Updates).'
+                    : 'Kein Node-Hauptserver auf diesem Origin aktiv.'))),
           })
         ),
         el('div', { class: 'row wrap' },
-          live.node.online && !status?.fallback
+          !live.node.online && live.node.canStartNodeViaPhp
+            ? button(busy ? 'Startet …' : 'Vaelith-Server starten', () => controlNodeGameViaPhp('start'), { icon: 'play', main: true, disabled: busy })
+            : null,
+          live.node.online && live.node.canStartNodeViaPhp && backendMode === 'php'
+            ? button('Stoppen', () => controlNodeGameViaPhp('stop'), { icon: 'close', danger: true, disabled: busy })
+            : null,
+          live.node.online && !status?.fallback && backendMode !== 'php'
             ? button('Server neu starten', () => restartServer('game'), { icon: 'pulse', danger: true, disabled: busy })
             : null,
           backendMode === 'integrated'
