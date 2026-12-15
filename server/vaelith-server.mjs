@@ -29,12 +29,20 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const execFileAsync = promisify(execFile);
 const SERVER_STARTED_AT = new Date().toISOString();
+
+function detectProcessManager() {
+  if (process.env.pm_id !== undefined || process.env.PM2_HOME) return 'pm2';
+  if (process.env.INVOCATION_ID || process.env.SYSTEMD_EXEC_PID) return 'systemd';
+  if (fs.existsSync('/.dockerenv')) return 'docker';
+  return 'direct';
+}
+const PROCESS_MANAGER = detectProcessManager();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1057,6 +1065,9 @@ async function collectGitHubUpdateStatus({ doFetch = false } = {}) {
       appVersion: FILE_CONFIG.version || '2.0.0-dev',
       nodeVersion: process.version,
       platform: `${process.platform} (${process.arch})`,
+      pid: process.pid,
+      processManager: PROCESS_MANAGER,
+      memoryMb: Math.round(process.memoryUsage().rss / (1024 * 1024)),
       startedAt: SERVER_STARTED_AT,
       uptimeSec: Math.floor(process.uptime()),
     },
@@ -1229,7 +1240,16 @@ async function handleApi(req, res, url) {
 
   // ---- health & public config
   if (p === '/api/health') {
-    return sendJson(res, 200, { ok: true, server: 'vaelith-portal', version: FILE_CONFIG.version || '2.0.0-dev', time: new Date().toISOString() });
+    return sendJson(res, 200, {
+      ok: true,
+      server: 'vaelith-portal',
+      version: FILE_CONFIG.version || '2.0.0-dev',
+      startedAt: SERVER_STARTED_AT,
+      pid: process.pid,
+      uptimeSec: Math.floor(process.uptime()),
+      processManager: PROCESS_MANAGER,
+      time: new Date().toISOString(),
+    });
   }
   if (p === '/api/portal/config' && m === 'GET') return sendJson(res, 200, publicPortalConfig());
   if (p === '/api/news' && m === 'GET') {
@@ -1595,6 +1615,74 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true, output: popRes.stdout || popRes.stderr || 'Stash wiederhergestellt.', status });
   }
 
+  // ---- Server & Service Control (Admin only)
+  if (p === '/api/admin/server/reload' && m === 'POST') {
+    requirePermission(req, 'canAccessAdmin');
+    store.cache = {};
+    try {
+      FILE_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+    } catch { /* optional */ }
+    return sendJson(res, 200, {
+      ok: true,
+      reloadedAt: new Date().toISOString(),
+      message: 'Konfiguration und Datencache wurden neu geladen.',
+    });
+  }
+
+  if (p === '/api/admin/server/restart' && m === 'POST') {
+    const admin = requirePermission(req, 'canAccessAdmin');
+    const mode = PROCESS_MANAGER;
+    console.log(`[server] Neustart angefordert von ${publicUser(admin).displayName} (Modus: ${mode}, PID: ${process.pid})`);
+
+    sendJson(res, 200, {
+      ok: true,
+      mode,
+      pid: process.pid,
+      previousStartedAt: SERVER_STARTED_AT,
+      message: mode === 'direct'
+        ? 'Vaelith-Server startet sich selbst neu …'
+        : `Vaelith-Server beendet sich für Neustart über ${mode} …`,
+    });
+
+    // Wait briefly so HTTP response flushes completely before closing socket
+    setTimeout(() => {
+      const finish = () => {
+        if (mode === 'direct') {
+          try {
+            const child = spawn(process.execPath, process.argv.slice(1), {
+              cwd: ROOT,
+              detached: true,
+              stdio: 'inherit',
+              windowsHide: false,
+              env: { ...process.env, VAELITH_RESTART_DELAY_MS: '700' },
+            });
+            child.unref();
+          } catch (err) {
+            console.error('[server] Self-Respawn fehlgeschlagen:', err);
+          }
+          process.exit(0);
+        } else {
+          // Exit code 75 (EX_TEMPFAIL) triggers Restart=on-failure AND Restart=always in systemd/Docker; PM2 restarts on any exit
+          process.exit(mode === 'pm2' ? 0 : 75);
+        }
+      };
+
+      const hardTimer = setTimeout(finish, 2500);
+      hardTimer.unref();
+      try {
+        server.close(() => {
+          clearTimeout(hardTimer);
+          finish();
+        });
+        if (typeof server.closeAllConnections === 'function') server.closeAllConnections();
+      } catch {
+        clearTimeout(hardTimer);
+        finish();
+      }
+    }, 300);
+    return;
+  }
+
   // ---- Discord bot API (bot -> Vaelith API, never direct storage access)
   if (p.startsWith('/api/bot/')) {
     const auth = String(req.headers.authorization || '');
@@ -1701,14 +1789,32 @@ if (process.argv.includes('--check')) {
   ensureBootstrapAdmin();
   purgeExpiredSessions();
   setInterval(purgeExpiredSessions, 60 * 60 * 1000).unref();
-  server.listen(PORT, HOST, () => {
-    console.log(`\n  ✦ VAELITH – The Fractured Veil`);
-    console.log(`  Portal:   ${PUBLIC_ORIGIN}/`);
-    console.log(`  Spiel:    ${PUBLIC_ORIGIN}/play.html`);
-    console.log(`  Admin:    ${PUBLIC_ORIGIN}/admin.html`);
-    console.log(`  Discord OAuth2: ${DISCORD.clientId && DISCORD.clientSecret ? 'konfiguriert' : 'NICHT konfiguriert (DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET)'}`);
-    console.log(`  Callback-URI:   ${DISCORD.callbackUri}\n`);
+
+  const startDelay = Math.min(5000, Math.max(0, Number(process.env.VAELITH_RESTART_DELAY_MS || 0)));
+  let listenAttempts = 0;
+  const startListening = () => {
+    server.listen(PORT, HOST, () => {
+      console.log(`\n  ✦ VAELITH – The Fractured Veil`);
+      console.log(`  Portal:   ${PUBLIC_ORIGIN}/`);
+      console.log(`  Spiel:    ${PUBLIC_ORIGIN}/play.html`);
+      console.log(`  Admin:    ${PUBLIC_ORIGIN}/admin.html`);
+      console.log(`  Modus:    ${PROCESS_MANAGER} (PID ${process.pid})`);
+      console.log(`  Discord OAuth2: ${DISCORD.clientId && DISCORD.clientSecret ? 'konfiguriert' : 'NICHT konfiguriert (DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET)'}`);
+      console.log(`  Callback-URI:   ${DISCORD.callbackUri}\n`);
+    });
+  };
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE' && listenAttempts < 6) {
+      listenAttempts += 1;
+      console.warn(`[server] Port ${PORT} noch belegt – neuer Versuch (${listenAttempts}/6) …`);
+      setTimeout(startListening, 450);
+    } else {
+      console.error('[server] Start fehlgeschlagen:', err);
+      process.exit(1);
+    }
   });
+  if (startDelay > 0) setTimeout(startListening, startDelay);
+  else startListening();
 }
 
 export { server, permissionsFor, validateBlueprintDoc, deepMerge, DEFAULT_PORTAL_CONFIG };

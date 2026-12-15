@@ -415,6 +415,143 @@ export default {
       }
     };
 
+    const reloadServerConfig = async () => {
+      if (busy) return;
+      busy = true;
+      renderHeaderActions();
+      render();
+      try {
+        const res = await apiJson('/api/admin/server/reload', { method: 'POST', body: '{}' });
+        if (res.ok && res.data?.ok) {
+          lastAction = {
+            tone: 'ok',
+            title: 'Konfiguration & Caches neu geladen',
+            detail: res.data.message || 'config.json und Server-Datencache wurden ohne Neustart aktualisiert.',
+            logs: '',
+            serverChanged: false,
+            reloadRecommended: false,
+          };
+          toast('Server-Caches neu geladen.');
+        } else {
+          toast(res.data?.message || 'Neuladen fehlgeschlagen.');
+        }
+      } finally {
+        busy = false;
+        if (alive) {
+          renderHeaderActions();
+          render();
+        }
+      }
+    };
+
+    const waitForServerBack = async (previousStartedAt) => {
+      const deadline = Date.now() + 35_000;
+      await new Promise((r) => setTimeout(r, 1200));
+      while (alive && Date.now() < deadline) {
+        try {
+          const res = await fetch('/api/health', { cache: 'no-store' });
+          if (res.ok) {
+            const j = await res.json();
+            if (j?.ok && (!previousStartedAt || j.startedAt !== previousStartedAt)) {
+              return { ok: true, health: j };
+            }
+          }
+        } catch { /* server restarting */ }
+        await new Promise((r) => setTimeout(r, 1100));
+      }
+      return { ok: false, health: null };
+    };
+
+    const restartServer = async () => {
+      if (busy || status?.fallback) return;
+      const pm = status?.runtime?.processManager || 'direct';
+      const pmHint = pm === 'direct'
+        ? 'Erkannter Modus: Direktbetrieb (Self-Respawn). Der Server startet automatisch eine neue Instanz auf demselben Port.'
+        : `Erkannter Modus: Prozess-Manager (${pm}). Der Dienst beendet sich sauber und wird durch ${pm} automatisch neu gestartet.`;
+      const ok = await ask(
+        'Vaelith-Server jetzt neu starten?',
+        `Alle laufenden Verbindungen werden kurz getrennt (~2–4 Sekunden).\n\n${pmHint}`,
+        { yes: 'Server neu starten', no: 'Abbrechen', danger: true }
+      );
+      if (!ok) return;
+
+      busy = true;
+      lastAction = {
+        tone: 'warn',
+        title: 'Vaelith-Server wird neu gestartet …',
+        detail: 'Sende Neustart-Signal und warte automatisch, bis der Dienst wieder erreichbar ist.',
+        logs: '',
+        serverChanged: false,
+        reloadRecommended: false,
+      };
+      renderHeaderActions();
+      render();
+
+      try {
+        const res = await apiJson('/api/admin/server/restart', { method: 'POST', body: '{}' });
+        if (!res.ok || !res.data?.ok) {
+          lastAction = {
+            tone: 'bad',
+            title: 'Server-Neustart abgelehnt',
+            detail: res.data?.message || `HTTP ${res.status}`,
+            logs: '',
+          };
+          busy = false;
+          if (alive) { renderHeaderActions(); render(); }
+          return;
+        }
+
+        const prevStartedAt = res.data.previousStartedAt || status?.runtime?.startedAt || null;
+        lastAction = {
+          tone: 'warn',
+          title: 'Neustart läuft – warte auf Vaelith-Server …',
+          detail: `${res.data.message || 'Dienst startet neu.'} (Vorherige PID: ${res.data.pid || '–'})`,
+          logs: '',
+        };
+        if (alive) render();
+
+        const back = await waitForServerBack(prevStartedAt);
+        if (!alive) return;
+
+        if (back.ok) {
+          lastAction = {
+            tone: 'ok',
+            title: `Vaelith-Server erfolgreich neu gestartet (PID ${back.health?.pid || '–'})`,
+            detail: `Dienst ist wieder online (Modus: ${back.health?.processManager || pm}). Du kannst die Seite bei Bedarf neu laden.`,
+            logs: '',
+            serverChanged: false,
+            reloadRecommended: true,
+          };
+          toast('Vaelith-Server ist wieder online!');
+          busy = false;
+          await loadStatus({ doFetch: false });
+          return;
+        }
+
+        lastAction = {
+          tone: 'warn',
+          title: 'Server noch nicht wieder erreichbar',
+          detail: 'Falls der Server nicht unter systemd/PM2/Docker läuft, starte ihn bitte kurz über die Konsole oder dein Hosting-Panel neu und klicke danach auf „GitHub prüfen“.',
+          logs: '',
+          reloadRecommended: true,
+        };
+      } catch (e) {
+        lastAction = {
+          tone: 'bad',
+          title: 'Verbindung während des Neustarts unterbrochen',
+          detail: e?.message || 'Bitte prüfe in ein paar Sekunden erneut.',
+          logs: '',
+          reloadRecommended: true,
+        };
+      } finally {
+        busy = false;
+        if (alive) {
+          renderHeaderActions();
+          render();
+        }
+      }
+    };
+
     const buildHero = (s) => {
       let cls = 'adm-upd-hero';
       let badgeText = 'Unbekannt';
@@ -610,8 +747,41 @@ export default {
           lastAction.logs ? el('pre', { class: 'adm-upd-console', text: lastAction.logs }) : null
         ),
         el('div', { class: 'row wrap' },
+          lastAction.serverChanged && !status?.fallback ? button('Vaelith-Server neu starten', () => restartServer(), { icon: 'refresh', danger: true, disabled: busy }) : null,
           lastAction.reloadRecommended ? button('Anwendung jetzt neu laden', () => location.reload(), { icon: 'refresh', main: true }) : null,
           button('Ausblenden', () => { lastAction = null; render(); }, { quiet: true })
+        )
+      );
+    };
+
+    const buildServicesCard = (s) => {
+      if (s.fallback || !s.runtime) return null;
+      const rt = s.runtime;
+      const pmLabels = {
+        pm2: 'PM2 Prozess-Manager',
+        systemd: 'systemd Dienst',
+        docker: 'Docker Container',
+        direct: 'Direktbetrieb (Self-Respawn)',
+      };
+      const pmLabel = pmLabels[rt.processManager] || rt.processManager || 'Direktbetrieb';
+
+      return card('Server & Dienste',
+        el('div', { class: 'adm-upd-opts', style: 'justify-content:space-between;margin-bottom:0' },
+          el('div', { style: 'display:grid;gap:4px;min-width:240px;flex:1' },
+            el('div', { class: 'row wrap' },
+              el('b', { text: 'Vaelith Portal- & API-Server', style: 'color:var(--parch-bright)' }),
+              tag('Online', 'ok'),
+              tag(pmLabel, 'if')
+            ),
+            el('span', {
+              style: 'color:var(--parch-dim);font-size:13.5px',
+              text: `PID ${rt.pid ?? '–'} · Node ${rt.nodeVersion} · ${rt.memoryMb ?? '–'} MB RAM · Laufzeit ${fmtUptime(rt.uptimeSec)} · ${rt.platform}`,
+            })
+          ),
+          el('div', { class: 'row wrap' },
+            button('Config & Caches neu laden', () => reloadServerConfig(), { icon: 'refresh', disabled: busy, title: 'Lädt config.json und JSON-Datencaches ohne Unterbrechung neu' }),
+            button('Vaelith-Server neu starten', () => restartServer(), { icon: 'pulse', danger: true, disabled: busy, title: 'Startet den Node-Server sauber neu (funktioniert mit systemd, PM2, Docker & Direktbetrieb)' })
+          )
         )
       );
     };
@@ -742,6 +912,7 @@ export default {
           stat('Arbeitsverzeichnis', dirtyCount === 0 ? 'Sauber' : `${dirtyCount} offen`, s.local?.stashList?.length ? `${s.local.stashList.length} Stash(es)` : 'keine Stashes', { tone: dirtyCount > 0 ? 'warn' : 'ok' })
         ),
         buildUpdateOptions(s),
+        buildServicesCard(s),
         buildComparisonGrid(s),
         buildDetailTabs(s)
       );
