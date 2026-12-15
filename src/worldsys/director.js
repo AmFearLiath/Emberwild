@@ -3,8 +3,12 @@
 // RULE: Attacks and combat crises ONLY take place outside the village in The Grey Fields / wilderness (NEVER inside Emberwatch).
 import * as THREE from 'three';
 import { G } from '../core/G.js';
-import { el, loadCSS } from '../ui/dom.js';
+import { loadCSS } from '../ui/dom.js';
 import { gainsOf } from '../ui/herald.js';
+import { banner } from '../ui/kit/components.js';
+
+/** Übersetzung mit Rückfall auf den deutschen Originaltext. */
+const tx = (k, p, fb) => { const v = G.t?.(`arcane_hud.event.${k}`, p); return v && v !== `arcane_hud.event.${k}` ? v : fb; };
 
 
 export class AIDirector {
@@ -18,7 +22,7 @@ export class AIDirector {
   }
 
   init() {
-    loadCSS('director-crisis', './src/ui/styles/director.css?v=3');
+    loadCSS('director-crisis', './src/ui/styles/director.css?v=5');
     this._buildBanner();
     G.director = this;
 
@@ -56,16 +60,12 @@ export class AIDirector {
     }
   }
 
+  /** Ereignisbanner aus dem UI-Kit (Wappen, Kicker, Titel, Zeilen, Fortschritt, Fuß mit Restzeit). */
   _buildBanner() {
-    this.bannerEl = el('div', { id: 'crisis-banner' }, [
-      el('div', { class: 'crisis-head' }, [
-        el('span', { id: 'crisis-title' }, 'Glutbrut-Invasion'),
-      ]),
-      el('div', { id: 'crisis-location', class: 'crisis-timer' }, 'Ort: Die Wendelauen'),
-      el('div', { id: 'crisis-objective', class: 'crisis-obj' }, 'Besiege die Angreifer: 0 / 3'),
-      el('div', { id: 'crisis-timer', class: 'crisis-timer' }, 'Verbleibende Zeit: 120s'),
-    ]);
+    this.banner = banner({ tone: 'danger', glyph: 'flag', id: 'crisis-banner' });
+    this.bannerEl = this.banner.el;
     document.body.appendChild(this.bannerEl);
+    window.addEventListener('locale:changed', () => this._updateBanner());
   }
 
   update(dt) {
@@ -499,6 +499,7 @@ export class AIDirector {
   _showBanner() {
     if (!this.bannerEl || !this.activeCrisis) return;
     this.bannerEl.classList.add('active');
+    G.uiEffects?.play?.('eventStart', { el: this.bannerEl });
 
     // Add crisis beacon to minimap & Tab map
     if (this.activeCrisis.markerPos && G.ui?.map?.addMarker) {
@@ -516,38 +517,33 @@ export class AIDirector {
   }
 
   _updateBanner() {
-    if (!this.bannerEl || !this.activeCrisis) return;
-    const titleEl = document.getElementById('crisis-title');
-    const locEl = document.getElementById('crisis-location');
-    const objEl = document.getElementById('crisis-objective');
-    const timerEl = document.getElementById('crisis-timer');
-
-    if (titleEl) titleEl.textContent = this.activeCrisis.name;
-    if (locEl) {
-      locEl.textContent = `${this.activeCrisis.locationName || 'Die Wendelauen'} · rot auf der Karte markiert`;
-    }
-    if (objEl) {
-      if (this.activeCrisis.isWaveEvent) {
-        const curWave = this.activeCrisis.currentWave || 1;
-        const totalWaves = this.activeCrisis.totalWaves || 3;
-        const aliveCount = this.activeCrisis.waveEnemies?.filter((e) => e.alive && e.hp > 0 && G.monsters?.list?.includes(e))?.length || 0;
-        const totalWaveMonsters = this.activeCrisis.waveTotal || Math.max(aliveCount, 1);
-        const defeatedCount = Math.max(0, totalWaveMonsters - aliveCount);
-
-        if (this.activeCrisis.waveIntermission > 0) {
-          objEl.innerHTML = `<span style="color:#55ffaa; font-weight:700;">Welle ${curWave} abgewehrt!</span> · Nächste Welle formiert sich in ${Math.ceil(this.activeCrisis.waveIntermission)}s...`;
-        } else {
-          objEl.innerHTML = `<span style="color:#ffaa44; font-weight:700;">Welle ${curWave} / ${totalWaves}</span> · Feinde besiegt: <b style="color:#ffffff;">${defeatedCount} / ${totalWaveMonsters}</b> (Noch <b style="color:#ff6644;">${aliveCount}</b> übrig)`;
-        }
+    const c = this.activeCrisis, b = this.banner;
+    if (!b || !c) return;
+    const kick = tx('kicker', null, 'Weltereignis');
+    b.kicker(c.isWaveEvent ? `${kick} · ${tx('wave', { cur: c.currentWave || 1, total: c.totalWaves || 3 }, '')}` : kick);
+    b.title(tx(`names.${c.id}`, null, c.name));
+    b.line('where', tx('where', { place: tx(`places.${c.id}`, null, c.locationName || tx('place', null, 'Die Wendelauen')) }, ''));
+    if (c.isWaveEvent) {
+      const cur = c.currentWave || 1;
+      const alive = c.waveEnemies?.filter((e) => e.alive && e.hp > 0 && G.monsters?.list?.includes(e))?.length || 0;
+      const all = c.waveTotal || Math.max(alive, 1);
+      const done = Math.max(0, all - alive);
+      if (c.waveIntermission > 0) {
+        b.line('foes', tx('wave_cleared', { cur, s: Math.ceil(c.waveIntermission) }, ''), true);
+        b.progress(1);
       } else {
-        const remaining = this.activeCrisis.enemies?.filter((e) => e.alive || e.visible !== false)?.length || 0;
-        objEl.textContent = `Feinde / Ziele übrig: ${remaining} / ${this.activeCrisis.totalEnemies || 3}`;
+        b.line('foes', tx('foes', { done, total: all, left: alive }, ''), true);
+        b.progress(all ? done / all : 0);
       }
+    } else {
+      const total = c.totalEnemies || 3;
+      const left = c.enemies?.filter((e) => e.alive || e.visible !== false)?.length || 0;
+      b.line('foes', tx('targets', { left, total }, ''), true);
+      b.progress(total ? 1 - left / total : 0);
     }
-    if (timerEl) {
-      const secs = Math.max(0, Math.round(this.activeCrisis.duration));
-      timerEl.textContent = `Verbleibende Zeit: ${secs}s`;
-    }
+    const secs = Math.max(0, Math.round(c.duration));
+    b.foot(tx('time_left', { s: secs }, `${secs} s`));
+    this.bannerEl.classList.toggle('urgent', secs <= 30);
   }
 
   resolveActiveCrisis() {
@@ -576,7 +572,8 @@ export class AIDirector {
     G.audio?.play?.('player_levelup');
     G.fx?.burst?.('magic', G.player?.pos?.x || 0, 1.2, G.player?.pos?.z || 0, { count: 35, scale: 1.6 });
 
-    G.ui?.notify?.({ kind: 'event', title: c.name || c.title || 'Glutbrut-Invasion', gains: gainsOf(rew), key: 'crisis' });
+    G.uiEffects?.play?.('eventEnd', { el: this.bannerEl });
+    G.ui?.notify?.({ kind: 'event', title: tx(`names.${c.id}`, null, c.name || c.title || 'Glutbrut-Invasion'), gains: gainsOf(rew), key: 'crisis' });
     this.crisisCount++;
     this.timer = this.checkInterval; // reset cooldown so player has breathing room
   }
@@ -594,7 +591,8 @@ export class AIDirector {
     if (c.group && c.group.parent) c.group.parent.remove(c.group);
 
     G.audio?.play?.('player_death');
-    G.ui?.notify?.({ kind: 'danger', kicker: 'Ereignis gescheitert', title: c.name || 'Glutbrut-Invasion', text: 'Die Glutbrut hat Beute geraubt.', key: 'crisis' });
+    G.uiEffects?.play?.('eventFail', { el: this.bannerEl });
+    G.ui?.notify?.({ kind: 'danger', kicker: tx('failed', null, 'Ereignis gescheitert'), title: tx(`names.${c.id}`, null, c.name || 'Glutbrut-Invasion'), text: tx('failed_text', null, 'Die Glutbrut hat Beute geraubt.'), key: 'crisis' });
     this.timer = this.checkInterval;
   }
 

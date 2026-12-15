@@ -1,26 +1,31 @@
-/* Der Herold (src/ui/herald.js): Ereignisse als schmale Schrift oben in der Mitte, ohne Kasten und ohne Klicks. */
+/* Der Herold (src/ui/herald.js): Ereignisse als schmale Schrift im oberen Drittel, ohne Kasten und ohne Klicks.
+   Siegel und Linien folgen dem UI-Kit (Bronze, Glut, langsam kreisender Runenring). */
 #herald { position: absolute; left: 50%; top: 70px; width: min(680px, 62vw); transform: translateX(-50%) scale(var(--hud-s, 1)); transform-origin: 50% 0;
   pointer-events: none; z-index: 3; display: grid; justify-items: center; }
 body.build-mode-active #herald { display: none; }
+#herald { transition: opacity .3s ease; }
+body.ew-levelup #herald { opacity: 0; }
 
 .hr-card { --c: #e8b45c; --g: 232,180,92; grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 6px 70px 12px; color: var(--parch-bright); animation: hrIn .5s cubic-bezier(.2,.8,.3,1) both;
+  padding: 8px 80px 14px; color: var(--parch-bright); animation: hrIn .5s cubic-bezier(.2,.8,.3,1) both;
   background: radial-gradient(ellipse 50% 60% at 50% 48%, rgba(10,6,4,.74), rgba(10,6,4,.46) 55%, rgba(10,6,4,0) 100%); }
 .hr-card.out { animation: hrOut .55s ease-in both; }
 
-.hr-head { display: flex; align-items: center; gap: 10px; width: 340px; }
+.hr-head { display: flex; align-items: center; gap: 10px; width: 380px; }
 .hr-head i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--c)); transform-origin: 100% 50%; animation: hrLine .7s .1s cubic-bezier(.2,.8,.3,1) both; }
 .hr-head i:last-child { background: linear-gradient(270deg, transparent, var(--c)); transform-origin: 0 50%; }
-.hr-icon { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; position: relative; animation: hrSeal .6s cubic-bezier(.2,.9,.3,1.3) both; }
-.hr-icon::before { content: ""; position: absolute; inset: 4px; transform: rotate(45deg); border: 1px solid var(--c); background: rgba(20,12,7,.9); box-shadow: 0 0 12px rgba(var(--g), .45); }
-.hr-icon svg { position: relative; width: 14px; height: 14px; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hr-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; position: relative; animation: hrSeal .6s cubic-bezier(.2,.9,.3,1.3) both; }
+.hr-icon::before { content: ""; position: absolute; inset: 4px; transform: rotate(45deg); border: 1px solid var(--c); background: rgba(20,12,7,.9); box-shadow: 0 0 0 1px #120a05, 0 0 0 2.5px rgba(176, 122, 64, .7), 0 0 14px rgba(var(--g), .5); }
+.hr-icon::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px dashed rgba(var(--g), .5); animation: ewkSpin 18s linear infinite; }
+.hr-icon svg { position: relative; width: 16px; height: 16px; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.hr-kicker { margin-top: 3px; font-family: var(--font-display); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--c); text-shadow: 0 1px 2px #000; }
-.hr-title { margin-top: 2px; font-family: var(--font-display); font-size: 22px; line-height: 1.2; letter-spacing: .05em; color: #fff0d2;
+.hr-kicker { margin-top: 3px; font-family: var(--font-display); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--c); text-shadow: 0 1px 2px #000; }
+.hr-title { margin-top: 2px; font-family: var(--font-display); font-size: 25px; line-height: 1.2; letter-spacing: .05em; color: #fff0d2;
   text-shadow: 0 0 18px rgba(var(--g), .4), 0 2px 3px #000; animation: hrTitle .8s .05s cubic-bezier(.2,.8,.3,1) both; }
-.hr-text { margin-top: 3px; max-width: 470px; font-family: var(--font-body); font-style: italic; font-size: 14.5px; line-height: 1.35; color: #e6d8bb; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
-.hr-gains { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; margin-top: 5px; font-family: var(--font-body); font-size: 14px; color: #d8c8a6; text-shadow: 0 1px 3px #000; }
+.hr-text { margin-top: 3px; max-width: 470px; font-family: var(--font-body); font-style: italic; font-size: 15.5px; line-height: 1.35; color: #e6d8bb; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.hr-gains { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 18px; margin-top: 7px; font-family: var(--font-body); font-size: 15px; color: #d8c8a6; text-shadow: 0 1px 3px #000; }
 .hr-gains span { animation: hrGain .35s ease both; }
+.hr-gains span { padding: 1px 10px; border-radius: 10px; background: rgba(20, 12, 7, .55); box-shadow: inset 0 0 0 1px rgba(var(--g), .28); }
 .hr-gains b { color: #ffd98a; font-weight: 700; }
 
 /* Farbe je Art: Gold für Geschafftes, Glut für Gefahr und Bosse, kühl für Schreine und Freischaltungen */
@@ -30,9 +35,9 @@ body.build-mode-active #herald { display: none; }
 .hr-town { --c: #b9cf86; --g: 160,200,110; }
 .hr-tale { --c: #d9c8a4; --g: 210,190,150; }
 .hr-achievement { --c: #ffd36e; --g: 255,205,90; }
-.hr-achievement .hr-title { font-size: 24px; }
+.hr-achievement .hr-title { font-size: 27px; }
 .hr-card.urgent { animation-duration: .25s; }
-.hr-card.urgent .hr-title { font-size: 20px; }
+.hr-card.urgent .hr-title { font-size: 23px; }
 
 @keyframes hrIn { from { opacity: 0; transform: translateY(-10px); } }
 @keyframes hrOut { to { opacity: 0; transform: translateY(-8px); } }

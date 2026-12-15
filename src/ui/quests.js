@@ -39,7 +39,7 @@ export function rewardCards(rw = {}) {
 
 export class QuestLog {
   init() {
-    loadCSS('quests', './src/ui/styles/quests.css?v=3');
+    loadCSS('quests', './src/ui/styles/quests.css?v=4');
     injectPanelCSS(); setArtVars();
     this.sel = null; this.chap = 'main'; this.memo = {};
     this.railEl = el('div', { class: 'jr-rail' });

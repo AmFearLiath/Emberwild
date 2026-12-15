@@ -87,7 +87,7 @@
   top: 12px;
   width: 204px;
   transform-origin: 100% 0;
-  transform: scale(var(--hud-s, 1));
+  transform: scale(calc(var(--hud-s, 1) * 0.9));   /* etwas kleiner als die übrige Oberfläche */
   pointer-events: none;
   transition: opacity 0.22s ease, visibility 0.22s ease;
 }

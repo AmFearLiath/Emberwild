@@ -28,7 +28,7 @@ const GIVE_UP = 12;           // ohne Treffer gilt der Kampf danach als vorbei, 
 
 export class Herald {
   init(root) {
-    loadCSS('herald', './src/ui/styles/herald.css?v=1');
+    loadCSS('herald', './src/ui/styles/herald.css?v=3');
     this.queue = []; this.cur = null; this.calm = []; this.calmT = 0; this.checkT = 0;
     this.el = el('div', { id: 'herald', attrs: { 'aria-live': 'polite' } });
     root.append(this.el);
@@ -71,9 +71,9 @@ export class Herald {
 
   _leave() { const c = this.cur; if (!c || c.out) return; c.out = true; c.t = FADE; c.el.classList.add('out'); }
 
-  /** Unter allem, was oben in der Mitte schon steht (Kronenleiste, Bossleiste, laufendes Ereignis). */
+  /** Im oberen Drittel, etwas zur Mitte hin, und unter allem, was oben schon steht (Kronenleiste, Bossleiste). */
   _place() {
-    let y = 14;
+    let y = Math.round(window.innerHeight * 0.24);
     for (const id of ['crown-hud-bar', 'boss-bar', 'crisis-banner']) {
       const e = document.getElementById(id);
       if (!e || (id === 'boss-bar' && !G.ui.bossBar?.visible)) continue;
@@ -113,6 +113,7 @@ export class Herald {
       if (this.checkT <= 0) { this.checkT = 0.25; this.calmT = free && !this.fighting() ? this.calmT + 0.25 : 0; }
       if (this.calmT >= CALM_AFTER) { this.calmT = 0; try { this.calm.shift()(); } catch (e) { console.error('[herald] whenCalm', e); } }
     }
+    if (G.ui.hud?.levelUntil > performance.now()) return;   // Stufenaufstieg hat Vorrang (hud.js levelUp)
     if (this.cur) {
       this.cur.t -= dt * (this.queue.length && !this.cur.out ? 1.35 : 1);
       if (this.cur.t <= 0) { if (this.cur.out) { this.cur.el.remove(); this.cur = null; } else this._leave(); }

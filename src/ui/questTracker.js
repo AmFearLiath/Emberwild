@@ -7,7 +7,7 @@ import { NPCS } from '../data/text/dialogue.js';
 
 export class QuestTracker {
   init() {
-    loadCSS('quests', './src/ui/styles/quests.css?v=3');
+    loadCSS('quests', './src/ui/styles/quests.css?v=4');
     this.listEl = el('div');
     this.diffEl = el('span', { class: 'df' });
     this.hdTitle = el('span', { text: G.t?.('quests_ui.title') || 'Quests' });
@@ -94,7 +94,7 @@ export class QuestTracker {
     for (const r of rows) {
       this.listEl.appendChild(el('div', { class: `tq${r.focus ? ' focus' : ''}${r.flash ? ' flash' : ''}`, dataset: { quest: r.id } },
         el('div', { class: 't', text: r.title }),
-        el('div', { class: 'o' }, r.text, r.n ? el('span', { class: 'n', text: ` (${r.n})` }) : null, r.d ? el('span', { class: 'd', text: r.d }) : null)));
+        el('div', { class: 'o' }, r.text, r.n ? el('span', { class: 'n', text: r.n }) : null, r.d ? el('span', { class: 'd', text: r.d }) : null)));
     }
   }
 }
