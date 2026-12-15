@@ -8,7 +8,8 @@
  * 3. Interactive World Zone Explorer & Dedicated Region Subpages (`#/world/<zoneId>`)
  * 4. Dedicated Wiki Subpage (`#/archives`) with Sidebar Filters, In-Game Tooltips & 4 Central Compendium Areas (Items, NPCs, Quests, Lore)
  * 5. Standalone Embedded 3D Building Designer Subpage (`#/architect`) running directly in the browser without starting the game
- * 6. Simplified Game Launch Confirmation (`Eintritt nach Vaelith` - `Spiel jetzt starten?` - `Abbruch` / `Spiel starten`)
+ * 6. „Das Spiel“: Schaufenster-Seiten über Geschichte, Klassen, 3D-Welt, Karten, Bosse, Bauen und die drei Studios (`#/spiel[/<seite>]`)
+ * 7. Simplified Game Launch Confirmation (`Eintritt nach Vaelith` - `Spiel jetzt starten?` - `Abbruch` / `Spiel starten`)
  */
 
 import { vaelithI18n } from './vaelithI18n.js';
@@ -17,7 +18,9 @@ import { vaelithSoundscape } from './vaelithSoundscape.js';
 import { vaelithWeatherFX } from './vaelithWeatherFX.js';
 import { VaelithWikiController } from './vaelithWiki.js';
 import { VaelithArchitectController } from './vaelithArchitectPage.js';
-import { VAELITH_WORLD_ZONES, renderWorldZoneSubpage } from './vaelithWorldZones.js';
+import { VAELITH_WORLD_ZONES, renderWorldZoneSubpage, findZone, questsOf } from './vaelithWorldZones.js';
+import { vaelithShowcase, SHOWCASE_PAGES } from './vaelithShowcase.js';
+import portalDe from '../data/locales/de.js';
 import { itemCatalogue } from '../core/catalog/itemCatalogue.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
 import { npcCatalogue } from '../core/catalog/npcCatalogue.js';
@@ -41,9 +44,9 @@ export const HERO_SLIDES = [
   },
   {
     id: 'slide_depths',
-    chapter: 'DIE VERSUNKENE METROPOLE',
-    title: 'Das Leuchten von Kaelor',
-    narrative: 'Tief unter dem Gestein bricht die Finsternis auf. Wo andere nur Kälte und Tod vermuteten, erstreckt sich ein Ozean aus biolumineszenten Kristallkuppeln und glühenden Magma-Schmieden. Hier forschte dein Vater, hier suchte er nach einer Brücke zwischen Himmel und Tiefe. Doch Kaelor verkümmert ohne das Leben der Oberfläche.',
+    chapter: 'DIE STADT UNTER DEM STEIN',
+    title: 'Die Lampen von Uldrun',
+    narrative: 'Jenseits der stillen Station öffnet sich die Kristallhalle von Uldrun. Die Stadt unter dem Stein bleibt nur hell, weil ihre Bewohner reihum singen – doch seit zwei Jahrzehnten fehlt eine Stimme. Hier regierte einst König Ulrek, dein Vater, bevor er nach oben ging, um eine Brücke zwischen Himmel und Tiefe zu finden.',
     bgImage: 'assets/portal/underworld.jpg',
     weatherMode: 'underworld_embers',
   },
@@ -176,7 +179,23 @@ class VaelithPortalApp {
     if (mainRoute !== 'architect' && this.architect.isStudioMounted) {
       this.architect.unmountStudio();
     }
+    if (this.activeView === 'showcase') vaelithShowcase.unmount();
     this.wiki.hideTooltip();
+
+    if (mainRoute === 'spiel') {
+      this.activeView = 'showcase';
+      this.activeSection = 'spiel';
+      this.showcasePage = SHOWCASE_PAGES.some((p) => p.id === subParam) ? subParam : null;
+      this.stopHeroSlideshow();
+      vaelithWeatherFX.unmount();
+      const want = this.showcasePage;
+      vaelithShowcase.prepare(want).then(() => {
+        if (this.activeView !== 'showcase' || this.showcasePage !== want) return;
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+      return;
+    }
 
     if (mainRoute === 'archives') {
       this.activeView = 'archives';
@@ -209,7 +228,7 @@ class VaelithPortalApp {
       this.stopHeroSlideshow();
       this.render();
       window.scrollTo({ top: 0, behavior: 'instant' });
-      const zoneObj = VAELITH_WORLD_ZONES.find(z => z.id === subParam) || VAELITH_WORLD_ZONES[0];
+      const zoneObj = findZone(subParam);
       const canvas = document.getElementById('v-zone-weather-canvas');
       if (canvas) {
         vaelithWeatherFX.mount(canvas, zoneObj.weatherMode || 'veil_mist');
@@ -340,11 +359,14 @@ class VaelithPortalApp {
       mainHtml = `<main class="v-portal-viewport v-subpage-viewport">${this.architect.renderArchitectSubpage()}</main>`;
     } else if (this.activeView === 'zone') {
       mainHtml = `<main class="v-portal-viewport v-subpage-viewport">${renderWorldZoneSubpage(this.activeZoneId)}</main>`;
+    } else if (this.activeView === 'showcase') {
+      mainHtml = `<main class="v-portal-viewport v-subpage-viewport" id="vs-mount">${vaelithShowcase.render(this.showcasePage)}</main>`;
     } else {
       mainHtml = `
         <main class="v-portal-viewport">
           ${this.renderHeroSection()}
           ${this.renderWorldSection()}
+          ${vaelithShowcase.renderHomeTeaser()}
           ${this.renderSubpagesTeaserStrip()}
           ${this.renderSanctuarySection()}
         </main>
@@ -367,6 +389,8 @@ class VaelithPortalApp {
     } else if (this.activeView === 'home') {
       this.initHeroSlideshowAndWeather();
       this.setupScrollSpy();
+    } else if (this.activeView === 'showcase') {
+      vaelithShowcase.mount(document.getElementById('vs-mount'), this.showcasePage);
     }
   }
 
@@ -411,6 +435,16 @@ class VaelithPortalApp {
                   <span class="v-nav-link-main">${vaelithI18n.tp('nav.world')}</span>
                   <span class="v-nav-link-sub">Zonen & Regionen</span>
                 </a>
+              </li>
+              <li class="vs-nav-item">
+                <a href="#/spiel" class="v-nav-link ${this.activeSection === 'spiel' ? 'active' : ''}" data-nav="spiel">
+                  <span class="v-nav-link-main">The Game</span>
+                  <span class="v-nav-link-sub">Alles über das Spiel ▾</span>
+                </a>
+                <div class="vs-nav-drop">
+                  <a href="#/spiel" class="vs-nav-drop-all">🎮 Übersicht: Das Spiel</a>
+                  ${SHOWCASE_PAGES.map((p) => `<a href="#/spiel/${p.id}"><span>${p.icon}</span>${p.nav}</a>`).join('')}
+                </div>
               </li>
               <li>
                 <a href="#/archives" class="v-nav-link ${this.activeSection === 'archives' ? 'active' : ''}" data-nav="archives">
@@ -713,7 +747,7 @@ class VaelithPortalApp {
                 <div class="v-dmc-badge">☀️ HAUPTKATEGORIE: OBERWELT</div>
                 <h3 class="v-dmc-title">Ardun · Sonnenglanz & Bollwerk</h3>
                 <p class="v-dmc-desc">
-                  Weite Steppen, der Zufluchtsort Hallstein und die nebelverhangenen Wendelauen. Geprägt von Fachwerk, Quaderstein und wärmenden Schmiedefeuern.
+                  Die Provinzen der Oberwelt mit Burg Hallstein, den Wendelauen, dem Klangturm und Schauplätzen vom Welkmoor bis Stillfurt. Geprägt von Fachwerk, Quaderstein und wärmenden Schmiedefeuern.
                 </p>
                 <div class="v-dmc-footer">
                   <span class="v-dmc-count">🏛️ ${oberweltZones.length} Regionen</span>
@@ -730,9 +764,9 @@ class VaelithPortalApp {
               <div class="v-dmc-bg" style="background-image: linear-gradient(180deg, rgba(13,12,11,0.2) 0%, rgba(13,12,11,0.94) 100%), url('assets/portal/underworld.jpg');"></div>
               <div class="v-dmc-content">
                 <div class="v-dmc-badge">🔥 HAUPTKATEGORIE: UNTERWELT</div>
-                <h3 class="v-dmc-title">Kaelor · Kristallkuppeln & Tiefenglut</h3>
+                <h3 class="v-dmc-title">Uldrun · Kristallhalle & Tiefenwerke</h3>
                 <p class="v-dmc-desc">
-                  Biolumineszente Metropolen tief im Fels, Magmaschmieden und arkanes Vaelith-Geflecht. Meisterhafte Baukunst aus Obsidian und Mithril.
+                  Die Stadt unter dem Stein: Erzhalden, Königshallen, Kristallschmieden und Tiefenwerke, verbunden durch ein Netz alter Stationen. Davor die Schwelle – Archiv, Glutschächte und die stille Station.
                 </p>
                 <div class="v-dmc-footer">
                   <span class="v-dmc-count">🔮 ${unterweltZones.length} Regionen</span>
@@ -766,14 +800,14 @@ class VaelithPortalApp {
               class="v-world-filter-btn ${this.worldRealmFilter === 'vaelith' ? 'active' : ''}"
               onclick="window.vaelithPortal.setRealmFilter('vaelith')"
             >
-              ✨ Vaelith-Archiv & Geflecht (2)
+              ✨ Schwelle & Geflecht (${VAELITH_WORLD_ZONES.filter(z => z.realm === 'vaelith').length})
             </button>
           </div>
 
           <!-- Clickable Region Cards (Subcategories) with Comprehensive Info -->
           <div class="v-region-grid v-region-grid-interactive">
             ${zones.map(zone => {
-              const questCount = questCatalogue.getAll().filter(q => q.area === zone.questAreaKey).length;
+              const questCount = questsOf(zone).length;
               return `
                 <article
                   class="v-region-card v-region-card-clickable"
@@ -948,8 +982,8 @@ class VaelithPortalApp {
                       <div class="v-gat-item-row" onclick="window.vaelithPortal.openWikiQuest('${q.id}')">
                         <span class="v-gir-icon">📜</span>
                         <div class="v-gir-details">
-                          <strong class="v-gir-name">${q.title}</strong>
-                          <span class="v-gir-sub">Akt ${q.act || 1} · ${q.area || 'Hauptquest'}</span>
+                          <strong class="v-gir-name">${portalDe.quests?.[q.id]?.title || questCatalogue.getTitle(q) || q.title}</strong>
+                          <span class="v-gir-sub">Akt ${q.act || 1} · ${q.kind === 'main' ? 'Hauptquest' : 'Nebenquest'}</span>
                         </div>
                         <span class="v-wic-inspect-link">Details →</span>
                       </div>
@@ -980,10 +1014,10 @@ class VaelithPortalApp {
                       „Das Amulett aus Bernstein und Tiefenbasalt pulsiert in deiner Hand. Vor dir öffnet sich der zerrissene Schleier zweier Welten...“
                     </p>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                      <span class="v-rlp-chip">Akt I: Der Funke</span>
-                      <span class="v-rlp-chip">Akt II: Die Grenze</span>
-                      <span class="v-rlp-chip">Akt III: Kaelor</span>
-                      <span class="v-rlp-chip">Akt IV: Die Tiefe</span>
+                      <a class="v-rlp-chip" href="#/spiel/geschichte">Teil I: Das Vermächtnis</a>
+                      <a class="v-rlp-chip" href="#/spiel/geschichte">Teil II: Die vergessene Vergangenheit</a>
+                      <a class="v-rlp-chip" href="#/spiel/geschichte">Akt III: Die verborgene Welt</a>
+                      <a class="v-rlp-chip" href="#/spiel/geschichte">Akt IV: Uldrun</a>
                     </div>
                   </div>
                 </div>
@@ -1103,7 +1137,7 @@ class VaelithPortalApp {
               <div class="v-sng-icon">⚔️</div>
               <h3 class="v-sng-title">Koop-Expeditionen in die Vaelith-Risse</h3>
               <p class="v-sng-text">
-                Schließe dich mit bis zu 4 Spielern zusammen, um die instanziierten Archiv und versiegelten Erbauer-Gewölbe von Kaelor zu erkunden und R6-Resonanzsteine zu bergen.
+                Schließe dich mit bis zu 4 Spielern zusammen, um die instanziierten Archiv und versiegelten Erbauer-Gewölbe von Uldrun zu erkunden und R6-Resonanzsteine zu bergen.
               </p>
               <span class="v-sng-badge progress">⚡ In Entwicklung</span>
             </div>
@@ -1113,7 +1147,7 @@ class VaelithPortalApp {
               <div class="v-sng-icon">⚖️</div>
               <h3 class="v-sng-title">Reichsweiter Live-Marktplatz</h3>
               <p class="v-sng-text">
-                Wirtschaftssimulation und freier Handel: Verkaufe geerntete Oberwelt-Hölzer und Getreide an Handwerker in Kaelor oder handle seltene Dunkelstahl-Waffen mit dynamischen Wechselkursen.
+                Wirtschaftssimulation und freier Handel: Verkaufe geerntete Oberwelt-Hölzer und Getreide an Handwerker in Uldrun oder handle seltene Dunkelstahl-Waffen mit dynamischen Wechselkursen.
               </p>
               <span class="v-sng-badge concept">💡 Konzept & Marktrechner</span>
             </div>
@@ -1136,6 +1170,7 @@ class VaelithPortalApp {
             <div style="display:flex; gap:24px; font-size:13px; flex-wrap:wrap;">
               <a href="#/awakening" style="color:var(--v-text-secondary); text-decoration:none;">The Awakening</a>
               <a href="#/world" style="color:var(--v-text-secondary); text-decoration:none;">The World</a>
+              <a href="#/spiel" style="color:var(--v-text-secondary); text-decoration:none;">The Game (Das Spiel)</a>
               <a href="#/archives" style="color:var(--v-text-secondary); text-decoration:none;">The Archives (Wiki)</a>
               <a href="#/architect" style="color:var(--v-text-secondary); text-decoration:none;">The Architect (3D-Studio)</a>
               <a href="#/sanctuary" style="color:var(--v-text-secondary); text-decoration:none;">The Sanctuary</a>
@@ -1145,7 +1180,7 @@ class VaelithPortalApp {
 
           <div class="v-footer-bottom">
             <span>© 2026 Vaelith – The Fractured Veil · Offizielles Webportal & Spielarchitektur</span>
-            <span>EmberEngine v2.0 · 1.122+ Items · Live 3D WebGL Studio</span>
+            <span>EmberEngine v2.0 · ${itemCatalogue.getAll().length.toLocaleString('de-DE')} Items · ${SHOWCASE_PAGES.map((p) => `<a href="#/spiel/${p.id}" style="color:inherit; text-decoration:none;">${p.nav}</a>`).join(' · ')}</span>
           </div>
         </div>
       </footer>
