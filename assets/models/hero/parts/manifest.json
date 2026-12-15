@@ -1,0 +1,32 @@
+{
+ "base_shirt_f": {
+  "verts": 6748,
+  "tris": 13408,
+  "kb": 706
+ },
+ "base_shirt_m": {
+  "verts": 6934,
+  "tris": 13784,
+  "kb": 741
+ },
+ "base_shoes_f": {
+  "verts": 2418,
+  "tris": 4834,
+  "kb": 283
+ },
+ "base_shoes_m": {
+  "verts": 2490,
+  "tris": 4972,
+  "kb": 285
+ },
+ "base_trousers_f": {
+  "verts": 2082,
+  "tris": 4194,
+  "kb": 187
+ },
+ "base_trousers_m": {
+  "verts": 2124,
+  "tris": 4280,
+  "kb": 185
+ }
+}

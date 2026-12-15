@@ -12,7 +12,21 @@
 import * as THREE from 'three';
 import { G } from '../core/G.js';
 import { applyHeroRim, applyHeroRimDeep } from './heroMarker.js';
-import { LOOKS, hasCharacterAssets, loadCharacter } from '../engine/characters/characterKit.js';
+import { LOOKS, HERO_LOOKS, hasCharacterAssets, loadCharacter } from '../engine/characters/characterKit.js';
+import { HeroOutfit } from './hero/outfit.js';
+import { PARTS, PART_SLOTS, DEFAULT_PARTS, LEGACY_PARTS, partFile, partLook } from '../data/hero/parts.js';
+import { createDyeMaterial, setDye, tickDye } from './hero/dye.js';
+
+/** Darstellungsangaben eines Gegenstands für setEquipment (Färbung, Leuchten, Seltenheit). */
+export function visualOpts(item) {
+  const v = item?.visual || {};
+  return { tint: v.tint, rarity: item?.rarity, dye: v.dye, glow: v.glow, glowI: v.glowI, flow: v.flow };
+}
+/** Schlüssel, an dem sich eine sichtbare Änderung erkennen lässt. */
+export function visualKey(item) {
+  const v = item?.visual;
+  return v?.model ? `${v.model}|${v.tint || ''}|${item.rarity}|${JSON.stringify(v.dye || '')}|${v.glow || ''}` : '';
+}
 
 export const SOCKETS = ['socket_weapon_R', 'socket_offhand_L', 'socket_helm', 'socket_shoulder_L', 'socket_shoulder_R', 'socket_chest'];
 /** Item slot → socket bone(s). Shoulder visual ids ('shoulder_c') attach as a pair (_L + _R). */
@@ -67,6 +81,20 @@ export class PlayerModel {
   /** Load the GLB if present, else build the procedural fallback. Resolves when ready. */
   async load() {
     // E3: Quaternius-Figur aus dem Charakter-Baukasten (bevorzugt), sonst altes Helden-GLB, sonst prozedural
+    // Spielfigur-Überarbeitung: Grundkörper mit Kleidung und Rüstung aus Teilen (bevorzugt)
+    const hero = HERO_LOOKS[this.cls];
+    if (hero && G.assets.has('assets/models/characters/' + hero.body + '.glb') && G.settings?.get?.('legacyHeroModel') !== true) {
+      try {
+        this._fromCharacter(await loadCharacter({ ...hero, id: 'hero_' + this.cls }));
+        await this.equipStarter();
+        return this;
+      } catch (e) {
+        console.warn(`[playerModel] Heldenkörper für ${this.cls} fehlgeschlagen, nutze alten Baukasten`, e);
+        this.outfit = null;
+        this.root.clear();
+        this.flashMats = []; this.ownedMaterials = []; this.sockets = {};
+      }
+    }
     const look = LOOKS[this.cls];
     if (hasCharacterAssets(look) && G.settings?.get?.('legacyHeroModel') !== true) {
       try {
@@ -145,6 +173,15 @@ export class PlayerModel {
     });
     this.sockets = { ...ch.sockets };
     this.headgear = obj.getObjectByName('Male_Ranger_Head_Hood') || obj.getObjectByName('Female_Ranger_Head_Hood') || null;
+    if (ch.look?.hero) {
+      this.outfit = new HeroOutfit(obj, ch.look.hero);
+      this.outfit.onMesh = (mesh, m) => {
+        applyHeroRim(m);
+        this.flashMats.push({ m, base: m.emissive.clone(), baseI: m.emissiveIntensity ?? 1 });
+      };
+      this.outfit.onDrop = (m) => { this.flashMats = this.flashMats.filter((f) => f.m !== m); };
+      this.headgear = null;
+    }
     this.root.add(obj);
     this.mixer = new THREE.AnimationMixer(obj);
     this.actions = {};
@@ -302,7 +339,49 @@ export class PlayerModel {
   /** Attach the class starter gear (by slot, from STARTER_GEAR). */
   async equipStarter() {
     const gear = STARTER_GEAR[this.cls] || {};
-    await Promise.all(Object.entries(gear).map(([slot, id]) => this.setEquipment(slot, id)));
+    const jobs = Object.entries(gear).map(([slot, id]) => this.setEquipment(slot, id));
+    if (this.outfit) for (const slot of PART_SLOTS) if (!this.outfit.worn[slot] && DEFAULT_PARTS[slot]) jobs.push(this.setEquipment(slot, null));
+    await Promise.all(jobs);
+  }
+
+  /** Teile-Pfad (Heldenkörper): Teil aus dem Katalog, ein alter equipment.glb-Name über LEGACY_PARTS, sonst Grundkleidung. */
+  async _setPart(slot, visualId, opts) {
+    const id = visualId && (PARTS[visualId] ? visualId : LEGACY_PARTS[visualId]);
+    const sockets = SLOT_SOCKETS[slot];
+    if (visualId && !id && sockets) {
+      // noch kein Teil für dieses alte Modell: starr am Sockel wie bisher, darunter die Grundkleidung
+      const ok = await this._setRigid(slot, visualId, opts);
+      if (DEFAULT_PARTS[slot]) await this.outfit.set(slot, DEFAULT_PARTS[slot]);
+      else await this.outfit.set(slot, null);
+      this.outfit.hairHidden = slot === 'helm' ? ok : this.outfit.hairHidden;
+      this.outfit._refresh();
+      return ok;
+    }
+    if (sockets) for (const s of sockets) this.detach(s);
+    if (slot === 'helm') this.outfit.hairHidden = false;
+    const show = id || DEFAULT_PARTS[slot] || null;
+    const ok = await this.outfit.set(slot, show, opts && (opts.dye || opts.glow) ? opts : null);
+    if (id) this.equipment[slot] = visualId; else delete this.equipment[slot];
+    return ok;
+  }
+
+  /** Starres Teil aus dem Katalog (Waffe, Schild) mit Färbematerial am Sockel. */
+  async _setRigidPart(slot, id, opts) {
+    const sockets = SLOT_SOCKETS[slot];
+    const token = (this._equipToken[slot] = (this._equipToken[slot] || 0) + 1);
+    const gltf = await G.assets.loadGLB(partFile(id), { force: true }).catch(() => null);
+    if (!gltf || token !== this._equipToken[slot]) return false;
+    const o = gltf.scene.clone(true);
+    const m = createDyeMaterial(partLook(id, opts && (opts.dye || opts.glow) ? opts : null));
+    o.traverse((x) => { if (x.isMesh) { x.material = m; x.castShadow = true; } });
+    o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1);
+    o.userData.noHeroRim = true;
+    applyHeroRim(m);
+    this.attach(sockets[0], o);
+    this.flashMats.push({ m, base: m.emissive.clone(), baseI: m.emissiveIntensity ?? 1 });
+    o.userData.ownMaterial = m;
+    this.equipment[slot] = id;
+    return true;
   }
 
   /**
@@ -313,6 +392,12 @@ export class PlayerModel {
    * the visual is shown. Concurrent calls for one slot: the latest wins.
    */
   async setEquipment(slot, visualId = null, opts = {}) {
+    if (this.outfit && PART_SLOTS.includes(slot)) return this._setPart(slot, visualId, opts);
+    if (this.outfit && visualId && PARTS[visualId]?.rigid) return this._setRigidPart(slot, visualId, opts);
+    return this._setRigid(slot, visualId, opts);
+  }
+
+  async _setRigid(slot, visualId = null, opts = {}) {
     const sockets = SLOT_SOCKETS[slot];
     if (!sockets) return false;
     const token = (this._equipToken[slot] = (this._equipToken[slot] || 0) + 1);
@@ -355,7 +440,16 @@ export class PlayerModel {
   async applyEquipment(equipment) {
     const has = equipment && Object.values(equipment).some((it) => it && it.visual && it.visual.model);
     if (!has) return this.equipStarter();
-    await Promise.all(Object.keys(SLOT_SOCKETS).map((slot) => this.setEquipment(slot, equipment[slot]?.visual?.model || null, { tint: equipment[slot]?.visual?.tint, rarity: equipment[slot]?.rarity })));
+    const slots = new Set([...Object.keys(SLOT_SOCKETS), ...(this.outfit ? PART_SLOTS : [])]);
+    await Promise.all([...slots].map((slot) => this.setEquipment(slot, equipment[slot]?.visual?.model || null, visualOpts(equipment[slot]))));
+  }
+
+  /** Farben eines getragenen Teils ändern, ohne es neu zu laden (Färben, Outfit-Studio). */
+  recolor(slot, look) {
+    if (this.outfit?.worn[slot]) return this.outfit.recolor(slot, look);
+    const o = this.attached[SLOT_SOCKETS[slot]?.[0]];
+    const m = o?.userData.ownMaterial;
+    if (m && this.equipment[slot]) setDye(m, partLook(this.equipment[slot], look));
   }
 
   _updateHeadgear() { if (this.headgear) this.headgear.visible = !this.equipment.helm; }
@@ -379,6 +473,7 @@ export class PlayerModel {
     if (o) {
       o.parent?.remove(o);
       delete this.attached[socket];
+      if (o.userData.ownMaterial) { this.flashMats = this.flashMats.filter((f) => f.m !== o.userData.ownMaterial); o.userData.ownMaterial.dispose(); }
       // free the rim copies made in attach() (the cached originals stay untouched)
       o.traverse((c) => { if (c.isMesh && c.userData.heroRimCloned) { for (const m of Array.isArray(c.material) ? c.material : [c.material]) m.dispose(); } });
     }
@@ -491,6 +586,7 @@ export class PlayerModel {
   }
 
   update(dt) {
+    if (this.outfit) tickDye();
     if (this.mixer) this.mixer.update(dt);
     else if (this.rig) this._animateFallback(dt);
     // flash decay + persistent glow (eased)

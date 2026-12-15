@@ -9,10 +9,11 @@
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { getClass } from '../../data/classes.js';
+import { visualOpts, visualKey } from '../../entities/playerModel.js';
 
 const TAU = Math.PI * 2;
 const FOV = 20;
-const VISUAL_SLOTS = ['weapon', 'offhand', 'helm', 'chest', 'shoulders'];
+const VISUAL_SLOTS = ['weapon', 'offhand', 'helm', 'chest', 'shoulders', 'legs', 'boots', 'gloves', 'belt'];
 /** Platz → Knochen; bei zwei Namen gewinnt der, der dem Feld am Bildschirm näher liegt. y: Versatz, f: Höhe ohne Knochen. */
 const JOINTS = {
   helm: { b: ['Head'], y: 0.1, f: 0.94 }, amulet: { b: ['neck_01'], y: -0.03, f: 0.82 }, shoulders: { b: ['upperarm_l', 'upperarm_r'], f: 0.8 },
@@ -114,7 +115,7 @@ function stoneTexture() {
 }
 
 const _v = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3();
-const keyOf = (it) => (it?.visual?.model ? `${it.visual.model}|${it.visual.tint || ''}|${it.rarity}` : '');
+const keyOf = visualKey;
 
 export class HeroStage {
   constructor() {
@@ -315,7 +316,7 @@ export class HeroStage {
       const it = eq[s], k = keyOf(it);
       if (this.worn[s] === k) continue;
       this.worn[s] = k;
-      m.setEquipment(s, it?.visual?.model || null, { tint: it?.visual?.tint, rarity: it?.rarity });
+      m.setEquipment(s, it?.visual?.model || null, visualOpts(it));
     }
   }
 

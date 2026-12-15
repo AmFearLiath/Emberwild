@@ -33,3 +33,6 @@ node_modules/
 Thumbs.db
 desktop.ini
 *.log
+
+# --- Helden-Teile: Vorschaubilder aus tools/hero/build_parts.py ---
+scratch/hero_preview/

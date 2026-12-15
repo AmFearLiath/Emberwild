@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { keyboardMovement } from '../engine/camera/viewCamera.js';
 import { G } from '../core/G.js';
-import { PlayerModel } from './playerModel.js';
+import { PlayerModel, visualOpts } from './playerModel.js';
 import { createHeroRing } from './heroMarker.js';
 import { HeroXray } from '../render/heroXray.js';
 import { groundY } from '../world/ground.js';
@@ -88,7 +88,7 @@ export class Player {
     this.light.set({ enabled: false });
     G.spatial.add(this);
     // visible equipment (Brief #35): mirror equip/unequip events of the inventory on the model
-    G.events.on('item:equipped', ({ slot, item } = {}) => { this.model?.setEquipment(slot, item?.visual?.model || null, { tint: item?.visual?.tint, rarity: item?.rarity }); });
+    G.events.on('item:equipped', ({ slot, item } = {}) => { this.model?.setEquipment(slot, item?.visual?.model || null, visualOpts(item)); });
     G.events.on('item:unequipped', ({ slot } = {}) => { this.model?.setEquipment(slot, null); });
     G.save.addWriter((c) => {
       if (!G.world.current || G.state === 'menu') return;

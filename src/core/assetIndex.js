@@ -16,6 +16,8 @@ export const ASSET_INDEX = [
   'assets/models/characters/male_ranger.glb',
   'assets/models/characters/orc_female.glb',
   'assets/models/characters/orc_male.glb',
+  'assets/models/characters/body_m.glb',
+  'assets/models/characters/body_f.glb',
   'assets/models/env_belltower.glb',
   'assets/models/env_catacombs.glb',
   'assets/models/env_fields.glb',

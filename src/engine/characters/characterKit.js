@@ -39,6 +39,16 @@ export const LOOKS = {
   gravecaller: { body: 'male_peasant', tint: 0x8fa27c, accent: 0xd8cfb4, height: 1.8 },
 };
 
+/**
+ * Heldenkörper (Spielfigur-Überarbeitung): der ganze Quaternius-Grundkörper mit Kopf; Kleidung und Rüstung kommen als
+ * eigene Teile darüber (src/entities/hero/outfit.js). hero = Körpergeschlecht der Teile ('m' | 'f').
+ */
+export const HERO_LOOKS = {
+  ironclad: { body: 'body_m', head: null, hero: 'm', clips: SWORD_CLIPS, height: 1.81, hair: { from: 'orc_male', mesh: 'Orc_Male_Hair', color: 0x3a2418 } },
+  hexweaver: { body: 'body_f', head: null, hero: 'f', height: 1.74, hair: { from: 'elf_female', mesh: 'Elf_Female_Hair', color: 0x241a20 } },
+  gravecaller: { body: 'body_m', head: null, hero: 'm', height: 1.81, hair: { from: 'elf_male', mesh: 'Elf_Male_Hair', color: 0x1c1814 } },
+};
+
 /** Sockel: Name → [Knochen, Position, Rotation (Euler XYZ)]. Werte gelten für das Quaternius-Skelett (cm-Knochen). */
 const SOCKETS = {
   // hand_r: Finger entlang +Y, Zeigefinger +Z, Daumen −X → Klinge (Ausrüstung +Y) ragt entlang +Z aus der Faust
@@ -183,8 +193,8 @@ function headFor(look) {
  */
 async function attachHead(scene, look) {
   const head = headFor(look);
-  if (!head) return;
-  await bindParts(scene, head);
+  if (!head && !look.hero) return;
+  if (head) await bindParts(scene, head);
   const hair = hairFor(look);
   if (hair) {
     const [m] = await bindParts(scene, hair.from, [hair.mesh]);
@@ -252,7 +262,7 @@ export async function loadCharacter(lookIdOrLook) {
   scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   if (look.scale && look.scale !== 1) scene.scale.setScalar(look.scale);
   fitSkinnedBounds(scene);   // feste Hüllkugel statt frustumCulled = false (Leistung, siehe skinnedBounds.js)
-  return { scene, clips, sockets, meta: { height: (look.height || 1.8) * (look.scale || 1), speed_Run: 4.2, speed_Walk: 1.6 } };
+  return { scene, clips, sockets, look, meta: { height: (look.height || 1.8) * (look.scale || 1), speed_Run: 4.2, speed_Walk: 1.6 } };
 }
 
 // ------------------------------------------------------------------------------------------------ Dorfbewohner
