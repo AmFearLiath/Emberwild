@@ -31,7 +31,7 @@ const nf = (n) => Number(n || 0).toLocaleString(G.i18n?.getLocale?.() === 'en' ?
 export class Hud {
   init() {
     arcaneEffects.init();
-    loadCSS('hud', './src/ui/styles/hud.css?v=7');
+    loadCSS('hud', './src/ui/styles/hud.css?v=9');
     this.scale = 1;
     this.showsLevelUp = true;   // progression skips its fallback banner
     this.fakeBar = null;

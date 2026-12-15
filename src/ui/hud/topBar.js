@@ -19,7 +19,7 @@ const nf = (n) => Number(n || 0).toLocaleString(G.i18n?.getLocale?.() === 'en' ?
 
 export class TopBar {
   constructor() {
-    loadCSS('top-bar', './src/ui/styles/topBar.css?v=2');
+    loadCSS('top-bar', './src/ui/styles/topBar.css?v=3');
 
     // Tageszeit
     this.clockIconEl = el('span', { class: 'ewk-clock-icon day' });
@@ -50,8 +50,9 @@ export class TopBar {
       roots({
         w: 1000, h: 120, from: 'top', seed: 17, knots: 6, tone: 'ember', wrapCls: 'ewk-top-roots',
         anchors: [
-          { x: 46, y: 2, a: 158, len: 110, w: 13, depth: 2 }, { x: 60, y: 14, a: 118, len: 84, w: 9, depth: 2 },
-          { x: 954, y: 2, a: 22, len: 110, w: 13, depth: 2 }, { x: 940, y: 14, a: 62, len: 84, w: 9, depth: 2 },
+          // an den Enden direkt aus der Leiste heraus, eng an ihrer Flanke entlang
+          { x: 70, y: 4, a: 160, len: 92, w: 13, depth: 2 }, { x: 84, y: 20, a: 124, len: 70, w: 9, depth: 2 },
+          { x: 930, y: 4, a: 20, len: 92, w: 13, depth: 2 }, { x: 916, y: 20, a: 56, len: 70, w: 9, depth: 2 },
           { x: 210, y: 42, a: 100, len: 44, w: 6, depth: 1 }, { x: 790, y: 42, a: 80, len: 44, w: 6, depth: 1 },
           { x: 470, y: 44, a: 96, len: 26, w: 5, depth: 1 }, { x: 530, y: 44, a: 84, len: 26, w: 5, depth: 1 },
         ],

@@ -4,7 +4,7 @@
 #crisis-banner {
   position: fixed;
   left: 50%;
-  bottom: calc(194px * var(--hud-s, 1));   /* über Actionbar und Interaktionshinweis */
+  bottom: calc(206px * var(--hud-s, 1));   /* über Actionbar und Interaktionshinweis */
   z-index: 10;
   display: none;
   width: clamp(330px, 34vw, 470px);

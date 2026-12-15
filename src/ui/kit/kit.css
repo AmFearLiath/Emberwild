@@ -211,7 +211,7 @@ body.ew-low-hp .ewk-fx-vignette { opacity: 1; animation: ewkVignette 1.15s ease-
 .ewk-got { animation: ewkGot .5s ease-out; }
 
 /* ------------------------------------------------------------------ Hinweis & Zielmarke */
-.ewk-prompt { position: fixed; left: 50%; bottom: calc(150px * var(--hud-s, 1)); z-index: 40; display: none; align-items: center; gap: 9px; pointer-events: none; white-space: nowrap;
+.ewk-prompt { position: fixed; left: 50%; bottom: calc(108px * var(--hud-s, 1));   /* direkt über den Flügeln der Actionbar */ z-index: 40; display: none; align-items: center; gap: 9px; pointer-events: none; white-space: nowrap;
   padding: 4px 16px 4px 5px; border-radius: 99px; transform: translateX(-50%); color: #f4e2bc; font: 600 14px/1.2 var(--font-display); letter-spacing: .04em; text-shadow: 0 1px 2px #000;
   background: radial-gradient(ellipse 70% 120% at 15% 50%, rgba(255, 140, 50, .22), transparent 70%), rgba(14, 10, 7, .84);
   box-shadow: 0 0 0 1px #000, 0 0 0 2px rgba(196, 148, 86, .55), 0 6px 16px rgba(0, 0, 0, .6); }

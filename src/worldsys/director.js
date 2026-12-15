@@ -22,7 +22,7 @@ export class AIDirector {
   }
 
   init() {
-    loadCSS('director-crisis', './src/ui/styles/director.css?v=5');
+    loadCSS('director-crisis', './src/ui/styles/director.css?v=6');
     this._buildBanner();
     G.director = this;
 

@@ -28,9 +28,9 @@
 /* ------------------------------------------------------------------ Sockel */
 #hud .ewk-bar {
   position: relative;
-  min-width: 560px;
+  min-width: 620px;
   box-sizing: border-box;
-  padding: 8px 20px 18px;
+  padding: 8px 40px 18px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -94,7 +94,7 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  margin: -27px -2px 2px;
+  margin: -27px -20px 2px;
   height: 46px;
 }
 #hud .ewk-bar-wing {
@@ -150,12 +150,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
   pointer-events: none;
 }
-#hud .ewk-bar-cons { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
-#hud .ewk-bar-div { margin: 4px 2px; }
-#hud .ewk-bar-skills { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
+#hud .ewk-bar-cons { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+#hud .ewk-bar-div { margin: 4px 4px; }
+#hud .ewk-bar-skills { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
 #hud .ewk-bar .ewk-slot.s-skill { --sz: 44px; }
 #hud .ewk-bar .ewk-slot.hidden { display: none; }
 #hud .hud-scroll-host { display: flex; align-items: center; }
@@ -209,13 +209,17 @@ body.ew-fx-levelup #hud .ewk-bar-crest { animation: ewkCrestLevel 2.2s ease-out;
 /* --------------------------------------------------------------------------
    Buffs / Debuffs Row (Centered above the Actionbar)
    -------------------------------------------------------------------------- */
-#hud .hud-buffs {
+#hud .hud-buffs {   /* über dem Sockel, außerhalb des Flusses – der Sockel bleibt bündig mit der Bildkante */
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 48px);   /* über Flügeln und Interaktionshinweis */
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-bottom: 10px;
   min-height: 36px;
+  white-space: nowrap;
   pointer-events: none;
 }
 #hud .hud-buff-group {
