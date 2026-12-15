@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Obere Leiste (#crown-hud-bar, src/ui/hud/topBar.js): hängt an der oberen Bildkante wie gewachsen – Leder in Eisen
+   und Bronze, perspektivisch nach unten verjüngt, gehalten von Wurzeln mit Glutadern und Runenknoten.
+   Bausteine aus src/ui/kit/kit.css (Medaillon, Wurzeln, Runenzeile, Trenner).
+   ========================================================================== */
+
+#crown-hud-bar.ewk-topbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 15;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 34px 5px 26px;
+  transform: translateX(-50%) scale(var(--hud-s, 1));
+  transform-origin: 50% 0;
+  color: var(--ewk-ink, #f4e6c8);
+  font-family: var(--font-display);
+  pointer-events: auto;
+  user-select: none;
+  isolation: isolate;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+#crown-hud-bar.ewk-topbar.visible { display: flex; }
+body:has(#boss-bar.show) #crown-hud-bar { visibility: hidden; }
+
+/* Haut: oben bündig mit der Bildkante, unten abgerundet und schmaler */
+.ewk-top-skin {
+  position: absolute;
+  inset: -2px 0 0;
+  z-index: -1;
+  border-radius: 0 0 24px 24px;
+  transform: perspective(240px) rotateX(-13deg);
+  transform-origin: 50% 0;
+  background:
+    radial-gradient(ellipse 40% 90% at 50% 120%, rgba(255, 140, 50, 0.2), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% -30%, rgba(0, 0, 0, 0.7), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.5) 100%),
+    var(--tw-leather, none) 0 0 / 220px 220px,
+    #16100b;
+  box-shadow:
+    inset 0 0 0 1px #050302,
+    inset 0 0 0 4px #2b2d31,
+    inset 0 -1px 0 4px rgba(255, 232, 200, 0.1),
+    inset 0 0 0 5px #0b0806,
+    inset 0 0 0 6.5px rgba(196, 140, 74, 0.72),
+    inset 0 0 0 8px #0e0906,
+    inset 0 -10px 20px rgba(0, 0, 0, 0.5),
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(255, 120, 40, 0.06);
+}
+.ewk-top-skin::after { /* Glutlinie an der Unterkante */
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 170, 80, 0.65) 30%, rgba(255, 238, 190, 0.9) 50%, rgba(255, 170, 80, 0.65) 70%, transparent);
+  filter: blur(0.4px);
+}
+.ewk-top-roots { left: -70px; right: -70px; top: -2px; height: 120px; z-index: -2; }
+/* Runenanhänger unter der Mitte: von zwei Wurzeln gehalten, glimmt und dreht sich langsam */
+.ewk-top-pendant { position: absolute; left: 50%; top: calc(100% + 8px); width: 28px; height: 28px; margin-left: -14px; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, #2a1a0f 45%, #0d0805 72%); box-shadow: 0 0 0 1.5px #b07a40, 0 0 0 3px #140b05, 0 3px 8px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 130, 40, 0.35); }
+.ewk-top-pendant svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: ewkSpin 40s linear infinite reverse; }
+.ewk-top-pendant b { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #fff2c8, #ff9a3a 50%, #5a1c04); box-shadow: 0 0 10px #ff8a2a, 0 0 0 1px #160903; animation: ewkBreath 3.2s ease-in-out infinite; }
+body.ew-in-combat .ewk-top-pendant b { animation-duration: 1.1s; }
+.ewk-top-runes { position: absolute; left: 70px; right: 70px; bottom: 2px; gap: 24px; opacity: 0.45; z-index: 1; }
+.ewk-top-runes span { width: 5px; height: 7px; }
+.ewk-topbar .ewk-motes i { bottom: 10%; }
+
+/* Ranken an den Enden entlang der Bildkante */
+.ewk-top-claw {
+  position: absolute;
+  top: 7px;
+  width: 74px;
+  height: 14px;
+  background: var(--tw-flourish) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+  opacity: 0.9;
+  pointer-events: none;
+}
+.ewk-top-claw.l { left: -64px; transform: scaleX(-1); }
+.ewk-top-claw.r { right: -64px; }
+.ewk-top-claw::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 3px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #fff2c8, #e8862e 55%, #4a1704);
+  box-shadow: 0 0 7px rgba(255, 146, 52, 0.85), 0 0 0 1px #160903;
+}
+
+/* ------------------------------------------------------------------ Tageszeit */
+.ewk-clock { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; cursor: default; }
+.ewk-clock .ewk-medal { --ms: 30px; }
+.ewk-clock.phase-dawn { --ring-c: #ffa766; } .ewk-clock.phase-day { --ring-c: #ffd56e; } .ewk-clock.phase-dusk { --ring-c: #ff7a52; } .ewk-clock.phase-night { --ring-c: #8ec4ff; }
+.ewk-clock .ewk-medal { --ring-c: inherit; }
+.ewk-clock.phase-night .ewk-m-core { background: radial-gradient(circle at 40% 30%, #1f3150, #0a0d16 76%); }
+.ewk-clock-icon { width: 14px; height: 14px; display: inline-flex; }
+.ewk-clock-icon svg { width: 100%; height: 100%; display: block; }
+.ewk-clock-icon.day { color: #ffd97d; filter: drop-shadow(0 0 5px rgba(255, 214, 108, 0.75)); }
+.ewk-clock-icon.night { color: #a6d3ff; filter: drop-shadow(0 0 5px rgba(130, 192, 255, 0.75)); }
+.ewk-clock-meta { display: flex; flex-direction: column; line-height: 1.12; }
+.ewk-clock-top { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.ewk-clock-top i { color: #8c6e4b; font-style: normal; font-size: 11px; }
+.ewk-clock-time { font: 700 13px/1 Consolas, var(--font-mono); letter-spacing: 0.04em; color: #fff4d8; text-shadow: 0 1px 2px #000; }
+.ewk-clock-day { font: 700 10.5px/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: #e9c472; }
+.ewk-clock-phase { font: italic 11px/1.2 var(--font-body); color: #bba587; white-space: nowrap; }
+.ewk-top-div { margin: 9px 4px 12px; }
+
+/* ------------------------------------------------------------------ Rohstoffe */
+.ewk-res-group { position: relative; z-index: 1; display: flex; align-items: center; gap: 3px; }
+.ewk-res-sep { width: 4px; height: 4px; transform: rotate(45deg); background: rgba(214, 160, 92, 0.45); flex: none; }
+.ewk-res { --rc: 255, 200, 110; position: relative; display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 5px; border-radius: 6px; cursor: default; transition: background 0.2s, transform 0.15s; }
+.ewk-res[data-res-key="wood"] { --rc: 222, 158, 96; } .ewk-res[data-res-key="stone"] { --rc: 200, 196, 186; } .ewk-res[data-res-key="iron"] { --rc: 160, 196, 222; }
+.ewk-res[data-res-key="essence"] { --rc: 190, 140, 255; } .ewk-res[data-res-key="food"] { --rc: 200, 224, 120; } .ewk-res[data-res-key="gold"] { --rc: 255, 214, 100; }
+.ewk-res:hover { background: radial-gradient(ellipse at 30% 50%, rgba(var(--rc), 0.18), transparent 75%); }
+.ewk-res-icon { position: relative; width: 22px; height: 22px; display: grid; place-items: center; flex: none; }
+.ewk-res-icon::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--rc), 0.28), transparent 70%); }
+.ewk-res-icon svg { position: relative; width: 18px; height: 18px; display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)); }
+.ewk-res-meta { display: flex; flex-direction: column; line-height: 1.08; }
+.ewk-res-name { font: 600 8.5px/1.2 var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: #c3a77e; white-space: nowrap; }
+.ewk-res-val { font: 700 13.5px/1.1 var(--font-body); color: #fff4db; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ewk-res.ewk-got .ewk-res-val { color: #fff; text-shadow: 0 0 10px rgba(var(--rc), 0.9), 0 1px 3px #000; }
+.ewk-res-delta {
+  position: absolute; top: 100%; left: 50%; z-index: 5; pointer-events: none; white-space: nowrap;
+  font: 700 12.5px/1 var(--font-display); letter-spacing: 0.04em;
+  animation: ewkResDelta 1.45s ease-out forwards;
+}
+.ewk-res-delta.gain { color: #ffe08a; text-shadow: 0 0 8px rgba(255, 190, 70, 0.7), 0 1px 3px #000; }
+.ewk-res-delta.loss { color: #ff7a5c; text-shadow: 0 0 8px rgba(231, 76, 60, 0.6), 0 1px 3px #000; }
+@keyframes ewkResDelta { 0% { opacity: 0; transform: translate(-50%, -4px) scale(0.85); } 15% { opacity: 1; transform: translate(-50%, 6px) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, 26px) scale(1); } }
+
+/* ------------------------------------------------------------------ Herabwachsen */
+.ewk-topbar.ewk-grow .ewk-top-skin { animation: ewkTopGrow 0.75s cubic-bezier(.2, .9, .25, 1.1) both; }
+.ewk-topbar.ewk-grow .ewk-top-pendant { animation: ewkTopItem 0.6s ease-out 0.8s both; }
+.ewk-topbar.ewk-grow .ewk-top-roots { animation: ewkTopRoots 1.1s cubic-bezier(.2, .8, .3, 1) 0.3s both; transform-origin: 50% 0; }
+.ewk-topbar.ewk-grow .ewk-res, .ewk-topbar.ewk-grow .ewk-clock { animation: ewkTopItem 0.45s ease-out both; animation-delay: calc(0.35s + var(--i, 0) * 0.05s); }
+@keyframes ewkTopGrow { 0% { transform: perspective(240px) rotateX(-13deg) translateY(-110%); } 100% { transform: perspective(240px) rotateX(-13deg); } }
+@keyframes ewkTopRoots { 0% { transform: scale(0.4, 0.05); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ewkTopItem { 0% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; transform: none; } }
+
+/* Zustände */
+body.ew-in-combat .ewk-top-skin::after { background: linear-gradient(90deg, transparent, rgba(255, 120, 40, 0.85) 25%, rgba(255, 238, 190, 1) 50%, rgba(255, 120, 40, 0.85) 75%, transparent); }
+
+@media (max-width: 1100px) {
+  .ewk-res-name { display: none; }
+  .ewk-res { padding-inline: 4px 6px; }
+}

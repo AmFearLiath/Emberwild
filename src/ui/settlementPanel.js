@@ -2,6 +2,7 @@
 // Provides the Town Resource Header Bar in Emberwatch and the "Crown" Bird's-Eye Architect Dock (Key [V]).
 import { G } from '../core/G.js';
 import { el, loadCSS, injectCSS } from './dom.js';
+import { TopBar } from './hud/topBar.js';
 import { crownBarFrameURL, leatherURL, flourishURL, slotFrameURL, frameURL } from './inventory/art.js';
 import { BUILDING_DEFS, TOWN_WORKERS, BUILDING_FOCUS_DEFS } from '../worldsys/settlement.js?v=137';
 import { SETTLEMENT_BALANCE } from '../data/settlementBalance.js';
@@ -400,7 +401,7 @@ export function walkHeroToVillager(workerId) {
 
 export class SettlementPanel {
   init() {
-    loadCSS('settlement-crown', './src/ui/styles/crown.css?v=98');
+    loadCSS('settlement-crown', './src/ui/styles/crown.css?v=99');
     loadCSS('settlement-defense', './src/ui/styles/settlementDefense.css?v=111');
 
     injectCSS('crown-art-vars', `
@@ -435,38 +436,11 @@ export class SettlementPanel {
 }
 `);
 
-    // 1. Top Resource & Ingame Clock Bar (streamlined arcane obsidian + burnished gold)
-    const leftFiligree = el('div', { class: 'crown-filigree-cap left' });
-    const rightFiligree = el('div', { class: 'crown-filigree-cap right' });
-    const shimmerEl = el('div', { class: 'ew-shimmer-track' });
-
-    this.clockIconEl = el('span', { class: 'crown-clock-icon day' });
-    this.clockTimeEl = el('span', { class: 'crown-clock-time', text: '08:00' });
-    this.clockDayEl = el('span', { class: 'crown-clock-day', text: 'TAG 1' });
-    this.clockPhaseEl = el('span', { class: 'crown-clock-phase', text: 'Morgen' });
-    this.clockSectionEl = el('div', {
-      id: 'crown-clock',
-      class: 'crown-clock-section phase-day',
-      'data-crown-tip': 'Tageszeit & Siedlungszyklus von Hallstein',
-    },
-      el('div', { class: 'crown-clock-orb' }, this.clockIconEl),
-      el('div', { class: 'crown-clock-meta' },
-        el('div', { class: 'crown-clock-top' }, this.clockTimeEl, el('span', { class: 'crown-clock-sep', text: '·' }), this.clockDayEl),
-        this.clockPhaseEl
-      )
-    );
-
-    this.resGroupEl = el('div', { class: 'crown-res-group' });
-
-    this.hudBarEl = el('div', { id: 'crown-hud-bar', class: 'ew-arcane-shell interactive' },
-      shimmerEl,
-      leftFiligree,
-      this.clockSectionEl,
-      el('div', { class: 'crown-divider' }),
-      this.resGroupEl,
-      rightFiligree
-    );
-    document.body.appendChild(this.hudBarEl);
+    // 1. Obere Leiste (src/ui/hud/topBar.js): Tageszeit + Rohstoffe, wächst aus der oberen Bildkante
+    this.topBar = new TopBar();
+    this.hudBarEl = this.topBar.el;
+    this.resGroupEl = this.topBar.resGroupEl;
+    this.clockSectionEl = this.topBar.clockSectionEl;
 
     if (G.ui) G.ui.updateTopClock = (info) => this.updateClock(info);
 
@@ -563,27 +537,7 @@ export class SettlementPanel {
   }
 
   /** Update integrated clock + day + time-of-day atmospheric phase in the Top-Bar. */
-  updateClock({ iconHtml, isNight, hour, timeStr, dayStr, phaseStr, tooltip }) {
-    if (!this.clockSectionEl) return;
-    if (timeStr !== undefined) this.clockTimeEl.textContent = timeStr;
-    if (dayStr !== undefined) this.clockDayEl.textContent = dayStr;
-    if (phaseStr !== undefined) this.clockPhaseEl.textContent = phaseStr;
-    if (iconHtml !== undefined && this.clockIconEl.innerHTML !== iconHtml) {
-      this.clockIconEl.innerHTML = iconHtml;
-    }
-    this.clockIconEl.className = `crown-clock-icon ${isNight ? 'night' : 'day'}`;
-    let phaseCls = 'phase-day';
-    if (hour !== undefined) {
-      if (hour >= 5 && hour < 8) phaseCls = 'phase-dawn';
-      else if (hour >= 8 && hour < 17) phaseCls = 'phase-day';
-      else if (hour >= 17 && hour < 21) phaseCls = 'phase-dusk';
-      else phaseCls = 'phase-night';
-    } else if (isNight) {
-      phaseCls = 'phase-night';
-    }
-    this.clockSectionEl.className = `crown-clock-section ${phaseCls}`;
-    if (tooltip) this.clockSectionEl.setAttribute('data-crown-tip', tooltip);
-  }
+  updateClock(info) { this.topBar?.updateClock(info); }
 
   /**
    * Spawns a floating downward indicator (+X in green, -X in red) directly below
@@ -592,106 +546,33 @@ export class SettlementPanel {
    * @param {string} resKey 
    * @param {number} delta 
    */
-  _triggerResourceDelta(resKey, delta) {
-    if (!delta || delta === 0) return;
-    const cardEl = this.resGroupEl?.querySelector?.(`[data-res-key="${resKey}"]`);
-    if (!cardEl) return;
-
-    const isPositive = delta > 0;
-    const formattedDelta = isPositive ? `+${Number(delta).toLocaleString('de-DE')}` : `${Number(delta).toLocaleString('de-DE')}`;
-    const pill = el('div', {
-      class: `crown-res-delta ${isPositive ? 'gain' : 'loss'}`,
-      text: formattedDelta
-    });
-
-    cardEl.appendChild(pill);
-    if (isPositive) {
-      G.uiEffects?.burst?.(cardEl, resKey === 'essence' ? 'arcane' : 'gold', 3);
-    }
-    setTimeout(() => {
-      try { pill.remove(); } catch (_) {}
-    }, 1250);
-  }
+  _triggerResourceDelta(resKey, delta) { this.topBar?.delta(resKey, delta); }
 
   refresh() {
     const sm = G.settlement;
     const blocked = G.ui?.hasBlockingPanel?.() || false;
     const canShow = G.state === 'playing' && !G.buildMode?.active && !blocked && !G.ui?.photo?.active;
     if (!sm || !canShow) {
-      this.hudBarEl.classList.remove('visible');
+      this.topBar.setVisible(false);
       if (G.state !== 'playing' && G.state !== 'paused') this.dockEl.classList.remove('open');
       G.inventoryUI?.layout?.();
       return;
     }
 
-    this.hudBarEl.classList.add('visible');
+    this.topBar.setVisible(true);
     G.inventoryUI?.layout?.();
 
-    const fmt = (val) => Number(val || 0).toLocaleString('de-DE');
-
     const r = sm.resources;
-    const woodTxt = G.t?.('common.wood') || 'Holz';
-    const stoneTxt = G.t?.('common.stone') || 'Stein';
-    const ironTxt = G.t?.('common.iron') || 'Eisen';
-    const essTxt = G.t?.('common.essence_short') || G.t?.('common.essence') || 'Essenz';
-    const foodTxt = G.t?.('common.food') || 'Nahrung';
-    const goldTxt = G.t?.('common.gold') || 'Gold';
 
-    // Trigger downward resource delta indicators if amounts changed
+    // Rohstoffänderungen anzeigen (fallende Zahl, Funken fliegen in die Karte)
     if (this._lastResourceValues) {
       for (const [key, curVal] of Object.entries(r)) {
         const prevVal = this._lastResourceValues[key];
-        if (prevVal !== undefined && prevVal !== curVal) {
-          this._triggerResourceDelta(key, curVal - prevVal);
-        }
+        if (prevVal !== undefined && prevVal !== curVal) this._triggerResourceDelta(key, curVal - prevVal);
       }
     }
     this._lastResourceValues = { ...r };
-
-    this.resGroupEl.innerHTML = `
-      <div class="crown-res-card" data-res-key="wood" data-crown-tip="${woodTxt}: ${fmt(r.wood)}">
-        <div class="crown-res-icon-wrap">${RES_WOOD_SVG}</div>
-        <div class="crown-res-meta">
-          <span class="crown-res-name">${woodTxt}</span>
-          <span class="crown-res-val">${fmt(r.wood)}</span>
-        </div>
-      </div>
-      <div class="crown-res-card" data-res-key="stone" data-crown-tip="${stoneTxt}: ${fmt(r.stone)}">
-        <div class="crown-res-icon-wrap">${RES_STONE_SVG}</div>
-        <div class="crown-res-meta">
-          <span class="crown-res-name">${stoneTxt}</span>
-          <span class="crown-res-val">${fmt(r.stone)}</span>
-        </div>
-      </div>
-      <div class="crown-res-card" data-res-key="iron" data-crown-tip="${ironTxt}: ${fmt(r.iron)}">
-        <div class="crown-res-icon-wrap">${RES_IRON_SVG}</div>
-        <div class="crown-res-meta">
-          <span class="crown-res-name">${ironTxt}</span>
-          <span class="crown-res-val">${fmt(r.iron)}</span>
-        </div>
-      </div>
-      <div class="crown-res-card" data-res-key="essence" data-crown-tip="${essTxt}: ${fmt(r.essence)}">
-        <div class="crown-res-icon-wrap">${RES_ESSENCE_SVG}</div>
-        <div class="crown-res-meta">
-          <span class="crown-res-name">${essTxt}</span>
-          <span class="crown-res-val">${fmt(r.essence)}</span>
-        </div>
-      </div>
-      <div class="crown-res-card" data-res-key="food" data-crown-tip="${foodTxt}: ${fmt(r.food || 0)}">
-        <div class="crown-res-icon-wrap">${RES_FOOD_SVG}</div>
-        <div class="crown-res-meta">
-          <span class="crown-res-name">${foodTxt}</span>
-          <span class="crown-res-val">${fmt(r.food || 0)}</span>
-        </div>
-      </div>
-      <div class="crown-res-card" data-res-key="gold" data-crown-tip="${goldTxt}: ${fmt(r.gold)}">
-        <div class="crown-res-icon-wrap">${RES_GOLD_SVG}</div>
-        <div class="crown-res-meta">
-          <span class="crown-res-name">${goldTxt}</span>
-          <span class="crown-res-val">${fmt(r.gold)}</span>
-        </div>
-      </div>
-    `;
+    this.topBar.setResources(r);
 
     this.toggleBtnEl?.classList.toggle('active', sm.crownActive);
     this.dockEl.classList.toggle('open', sm.crownActive);

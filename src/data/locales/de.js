@@ -317,6 +317,64 @@ export default {
     "map": "Karte",
     "safe_zone": "Sichere Zone: Keine Monster"
   },
+  "arcane_hud": {
+    "empty_slot": "Leerer Platz [{key}]",
+    "empty_hint": "Rechtsklick oder <b>K</b>, um eine Fertigkeit zuzuweisen.",
+    "key": "Taste",
+    "rank": "Rang",
+    "cost": "Kosten",
+    "cooldown": "Abklingzeit",
+    "no_cost": "Keine Kosten",
+    "instant": "Sofort",
+    "unlock_at": "Ab Stufe {n} freigeschaltet",
+    "not_enough": "Nicht genügend {res}",
+    "hp_potion": "Heiltrank",
+    "mp_potion": "Manatrank",
+    "hp_potion_desc": "Stellt sofort einen großen Teil deines Lebens wieder her.",
+    "mp_potion_desc": "Stellt sofort einen großen Teil deines Manas wieder her.",
+    "supply": "Vorrat",
+    "xp_title": "Erfahrung · Stufe {n}",
+    "progress": "Fortschritt",
+    "crest_tip": "Klick: Charakter & Ausrüstung [C]",
+    "day": "Tag {n}",
+    "clock_tip": "Zeit: {time} Uhr · Tag {day} ({phase})",
+    "res_tip": "{name}: {value}",
+    "aim_click": "Klick",
+    "phase": {
+      "morning": "Morgen-Schicht",
+      "midday": "Mittags-Markt",
+      "evening": "Abend am Feuer",
+      "night": "Nachtwache"
+    },
+    "phase_sub": {
+      "morning": "Fleißige Arbeit in den Werkstätten & Gärten",
+      "midday": "Hochbetrieb am Marktplatz, Schmiede & Koppel",
+      "evening": "Gesellige Runde & Geschichten am Ratsfeuer",
+      "night": "Ruhezeit in den Häusern & Wache am Tor"
+    },
+    "event": {
+      "kicker": "Weltereignis",
+      "where": "{place} · rot auf der Karte markiert",
+      "place": "Die Wendelauen",
+      "wave": "Welle {cur} / {total}",
+      "wave_cleared": "<span class=\"ok\">Welle {cur} abgewehrt!</span> Die nächste formiert sich in {s} s …",
+      "foes": "Feinde besiegt: <b>{done} / {total}</b> · noch <em>{left}</em>",
+      "targets": "Ziele übrig: <b>{left} / {total}</b>",
+      "time_left": "Verbleibende Zeit: {s} s",
+      "failed": "Ereignis gescheitert",
+      "failed_text": "Die Glutbrut hat Beute geraubt.",
+      "names": {
+        "ash_pack_invasion": "Glutbrut-Invasion",
+        "caravan_ambush": "Karawane in Not",
+        "spore_outbreak": "Verderbte Sporenwucherung"
+      },
+      "places": {
+        "ash_pack_invasion": "Die Wendelauen (vor dem Haupttor)",
+        "caravan_ambush": "Die Wendelauen (nördliche Handelsstraße)",
+        "spore_outbreak": "Die Wendelauen (Sporengipfel)"
+      }
+    }
+  },
   "settlement": {
     "title": "Die Krone von Emberwild",
     "subtitle": "Siedlungsbau & Königreich-Verwaltung",

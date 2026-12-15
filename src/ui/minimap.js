@@ -27,7 +27,7 @@ export class Minimap {
   }
 
   mount(root) {
-    loadCSS('hud-map', './src/ui/styles/map.css?v=113');
+    loadCSS('hud-map', './src/ui/styles/map.css?v=114');
     this.canvas = el('canvas');
     this.frame = el('canvas');
     this.dial = el('canvas');
@@ -44,6 +44,7 @@ export class Minimap {
     this.ctx = this.canvas.getContext('2d');
     this.resize(1);
     G.events?.on?.('locale:changed', () => {
+      this._lastClockTime = '';
       this.hit.title = 'Gebietskarte [Tab] · Rechtsklick: Weltkarte [M]';
       this._yaw = null;
       this._name = ''; // force re-render area title
@@ -73,14 +74,18 @@ export class Minimap {
         this._lastClockTime = t.timeStr;
         this._lastClockDay = t.day;
         this._lastClockPhase = t.phase?.id;
-        const tooltip = `Zeit: ${t.timeStr} Uhr · Tag ${t.day} (${t.phase?.label || ''})${t.phase?.sub ? `\n${t.phase.sub}` : ''}`;
+        const pid = t.phase?.id;
+        const phase = (pid && G.t?.(`arcane_hud.phase.${pid}`)) || t.phase?.label || '';
+        const sub = (pid && G.t?.(`arcane_hud.phase_sub.${pid}`)) || t.phase?.sub || '';
+        const tip = G.t?.('arcane_hud.clock_tip', { time: t.timeStr, day: t.day, phase }) || `Zeit: ${t.timeStr} Uhr · Tag ${t.day} (${phase})`;
+        const tooltip = `${tip}${sub ? `\n${sub}` : ''}`;
         G.ui.updateTopClock({
           iconHtml: t.isNight ? CLOCK_MOON_SVG : CLOCK_SUN_SVG,
           isNight: !!t.isNight,
           hour: t.hour,
           timeStr: t.timeStr,
-          dayStr: `TAG ${t.day}`,
-          phaseStr: t.phase?.label || '',
+          dayStr: G.t?.('arcane_hud.day', { n: t.day }) || `Tag ${t.day}`,
+          phaseStr: phase,
           tooltip,
         });
       }

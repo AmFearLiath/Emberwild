@@ -317,6 +317,64 @@ export default {
     "map": "Map",
     "safe_zone": "Safe Zone: No Monsters"
   },
+  "arcane_hud": {
+    "empty_slot": "Empty slot [{key}]",
+    "empty_hint": "Right-click or press <b>K</b> to assign a skill.",
+    "key": "Key",
+    "rank": "Rank",
+    "cost": "Cost",
+    "cooldown": "Cooldown",
+    "no_cost": "No cost",
+    "instant": "Instant",
+    "unlock_at": "Unlocks at level {n}",
+    "not_enough": "Not enough {res}",
+    "hp_potion": "Healing potion",
+    "mp_potion": "Mana potion",
+    "hp_potion_desc": "Instantly restores a large part of your life.",
+    "mp_potion_desc": "Instantly restores a large part of your mana.",
+    "supply": "Supply",
+    "xp_title": "Experience · Level {n}",
+    "progress": "Progress",
+    "crest_tip": "Click: character & equipment [C]",
+    "day": "Day {n}",
+    "clock_tip": "Time: {time} · Day {day} ({phase})",
+    "res_tip": "{name}: {value}",
+    "aim_click": "Click",
+    "phase": {
+      "morning": "Morning Shift",
+      "midday": "Midday Market",
+      "evening": "Evening by the Fire",
+      "night": "Night Watch"
+    },
+    "phase_sub": {
+      "morning": "Busy work in the workshops & gardens",
+      "midday": "Bustle at the market, smithy & paddock",
+      "evening": "Company & tales at the council fire",
+      "night": "Rest in the houses & a watch at the gate"
+    },
+    "event": {
+      "kicker": "World event",
+      "where": "{place} · marked red on the map",
+      "place": "The Wendelauen",
+      "wave": "Wave {cur} / {total}",
+      "wave_cleared": "<span class=\"ok\">Wave {cur} repelled!</span> The next one forms in {s} s …",
+      "foes": "Foes defeated: <b>{done} / {total}</b> · <em>{left}</em> left",
+      "targets": "Targets left: <b>{left} / {total}</b>",
+      "time_left": "Time left: {s} s",
+      "failed": "Event failed",
+      "failed_text": "The Emberbrood made off with loot.",
+      "names": {
+        "ash_pack_invasion": "Emberbrood Invasion",
+        "caravan_ambush": "Caravan in Peril",
+        "spore_outbreak": "Blighted Spore Bloom"
+      },
+      "places": {
+        "ash_pack_invasion": "The Wendelauen (before the main gate)",
+        "caravan_ambush": "The Wendelauen (northern trade road)",
+        "spore_outbreak": "The Wendelauen (spore summit)"
+      }
+    }
+  },
   "settlement": {
     "title": "The Crown of Emberwild",
     "subtitle": "Settlement Construction & Kingdom Management",
