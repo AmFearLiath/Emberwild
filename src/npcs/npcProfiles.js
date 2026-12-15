@@ -1,6 +1,8 @@
 // Personality Matrix, Character Habits, Gift Preferences & Multi-Step Profession Task-Chains
 // for every Hallstein resident. Zero LLM: deterministic traits shape utility weights,
 // chronotype rhythms, preferred social circles, and cohesive multi-step crafting workflows.
+import { G } from '../core/G.js';
+import { NPCS } from '../data/text/dialogue.js';
 
 /**
  * 5-Axis Personality Profile per resident:
@@ -224,6 +226,11 @@ export const NPC_PERSONALITIES = {
 };
 
 const _runtimeOverrides = new Map();
+
+/** Anzeigename eines Bewohners, auch wenn er gerade nicht in der Welt steht. */
+export function residentName(npcId) {
+  return G.npcs?.get?.(npcId)?.name || NPCS[npcId]?.name || npcId;
+}
 
 /** Apply live Admin-Editor personality overrides so edits take effect immediately in-game. */
 export function setPersonalityOverride(npcId, data) {

@@ -1211,3 +1211,12 @@ Arbeite selbstständig, strukturiert und iterativ.
 Beginne mit der vollständigen Bestandsaufnahme, entwickle die gemeinsame Progressions- und Balancingarchitektur und setze sie anschließend im tatsächlichen Spiel um.
 
 **Das Ziel ist ein Vaelith, in dem jede Errungenschaft bedeutsam ist, jede neue Möglichkeit Freude bereitet und sämtliche Spielsysteme wie ein einziges, sorgfältig ausbalanciertes Ganzes funktionieren.**
+
+
+--
+
+Ich habe hier in .astra\Auftrag.md den nächsten Auftrag für Dich. Stelle bitte sicher, dass ein neuer Spieler ein gut ausbalanciertes Spiel vorfindet, mit einem durchgängigen Fortschritt, der dem Spieler nach und nach die einzelnen Gebäude, Skills/Fertigkeiten, NPCs, Quests, etc freischaltet.
+
+Alles muss wirklich von Anfang bis Ende durchdacht und gut aufgeteilt werden, dabei muss berücksichtigt werden, dass wir noch sehr viele Kapitel und Quests vor uns haben und dementsprechend vielleicht erst später wichtige oder schöne Gebäude/Dekorationen/Skills/etc vergeben, diese also aufsparen.
+
+Du darfst gerne alles was nötig ist anpassen, um den korrekten Ablauf, die Verteilung, Erklärung, Beschreibung, Erzählung berücksichtigt. Wenn Spielmechaniken angepasst werden müssen, fasse dies bitte am Ende zusammen

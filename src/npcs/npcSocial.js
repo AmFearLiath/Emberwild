@@ -2,6 +2,7 @@
 // Tracks Affinity (-100..100), Trust (0..100), and Respect (0..100), with named German ranks,
 // lore-accurate initial village ties, dynamic friendship/rivalry drift, and player social actions.
 import { G } from '../core/G.js';
+import { NPC_PERSONALITIES, residentName } from './npcProfiles.js';
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
@@ -113,21 +114,27 @@ export class NpcSocialGraph {
       }
     });
 
-    G.events?.on?.('quest:done', ({ giver } = {}) => {
-      if (giver) {
+    G.events?.on?.('quest:completed', ({ questId } = {}) => {
+      const giver = G.quests?.def?.(questId)?.giver;
+      if (giver && (G.npcs?.get?.(giver)?.ai || NPC_PERSONALITIES[giver])) {
         this.adjustPlayerBond(giver, { affinity: 14, trust: 10, respect: 12 });
       }
       // Subtle respect boost across Hallstein
-      for (const n of G.npcs?.list || []) {
-        if (n.id !== giver && n.ai) this.adjustPlayerBond(n.id, { affinity: 2, trust: 1, respect: 3 }, { silent: true });
+      for (const id of this._residentIds()) {
+        if (id !== giver) this.adjustPlayerBond(id, { affinity: 2, trust: 1, respect: 3 }, { silent: true });
       }
     });
 
-    G.events?.on?.('director:crisisResolved', () => {
-      for (const n of G.npcs?.list || []) {
-        if (n.ai) this.adjustPlayerBond(n.id, { affinity: 5, trust: 4, respect: 6 }, { silent: true });
-      }
+    G.events?.on?.('settlement:incidentRecorded', (r = {}) => {
+      if (!r.success) return;
+      for (const id of this._residentIds()) this.adjustPlayerBond(id, { affinity: 5, trust: 4, respect: 6 }, { silent: true });
     });
+  }
+
+  _residentIds() {
+    const ids = new Set(Object.keys(NPC_PERSONALITIES));
+    for (const n of G.npcs?.list || []) if (n?.ai) ids.add(n.id);
+    return [...ids];
   }
 
   /** Get (or create) the player's bond object with an NPC. */
@@ -162,7 +169,7 @@ export class NpcSocialGraph {
     G.events?.emit?.('npc:bondChanged', { npcId, bond: b, oldRank, newRank });
 
     if (!silent && newRank.min > oldRank.min) {
-      const npcName = G.npcs?.get?.(npcId)?.name || npcId;
+      const npcName = residentName(npcId);
       G.ui?.notify?.({
         kind: 'town',
         kicker: 'Band gestärkt',
@@ -216,7 +223,7 @@ export class NpcSocialGraph {
       const [a, b] = k.split('|');
       if (a !== npcId && b !== npcId) continue;
       const otherId = a === npcId ? b : a;
-      const otherName = G.npcs?.get?.(otherId)?.name || otherId;
+      const otherName = residentName(otherId);
       out.push({ id: otherId, name: otherName, affinity: rec.affinity, label: rec.label });
     }
     out.sort((x, y) => Math.abs(y.affinity) - Math.abs(x.affinity));
@@ -261,9 +268,7 @@ export class NpcSocialGraph {
       subject: gift.id,
       sentiment: isLoved ? 0.95 : 0.65,
       weight: isLoved ? 6 : 4,
-      text: isLoved
-        ? `Hat mir „${gift.label}“ geschenkt – genau das, was ich liebe!`
-        : `Hat mir heute freundlich „${gift.label}“ überreicht.`,
+      params: { gift: gift.label, loved: isLoved },
       tags: ['player', 'gift', 'gossip'],
     });
 

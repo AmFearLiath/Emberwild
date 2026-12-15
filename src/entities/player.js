@@ -273,7 +273,7 @@ export class Player {
 
     // ------------------------------------------------------------- movement
     let vx = 0, vz = 0;
-    const moveSpeed = this.stats.moveSpeed * (this.speedMul ?? 1);
+    const moveSpeed = this.stats.moveSpeed * (this.surefooted ? Math.max(1, this.speedMul ?? 1) : this.speedMul ?? 1) * (this.mountMul || 1);   // mountMul, mountAccel, surefooted, unstoppable: entities/animals/powers.js
     if (this.rolling) {
       this.roll.t += dt;
       const u = Math.min(1, this.roll.t / ROLL.dur);
@@ -297,7 +297,7 @@ export class Player {
       if (this.movementLock > 0) { wantX = 0; wantZ = 0; }
       const tx = wantX * moveSpeed, tz = wantZ * moveSpeed;
       if (wantX || wantZ) {
-        const a = Math.min(1, ACCEL * dt / Math.max(0.001, moveSpeed));
+        const a = Math.min(1, ACCEL * (this.mountAccel || 1) * dt / Math.max(0.001, moveSpeed));
         this.vel.x += (tx - this.vel.x) * a;
         this.vel.z += (tz - this.vel.z) * a;
       } else {

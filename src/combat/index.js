@@ -39,6 +39,7 @@ export class Combat {
     this.dummies = new Dummies(this);
     this.onHitHooks = [];
     this.onKillHooks = []; this.preHitHooks = []; this.deathGuards = [];
+    this.intakeHooks = [];     // fn(hit, amount, R) → amount: wer einen Treffer auf den Helden mildert (Reittier, entities/animals/powers.js)
     this.knocks = [];          // built-in knockback integrations {a, vx, vz, t}
     this.timers = [];          // after(s, fn) on gameplay time
     this.shielded = new Set(); // actors with an absorb shield
@@ -114,7 +115,7 @@ export class Combat {
   /** Push an actor (metres). Uses actor.applyKnockback, else the monster manager, else the built-in integrator. */
   knockback(a, dx, dz, metres) {
     if (!a || !a.alive || !(metres > 0)) return;
-    if (a === G.player && a.rolling) return;
+    if (a === G.player && (a.rolling || a.unstoppable)) return;
     let m = Math.min(KNOCK.maxMetres, metres);
     if (isBossLike(a)) m *= KNOCK.bossMul;
     if (a.status instanceof StatusSet && a.status.frozen) m *= 0.4;
@@ -257,6 +258,7 @@ export class Combat {
       const s = target.stats;
       if (s && s.dmgReductionPct) amt *= 1 - s.dmgReductionPct / 100;
       if (!dot && !hit.unblockable && s && s.blockChance > 0 && Math.random() < s.blockChance / 100) { amt *= HERO.blockMul; R.blocked = true; }
+      for (const fn of this.intakeHooks) { try { amt = fn(hit, amt, R); } catch (e) { console.error('[combat] intake hook', e); } }
     } else if (target.frontBlock > 0 && !dot && !hit.unblockable && this._frontBlocks(target, src, hit)) {
       amt *= 1 - Math.min(1, target.frontBlock); R.blocked = true;
     }

@@ -154,6 +154,7 @@ export class AnimalInteractModal {
 
   open(animal) {
     if (!animal || !animal.alive) return;
+    if (animal.creature) { G.ui.bestiary.show(animal.creature.id); return; }     // eigene Tiere gehören ins Bestiarium, nicht zur Jagd
     this.animal = animal;
     this.confirmingHunt = false;
     this.render();
@@ -371,10 +372,7 @@ export class AnimalInteractModal {
     if (!a || !a.alive) return;
 
     // Check if food is available (settlement resources or player wallet)
-    const hasFood = (G.settlement?.resources?.food || 0) >= 1;
-    if (hasFood && G.settlement?.resources) {
-      G.settlement.resources.food = Math.max(0, G.settlement.resources.food - 1);
-    }
+    if (G.settlement?.canAfford?.({ food: 1 })) G.settlement.spendResources({ food: 1 });
 
     // Visual & Audio effect
     a.play('Eating', { loop: false, fade: 0.15 });

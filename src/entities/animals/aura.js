@@ -195,8 +195,18 @@ export function auraOf(animal) {
   const lvBonus = Math.min(0.25, (Math.max(1, animal.level || 1) - 1) * 0.025);
   const rar = RARITY_POWER[animal.rarity] || 0;
   if (!animal.isPet && !animal.isMount && !animal.rider && !mut.length && !rar && tierVal <= 1 && (animal.level || 1) <= 1) return null;
-  const power = Math.min(1, Math.max(0.32, (mut.length ? 0.38 : 0.0) + tierPower + lvBonus + rar * 0.55));
+  const grade = Math.max(0, ...mut.map((m) => animal.genetics.mutLv?.[m] || 1));      // Grad der stärksten Mutation
+  const power = Math.min(1, Math.max(0.32, (mut.length ? 0.28 + grade * 0.1 : 0.0) + tierPower * (mut.length ? 0.6 : 1) + lvBonus + rar * (mut.length ? 0.35 : 0.55)));
   return { styles: mut.length ? mut.slice(0, 2) : [RARITY_STYLE[animal.rarity] || 'arcane'], power };
+}
+
+/** Nur das leuchtende Fell, für die Bühnen im Bestiarium und in der Forschung (eigene Uhr, keine Teilchen in der Welt). */
+export function stageFur(root, { styles, power }, uTime, seed = 0.4) {
+  const a = STYLES[styles[0]], b = STYLES[styles[1]], list = [], done = new Map();
+  const U = { uTime, uAuI: { value: power }, uAuS: { value: root.scale.x }, uAuSeed: { value: seed }, uAuKind: { value: PATTERN[a.pattern] }, uAuA: { value: new THREE.Color(a.color) }, uAuB: { value: new THREE.Color(b ? b.color : a.color2) } };
+  const swap = (m) => { if (!done.has(m)) { const c = enchant(m, U); done.set(m, c); list.push(c); } return done.get(m); };
+  root.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(swap) : swap(o.material); });
+  return { U, power, colors: [a.color, b ? b.color : a.color2], dispose() { for (const m of list) m.dispose(); } };
 }
 
 export class CreatureAura {

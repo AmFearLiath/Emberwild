@@ -740,6 +740,9 @@ export class AdminNpcEditorModule {
         if (lbl) lbl.textContent = e.target.value;
       });
     }
+    root.querySelector('#btn-open-minds')?.addEventListener('click', () => {
+      G.admin?.go?.('bewohner', this.draftNpc?.id || null);
+    });
     root.querySelector('#npcf-chain-id')?.addEventListener('change', () => {
       this._gatherDraftFromInputs(root);
       this.render();
@@ -771,6 +774,7 @@ export class AdminNpcEditorModule {
     const liveBond = npcSocial.getPlayerBond(n.id);
     const liveRank = npcSocial.getRank(liveBond.affinity);
     const liveMems = npcMemory.getAll(n.id).slice(0, 4);
+    const isLive = !!G.world?.current?.built;
 
     const sliderRow = (key, label) => `
       <div class="config-field">
@@ -878,9 +882,12 @@ export class AdminNpcEditorModule {
       </div>
 
       <div style="margin-top:14px;padding:10px 12px;background:rgba(20,15,11,0.85);border:1px solid rgba(196,150,84,0.35);border-radius:6px;font-size:12px;">
-        <div style="color:#ffd87a;font-weight:700;margin-bottom:4px;">Live-Status im aktuellen Spielstand</div>
-        <div>Spieler-Rang: <b style="color:${liveRank.color};">${escapeHtml(liveRank.label)}</b> · Zuneigung ${liveBond.affinity} · Vertrauen ${liveBond.trust} · Respekt ${liveBond.respect}</div>
-        <div style="margin-top:4px;color:#cbb898;">Erinnerungen (${liveMems.length}): ${liveMems.length ? liveMems.map((m) => `„${escapeHtml(m.text)}“`).join(' · ') : 'Noch keine Einträge im aktuellen Spielstand'}</div>
+        <div style="color:#ffd87a;font-weight:700;margin-bottom:4px;">${isLive ? 'Live-Status im laufenden Spiel' : 'Kein Spiel geöffnet'}</div>
+        ${isLive ? `
+          <div>Spieler-Rang: <b style="color:${liveRank.color};">${escapeHtml(liveRank.label)}</b> · Zuneigung ${liveBond.affinity} · Vertrauen ${liveBond.trust} · Respekt ${liveBond.respect}</div>
+          <div style="margin-top:4px;color:#cbb898;">Erinnerungen (${liveMems.length}): ${liveMems.length ? liveMems.map((m) => `„${escapeHtml(npcMemory.describe(m))}“`).join(' · ') : 'Noch keine Einträge im aktuellen Spielstand'}</div>
+        ` : '<div style="color:#cbb898;">Rang, Gedächtnis und Beziehungen des Spielstands zeigt die Seite „Bewohner-KI“.</div>'}
+        <button class="ew-admin-btn ew-admin-btn-small" id="btn-open-minds" style="margin-top:8px;">Bewohner-KI öffnen: Zustand, Gedächtnis, Beziehungen, Sätze</button>
       </div>
     `;
   }

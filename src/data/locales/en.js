@@ -250,8 +250,8 @@ export default {
         "companion": "Companion toggle",
         "dev": "Developer panel",
         "demo": "Demo mode",
-        "breeding": "Bestiary & Breeding",
-        "mount": "Mount & Saddlebags",
+        "breeding": "Animal research",
+        "mount": "Bestiary",
         "toggleMount": "Mount / Dismount"
       }
     }
@@ -474,10 +474,10 @@ export default {
     "locked_text": "Locked: Requires Quest “{quest}”",
     "locked_tooltip_title": "Artisan Locked",
     "locked_tooltip_desc": "Complete the quest “{quest}” to recruit {name} to Hallstein.",
-    "stables_quick_title": "Horsemanship, Saddlebags & Breeding",
-    "stables_quick_sub": "Mount steeds, configure equipment, manage saddlebags and breed animals.",
-    "stables_mount_btn": "Mount & Saddle [H]",
-    "stables_bestiary_btn": "Bestiary [U]",
+    "stables_quick_title": "Your animals",
+    "stables_quick_sub": "Manage mounts and companions or research their traits.",
+    "stables_mount_btn": "Bestiary [H]",
+    "stables_bestiary_btn": "Animal research [U]",
     "upgrade_req": "Next tier requires: ",
     "build_now": "Construct Building Now",
     "upgrade_to_level": "Upgrade to Level {lvl}",
@@ -504,29 +504,6 @@ export default {
     "masterpiece_crafting_desc": "{name} is working diligently on “{masterpiece}”. Remaining trial time: {sec}s.",
     "masterpiece_showcase_title": "Guild Masterpiece Showcase",
     "masterpiece_showcase_sub": "Crafted by {name}"
-  },
-  "mounts": {
-    "title": "Royal Stables",
-    "active_mount": "Active Mount",
-    "call_mount": "Mount Up",
-    "dismount": "Dismount",
-    "speed": "Movement Speed",
-    "stamina": "Stamina",
-    "rarity_common": "Common",
-    "rarity_rare": "Rare",
-    "rarity_epic": "Epic",
-    "rarity_legendary": "Legendary",
-    "rarity_mythic": "Mythic",
-    "inventory_title": "Saddlebags & Gear"
-  },
-  "breeding": {
-    "title": "Bestiary & Breeding Grounds",
-    "select_parents": "Select Parents",
-    "father": "Sire",
-    "mother": "Dam",
-    "crossbreed": "Begin Crossbreeding",
-    "mutation_chance": "Mutation Chance",
-    "offspring_preview": "Possible Offspring"
   },
   "crisis": {
     "banner_head": "⚠️ EMERGENT EVENT:",
@@ -2234,8 +2211,8 @@ export default {
     "golden_age_announced": "A Golden Age has begun! Settlers are exceptionally inspired (+25% yields)."
   },
   "settlement_hud": {
-    "mount_tip": "Open Mount & Saddlebags [Key H]",
-    "breeding_tip": "Open Bestiary & Breeding Station [Key U]",
+    "mount_tip": "Open bestiary [H]",
+    "breeding_tip": "Open animal research [U]",
     "build_tip": "Hallstein Architect Mode [Key V]",
     "tier_tip": "Settlement Tier {tier}: {title} — {current} of {max} upgrades completed",
     "res_tip": "{name}: {val} in storage"
@@ -3040,5 +3017,568 @@ export default {
     "mining": "Mining",
     "sweet_spot": "Critical Resonance Strike!",
     "loot_vacuum": "Gathered {count}x {item}!"
+  },
+  "beasts": {
+    "sort": {
+      "tip": "Sort by",
+      "dir": "Reverse order",
+      "match": "Best offspring",
+      "rating": "Rating",
+      "tier": "Rank",
+      "rarity": "Rarity",
+      "mut": "Mutations",
+      "life": "Life",
+      "speed": "Speed",
+      "energy": "Energy",
+      "power": "Power",
+      "name": "Name",
+      "species": "Species",
+      "gen": "Generation",
+      "bond": "Bond",
+      "fresh": "Newest",
+      "hurt": "Injured first"
+    },
+    "fav": {
+      "on": "Mark as favourite. Favourites stay on top and cannot be given away.",
+      "off": "Remove from favourites",
+      "only": "Show favourites only",
+      "safe": "Favourites stay in the stable.",
+      "locked": "Favourites are protected. Remove the star first."
+    },
+    "tidy": {
+      "start": "Tidy up",
+      "tip": "Select several animals at once and part with them. Ctrl + click on an animal works too.",
+      "how": "Choose the animals that should go.",
+      "all": "All",
+      "weak": "Weaker ones",
+      "weak_tip": "Selects all but the strongest animal of each species.",
+      "none": "None",
+      "count": "{n} selected",
+      "done": "Done",
+      "go": "Part with"
+    },
+    "way": {
+      "title": "Parting with {n} animals",
+      "title_one": "Parting with {name}",
+      "cancel": "Keep",
+      "do_many": "{way} ({n})",
+      "wild": "Release",
+      "wild_text": "Back into the wild. The land recovers faster from hunting.",
+      "farm": "Give to the farm",
+      "farm_text": "The settlement takes the animal in and pays for it.",
+      "meat": "Slaughter",
+      "meat_text": "Fills the larder. Large animals yield more.",
+      "lab": "Give to research",
+      "lab_text": "Many samples at once. Mutations and training count.",
+      "rare": "Legendary or unique animals among them: {n}.",
+      "used": "Currently in use: {name}.",
+      "young": "Young animals not fully grown: {n}. They yield less.",
+      "young_one": "This young animal is not fully grown and yields less."
+    },
+    "plate": { "quest": "[F] Calm and send home", "own": "[F] View in the bestiary", "wild": "[F] Feed, tame or hunt" },
+    "title": "Bestiary",
+    "close": "Close",
+    "find": "Search by name, species or mutation",
+    "nohit": "No animal matches your search.",
+    "places": "{a} of {b} stable places taken",
+    "role": {
+      "mount": "Mounts",
+      "pet": "Companions",
+      "herd": "Herd"
+    },
+    "active": {
+      "mount": "Mount",
+      "pet": "With you"
+    },
+    "empty": {
+      "mount": "No mount yet",
+      "pet": "No companion yet",
+      "herd": "The pasture is empty"
+    },
+    "none": {
+      "mount": "Feed a horse, stag or bull in the wild until it fully trusts you, then bring it to the stable.",
+      "pet": "Wolves, foxes and dogs will fight beside you. Feed one until it fully trusts you, then bring it to the stable.",
+      "herd": "Deer, cows, sheep and pigs live here. They provide samples for research and offspring for breeding."
+    },
+    "species": {
+      "horse_white": "White horse",
+      "horse": "Horse",
+      "stag": "Stag",
+      "deer": "Deer",
+      "wolf": "Wolf",
+      "fox": "Fox",
+      "husky": "Husky",
+      "shiba": "Shiba",
+      "bull": "Bull",
+      "cow": "Cow",
+      "donkey": "Donkey",
+      "alpaca": "Alpaca",
+      "pig": "Pig",
+      "sheep": "Sheep",
+      "llama": "Llama",
+      "pug": "Pug"
+    },
+    "rank": "Rank {n}",
+    "rarity": {
+      "common": "Common",
+      "magic": "Magic",
+      "rare": "Rare",
+      "legendary": "Legendary",
+      "unique": "Unique"
+    },
+    "rename": "Click to rename the animal",
+    "rating": "Rating",
+    "rating_tip": "All values combined, for a quick comparison",
+    "bond_tip": "Bond {n} of 5 ({v}% to the next heart). Grows through feeding, petting, riding and fighting together. Each heart gives 2% life, power and energy.",
+    "vital_tip": "Life: {n}%. Injured animals recover on their own, fed ones twice as fast.",
+    "fed": "Fed for {n} min",
+    "fed_tip": "5% more life, 15% faster energy, double recovery",
+    "tired": "Exhausted, ready in {n} s",
+    "act": {
+      "part": "Part with",
+      "part_tip": "Release, give to the farm, slaughter or give to research",
+      "ride": "Ride",
+      "ride_tip": "Mount up and ride. In the field, just press X.",
+      "dismount": "Dismount",
+      "choose": "Choose",
+      "choose_tip": "This animal comes when you press X.",
+      "take": "Take along",
+      "home": "Send home",
+      "take_tip": "It runs by your side and fights the way you decide in its settings.",
+      "feed": "Feed",
+      "feed_tip": "Heals half its life, keeps it fed for 20 minutes and strengthens the bond.",
+      "pat": "Pet",
+      "pat_tip": "Strengthens the bond.",
+      "research": "Research",
+      "research_tip": "Open in animal research"
+    },
+    "tab": {
+      "stats": "Stats",
+      "gear": "Gear",
+      "bags": "Bags",
+      "set": "Settings"
+    },
+    "stat": {
+      "life": "Life",
+      "speed": "Speed",
+      "energy": "Energy",
+      "power": "Power",
+      "armor": "Protection",
+      "guard": "Cover"
+    },
+    "stat_tip": {
+      "life": "How much damage it can take. Grows with your own life.",
+      "speed": "How fast it runs.",
+      "energy": "Sprints in the saddle and companion abilities use energy.",
+      "power": "Damage per hit. Grows with your weapon.",
+      "armor": "This much damage is deflected.",
+      "guard": "The share of every hit your mount takes for you while ridden."
+    },
+    "part": {
+      "tier": "Rank",
+      "rarity": "Rarity",
+      "genes": "Genes",
+      "train": "Training",
+      "mutation": "Mutations",
+      "mix": "Hybrid",
+      "bond": "Bond",
+      "gear": "Gear",
+      "fed": "Fed"
+    },
+    "head": {
+      "power": "In battle",
+      "mut": "Mutations",
+      "origin": "Origin",
+      "part": "Farewell"
+    },
+    "sprint": {
+      "name": "Sprint",
+      "text": "Dodging in the saddle (space) becomes a sprint: much faster for a moment, trampling enemies in the way for {n}% of your weapon damage. Costs 30 energy."
+    },
+    "pounce": {
+      "name": "Power bite",
+      "text": "With enough energy it pounces on an enemy for 190% of its power. A mutation from research replaces the bite with an ability of its own."
+    },
+    "mut": {
+      "shadow": {
+        "name": "Shadowhide",
+        "short": "Shadow",
+        "desc": "Darkness lives in its coat.",
+        "stats": "{power}% more power and {speed}% more speed.",
+        "mount": "A sprint in the saddle makes you both invulnerable for {n} s.",
+        "pet": "Shadow leap: appears behind the enemy, hits for {n}% and weakens it."
+      },
+      "frost": {
+        "name": "Frostbreath",
+        "short": "Frost",
+        "desc": "Cold runs through its veins.",
+        "stats": "{life}% more life and {regen}% faster energy.",
+        "mount": "Trampled enemies are slowed by {n}%.",
+        "pet": "Frost howl: hits every enemy around it for {n}% and slows them heavily."
+      },
+      "ember": {
+        "name": "Emberheart",
+        "short": "Ember",
+        "desc": "A piece of the old fire burns in its chest.",
+        "stats": "{power}% more power.",
+        "mount": "Trampled enemies burn for {n}% of trample power per second.",
+        "pet": "Ember breath: a burst of fire ahead for {n}% that sets enemies ablaze."
+      },
+      "crystal": {
+        "name": "Crystalskin",
+        "short": "Crystal",
+        "desc": "Fine crystals grow beneath its coat.",
+        "stats": "{life}% more life and {armor} points more protection.",
+        "mount": "A sprint wraps you in a shield worth {n}% of its life.",
+        "pet": "Shard shield: shields you and hits enemies around it for {n}%."
+      },
+      "titan": {
+        "name": "Titan growth",
+        "short": "Titan",
+        "desc": "It outgrows everything its kind has known.",
+        "stats": "{life}% more life and {power}% more power, {size}% larger, but {slow}% slower.",
+        "mount": "Trampling knocks enemies down and stuns them for {n} s.",
+        "pet": "Ground slam: shakes the earth for {n}% and stuns every enemy around it."
+      }
+    },
+    "mix": {
+      "blackfire": {
+        "name": "Blackfire",
+        "desc": "Enemies it kills explode in dark fire. 10% more power."
+      },
+      "rimewraith": {
+        "name": "Rimewraith",
+        "desc": "Its abilities strike fear into enemies. 8 points more protection."
+      },
+      "nightquartz": {
+        "name": "Nightquartz",
+        "desc": "Every ability and every sprint shields you. 5% more speed."
+      },
+      "gravecolossus": {
+        "name": "Grave colossus",
+        "desc": "Heals itself with every enemy it defeats. 8% more power."
+      },
+      "steamheart": {
+        "name": "Steamheart",
+        "desc": "Fire and ice drive it: energy returns 40% faster."
+      },
+      "emberglass": {
+        "name": "Emberglass",
+        "desc": "Whoever attacks it gets burned. 6 points more protection."
+      },
+      "volcano": {
+        "name": "Volcano giant",
+        "desc": "The ground beneath its abilities and sprints catches fire. 8% more life."
+      },
+      "icediamond": {
+        "name": "Ice diamond",
+        "desc": "Whoever attacks it freezes and slows down. 8% more life."
+      },
+      "glacier": {
+        "name": "Glacier giant",
+        "desc": "Its cold all but paralyses. 12% more life."
+      },
+      "mountainheart": {
+        "name": "Mountain heart",
+        "desc": "Hard to shake: 10% more life, 8 points more protection, absorbs more hits while ridden."
+      }
+    },
+    "origin": {
+      "bred": "Bred by you, generation {n}. Parents: {a} and {b}.",
+      "wild": "Tamed in the wild."
+    },
+    "gear": {
+      "saddle_crude": "Plain leather saddle",
+      "saddle_wanderer": "Wanderer’s saddle",
+      "saddle_war": "Reinforced war saddle",
+      "saddle_emberlord": "Saddle of the Ember Lord",
+      "saddle_eternal_hunt": "Saddle of the Eternal Hunt",
+      "barding_quilted": "Quilted barding",
+      "barding_chain": "Chain barding",
+      "barding_ashsteel": "Ashsteel barding",
+      "barding_cinderforged": "Cinderforged barding",
+      "barding_aegis": "Aegis of the Everflame",
+      "shoes_rustic": "Plain horseshoes",
+      "shoes_forged": "Forged travelling shoes",
+      "shoes_silver": "Silvershod irons",
+      "shoes_meteor": "Meteoric iron shoes",
+      "shoes_windrunner": "Windrunner’s horseshoes",
+      "reins_rope": "Coarse hemp reins",
+      "reins_brass": "Brass bridle",
+      "reins_runic": "Rune-stitched reins",
+      "reins_drakescale": "Drakescale bridle",
+      "reins_starwind": "Starwind reins",
+      "collar_leather": "Leather collar",
+      "collar_spiked": "Spiked collar",
+      "collar_hunter": "Hunter’s collar",
+      "collar_emberfang": "Emberfang collar",
+      "collar_firstpack": "Collar of the First Pack",
+      "harness_padded": "Padded harness",
+      "harness_scale": "Scale harness",
+      "harness_warden": "Warden’s harness",
+      "harness_ashplate": "Ashplate harness",
+      "harness_grove": "Harness of the Old Grove",
+      "charm_bone": "Bone charm",
+      "charm_wind": "Wind whistle charm",
+      "charm_moon": "Moon shard",
+      "charm_pyre": "Pyre spark",
+      "charm_weave": "Thread of the Weave"
+    },
+    "slot": {
+      "saddle": "Saddle",
+      "barding": "Barding",
+      "shoes": "Shoes",
+      "reins": "Reins",
+      "collar": "Collar",
+      "harness": "Harness",
+      "charm": "Charm"
+    },
+    "gear_note": {
+      "mount": "Whichever animal you ride wears this set.",
+      "pet": "Whichever companion is with you wears this set."
+    },
+    "gear_on": "Equip",
+    "gear_off": "Remove",
+    "gstat": {
+      "speedBonusPct": "+{v}% speed",
+      "staminaBonus": "+{v}% energy",
+      "powerPct": "+{v}% power",
+      "lifePct": "+{v}% life",
+      "armorPct": "+{v} protection",
+      "armorBonus": "+{v} armour",
+      "dmgReductionPct": "+{v} cover",
+      "handlingBonusPct": "+{v}% handling",
+      "sprintRechargePct": "Energy recharges {v}% faster",
+      "evadeBonusPct": "{v}% chance to evade",
+      "regenHp": "Heals you while riding",
+      "thornsDmg": "Thorns: {v}% weapon damage",
+      "lootRange": "+{v} m search range",
+      "terrainSafe": "Steady through mud and frost",
+      "unstoppable": "Cannot be knocked back",
+      "flameBurst": "Sprint leaves fire",
+      "trampleEffect": "Trampling stuns",
+      "longSprint": "Sprint lasts twice as long"
+    },
+    "bag": {
+      "mount": "Saddlebags",
+      "pet": "Pack",
+      "own": "Your inventory",
+      "how": "One click moves an item to the other side.",
+      "all_out": "Unload all",
+      "full": "The bags are full.",
+      "own_full": "Your inventory is full.",
+      "hint_out": "Click: to your inventory",
+      "hint_in": "Click: into the bags"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "never": "Never",
+    "set": {
+      "after": "After dismounting",
+      "after_tip": "Does it follow or wait where you leave it?",
+      "after_follow": "Follow",
+      "after_stay": "Wait",
+      "sprint": "Sprint when dodging",
+      "sprint_tip": "The dodge key tramples enemies while riding.",
+      "spare": "Spare itself",
+      "spare_tip": "Below 20% life it stops taking hits for you. Without this it will eventually collapse.",
+      "overflow": "Take overflow",
+      "overflow_tip": "When your inventory is full, loot goes into the saddlebags.",
+      "mood": "Behaviour in battle",
+      "mood_tip": "Hunt attacks early. Protect stays close and draws enemies to itself. Peaceful does not fight and is not attacked.",
+      "mood_hunt": "Hunt",
+      "mood_guard": "Protect",
+      "mood_calm": "Peaceful",
+      "loot": "Collect loot",
+      "loot_tip": "When your inventory is full, it carries finds in its pack.",
+      "loot_all": "Everything",
+      "loot_gold": "Gold and potions",
+      "loot_none": "Nothing",
+      "power": "Use abilities",
+      "power_tip": "Uses its ability as soon as it has 35 energy.",
+      "heel": "Distance",
+      "heel_tip": "How close it stays to you.",
+      "heel_near": "At heel",
+      "heel_loose": "Loose",
+      "retreat": "Retreat",
+      "retreat_tip": "Below this life it stops fighting and recovers."
+    },
+    "why": {
+      "level": "From level {n}"
+    },
+    "msg": {
+      "way_wild": "{name} set free. Received: {got}.",
+      "way_farm": "{name} given to the farm. Received: {got}.",
+      "way_meat": "{name} slaughtered. Received: {got}.",
+      "way_lab": "{name} given to research. Received: {got}.",
+      "many": "{n} animals",
+      "mounted": "{name} carries you. X to dismount, space to sprint.",
+      "tired": "{name} is exhausted and will be ready in {n} s.",
+      "it": "Your animal",
+      "no_mount": "You have no mount yet. Tame one and bring it to the stable.",
+      "to_pack": "{name} is in the companion’s pack.",
+      "to_saddle": "{name} is in the saddlebags.",
+      "full": "The stable is full ({n} animals). Give one away in the bestiary.",
+      "stabled": "{name} is now in your stable. You gained two research samples.",
+      "yield": "{name}: {gold} gold, {essence} essence and {food} food.",
+      "young": "Young {name}",
+      "chosen": "{name} comes when you press X.",
+      "pet_home": "Your companion is resting in the stable.",
+      "bond": "Your bond with {name} has grown to {n}.",
+      "collapsed": "{name} collapses and has to recover.",
+      "down": "{name} is down and recovering."
+    },
+    "tame": {
+      "title": "{name} trusts you",
+      "text": "What will become of it?",
+      "stable": "To the stable",
+      "stable_mount": "A new mount. It awaits you in the bestiary.",
+      "stable_pet": "A new companion. It can fight at your side.",
+      "stable_herd": "For samples, research and breeding.",
+      "ride": "Ride right away",
+      "ride_text": "Joins your stable, and you ride off at once.",
+      "farm": "Give to the farm",
+      "farm_text": "Yields {gold} gold, {essence} essence and {food} food."
+    }
+  },
+  "lab": {
+    "pick": {
+      "title": "Choose an animal",
+      "open": "Change animal",
+      "tip": "Browse all animals and bring one to the platform",
+      "prev": "Previous animal",
+      "next": "Next animal"
+    },
+    "title": "Animal research",
+    "empty": "No animal to study",
+    "empty_text": "Tame an animal in the wild and bring it to the stable. Then you can shape its stats, mutations and offspring here.",
+    "res": {
+      "samples": "Samples",
+      "essence": "Essence",
+      "food": "Food",
+      "gold": "Gold",
+      "samples_tip": "Each of your animals yields one sample every 12 minutes, legendary and unique ones two. New animals and offspring add more.",
+      "essence_tip": "Essence from the settlement and defeated enemies",
+      "food_tip": "Food from the settlement"
+    },
+    "take": "Take samples ({n} ready)",
+    "take_none": "Animals resting",
+    "take_tip": "Takes a sample from every ready animal. It does not harm them.",
+    "field": {
+      "know": "Knowledge",
+      "know_sub": "Understand a species",
+      "train": "Strengths",
+      "train_sub": "Life, speed, energy, power",
+      "mutate": "Mutation",
+      "mutate_sub": "Awaken, raise, combine",
+      "breed": "Breeding",
+      "breed_sub": "The next generation"
+    },
+    "know": {
+      "title": "Research level: {name}",
+      "text": "Applies to all animals of this species. Each level raises the limits for training, mutation and breeding.",
+      "do": "Research",
+      "others": "Your other species",
+      "l1": "Observation",
+      "l1_text": "Training up to rank 2",
+      "l2": "Anatomy",
+      "l2_text": "Training up to 4, first mutation up to grade II, offspring up to rank III",
+      "l3": "Heredity",
+      "l3_text": "Training up to 6, two mutations at once, grade III, catalyst in breeding",
+      "l4": "Transformation",
+      "l4_text": "Training up to 8, mutations up to grade IV, breeding costs less food",
+      "l5": "Mastery",
+      "l5_text": "Training up to 10, mutations up to grade V, offspring up to rank IV"
+    },
+    "train": {
+      "title": "Train its strengths",
+      "text": "Every rank is permanent and half of it passes to offspring. Limit at your knowledge: rank {n}.",
+      "life": "3% more life per rank",
+      "speed": "1.5% more speed per rank",
+      "energy": "4% more energy per rank",
+      "power": "3% more power per rank",
+      "do": "Train"
+    },
+    "coat": {
+      "title": "Coat colour",
+      "text": "Dyes the coat. Changes no stats and is sometimes inherited.",
+      "dye": "Dye with this colour",
+      "none": "Natural coat"
+    },
+    "mut": {
+      "title": "Mutations",
+      "text": "Two mutations in one animal form a hybrid with an effect of its own. Pick a corner or hover over a line.",
+      "strain": "Strain",
+      "strain_tip": "How many mutation grades the animal can bear in total. More knowledge and bond 3 and 5 raise the limit.",
+      "mix_text": "Ten lines, ten hybrids. You already know the solid ones.",
+      "mix_unknown": "Unknown hybrid.",
+      "mix_hint": "Bring both together in one animal to discover it.",
+      "unknown": "Unknown mutation",
+      "unknown_text": "An experiment reveals one of the mutations you do not know yet and anchors it in this animal at grade I. Which one is up to chance.",
+      "discover": "Attempt experiment",
+      "induce": "Induce mutation",
+      "raise": "Raise to grade {n}",
+      "top": "Highest grade",
+      "lower": "Lower to {n}",
+      "remove": "Remove",
+      "more": "Unknown corners are revealed by an experiment."
+    },
+    "breed": {
+      "pick_for": "Partner for {name}",
+      "genes": "Genes",
+      "mix": "Possible hybrid",
+      "inherit": "Chance that the young inherits the mutation",
+      "best": "Best match",
+      "swap": "Swap places",
+      "title": "Breeding pair",
+      "text": "You keep both parents. The young one joins your stable right away.",
+      "pick": "Choose a mate",
+      "other": "Choose another mate",
+      "alone": "You need a second animal to breed.",
+      "forecast": "What to expect",
+      "gene_life": "Toughness",
+      "gene_speed": "Swiftness",
+      "gene_power": "Strength",
+      "gene_size": "Size",
+      "species": "Species",
+      "fresh": "New mutation",
+      "rank": "Rank",
+      "rank_up": "{a}, {n}% chance of {b}",
+      "train": "Inherited training",
+      "catalyst": "Add catalyst",
+      "catalyst_text": "5 more essence for a much higher chance of a new mutation",
+      "do": "Pair them",
+      "born": "A young one is born",
+      "gen": "Generation {n}",
+      "fresh_hit": "New mutation: {name}",
+      "again": "Again",
+      "look": "View in bestiary"
+    },
+    "or": " or ",
+    "why": {
+      "samples": "Not enough samples",
+      "essence": "Not enough essence",
+      "food": "Not enough food",
+      "gold": "Not enough gold",
+      "master": "You know this species inside out.",
+      "max": "Highest rank reached",
+      "know": "Needs knowledge {n} of this species",
+      "worn": "Already worn",
+      "strain": "The animal cannot bear more",
+      "two": "Already carries two mutations",
+      "has": "Already carries this mutation",
+      "unknown": "You do not know this mutation yet",
+      "allknown": "You know every mutation",
+      "rest": "Resting for {n} min",
+      "full": "It is fed and healthy.",
+      "calm": "It is still enjoying the last time.",
+      "both3": "Research both species to level 3",
+      "stable_full": "The stable is full ({n} animals)"
+    },
+    "msg": {
+      "samples": "{n} samples gained",
+      "discovered": "Discovered: {name}",
+      "know": "{name}: research level {n}"
+    }
   }
 };

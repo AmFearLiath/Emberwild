@@ -3,11 +3,11 @@ import { G } from '../core/G.js';
 
 /** Put an item into the bag. Returns true when it fit. */
 export function addToInventory(item) {
-  try { return !!G.inventory?.add(item); } catch (e) { console.error('[loot] G.inventory.add failed', e); return false; }
+  try { return !!(G.inventory?.hasRoomFor(item) ? G.inventory.add(item) : G.animals?.takeOverflow?.(item)); } catch (e) { console.error('[loot] G.inventory.add failed', e); return false; }
 }
 
 /** Can the bag take this item right now (without adding it)? */
-export function hasRoomFor(item) { return !!G.inventory?.hasRoomFor(item); }
+export function hasRoomFor(item) { return !!(G.inventory?.hasRoomFor(item) || G.animals?.overflowRoom?.()); }
 
 /** Current gold of the active character. */
 export function goldOf() {

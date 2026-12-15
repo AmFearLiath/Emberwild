@@ -250,8 +250,8 @@ export default {
         "companion": "Gefährte rufen",
         "dev": "Entwickler-Panel",
         "demo": "Demo-Modus",
-        "breeding": "Bestiarium & Zucht",
-        "mount": "Reittier & Satteltaschen",
+        "breeding": "Tierforschung",
+        "mount": "Bestiarium",
         "toggleMount": "Aufsitzen / Absitzen"
       }
     }
@@ -474,10 +474,10 @@ export default {
     "locked_text": "Gesperrt: Benötigt Quest „{quest}“",
     "locked_tooltip_title": "Handwerker gesperrt",
     "locked_tooltip_desc": "Schließe die Quest „{quest}“ ab, um {name} für Hallstein freizuschalten.",
-    "stables_quick_title": "Reitkunst, Satteltaschen & Zucht",
-    "stables_quick_sub": "Reittiere satteln, Ausrüstung anpassen, Satteltaschen verwalten und Tiere kreuzen.",
-    "stables_mount_btn": "Reittier & Sattel [H]",
-    "stables_bestiary_btn": "Bestiarium [U]",
+    "stables_quick_title": "Deine Tiere",
+    "stables_quick_sub": "Reittiere und Begleiter verwalten oder ihre Anlagen erforschen.",
+    "stables_mount_btn": "Bestiarium [H]",
+    "stables_bestiary_btn": "Tierforschung [U]",
     "upgrade_req": "Nächste Stufe erfordert: ",
     "build_now": "Gebäude jetzt errichten",
     "upgrade_to_level": "Ausbauen auf Stufe {lvl}",
@@ -504,29 +504,6 @@ export default {
     "masterpiece_crafting_desc": "{name} arbeitet mit höchster Konzentration an „{masterpiece}“. Verbleibende Prüfungszeit: {sec}s.",
     "masterpiece_showcase_title": "Auszeichnung der Zunft",
     "masterpiece_showcase_sub": "Gefertigt von {name}"
-  },
-  "mounts": {
-    "title": "Königliches Gestüt",
-    "active_mount": "Aktives Reittier",
-    "call_mount": "Aufsitzen",
-    "dismount": "Absitzen",
-    "speed": "Lauftempo",
-    "stamina": "Ausdauer",
-    "rarity_common": "Gewöhnlich",
-    "rarity_rare": "Selten",
-    "rarity_epic": "Episch",
-    "rarity_legendary": "Legendär",
-    "rarity_mythic": "Mythisch",
-    "inventory_title": "Satteltaschen & Ausrüstung"
-  },
-  "breeding": {
-    "title": "Bestiarium & Zuchtkammer",
-    "select_parents": "Elterntiere auswählen",
-    "father": "Vatertier",
-    "mother": "Muttertier",
-    "crossbreed": "Kreuzung starten",
-    "mutation_chance": "Mutations-Wahrscheinlichkeit",
-    "offspring_preview": "Mögliche Nachkommen"
   },
   "crisis": {
     "banner_head": "⚠️ EMERGENZ-EVENT:",
@@ -2245,8 +2222,8 @@ export default {
     "golden_age_announced": "Ein Goldenes Zeitalter bricht an! Die Siedler sind hochmotiviert (+25% Ertrag)."
   },
   "settlement_hud": {
-    "mount_tip": "Reittier & Satteltaschen öffnen [Taste H]",
-    "breeding_tip": "Bestiarium & Zucht-Station öffnen [Taste U]",
+    "mount_tip": "Bestiarium öffnen [H]",
+    "breeding_tip": "Tierforschung öffnen [U]",
     "build_tip": "Architekten-Modus von Hallstein [Taste V]",
     "tier_tip": "Siedlungsstufe {tier}: {title} — {current} von {max} Ausbaustufen errichtet",
     "res_tip": "{name}: {val} im Lager"
@@ -3051,5 +3028,568 @@ export default {
     "mining": "Bergbau",
     "sweet_spot": "Kritischer Resonanztreffer!",
     "loot_vacuum": "{count}x {item} aufgesammelt!"
+  },
+  "beasts": {
+    "sort": {
+      "tip": "Sortieren nach",
+      "dir": "Reihenfolge umkehren",
+      "match": "Beste Nachkommen",
+      "rating": "Stärke",
+      "tier": "Rang",
+      "rarity": "Seltenheit",
+      "mut": "Mutationen",
+      "life": "Leben",
+      "speed": "Tempo",
+      "energy": "Energie",
+      "power": "Kraft",
+      "name": "Name",
+      "species": "Art",
+      "gen": "Generation",
+      "bond": "Bindung",
+      "fresh": "Zuletzt dazugekommen",
+      "hurt": "Verletzte zuerst"
+    },
+    "fav": {
+      "on": "Als Favorit merken. Favoriten stehen oben und lassen sich nicht abgeben.",
+      "off": "Aus den Favoriten nehmen",
+      "only": "Nur Favoriten zeigen",
+      "safe": "Favoriten bleiben im Stall.",
+      "locked": "Favoriten sind geschützt. Nimm zuerst den Stern weg."
+    },
+    "tidy": {
+      "start": "Aufräumen",
+      "tip": "Mehrere Tiere auf einmal auswählen und abgeben. Geht auch mit Strg + Klick auf ein Tier.",
+      "how": "Wähle die Tiere, die gehen sollen.",
+      "all": "Alle",
+      "weak": "Schwächere",
+      "weak_tip": "Wählt von jeder Art alle außer dem stärksten Tier.",
+      "none": "Keine",
+      "count": "{n} gewählt",
+      "done": "Fertig",
+      "go": "Abgeben"
+    },
+    "way": {
+      "title": "Abschied von {n} Tieren",
+      "title_one": "Abschied von {name}",
+      "cancel": "Behalten",
+      "do_many": "{way} ({n})",
+      "wild": "Freilassen",
+      "wild_text": "Zurück in die Wildnis. Das Umland erholt sich schneller von der Jagd.",
+      "farm": "An den Hof geben",
+      "farm_text": "Die Siedlung nimmt das Tier auf und zahlt dafür.",
+      "meat": "Schlachten",
+      "meat_text": "Füllt die Vorratskammer. Große Tiere geben mehr.",
+      "lab": "Der Forschung geben",
+      "lab_text": "Viele Proben auf einmal. Mutationen und Schulung zählen mit.",
+      "rare": "Legendäre oder einzigartige Tiere dabei: {n}.",
+      "used": "Gerade im Einsatz: {name}.",
+      "young": "Noch nicht ausgewachsene Jungtiere: {n}. Sie bringen weniger ein.",
+      "young_one": "Das Jungtier ist noch nicht ausgewachsen und bringt weniger ein."
+    },
+    "plate": { "quest": "[F] Beruhigen und heimschicken", "own": "[F] Im Bestiarium ansehen", "wild": "[F] Füttern, zähmen oder jagen" },
+    "title": "Bestiarium",
+    "close": "Schließen",
+    "find": "Nach Name, Art oder Mutation suchen",
+    "nohit": "Kein Tier passt zur Suche.",
+    "places": "{a} von {b} Plätzen im Stall belegt",
+    "role": {
+      "mount": "Reittiere",
+      "pet": "Begleiter",
+      "herd": "Herde"
+    },
+    "active": {
+      "mount": "Reittier",
+      "pet": "Dabei"
+    },
+    "empty": {
+      "mount": "Noch kein Reittier",
+      "pet": "Noch kein Begleiter",
+      "herd": "Die Weide ist leer"
+    },
+    "none": {
+      "mount": "Füttere draußen ein Pferd, einen Hirsch oder einen Stier, bis er dir ganz vertraut, und bring ihn in den Stall.",
+      "pet": "Wölfe, Füchse und Hunde ziehen mit dir in den Kampf. Füttere einen, bis er dir ganz vertraut, und bring ihn in den Stall.",
+      "herd": "Rehe, Kühe, Schafe und Schweine landen hier. Sie liefern Proben für die Forschung und Nachwuchs für die Zucht."
+    },
+    "species": {
+      "horse_white": "Schimmel",
+      "horse": "Pferd",
+      "stag": "Hirsch",
+      "deer": "Reh",
+      "wolf": "Wolf",
+      "fox": "Fuchs",
+      "husky": "Husky",
+      "shiba": "Shiba",
+      "bull": "Stier",
+      "cow": "Kuh",
+      "donkey": "Esel",
+      "alpaca": "Alpaka",
+      "pig": "Schwein",
+      "sheep": "Schaf",
+      "llama": "Lama",
+      "pug": "Mops"
+    },
+    "rank": "Rang {n}",
+    "rarity": {
+      "common": "Gewöhnlich",
+      "magic": "Magisch",
+      "rare": "Selten",
+      "legendary": "Legendär",
+      "unique": "Einzigartig"
+    },
+    "rename": "Anklicken, um das Tier umzubenennen",
+    "rating": "Stärke",
+    "rating_tip": "Alle Werte zusammengenommen, zum schnellen Vergleich",
+    "bond_tip": "Bindung {n} von 5 ({v} % bis zum nächsten Herz). Wächst durch Füttern, Streicheln, Reiten und gemeinsame Kämpfe. Jedes Herz gibt 2 % auf Leben, Kraft und Energie.",
+    "vital_tip": "Leben: {n} %. Verletzte Tiere erholen sich von selbst, satte doppelt so schnell.",
+    "fed": "Satt, noch {n} min",
+    "fed_tip": "5 % mehr Leben, 15 % schnellere Energie, doppelte Erholung",
+    "tired": "Erschöpft, bereit in {n} s",
+    "act": {
+      "part": "Abgeben",
+      "part_tip": "Freilassen, an den Hof geben, schlachten oder der Forschung überlassen",
+      "ride": "Reiten",
+      "ride_tip": "Aufsitzen und losreiten. Draußen genügt die Taste X.",
+      "dismount": "Absitzen",
+      "choose": "Auswählen",
+      "choose_tip": "Dieses Tier kommt, wenn du X drückst.",
+      "take": "Mitnehmen",
+      "home": "In den Stall",
+      "take_tip": "Es läuft an deiner Seite und kämpft, wie du es in den Einstellungen festlegst.",
+      "feed": "Füttern",
+      "feed_tip": "Heilt die Hälfte des Lebens, macht 20 Minuten satt und stärkt die Bindung.",
+      "pat": "Streicheln",
+      "pat_tip": "Stärkt die Bindung.",
+      "research": "Erforschen",
+      "research_tip": "In der Tierforschung öffnen"
+    },
+    "tab": {
+      "stats": "Werte",
+      "gear": "Ausrüstung",
+      "bags": "Taschen",
+      "set": "Einstellungen"
+    },
+    "stat": {
+      "life": "Leben",
+      "speed": "Tempo",
+      "energy": "Energie",
+      "power": "Kraft",
+      "armor": "Schutz",
+      "guard": "Deckung"
+    },
+    "stat_tip": {
+      "life": "So viel Schaden hält es aus. Wächst mit deinem eigenen Leben.",
+      "speed": "So schnell läuft es.",
+      "energy": "Antritte im Sattel und Kräfte des Begleiters verbrauchen Energie.",
+      "power": "Schaden je Treffer. Wächst mit deiner Waffe.",
+      "armor": "So viel Prozent Schaden prallen ab.",
+      "guard": "Diesen Teil jedes Treffers nimmt das Tier im Sattel für dich auf sich."
+    },
+    "part": {
+      "tier": "Rang",
+      "rarity": "Seltenheit",
+      "genes": "Anlagen",
+      "train": "Schulung",
+      "mutation": "Mutationen",
+      "mix": "Mischform",
+      "bond": "Bindung",
+      "gear": "Ausrüstung",
+      "fed": "Satt"
+    },
+    "head": {
+      "power": "Im Kampf",
+      "mut": "Mutationen",
+      "origin": "Herkunft",
+      "part": "Abschied"
+    },
+    "sprint": {
+      "name": "Antritt",
+      "text": "Ausweichen im Sattel (Leertaste) wird zum Antritt: kurz viel schneller, und Gegner im Weg werden für {n} % deines Waffenschadens niedergetrampelt. Kostet 30 Energie."
+    },
+    "pounce": {
+      "name": "Kraftbiss",
+      "text": "Mit genug Energie springt es einen Gegner an und trifft für 190 % seiner Kraft. Eine Mutation aus der Forschung ersetzt den Biss durch eine eigene Kraft."
+    },
+    "mut": {
+      "shadow": {
+        "name": "Schattenfell",
+        "short": "Schatten",
+        "desc": "Dunkelheit wohnt in seinem Fell.",
+        "stats": "{power} % Kraft und {speed} % Tempo mehr.",
+        "mount": "Ein Antritt im Sattel macht euch {n} s lang unverwundbar.",
+        "pet": "Schattensprung: taucht hinter dem Gegner auf, trifft für {n} % und schwächt ihn."
+      },
+      "frost": {
+        "name": "Frostatem",
+        "short": "Frost",
+        "desc": "Kälte fließt durch seine Adern.",
+        "stats": "{life} % Leben und {regen} % schnellere Energie.",
+        "mount": "Niedergetrampelte Gegner werden um {n} % verlangsamt.",
+        "pet": "Frostgeheul: trifft alle Gegner im Umkreis für {n} % und verlangsamt sie stark."
+      },
+      "ember": {
+        "name": "Glutherz",
+        "short": "Glut",
+        "desc": "In seiner Brust brennt ein Stück des alten Feuers.",
+        "stats": "{power} % mehr Kraft.",
+        "mount": "Niedergetrampelte Gegner brennen und verlieren {n} % der Trampelkraft je Sekunde.",
+        "pet": "Glutatem: ein Feuerstoß nach vorn für {n} %, der Gegner in Brand setzt."
+      },
+      "crystal": {
+        "name": "Kristallhaut",
+        "short": "Kristall",
+        "desc": "Feine Kristalle wachsen unter seinem Fell.",
+        "stats": "{life} % Leben und {armor} Punkte Schutz mehr.",
+        "mount": "Ein Antritt legt einen Schild von {n} % seines Lebens um dich.",
+        "pet": "Splitterschild: schützt dich mit einem Schild und trifft Gegner ringsum für {n} %."
+      },
+      "titan": {
+        "name": "Titanenwuchs",
+        "short": "Titan",
+        "desc": "Es wächst über alles hinaus, was seine Art kennt.",
+        "stats": "{life} % Leben und {power} % Kraft mehr, {size} % größer, dafür {slow} % langsamer.",
+        "mount": "Trampeln wirft Gegner um und betäubt sie {n} s lang.",
+        "pet": "Erdstoß: erschüttert den Boden für {n} % und betäubt alle Gegner im Umkreis."
+      }
+    },
+    "mix": {
+      "blackfire": {
+        "name": "Schwarzglut",
+        "desc": "Gegner, die es tötet, explodieren in dunklem Feuer. 10 % mehr Kraft."
+      },
+      "rimewraith": {
+        "name": "Raureifgeist",
+        "desc": "Seine Kräfte jagen Gegnern Furcht ein. 8 Punkte mehr Schutz."
+      },
+      "nightquartz": {
+        "name": "Nachtquarz",
+        "desc": "Jede Kraft und jeder Antritt legt einen Schild um dich. 5 % mehr Tempo."
+      },
+      "gravecolossus": {
+        "name": "Grabkoloss",
+        "desc": "Heilt sich mit jedem besiegten Gegner. 8 % mehr Kraft."
+      },
+      "steamheart": {
+        "name": "Dampfherz",
+        "desc": "Feuer und Eis treiben es an: Energie kehrt 40 % schneller zurück."
+      },
+      "emberglass": {
+        "name": "Glutquarz",
+        "desc": "Wer es angreift, verbrennt sich. 6 Punkte mehr Schutz."
+      },
+      "volcano": {
+        "name": "Vulkanriese",
+        "desc": "Der Boden unter seinen Kräften und Antritten beginnt zu brennen. 8 % mehr Leben."
+      },
+      "icediamond": {
+        "name": "Eisdiamant",
+        "desc": "Wer es angreift, friert und wird langsamer. 8 % mehr Leben."
+      },
+      "glacier": {
+        "name": "Gletscherriese",
+        "desc": "Seine Kälte lähmt fast ganz. 12 % mehr Leben."
+      },
+      "mountainheart": {
+        "name": "Bergherz",
+        "desc": "Kaum zu erschüttern: 10 % mehr Leben, 8 Punkte mehr Schutz, fängt im Sattel mehr Treffer ab."
+      }
+    },
+    "origin": {
+      "bred": "Aus deiner Zucht, Generation {n}. Eltern: {a} und {b}.",
+      "wild": "In der Wildnis gezähmt."
+    },
+    "gear": {
+      "saddle_crude": "Einfacher Ledersattel",
+      "saddle_wanderer": "Sattel des Wanderers",
+      "saddle_war": "Verstärkter Schlachtsattel",
+      "saddle_emberlord": "Sattel des Glutfürsten",
+      "saddle_eternal_hunt": "Sattel der ewigen Jagd",
+      "barding_quilted": "Gesteppter Tierschutz",
+      "barding_chain": "Verkettete Rossstirn",
+      "barding_ashsteel": "Aschenstahl-Panzerung",
+      "barding_cinderforged": "Schlackengeschmiedeter Rossharnisch",
+      "barding_aegis": "Harnisch der Immerglut",
+      "shoes_rustic": "Einfache Hufeisen",
+      "shoes_forged": "Genagelte Reiseisen",
+      "shoes_silver": "Silberbeschlagene Eisen",
+      "shoes_meteor": "Meteoreisen-Beschlag",
+      "shoes_windrunner": "Windläufer-Hufeisen",
+      "reins_rope": "Grobe Hanfzügel",
+      "reins_brass": "Messing-Trense",
+      "reins_runic": "Runenbestickte Zügel",
+      "reins_drakescale": "Drachenschuppen-Zaumzeug",
+      "reins_starwind": "Sternenwind-Zügel",
+      "collar_leather": "Lederhalsband",
+      "collar_spiked": "Stachelhalsband",
+      "collar_hunter": "Halsband des Jägers",
+      "collar_emberfang": "Glutfang-Halsband",
+      "collar_firstpack": "Halsband des ersten Rudels",
+      "harness_padded": "Gepolstertes Geschirr",
+      "harness_scale": "Schuppengeschirr",
+      "harness_warden": "Geschirr des Hüters",
+      "harness_ashplate": "Aschplatten-Geschirr",
+      "harness_grove": "Geschirr des alten Hains",
+      "charm_bone": "Knochenanhänger",
+      "charm_wind": "Windpfeifen-Anhänger",
+      "charm_moon": "Mondsplitter",
+      "charm_pyre": "Funke des Scheiterhaufens",
+      "charm_weave": "Faden des Geflechts"
+    },
+    "slot": {
+      "saddle": "Sattel",
+      "barding": "Harnisch",
+      "shoes": "Hufeisen",
+      "reins": "Zügel",
+      "collar": "Halsband",
+      "harness": "Geschirr",
+      "charm": "Anhänger"
+    },
+    "gear_note": {
+      "mount": "Den Satz trägt immer das Tier, das du gerade reitest.",
+      "pet": "Den Satz trägt immer der Begleiter, der bei dir ist."
+    },
+    "gear_on": "Anlegen",
+    "gear_off": "Ablegen",
+    "gstat": {
+      "speedBonusPct": "+{v} % Tempo",
+      "staminaBonus": "+{v} % Energie",
+      "powerPct": "+{v} % Kraft",
+      "lifePct": "+{v} % Leben",
+      "armorPct": "+{v} Schutz",
+      "armorBonus": "+{v} Rüstung",
+      "dmgReductionPct": "+{v} Deckung",
+      "handlingBonusPct": "+{v} % Wendigkeit",
+      "sprintRechargePct": "Energie lädt {v} % schneller",
+      "evadeBonusPct": "{v} % Chance auszuweichen",
+      "regenHp": "Heilt dich im Sattel",
+      "thornsDmg": "Dornen: {v} % Waffenschaden",
+      "lootRange": "+{v} m Suchweite",
+      "terrainSafe": "Unbeirrt durch Schlamm und Frost",
+      "unstoppable": "Lässt sich nicht zurückstoßen",
+      "flameBurst": "Antritt hinterlässt Feuer",
+      "trampleEffect": "Trampeln betäubt",
+      "longSprint": "Antritt hält doppelt so lang"
+    },
+    "bag": {
+      "mount": "Satteltaschen",
+      "pet": "Packtasche",
+      "own": "Dein Inventar",
+      "how": "Ein Klick legt ein Stück auf die andere Seite.",
+      "all_out": "Alles ausladen",
+      "full": "Die Taschen sind voll.",
+      "own_full": "Dein Inventar ist voll.",
+      "hint_out": "Klick: in dein Inventar",
+      "hint_in": "Klick: in die Taschen"
+    },
+    "yes": "Ja",
+    "no": "Nein",
+    "never": "Nie",
+    "set": {
+      "after": "Nach dem Absitzen",
+      "after_tip": "Läuft es mit oder wartet es, wo du absitzt?",
+      "after_follow": "Folgen",
+      "after_stay": "Warten",
+      "sprint": "Antritt beim Ausweichen",
+      "sprint_tip": "Die Ausweichtaste trampelt im Sattel Gegner nieder.",
+      "spare": "Sich schonen",
+      "spare_tip": "Unter 20 % Leben fängt es keine Treffer mehr für dich ab. Ohne Schonung bricht es irgendwann zusammen.",
+      "overflow": "Volle Taschen entlasten",
+      "overflow_tip": "Ist dein Inventar voll, wandert Beute in die Satteltaschen.",
+      "mood": "Verhalten im Kampf",
+      "mood_tip": "Jagen greift früh an. Beschützen bleibt bei dir und zieht Gegner auf sich. Friedlich kämpft nicht und wird nicht angegriffen.",
+      "mood_hunt": "Jagen",
+      "mood_guard": "Beschützen",
+      "mood_calm": "Friedlich",
+      "loot": "Beute einsammeln",
+      "loot_tip": "Ist dein Inventar voll, trägt es Fundstücke in seiner Packtasche.",
+      "loot_all": "Alles",
+      "loot_gold": "Gold und Tränke",
+      "loot_none": "Nichts",
+      "power": "Kräfte einsetzen",
+      "power_tip": "Setzt seine Kraft ein, sobald es 35 Energie hat.",
+      "heel": "Abstand",
+      "heel_tip": "Wie dicht es bei dir bleibt.",
+      "heel_near": "Bei Fuß",
+      "heel_loose": "Locker",
+      "retreat": "Rückzug",
+      "retreat_tip": "Unter diesem Leben hört es auf zu kämpfen und erholt sich."
+    },
+    "why": {
+      "level": "Ab Stufe {n}"
+    },
+    "msg": {
+      "way_wild": "{name} freigelassen. Erhalten: {got}.",
+      "way_farm": "{name} an den Hof gegeben. Erhalten: {got}.",
+      "way_meat": "{name} geschlachtet. Erhalten: {got}.",
+      "way_lab": "{name} der Forschung gegeben. Erhalten: {got}.",
+      "many": "{n} Tiere",
+      "mounted": "{name} trägt dich. X zum Absitzen, Leertaste für den Antritt.",
+      "tired": "{name} ist erschöpft und in {n} s wieder bereit.",
+      "it": "Dein Tier",
+      "no_mount": "Du hast noch kein Reittier. Zähme eines und bring es in den Stall.",
+      "to_pack": "{name} liegt in der Packtasche.",
+      "to_saddle": "{name} liegt in den Satteltaschen.",
+      "full": "Im Stall ist kein Platz mehr ({n} Tiere). Gib im Bestiarium eines ab.",
+      "stabled": "{name} steht jetzt im Stall. Zwei Proben für die Forschung gewonnen.",
+      "yield": "{name}: {gold} Gold, {essence} Essenz und {food} Nahrung.",
+      "young": "{name}-Jungtier",
+      "chosen": "{name} kommt, wenn du X drückst.",
+      "pet_home": "Dein Begleiter ruht sich im Stall aus.",
+      "bond": "Bindung zu {name} ist auf {n} gewachsen.",
+      "collapsed": "{name} bricht erschöpft zusammen und muss sich erholen.",
+      "down": "{name} liegt am Boden und erholt sich."
+    },
+    "tame": {
+      "title": "{name} vertraut dir",
+      "text": "Was soll aus dem Tier werden?",
+      "stable": "In den Stall",
+      "stable_mount": "Ein neues Reittier. Es wartet im Bestiarium auf dich.",
+      "stable_pet": "Ein neuer Begleiter. Er kann an deiner Seite kämpfen.",
+      "stable_herd": "Für Proben, Forschung und Zucht.",
+      "ride": "Gleich aufsitzen",
+      "ride_text": "Kommt in den Stall, und du reitest sofort los.",
+      "farm": "An den Hof geben",
+      "farm_text": "Bringt {gold} Gold, {essence} Essenz und {food} Nahrung."
+    }
+  },
+  "lab": {
+    "pick": {
+      "title": "Tier auswählen",
+      "open": "Tier wechseln",
+      "tip": "Alle Tiere ansehen und eines auf das Podest holen",
+      "prev": "Vorheriges Tier",
+      "next": "Nächstes Tier"
+    },
+    "title": "Tierforschung",
+    "empty": "Kein Tier zum Erforschen",
+    "empty_text": "Zähme draußen ein Tier und bring es in den Stall. Danach kannst du hier seine Werte, Mutationen und Nachkommen bestimmen.",
+    "res": {
+      "samples": "Proben",
+      "essence": "Essenz",
+      "food": "Nahrung",
+      "gold": "Gold",
+      "samples_tip": "Jedes eigene Tier gibt alle 12 Minuten eine Probe, legendäre und einzigartige zwei. Neue Tiere und Nachwuchs bringen weitere.",
+      "essence_tip": "Essenz aus der Siedlung und von besiegten Gegnern",
+      "food_tip": "Nahrung aus der Siedlung"
+    },
+    "take": "Proben nehmen ({n} bereit)",
+    "take_none": "Tiere ruhen",
+    "take_tip": "Nimmt von allen bereiten Tieren eine Probe. Das schadet ihnen nicht.",
+    "field": {
+      "know": "Wissen",
+      "know_sub": "Eine Art verstehen",
+      "train": "Stärken",
+      "train_sub": "Leben, Tempo, Energie, Kraft",
+      "mutate": "Mutation",
+      "mutate_sub": "Wecken, steigern, mischen",
+      "breed": "Zucht",
+      "breed_sub": "Die nächste Generation"
+    },
+    "know": {
+      "title": "Forschungsstufe: {name}",
+      "text": "Gilt für alle Tiere dieser Art. Jede Stufe hebt die Grenzen für Schulung, Mutation und Zucht.",
+      "do": "Erforschen",
+      "others": "Deine anderen Arten",
+      "l1": "Beobachtung",
+      "l1_text": "Schulung bis Rang 2",
+      "l2": "Anatomie",
+      "l2_text": "Schulung bis 4, erste Mutation bis Grad II, Nachwuchs bis Rang III",
+      "l3": "Erbgut",
+      "l3_text": "Schulung bis 6, zwei Mutationen zugleich, Grad III, Katalysator in der Zucht",
+      "l4": "Verwandlung",
+      "l4_text": "Schulung bis 8, Mutationen bis Grad IV, Zucht kostet weniger Nahrung",
+      "l5": "Meisterschaft",
+      "l5_text": "Schulung bis 10, Mutationen bis Grad V, Nachwuchs bis Rang IV"
+    },
+    "train": {
+      "title": "Anlagen schulen",
+      "text": "Jeder Rang wirkt dauerhaft und geht zur Hälfte auf Nachkommen über. Grenze bei deinem Wissen: Rang {n}.",
+      "life": "3 % mehr Leben je Rang",
+      "speed": "1,5 % mehr Tempo je Rang",
+      "energy": "4 % mehr Energie je Rang",
+      "power": "3 % mehr Kraft je Rang",
+      "do": "Schulen"
+    },
+    "coat": {
+      "title": "Fellfarbe",
+      "text": "Färbt das Fell. Ändert keine Werte und vererbt sich manchmal.",
+      "dye": "Mit dieser Farbe färben",
+      "none": "Natürliches Fell"
+    },
+    "mut": {
+      "title": "Mutationen",
+      "text": "Zwei Mutationen in einem Tier ergeben eine Mischform mit eigener Wirkung. Wähle eine Ecke oder fahre über eine Linie.",
+      "strain": "Belastung",
+      "strain_tip": "So viele Mutationsgrade verträgt das Tier zusammen. Mehr Wissen und Bindung 3 und 5 heben die Grenze.",
+      "mix_text": "Zehn Linien, zehn Mischformen. Durchgezogene kennst du schon.",
+      "mix_unknown": "Unbekannte Mischform.",
+      "mix_hint": "Bring beide in einem Tier zusammen, um sie zu entdecken.",
+      "unknown": "Unbekannte Mutation",
+      "unknown_text": "Ein Versuch deckt eine der Mutationen auf, die du noch nicht kennst, und verankert sie mit Grad I in diesem Tier. Welche es wird, entscheidet der Zufall.",
+      "discover": "Versuch wagen",
+      "induce": "Mutation anlegen",
+      "raise": "Auf Grad {n} steigern",
+      "top": "Höchster Grad",
+      "lower": "Auf {n} senken",
+      "remove": "Entfernen",
+      "more": "Unbekannte Ecken deckst du mit einem Versuch auf."
+    },
+    "breed": {
+      "pick_for": "Partner für {name}",
+      "genes": "Anlagen",
+      "mix": "Mischform möglich",
+      "inherit": "Chance, dass das Jungtier die Mutation erbt",
+      "best": "Bestes Paar",
+      "swap": "Plätze tauschen",
+      "title": "Zuchtpaar",
+      "text": "Beide Eltern bleiben dir erhalten. Das Junge kommt sofort in den Stall.",
+      "pick": "Partner wählen",
+      "other": "Anderen Partner wählen",
+      "alone": "Für die Zucht brauchst du ein zweites Tier.",
+      "forecast": "Was zu erwarten ist",
+      "gene_life": "Zähigkeit",
+      "gene_speed": "Schnelligkeit",
+      "gene_power": "Stärke",
+      "gene_size": "Größe",
+      "species": "Art",
+      "fresh": "Neue Mutation",
+      "rank": "Rang",
+      "rank_up": "{a}, zu {n} % {b}",
+      "train": "Geerbte Schulung",
+      "catalyst": "Katalysator zugeben",
+      "catalyst_text": "5 Essenz mehr, dafür deutlich höhere Chance auf eine neue Mutation",
+      "do": "Zusammenführen",
+      "born": "Ein Junges ist geboren",
+      "gen": "Generation {n}",
+      "fresh_hit": "Neue Mutation: {name}",
+      "again": "Noch einmal",
+      "look": "Im Bestiarium ansehen"
+    },
+    "or": " oder ",
+    "why": {
+      "samples": "Zu wenige Proben",
+      "essence": "Zu wenig Essenz",
+      "food": "Zu wenig Nahrung",
+      "gold": "Zu wenig Gold",
+      "master": "Diese Art kennst du in- und auswendig.",
+      "max": "Höchster Rang erreicht",
+      "know": "Braucht Wissen {n} über diese Art",
+      "worn": "Trägt es schon",
+      "strain": "Mehr verträgt das Tier nicht",
+      "two": "Trägt schon zwei Mutationen",
+      "has": "Trägt diese Mutation schon",
+      "unknown": "Diese Mutation kennst du noch nicht",
+      "allknown": "Du kennst alle Mutationen",
+      "rest": "Ruht noch {n} min",
+      "full": "Es ist satt und gesund.",
+      "calm": "Es genießt noch das letzte Mal.",
+      "both3": "Beide Arten bis Stufe 3 erforschen",
+      "stable_full": "Im Stall ist kein Platz mehr ({n} Tiere)"
+    },
+    "msg": {
+      "samples": "{n} Proben gewonnen",
+      "discovered": "Entdeckt: {name}",
+      "know": "{name}: Forschungsstufe {n}"
+    }
   }
 };

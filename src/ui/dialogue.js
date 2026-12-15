@@ -205,8 +205,9 @@ export class DialoguePanel {
       mkMeter('Respekt', bond.respect, 'rsp')
     );
 
-    const memQuote = topMemory?.text
-      ? `Erinnerung: „${topMemory.text}“`
+    const memText = info.topMemoryText || topMemory?.text;
+    const memQuote = memText
+      ? `Erinnerung: „${memText}“`
       : `Angewohnheit: ${habit}`;
     const memEl = el('div', { class: 'dlg-mem-line', text: memQuote });
 
@@ -221,18 +222,15 @@ export class DialoguePanel {
         const b = npcSocial.getPlayerBond(id);
         b.lastChatDay = G.clock?.day || 1;
         npcSocial.adjustPlayerBond(id, { affinity: 4, trust: 3, respect: 1 });
+        // Antwort aus Klatsch, Erinnerung, Beziehungen und Angewohnheit (npcDialogueEngine, ohne Wiederholung)
+        const reply = `„${npcDialogue.composeTalk(id)}“`;
         npcMemory.remember(id, {
           type: 'friendly_chat',
           subject: 'player',
           sentiment: 0.6,
           weight: 3,
-          text: 'Hatte ein warmherziges Gespräch über das Leben in Hallstein.',
           tags: ['player', 'social'],
         });
-        const topGossip = npcMemory.getTop(id, { tag: 'gossip', maxAgeDays: 5 });
-        const reply = topGossip
-          ? `„Übrigens, hast du schon mitbekommen? ${topGossip.text} Schön, dass du dir Zeit für ein Wort nimmst.“`
-          : `„${habit} Es tut gut, wenn jemand wie du Anteil an unserem Alltag nimmt.“`;
         this.lines = [reply];
         this._show(0);
         G.uiEffects?.burst?.(chatBtn, 'gold', 6);

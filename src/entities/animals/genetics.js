@@ -1,7 +1,6 @@
 // Creature Genetics, Phenotype Tinting, and Mutation System for Emberwild.
 // Implements Meilenstein 5: "The Wild & The Blade" — Breeding, Gene Inheritance & Fantastic Mutations.
 import * as THREE from 'three';
-import { G } from '../../core/G.js';
 
 export const MUTATION_DEFS = {
   shadow: {
@@ -10,8 +9,6 @@ export const MUTATION_DEFS = {
     icon: '🔮',
     colorHex: 0x8833cc,
     tintRgb: [0.65, 0.45, 0.95],
-    desc: '+40% Kampfkraft & Chance auf Schatten-Teleport hinter Gegner.',
-    statMods: { damageMul: 1.4, speedMul: 1.15 },
   },
   frost: {
     id: 'frost',
@@ -19,8 +16,6 @@ export const MUTATION_DEFS = {
     icon: '❄️',
     colorHex: 0x55ccff,
     tintRgb: [0.6, 0.9, 1.0],
-    desc: 'Eisige Aura: Verlangsamt nahe Feinde um 35% und friert Angreifer ein.',
-    statMods: { hpMul: 1.25, slowPct: 35 },
   },
   ember: {
     id: 'ember',
@@ -28,8 +23,6 @@ export const MUTATION_DEFS = {
     icon: '🔥',
     colorHex: 0xff6622,
     tintRgb: [1.0, 0.65, 0.4],
-    desc: 'Brennt vor Glutfeuer: Verbrennt Feinde bei Treffern kontinuierlich.',
-    statMods: { damageMul: 1.3, burnDps: 18 },
   },
   crystal: {
     id: 'crystal',
@@ -37,8 +30,6 @@ export const MUTATION_DEFS = {
     icon: '💎',
     colorHex: 0x33eebb,
     tintRgb: [0.7, 1.0, 0.85],
-    desc: 'Verhärtetes Quarz-Fell: +50% Rüstung & generiert beim Ernten Erze.',
-    statMods: { hpMul: 1.5, armorPct: 40 },
   },
   titan: {
     id: 'titan',
@@ -46,8 +37,6 @@ export const MUTATION_DEFS = {
     icon: '⚡',
     colorHex: 0xf5b042,
     tintRgb: [1.0, 0.95, 0.7],
-    desc: 'Kolossale Statur: +40% Körpergröße, wuchtige Ramm-Wucht und +50% Leben.',
-    statMods: { sizeMul: 1.4, hpMul: 1.5, damageMul: 1.2 },
   },
 };
 
@@ -65,65 +54,27 @@ export class CreatureGenetics {
 
     // Active mutations (array of IDs)
     this.mutations = Array.isArray(opts.mutations) ? [...opts.mutations] : [];
+    this.mutLv = { ...(opts.mutLv || {}) };       // Grad je Mutation, 1 bis 5
 
     // Visual tinting
     this.coatTint = opts.coatTint || null; // e.g. '#994422' or hex
     this.customName = opts.customName || null;
   }
 
-  /** Calculate overall combat power rating (Score 50 - 300+). */
-  get rating() {
-    const base = (this.size * 25) + (this.speed * 25) + (this.strength * 30) + (this.stamina * 20);
-    const mutBonus = this.mutations.length * 40;
-    return Math.round(base + mutBonus);
-  }
-
-  /** Apply this genetic profile to an active 3D Animal entity. */
+  /** Größe und Fellfarbe am 3D-Tier. Die Kampfwerte rechnet sheet.js. */
   applyToAnimal(animal) {
-    if (!animal || !animal.root) return;
-
-    // 1. Physical Scale adjustment
-    let effSize = this.size;
-    if (this.mutations.includes('titan')) effSize *= 1.4;
-    const baseScale = (animal.species?.scale || 0.5) * effSize;
-    animal.root.scale.set(baseScale, baseScale, baseScale);
-
-    // 2. Adjust stats
+    if (!animal?.root) return;
+    const k = (animal.species?.scale || 0.5) * (animal.creature || animal.isPet || animal.isMount ? animal.stats().size : this.size * (this.mutations.includes('titan') ? 1.2 : 1));
+    animal.root.scale.set(k, k, k);
     animal.speed = (animal.species?.speed || 3.0) * this.speed;
     animal.maxHp = Math.round((animal.species?.baseHp || 150) * this.stamina);
     animal.hp = animal.maxHp;
-    if (animal.damage) {
-      animal.damage = Math.round(animal.damage * this.strength);
-    }
-
-    // Apply mutation stat modifiers
-    for (const mutId of this.mutations) {
-      const def = MUTATION_DEFS[mutId];
-      if (def?.statMods) {
-        if (def.statMods.damageMul && animal.damage) animal.damage = Math.round(animal.damage * def.statMods.damageMul);
-        if (def.statMods.hpMul) {
-          animal.maxHp = Math.round(animal.maxHp * def.statMods.hpMul);
-          animal.hp = animal.maxHp;
-        }
-      }
-    }
-
-    // 3. Phenotype Material Tinting
-    const tintColor = this.getPhenotypeColor();
-    if (tintColor) {
-      animal.root.traverse((o) => {
-        if (o.isMesh && o.material) {
-          if (Array.isArray(o.material)) {
-            o.material = o.material.map(m => m.clone());
-            o.material.forEach(m => m.color?.multiply(tintColor));
-          } else {
-            o.material = o.material.clone();
-            o.material.color?.multiply(tintColor);
-          }
-        }
-      });
-    }
-    // Leuchten und Partikel der Mutationen: aura.js
+    const tint = this.getPhenotypeColor();
+    if (tint) animal.root.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      const dye = (m) => { const c = m.clone(); c.color?.multiply(tint); return c; };
+      o.material = Array.isArray(o.material) ? o.material.map(dye) : dye(o.material);
+    });
   }
 
   getPhenotypeColor() {
@@ -142,6 +93,7 @@ export class CreatureGenetics {
       stamina: Number(this.stamina.toFixed(2)),
       mutability: Number(this.mutability.toFixed(2)),
       mutations: [...this.mutations],
+      mutLv: { ...this.mutLv },
       coatTint: this.coatTint,
       customName: this.customName,
     };
@@ -153,64 +105,40 @@ export class CreatureGenetics {
 }
 
 /**
- * Cross-breeds two parent genetics into a newborn offspring.
- * Implements Mendelian inheritance with slight genetic drift and mutation chances.
+ * Kreuzt zwei Tiere. Anlagen mischen sich mit leichtem Aufwärtstrend; Mutationen eines Elternteils gehen mit 70 % über,
+ * tragen sie beide, mit 95 %. Der Grad sinkt um eins, außer beide Eltern tragen sie. Höchstens zwei Mutationen.
+ * fresh: Chance in Prozent auf eine neue Mutation. Die Zahlen zeigt lab.forecast() vorher an.
  */
-export function breedCreatures(parentA, parentB, opts = {}) {
-  const genA = CreatureGenetics.fromJSON(parentA.genetics || {});
-  const genB = CreatureGenetics.fromJSON(parentB.genetics || {});
-
-  const nextGen = Math.max(genA.generation, genB.generation) + 1;
-
-  // Inherit quantitative traits with small genetic variance (drift +- 10%)
-  const blendTrait = (vA, vB, min = 0.75, max = 1.6) => {
-    const weight = 0.4 + Math.random() * 0.2;
-    const avg = vA * weight + vB * (1 - weight);
-    const drift = (Math.random() * 0.2 - 0.08); // Slight positive breeding drift
-    return Math.max(min, Math.min(max, avg + drift));
-  };
-
-  const childSize = blendTrait(genA.size, genB.size, 0.75, 1.45);
-  const childSpeed = blendTrait(genA.speed, genB.speed, 0.85, 1.55);
-  const childStrength = blendTrait(genA.strength, genB.strength, 0.85, 1.65);
-  const childStamina = blendTrait(genA.stamina, genB.stamina, 0.85, 1.6);
-  const childMutability = blendTrait(genA.mutability, genB.mutability, 0.15, 0.65);
-
-  // Inherit existing parent mutations
-  const childMutations = new Set();
-  for (const m of [...genA.mutations, ...genB.mutations]) {
-    if (childMutations.size >= 2) break;
-    if (Math.random() < 0.65) childMutations.add(m); // 65% chance to pass down
+export function breedCreatures(parentA, parentB, { fresh = 10 } = {}) {
+  const a = parentA.genetics, b = parentB.genetics;
+  const blend = (k, min, max) => { const w = 0.4 + Math.random() * 0.2; return Math.max(min, Math.min(max, a[k] * w + b[k] * (1 - w) - 0.06 + Math.random() * 0.18)); };
+  const pool = [...new Set([...a.mutations, ...b.mutations])].sort(() => Math.random() - 0.5), mutations = [], mutLv = {};
+  for (const m of pool) {
+    const ia = a.mutations.includes(m), ib = b.mutations.includes(m);
+    if (mutations.length >= 2 || Math.random() >= (ia && ib ? 0.95 : 0.7)) continue;
+    const g = Math.max(ia ? a.mutLv?.[m] || 1 : 0, ib ? b.mutLv?.[m] || 1 : 0);
+    mutations.push(m);
+    mutLv[m] = Math.max(1, ia && ib ? g : g - 1);
   }
-
-  // Roll for spontaneous fantastic mutation (boosted by mutability & essence)
-  const mutationRoll = Math.random();
-  const mutationThreshold = Math.min(0.35, childMutability * (opts.catalystEssence ? 1.4 : 0.85));
-
-  let newMutationDiscovered = null;
-  if (mutationRoll < mutationThreshold && childMutations.size < 2) {
-    const allMutKeys = Object.keys(MUTATION_DEFS);
-    const candidates = allMutKeys.filter(k => !childMutations.has(k));
-    if (candidates.length > 0) {
-      newMutationDiscovered = candidates[Math.floor(Math.random() * candidates.length)];
-      childMutations.add(newMutationDiscovered);
-    }
+  let newMutation = null;
+  if (mutations.length < 2 && Math.random() * 100 < fresh) {
+    const left = Object.keys(MUTATION_DEFS).filter((m) => !pool.includes(m));
+    newMutation = left[(Math.random() * left.length) | 0] || null;
+    if (newMutation) { mutations.push(newMutation); mutLv[newMutation] = 1; }
   }
-
-  const childGenetics = new CreatureGenetics({
-    generation: nextGen,
-    parents: [parentA.name || parentA.species?.name || 'Elter A', parentB.name || parentB.species?.name || 'Elter B'],
-    size: childSize,
-    speed: childSpeed,
-    strength: childStrength,
-    stamina: childStamina,
-    mutability: childMutability,
-    mutations: Array.from(childMutations),
+  const genetics = new CreatureGenetics({
+    generation: Math.max(a.generation, b.generation) + 1, parents: [parentA.name, parentB.name],
+    size: blend('size', 0.75, 1.3), speed: blend('speed', 0.75, 1.65), strength: blend('strength', 0.75, 1.65), stamina: blend('stamina', 0.75, 1.65),
+    mutability: blend('mutability', 0.15, 0.65), mutations, mutLv, coatTint: Math.random() < 0.5 ? a.coatTint : b.coatTint,
   });
-
-  return {
-    genetics: childGenetics,
-    newMutation: newMutationDiscovered,
-  };
+  return { genetics, newMutation };
 }
 
+/** Anlagen eines Wildtiers: jedes ist ein wenig anders, seltene tragen manchmal schon eine Mutation. */
+export function wildGenetics(tier = 1, rarity = 'common', name = '') {
+  const r = () => 0.88 + Math.random() * 0.26 + (tier - 1) * 0.015, g = { size: 0.93 + Math.random() * 0.16, speed: r(), strength: r(), stamina: r(), mutability: 0.15 + Math.random() * 0.25, mutations: [], mutLv: {} };
+  const p = { common: 0.03, magic: 0.07, rare: 0.12, legendary: 0.3, unique: 0.5 }[rarity] || 0.03;
+  const hint = /schatten|shadow/i.test(name) ? 'shadow' : /glut|ember/i.test(name) ? 'ember' : null, all = Object.keys(MUTATION_DEFS);
+  if (Math.random() < (hint ? p + 0.25 : p)) { const m = hint || all[(Math.random() * all.length) | 0]; g.mutations.push(m); g.mutLv[m] = Math.max(1, Math.min(3, tier - 1)); }
+  return new CreatureGenetics(g);
+}

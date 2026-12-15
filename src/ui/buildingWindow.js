@@ -989,24 +989,24 @@ export class BuildingWindow {
     if (def.id === 'royal_stables') {
       const stablesQuickSec = el('div', { class: 'bw-stables-quick-sec' }, [
         el('div', {}, [
-          el('div', { class: 'bw-stables-quick-title' }, t('building_window.stables_quick_title', 'Reitkunst, Satteltaschen & Zucht')),
-          el('div', { class: 'bw-stables-quick-sub' }, t('building_window.stables_quick_sub', 'Reittiere satteln, Ausrüstung anpassen, Satteltaschen verwalten und Tiere kreuzen.')),
+          el('div', { class: 'bw-stables-quick-title' }, t('building_window.stables_quick_title', 'Deine Tiere')),
+          el('div', { class: 'bw-stables-quick-sub' }, t('building_window.stables_quick_sub', 'Reittiere und Begleiter verwalten oder ihre Anlagen erforschen.')),
         ]),
         el('div', { style: 'display: flex; gap: 8px;' }, [
           el('button', {
             class: 'bw-stables-link-btn',
             onclick: () => {
               this.close();
-              G.ui?.mountPanel?.open?.();
+              G.ui?.bestiary?.show();
             },
-          }, t('building_window.stables_mount_btn', 'Reittier & Sattel [H]')),
+          }, t('building_window.stables_mount_btn', 'Bestiarium [H]')),
           el('button', {
             class: 'bw-stables-link-btn bw-stables-link-blue',
             onclick: () => {
               this.close();
-              G.breeding?.open?.();
+              G.ui?.beastlab?.show();
             },
-          }, t('building_window.stables_bestiary_btn', 'Bestiarium [U]')),
+          }, t('building_window.stables_bestiary_btn', 'Tierforschung [U]')),
         ]),
       ]);
       this.bodyEl.appendChild(stablesQuickSec);

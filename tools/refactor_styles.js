@@ -12,16 +12,6 @@ const configs = [
     cssId: 'building-window',
   },
   {
-    file: 'src/ui/mountPanel.js',
-    cssName: 'mountPanel.css',
-    cssId: 'mount-panel',
-  },
-  {
-    file: 'src/ui/breedingPanel.js',
-    cssName: 'breedingPanel.css',
-    cssId: 'breeding-panel',
-  },
-  {
     file: 'src/worldsys/director.js',
     cssName: 'director.css',
     cssId: 'director-crisis',

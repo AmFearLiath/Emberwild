@@ -886,29 +886,10 @@ export class VillageClock {
         if (b.talking || b.moving || b.bark || (b.ai && b.ai.state === 'work' && b.clip === 'Work')) continue;
         const d = Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z);
         if (d < 4.2 && d > 0.8) {
-          a.face(b.pos.x, b.pos.z);
-          b.face(a.pos.x, b.pos.z);
-          a.play(a.actions.Talk ? 'Talk' : 'Wave', 0.25);
-          b.play(b.actions.Wave ? 'Wave' : 'Idle', 0.25);
+          // Inhalt, Klatsch und Beziehungswandel macht die Dialog-Engine (npcDialogueEngine.js)
+          if (!npcDialogue.startConversation(a, b)) continue;
           if (a.ai) a.ai.social = Math.min(100, a.ai.social + 28);
           if (b.ai) b.ai.social = Math.min(100, b.ai.social + 28);
-
-          const healedCount = G.character?.healedGroves?.length || 0;
-          const lines = healedCount > 0
-            ? [
-                [`Hast du gesehen, ${b.name}? Schon ${healedCount} Haine blühen wieder!`, 'Ja! Die Luft wird jeden Tag wärmer!'],
-                ['Die Birken und Ahornbäume wachsen prächtig.', 'Endlich weicht der Glut-Fluch aus unserem Tal.'],
-                ['Gute Arbeit heute, mein Freund!', 'Gemeinsam bauen wir Hallstein wieder auf!'],
-              ]
-            : [
-                [`Wie läuft die Schicht, ${b.name}?`, 'Viel zu tun, aber das Feuer hält uns warm.'],
-                ['Solange die Mauern halten, geben wir nicht auf.', 'Auf unseren Wanderer ist Verlass!'],
-              ];
-          const pair = lines[Math.floor(Math.random() * lines.length)];
-          a.say(pair[0], 3.8);
-          setTimeout(() => {
-            if (!b.talking) b.say(pair[1], 3.8);
-          }, 1800);
           return;
         }
       }
@@ -1112,7 +1093,7 @@ export class VillagerAI {
     if (this._observeT <= 0) {
       this._observeT = 3.5 + Math.random() * 2.5;
       const pNear = G.player && Math.hypot(G.player.pos.x - n.pos.x, G.player.pos.z - n.pos.z) < 9.5;
-      if (pNear) {
+      if (pNear && !this.insideHouse) {
         npcMemory.observePlayer(n);
         const bark = npcDialogue.pickContextualBark(n);
         if (bark) n.say(bark.text, 4.2, bark.tone);
@@ -1243,6 +1224,7 @@ export class VillagerAI {
             'Jeder Arbeitsschritt muss perfekt sitzen!',
             'Bald ist das Meisterwerk für Hallstein vollendet!',
           ];
+          this._barkKind = 'masterpiece';
           this._goToPoi(mainPoi, taskLabel, 'work', [12, 18], barks, 'Work', mainTask.poi);
           if (G.fx?.burst) {
             G.fx.burst('magic', this.npc.pos.x, 1.1, this.npc.pos.z, { count: 6, scale: 0.5 });
@@ -1265,16 +1247,22 @@ export class VillagerAI {
       : (pers.chronotype === 'night' && (phase === 'evening' || phase === 'night')) ? 18
       : 0;
     const weatherWarmBonus = badWeather && pers.courage < 75 ? 24 : 0;
+    // Wachen arbeiten auch nachts; Frühaufsteher werden abends müde, Nachteulen schlafen morgens länger
+    const nightShift = ['guard_cycle', 'bastion_cycle', 'scout_cycle'].includes(pers.chainId) || this.npc.id === 'bram';
+    const sleepyBonus = (pers.chronotype === 'early' && (phase === 'evening' || phase === 'night')) ? 22
+      : (pers.chronotype === 'night' && phase === 'morning') ? 26
+      : 0;
 
     // Score each Utility action based on Needs + Time of Day + Personality + Weather
     const warmthScore = (100 - this.warmth) * 1.25 + (phase === 'evening' ? 24 : 0) + weatherWarmBonus;
     const socialScore = (100 - this.social) * 1.15 * socMul + (phase === 'evening' ? 38 * socMul : 0);
-    const restScore   = (100 - this.energy) * 1.2 + (phase === 'night' && pers.chronotype !== 'night' && this.npc.id !== 'bram' ? 46 : 0);
-    const workScore   = ((phase === 'morning' || phase === 'midday') ? 74 : (this.npc.id === 'bram' ? 72 : 42)) * dilMul + chronoWork;
+    const restScore   = (100 - this.energy) * 1.2 + (phase === 'night' && pers.chronotype !== 'night' && !nightShift ? 46 : 0) + sleepyBonus;
+    const workScore   = ((phase === 'morning' || phase === 'midday') ? 74 : (nightShift ? 72 : 42)) * dilMul + chronoWork - (pers.chronotype === 'night' && phase === 'morning' ? 14 : 0);
 
     if (warmthScore > thresholds.warmth && warmthScore >= socialScore && warmthScore >= restScore) {
       const poi = TOWN_POIS[this.profile.warmPoi] || TOWN_POIS.campfire_w;
       const clip = (this.npc.id === 'aldric' && this.profile.warmPoi === 'anvil') ? 'Work' : 'Idle';
+      this._barkKind = 'warmth';
       this._goToPoi(poi, badWeather ? 'Sucht Schutz & Wärme am Feuer' : 'Wärmt sich am Feuer auf', 'warmth', [9, 14], [
         'Ah, die Wärme des Feuers tut gut.',
         'Draußen treibt der Wind, aber hier am Feuer ist es behaglich.',
@@ -1285,6 +1273,7 @@ export class VillagerAI {
     if (socialScore > thresholds.social && socialScore >= restScore && socialScore >= workScore) {
       const prefSoc = (phase === 'evening' && pers.eveningPoi && TOWN_POIS[pers.eveningPoi]) ? pers.eveningPoi : (this.profile.socialPoi || 'campfire_s');
       const poi = TOWN_POIS[prefSoc] || TOWN_POIS.campfire_s;
+      this._barkKind = 'social';
       this._goToPoi(poi, 'Stärkt sich & plaudert in Gesellschaft', 'social', [11, 16], [
         'Ein warmer Eintopf am Ratsfeuer gibt neue Kraft!',
         'Schön, dass wir alle in Hallstein zusammenhalten.',
@@ -1294,7 +1283,8 @@ export class VillagerAI {
 
     if (restScore > thresholds.rest && restScore >= workScore) {
       const poi = TOWN_POIS[this.profile.restPoi] || TOWN_POIS.rest_bench_sw;
-      this._goToPoi(poi, 'Ruht sich kurz von der Arbeit aus', 'rest', [10, 15], [
+      this._barkKind = 'rest';
+      this._goToPoi(poi, phase === 'night' ? 'Schläft im Wohnhaus' : 'Ruht sich kurz von der Arbeit aus', 'rest', phase === 'night' ? [22, 34] : [10, 15], [
         'Nur einen Moment die Beine ausruhen…',
         'Gleich geht es mit frischer Kraft weiter.',
       ], 'Idle', this.profile.restPoi);
@@ -1460,8 +1450,12 @@ export class VillagerAI {
     this.activeClip = clip;
     n.play(clip, 0.25);
 
-    if (barks && barks.length && Math.random() < 0.65 && !n.bark) {
-      n.say(barks[Math.floor(Math.random() * barks.length)], SETTLEMENT_BALANCE?.timing?.barkCooldown ?? 3.8);
+    // Satz zur Ankunft: Textbestand (npc_lines.work/needs) und die Sätze der Aufgabe, ohne Wiederholung
+    const kind = this._barkKind || this.state;
+    this._barkKind = null;
+    if (!n.bark && !this.insideHouse && Math.random() < (kind === 'work' ? 0.55 : 0.65)) {
+      const line = npcDialogue.pickWorkBark(n, barks, kind);
+      if (line) n.say(line, SETTLEMENT_BALANCE?.timing?.barkCooldown ?? 3.8);
     }
   }
 
@@ -1473,6 +1467,7 @@ export class VillagerAI {
     this.warmth = 100;
     this.hunger = 100;
     this.social = 100;
+    this._barkKind = 'gather';
     this._goToPoi(spot, 'Feiert beim Ratsfeuer-Treffen', 'social', [18, 25], [
       'Lang lebe Hallstein!',
       'Auf das Licht und die wiedererwachte Wildnis!',

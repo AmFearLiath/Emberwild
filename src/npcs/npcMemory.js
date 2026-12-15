@@ -2,6 +2,8 @@
 // 100% deterministic / zero-LLM: gives every villager a persistent 28-slot ring buffer of
 // personal experiences, player deeds, world events, and hearsay shared by other residents.
 import { G } from '../core/G.js';
+import { i18n } from '../core/i18n.js';
+import { NPC_PERSONALITIES, residentName } from './npcProfiles.js';
 
 const MAX_MEMORIES = 28;
 
@@ -28,66 +30,140 @@ export class NpcMemorySystem {
       else this.store.clear();
     });
 
-    // Automatic organic memory recording from live game events
+    // Erinnerungen aus dem Spielgeschehen. Texte stehen in npc_lines.memtext (describe), `text` bleibt als
+    // deutscher Rückfall für alte Spielstände und die Verwaltung.
     G.events?.on?.('dialogue:open', ({ id } = {}) => {
-      if (!id) return;
+      if (!id || !this._isResident(id)) return;
       this.remember(id, {
         type: 'talked_player',
         subject: 'player',
         sentiment: 0.35,
         weight: 2,
-        text: 'Hat sich heute Zeit für ein Gespräch mit mir genommen.',
         tags: ['social', 'player'],
       });
     });
 
-    G.events?.on?.('quest:done', ({ id, title } = {}) => {
-      const qTitle = title || id || 'eine Aufgabe';
+    G.events?.on?.('quest:completed', ({ questId } = {}) => {
+      if (!questId) return;
+      const def = G.quests?.def?.(questId);
+      const quest = G.t?.(`quests.${questId}.title`) || def?.title || questId;
+      if (def?.giver && this._isResident(def.giver)) {
+        this.remember(def.giver, {
+          type: 'quest_heroics', subject: questId, sentiment: 0.85, weight: 6,
+          params: { quest, questKey: `quests.${questId}.title` }, tags: ['heroic', 'quest', 'gossip', 'player'],
+        });
+      }
       this.broadcastTown({
         type: 'quest_heroics',
-        subject: id || 'quest',
+        subject: questId,
         sentiment: 0.75,
         weight: 5,
-        text: `Hat „${qTitle}“ für unsere Gemeinschaft vollendet.`,
+        params: { quest, questKey: `quests.${questId}.title` },
         tags: ['heroic', 'quest', 'gossip'],
-      }, 0.55);
+      }, 0.45);
     });
 
     G.events?.on?.('settlement:buildingBuilt', ({ buildingId, name, level } = {}) => {
-      const bName = name || buildingId || 'ein Gebäude';
       this.broadcastTown({
         type: 'building_upgraded',
         subject: buildingId || 'building',
         sentiment: 0.7,
         weight: 4,
-        text: `${bName} wurde auf Stufe ${level || 1} ausgebaut!`,
+        params: { building: name || buildingId || '?', level: level || 1 },
         tags: ['settlement', 'craft', 'gossip'],
       }, 0.7);
     });
 
-    G.events?.on?.('director:crisisResolved', ({ title } = {}) => {
+    // Vorfälle der Siedlung (Gilden-Depesche) und große Krisen des Rates
+    G.events?.on?.('settlement:incidentRecorded', (r = {}) => {
+      const title = r.incidentName || r.incidentId || '?';
+      if (r.success) {
+        this.broadcastTown({
+          type: 'crisis_defended', subject: r.incidentId || 'incident', sentiment: 0.85, weight: 5,
+          params: { title, building: r.buildingName || '' }, tags: ['heroic', 'defense', 'gossip'],
+        }, 0.6);
+      } else {
+        this.broadcastTown({
+          type: 'incident_failed', subject: r.incidentId || 'incident', sentiment: -0.6, weight: 4,
+          params: { title, building: r.buildingName || '' }, tags: ['defense', 'gossip'],
+        }, 0.5);
+      }
+    });
+    G.events?.on?.('settlement:majorCrisis:resolved', ({ crisis, success } = {}) => {
+      if (!crisis || success === false) return;
+      const title = (crisis.nameKey && G.t?.(crisis.nameKey)) || crisis.name || crisis.id || '?';
       this.broadcastTown({
-        type: 'crisis_defended',
-        subject: 'crisis',
-        sentiment: 0.9,
-        weight: 6,
-        text: `Hallstein wurde gegen „${title || 'die Glutbrut'}“ verteidigt!`,
-        tags: ['heroic', 'defense', 'gossip'],
+        type: 'crisis_defended', subject: crisis.id || 'crisis', sentiment: 0.9, weight: 6,
+        params: { title, titleKey: crisis.nameKey || '' }, tags: ['heroic', 'defense', 'gossip'],
       }, 0.8);
     });
 
-    G.events?.on?.('weather:changed', ({ to } = {}) => {
-      if (to === 'rain' || to === 'storm' || to === 'ash') {
+    G.events?.on?.('settlement:masterpieceCompleted', ({ workerId, buildingId } = {}) => {
+      const building = G.npcs?.TOWN_POIS?.[`plot_${buildingId}`]?.label || buildingId || '?';
+      if (workerId && this._isResident(workerId)) {
+        this.remember(workerId, { type: 'masterpiece', subject: buildingId, sentiment: 0.95, weight: 7, params: { building }, tags: ['craft', 'gossip'] });
+      }
+      this.broadcastTown({ type: 'masterpiece', subject: buildingId || 'masterpiece', sentiment: 0.8, weight: 5, params: { building }, tags: ['craft', 'gossip'] }, 0.6);
+    });
+
+    G.events?.on?.('boss:defeated', ({ id, boss } = {}) => {
+      const name = boss?.name || boss?.def?.name || id || '?';
+      this.broadcastTown({
+        type: 'boss_defeated', subject: id || 'boss', sentiment: 0.85, weight: 6,
+        params: { boss: name }, tags: ['heroic', 'gossip', 'player'],
+      }, 0.5);
+    });
+
+    G.events?.on?.('player:levelup', ({ level } = {}) => {
+      if (!level || level % 5) return;   // nur runde Stufen sind Gesprächsstoff
+      this.broadcastTown({ type: 'player_levelup', subject: 'level', sentiment: 0.4, weight: 3, params: { level }, tags: ['player'] }, 0.35);
+    });
+
+    G.events?.on?.('weather:changed', ({ mode } = {}) => {
+      if (mode === 'rain' || mode === 'storm') {
         this.broadcastTown({
           type: 'weather_event',
-          subject: to,
+          subject: mode,
           sentiment: -0.2,
-          weight: 2,
-          text: to === 'storm' ? 'Ein schweres Unwetter zog über Hallstein hinweg.' : to === 'ash' ? 'Glutstaub wehte über die Mauern.' : 'Dichter Regen durchnässte die Gassen.',
+          weight: mode === 'storm' ? 3 : 2,
+          params: { weather: mode },
           tags: ['weather'],
         }, 0.65);
       }
     });
+  }
+
+  /** Bewohner mit Gedächtnis: Figuren der Dorf-KI oder mit Persönlichkeitsprofil. */
+  _isResident(id) {
+    return !!(G.npcs?.get?.(id)?.ai || NPC_PERSONALITIES[id]);
+  }
+
+  /** Erinnerung als Satz in der aktiven Sprache. core: ohne „X erzählte mir“. */
+  describe(m, { core = false, locale = null } = {}) {
+    if (!m) return '';
+    const tr = (key) => (locale ? i18n._resolve(locale, key) ?? i18n.t(key) : i18n.t(key));
+    const tpl = (k) => { const v = tr(`npc_lines.memtext.${k}`); return typeof v === 'string' ? v : null; };
+    const fill = (s, p) => s.replace(/\{(\w+)\}/g, (x, k) => {
+      const key = p[`${k}Key`];
+      if (key) { const v = tr(key); if (typeof v === 'string') return v; }
+      return p[k] != null && p[k] !== '' ? String(p[k]) : x;
+    });
+    const params = { ...(m.params || {}) };
+    if (params.weather) {
+      const names = tr('npc_lines.memtext.weather_names');
+      if (names && names[params.weather]) params.weather = names[params.weather];
+    }
+    const t = tpl(m.type === 'received_gift' && params.loved ? 'received_gift_loved' : m.type);
+    const base = t && (m.params || !m.text) ? fill(t, params) : String(m.text || '').replace(/^[^:]{1,40} erzählte mir:\s*/, '');
+    if (core || !m.hearsay || !m.sourceNpc) return base;
+    const h = tpl('hearsay');
+    const source = residentName(m.sourceNpc);
+    return h ? fill(h, { source, text: base }) : base;
+  }
+
+  /** Deutscher Text einer Erinnerung (für alte Lesestellen und die Verwaltung). */
+  _germanText(m) {
+    return m?.params || !m?.text ? this.describe({ ...m, hearsay: false }, { core: true, locale: 'de' }) : m.text;
   }
 
   /** Record a memory for a specific NPC (merges identical recent type+subject to avoid spam). */
@@ -106,7 +182,8 @@ export class NpcMemorySystem {
       existing.day = day;
       existing.phase = phase;
       existing.weight = Math.min(10, Math.max(existing.weight, entry.weight || 2) + 0.5);
-      if (entry.text) existing.text = entry.text;
+      if (entry.params) existing.params = { ...entry.params };
+      existing.text = entry.text || this._germanText(existing) || existing.text;
       return existing;
     }
 
@@ -119,11 +196,13 @@ export class NpcMemorySystem {
       weight: entry.weight ?? 2,
       sentiment: entry.sentiment ?? 0,
       text: entry.text || '',
-      tags: Array.isArray(entry.tags) ? entry.tags.slice(0, 4) : [],
+      params: entry.params ? { ...entry.params } : undefined,
+      tags: Array.isArray(entry.tags) ? entry.tags.slice(0, 5) : [],
       hearsay: !!entry.hearsay,
       sourceNpc: entry.sourceNpc || null,
       count: 1,
     };
+    if (!mem.text) mem.text = this._germanText(mem);
 
     list.unshift(mem);
     if (list.length > MAX_MEMORIES) {
@@ -142,13 +221,16 @@ export class NpcMemorySystem {
 
   /** Broadcast an event memory to a fraction of currently spawned Hallstein residents. */
   broadcastTown(entry, coverage = 0.65) {
-    const npcs = G.npcs?.list || [];
-    for (const n of npcs) {
-      if (!n?.ai) continue;
-      if (Math.random() <= coverage) {
-        this.remember(n.id, entry);
-      }
+    for (const id of this.residentIds()) {
+      if (Math.random() <= coverage) this.remember(id, entry);
     }
+  }
+
+  /** Alle Bewohner von Hallstein, auch wenn der Held gerade nicht in der Stadt ist (dann ist G.npcs.list leer). */
+  residentIds() {
+    const ids = new Set(Object.keys(NPC_PERSONALITIES));
+    for (const n of G.npcs?.list || []) if (n?.ai) ids.add(n.id);
+    return [...ids];
   }
 
   /** Get all memories of an NPC (newest / most salient first). */
@@ -194,14 +276,16 @@ export class NpcMemorySystem {
     const alreadyKnows = targetList.some((m) => m.type === top.type && m.subject === top.subject);
     if (alreadyKnows) return null;
 
-    const fromName = G.npcs?.get?.(fromId)?.name || fromId;
+    const fromName = residentName(fromId);
+    const core = this.describe(top, { core: true, locale: 'de' });
     return this.remember(toId, {
       type: top.type,
       subject: top.subject,
       sentiment: top.sentiment * 0.85,
       weight: Math.max(1.5, (top.weight || 3) - 1),
-      text: `${fromName} erzählte mir: ${top.text}`,
-      tags: [...(top.tags || []), 'hearsay'],
+      text: `${fromName} erzählte mir: ${core}`,
+      params: top.params ? { ...top.params } : undefined,
+      tags: [...new Set([...(top.tags || []), 'hearsay'])],
       hearsay: true,
       sourceNpc: fromId,
     });
@@ -219,18 +303,20 @@ export class NpcMemorySystem {
         subject: 'player_hp',
         sentiment: -0.3,
         weight: 4,
-        text: 'Sah dich heute schwer gezeichnet zurückkehren und sorgte sich.',
+        params: {},
         tags: ['player', 'concern'],
       });
     }
     const m = G.animals?.activeMount;
-    if (m && m.c && ['rare', 'epic', 'legendary'].includes(m.c.rarity)) {
+    const rarity = m?.rarity || m?.c?.rarity;
+    if (m && ['rare', 'epic', 'legendary'].includes(rarity)) {
+      const mount = m.name || m.c?.name || m.c?.speciesId || '?';
       this.remember(npc.id, {
         type: 'admired_mount',
-        subject: m.name || m.c.speciesId,
+        subject: mount,
         sentiment: 0.55,
         weight: 3.5,
-        text: `Bewunderte dein prächtiges Reittier „${m.name || m.c.speciesId}“.`,
+        params: { mount },
         tags: ['player', 'mount', 'gossip'],
       });
     }

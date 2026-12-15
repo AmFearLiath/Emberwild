@@ -2,9 +2,10 @@
 import * as THREE from 'three';
 import { fitSkinnedBounds } from '../../engine/characters/skinnedBounds.js';
 import { G } from '../../core/G.js';
-import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS, rollCreatureTierAndRarity } from './defs.js';
-import { CreatureGenetics } from './genetics.js?v=2';
-import { CreatureAura, auraOf } from './aura.js?v=3';
+import { ANIMAL_SPECIES, ANIMAL_RARITIES, rollCreatureTierAndRarity } from './defs.js';
+import { CreatureGenetics, wildGenetics } from './genetics.js';
+import { CreatureAura, auraOf } from './aura.js';
+import { sheet, norm } from './sheet.js';
 import { heroStencil } from '../../render/heroXray.js';
 
 const TAU = Math.PI * 2;
@@ -48,9 +49,11 @@ export class Animal {
     this.bagSlots = ANIMAL_RARITIES[this.rarity]?.bagSlots || 16;
     this._interactHandle = null;
 
-    this.genetics = spot.genetics instanceof CreatureGenetics
-      ? spot.genetics
-      : (spot.genetics ? CreatureGenetics.fromJSON(spot.genetics) : new CreatureGenetics(spot));
+    this.creature = spot.creature || null;      // Eintrag im Stall; fehlt bei Wildtieren und Leihtieren
+    if (this.creature) norm(this.creature);
+    const own = this.creature?.genetics || spot.genetics, wild = !own && !spot.mutations && !this.isPet && !this.isMount && !this.isTamed;
+    this.genetics = own instanceof CreatureGenetics ? own : own ? CreatureGenetics.fromJSON(own) : wild ? wildGenetics(this.tier, this.rarity, spot.name) : new CreatureGenetics(spot);
+    this.energy = 100;
 
     this.hp = spot.hp || this.species.baseHp;
     this.maxHp = this.species.baseHp;
@@ -65,6 +68,21 @@ export class Animal {
 
     this.ready = false;
   }
+
+  /** Stallseintrag; Tiere ohne Eintrag bekommen einen flüchtigen, damit alles mit denselben Werten rechnet. */
+  get c() {
+    return this.creature || (this._c ||= norm({ id: null, speciesId: this.species.id, name: this.name, tier: this.tier, rarity: this.rarity, genetics: this.genetics.toJSON() }));
+  }
+
+  /** Wirksame Werte (sheet.js), höchstens alle 0,4 s neu gerechnet. */
+  stats() {
+    const now = performance.now();
+    if (!this._sheet || now - this._sheetAt > 400) { this._sheet = sheet(this.c); this._sheetAt = now; }
+    return this._sheet;
+  }
+
+  /** Wem ein Treffer dieses Tieres zugerechnet wird. */
+  source() { return this.actor?.alive ? this.actor : G.player; }
 
   async load() {
     try {
@@ -126,6 +144,8 @@ export class Animal {
       if (this.genetics) {
         this.genetics.applyToAnimal(this);
       }
+      const box = new THREE.Box3().setFromObject(this.root);
+      this.actorH = box.max.y - box.min.y; this.actorR = Math.min(0.9, Math.max(0.3, (box.max.x - box.min.x) * 0.5));
       this.play('Idle', { loop: true });
       this.mixer.update(0.01);
       this.root.updateMatrixWorld(true);
@@ -156,7 +176,11 @@ export class Animal {
     if (!G.interact?.add) return;
 
     const rarityDef = ANIMAL_RARITIES[this.rarity] || ANIMAL_RARITIES.common;
-    const tierDef = ANIMAL_TIERS[this.tier] || ANIMAL_TIERS[1];
+    const tb = (k, p) => G.t(`beasts.${k}`, p), rank = ['I', 'II', 'III', 'IV'][this.tier - 1] || 'I';
+    const text = {   // als Getter: Name und Sprache können sich ändern
+      label: { get: () => (this.isQuestTarget || this.creature ? this.name : `${this.name} · ${tb('rank', { n: rank })} · ${tb(`rarity.${this.rarity in ANIMAL_RARITIES ? this.rarity : 'common'}`)}`), set() {} },
+      sub: { get: () => tb(this.isQuestTarget ? 'plate.quest' : this.creature ? 'plate.own' : 'plate.wild'), set() {} },
+    };
 
     this._interactHandle = G.interact.add({
       id: `animal_${this.id}`,
@@ -164,10 +188,7 @@ export class Animal {
       z: this.pos.z,
       r: 1.45,
       y: 1.25,
-      label: this.isQuestTarget ? `🐾 [Quest] ${this.name}` : `[${tierDef.shortName} · ${rarityDef.name}] ${this.name}`,
-      sub: this.isQuestTarget
-        ? 'Beruhigen & Heimschicken [F]'
-        : '[F / Klick] Interagieren (Füttern, Reiten, Jagen)',
+      label: this.name,
       color: this.isQuestTarget ? '#77ffaa' : rarityDef.color,
       object: this.root,
       onUse: () => {
@@ -179,17 +200,14 @@ export class Animal {
         if (G.ui?.animalInteractModal) {
           G.ui.animalInteractModal.open(this);
         } else if (this.isTamed) {
-          if (this.species.rideable) {
-            G.ui?.mountPanel?.open?.(this);
-          } else {
-            G.breeding?.open?.();
-          }
+          G.ui?.bestiary?.show?.(this.creature?.id);
         } else {
           G.animals?.tameAnimal?.(this);
         }
       },
       enabled: () => this.alive && this.state !== 'mounted' && !this.rider,
     });
+    Object.defineProperties(this._interactHandle, text);
   }
 
   play(clipName, { loop = true, fade = 0.25 } = {}) {
@@ -265,7 +283,7 @@ export class Animal {
   getRiderRootOffset() {
     const baseOffset = this.species.mountOffset || { y: 0.85, z: -0.06 };
     // Dynamic formula from measured unscaled saddle height (`saddleHeight * scale - 0.86`)
-    const s = this.species.scale || 0.5;
+    const s = this.root?.scale.y || this.species.scale || 0.5;      // Riesenwuchs und Anlagen heben den Sattel mit an
     const computedY = this.species.saddleHeight
       ? this.species.saddleHeight * s - 0.86
       : baseOffset.y;
@@ -303,6 +321,7 @@ export class Animal {
   }
 
   destroy() {
+    G.animals?.powers?.detach(this);
     if (this.isPet) {
       G.autoLoot?.releaseTarget?.('pet');
     }
@@ -416,9 +435,12 @@ export class Animal {
     const distToPlayer = p ? Math.hypot(this.pos.x - p.pos.x, this.pos.z - p.pos.z) : 999;
 
     // Behavior states
-    if (this.isPet && p) {
-      this._updatePetAI(dt, p, distToPlayer);
-      return;
+    if (this.isPet && this.actor && p) { G.animals.powers.petAI(this, dt); return; }
+    if (this.state === 'down') return;
+    if (this.isMount && this.creature && p && this.c.set.after !== 'stay') {     // abgestiegen: das eigene Reittier läuft mit
+      if (distToPlayer > 30) { this.pos.x = p.pos.x - Math.sin(p.rot) * 2; this.pos.z = p.pos.z - Math.cos(p.rot) * 2; }
+      if (distToPlayer > 6 || (this._heel && distToPlayer > 3.5)) { this._heel = true; this._moveTowards(p.pos, distToPlayer > 10 ? this.species.runSpeed : Math.max(this.species.speed, p.speed || 0), distToPlayer > 8 ? 'Gallop' : 'Walk', dt); return; }
+      this._heel = false;
     }
 
     // Passive hunger increase for wild predators
@@ -526,99 +548,6 @@ export class Animal {
       } else {
         this.state = 'idle';
         this.stateTimer = 2 + Math.random() * 3;
-      }
-    }
-  }
-
-  _updatePetAI(dt, player, distToPlayer) {
-    // Companion Combat Pet Logic (e.g. Wolf/Husky)
-    if (distToPlayer > 18 || (this._stuckT > 2.5 && distToPlayer > 4)) {
-      // zu weit zurück oder festgefahren: auf begehbarem Boden neben dem Helden auftauchen (nie in einer Wand)
-      let x = player.pos.x + Math.sin(player.rot + Math.PI) * 2, z = player.pos.z + Math.cos(player.rot + Math.PI) * 2;
-      if (G.nav?.isWalkable && !(G.nav.isWalkable(x, z, 0.45) && G.nav.lineClear(player.pos.x, player.pos.z, x, z, 0.2))) { x = player.pos.x; z = player.pos.z; }
-      this.pos.x = x; this.pos.z = z;
-      this._path = null; this._stuckT = 0;
-      return;
-    }
-
-    // Look for nearby enemies to attack if predator/canine
-    let nearestEnemy = null;
-    let minDist = 7;
-    if (G.monsters?.list) {
-      for (const m of G.monsters.list) {
-        if (!m.alive || m.faction !== 'enemy') continue;
-        const d = Math.hypot(this.pos.x - m.pos.x, this.pos.z - m.pos.z);
-        if (d < minDist) {
-          minDist = d;
-          nearestEnemy = m;
-        }
-      }
-    }
-
-    if (nearestEnemy && (this.species.damage || 0) > 0) {
-      // Attack enemy
-      const d = Math.hypot(this.pos.x - nearestEnemy.pos.x, this.pos.z - nearestEnemy.pos.z);
-      if (d > 1.4) {
-        this._moveTowards(nearestEnemy.pos, this.species.runSpeed, 'Gallop', dt);
-      } else {
-        // In attack range
-        this.targetRot = Math.atan2(nearestEnemy.pos.x - this.pos.x, nearestEnemy.pos.z - this.pos.z);
-        if (this.attackCd <= 0) {
-          this.play('Attack', { loop: false, fade: 0.1 });
-          this.attackCd = 1.1;
-
-          // Shadow mutation: Teleport behind enemy before striking
-          if (this.genetics?.mutations.includes('shadow') && Math.random() < 0.4) {
-            this.pos.x = nearestEnemy.pos.x + Math.sin(nearestEnemy.rot) * 1.2;
-            this.pos.z = nearestEnemy.pos.z + Math.cos(nearestEnemy.rot) * 1.2;
-            G.fx?.burst?.('shadow', this.pos.x, 0.5, this.pos.z, { count: 8, scale: 0.8 });
-          }
-
-          if (G.combat?.damage) {
-            const rawDmg = (this.species.damage || 20) * (this.genetics?.strength || 1.0);
-            const dmg = Math.round(rawDmg);
-            G.combat.damage(nearestEnemy, {
-              amount: dmg,
-              source: G.player,
-              element: this.genetics?.mutations.includes('ember') ? 'fire' : 'physical',
-            });
-            G.audio?.play?.('hit_flesh');
-
-            // Mutation attack riders
-            if (this.genetics?.mutations.includes('frost')) {
-              nearestEnemy.speed = (nearestEnemy.speed || 3.0) * 0.65;
-              G.fx?.burst?.('frost', nearestEnemy.pos.x, 0.6, nearestEnemy.pos.z, { count: 6, scale: 0.6 });
-            }
-            if (this.genetics?.mutations.includes('ember')) {
-              G.fx?.burst?.('fire', nearestEnemy.pos.x, 0.5, nearestEnemy.pos.z, { count: 8, scale: 0.7 });
-            }
-          }
-        }
-      }
-    } else {
-      // Check Auto-Loot for Pet
-      const lootTarget = G.autoLoot?.findTargetFor?.('pet', this.pos, 16);
-      if (lootTarget) {
-        const lootDist = Math.hypot(this.pos.x - lootTarget.x, this.pos.z - lootTarget.z);
-        if (lootDist > 1.25) {
-          this._moveTowards({ x: lootTarget.x, z: lootTarget.z }, this.species.runSpeed || 8.0, 'Gallop', dt);
-        } else {
-          G.autoLoot?.pickupTarget?.('pet', lootTarget);
-          this.play('Eat', { loop: false, fade: 0.15 });
-        }
-      } else {
-        // Follow the player
-        if (distToPlayer > 3.2) {
-          const run = distToPlayer > 6.0;
-          const target = {
-            x: player.pos.x + Math.sin(player.rot + 2.5) * 2.2,
-            z: player.pos.z + Math.cos(player.rot + 2.5) * 2.2,
-          };
-          if (G.nav?.isWalkable && !G.nav.isWalkable(target.x, target.z, 0.45)) { target.x = player.pos.x; target.z = player.pos.z; }
-          this._moveTowards(target, run ? this.species.runSpeed : this.species.speed, run ? 'Gallop' : 'Walk', dt);
-        } else {
-          this.play('Idle', { loop: true });
-        }
       }
     }
   }
@@ -755,7 +684,7 @@ export class Animal {
 
   _moveTowards(target, speed, clipName, dt) {
     if (!target) return;
-    if (this.isPet) target = this._steer(target, dt);
+    if (this.isPet || this._heel) target = this._steer(target, dt);
     const dx = target.x - this.pos.x;
     const dz = target.z - this.pos.z;
     const len = Math.hypot(dx, dz);

@@ -6,26 +6,26 @@
 const TAU = Math.PI * 2;
 const cache = new Map();
 
-function canvas(w, h) {
+export function canvas(w, h) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   return [c, c.getContext('2d')];
 }
-function lin(ctx, x0, y0, x1, y1, stops) {
+export function lin(ctx, x0, y0, x1, y1, stops) {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
   for (const [t, c] of stops) g.addColorStop(t, c);
   return g;
 }
-function rad(ctx, x, y, r0, r1, stops) {
+export function rad(ctx, x, y, r0, r1, stops) {
   const g = ctx.createRadialGradient(x, y, r0, x, y, r1);
   for (const [t, c] of stops) g.addColorStop(t, c);
   return g;
 }
-function rng(seed) {
+export function rng(seed) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
-function grain(ctx, x, y, w, h, n, seed = 7, alpha = 0.07) {
+export function grain(ctx, x, y, w, h, n, seed = 7, alpha = 0.07) {
   const r = rng(seed);
   for (let i = 0; i < n; i++) {
     const v = r();
@@ -33,13 +33,13 @@ function grain(ctx, x, y, w, h, n, seed = 7, alpha = 0.07) {
     ctx.fillRect(x + r() * w, y + r() * h, 0.7 + r() * 1.8, 0.7 + r() * 1.4);
   }
 }
-function rivet(ctx, x, y, r = 4) {
+export function rivet(ctx, x, y, r = 4) {
   ctx.fillStyle = 'rgba(0,0,0,0.75)';
   ctx.beginPath(); ctx.arc(x + 0.8, y + 1.2, r + 1, 0, TAU); ctx.fill();
   ctx.fillStyle = rad(ctx, x - r * 0.35, y - r * 0.4, 0.2, r * 1.25, [[0, '#d8ccb8'], [0.4, '#7a6f62'], [1, '#1b1815']]);
   ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
 }
-function gem(ctx, x, y, r, hot = '#ffd29a', mid = '#ff7a1a', deep = '#3a0a02') {
+export function gem(ctx, x, y, r, hot = '#ffd29a', mid = '#ff7a1a', deep = '#3a0a02') {
   ctx.save();
   ctx.shadowColor = 'rgba(255,120,30,0.85)';
   ctx.shadowBlur = r * 2.4;

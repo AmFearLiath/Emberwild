@@ -31,7 +31,7 @@ export class AutoLootCoordinator {
    * Find an eligible loot target for actor within maxRange.
    * Priority: Potions (if missing) > Legendary/Unique Items > Scrolls > Gold.
    */
-  findTargetFor(actorId, actorPos, maxRange = 20) {
+  findTargetFor(actorId, actorPos, maxRange = 20, what = 'all') {
     if (!actorPos || !Number.isFinite(actorPos.x) || !Number.isFinite(actorPos.z)) return null;
 
     // Check if current claimed target is still valid
@@ -77,7 +77,7 @@ export class AutoLootCoordinator {
     const L = G.loot;
     if (L) {
       // 2. High-rarity equipment & items
-      const hasBagSpace = !G.inventory || G.inventory.free > 0;
+      const hasBagSpace = what !== 'gold' && (!G.inventory || G.inventory.free > 0 || G.animals?.overflowRoom?.());
       if (hasBagSpace && L.items?.length) {
         for (const itemRec of L.items) {
           if (!itemRec || itemRec.removed || itemRec.phase === 'wait' || itemRec.phase === 'pick') continue;

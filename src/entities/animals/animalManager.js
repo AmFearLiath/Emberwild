@@ -3,10 +3,17 @@
 import { G } from '../../core/G.js';
 import { Animal } from './animal.js';
 import { ANIMAL_SPECIES, ANIMAL_RARITIES, ANIMAL_TIERS, rollCreatureTierAndRarity } from './defs.js';
-import { CreatureGenetics, breedCreatures, MUTATION_DEFS } from './genetics.js';
-import { getMountEquipmentStats, getMountEquipmentItem, MOUNT_EQUIPMENT_CATALOG } from './mountEquipment.js';
+import { breedCreatures } from './genetics.js';
+import { getMountEquipmentItem, gearPrice, gearLevel, gearRole, MOUNT_SLOTS, PET_SLOTS } from './mountEquipment.js';
+import { STATS, norm, vitals, healTime, roleOf, speciesOf, READY_AT } from './sheet.js';
+import { lab, STABLE_MAX } from './lab.js';
+import { Powers } from './powers.js';
 import { getBlueprintById } from '../../worldsys/buildingBlueprints.js';
 
+const T = (k, p) => G.t(`beasts.${k}`, p);
+const newId = () => `creature_${Math.random().toString(36).slice(2, 9)}`;
+export const SADDLE_MAX = 24, PACK_MAX = 12;
+const GROW_TIME = 30 * 60e3;      // so lange wächst ein gezüchtetes Jungtier
 const DUNGEON_AREAS = new Set(['catacombs', 'ashthrone', 'belltower', 'rift', 'hollow']);
 
 export class AnimalManager {
@@ -15,7 +22,8 @@ export class AnimalManager {
     this.activeMount = null;
     this.activePet = null;
     this.pastures = new Map(); // uid -> { def, cx, cz, animals: [] }
-    this.origPlayerSpeed = null;
+    this.powers = new Powers(this);
+    this.lab = lab;
 
     // Ecological & Overhunting Simulation
     this.ecology = {
@@ -43,22 +51,12 @@ export class AnimalManager {
     G.events?.on('animal:hunted', (data) => this.onAnimalHunted(data));
     G.events?.on('ecology:predation', (data) => this.onPredation(data));
 
-    // Listen for key 'X' for mounting/dismounting and 'H' for mount panel
-    if (typeof window !== 'undefined') {
-      window.addEventListener('keydown', (e) => {
-        if (G.state !== 'playing') return;
-
-        if (e.key === 'x' || e.key === 'X') {
-          if (!G.ui?.anyModalOpen?.()) {
-            this.toggleMount();
-          }
-        } else if (e.key === 'h' || e.key === 'H') {
-          if (!G.ui?.anyModalOpen?.() || G.ui?.mountPanel?.isOpen?.()) {
-            G.ui?.mountPanel?.toggle?.(this.activeMount);
-          }
-        }
-      });
-    }
+    // X: auf- und absitzen
+    if (typeof window !== 'undefined') window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (G.state !== 'playing' || e.repeat || e.ctrlKey || e.altKey || e.metaKey || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if ((e.key === 'x' || e.key === 'X') && !G.ui?.anyModalOpen?.()) this.toggleMount();
+    });
   }
 
   // ------------------------------------------------------------------ SPAWNING
@@ -97,74 +95,33 @@ export class AnimalManager {
     return spawned;
   }
 
-  // ------------------------------------------------------------------ MOUNTING & STATS
-  _applyMountStats(animal) {
-    if (!G.player || !animal) return 1.0;
-    if (this.origPlayerSpeed === null) {
-      this.origPlayerSpeed = G.player.stats.moveSpeed || 6.2;
-    }
-
-    const speciesMul = animal.species.mountSpeedMul || 1.7;
-    const tierBonus = ANIMAL_TIERS[animal.tier]?.speedBonus || 0;
-    const rarityMul = ANIMAL_RARITIES[animal.rarity]?.speedMul || 1.0;
-    const geneSpeed = animal.genetics?.speed || 1.0;
-    const gearStats = getMountEquipmentStats(this.getMountEquipment());
-    const gearSpeedMul = 1 + (gearStats.speedBonusPct || 0) / 100;
-
-    const totalSpeedMul = speciesMul * (1 + tierBonus) * rarityMul * geneSpeed * gearSpeedMul;
-    G.player.stats.moveSpeed = this.origPlayerSpeed * totalSpeedMul;
-    return totalSpeedMul;
-  }
-
+  // ------------------------------------------------------------------ REITEN
   async mount(animal) {
-    if (!G.player || !animal || !animal.species.rideable) return false;
-
-    if (this.activeMount) {
-      this.dismount();
-    }
-
-    const ok = animal.mount(G.player);
-    if (!ok) return false;
-
+    if (!G.player || !animal || !animal.species.rideable || animal.state === 'down') return false;
+    if (vitals(animal.c) < READY_AT) { this._tired(animal.c); return false; }
+    if (this.activeMount) this.dismount(true);
+    if (!animal.mount(G.player)) return false;
     this.activeMount = animal;
-
-    // Apply speed boost to hero combining species, tier, rarity, genetics & gear
-    const speedMul = this._applyMountStats(animal);
-
-    // Lift hero into seated horseback posture on the animal's back
-    if (G.player.model?.applyMountPose) {
-      G.player.model.applyMountPose(animal);
-    } else if (G.player.model?.root) {
-      const off = animal.getRiderRootOffset?.() || animal.species.mountOffset || { y: 0.85, z: -0.06 };
-      G.player.model.root.position.set(0, off.y, off.z || 0);
-    }
-
+    animal.energy = Math.max(animal.energy || 0, animal.stats().energy * 0.5);
+    G.player.model?.applyMountPose?.(animal);
     G.audio?.play?.('ui_confirm');
-    const speedPct = Math.round((speedMul - 1) * 100);
-    const rName = ANIMAL_RARITIES[animal.rarity]?.name || 'Gewöhnlich';
-    G.ui?.toast?.(`🐎 Aufgesessen: ${animal.name} (Tier ${animal.tier} · ${rName}) [+${speedPct}% Tempo] [Taste M: Absteigen | H: Satteltaschen]`, 3.5);
+    G.events?.emit('mount:changed', { animal });
+    if (!this._toldRide) { this._toldRide = true; G.ui?.toast?.(T('msg.mounted', { name: animal.name }), 3.5); }
     return true;
   }
 
-  dismount() {
-    if (!this.activeMount) return;
+  dismount(quiet = false) {
     const mount = this.activeMount;
+    if (!mount) return;
     this.activeMount = null;
     mount.dismount();
-
-    // Restore hero position, leg pose and speed
-    if (this.origPlayerSpeed !== null && G.player) {
-      G.player.stats.moveSpeed = this.origPlayerSpeed;
-      this.origPlayerSpeed = null;
-    }
-    if (G.player?.model?.applyMountPose) {
-      G.player.model.applyMountPose(null);
-    } else if (G.player?.model?.root) {
-      G.player.model.root.position.set(0, 0, 0);
-    }
-
-    G.ui?.toast?.('Zu Fuß weiter (Abgestiegen).', 2.0);
+    this.powers._updateMount(0);
+    G.player?.model?.applyMountPose?.(null);
+    G.events?.emit('mount:changed', { animal: null });
+    if (!quiet) G.audio?.play?.('ui_toggle');
   }
+
+  _tired(c) { G.audio?.play?.('ui_error'); G.ui?.toast?.(T('msg.tired', { name: c.name || T('msg.it'), n: healTime(c, READY_AT) }), 3); }
 
   async toggleMount(preferredSpecies = 'horse_white') {
     if (this.activeMount) {
@@ -175,8 +132,9 @@ export class AnimalManager {
     // First try the designated stabled mount if available
     const desMountId = this.getDesignatedMountId();
     if (desMountId) {
-      const ok = await this.selectStabledMount(desMountId);
-      if (ok) return;
+      const c = this.creature(desMountId);
+      if (c && vitals(c) < READY_AT) { this._tired(c); return; }
+      if (await this.selectStabledMount(desMountId)) return;
     }
 
     // Ein eigenes, gezähmtes Reittier in der Nähe (z. B. gerade abgestiegen); wilde Tiere muss man erst fangen
@@ -198,8 +156,7 @@ export class AnimalManager {
       await this.mount(nearest);
     } else {
       // Kein Reittier zur Hand: erst eines fangen oder züchten und im Stall als Reittier wählen (H)
-      G.ui?.toast?.(G.t?.('mount.none') && G.t('mount.none') !== 'mount.none' ? G.t('mount.none')
-        : 'Du hast noch kein Reittier. Fange oder züchte eines und wähle es im Stall als Reittier.', 3.5);
+      G.ui?.toast?.(T('msg.no_mount'), 3.5);
     }
   }
 
@@ -227,103 +184,82 @@ export class AnimalManager {
     this.animals.splice(i, 1);
   }
 
-  // ------------------------------------------------------------------ SHARED SADDLEBAGS STORAGE
-  getMountStorage() {
-    const c = G.character || (G.character = {});
-    if (!c.mountStorage) {
-      c.mountStorage = [];
-    }
-    return c.mountStorage;
-  }
-
-  addToMountStorage(item) {
-    if (!item) return false;
-    const storage = this.getMountStorage();
-    const maxSlots = 24;
-    if (storage.length >= maxSlots) return false;
-
-    // Find first free cell (0 to 23) in a 6x4 grid
-    const occupied = new Set(storage.map((e) => (e.y || 0) * 6 + (e.x || 0)));
-    let freeIdx = 0;
-    while (freeIdx < maxSlots && occupied.has(freeIdx)) freeIdx++;
-    if (freeIdx >= maxSlots) return false;
-
-    const x = freeIdx % 6;
-    const y = Math.floor(freeIdx / 6);
-    storage.push({ item, x, y });
-    G.events?.emit('mount:storageChanged', { item, storage });
-    G.save?.write?.('mount_storage');
+  // ------------------------------------------------------------------ TASCHEN
+  // Satteltaschen (24) und die Packtasche des Begleiters (12). Einträge {item}, gespeichert am Charakter.
+  _bag(pet) { const c = G.character || (G.character = {}), k = pet ? 'petStorage' : 'mountStorage'; return Array.isArray(c[k]) ? c[k] : (c[k] = []); }
+  getMountStorage() { return this._bag(false); }
+  getPetStorage() { return this._bag(true); }
+  _put(pet, item) {
+    const bag = this._bag(pet);
+    if (!item || bag.length >= (pet ? PACK_MAX : SADDLE_MAX)) return false;
+    bag.push({ item });
+    this._bagChanged(pet, item);
     return true;
   }
+  _pull(pet, uid) {
+    const bag = this._bag(pet), i = bag.findIndex((e) => e.item?.uid === uid);
+    if (i < 0) return null;
+    const [e] = bag.splice(i, 1);
+    this._bagChanged(pet, e.item);
+    return e.item;
+  }
+  _bagChanged(pet, item) { G.events?.emit(pet ? 'pet:storageChanged' : 'mount:storageChanged', { item }); G.save?.autosave?.('mount_storage'); }
+  addToMountStorage(item) { return this._put(false, item); }
+  addToPetStorage(item) { return this._put(true, item); }
+  removeFromMountStorage(uid) { return this._pull(false, uid); }
+  removeFromPetStorage(uid) { return this._pull(true, uid); }
+  hasMountRoomFor() { return this._bag(false).length < SADDLE_MAX; }
+  hasPetRoomFor() { return this._bag(true).length < PACK_MAX; }
 
-  removeFromMountStorage(uid) {
-    const storage = this.getMountStorage();
-    const idx = storage.findIndex((e) => e.item && e.item.uid === uid);
-    if (idx === -1) return null;
-    const [removed] = storage.splice(idx, 1);
-    G.events?.emit('mount:storageChanged', { item: removed.item, storage });
-    G.save?.write?.('mount_storage');
-    return removed.item;
+  /** Volles Inventar: Fundstücke wandern zum Reittier oder Begleiter, wenn das dort eingestellt ist. */
+  _overflowTo() {
+    const m = this.creature(this.getDesignatedMountId());
+    if (m?.set.overflow && this.hasMountRoomFor()) return false;
+    return this.activePet?.creature && this.activePet.state !== 'down' && this.activePet.c.set.loot === 'all' && this.hasPetRoomFor() ? true : null;
+  }
+  overflowRoom() { return this._overflowTo() !== null; }
+  takeOverflow(item) {
+    const to = this._overflowTo();
+    if (to === null) return false;
+    const ok = this._put(to, item);
+    if (ok) G.ui?.toast?.(T(to ? 'msg.to_pack' : 'msg.to_saddle', { name: item.name }), 2);
+    return ok;
   }
 
-  hasMountRoomFor(item) {
-    const storage = this.getMountStorage();
-    return storage.length < 24;
+  // ------------------------------------------------------------------ AUSRÜSTUNG DER TIERE
+  getMountEquipment() { const c = G.character || (G.character = {}); return c.mountEquipment ||= { saddle: 'saddle_crude', barding: null, shoes: null, reins: null }; }
+  getPetEquipment() { const c = G.character || (G.character = {}); return c.petEquipment ||= { collar: null, harness: null, charm: null }; }
+  _gear() {
+    const c = G.character;
+    if (!Array.isArray(c.beastGear)) c.beastGear = [...new Set(['saddle_crude', ...MOUNT_SLOTS.map((s) => this.getMountEquipment()[s]), ...PET_SLOTS.map((s) => this.getPetEquipment()[s])].filter(Boolean))];
+    return c.beastGear;
   }
-
-  sortMountStorage() {
-    const storage = this.getMountStorage();
-    if (!storage || storage.length <= 1) return;
-    const rarityWeights = { unique: 0, legendary: 1, rare: 2, magic: 3, common: 4 };
-    storage.sort((a, b) => {
-      const rA = rarityWeights[a.item?.rarity] ?? 5;
-      const rB = rarityWeights[b.item?.rarity] ?? 5;
-      if (rA !== rB) return rA - rB;
-      return (a.item?.name || '').localeCompare(b.item?.name || '');
-    });
-    for (let i = 0; i < storage.length; i++) {
-      storage[i].x = i % 6;
-      storage[i].y = Math.floor(i / 6);
-    }
-    G.events?.emit('mount:storageChanged', { storage });
-    G.save?.write?.('mount_storage');
+  ownsGear(id) { return this._gear().includes(id); }
+  gearWorn(id) { const it = getMountEquipmentItem(id); return !!it && (gearRole(it) === 'pet' ? this.getPetEquipment() : this.getMountEquipment())[it.slot] === id; }
+  gearLock(it) { const n = gearLevel(it); return (G.player?.level || 1) < n ? T('why.level', { n }) : null; }
+  buyGear(id) {
+    const it = getMountEquipmentItem(id), price = it && gearPrice(it), lock = it && this.gearLock(it);
+    if (!it || this.ownsGear(id)) return false;
+    const why = lock || lab.short(price);
+    if (why) { G.audio?.play?.('ui_error'); G.ui?.toast?.(why, 2.5); return false; }
+    G.settlement.spendResources(price);
+    G.events?.emit('gold:changed', { gold: G.character.gold, delta: -price.gold });
+    this._gear().push(id);
+    G.audio?.play?.('ui_buy');
+    return this.wearGear(id);
   }
-
-  // ------------------------------------------------------------------ MOUNT EQUIPMENT
-  getMountEquipment() {
-    const c = G.character || (G.character = {});
-    if (!c.mountEquipment) {
-      c.mountEquipment = {
-        saddle: 'saddle_crude', // Starter saddle
-        barding: null,
-        shoes: null,
-        reins: null,
-      };
-    }
-    return c.mountEquipment;
+  wearGear(id) {
+    const it = getMountEquipmentItem(id);
+    if (!it || !this.ownsGear(id)) return false;
+    (gearRole(it) === 'pet' ? this.getPetEquipment() : this.getMountEquipment())[it.slot] = id;
+    return this._gearChanged();
   }
-
-  equipMountItem(slot, itemId) {
-    const eq = this.getMountEquipment();
-    eq[slot] = itemId;
-    G.events?.emit('mount:equipmentChanged', { slot, itemId, equipment: eq });
-    G.save?.write?.('mount_equipment');
-    if (this.activeMount && G.player) {
-      this._applyMountStats(this.activeMount);
-    }
+  dropGear(slot) { (PET_SLOTS.includes(slot) ? this.getPetEquipment() : this.getMountEquipment())[slot] = null; return this._gearChanged(); }
+  _gearChanged() {
+    for (const a of [this.activeMount, this.activePet]) if (a) a._sheet = null;
+    G.events?.emit('mount:equipmentChanged', {});
+    G.save?.autosave?.('mount_equipment');
     return true;
-  }
-
-  unequipMountItem(slot) {
-    const eq = this.getMountEquipment();
-    const old = eq[slot];
-    eq[slot] = null;
-    G.events?.emit('mount:equipmentChanged', { slot, itemId: null, equipment: eq });
-    G.save?.write?.('mount_equipment');
-    if (this.activeMount && G.player) {
-      this._applyMountStats(this.activeMount);
-    }
-    return old;
   }
 
   // ------------------------------------------------------------------ WILD ANIMAL TAMING & TRANSFER
@@ -360,48 +296,35 @@ export class AnimalManager {
 
   transferTamedAnimal(animal, destination, opts = {}) {
     if (!animal || animal.transferred || !['stables', 'breeding', 'slaughterhouse'].includes(destination)) return;
+    const stabled = this.getStabledAnimals(), keep = destination !== 'slaughterhouse';
+    if (keep && stabled.length >= STABLE_MAX && !animal.isQuestTarget && animal.questLivestockIndex === undefined) { G.audio?.play?.('ui_error'); G.ui?.toast?.(T('msg.full', { n: STABLE_MAX }), 3.5); return; }
     animal.transferred = true;
-    const stabled = this.getStabledAnimals();
-    const rName = ANIMAL_RARITIES[animal.rarity]?.name || 'Gewöhnlich';
-
-    if (destination === 'stables') {
-      const entry = {
-        id: `creature_${Math.random().toString(36).slice(2, 9)}`,
-        speciesId: animal.species.id,
-        name: animal.name,
-        tier: animal.tier,
-        rarity: animal.rarity,
-        tameness: 100,
-        genetics: animal.genetics?.toJSON ? animal.genetics.toJSON() : animal.genetics,
-      };
+    if (keep) {
+      const entry = norm({ id: newId(), speciesId: animal.species.id, name: animal.name, tier: animal.tier, rarity: animal.rarity, genetics: animal.genetics?.toJSON ? animal.genetics.toJSON() : animal.genetics });
       stabled.push(entry);
+      lab.note(entry);
+      lab.addSamples(2, true);
       G.events?.emit?.('stables:updated', { creature: entry, list: stabled });
+      G.save?.autosave?.('stables');
       G.audio?.play?.('ui_confirm');
-      G.ui?.toast?.(`🐎 ${animal.name} (Tier ${animal.tier} · ${rName}) in die Ställe von Hallstein überstellt!`, 4.0);
-
+      G.ui?.toast?.(T('msg.stabled', { name: animal.name }), 4.0);
       if (opts.mountNow && animal.species.rideable) {
+        animal.creature = entry; animal._sheet = null; animal.isMount = true;
+        this._dropSummonedMount();
+        this.summonedMount = { animal, creatureId: entry.id };
+        this.setDesignatedMount(entry.id, true);
         this.mount(animal);
         return;
       }
-    } else if (destination === 'breeding') {
-      const entry = {
-        id: `creature_${Math.random().toString(36).slice(2, 9)}`,
-        speciesId: animal.species.id,
-        name: `Zucht: ${animal.name}`,
-        tier: animal.tier,
-        rarity: animal.rarity,
-        tameness: 100,
-        genetics: animal.genetics?.toJSON ? animal.genetics.toJSON() : animal.genetics,
-      };
-      stabled.push(entry);
-      G.events?.emit?.('stables:updated', { creature: entry, list: stabled });
+      // das erste Tier seiner Art von Nutzen übernimmt seinen Platz gleich
+      const role = roleOf(entry);
+      if (role === 'mount' && !this.getDesignatedMountId()) this.setDesignatedMount(entry.id, true);
+      if (role === 'pet' && !this.getDesignatedPetId()) this.setDesignatedPet(entry.id);
+    } else {
+      const y = this.villageYield(animal);
+      G.settlement.addResources(y);
       G.audio?.play?.('ui_confirm');
-      G.ui?.toast?.(`🧬 ${animal.name} steht ab sofort im Bestiarium für Zucht & Kreuzung bereit!`, 4.0);
-    } else if (destination === 'slaughterhouse') {
-      const yieldData = this.villageYield(animal);
-      G.settlement.addResources(yieldData);
-      G.audio?.play?.('ui_confirm');
-      G.ui?.toast?.(`${animal.name} · +${yieldData.gold} Gold · +${yieldData.essence} Essenz · +${yieldData.food} Nahrung`, 4.5);
+      G.ui?.toast?.(T('msg.yield', { name: animal.name, ...y }), 4.5);
     }
 
     // Effect on removal
@@ -420,30 +343,11 @@ export class AnimalManager {
     animal.destroy?.();
   }
 
-  // ------------------------------------------------------------------ COMBAT PET
+  // ------------------------------------------------------------------ LEIHBEGLEITER (Entwicklerwerkzeuge)
   async setCombatPet(speciesId = 'wolf') {
-    if (this.activePet) {
-      this.activePet.destroy();
-      this.activePet = null;
-    }
-
-    const p = G.player;
-    if (!p) return null;
-
-    const pet = await this.spawn(speciesId, p.pos.x + 2, p.pos.z + 1, {
-      tameness: 100,
-      isPet: true,
-      tier: 2,
-      rarity: 'rare',
-      name: `Gezähmter ${ANIMAL_SPECIES[speciesId]?.name || 'Begleiter'}`,
-    });
-
-    if (pet) {
-      this.activePet = pet;
-      G.audio?.play?.('ui_confirm');
-      G.ui?.toast?.(`🐺 ${pet.name} kämpft nun an deiner Seite!`, 3.0);
-    }
-    return pet;
+    const p = G.player, pet = p && await this.spawn(speciesId, p.pos.x + 2, p.pos.z + 1, { tameness: 100, isPet: true, tier: 2, rarity: 'rare' });
+    if (pet) this.adoptPet(pet);
+    return pet || null;
   }
 
   // ------------------------------------------------------------------ AREA ECOSYSTEM SPAWNS
@@ -638,63 +542,120 @@ export class AnimalManager {
       if (String(st.selectedMountId || '').startsWith('init_')) st.selectedMountId = null;
       if (String(st.selectedPetId || '').startsWith('init_')) st.selectedPetId = null;
     }
+    if (this._normed !== st.creatures || this._normN !== st.creatures.length) { st.creatures.forEach(norm); this._normed = st.creatures; this._normN = st.creatures.length; }
     return st.creatures;
   }
 
-  breedingStatus(a, b, catalyst = false) {
-    const en = G.i18n?.getLocale?.() === 'en';
-    const research = c => G.character?.bestiary?.species?.[c?.speciesId]?.level || 1;
-    const knowledge = Math.min(research(a), research(b));
-    const legacy = !G.character?.unlocks?.campaign || G.character.unlocks.all;
-    const lock = id => G.unlocks?.lock?.(id);
-    const tier = legacy || (knowledge >= 5 && !lock('breed4')) ? 4 : knowledge >= 2 ? 3 : 2;
-    const cost = { food: knowledge >= 4 ? 6 : 8, essence: catalyst ? 5 : 0 };
-    const reason = lock('breed') || (catalyst && (lock('catalyst') || (!legacy && knowledge < 3 &&
-      (en ? 'Research both species to level 3' : 'Beide Arten bis Stufe 3 erforschen')))) ||
-      (!G.settlement?.canAfford(cost) && (en ? 'Insufficient supplies' : 'Vorräte fehlen'));
-    const info = en ? `Tier ≤ ${tier} · ${cost.food} food · ${cost.essence} essence`
-      : `Rang ≤ ${tier} · ${cost.food} Nahrung · ${cost.essence} Essenz`;
-    return { tier, cost, reason, info };
+  creature(id) { return id ? this.getStabledAnimals().find((c) => c.id === id) || null : null; }
+  /** Das lebende Tier in der Welt zu einem Stallseintrag. */
+  live(id) { return id ? [this.activeMount, this.activePet, this.summonedMount?.animal].find((a) => a?.creature?.id === id && a.alive) || null : null; }
+
+  /** Nach einer Änderung in Bestiarium oder Forschung: Werte neu, bei sichtbaren Änderungen das Tier in der Welt erneuern. */
+  refresh(id, look) {
+    const a = this.live(id);
+    if (!a) return;
+    a._sheet = null;
+    a.name = a.c.name;
+    if (a.actor) a.actor.name = a.actor.displayName = a.name;
+    if (look) (this._stale ||= new Set()).add(id);
   }
 
-  breedStabled(parentAId, parentBId, useEssence = false) {
-    const list = this.getStabledAnimals();
-    const pA = list.find((c) => c.id === parentAId);
-    const pB = list.find((c) => c.id === parentBId);
-    if (!pA || !pB || pA === pB || !parentAId || !parentBId) return null;
-    const status = this.breedingStatus(pA, pB, useEssence);
-    if (status.reason) return null;
-
-    const speciesId = Math.random() < 0.5 ? pA.speciesId : pB.speciesId;
-    const { genetics, newMutation } = breedCreatures(pA, pB, { catalystEssence: useEssence });
-
-    const speciesDef = ANIMAL_SPECIES[speciesId] || ANIMAL_SPECIES.horse;
-    let name = `Jungtier Gen ${genetics.generation} (${speciesDef.name})`;
-    if (newMutation) {
-      const mutName = MUTATION_DEFS[newMutation]?.name || newMutation;
-      name = `${mutName} ${speciesDef.name}`;
+  async _renew() {
+    const ids = [...this._stale];
+    this._stale = null;
+    for (const id of ids) {
+      if (this.activePet?.creature?.id === id) await this.selectStabledPet(id, { quiet: true });
+      else if (this.summonedMount?.creatureId === id) { const ride = !!this.activeMount; this.dismount(true); this._dropSummonedMount(); if (ride) await this.selectStabledMount(id); }
     }
+  }
 
-    const newbornTier = Math.min(status.tier, Math.max(pA.tier || 1, pB.tier || 1) + (Math.random() < 0.35 ? 1 : 0));
-    const rarityPool = ['common', 'magic', 'rare', 'legendary', 'unique'];
-    const pMaxRIdx = Math.max(rarityPool.indexOf(pA.rarity || 'common'), rarityPool.indexOf(pB.rarity || 'common'));
-    const newbornRarity = rarityPool[Math.min(status.tier - 1, pMaxRIdx + (newMutation ? 1 : 0))];
+  healLive(c, f) { const a = this.live(c.id); if (a?.actor?.alive) a.actor.hp = Math.min(a.actor.maxHp, a.actor.hp + a.actor.maxHp * f); if (a) { G.fx?.burst?.('heal', a.pos.x, 0.8, a.pos.z, { count: 12 }); a.play('Eating', { loop: false }); } }
 
-    const newborn = {
-      id: `creature_${Math.random().toString(36).slice(2, 9)}`,
-      speciesId,
-      name,
-      tier: newbornTier,
-      rarity: newbornRarity,
-      tameness: 100,
-      genetics: genetics.toJSON(),
-    };
+  rename(id, name) {
+    const c = this.creature(id);
+    name = String(name || '').replace(/[<>]/g, '').trim().slice(0, 40);
+    if (!c || !name || name === c.name) return false;
+    c.name = name;
+    this.refresh(id);
+    lab.saved();
+    return true;
+  }
 
-    G.settlement.spendResources(status.cost);
-    list.push(newborn);
-    G.save?.write?.('stables');
-    G.events?.emit('stables:updated', { newborn, list });
-    return { newborn, newMutation };
+  /** Wie weit ein gezüchtetes Jungtier ausgewachsen ist (0,2 bis 1). Vorher bringt es kaum etwas ein. */
+  growth(c) { return c.bornAt ? Math.min(1, 0.2 + 0.8 * (Date.now() - c.bornAt) / GROW_TIME) : 1; }
+
+  /** Ertrag eines Abschieds für ein oder mehrere Tiere. way: wild | farm | meat | lab. */
+  partingYield(list, way) {
+    const sum = {}, add = (k, n) => { if (n > 0) sum[k] = (sum[k] || 0) + n; };
+    for (const c of [].concat(list)) {
+      const k = this.growth(c), y = this.villageYield(c), rarity = Math.max(0, ['common', 'magic', 'rare', 'legendary', 'unique'].indexOf(c.rarity));
+      if (way === 'farm') for (const r in y) add(r, Math.floor(y[r] * k));
+      else if (way === 'meat') add('food', Math.floor((14 + c.tier * 6) * (c.genetics?.size || 1) * (ANIMAL_SPECIES[c.speciesId]?.baseHp >= 150 ? 1.3 : 1) * k));
+      else if (way === 'lab') add('samples', Math.max(1, Math.floor((2 + c.tier + rarity + (c.genetics?.mutations?.length || 0) * 2 + STATS.reduce((n, s) => n + (c.train?.[s] || 0), 0) / 3) * k)));
+      else add('samples', 1);
+    }
+    return sum;
+  }
+
+  /** Trennt sich von Tieren. Favoriten bleiben immer im Stall. Gibt den Ertrag zurück oder null. */
+  partWith(ids, way) {
+    const list = this.getStabledAnimals(), gone = ids.map((id) => this.creature(id)).filter((c) => c && !c.fav);
+    if (!gone.length) return null;
+    const y = this.partingYield(gone, way);
+    for (const c of gone) {
+      if (this.summonedMount?.creatureId === c.id) { this.dismount(true); this._dropSummonedMount(); }
+      if (this.getDesignatedMountId() === c.id) this.setDesignatedMount(null, true);
+      if (this.getDesignatedPetId() === c.id) this.setDesignatedPet(null, true);
+      list.splice(list.indexOf(c), 1);
+      if (way === 'wild') this.ecology.recentKills.shift();      // ein freies Tier mehr: die Überjagung lässt nach
+    }
+    const { samples = 0, ...goods } = y;
+    if (samples) lab.addSamples(samples, true);
+    if (Object.keys(goods).length) G.settlement.addResources(goods);
+    if (goods.gold) G.events?.emit('gold:changed', { gold: G.character.gold });
+    const got = ['gold', 'essence', 'food', 'samples'].filter((k) => y[k]).map((k) => `${y[k]} ${G.t(`lab.res.${k}`)}`).join(', ');
+    G.ui?.toast?.(T(`msg.way_${way}`, { name: gone.length === 1 ? gone[0].name : T('msg.many', { n: gone.length }), got }), 4);
+    G.audio?.play?.(goods.gold ? 'loot_gold_drop' : 'ui_confirm');
+    lab.saved();
+    return y;
+  }
+
+  /** Favoriten stehen in jeder Liste oben und lassen sich nicht abgeben. */
+  toggleFav(id) { const c = this.creature(id); if (!c) return false; c.fav = !c.fav; G.save?.autosave?.('stables'); G.events?.emit?.('stables:updated'); return c.fav; }
+
+  breedingStatus(a, b, catalyst = false) {
+    const knowledge = Math.min(lab.know(a?.speciesId), lab.know(b?.speciesId));
+    const legacy = !G.character?.unlocks?.campaign || G.character.unlocks.all;
+    const lock = (id) => G.unlocks?.lock?.(id), why = (k, p) => G.t(`lab.why.${k}`, p);
+    const tier = legacy || (knowledge >= 5 && !lock('breed4')) ? 4 : knowledge >= 2 ? 3 : 2;
+    const cost = { food: knowledge >= 4 ? 6 : 8, essence: catalyst ? 5 : 0 };
+    const reason = lock('breed') || (catalyst && (lock('catalyst') || (!legacy && knowledge < 3 && why('both3')))) ||
+      (this.getStabledAnimals().length >= STABLE_MAX && why('stable_full', { n: STABLE_MAX })) || lab.short(cost) || null;
+    return { tier, cost, reason };
+  }
+
+  breedStabled(idA, idB, catalyst = false) {
+    const a = this.creature(idA), b = this.creature(idB);
+    if (!a || !b || a === b) return null;
+    const plan = lab.forecast(a, b, catalyst);
+    if (plan.reason) return null;
+    const { genetics, newMutation } = breedCreatures(a, b, { fresh: plan.fresh });
+    const pool = ['common', 'magic', 'rare', 'legendary', 'unique'], best = Math.max(pool.indexOf(a.rarity), pool.indexOf(b.rarity));
+    const speciesId = Math.random() < 0.5 ? a.speciesId : b.speciesId;
+    const c = norm({
+      id: newId(), speciesId, name: T('msg.young', { name: T(`species.${speciesId}`) }),
+      tier: Math.min(plan.tier, Math.max(a.tier, b.tier) + (Math.random() * 100 < plan.rankUp ? 1 : 0)),
+      rarity: pool[Math.max(best, Math.min(plan.tier - 1, best + (newMutation || Math.random() < 0.15 ? 1 : 0)))],
+      genetics: genetics.toJSON(), train: plan.train, bond: 50, bornAt: Date.now(), sampleAt: Date.now(),
+    });
+    c.tier = Math.max(c.tier, Math.min(a.tier, b.tier));
+    G.settlement.spendResources(plan.cost);
+    this.getStabledAnimals().push(c);
+    lab.addSamples(1, true);
+    const found = lab.note(c);
+    lab.saved();
+    G.events?.emit('stables:updated', { newborn: c });
+    return { newborn: c, newMutation, found };
   }
 
   async selectStabledMount(creatureId) {
@@ -703,33 +664,42 @@ export class AnimalManager {
     if (!c) return false;
     const p = G.player;
     if (!p) return false;
-    if (this.activeMount) {
-      this.dismount();
-    }
+    if (vitals(c) < READY_AT) { this._tired(c); return false; }
+    if (this.activeMount) this.dismount(true);
     // Schon gerufen (z. B. nur abgestiegen): dasselbe Tier wieder besteigen, wenn es nah genug steht
     const prev = this.summonedMount;
     if (prev?.creatureId === creatureId && prev.animal?.alive && this.animals.includes(prev.animal)
       && Math.hypot(prev.animal.pos.x - p.pos.x, prev.animal.pos.z - p.pos.z) < 18) {
       const ok = await this.mount(prev.animal);
-      if (ok) { this.setDesignatedMount(creatureId); return true; }
+      if (ok) { this.setDesignatedMount(creatureId, true); return true; }
     }
     this._dropSummonedMount();
     const a = await this.spawn(c.speciesId, p.pos.x - 1, p.pos.z - 1, {
       name: c.name,
       tameness: 100,
       isMount: true,
-      tier: c.tier || 1,
-      rarity: c.rarity || 'common',
-      genetics: c.genetics,
+      tier: c.tier,
+      rarity: c.rarity,
+      creature: c,
     });
     if (a) {
+      G.fx?.burst?.('dust', a.pos.x, 0.4, a.pos.z, { count: 12 });
       this.summonedMount = { animal: a, creatureId };
       await this.mount(a);
-      this.setDesignatedMount(creatureId);
+      this.setDesignatedMount(creatureId, true);
       return true;
     }
     return false;
   }
+
+  /** Ein Tier in der Welt zum Begleiter machen (auch für die Entwicklerwerkbank, ohne Stallseintrag). */
+  adoptPet(a) {
+    if (this.activePet && this.activePet !== a) this.activePet.destroy();
+    this.activePet = a;
+    this.powers.attach(a);
+    G.events?.emit('pet:changed', { animal: a });
+  }
+  dismissPet() { this.activePet?.destroy(); this.activePet = null; G.events?.emit('pet:changed', { animal: null }); }
 
   async selectStabledPet(creatureId, { quiet = false } = {}) {
     const list = this.getStabledAnimals();
@@ -745,19 +715,16 @@ export class AnimalManager {
       name: c.name,
       tameness: 100,
       isPet: true,
-      tier: c.tier || 1,
-      rarity: c.rarity || 'common',
-      genetics: c.genetics,
+      tier: c.tier,
+      rarity: c.rarity,
+      creature: c,
     });
     if (a) {
-      this.activePet = a;
-      const cObj = G.character || (G.character = {});
-      if (!cObj.stables) this.getStabledAnimals();
-      cObj.stables.selectedPetId = creatureId;
+      this.adoptPet(a);
+      G.character.stables.selectedPetId = creatureId;
       if (quiet) return true;
       G.save?.autosave?.('stables');
       G.audio?.play?.('ui_confirm');
-      G.ui?.toast?.(`🐺 ${a.name} kämpft nun treu an deiner Seite!`, 3.5);
       return true;
     }
     return false;
@@ -770,19 +737,15 @@ export class AnimalManager {
     return c.stables?.selectedMountId || null;
   }
 
-  setDesignatedMount(creatureId) {
-    const c = G.character || (G.character = {});
-    if (!c.stables) this.getStabledAnimals();
-    c.stables.selectedMountId = creatureId;
+  setDesignatedMount(creatureId, quiet) {
+    this.getStabledAnimals();
+    const st = G.character.stables;
+    if (st.selectedMountId === creatureId) return;
+    st.selectedMountId = creatureId;
     G.save?.autosave?.('stables');
     G.events?.emit?.('stables:updated');
-    if (creatureId) {
-      const list = this.getStabledAnimals();
-      const animal = list.find((x) => x.id === creatureId);
-      if (animal) {
-        G.ui?.toast?.(`🐎 ${animal.name} als aktives Reittier gewählt! [Taste X: Aufsitzen]`, 3.0);
-      }
-    }
+    const c = this.creature(creatureId);
+    if (c && !quiet) G.ui?.toast?.(T('msg.chosen', { name: c.name }), 3.0);
   }
 
   getDesignatedPetId() {
@@ -792,21 +755,14 @@ export class AnimalManager {
     return c.stables?.selectedPetId || null;
   }
 
-  async setDesignatedPet(creatureId) {
-    const c = G.character || (G.character = {});
-    if (!c.stables) this.getStabledAnimals();
-    c.stables.selectedPetId = creatureId;
+  async setDesignatedPet(creatureId, quiet) {
+    this.getStabledAnimals();
+    G.character.stables.selectedPetId = creatureId;
     G.save?.autosave?.('stables');
     G.events?.emit?.('stables:updated');
-    if (creatureId) {
-      await this.selectStabledPet(creatureId);
-    } else {
-      if (this.activePet) {
-        this.activePet.destroy();
-        this.activePet = null;
-      }
-      G.ui?.toast?.('Begleittier zurück in den Stall geschickt.', 2.5);
-    }
+    if (creatureId) return this.selectStabledPet(creatureId);
+    this.dismissPet();
+    if (!quiet) G.ui?.toast?.(T('msg.pet_home'), 2.5);
   }
 
   async summonDesignatedMount() {
@@ -933,6 +889,8 @@ export class AnimalManager {
   }
 
   update(dt) {
+    if (this._stale && dt > 0 && G.state === 'playing') this._renew();      // erst wenn die Fenster zu sind
+    this.powers.update(dt);
     this._decayTimer = (this._decayTimer || 0) + dt;
     if (this._decayTimer >= 5.0) {
       this._decayTimer = 0;
