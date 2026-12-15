@@ -51,7 +51,7 @@ export class AdminDashboard {
     if (this.root) { this._nav(); return; }
     loadCSS('admin-module', 'src/ui/styles/adminDashboard.css?v=182');
     loadCSS('admin-werkstatt', 'src/ui/styles/workshop.css?v=178');
-    loadCSS('admin', 'src/ui/styles/admin.css?v=2');      // zuletzt: überschreibt die älteren
+    loadCSS('admin', 'src/ui/styles/admin.css?v=3');      // zuletzt: überschreibt die älteren
     this.nav = el('nav', { class: 'adm-nav', attrs: { 'aria-label': 'Bereiche' } });
     this.head = el('header', { class: 'adm-head' });
     this.body = el('main', { class: 'adm-main' });

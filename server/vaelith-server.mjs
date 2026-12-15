@@ -29,7 +29,12 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+
+const execFileAsync = promisify(execFile);
+const SERVER_STARTED_AT = new Date().toISOString();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -62,6 +67,10 @@ const HOST = ENV.PORTAL_HOST || '127.0.0.1';
 const PUBLIC_ORIGIN = (ENV.PORTAL_PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
 const COOKIE_SECURE = PUBLIC_ORIGIN.startsWith('https://');
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 14; // 14 days
+const GITHUB_OWNER = (ENV.GITHUB_OWNER || FILE_CONFIG.github?.owner || 'AmFearLiath').trim();
+const GITHUB_REPO = (ENV.GITHUB_REPO || FILE_CONFIG.github?.repo || 'Emberwild').trim();
+const GITHUB_TOKEN = (ENV.GITHUB_TOKEN || '').trim();
+const GITHUB_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
 
 const DISCORD = {
   clientId: ENV.DISCORD_CLIENT_ID || FILE_CONFIG.discord?.clientId || '',
@@ -197,6 +206,7 @@ const store = {
     editorial: path.join(DATA_DIR, 'editorial.json'),
     savegames: path.join(DATA_DIR, 'savegames.json'),
     todos: path.join(DATA_DIR, 'todos.json'),
+    updates: path.join(DATA_DIR, 'updates.json'),
   },
   cache: {},
   _writeQueue: Promise.resolve(),
@@ -648,6 +658,568 @@ function validateBlueprintDoc(doc, maxBytes) {
 }
 
 // ============================================================================
+// 7b. GITHUB UPDATE MANAGER
+// ============================================================================
+let githubUpdateRunning = false;
+
+function safeBranchName(name) {
+  const b = String(name || '').trim();
+  if (!b || b === 'HEAD' || b.startsWith('-') || b.includes('..') || !/^[a-zA-Z0-9._/-]{1,80}$/.test(b)) return null;
+  return b;
+}
+
+async function runGit(args, { timeoutMs = 25_000 } = {}) {
+  try {
+    const { stdout, stderr } = await execFileAsync('git', args, {
+      cwd: ROOT,
+      timeout: timeoutMs,
+      maxBuffer: 8 * 1024 * 1024,
+      windowsHide: true,
+      env: { ...process.env, GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C' },
+    });
+    return { ok: true, stdout: String(stdout || '').trim(), stderr: String(stderr || '').trim(), code: 0 };
+  } catch (err) {
+    return {
+      ok: false,
+      stdout: String(err.stdout || '').trim(),
+      stderr: String(err.stderr || err.message || '').trim(),
+      code: typeof err.code === 'number' ? err.code : 1,
+    };
+  }
+}
+
+function parseGitLog(raw) {
+  if (!raw) return [];
+  return raw.split(/\r?\n/).filter(Boolean).map((line) => {
+    const [sha, shortSha, subject, author, date] = line.split('\x1f');
+    return {
+      sha: sha || '',
+      shortSha: shortSha || (sha || '').slice(0, 7),
+      subject: subject || '',
+      author: author || 'Unbekannt',
+      date: date || null,
+      htmlUrl: sha ? `${GITHUB_URL}/commit/${sha}` : GITHUB_URL,
+    };
+  });
+}
+
+function parseNameStatus(raw) {
+  if (!raw) return [];
+  return raw.split(/\r?\n/).filter(Boolean).slice(0, 200).map((line) => {
+    const parts = line.split('\t');
+    const code = (parts[0] || '').trim();
+    const file = parts.length >= 3 ? `${parts[1]} → ${parts[2]}` : (parts[1] || line);
+    const kind = code.startsWith('A') ? 'added' : code.startsWith('D') ? 'removed' : code.startsWith('R') ? 'renamed' : 'modified';
+    return { code, kind, filename: file };
+  });
+}
+
+async function githubApiFetch(apiPath) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10_000);
+  try {
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'Vaelith-Emberwild-Updater/1.0',
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+    if (GITHUB_TOKEN) headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}${apiPath}`, {
+      headers,
+      signal: controller.signal,
+    });
+    const rateLimit = {
+      limit: Number(res.headers.get('x-ratelimit-limit') || 0) || null,
+      remaining: res.headers.get('x-ratelimit-remaining') != null ? Number(res.headers.get('x-ratelimit-remaining')) : null,
+      resetAt: res.headers.get('x-ratelimit-reset') ? new Date(Number(res.headers.get('x-ratelimit-reset')) * 1000).toISOString() : null,
+    };
+    if (!res.ok) {
+      let msg = `GitHub API HTTP ${res.status}`;
+      try {
+        const j = await res.json();
+        if (j?.message) msg = j.message;
+      } catch { /* ignore */ }
+      return { ok: false, status: res.status, error: msg, data: null, rateLimit };
+    }
+    const data = await res.json();
+    return { ok: true, status: res.status, error: null, data, rateLimit };
+  } catch (err) {
+    return { ok: false, status: 0, error: err?.name === 'AbortError' ? 'Zeitüberschreitung bei GitHub-Anfrage.' : (err?.message || 'Netzwerkfehler'), data: null, rateLimit: null };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function collectGitHubUpdateStatus({ doFetch = false } = {}) {
+  const checkedAt = new Date().toISOString();
+  const gitVer = await runGit(['--version']);
+  const gitAvailable = gitVer.ok;
+  let fetchResult = null;
+
+  let local = {
+    gitAvailable,
+    gitVersion: gitVer.ok ? gitVer.stdout : null,
+    isRepo: false,
+    branch: null,
+    detached: false,
+    sha: null,
+    shortSha: null,
+    subject: null,
+    author: null,
+    date: null,
+    remoteUrl: null,
+    dirtyFiles: [],
+    stashList: [],
+    branches: [],
+    recentCommits: [],
+  };
+
+  let tracking = {
+    ref: null,
+    exists: false,
+    sha: null,
+    shortSha: null,
+    aheadCount: 0,
+    behindCount: 0,
+  };
+
+  let localPendingCommits = [];
+  let localPendingFiles = [];
+  let unpushedCommits = [];
+
+  if (gitAvailable) {
+    const inside = await runGit(['rev-parse', '--is-inside-work-tree']);
+    if (inside.ok && inside.stdout === 'true') {
+      local.isRepo = true;
+      const br = await runGit(['rev-parse', '--abbrev-ref', 'HEAD']);
+      local.branch = br.ok ? br.stdout : null;
+      local.detached = local.branch === 'HEAD';
+
+      if (doFetch) {
+        const safeBr = safeBranchName(local.branch);
+        const args = safeBr ? ['fetch', '--prune', 'origin', safeBr] : ['fetch', '--prune', 'origin'];
+        const fr = await runGit(args, { timeoutMs: 30_000 });
+        fetchResult = { ok: fr.ok, output: [fr.stdout, fr.stderr].filter(Boolean).join('\n') || (fr.ok ? 'Abgleich erfolgreich.' : 'git fetch fehlgeschlagen.') };
+      }
+
+      const [headLog, remoteUrl, porcelain, stashRes, branchList, recentRes] = await Promise.all([
+        runGit(['log', '-1', '--format=%H%x1f%h%x1f%s%x1f%an%x1f%aI']),
+        runGit(['remote', 'get-url', 'origin']),
+        runGit(['status', '--porcelain=v1']),
+        runGit(['stash', 'list', '--format=%gd%x1f%gs%x1f%ci']),
+        runGit(['branch', '--format=%(refname:short)']),
+        runGit(['log', '-n', '15', '--format=%H%x1f%h%x1f%s%x1f%an%x1f%aI']),
+      ]);
+
+      const parsedHead = parseGitLog(headLog.stdout)[0];
+      if (parsedHead) {
+        local.sha = parsedHead.sha;
+        local.shortSha = parsedHead.shortSha;
+        local.subject = parsedHead.subject;
+        local.author = parsedHead.author;
+        local.date = parsedHead.date;
+      }
+      local.remoteUrl = remoteUrl.ok ? remoteUrl.stdout : null;
+      local.dirtyFiles = porcelain.ok && porcelain.stdout
+        ? porcelain.stdout.split(/\r?\n/).filter(Boolean).map((l) => ({ code: l.slice(0, 2).trim() || 'M', path: l.slice(3).trim() }))
+        : [];
+      local.stashList = stashRes.ok && stashRes.stdout
+        ? stashRes.stdout.split(/\r?\n/).filter(Boolean).slice(0, 12).map((l) => {
+            const [ref, msg, date] = l.split('\x1f');
+            return { ref, message: msg || '', date: date || null };
+          })
+        : [];
+      local.branches = branchList.ok && branchList.stdout ? branchList.stdout.split(/\r?\n/).filter(Boolean) : [];
+      local.recentCommits = recentRes.ok ? parseGitLog(recentRes.stdout) : [];
+
+      const safeBr = safeBranchName(local.branch);
+      if (safeBr) {
+        const ref = `origin/${safeBr}`;
+        const refCheck = await runGit(['rev-parse', '--verify', ref]);
+        if (refCheck.ok && refCheck.stdout) {
+          tracking.ref = ref;
+          tracking.exists = true;
+          tracking.sha = refCheck.stdout;
+          tracking.shortSha = refCheck.stdout.slice(0, 7);
+          const counts = await runGit(['rev-list', '--left-right', '--count', `HEAD...${ref}`]);
+          if (counts.ok && counts.stdout) {
+            const [ahead, behind] = counts.stdout.split(/\s+/).map((n) => Number(n) || 0);
+            tracking.aheadCount = ahead;
+            tracking.behindCount = behind;
+          }
+          if (tracking.behindCount > 0) {
+            const [pLog, pDiff] = await Promise.all([
+              runGit(['log', `HEAD..${ref}`, '-n', '40', '--format=%H%x1f%h%x1f%s%x1f%an%x1f%aI']),
+              runGit(['diff', '--name-status', `HEAD..${ref}`]),
+            ]);
+            localPendingCommits = parseGitLog(pLog.stdout);
+            localPendingFiles = parseNameStatus(pDiff.stdout);
+          }
+          if (tracking.aheadCount > 0) {
+            const aLog = await runGit(['log', `${ref}..HEAD`, '-n', '25', '--format=%H%x1f%h%x1f%s%x1f%an%x1f%aI']);
+            unpushedCommits = parseGitLog(aLog.stdout);
+          }
+        }
+      }
+    }
+  }
+
+  // Live GitHub REST API query
+  const targetBranch = safeBranchName(local.branch) || 'main';
+  const [repoRes, branchCommitRes, releaseRes] = await Promise.all([
+    githubApiFetch(''),
+    githubApiFetch(`/commits/${encodeURIComponent(targetBranch)}`),
+    githubApiFetch('/releases/latest'),
+  ]);
+
+  let activeCommitRes = branchCommitRes;
+  let remoteBranchUsed = targetBranch;
+  if (!branchCommitRes.ok && repoRes.ok && repoRes.data?.default_branch && repoRes.data.default_branch !== targetBranch) {
+    remoteBranchUsed = repoRes.data.default_branch;
+    activeCommitRes = await githubApiFetch(`/commits/${encodeURIComponent(remoteBranchUsed)}`);
+  }
+
+  const rateLimit = activeCommitRes.rateLimit || repoRes.rateLimit || null;
+  const ghError = !activeCommitRes.ok ? activeCommitRes.error : (!repoRes.ok ? repoRes.error : null);
+
+  let remote = {
+    reachable: activeCommitRes.ok,
+    error: ghError,
+    branch: remoteBranchUsed,
+    sha: null,
+    shortSha: null,
+    subject: null,
+    message: null,
+    author: null,
+    authorLogin: null,
+    authorAvatar: null,
+    date: null,
+    htmlUrl: `${GITHUB_URL}/tree/${encodeURIComponent(remoteBranchUsed)}`,
+    commitsUrl: `${GITHUB_URL}/commits/${encodeURIComponent(remoteBranchUsed)}`,
+  };
+
+  if (activeCommitRes.ok && activeCommitRes.data) {
+    const c = activeCommitRes.data;
+    const msg = String(c.commit?.message || '');
+    remote.sha = c.sha || null;
+    remote.shortSha = (c.sha || '').slice(0, 7) || null;
+    remote.subject = msg.split(/\r?\n/)[0] || '';
+    remote.message = msg;
+    remote.author = c.commit?.author?.name || c.author?.login || 'Unbekannt';
+    remote.authorLogin = c.author?.login || null;
+    remote.authorAvatar = c.author?.avatar_url || null;
+    remote.date = c.commit?.author?.date || c.commit?.committer?.date || null;
+    remote.htmlUrl = c.html_url || `${GITHUB_URL}/commit/${c.sha}`;
+  }
+
+  const repoMeta = {
+    owner: GITHUB_OWNER,
+    name: GITHUB_REPO,
+    fullName: `${GITHUB_OWNER}/${GITHUB_REPO}`,
+    url: GITHUB_URL,
+    defaultBranch: repoRes.data?.default_branch || 'main',
+    description: repoRes.data?.description || '',
+    stars: repoRes.data?.stargazers_count ?? null,
+    openIssues: repoRes.data?.open_issues_count ?? null,
+    pushedAt: repoRes.data?.pushed_at || null,
+    visibility: repoRes.data?.private ? 'private' : 'public',
+    tokenConfigured: !!GITHUB_TOKEN,
+  };
+
+  const release = releaseRes.ok && releaseRes.data ? {
+    tagName: releaseRes.data.tag_name,
+    name: releaseRes.data.name || releaseRes.data.tag_name,
+    publishedAt: releaseRes.data.published_at || null,
+    htmlUrl: releaseRes.data.html_url || `${GITHUB_URL}/releases`,
+    notes: String(releaseRes.data.body || '').slice(0, 1200),
+  } : null;
+
+  // Determine whether remote HEAD on GitHub is actually newer than local HEAD
+  let remoteIsAncestorOfHead = false;
+  let remoteNewerThanTracking = false;
+  if (local.isRepo && remote.sha) {
+    if (local.sha && remote.sha === local.sha) {
+      remoteIsAncestorOfHead = true;
+    } else {
+      const anc = await runGit(['merge-base', '--is-ancestor', remote.sha, 'HEAD']);
+      remoteIsAncestorOfHead = anc.ok;
+    }
+    if (tracking.sha && remote.sha !== tracking.sha) {
+      remoteNewerThanTracking = true;
+    }
+  }
+
+  let pendingCommits = localPendingCommits;
+  let pendingFiles = localPendingFiles;
+  let compareUrl = local.sha && remote.sha ? `${GITHUB_URL}/compare/${local.shortSha}...${remote.shortSha}` : `${GITHUB_URL}/commits/${encodeURIComponent(remoteBranchUsed)}`;
+  let githubBehindEstimate = tracking.behindCount;
+
+  // Enrich pending commits / changed files from GitHub Compare API if remote has commits we don't have locally
+  if (remote.reachable && remote.sha && local.sha && remote.sha !== local.sha && !remoteIsAncestorOfHead) {
+    const cmp = await githubApiFetch(`/compare/${encodeURIComponent(local.sha)}...${encodeURIComponent(remote.sha)}`);
+    if (cmp.ok && cmp.data) {
+      compareUrl = cmp.data.html_url || compareUrl;
+      if (Array.isArray(cmp.data.commits) && cmp.data.commits.length) {
+        pendingCommits = cmp.data.commits.slice(-40).reverse().map((c) => ({
+          sha: c.sha,
+          shortSha: (c.sha || '').slice(0, 7),
+          subject: String(c.commit?.message || '').split(/\r?\n/)[0],
+          author: c.commit?.author?.name || c.author?.login || 'Unbekannt',
+          authorAvatar: c.author?.avatar_url || null,
+          date: c.commit?.author?.date || null,
+          htmlUrl: c.html_url || `${GITHUB_URL}/commit/${c.sha}`,
+        }));
+        githubBehindEstimate = Math.max(githubBehindEstimate, cmp.data.ahead_by || pendingCommits.length);
+      }
+      if (Array.isArray(cmp.data.files) && cmp.data.files.length) {
+        pendingFiles = cmp.data.files.slice(0, 200).map((f) => ({
+          code: f.status === 'added' ? 'A' : f.status === 'removed' ? 'D' : f.status === 'renamed' ? 'R' : 'M',
+          kind: f.status || 'modified',
+          filename: f.filename,
+          additions: f.additions || 0,
+          deletions: f.deletions || 0,
+        }));
+      }
+    } else if (!pendingCommits.length) {
+      // Local HEAD may not be pushed to GitHub (diverged); show recent remote commits from GitHub branch
+      const listRes = await githubApiFetch(`/commits?sha=${encodeURIComponent(remoteBranchUsed)}&per_page=15`);
+      if (listRes.ok && Array.isArray(listRes.data)) {
+        const localSet = new Set(local.recentCommits.map((x) => x.sha));
+        const unseen = [];
+        for (const c of listRes.data) {
+          if (localSet.has(c.sha)) break;
+          unseen.push({
+            sha: c.sha,
+            shortSha: (c.sha || '').slice(0, 7),
+            subject: String(c.commit?.message || '').split(/\r?\n/)[0],
+            author: c.commit?.author?.name || c.author?.login || 'Unbekannt',
+            authorAvatar: c.author?.avatar_url || null,
+            date: c.commit?.author?.date || null,
+            htmlUrl: c.html_url || `${GITHUB_URL}/commit/${c.sha}`,
+          });
+        }
+        if (unseen.length) {
+          pendingCommits = unseen;
+          githubBehindEstimate = Math.max(githubBehindEstimate, unseen.length);
+        }
+      }
+    }
+  }
+
+  const remoteHasUnseenCommit = !!(remote.reachable && remote.sha && local.sha && remote.sha !== local.sha && !remoteIsAncestorOfHead);
+  const behindTotal = Math.max(tracking.behindCount, remoteHasUnseenCommit ? Math.max(1, githubBehindEstimate) : 0);
+  const aheadTotal = tracking.aheadCount;
+  const hasUpdate = behindTotal > 0;
+
+  let state = 'unknown';
+  if (!local.isRepo) {
+    state = 'no_git';
+  } else if (hasUpdate && aheadTotal > 0) {
+    state = 'diverged';
+  } else if (hasUpdate) {
+    state = 'update_available';
+  } else if (aheadTotal > 0) {
+    state = 'ahead';
+  } else if (local.sha && (remote.sha === local.sha || remoteIsAncestorOfHead || (tracking.exists && tracking.behindCount === 0))) {
+    state = 'up_to_date';
+  }
+
+  const blockReasons = [];
+  if (!local.gitAvailable) blockReasons.push('Git ist auf diesem Server nicht installiert oder nicht im PATH.');
+  if (local.gitAvailable && !local.isRepo) blockReasons.push('Das Projektverzeichnis ist kein Git-Repository (.git fehlt).');
+  if (local.detached) blockReasons.push('HEAD ist ausgehängt (detached HEAD) – bitte zuerst auf einen Branch wechseln.');
+
+  const updatesDb = store.read('updates', { history: [] });
+
+  return {
+    ok: true,
+    checkedAt,
+    state,
+    hasUpdate,
+    behindCount: behindTotal,
+    aheadCount: aheadTotal,
+    remoteNewerThanTracking,
+    canAutoUpdate: blockReasons.length === 0,
+    blockReasons,
+    updateRunning: githubUpdateRunning,
+    compareUrl,
+    fetchResult,
+    repo: repoMeta,
+    local,
+    remote,
+    tracking,
+    release,
+    pendingCommits,
+    pendingFiles,
+    unpushedCommits,
+    rateLimit,
+    runtime: {
+      appVersion: FILE_CONFIG.version || '2.0.0-dev',
+      nodeVersion: process.version,
+      platform: `${process.platform} (${process.arch})`,
+      startedAt: SERVER_STARTED_AT,
+      uptimeSec: Math.floor(process.uptime()),
+    },
+    history: (updatesDb.history || []).slice(0, 15),
+  };
+}
+
+async function performGitHubUpdate({ user, autoStash = true, strategy = 'ff-only' }) {
+  if (githubUpdateRunning) {
+    throw new HttpError(409, 'update_in_progress', 'Es läuft bereits eine GitHub-Aktualisierung. Bitte kurz warten.');
+  }
+  githubUpdateRunning = true;
+  const logs = [];
+  let stashed = false;
+  let stashRef = null;
+
+  try {
+    const inside = await runGit(['rev-parse', '--is-inside-work-tree']);
+    if (!inside.ok || inside.stdout !== 'true') {
+      throw new HttpError(400, 'no_git_repo', 'Dieses Verzeichnis ist kein Git-Repository.');
+    }
+
+    const brRes = await runGit(['rev-parse', '--abbrev-ref', 'HEAD']);
+    const branch = safeBranchName(brRes.stdout);
+    if (!branch) {
+      throw new HttpError(409, 'invalid_branch', 'Aktualisierung auf detached HEAD oder ungültigem Branch nicht möglich.');
+    }
+
+    const fromRes = await runGit(['rev-parse', 'HEAD']);
+    const fromSha = fromRes.stdout;
+
+    const statusRes = await runGit(['status', '--porcelain=v1']);
+    const isDirty = !!(statusRes.ok && statusRes.stdout);
+    if (isDirty) {
+      if (!autoStash) {
+        throw new HttpError(409, 'dirty_worktree', 'Es gibt ungespeicherte lokale Änderungen. Aktiviere „Lokale Änderungen automatisch sichern (git stash)“ oder bereinige das Arbeitsverzeichnis.');
+      }
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const stashOut = await runGit(['stash', 'push', '-u', '-m', `vaelith-auto-update-${stamp}`]);
+      logs.push(`$ git stash push -u\n${stashOut.stdout || stashOut.stderr || 'ok'}`);
+      if (!stashOut.ok) {
+        throw new HttpError(500, 'stash_failed', `Automatisches Sichern (git stash) fehlgeschlagen: ${stashOut.stderr || stashOut.stdout}`);
+      }
+      stashed = true;
+      const topStash = await runGit(['stash', 'list', '-n', '1', '--format=%gd']);
+      stashRef = topStash.ok ? topStash.stdout : 'stash@{0}';
+    }
+
+    const fetchRes = await runGit(['fetch', '--prune', 'origin', branch], { timeoutMs: 35_000 });
+    logs.push(`$ git fetch --prune origin ${branch}\n${fetchRes.stdout || fetchRes.stderr || 'ok'}`);
+    if (!fetchRes.ok) {
+      throw new HttpError(502, 'fetch_failed', `git fetch von GitHub fehlgeschlagen: ${fetchRes.stderr || fetchRes.stdout}`);
+    }
+
+    const countsRes = await runGit(['rev-list', '--left-right', '--count', `HEAD...origin/${branch}`]);
+    const [ahead, behind] = (countsRes.stdout || '0 0').split(/\s+/).map((n) => Number(n) || 0);
+
+    if (behind === 0) {
+      if (stashed) {
+        const pop = await runGit(['stash', 'pop']);
+        logs.push(`$ git stash pop (keine neuen Commits)\n${pop.stdout || pop.stderr || 'ok'}`);
+        stashed = false;
+        stashRef = null;
+      }
+      const fresh = await collectGitHubUpdateStatus({ doFetch: false });
+      return {
+        ok: true,
+        alreadyUpToDate: true,
+        branch,
+        fromSha,
+        toSha: fromSha,
+        stashed,
+        stashRef,
+        changedFiles: [],
+        newCommits: [],
+        serverChanged: false,
+        logs: logs.join('\n\n'),
+        status: fresh,
+      };
+    }
+
+    const mode = strategy === 'merge' ? 'merge' : 'ff-only';
+    if (mode === 'ff-only' && ahead > 0) {
+      if (stashed) {
+        await runGit(['stash', 'pop']);
+        stashed = false;
+        stashRef = null;
+      }
+      throw new HttpError(
+        409,
+        'diverged_branch',
+        `Dein lokaler Branch „${branch}“ ist ${ahead} Commit(s) voraus und ${behind} hinter GitHub. Wähle die Strategie „Merge (Zusammenführen)“, um beide Stände zu verbinden.`
+      );
+    }
+
+    const pullArgs = mode === 'merge'
+      ? ['merge', '--no-edit', `origin/${branch}`]
+      : ['merge', '--ff-only', `origin/${branch}`];
+    const pullRes = await runGit(pullArgs, { timeoutMs: 45_000 });
+    logs.push(`$ git ${pullArgs.join(' ')}\n${pullRes.stdout || pullRes.stderr || 'ok'}`);
+    if (!pullRes.ok) {
+      // Abort a conflicted merge cleanly so the server never stays broken
+      if (mode === 'merge') {
+        const ab = await runGit(['merge', '--abort']);
+        logs.push(`$ git merge --abort\n${ab.stdout || ab.stderr || 'abgebrochen'}`);
+      }
+      throw new HttpError(
+        409,
+        'merge_conflict',
+        `Zusammenführen abgebrochen (Konflikt oder Sperre): ${pullRes.stderr || pullRes.stdout}`
+      );
+    }
+
+    const toRes = await runGit(['rev-parse', 'HEAD']);
+    const toSha = toRes.stdout;
+
+    const [diffRes, newCommitsRes] = await Promise.all([
+      runGit(['diff', '--name-status', `${fromSha}..${toSha}`]),
+      runGit(['log', `${fromSha}..${toSha}`, '-n', '40', '--format=%H%x1f%h%x1f%s%x1f%an%x1f%aI']),
+    ]);
+    const changedFiles = parseNameStatus(diffRes.stdout);
+    const newCommits = parseGitLog(newCommitsRes.stdout);
+    const serverChanged = changedFiles.some((f) => /^(server\/|package\.json|package-lock\.json)/.test(f.filename));
+
+    const updatesDb = store.read('updates', { history: [] });
+    updatesDb.history.unshift({
+      id: newId('upd'),
+      at: new Date().toISOString(),
+      by: publicUser(user).displayName,
+      branch,
+      strategy: mode,
+      fromSha: fromSha.slice(0, 7),
+      toSha: toSha.slice(0, 7),
+      commitsApplied: newCommits.length,
+      filesChanged: changedFiles.length,
+      stashed,
+      stashRef,
+      serverChanged,
+    });
+    updatesDb.history = updatesDb.history.slice(0, 30);
+    store.write('updates');
+
+    const fresh = await collectGitHubUpdateStatus({ doFetch: false });
+    return {
+      ok: true,
+      alreadyUpToDate: false,
+      branch,
+      fromSha,
+      toSha,
+      stashed,
+      stashRef,
+      changedFiles,
+      newCommits,
+      serverChanged,
+      logs: logs.join('\n\n'),
+      status: fresh,
+    };
+  } finally {
+    githubUpdateRunning = false;
+  }
+}
+
+// ============================================================================
 // 8. API ROUTER
 // ============================================================================
 async function handleApi(req, res, url) {
@@ -986,6 +1558,41 @@ async function handleApi(req, res, url) {
     db.todos.splice(idx, 1);
     store.write('todos');
     return sendJson(res, 200, { ok: true });
+  }
+
+  // ---- GitHub Update Center (Admin only)
+  if (p === '/api/admin/github/status' && m === 'GET') {
+    requirePermission(req, 'canAccessAdmin');
+    const doFetch = url.searchParams.get('fetch') === '1';
+    const data = await collectGitHubUpdateStatus({ doFetch });
+    return sendJson(res, 200, data);
+  }
+
+  if (p === '/api/admin/github/fetch' && m === 'POST') {
+    requirePermission(req, 'canAccessAdmin');
+    const data = await collectGitHubUpdateStatus({ doFetch: true });
+    return sendJson(res, 200, data);
+  }
+
+  if (p === '/api/admin/github/update' && m === 'POST') {
+    const admin = requirePermission(req, 'canAccessAdmin');
+    const body = await readJsonBody(req, 10_000);
+    const result = await performGitHubUpdate({
+      user: admin,
+      autoStash: body.autoStash !== false,
+      strategy: body.strategy === 'merge' ? 'merge' : 'ff-only',
+    });
+    return sendJson(res, 200, result);
+  }
+
+  if (p === '/api/admin/github/stash-pop' && m === 'POST') {
+    requirePermission(req, 'canAccessAdmin');
+    const popRes = await runGit(['stash', 'pop']);
+    if (!popRes.ok) {
+      throw new HttpError(409, 'stash_pop_failed', `Stash konnte nicht wiederhergestellt werden: ${popRes.stderr || popRes.stdout}`);
+    }
+    const status = await collectGitHubUpdateStatus({ doFetch: false });
+    return sendJson(res, 200, { ok: true, output: popRes.stdout || popRes.stderr || 'Stash wiederhergestellt.', status });
   }
 
   // ---- Discord bot API (bot -> Vaelith API, never direct storage access)

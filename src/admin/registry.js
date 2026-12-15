@@ -44,12 +44,13 @@ export const PAGES = [
   { id: 'zustand', group: 'betrieb', title: 'Zustand', sub: 'Leistung und Lage des laufenden Spiels.', icon: 'pulse', words: 'fps engine performance telemetrie live', load: () => import('./pages/zustand.js') },
   { id: 'protokoll', group: 'betrieb', title: 'Protokoll', sub: 'Was im Spiel passiert, samt Fehlern und Befehlszeile.', icon: 'lines', words: 'log konsole befehl fehler', load: () => import('./pages/protokoll.js') },
   { id: 'sicherung', group: 'betrieb', title: 'Sicherungen', sub: 'Spielstände und eigene Inhalte sichern und zurückholen.', icon: 'chest', words: 'backup export import spielstand', load: () => import('./pages/sicherung.js') },
+  { id: 'updates', group: 'betrieb', title: 'GitHub Updates', sub: 'Installierten Stand mit GitHub vergleichen, Änderungen prüfen und direkt aktualisieren.', icon: 'branch', words: 'github update aktualisieren version git commit pull changelog release', load: () => import('./pages/updates.js') },
   { id: 'werkzeuge', group: 'betrieb', title: 'Testwerkzeuge (F2)', sub: 'Gegenstände schmieden, reisen, Gegner rufen.', icon: 'hammer', words: 'dev panel cheats teleport', when: () => ingame() && !!G.dev, run: () => { G.admin?.toggle(false); G.ui?.open?.('dev'); } },
 ];
 export const PAGE = Object.fromEntries(PAGES.map((p) => [p.id, p]));
 
 /** Frühere Namen der Seiten, damit alte Aufrufe von switchTab() weiter funktionieren. */
-export const ALIAS = { dashboard: 'zustand', todos: 'aufgaben', backup: 'sicherung', users: 'konten', server: 'regeln', quests: 'grundquests', npcs: 'figuren', items: 'gegenstaende' };
+export const ALIAS = { dashboard: 'zustand', todos: 'aufgaben', backup: 'sicherung', users: 'konten', server: 'regeln', quests: 'grundquests', npcs: 'figuren', items: 'gegenstaende', github: 'updates' };
 
 /** Einträge für die Sprungsuche (Strg K): async () => [{ kind, title, sub?, words?, go: [seite, angabe] }] */
 export const SOURCES = [

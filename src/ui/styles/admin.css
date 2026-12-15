@@ -103,6 +103,47 @@ button.adm-stat { cursor: pointer; } button.adm-stat:hover { background: var(--b
 .adm-log { height: calc(100vh - 260px); min-height: 220px; margin: 12px 0; padding: 10px 14px; overflow: auto; background: #0c0d0f; border: 1px solid var(--line); border-radius: 5px; } .adm-log .l { display: grid; grid-template-columns: 74px 70px 1fr; gap: 10px; padding: 2px 0; } .adm-log time, .adm-log em { color: var(--parch-dim); font-size: 14px; font-style: normal; font-variant-numeric: tabular-nums; } .adm-log span { white-space: pre-wrap; overflow-wrap: anywhere; } .adm-log .fehler span { color: #ffa494; } .adm-log .befehl span { color: #f2bd8b; }
 .adm-cmd .adm-input { flex: 1; }
 
+/* GitHub Updates */
+.adm-upd-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 22px; margin-bottom: 20px; border: 1px solid var(--line2); border-radius: 6px; background: linear-gradient(135deg, #1b1d21 0%, #141619 100%); }
+.adm-upd-hero.is-update { border-color: rgba(236, 152, 62, .58); background: linear-gradient(135deg, rgba(184, 87, 26, .22) 0%, #17191c 70%); box-shadow: 0 0 28px rgba(217, 122, 52, .12); }
+.adm-upd-hero.is-ok { border-color: rgba(134, 209, 106, .35); background: linear-gradient(135deg, rgba(28, 48, 32, .45) 0%, #17191c 75%); }
+.adm-upd-hero.is-diverged { border-color: rgba(240, 197, 106, .48); background: linear-gradient(135deg, rgba(90, 62, 18, .28) 0%, #17191c 75%); }
+.adm-upd-hero.is-ahead { border-color: rgba(127, 176, 221, .4); background: linear-gradient(135deg, rgba(28, 41, 55, .48) 0%, #17191c 75%); }
+.adm-upd-hero-main { display: grid; gap: 6px; min-width: 260px; flex: 1; }
+.adm-upd-hero-main h2 { font: 600 20px/1.25 var(--font-display); color: var(--parch-bright); display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.adm-upd-hero-main p { color: var(--parch-dim); max-width: 76ch; }
+.adm-upd-hero-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--parch-dim); }
+.adm-upd-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.adm-btn.upd-pulse { animation: admUpdPulse 2.4s ease-in-out infinite; box-shadow: 0 0 18px rgba(217, 122, 52, .35); font-weight: 600; padding: 9px 18px; }
+@keyframes admUpdPulse { 0%, 100% { box-shadow: 0 0 12px rgba(217, 122, 52, .25); } 50% { box-shadow: 0 0 24px rgba(242, 169, 80, .55); } }
+.adm-upd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
+.adm-upd-box { padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); display: grid; align-content: start; gap: 12px; }
+.adm-upd-box header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.adm-upd-box header h3 { margin: 0; font: 600 16px var(--font-display); color: var(--parch-bright); }
+.adm-upd-commit { padding: 10px 12px; border: 1px solid var(--line); border-radius: 5px; background: #101215; display: grid; gap: 5px; }
+.adm-upd-commit b { color: var(--parch-bright); font-weight: 600; line-height: 1.35; }
+.adm-upd-commit .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--parch-dim); }
+.adm-upd-avatar { width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; border: 1px solid var(--line2); }
+.adm-upd-kv { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.adm-upd-kv li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.adm-upd-kv li:last-child { border-bottom: 0; }
+.adm-upd-kv span { color: var(--parch-dim); }
+.adm-upd-kv b { font-weight: 500; color: var(--parch-bright); text-align: right; word-break: break-word; }
+.adm-upd-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 14px 16px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); }
+.adm-upd-check { display: inline-flex; align-items: center; gap: 8px; color: var(--parch); font-size: 14px; cursor: pointer; }
+.adm-upd-check input { width: 16px; height: 16px; accent-color: var(--ember); }
+.adm-upd-console { margin: 12px 0 0; padding: 12px 14px; max-height: 260px; overflow: auto; border: 1px solid var(--line2); border-radius: 5px; background: #0a0b0d; color: #d8d0be; font: 13px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.adm-upd-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; margin-bottom: 18px; border-radius: 5px; border: 1px solid var(--line2); background: #1d2126; }
+.adm-upd-banner.ok { border-color: rgba(134, 209, 106, .45); background: rgba(28, 48, 32, .5); }
+.adm-upd-banner.warn { border-color: rgba(240, 197, 106, .45); background: rgba(58, 44, 16, .45); }
+.adm-upd-banner.bad { border-color: rgba(255, 149, 131, .45); background: rgba(70, 24, 15, .5); }
+.adm-upd-filelist { max-height: 220px; overflow: auto; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: #0c0d0f; font: 13px/1.55 var(--font-mono); display: grid; gap: 3px; }
+.adm-upd-filelist .f { display: flex; align-items: center; gap: 10px; }
+.adm-upd-sha { display: inline-flex; align-items: center; gap: 6px; padding: 1px 7px; border-radius: 4px; background: #1c1f24; border: 1px solid var(--line); font: 12.5px var(--font-mono); color: #e6b98a; text-decoration: none; }
+.adm-upd-sha:hover { border-color: var(--ember); color: var(--ember-hot); }
+.adm-upd-release { padding: 10px 12px; border-left: 3px solid var(--ember); background: rgba(217, 122, 52, .08); border-radius: 0 4px 4px 0; font-size: 14px; }
+@media (max-width: 980px) { .adm-upd-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* Ältere Module: Kopfzeile kommt jetzt vom Rahmen */
 .adm-legacy { height: 100%; padding: 18px 24px; } .adm-legacy .ew-admin-sec-header .ew-admin-sec-title-group { display: none; }
 
