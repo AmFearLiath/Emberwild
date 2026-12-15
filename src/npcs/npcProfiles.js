@@ -189,16 +189,67 @@ export const NPC_PERSONALITIES = {
     eveningPoi: 'waypoint',
     chainId: 'forge_cycle',
   },
+  wren: {
+    name: 'Wren',
+    diligence: 78, sociability: 58, curiosity: 88, courage: 84, chronotype: 'night',
+    lovedGifts: ['warm_ale', 'herb_pouch'], likedGifts: ['artisan_oil'],
+    habit: 'Streift am Rand der Mauern entlang, liest Windzeichen und meldet Bram jede Spur.',
+    eveningPoi: 'campfire_n',
+    chainId: 'scout_cycle',
+  },
+  varek: {
+    name: 'Hauptmann Varek',
+    diligence: 88, sociability: 50, curiosity: 66, courage: 96, chronotype: 'early',
+    lovedGifts: ['artisan_oil', 'warm_ale'], likedGifts: [],
+    habit: 'Studieret Provinzkarten am Schwarzen Brett und plant Expeditionen über die Wendelauen.',
+    eveningPoi: 'north_gate',
+    chainId: 'guard_cycle',
+  },
+  elena: {
+    name: 'Elena von Hallstein',
+    diligence: 80, sociability: 74, curiosity: 92, courage: 64, chronotype: 'balanced',
+    lovedGifts: ['herb_pouch'], likedGifts: ['warm_ale'],
+    habit: 'Notiert abends am Ratsfeuer die Taten der Bewohner für die Chronik von Hallstein.',
+    eveningPoi: 'campfire_n',
+    chainId: 'chronicler_cycle',
+  },
+  aleit: {
+    name: 'Aleit',
+    diligence: 65, sociability: 68, curiosity: 76, courage: 72, chronotype: 'balanced',
+    lovedGifts: ['herb_pouch'], likedGifts: ['warm_ale'],
+    habit: 'Hütet stille Erinnerungen an die Tage vor dem Riss des Schleiers.',
+    eveningPoi: 'campfire_s',
+    chainId: 'elder_walk',
+  },
 };
 
+const _runtimeOverrides = new Map();
+
+/** Apply live Admin-Editor personality overrides so edits take effect immediately in-game. */
+export function setPersonalityOverride(npcId, data) {
+  if (!npcId || !data) return;
+  _runtimeOverrides.set(npcId, data);
+}
+
 export function getPersonality(npcId) {
-  return NPC_PERSONALITIES[npcId] || {
+  const base = NPC_PERSONALITIES[npcId] || {
     name: npcId,
     diligence: 70, sociability: 65, curiosity: 60, courage: 65, chronotype: 'balanced',
     lovedGifts: ['warm_ale'], likedGifts: ['herb_pouch'],
     habit: 'Geht fleißig dem Tagwerk in Hallstein nach.',
     eveningPoi: 'campfire_s',
     chainId: null,
+  };
+  const over = _runtimeOverrides.get(npcId);
+  if (!over) return base;
+  return {
+    ...base,
+    ...(over.personality || {}),
+    habit: over.habit ?? base.habit,
+    eveningPoi: over.eveningPoi ?? base.eveningPoi,
+    chainId: over.chainId !== undefined ? over.chainId : base.chainId,
+    lovedGifts: Array.isArray(over.lovedGifts) ? over.lovedGifts : base.lovedGifts,
+    likedGifts: Array.isArray(over.likedGifts) ? over.likedGifts : base.likedGifts,
   };
 }
 
@@ -317,8 +368,24 @@ export const TASK_CHAINS = {
     name: 'Chronisten-Gang',
     steps: [
       { poi: 'notice_board', clip: 'Idle', dur: [9, 13], label: 'Liest die Aushänge am Schwarzen Brett',     bark: 'Hallstein schreibt jede Woche ein neues Kapitel.' },
-      { poi: 'waypoint',     clip: 'Idle', dur: [9, 13], label: 'Studieret die Inschriften der Runen',       bark: 'Alte Zeichen… und doch erwachen sie wieder.' },
+      { poi: 'waypoint',     clip: 'Idle', dur: [9, 13], label: 'Studiert die Inschriften der Runen',        bark: 'Alte Zeichen… und doch erwachen sie wieder.' },
       { poi: 'campfire_n',   clip: 'Idle', dur: [12, 16],label: 'Sinniert am Ratsfeuer über vergangene Tage',bark: 'Solange dieses Feuer brennt, bleibt Hallstein standhaft.' },
+    ],
+  },
+  scout_cycle: {
+    name: 'Späher-Runde',
+    steps: [
+      { poi: 'north_gate',   clip: 'Idle', dur: [10, 14], label: 'Stimmt Spurenberichte am Nordtor ab',      bark: 'Die Pfade im Norden tragen frische Fährten.' },
+      { poi: 'waypoint',     clip: 'Idle', dur: [8, 12],  label: 'Prüft die Runen-Resonanz am Obelisken',    bark: 'Die Luft flirrt heute ruhig – gutes Zeichen.' },
+      { poi: 'notice_board', clip: 'Idle', dur: [8, 12],  label: 'Heftet neue Warnungen ans Schwarze Brett', bark: 'Wer hinauszieht, sollte wissen, was ihn erwartet.' },
+    ],
+  },
+  chronicler_cycle: {
+    name: 'Chronik-Aufzeichnung',
+    steps: [
+      { poi: 'notice_board',   clip: 'Idle', dur: [10, 14], label: 'Sammelt Berichte am Schwarzen Brett',    bark: 'Jeder Name, jede Tat verdient einen Platz in der Chronik.' },
+      { poi: 'monument_plaza', clip: 'Idle', dur: [10, 14], label: 'Prüft die Inschriften am Ordensmonument',bark: 'Die alten Verse klingen heute klarer als je zuvor.' },
+      { poi: 'campfire_n',     clip: 'Idle', dur: [11, 15], label: 'Lauscht Geschichten am Ratsfeuer',       bark: 'Erzählt mir, was ihr draußen in den Wendelauen gesehen habt!' },
     ],
   },
 };

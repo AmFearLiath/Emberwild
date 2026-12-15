@@ -530,6 +530,7 @@ export class NpcSystem {
   init(loop) {
     G.clock = this.clock;
     G.poiRegistry = poiRegistry;
+    this.TOWN_POIS = TOWN_POIS;
     npcMemory.init();
     npcSocial.init();
     G.save?.addWriter?.((c) => {

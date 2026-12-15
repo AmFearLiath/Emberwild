@@ -2421,6 +2421,101 @@ html, body {
   color: var(--v-accent-energy);
 }
 
+/* Hallstein Living Minds — Portal NPC Dossier Enhancements */
+.v-wnc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.v-wnc-badges .v-wnc-job-badge { margin-bottom: 0; }
+.v-wnc-chrono-badge {
+  display: inline-block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(212, 168, 92, 0.14);
+  border: 1px solid rgba(212, 168, 92, 0.32);
+  color: var(--v-pale-gold);
+}
+.v-wnc-traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 14px;
+  padding: 9px 11px;
+  border-radius: 5px;
+  background: rgba(10, 9, 8, 0.52);
+  border: 1px solid rgba(166, 124, 49, 0.22);
+}
+.v-wnc-trait-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--v-text-secondary);
+  margin-bottom: 3px;
+}
+.v-wnc-trait-head b {
+  color: var(--v-pale-gold);
+  font-weight: 700;
+}
+.v-wnc-trait-track {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.v-wnc-trait-track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #9d6d2e, #e8c47a 65%, #2ed3c6);
+}
+.v-wnc-socket-tag {
+  font-family: monospace;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(46, 211, 198, 0.12);
+  color: var(--v-accent-energy);
+  margin-left: 4px;
+}
+.v-wnc-chain {
+  line-height: 1.45;
+}
+.v-wnc-ties {
+  font-size: 12px;
+  color: var(--v-text-secondary);
+}
+.v-wnc-tie-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+.v-wnc-tie-pill {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.v-wnc-tie-pill em {
+  font-style: normal;
+  opacity: 0.85;
+}
+.v-wnc-tie-pill.pos {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.32);
+  color: #a7f3d0;
+}
+.v-wnc-tie-pill.neg {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
 /* Lore Section */
 .v-wiki-acts-timeline {
   display: grid;

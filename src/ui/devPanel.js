@@ -2211,6 +2211,15 @@ export class DevPanel {
           G.ui?.toast?.('🍖 Festmahl in Hallstein! Energie, Wärme & Moral aller Bewohner auf 100%!');
         },
       }),
+      el('button', {
+        class: 'dev-qbtn',
+        style: 'border-color: #ffd87a; color: #ffe8b0;',
+        text: '📍 Arbeitsplatz-Sockets (3D)',
+        onclick: () => {
+          const on = G.poiRegistry?.toggleDebugMarkers?.(G.npcs?.TOWN_POIS);
+          G.ui?.toast?.(on ? '3D-Sockets sichtbar (Grün = Frei, Orange = Reserviert)' : '3D-Sockets ausgeblendet');
+        },
+      }),
     );
     pane.appendChild(strip);
     this._buildSettlementQuickBar(pane);

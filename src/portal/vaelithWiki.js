@@ -15,6 +15,8 @@
 import { itemCatalogue } from '../core/catalog/itemCatalogue.js';
 import { questCatalogue, STORY_ACTS } from '../core/catalog/questCatalogue.js';
 import { npcCatalogue } from '../core/catalog/npcCatalogue.js';
+import { TASK_CHAINS } from '../npcs/npcProfiles.js';
+import { GIFT_CATALOG } from '../npcs/npcSocial.js';
 import { vaelithI18n } from './vaelithI18n.js';
 
 export const RARITY_META = {
@@ -85,14 +87,16 @@ const LORE_COMPENDIUM_CHAPTERS = [
     id: 'lore_transport_reconstruction',
     category: 'systems',
     badge: 'Weltmechanik & Fortschritt',
-    title: 'Siedlungs-Wiederaufbau, NPC-Reaktionsstufen & Handelsnetzwerke',
-    subtitle: 'Wie jede erfüllte Quest die physische Spielwelt sichtbar verändert',
-    summary: 'In Vaelith bleibt kein Fortschritt abstrakt: Ruinen werden zu blühenden Stützpunkten, Misstrauen wandelt sich in Bündnisse.',
+    title: 'Hallstein Living Minds: Siedlungs-Wiederaufbau, Gedächtnis & Beziehungen',
+    subtitle: 'Wie jede Tat die Welt und die Seelen der Bewohner dauerhaft prägt',
+    summary: 'In Vaelith sind die Bewohner Hallsteins keine starren Kulissen: Sie besitzen Persönlichkeiten, mehrstufige Berufs-Abläufe, ein Gedächtnis, Dorf-Gerüchte und echte Beziehungen.',
     content: `
-      <h4>Dynamische Weltveränderung</h4>
-      <p>Wenn du in einem Gebiet Vaelith-Knoten reinigst und Handelswege sicherst, verändert sich die Umgebung dauerhaft: Eingestürzte Brücken werden repariert, Laternen leuchten in türkis-goldenem Licht, und Händler aus Kaelor errichten Stände neben den Handwerkern von Hallstein.</p>
-      <h4>Die 5 NPC-Reaktionsstufen</h4>
-      <p>Bewohner reagieren dynamisch auf deinen Resonanzrang und deine Taten: Von anfänglicher <em>Skepsis</em> über <em>Neugier</em> und <em>Respekt</em> bis hin zu <em>Tiefer Verbundenheit</em> und <em>Verehrung als Hüter des Geflechts</em>.</p>
+      <h4>Dynamische Weltveränderung & 3D-Arbeitsplätze</h4>
+      <p>Wenn du in Hallstein Werkstätten ausbaust, Gebäude im 3D-Baumodus neu ausrichtest oder Haine in den Wendelauen heilst, passen sich die dynamischen Arbeitsplatz-Sockets automatisch an. Schmiede, Zimmerleute, Heiler und Wachen arbeiten in mehrstufigen Abläufen Hand in Hand.</p>
+      <h4>Episodisches Gedächtnis & Dorf-Gerüchteküche</h4>
+      <p>Jeder Bewohner erinnert sich an Gespräche, abgewehrte Glutbrut-Invasionen, Bauprojekte, Geschenke und sogar daran, ob du verwundet oder auf einem seltenen Reittier zurückkehrst. Abends am Ratsfeuer tauschen die Bürger Neuigkeiten aus – so verbreiten sich deine Taten organisch in der ganzen Stadt.</p>
+      <h4>6 Beziehungsstufen (Zuneigung, Vertrauen & Respekt)</h4>
+      <p>Deine Bindung zu jedem Bewohner wächst von <em>Misstrauisch</em> und <em>Fremder</em> über <em>Bekannter</em>, <em>Vertrauter</em> und <em>Freund</em> bis zum <em>Engen Verbündeten</em> – und auch die Bewohner pflegen untereinander Freundschaften, Meister-Gesellen-Bünde und Rivalitäten.</p>
     `,
   },
 ];
@@ -697,19 +701,27 @@ export class VaelithWikiController {
 
   renderNpcsCatalog() {
     const npcs = this.getFilteredNpcs();
+    const chronoLabel = { early: 'Frühaufsteher', balanced: 'Tag-Rhythmus', night: 'Nachteule' };
     return `
       <div class="v-wiki-results-bar">
-        <div><strong>${npcs.length}</strong> Persönlichkeiten & Seelen in den Chroniken gefunden</div>
+        <div><strong>${npcs.length}</strong> lebendige Bewohner & Persönlichkeiten im Hallstein-Register</div>
       </div>
       <div class="v-wiki-npcs-grid">
         ${npcs.map(npc => {
           const linkedQuests = npcCatalogue.getQuestsForNpc(npc.id);
+          const p = npc.personality || { diligence: 75, sociability: 60, curiosity: 60, courage: 70, chronotype: 'balanced' };
+          const chain = npc.chainId ? TASK_CHAINS[npc.chainId] : null;
+          const loved = (npc.lovedGifts || []).map(gid => GIFT_CATALOG[gid]?.label || gid);
+          const ties = Array.isArray(npc.ties) ? npc.ties : [];
           return `
             <article class="v-wiki-npc-card" data-npc-id="${this._escapeHtml(npc.id)}">
               <div class="v-wnc-header">
                 <div class="v-wnc-avatar">${npc.gender === 'female' ? '🧝‍♀️' : '🧙‍♂️'}</div>
                 <div class="v-wnc-identity">
-                  <span class="v-wnc-job-badge">${this._escapeHtml(npc.jobTitle || npc.title || 'Bewohner')}</span>
+                  <div class="v-wnc-badges">
+                    <span class="v-wnc-job-badge">${this._escapeHtml(npc.jobTitle || npc.title || 'Bewohner')}</span>
+                    <span class="v-wnc-chrono-badge">${this._escapeHtml(chronoLabel[p.chronotype] || 'Tag-Rhythmus')}</span>
+                  </div>
                   <h3>${this._escapeHtml(npc.name)}</h3>
                   <span class="v-wnc-subtitle">${this._escapeHtml(npc.title || '')} · ${npc.age || 35} Jahre</span>
                 </div>
@@ -717,29 +729,64 @@ export class VaelithWikiController {
 
               <p class="v-wnc-lore">${this._escapeHtml(npc.lore || '')}</p>
 
-              <div class="v-wnc-schedule-box">
-                <div><strong>📍 Arbeitsplatz:</strong> ${this._escapeHtml(npc.workSpot?.label || 'Siedlung')}</div>
-                <div><strong>🏕️ Ruheort:</strong> ${this._escapeHtml(npc.despawnPoint?.label || 'Unterkunft')}</div>
-                ${Array.isArray(npc.altSpots) && npc.altSpots.length > 0 ? `
-                  <div><strong>🔄 Stationen (${npc.altSpots.length}):</strong> ${npc.altSpots.map(s => this._escapeHtml(s.name)).join(', ')}</div>
-                ` : ''}
+              <!-- 4-Achsen-Persönlichkeit -->
+              <div class="v-wnc-traits">
+                ${[
+                  ['Fleiß', p.diligence],
+                  ['Geselligkeit', p.sociability],
+                  ['Neugier', p.curiosity],
+                  ['Mut', p.courage],
+                ].map(([lbl, val]) => `
+                  <div class="v-wnc-trait">
+                    <div class="v-wnc-trait-head"><span>${lbl}</span><b>${val ?? 60}</b></div>
+                    <div class="v-wnc-trait-track"><i style="width:${Math.max(0, Math.min(100, val ?? 60))}%"></i></div>
+                  </div>
+                `).join('')}
               </div>
+
+              <!-- Arbeitsplatz, Ablaufkette & Angewohnheit -->
+              <div class="v-wnc-schedule-box">
+                <div><strong>📍 Arbeitsplatz:</strong> ${this._escapeHtml(npc.workSpot?.label || 'Hallstein')}${npc.socketId ? ` <span class="v-wnc-socket-tag">${this._escapeHtml(npc.socketId)}</span>` : ''}</div>
+                ${npc.habit ? `<div><strong>✨ Angewohnheit:</strong> ${this._escapeHtml(npc.habit)}</div>` : ''}
+                ${chain ? `
+                  <div class="v-wnc-chain">
+                    <strong>⚒️ Tagesablauf (${this._escapeHtml(chain.name)}):</strong>
+                    <span>${chain.steps.map(s => this._escapeHtml(s.label)).join(' → ')}</span>
+                  </div>
+                ` : ''}
+                ${loved.length > 0 ? `<div><strong>🎁 Geschätzte Gaben:</strong> ${loved.map(l => this._escapeHtml(l)).join(', ')}</div>` : ''}
+              </div>
+
+              ${ties.length > 0 ? `
+                <div class="v-wnc-ties">
+                  <strong>🤝 Dorf-Bindungen:</strong>
+                  <div class="v-wnc-tie-list">
+                    ${ties.map(t => {
+                      const other = npcCatalogue.get(t.npcId);
+                      const isNeg = (t.affinity ?? 0) < 0;
+                      return `<span class="v-wnc-tie-pill ${isNeg ? 'neg' : 'pos'}">${this._escapeHtml(other?.name || t.npcId)} <em>(${t.affinity >= 0 ? '+' : ''}${t.affinity} · ${this._escapeHtml(t.label || '')})</em></span>`;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
 
               ${Array.isArray(npc.barks) && npc.barks.length > 0 ? `
                 <blockquote class="v-wnc-bark">„${this._escapeHtml(npc.barks[0])}“</blockquote>
               ` : ''}
 
-              <div class="v-wnc-quests">
-                <strong>📜 Verknüpfte Quests (${linkedQuests.length}):</strong>
-                <div class="v-wnc-quest-tags">
-                  ${linkedQuests.slice(0, 4).map(lq => `
-                    <button class="v-wnc-quest-pill" data-open-quest="${this._escapeHtml(lq.quest.id)}">
-                      ${this._escapeHtml(lq.quest.title)}
-                    </button>
-                  `).join('')}
-                  ${linkedQuests.length > 4 ? `<span class="v-wnc-more">+${linkedQuests.length - 4} weitere</span>` : ''}
+              ${linkedQuests.length > 0 ? `
+                <div class="v-wnc-quests">
+                  <strong>📜 Verknüpfte Quests (${linkedQuests.length}):</strong>
+                  <div class="v-wnc-quest-tags">
+                    ${linkedQuests.slice(0, 4).map(lq => `
+                      <button class="v-wnc-quest-pill" data-open-quest="${this._escapeHtml(lq.quest.id)}">
+                        ${this._escapeHtml(lq.quest.title)}
+                      </button>
+                    `).join('')}
+                    ${linkedQuests.length > 4 ? `<span class="v-wnc-more">+${linkedQuests.length - 4} weitere</span>` : ''}
+                  </div>
                 </div>
-              </div>
+              ` : ''}
             </article>
           `;
         }).join('')}

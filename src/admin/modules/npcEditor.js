@@ -11,6 +11,10 @@
 import { npcCatalogue } from '../../core/catalog/npcCatalogue.js';
 import { questCatalogue } from '../../core/catalog/questCatalogue.js';
 import { G } from '../../core/G.js';
+import { TASK_CHAINS } from '../../npcs/npcProfiles.js';
+import { GIFT_CATALOG, npcSocial } from '../../npcs/npcSocial.js';
+import { npcMemory } from '../../npcs/npcMemory.js';
+import { TOWN_POIS } from '../../npcs/villagerAI.js?v=83';
 
 export const NPC_JOBS = [
   { id: 'guard_captain', label: 'Wachkommandant / Soldat' },
@@ -90,10 +94,24 @@ export class AdminNpcEditorModule {
         spawnPoint: { x: 0, z: 0, rot: 0, label: 'Spawn' },
         despawnPoint: { x: 0, z: 0, rot: 0, label: 'Despawn' },
         workSpot: { x: 0, z: 0, rot: 0, label: 'Arbeitsplatz' },
+        socketId: '',
         altSpots: [],
-        barks: []
+        barks: [],
+        personality: { diligence: 75, sociability: 60, curiosity: 60, courage: 70, chronotype: 'balanced' },
+        habit: 'Geht fleißig dem Tagwerk in Hallstein nach.',
+        chainId: '',
+        eveningPoi: 'campfire_s',
+        lovedGifts: ['warm_ale'],
+        likedGifts: ['herb_pouch'],
+        ties: [],
       };
     }
+    if (!this.draftNpc.personality) {
+      this.draftNpc.personality = { diligence: 75, sociability: 60, curiosity: 60, courage: 70, chronotype: 'balanced' };
+    }
+    if (!Array.isArray(this.draftNpc.lovedGifts)) this.draftNpc.lovedGifts = ['warm_ale'];
+    if (!Array.isArray(this.draftNpc.likedGifts)) this.draftNpc.likedGifts = [];
+    if (!Array.isArray(this.draftNpc.ties)) this.draftNpc.ties = [];
   }
 
   selectNpc(npcId) {
@@ -260,14 +278,17 @@ export class AdminNpcEditorModule {
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'job' ? 'active' : ''}" data-npc-tab="job">
           2. Beruf, Job & Barks
         </button>
+        <button class="backup-pill tab-pill-compact ${this.activeTab === 'mind' ? 'active' : ''}" data-npc-tab="mind">
+          3. KI, Persönlichkeit & Bindungen
+        </button>
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'spots' ? 'active' : ''}" data-npc-tab="spots">
-          3. Spawn, Arbeit & Alternativ-Plätze (${(n.altSpots || []).length})
+          4. Arbeitsplatz-Sockets (${(n.altSpots || []).length})
         </button>
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'quests' ? 'active' : ''}" data-npc-tab="quests">
-          4. Verknüpfte Quests (${linkedQuests.length})
+          5. Quests (${linkedQuests.length})
         </button>
         <button class="backup-pill tab-pill-compact ${this.activeTab === 'mentions' ? 'active' : ''}" data-npc-tab="mentions">
-          5. Dynamische Erwähnungen & Text-Tags
+          6. Dynamische Tags
         </button>
       </div>
 
@@ -382,11 +403,22 @@ export class AdminNpcEditorModule {
           </div>
         ` : ''}
 
-        <!-- TAB 3: SPOTS & ALTERNATIVE PLÄTZE -->
+        <!-- TAB 3: HALLSTEIN LIVING MINDS — PERSÖNLICHKEIT, ABLAUFKETTE, GABEN & BEZIEHUNGEN -->
+        ${this.activeTab === 'mind' ? this._buildMindTabHTML(n) : ''}
+
+        <!-- TAB 4: SPOTS & DYNAMISCHE 3D-SOCKETS -->
         ${this.activeTab === 'spots' ? `
           <div class="quest-sec-banner">
-            <div class="quest-sec-title">Koordinaten für Spawn, Despawn, Arbeitsplatz & Alternativ-Plätze</div>
-            <div class="quest-sec-hint">NPCs wechseln im Tagesablauf zwischen ihrem primären Arbeitsplatz und den Alternativplätzen (z.B. vom Amboss zum Schleifstein, zur Bank zum Ausruhen oder zum Lagerfeuer).</div>
+            <div class="quest-sec-title">Dynamische 3D-Gebäude-Sockets, Spawn & Alternativ-Plätze</div>
+            <div class="quest-sec-hint">Wähle einen kalibrierten 3D-Arbeitsplatz-Socket aus Hallstein, damit der Bewohner sich automatisch an verschobene oder gedrehte Gebäude anpasst und keinen anderen NPC blockiert.</div>
+          </div>
+
+          <div class="config-field" style="margin-bottom:14px;">
+            <div class="config-field-label"><span>Primärer 3D-Arbeitsplatz-Socket (PoiRegistry)</span></div>
+            <select class="ew-admin-select" id="npcf-socket-id">
+              <option value="">— Kein fester Socket (manuelle Koordinaten) —</option>
+              ${Object.entries(TOWN_POIS).map(([k, p]) => `<option value="${escapeHtml(k)}" ${n.socketId === k ? 'selected' : ''}>${escapeHtml(p.label || k)} (${escapeHtml(k)})</option>`).join('')}
+            </select>
           </div>
 
           <div class="config-grid">
@@ -511,7 +543,13 @@ export class AdminNpcEditorModule {
                   <b style="color:#f5cd70;">{npc:${n.id}:job}</b> <span>${escapeHtml(n.jobTitle)}</span>
                 </div>
                 <div style="padding:6px;background:rgba(0,0,0,0.3);border-radius:4px;">
-                  <b style="color:#f5cd70;">{npc:${n.id}:area}</b> <span>${escapeHtml(n.workSpot?.label || 'Kapelle')}</span>
+                  <b style="color:#f5cd70;">{npc:${n.id}:area}</b> <span>${escapeHtml(n.workSpot?.label || 'Hallstein')}</span>
+                </div>
+                <div style="padding:6px;background:rgba(0,0,0,0.3);border-radius:4px;">
+                  <b style="color:#f5cd70;">{npc:${n.id}:habit}</b> <span>${escapeHtml(n.habit || '—')}</span>
+                </div>
+                <div style="padding:6px;background:rgba(0,0,0,0.3);border-radius:4px;">
+                  <b style="color:#f5cd70;">{npc:${n.id}:chain}</b> <span>${escapeHtml(TASK_CHAINS[n.chainId]?.name || n.chainId || '—')}</span>
                 </div>
               </div>
             </div>
@@ -694,6 +732,157 @@ export class AdminNpcEditorModule {
       const out = root.querySelector('#txt-mention-result');
       if (out) out.textContent = rendered;
     });
+
+    // 12. Living Minds Personality Sliders live label update & Ties management
+    for (const axis of ['diligence', 'sociability', 'curiosity', 'courage']) {
+      root.querySelector(`#npcf-p-${axis}`)?.addEventListener('input', (e) => {
+        const lbl = root.querySelector(`#npcf-pv-${axis}`);
+        if (lbl) lbl.textContent = e.target.value;
+      });
+    }
+    root.querySelector('#npcf-chain-id')?.addEventListener('change', () => {
+      this._gatherDraftFromInputs(root);
+      this.render();
+    });
+    root.querySelector('#btn-add-tie')?.addEventListener('click', () => {
+      this._gatherDraftFromInputs(root);
+      const otherId = root.querySelector('#sel-add-tie-npc')?.value;
+      if (!otherId || otherId === this.draftNpc.id) return;
+      this.draftNpc.ties = this.draftNpc.ties || [];
+      if (!this.draftNpc.ties.some((t) => t.npcId === otherId)) {
+        this.draftNpc.ties.push({ npcId: otherId, affinity: 35, label: 'Gute Freunde' });
+        this.render();
+      }
+    });
+    root.querySelectorAll('.btn-remove-tie').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this._gatherDraftFromInputs(root);
+        const idx = parseInt(btn.getAttribute('data-tie-idx'), 10);
+        this.draftNpc.ties.splice(idx, 1);
+        this.render();
+      });
+    });
+  }
+
+  _buildMindTabHTML(n) {
+    const p = n.personality || { diligence: 75, sociability: 60, curiosity: 60, courage: 70, chronotype: 'balanced' };
+    const chain = TASK_CHAINS[n.chainId] || null;
+    const allNpcs = npcCatalogue.getAll().filter((x) => x.id !== n.id);
+    const liveBond = npcSocial.getPlayerBond(n.id);
+    const liveRank = npcSocial.getRank(liveBond.affinity);
+    const liveMems = npcMemory.getAll(n.id).slice(0, 4);
+
+    const sliderRow = (key, label) => `
+      <div class="config-field">
+        <div class="config-field-label"><span>${label}</span><b id="npcf-pv-${key}" style="color:#ffd87a;">${p[key] ?? 65}</b></div>
+        <input type="range" min="0" max="100" value="${p[key] ?? 65}" id="npcf-p-${key}" style="width:100%;accent-color:#e2a84a;" />
+      </div>
+    `;
+
+    return `
+      <div class="quest-sec-banner">
+        <div class="quest-sec-title">Hallstein Living Minds · Persönlichkeit, Ablaufkette, Gaben & Beziehungen</div>
+        <div class="quest-sec-hint">Alle Änderungen hier werden beim Speichern sofort live auf die laufende Dorf-KI, das Gedächtnis- & Beziehungssystem sowie das Portal-Archiv übertragen.</div>
+      </div>
+
+      <div class="config-grid">
+        ${sliderRow('diligence', 'Fleiß (Arbeitsfokus)')}
+        ${sliderRow('sociability', 'Geselligkeit (Ratsfeuer & Taverne)')}
+        ${sliderRow('curiosity', 'Neugier (Spieler, Reittiere, Bauten)')}
+        ${sliderRow('courage', 'Mut (Unwetter & Krisen-Standhaftigkeit)')}
+
+        <div class="config-field">
+          <div class="config-field-label"><span>Chronotyp (Tagesrhythmus)</span></div>
+          <select class="ew-admin-select" id="npcf-chronotype">
+            <option value="early" ${p.chronotype === 'early' ? 'selected' : ''}>Frühaufsteher (Morgen-Aktiv)</option>
+            <option value="balanced" ${p.chronotype === 'balanced' ? 'selected' : ''}>Ausgeglichen (Tag-Rhythmus)</option>
+            <option value="night" ${p.chronotype === 'night' ? 'selected' : ''}>Nachteule (Abend- & Nacht-Aktiv)</option>
+          </select>
+        </div>
+
+        <div class="config-field">
+          <div class="config-field-label"><span>Abend-Treffpunkt (Feierabend-POI)</span></div>
+          <select class="ew-admin-select" id="npcf-evening-poi">
+            ${Object.entries(TOWN_POIS).map(([k, poi]) => `<option value="${escapeHtml(k)}" ${n.eveningPoi === k ? 'selected' : ''}>${escapeHtml(poi.label || k)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="config-field" style="margin-top:12px;">
+        <div class="config-field-label"><span>Charaktertypische Angewohnheit (Habit)</span></div>
+        <input type="text" class="ew-admin-input" id="npcf-habit" value="${escapeHtml(n.habit || '')}" placeholder="z.B. Prüft jeden Morgen vor Sonnenaufgang die Glut der Esse..." />
+      </div>
+
+      <div class="config-field" style="margin-top:12px;">
+        <div class="config-field-label"><span>Mehrstufige Berufs-Ablaufkette (Task-Chain)</span></div>
+        <select class="ew-admin-select" id="npcf-chain-id">
+          <option value="">— Standard-Rotation (Werkstatt-Aufgaben) —</option>
+          ${Object.entries(TASK_CHAINS).map(([cid, c]) => `<option value="${escapeHtml(cid)}" ${n.chainId === cid ? 'selected' : ''}>${escapeHtml(c.name)} (${c.steps.length} Schritte)</option>`).join('')}
+        </select>
+        ${chain ? `
+          <div style="margin-top:8px;padding:8px 10px;background:rgba(12,17,25,0.75);border:1px solid rgba(222,180,100,0.22);border-radius:6px;font-size:12px;color:#d9c8a6;">
+            ${chain.steps.map((st, idx) => `<div><b style="color:#ffd87a;">${idx + 1}.</b> ${escapeHtml(st.label)} <span style="opacity:.7;">(${escapeHtml(st.poi)})</span></div>`).join('')}
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="config-grid" style="margin-top:12px;">
+        <div class="config-field">
+          <div class="config-field-label"><span>Geliebte Gaben (+85 % Bindung)</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+            ${Object.values(GIFT_CATALOG).map((g) => `
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;">
+                <input type="checkbox" class="npcf-loved-gift" value="${escapeHtml(g.id)}" ${(n.lovedGifts || []).includes(g.id) ? 'checked' : ''} />
+                ${escapeHtml(g.label)}
+              </label>
+            `).join('')}
+          </div>
+        </div>
+        <div class="config-field">
+          <div class="config-field-label"><span>Gemochte Gaben (+30 % Bindung)</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+            ${Object.values(GIFT_CATALOG).map((g) => `
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;">
+                <input type="checkbox" class="npcf-liked-gift" value="${escapeHtml(g.id)}" ${(n.likedGifts || []).includes(g.id) ? 'checked' : ''} />
+                ${escapeHtml(g.label)}
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="config-field" style="margin-top:14px;">
+        <div class="config-field-label">
+          <span>Dorf-Beziehungen zu anderen Bewohnern (${(n.ties || []).length})</span>
+          <div style="display:flex;gap:6px;">
+            <select class="ew-admin-select small" id="sel-add-tie-npc">
+              ${allNpcs.map((o) => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)} (${escapeHtml(o.id)})</option>`).join('')}
+            </select>
+            <button class="ew-admin-btn ew-admin-btn-small" id="btn-add-tie">+ Bindung</button>
+          </div>
+        </div>
+        <div style="display:grid;gap:6px;margin-top:8px;">
+          ${(n.ties || []).map((t, idx) => {
+            const other = npcCatalogue.get(t.npcId);
+            return `
+              <div class="npc-tie-row" style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(12,17,25,0.7);border:1px solid rgba(222,180,100,0.2);border-radius:6px;">
+                <b style="min-width:130px;color:#f5d592;font-size:12.5px;">${escapeHtml(other?.name || t.npcId)}</b>
+                <input type="number" class="ew-admin-input tie-aff-input" data-tie-idx="${idx}" value="${t.affinity ?? 25}" min="-100" max="100" style="width:74px;" title="Start-Zuneigung (-100 bis +100)" />
+                <input type="text" class="ew-admin-input tie-lbl-input" data-tie-idx="${idx}" value="${escapeHtml(t.label || '')}" placeholder="Beziehung (z.B. Freunde, Rivalen)" style="flex:1;" />
+                <button class="btn-remove-tie" data-tie-idx="${idx}" title="Entfernen">✕</button>
+              </div>
+            `;
+          }).join('')}
+          ${(n.ties || []).length === 0 ? '<div style="font-size:12px;color:var(--ew-text-muted);">Noch keine festen Start-Bindungen definiert.</div>' : ''}
+        </div>
+      </div>
+
+      <div style="margin-top:14px;padding:10px 12px;background:rgba(20,15,11,0.85);border:1px solid rgba(196,150,84,0.35);border-radius:6px;font-size:12px;">
+        <div style="color:#ffd87a;font-weight:700;margin-bottom:4px;">Live-Status im aktuellen Spielstand</div>
+        <div>Spieler-Rang: <b style="color:${liveRank.color};">${escapeHtml(liveRank.label)}</b> · Zuneigung ${liveBond.affinity} · Vertrauen ${liveBond.trust} · Respekt ${liveBond.respect}</div>
+        <div style="margin-top:4px;color:#cbb898;">Erinnerungen (${liveMems.length}): ${liveMems.length ? liveMems.map((m) => `„${escapeHtml(m.text)}“`).join(' · ') : 'Noch keine Einträge im aktuellen Spielstand'}</div>
+      </div>
+    `;
   }
 
   _gatherDraftFromInputs(root) {
@@ -729,7 +918,27 @@ export class AdminNpcEditorModule {
           n.barks[idx] = inp.value;
         }
       });
+    } else if (this.activeTab === 'mind') {
+      n.personality = {
+        diligence: parseInt(root.querySelector('#npcf-p-diligence')?.value, 10) || 70,
+        sociability: parseInt(root.querySelector('#npcf-p-sociability')?.value, 10) || 60,
+        curiosity: parseInt(root.querySelector('#npcf-p-curiosity')?.value, 10) || 60,
+        courage: parseInt(root.querySelector('#npcf-p-courage')?.value, 10) || 65,
+        chronotype: root.querySelector('#npcf-chronotype')?.value || 'balanced',
+      };
+      n.habit = root.querySelector('#npcf-habit')?.value || '';
+      n.chainId = root.querySelector('#npcf-chain-id')?.value || '';
+      n.eveningPoi = root.querySelector('#npcf-evening-poi')?.value || 'campfire_s';
+      n.lovedGifts = Array.from(root.querySelectorAll('.npcf-loved-gift:checked')).map((el) => el.value);
+      n.likedGifts = Array.from(root.querySelectorAll('.npcf-liked-gift:checked')).map((el) => el.value);
+      root.querySelectorAll('.npc-tie-row').forEach((row, idx) => {
+        if (n.ties && n.ties[idx]) {
+          n.ties[idx].affinity = parseInt(row.querySelector('.tie-aff-input')?.value, 10) || 0;
+          n.ties[idx].label = row.querySelector('.tie-lbl-input')?.value || '';
+        }
+      });
     } else if (this.activeTab === 'spots') {
+      n.socketId = root.querySelector('#npcf-socket-id')?.value || '';
       n.spawnPoint = {
         x: parseFloat(root.querySelector('#npcf-spawn-x')?.value) || 0,
         z: parseFloat(root.querySelector('#npcf-spawn-z')?.value) || 0,

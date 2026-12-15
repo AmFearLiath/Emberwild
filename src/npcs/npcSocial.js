@@ -33,6 +33,11 @@ const INITIAL_NPC_TIES = [
   ['lyra',   'senna',   50, 'Alchemie-Vertraute'],
   ['theron', 'garrick', 56, 'Bestienmeister-Bund'],
   ['kaelen', 'aldric',  42, 'Hüter der Esse'],
+  ['wren',   'bram',    50, 'Späherin & Hauptmann'],
+  ['wren',   'senna',   44, 'Waldläufer-Vertraute'],
+  ['elena',  'hesk',    64, 'Chronisten-Gefährten'],
+  ['elena',  'oda',     52, 'Ordensschwestern'],
+  ['varek',  'bram',    60, 'Waffenbrüder'],
 ];
 
 /** Gift definitions that the player can offer in dialogue to deepen bonds. */
@@ -189,6 +194,19 @@ export class NpcSocialGraph {
     else if (rec.affinity >= 35 && rec.label === 'Nachbarn') rec.label = 'Gute Freunde';
     else if (rec.affinity <= -20 && rec.label === 'Nachbarn') rec.label = 'Angespannt';
     return rec;
+  }
+
+  /** Sync custom initial ties defined in the Admin NPC-Editor (`npcCatalogue`). */
+  applyCatalogueTies(npcData) {
+    if (!npcData?.id || !Array.isArray(npcData.ties)) return;
+    for (const t of npcData.ties) {
+      if (!t?.npcId || t.npcId === npcData.id) continue;
+      const k = this._pairKey(npcData.id, t.npcId);
+      this.npcBonds.set(k, {
+        affinity: clamp(Math.round(Number(t.affinity) || 0), -100, 100),
+        label: t.label || 'Bekannte',
+      });
+    }
   }
 
   /** Return an NPC's top known relationships with other villagers (for UI / inspector). */
