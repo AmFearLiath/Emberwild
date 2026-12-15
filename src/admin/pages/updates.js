@@ -113,6 +113,25 @@ function updaterHeaders() {
   return tok ? { 'X-Vaelith-Updater-Token': tok } : {};
 }
 
+async function probePhpUpdater(doFetch = false) {
+  try {
+    const url = doFetch ? 'api/github-update.php?action=fetch' : 'api/github-update.php?action=status';
+    const res = await apiJson(url, {
+      method: doFetch ? 'POST' : 'GET',
+      body: doFetch ? '{}' : undefined,
+      headers: updaterHeaders(),
+    });
+    // Wenn ein statischer Server (z. B. Python) die PHP-Datei als Rohtext liefert, ist res.data === null -> ignorieren!
+    if (res.ok && res.data?.ok && res.data?.phpUpdater) {
+      return { ok: true, mode: 'php', data: res.data };
+    }
+    if ((res.status === 401 || res.status === 403) && res.data && typeof res.data.error === 'string') {
+      return { ok: false, authError: true, status: res.status, message: res.data.message || 'UPDATER_TOKEN erforderlich.' };
+    }
+  } catch { /* PHP updater not available */ }
+  return null;
+}
+
 async function probeStandaloneUpdater(doFetch = false) {
   const base = getSavedUpdaterUrl();
   if (!base) return null;
@@ -129,7 +148,7 @@ async function probeStandaloneUpdater(doFetch = false) {
   return null;
 }
 
-/** Öffentlicher GitHub-Fallback, wenn der lokale Node-Server nicht erreichbar oder keine Server-Sitzung aktiv ist. */
+/** Öffentlicher GitHub-Fallback (vergleicht zusätzlich automatisch mit version.json, falls vorhanden). */
 async function fetchPublicGitHubFallback(reasonCode, reasonMessage) {
   const checkedAt = new Date().toISOString();
   const base = `https://api.github.com/repos/${DEFAULT_OWNER}/${DEFAULT_REPO}`;
@@ -138,37 +157,53 @@ async function fetchPublicGitHubFallback(reasonCode, reasonMessage) {
   let repo = null;
   let commits = [];
   let release = null;
+  let localVer = null;
   let ghError = null;
 
   try {
-    const [rRepo, rCommits, rRel] = await Promise.all([
+    const [rRepo, rCommits, rRel, rVer] = await Promise.all([
       fetch(base, { headers: ghHeaders }),
       fetch(`${base}/commits?per_page=15`, { headers: ghHeaders }),
       fetch(`${base}/releases/latest`, { headers: ghHeaders }),
+      fetch('version.json', { cache: 'no-store' }).catch(() => null),
     ]);
     if (rRepo.ok) repo = await rRepo.json();
     else ghError = `GitHub API HTTP ${rRepo.status}`;
     if (rCommits.ok) commits = await rCommits.json();
     if (rRel.ok) release = await rRel.json();
+    if (rVer && rVer.ok) {
+      try { localVer = await rVer.json(); } catch { /* ignore */ }
+    }
   } catch (e) {
     ghError = e?.message || 'GitHub nicht erreichbar';
   }
 
   const head = Array.isArray(commits) && commits[0] ? commits[0] : null;
   const branch = repo?.default_branch || 'main';
+  const localSha = localVer?.sha || null;
+  const localShort = localVer?.shortSha || (localSha ? localSha.slice(0, 7) : null);
+  const remoteSha = head?.sha || null;
+  const remoteShort = remoteSha ? remoteSha.slice(0, 7) : null;
+  const matchesHead = !!(localShort && remoteShort && (remoteSha?.startsWith(localShort) || localSha?.startsWith(remoteShort)));
+  const unseenCount = (localShort && Array.isArray(commits))
+    ? (() => {
+        const idx = commits.findIndex((c) => c.sha?.startsWith(localShort));
+        return idx === -1 ? (matchesHead ? 0 : 1) : idx;
+      })()
+    : 0;
   return {
     ok: true,
     fallback: true,
     fallbackCode: reasonCode,
     fallbackReason: reasonMessage,
     checkedAt,
-    state: 'readonly',
-    hasUpdate: false,
-    behindCount: 0,
+    state: localShort ? (matchesHead ? 'up_to_date' : 'update_available') : 'readonly',
+    hasUpdate: !!(localShort && !matchesHead && remoteShort),
+    behindCount: unseenCount,
     aheadCount: 0,
     canAutoUpdate: false,
     blockReasons: [reasonMessage],
-    compareUrl: `${DEFAULT_URL}/commits/${encodeURIComponent(branch)}`,
+    compareUrl: localShort && remoteShort ? `${DEFAULT_URL}/compare/${localShort}...${remoteShort}` : `${DEFAULT_URL}/commits/${encodeURIComponent(branch)}`,
     repo: {
       owner: DEFAULT_OWNER,
       name: DEFAULT_REPO,
@@ -184,13 +219,13 @@ async function fetchPublicGitHubFallback(reasonCode, reasonMessage) {
     },
     local: {
       gitAvailable: false,
-      isRepo: false,
-      branch: null,
-      sha: null,
-      shortSha: null,
-      subject: null,
-      author: null,
-      date: null,
+      isRepo: !!localShort,
+      branch: localVer?.branch || branch,
+      sha: localSha,
+      shortSha: localShort,
+      subject: localVer?.subject || null,
+      author: localVer?.author || null,
+      date: localVer?.date || null,
       dirtyFiles: [],
       stashList: [],
       branches: [],
@@ -238,6 +273,11 @@ async function fetchPublicGitHubFallback(reasonCode, reasonMessage) {
 export async function peekGitHubUpdate() {
   if (_peekCache.data && Date.now() - _peekCache.at < 120_000) return _peekCache.data;
   try {
+    const php = await probePhpUpdater(false);
+    if (php?.ok && php.data?.ok) {
+      _peekCache = { at: Date.now(), data: php.data };
+      return php.data;
+    }
     const standalone = await probeStandaloneUpdater(false);
     if (standalone?.ok && standalone.data?.ok) {
       _peekCache = { at: Date.now(), data: standalone.data };
@@ -256,7 +296,7 @@ export default {
   async mount(root, ctx) {
     let alive = true;
     let status = null;
-    let backendMode = 'none'; // 'standalone' | 'integrated' | 'none'
+    let backendMode = 'none'; // 'php' | 'standalone' | 'integrated' | 'none'
     let activeBase = getSavedUpdaterUrl();
     let loading = true;
     let busy = false;
@@ -268,6 +308,20 @@ export default {
     let lastAction = null; // { tone: 'ok'|'warn'|'bad', title, detail, logs, serverChanged, reloadRecommended }
 
     const callBackend = (action, bodyObj = null) => {
+      if (backendMode === 'php') {
+        const map = {
+          status: ['GET', 'api/github-update.php?action=status'],
+          fetch: ['POST', 'api/github-update.php?action=fetch'],
+          update: ['POST', 'api/github-update.php?action=update'],
+          reload: ['POST', 'api/github-update.php?action=reload'],
+        };
+        const [method, url] = map[action];
+        return apiJson(url, {
+          method,
+          headers: updaterHeaders(),
+          body: method === 'POST' ? JSON.stringify(bodyObj || {}) : undefined,
+        });
+      }
       if (backendMode === 'standalone') {
         const map = {
           status: ['GET', `${activeBase}/github/status`],
@@ -321,7 +375,33 @@ export default {
       renderHeaderActions();
       render();
       try {
-        // 1. Zuerst getrennten Update-Server (z. B. Port 8090 oder /updater) prüfen
+        // 1. Zuerst Webhosting PHP-Updater (/api/github-update.php – braucht weder SSH noch .bat/.sh!) prüfen
+        const php = await probePhpUpdater(doFetch);
+        if (php?.ok && php.data?.ok) {
+          backendMode = 'php';
+          status = php.data;
+          _peekCache = { at: Date.now(), data: status };
+          if (!status.hasUpdate && activeTab === 'pending') activeTab = 'history';
+          if (status.hasUpdate && doFetch) activeTab = 'pending';
+          if (doFetch) {
+            toast(status.hasUpdate
+              ? `Update gefunden: ${status.behindCount} neue Commit(s) auf GitHub.`
+              : 'GitHub-Prüfung abgeschlossen – alles aktuell.');
+          }
+          return;
+        }
+        if (php?.authError) {
+          backendMode = 'none';
+          showConnSettings = true;
+          status = await fetchPublicGitHubFallback(
+            'auth',
+            `Webhosting PHP-Updater erkannt, aber geschützt: ${php.message}`
+          );
+          activeTab = 'pending';
+          return;
+        }
+
+        // 2. Getrennten Update-Server (z. B. Port 8090 oder /updater) prüfen
         const standalone = await probeStandaloneUpdater(doFetch);
         if (standalone?.ok && standalone.data?.ok) {
           backendMode = 'standalone';
@@ -860,7 +940,7 @@ export default {
     };
 
     const buildUpdateOptions = (s) => {
-      if (s.fallback || !s.canAutoUpdate) return null;
+      if (s.fallback || !s.canAutoUpdate || backendMode === 'php') return null;
       const stashCb = el('input', {
         type: 'checkbox',
         checked: autoStash,
@@ -901,6 +981,7 @@ export default {
         systemd: 'systemd Dienst',
         docker: 'Docker Container',
         direct: 'Direktbetrieb (Self-Respawn)',
+        'php-webhosting': 'Webhosting PHP-Updater (ohne SSH / ohne .sh)',
       };
       const pmLabel = pmLabels[rt?.processManager] || rt?.processManager || 'Direktbetrieb';
 
@@ -968,8 +1049,8 @@ export default {
             gsText ? el('span', { style: 'color:var(--parch-dim);font-size:13.5px', text: `Spielserver: ${gsText}` }) : null
           ),
           el('div', { class: 'row wrap' },
-            backendMode === 'integrated' ? button('Config & Caches neu laden', () => reloadServerConfig(), { icon: 'refresh', disabled: busy }) : null,
-            button('Spielserver neu starten', () => restartServer('game'), { icon: 'pulse', danger: true, disabled: busy }),
+            (backendMode === 'integrated' || backendMode === 'php') ? button(backendMode === 'php' ? 'OPcache / Server-Cache leeren' : 'Config & Caches neu laden', () => reloadServerConfig(), { icon: 'refresh', disabled: busy }) : null,
+            backendMode !== 'php' ? button('Spielserver neu starten', () => restartServer('game'), { icon: 'pulse', danger: true, disabled: busy }) : null,
             backendMode === 'standalone' ? button('Update-Server neu starten', () => restartServer('updater'), { icon: 'refresh', disabled: busy }) : null,
             connToggle
           )
