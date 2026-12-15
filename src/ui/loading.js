@@ -1,30 +1,59 @@
-// AAA Arcane Loading Screen (Brief #104 Overhaul):
-// Rotating dual-ring Vaelith astrolabe, forged liquid progress bar with percentage
-// & glowing meniscus spark, smooth area title + lore crossfade, and framed tip strip.
+// AAA Arcane Loading Screen:
+// Randomized 6-scene full-screen procedural magical backdrop (veil nexus, ember storm,
+// drowned archive, astral astrolabe, crystal aurora, fate threads), forged obsidian card
+// entwined with living arcane energy veins whose glow intensifies with load progress (0% -> 100%),
+// rotating dual-ring Vaelith astrolabe, forged liquid progress bar & lore crossfade.
 import { G } from '../core/G.js';
 import { el, injectCSS, fade } from './dom.js';
+import { mountArcaneVeins, mountArcaneBackdrop } from './arcaneVeins.js';
+
+const LOAD_PALETTES = ['gold', 'ember', 'abyss', 'crimson', 'storm', 'spectral'];
+const AREA_PALETTES = {
+  town: 'gold',
+  greyfields: 'ember',
+  catacombs: 'abyss',
+  cistern: 'abyss',
+  belltower: 'crimson',
+  hollow: 'ember',
+  ashthrone: 'ember',
+  uldrun: 'storm',
+  stromschlund: 'storm',
+  huegelgraeber: 'spectral',
+  rift: 'crimson',
+};
 
 const CSS = `
 #loading {
   position: absolute; inset: 0; z-index: 9999; pointer-events: auto;
-  background: radial-gradient(ellipse 75% 65% at 50% 42%, #18110c 0%, #0a0807 58%, #040405 100%);
+  background: #050406;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   overflow: hidden; user-select: none;
 }
+#loading .ld-bg-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+}
 #loading::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    radial-gradient(circle at 50% 34%, rgba(232, 134, 46, 0.16), transparent 46%),
-    radial-gradient(circle at 50% 62%, rgba(46, 211, 198, 0.08), transparent 52%);
+    radial-gradient(ellipse 68% 60% at 50% 48%, transparent 25%, rgba(4, 3, 6, 0.78) 100%);
 }
 #loading .ld-card {
   position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;
-  width: min(680px, 90vw); padding: 28px 32px 24px;
+  width: min(680px, 90vw); padding: 32px 38px 28px; border-radius: 14px; overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 48% at 50% 0%, rgba(196, 134, 56, 0.16), transparent 72%),
+    linear-gradient(180deg, rgba(16, 13, 14, 0.76) 0%, rgba(7, 6, 9, 0.88) 100%);
+  border: 1px solid rgba(206, 158, 88, 0.52);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.92), 0 28px 72px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255, 232, 178, 0.2);
+  backdrop-filter: blur(10px);
+}
+#loading .ld-card-inner {
+  position: relative; z-index: 3; width: 100%; display: flex; flex-direction: column; align-items: center;
 }
 
 /* Rotating Vaelith Astrolabe Sigil */
 #loading .ld-sigil {
-  position: relative; width: 92px; height: 92px; margin-bottom: 18px;
+  position: relative; width: 94px; height: 94px; margin-bottom: 16px;
   display: flex; align-items: center; justify-content: center;
 }
 #loading .ld-ring { position: absolute; inset: 0; }
@@ -38,42 +67,42 @@ const CSS = `
 }
 @keyframes ldSpin { to { transform: rotate(360deg); } }
 @keyframes ldSpinRev { to { transform: rotate(-360deg); } }
-@keyframes ldPulse { 0%, 100% { transform: rotate(45deg) scale(0.92); opacity: 0.8; } 50% { transform: rotate(45deg) scale(1.14); opacity: 1; } }
+@keyframes ldPulse { 0%, 100% { transform: rotate(45deg) scale(0.92); opacity: 0.8; } 50% { transform: rotate(45deg) scale(1.16); opacity: 1; } }
 
 #loading .lt {
-  position: relative; font-family: var(--font-display); font-size: clamp(28px, 4.2vw, 44px);
-  font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; text-align: center; padding-left: 0.26em;
-  background: linear-gradient(180deg, #fff5dc 0%, #e8c47a 58%, #b27834 100%);
+  position: relative; font-family: var(--font-display); font-size: clamp(26px, 4vw, 42px);
+  font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; text-align: center; padding-left: 0.24em;
+  background: linear-gradient(180deg, #fff6de 0%, #ecc77e 58%, #b67a34 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 22px rgba(255, 146, 52, 0.35)) drop-shadow(0 3px 3px #000);
+  filter: drop-shadow(0 0 22px rgba(255, 146, 52, 0.38)) drop-shadow(0 3px 3px #000);
 }
 #loading .ld-rule {
   width: min(360px, 60vw); height: 1px; margin: 14px 0 16px;
-  background: linear-gradient(90deg, transparent, rgba(212, 166, 92, 0.8) 35%, #ffe6a8 50%, rgba(212, 166, 92, 0.8) 65%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(212, 166, 92, 0.82) 35%, #ffe6a8 50%, rgba(212, 166, 92, 0.82) 65%, transparent);
 }
 #loading .lore {
-  position: relative; max-width: 600px; font-family: var(--font-body); font-style: italic;
-  font-size: 17.5px; line-height: 1.55; text-align: center; color: #eadbc0; min-height: 54px;
-  text-shadow: 0 1px 3px #000; padding: 0 12px; transition: opacity 0.55s ease;
+  position: relative; max-width: 580px; font-family: var(--font-body); font-style: italic;
+  font-size: 17px; line-height: 1.55; text-align: center; color: #eee0c6; min-height: 54px;
+  text-shadow: 0 1px 3px #000; padding: 0 10px; transition: opacity 0.55s ease;
 }
 
 /* Forged Liquid Progress Bar */
-#loading .ld-bar-wrap { width: min(540px, 82vw); margin: 26px 0 8px; }
+#loading .ld-bar-wrap { width: min(540px, 82vw); margin: 24px 0 6px; }
 #loading .bar {
   position: relative; width: 100%; height: 14px; padding: 2px; border-radius: 8px;
   background: linear-gradient(180deg, #090706, #18120e);
-  border: 1px solid rgba(196, 150, 84, 0.65);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.95), 0 6px 20px rgba(0, 0, 0, 0.8), inset 0 2px 5px rgba(0, 0, 0, 0.92);
+  border: 1px solid rgba(196, 150, 84, 0.68);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.95), 0 6px 22px rgba(0, 0, 0, 0.85), inset 0 2px 5px rgba(0, 0, 0, 0.92);
   overflow: hidden;
 }
 #loading .ld-bar-track {
   position: relative; width: 100%; height: 100%; border-radius: 6px; overflow: hidden;
-  background: rgba(8, 6, 5, 0.88);
+  background: rgba(8, 6, 5, 0.9);
 }
 #loading .fill {
   position: relative; height: 100%; width: 0%; border-radius: 6px;
   background: linear-gradient(90deg, #8c2e0a 0%, #e87a24 45%, #ffd278 82%, #8ef5ea 100%);
-  box-shadow: 0 0 16px rgba(255, 160, 62, 0.75);
+  box-shadow: 0 0 18px rgba(255, 160, 62, 0.8);
   transition: width 0.22s cubic-bezier(0.22, 0.85, 0.32, 1);
 }
 #loading .fill::after {
@@ -97,13 +126,13 @@ const CSS = `
 
 /* Framed Tip Strip */
 #loading .tip {
-  position: absolute; bottom: 5.5vh; left: 50%; transform: translateX(-50%); z-index: 2;
+  position: absolute; bottom: 5vh; left: 50%; transform: translateX(-50%); z-index: 3;
   width: min(760px, 88vw); text-align: center; padding: 10px 24px;
-  font-family: var(--font-body); font-size: 14.5px; color: #d6c3a4;
-  border-top: 1px solid rgba(196, 150, 84, 0.25);
-  border-bottom: 1px solid rgba(196, 150, 84, 0.18);
-  background: radial-gradient(ellipse 65% 80% at 50% 50%, rgba(20, 15, 11, 0.65), transparent 100%);
-  text-shadow: 0 1px 2px #000;
+  font-family: var(--font-body); font-size: 14.5px; color: #dcd0b8;
+  border-top: 1px solid rgba(196, 150, 84, 0.3);
+  border-bottom: 1px solid rgba(196, 150, 84, 0.2);
+  background: radial-gradient(ellipse 68% 85% at 50% 50%, rgba(18, 14, 12, 0.72), transparent 100%);
+  text-shadow: 0 1px 3px #000;
 }
 #loading .tip b {
   font-family: var(--font-display); color: #ffd47a; letter-spacing: 0.14em; text-transform: uppercase;
@@ -138,6 +167,8 @@ export class LoadingScreen {
     this.tips = FALLBACK_TIPS;
     this.lore = FALLBACK_LORE;
     this.visible = false;
+    this.backdrop = null;
+    this.veins = null;
   }
 
   init() {
@@ -145,8 +176,10 @@ export class LoadingScreen {
     const ticks = el('div', { class: 'ld-ticks' });
     for (let i = 0; i < 9; i++) ticks.appendChild(el('span'));
 
-    this.el = el('div', { id: 'loading', class: 'hidden' },
-      el('div', { class: 'ld-card' },
+    this.bgCanvas = el('canvas', { class: 'ld-bg-canvas' });
+    this.cardEl = el('div', { class: 'ld-card ew-arcane-shell' },
+      el('div', { class: 'ew-shimmer-track' }),
+      el('div', { class: 'ld-card-inner' },
         el('div', { class: 'ld-sigil' },
           el('div', { class: 'ld-ring outer', html: OUTER_RING_SVG }),
           el('div', { class: 'ld-ring inner', html: INNER_RING_SVG }),
@@ -167,10 +200,19 @@ export class LoadingScreen {
             (this.pctEl = el('div', { class: 'ld-pct', text: '0 %' }))
           )
         )
-      ),
+      )
+    );
+
+    this.el = el('div', { id: 'loading', class: 'hidden' },
+      this.bgCanvas,
+      this.cardEl,
       (this.tipEl = el('div', { class: 'tip' }))
     );
     document.getElementById('ui').appendChild(this.el);
+
+    this.backdrop = mountArcaneBackdrop(this.bgCanvas, { palette: 'gold', transparent: false });
+    this.veins = mountArcaneVeins(this.cardEl, { palette: 'gold', density: 1.0, opacity: 0.9 });
+
     this._loadText();
   }
 
@@ -242,6 +284,18 @@ export class LoadingScreen {
     this.el.style.transition = 'none';
     this.el.style.opacity = '1';
     this.visible = true;
+
+    // Zufällige magische Hintergrundanimation & passende/zufällige Farbpalette starten!
+    const pal = (id && AREA_PALETTES[id] && Math.random() < 0.55)
+      ? AREA_PALETTES[id]
+      : LOAD_PALETTES[Math.floor(Math.random() * LOAD_PALETTES.length)];
+    this.backdrop?.randomize(pal);
+    this.backdrop?.setProgress(0);
+    this.backdrop?.start();
+    this.veins?.setPalette(pal);
+    this.veins?.setIntensity(0.85);
+    this.veins?.start();
+
     clearInterval(this._rot);
     this._rot = setInterval(() => {
       this.loreEl.style.opacity = '0';
@@ -254,19 +308,29 @@ export class LoadingScreen {
   }
 
   progress(p, label) {
-    const pct = Math.round(Math.max(0, Math.min(1, p)) * 100);
+    const clamped = Math.max(0, Math.min(1, p));
+    const pct = Math.round(clamped * 100);
     this.fillEl.style.width = `${pct}%`;
     if (this.pctEl) this.pctEl.textContent = `${pct} %`;
+    this.backdrop?.setProgress(clamped);
+    this.veins?.setIntensity(0.85 + clamped * 0.95);
+    if (clamped > 0.15) this.veins?.pulse(0.45 + clamped * 0.5);
     if (label !== undefined) {
-      const steps = G.t?.('loading.steps');
-      this.labelEl.textContent = (steps && typeof steps === 'object' && steps[label]) || label;
+      if (label === 'Building world…' && G.t) this.labelEl.textContent = G.t('loading.building_world');
+      else this.labelEl.textContent = label;
     }
   }
 
-  async hide() {
-    clearInterval(this._rot);
-    if (!this.visible) return;
+  hide(ms = 480) {
     this.visible = false;
-    await fade(this.el, false, 450);
+    clearInterval(this._rot);
+    const done = fade(this.el, false, ms);
+    Promise.resolve(done).finally(() => {
+      if (!this.visible) {
+        this.backdrop?.stop();
+        this.veins?.stop();
+      }
+    });
+    return done;
   }
 }

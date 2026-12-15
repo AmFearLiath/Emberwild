@@ -1,124 +1,189 @@
-// AAA Title Screen for Vaelith · Emberwild (Brief #101 Overhaul):
-// Live 3D Wendelauen camera drift + subtle floating ember/ether particle canvas,
-// arcane Vaelith halo crest, featured Continue Hero card, forged-gold menu,
-// upgraded Hero Select & Credits dialogs, and quick Audio/Language controls.
+// AAA Title Screen for Vaelith · Emberwild:
+// Replaces the old Wendelauen church camera with a live 3D rotating & animated Boss Showcase
+// (Varkhul, Nereth, Corvin Thale, Ormrath, Harrowgast) on a glowing Obsidian Rune Altar,
+// layered over a randomized 6-scene procedural magical backdrop, with living arcane energy
+// veins pulsing through both the forged menu sanctuary and the boss story chronicle card.
 import { G } from '../core/G.js';
 import { el, injectCSS, fade } from './dom.js';
 import { verifyEngineState } from '../engine/verification.js';
+import { mountArcaneVeins, mountArcaneBackdrop } from './arcaneVeins.js';
+import { BossStage3D } from './bossStage3D.js';
 
 const CSS = `
-#title { position: absolute; inset: 0; pointer-events: none; overflow: hidden; user-select: none; }
-#title .title-fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#title {
+  position: absolute; inset: 0; pointer-events: auto; overflow: hidden; user-select: none;
+  background: #050406;
+  --boss-accent: #ff8a36;
+}
+#title .title-backdrop-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+}
+#title .title-boss-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; cursor: grab;
+}
+#title .title-boss-canvas:active { cursor: grabbing; }
 #title .shade {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 48% at 50% 22%, rgba(255, 138, 42, 0.08), transparent 68%),
-    linear-gradient(180deg, rgba(6, 5, 8, 0.72) 0%, rgba(6, 5, 8, 0.14) 28%, rgba(6, 5, 8, 0.12) 52%, rgba(6, 5, 8, 0.88) 100%),
-    radial-gradient(ellipse at 50% 42%, transparent 34%, rgba(3, 3, 5, 0.68) 100%);
+    radial-gradient(ellipse 56% 62% at 54% 48%, transparent 24%, rgba(4, 3, 6, 0.72) 100%),
+    linear-gradient(90deg, rgba(5, 4, 7, 0.88) 0%, rgba(5, 4, 7, 0.48) 32%, transparent 56%, rgba(5, 4, 7, 0.52) 100%),
+    linear-gradient(180deg, rgba(5, 4, 7, 0.62) 0%, transparent 22%, transparent 74%, rgba(5, 4, 7, 0.92) 100%);
 }
 
-/* Top Arcane Brand Crest */
+/* Left Column: Crest + Forged Obsidian Menu Panel with Living Veins */
+#title .title-left {
+  position: absolute; left: clamp(22px, 4.8vw, 78px); top: 50%; transform: translateY(-52%);
+  z-index: 5; width: min(420px, 88vw); display: flex; flex-direction: column; gap: 18px;
+  pointer-events: none;
+}
+
 #title .logo-wrap {
-  position: absolute; top: 8.5vh; left: 0; right: 0; z-index: 4; text-align: center;
-  animation: titleCrestIn 1.1s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  position: relative; text-align: left; padding-left: 4px;
+  animation: titleCrestIn 1.05s cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
 #title .title-halo {
-  position: absolute; left: 50%; top: 50%; width: min(360px, 52vw); height: min(360px, 52vw);
-  transform: translate(-50%, -52%); pointer-events: none; opacity: 0.24; z-index: -1;
-  animation: titleHaloSpin 68s linear infinite;
+  position: absolute; left: 42%; top: 44%; width: 320px; height: 320px;
+  transform: translate(-50%, -50%); pointer-events: none; opacity: 0.2; z-index: -1;
+  animation: titleHaloSpin 72s linear infinite;
 }
 #title .kicker {
-  font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.44em;
-  text-transform: uppercase; color: #72e6dc; text-shadow: 0 0 14px rgba(46, 211, 198, 0.55), 0 1px 3px #000;
-  margin-bottom: 6px; padding-left: 0.44em;
+  font-family: var(--font-display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--boss-accent);
+  text-shadow: 0 0 16px rgba(255, 168, 72, 0.45), 0 1px 3px #000;
+  margin-bottom: 5px; transition: color 0.6s ease;
 }
 #title .logo {
   display: inline-block; font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(58px, 8.6vw, 126px); letter-spacing: 0.28em; padding-left: 0.28em; line-height: 1;
+  font-size: clamp(44px, 5.2vw, 78px); letter-spacing: 0.18em; line-height: 0.98;
   text-transform: uppercase;
-  background: linear-gradient(180deg, #fff8e6 0%, #f0d7a2 34%, #b68a4c 54%, #e88432 76%, #742208 100%);
+  background: linear-gradient(180deg, #fff9ea 0%, #f2d9a4 36%, #be8c4a 58%, #e88432 82%, #7a260a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 26px rgba(255, 130, 42, 0.36)) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.96));
+  filter: drop-shadow(0 0 24px rgba(255, 134, 46, 0.36)) drop-shadow(0 5px 5px rgba(0, 0, 0, 0.96));
   animation: logoGlow 4.8s ease-in-out infinite;
 }
 @keyframes logoGlow {
-  0%, 100% { filter: drop-shadow(0 0 24px rgba(255, 126, 40, 0.32)) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.96)); }
-  50% { filter: drop-shadow(0 0 38px rgba(255, 154, 62, 0.52)) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.96)); }
+  0%, 100% { filter: drop-shadow(0 0 22px rgba(255, 126, 40, 0.3)) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.96)); }
+  50% { filter: drop-shadow(0 0 36px rgba(255, 158, 66, 0.54)) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.96)); }
 }
-@keyframes titleHaloSpin { from { transform: translate(-50%, -52%) rotate(0deg); } to { transform: translate(-50%, -52%) rotate(360deg); } }
+@keyframes titleHaloSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 @keyframes titleCrestIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 
-#title .rule { position: relative; width: min(560px, 64vw); height: 14px; margin: 14px auto 0; }
+#title .rule { position: relative; width: 88%; height: 12px; margin: 10px 0 4px; }
 #title .rule::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(168, 122, 62, 0.7) 18%, #ffd486 50%, rgba(168, 122, 62, 0.7) 82%, transparent);
+  content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px;
+  background: linear-gradient(90deg, var(--boss-accent), rgba(255, 212, 134, 0.85) 36%, rgba(168, 122, 62, 0.4) 78%, transparent);
 }
 #title .rule::after {
-  content: ""; position: absolute; left: 50%; top: 1px; width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg);
-  background: radial-gradient(circle, #fff6d6, #ff9a3c 55%, #5e1804); box-shadow: 0 0 14px rgba(255, 148, 56, 0.85);
+  content: ""; position: absolute; left: 0; top: 1px; width: 8px; height: 8px; transform: rotate(45deg);
+  background: radial-gradient(circle, #fff6d6, var(--boss-accent) 60%, #4e1504);
+  box-shadow: 0 0 12px var(--boss-accent);
 }
 #title .tagline {
-  position: relative; isolation: isolate; display: inline-block; margin-top: 6px;
-  padding: 6px 40px 6px calc(40px + 0.36em); font-family: var(--font-display); font-size: 13.5px;
-  letter-spacing: 0.36em; text-transform: uppercase; color: rgba(246, 234, 210, 0.95);
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.95), 0 1px 3px #000;
+  font-family: var(--font-display); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: rgba(242, 228, 200, 0.86); text-shadow: 0 1px 4px #000;
 }
 
-/* Forged Obsidian-Gold Menu Sanctuary */
+/* Forged Obsidian-Gold Menu Sanctuary with Arcane Veins */
 #title .menu-dock {
-  position: absolute; left: 50%; bottom: 9.5vh; transform: translateX(-50%); z-index: 5;
-  width: min(440px, 88vw); padding: 16px 20px 14px;
-  border-radius: 10px;
+  position: relative; width: 100%; padding: 18px 20px 16px; border-radius: 12px; overflow: hidden;
   background:
-    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(188, 126, 52, 0.16), transparent 72%),
-    linear-gradient(180deg, rgba(22, 17, 13, 0.84) 0%, rgba(10, 8, 7, 0.91) 100%);
-  border: 1px solid rgba(196, 150, 84, 0.5);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 22px 54px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 228, 174, 0.18);
-  backdrop-filter: blur(10px);
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(196, 132, 56, 0.16), transparent 72%),
+    linear-gradient(180deg, rgba(18, 14, 12, 0.82) 0%, rgba(8, 7, 9, 0.92) 100%);
+  border: 1px solid rgba(206, 158, 88, 0.56);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.92), 0 24px 60px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 232, 178, 0.2);
+  backdrop-filter: blur(12px);
   pointer-events: auto;
-  animation: titleMenuIn 0.85s 0.15s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation: titleMenuIn 0.85s 0.12s cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
-@keyframes titleMenuIn { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes titleMenuIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-#title .menu { display: flex; flex-direction: column; align-items: stretch; gap: 6px; position: relative; z-index: 2; }
+#title .menu { display: flex; flex-direction: column; align-items: stretch; gap: 7px; position: relative; z-index: 3; }
 
-/* Primary Featured Continue Card */
 #title .mi {
   position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-size: 16.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
-  padding: 10px 22px; color: #e8d8b8; border-radius: 6px;
-  background: linear-gradient(180deg, rgba(38, 28, 20, 0.65), rgba(18, 13, 10, 0.72));
-  border: 1px solid rgba(176, 134, 74, 0.34);
+  font-family: var(--font-display); font-size: 15.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 10px 20px; color: #eadbc0; border-radius: 7px;
+  background: linear-gradient(180deg, rgba(34, 25, 19, 0.72), rgba(14, 11, 10, 0.82));
+  border: 1px solid rgba(182, 138, 76, 0.36);
   cursor: pointer; text-shadow: 0 1px 3px #000;
-  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, color 0.16s ease, box-shadow 0.18s ease;
+  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, color 0.16s ease, box-shadow 0.2s ease;
 }
 #title .mi:hover, #title .mi:focus-visible {
-  color: #fff6e2; border-color: #f3c674; transform: translateY(-1px); outline: none;
-  background: linear-gradient(180deg, rgba(64, 44, 24, 0.86), rgba(28, 18, 11, 0.9));
-  box-shadow: 0 0 18px rgba(255, 162, 62, 0.35), inset 0 1px 0 rgba(255, 234, 186, 0.25);
+  color: #fff8e8; border-color: var(--boss-accent); transform: translateX(3px); outline: none;
+  background: linear-gradient(180deg, rgba(64, 42, 24, 0.88), rgba(24, 16, 12, 0.94));
+  box-shadow: 0 0 22px rgba(255, 162, 62, 0.35), inset 0 1px 0 rgba(255, 238, 194, 0.28);
 }
 #title .mi.featured {
-  padding: 12px 22px;
-  border-color: rgba(235, 178, 86, 0.78);
-  background: linear-gradient(180deg, rgba(94, 52, 20, 0.86) 0%, rgba(40, 20, 10, 0.92) 100%);
-  box-shadow: 0 0 22px rgba(235, 128, 38, 0.28), inset 0 1px 0 rgba(255, 232, 178, 0.32);
-  color: #fff4da;
+  padding: 13px 20px;
+  border-color: rgba(240, 182, 88, 0.82);
+  background: linear-gradient(180deg, rgba(102, 54, 20, 0.9) 0%, rgba(38, 19, 10, 0.95) 100%);
+  box-shadow: 0 0 24px rgba(235, 128, 38, 0.32), inset 0 1px 0 rgba(255, 236, 182, 0.35);
+  color: #fff6de;
 }
 #title .mi.featured:hover {
-  border-color: #ffe299;
-  box-shadow: 0 0 28px rgba(255, 152, 52, 0.52), inset 0 1px 0 rgba(255, 240, 196, 0.42);
+  border-color: #ffe8a6;
+  box-shadow: 0 0 32px rgba(255, 158, 56, 0.56), inset 0 1px 0 rgba(255, 244, 204, 0.45);
 }
 #title .mi .sub {
-  display: block; font-family: var(--font-body); font-style: italic; font-size: 12.5px; font-weight: 400;
-  letter-spacing: 0.05em; text-transform: none; color: #ccb694; margin-top: 2px;
+  display: block; font-family: var(--font-body); font-style: italic; font-size: 12px; font-weight: 400;
+  letter-spacing: 0.04em; text-transform: none; color: #ccb694; margin-top: 2px;
 }
-#title .mi.featured .sub { color: #f6dca8; }
-#title .menu-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-#title .menu-row-2 .mi { font-size: 13.5px; letter-spacing: 0.16em; padding: 9px 10px; }
+#title .mi.featured .sub { color: #f8e0b0; }
+#title .menu-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+#title .menu-row-2 .mi { font-size: 13px; letter-spacing: 0.14em; padding: 9px 10px; }
+
+/* Right-Side Boss Chronicle Story Card with Living Veins */
+#title .boss-lore-card {
+  position: absolute; right: clamp(20px, 4vw, 64px); bottom: clamp(54px, 7.5vh, 88px); z-index: 5;
+  width: min(370px, 86vw); padding: 18px 20px 15px; border-radius: 12px; overflow: hidden;
+  background:
+    radial-gradient(ellipse 85% 45% at 50% 0%, rgba(196, 138, 66, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(16, 13, 15, 0.8) 0%, rgba(7, 6, 9, 0.92) 100%);
+  border: 1px solid rgba(202, 156, 88, 0.48);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 22px 54px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 228, 174, 0.18);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+  animation: titleBossCardIn 0.95s 0.22s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+@keyframes titleBossCardIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+#title .boss-lore-inner { position: relative; z-index: 3; display: grid; gap: 6px; }
+#title .boss-lore-realm {
+  font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--boss-accent); text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+}
+#title .boss-lore-name {
+  font-family: var(--font-display); font-size: 25px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: #fff2d4; line-height: 1.1;
+  text-shadow: 0 0 18px rgba(255, 160, 62, 0.32), 0 2px 3px #000;
+}
+#title .boss-lore-title {
+  font-family: var(--font-body); font-style: italic; font-size: 14px; color: #dfcaa4; margin-top: -2px;
+}
+#title .boss-lore-rule {
+  height: 1px; margin: 4px 0 4px;
+  background: linear-gradient(90deg, var(--boss-accent), rgba(212, 166, 92, 0.45) 55%, transparent);
+}
+#title .boss-lore-story {
+  font-family: var(--font-body); font-size: 13.8px; line-height: 1.55; color: #e2d4bc;
+  text-shadow: 0 1px 2px #000;
+}
+#title .boss-lore-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px;
+}
+#title .boss-drag-hint { font-size: 11px; color: rgba(214, 198, 172, 0.62); letter-spacing: 0.04em; }
+#title .boss-next-btn {
+  padding: 5px 12px; border-radius: 5px; font-family: var(--font-display); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: #fae6be; cursor: pointer;
+  background: rgba(24, 18, 14, 0.85); border: 1px solid rgba(206, 158, 88, 0.55);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+#title .boss-next-btn:hover {
+  border-color: var(--boss-accent); color: #fff8e8; box-shadow: 0 0 14px rgba(255, 168, 72, 0.35);
+}
 
 /* Bottom Status & Utility Bar */
 #title .foot {
-  position: absolute; left: 22px; right: 22px; bottom: 14px; z-index: 5;
+  position: absolute; left: 22px; right: 22px; bottom: 12px; z-index: 6;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   font-size: 12px; color: rgba(214, 198, 172, 0.72); text-shadow: 0 1px 3px #000;
   pointer-events: auto;
@@ -126,11 +191,19 @@ const CSS = `
 #title .foot-tools { display: flex; align-items: center; gap: 8px; }
 #title .foot-btn {
   padding: 4px 10px; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: #e6d2ae; background: rgba(16, 12, 9, 0.78); border: 1px solid rgba(184, 139, 74, 0.45);
+  color: #e6d2ae; background: rgba(16, 12, 9, 0.82); border: 1px solid rgba(184, 139, 74, 0.45);
   border-radius: 4px; cursor: pointer; text-decoration: none;
   transition: border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 #title .foot-btn:hover { border-color: #ffd882; color: #fff6e2; box-shadow: 0 0 10px rgba(255, 176, 72, 0.35); }
+
+/* Responsive Stacking on Narrow Screens */
+@media (max-width: 960px) {
+  #title .title-left { left: 50%; top: 5vh; transform: translateX(-50%); width: min(400px, 90vw); }
+  #title .logo-wrap { text-align: center; }
+  #title .rule { margin: 10px auto 4px; }
+  #title .boss-lore-card { display: none; }
+}
 
 /* Upgraded Heroes & Credits Modals */
 #credits .body { padding: 18px 30px 26px; max-height: 60vh; text-align: center; line-height: 1.7; }
@@ -160,18 +233,51 @@ const HALO_SVG = `<svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.or
 export class TitleScreen {
   constructor() {
     this.cine = null;
-    this._fxRaf = 0;
-    this._motes = [];
+    this.backdrop = null;
+    this.bossStage = null;
+    this.menuVeins = null;
+    this.loreVeins = null;
   }
 
   init() {
     injectCSS('title', CSS);
-    this.fxCanvas = el('canvas', { class: 'title-fx-canvas' });
+    this.backdropCanvas = el('canvas', { class: 'title-backdrop-canvas' });
+    this.bossCanvas = el('canvas', { class: 'title-boss-canvas' });
     this.menuEl = el('div', { class: 'menu' });
 
-    const menuDock = el('div', { class: 'menu-dock ew-arcane-shell' },
+    this.menuDock = el('div', { class: 'menu-dock ew-arcane-shell' },
       el('div', { class: 'ew-shimmer-track' }),
       this.menuEl
+    );
+
+    // Boss Chronicle Story Card
+    this.bossRealmEl = el('div', { class: 'boss-lore-realm' });
+    this.bossNameEl = el('div', { class: 'boss-lore-name' });
+    this.bossTitleEl = el('div', { class: 'boss-lore-title' });
+    this.bossStoryEl = el('div', { class: 'boss-lore-story' });
+    this.bossCard = el('aside', { class: 'boss-lore-card ew-arcane-shell' },
+      el('div', { class: 'ew-shimmer-track' }),
+      el('div', { class: 'boss-lore-inner' },
+        this.bossRealmEl,
+        this.bossNameEl,
+        this.bossTitleEl,
+        el('div', { class: 'boss-lore-rule' }),
+        this.bossStoryEl,
+        el('div', { class: 'boss-lore-foot' },
+          el('span', { class: 'boss-drag-hint', text: 'Ziehen zum Drehen' }),
+          el('button', {
+            type: 'button',
+            class: 'boss-next-btn',
+            text: 'Nächster Wächter ↻',
+            onclick: () => {
+              G.audio?.play?.('ui_click');
+              this.menuVeins?.pulse(1.2);
+              this.loreVeins?.pulse(1.3);
+              this.bossStage?.nextBoss();
+            },
+          })
+        )
+      )
     );
 
     this.muteBtn = el('button', {
@@ -188,16 +294,20 @@ export class TitleScreen {
     });
 
     this.el = el('div', { id: 'title', class: 'hidden' },
-      this.fxCanvas,
+      this.backdropCanvas,
+      this.bossCanvas,
       el('div', { class: 'shade' }),
-      el('div', { class: 'logo-wrap' },
-        el('div', { class: 'title-halo', html: HALO_SVG }),
-        el('div', { class: 'kicker', text: 'Vaelith · The Fractured Veil' }),
-        el('div', { class: 'logo', text: 'Emberwild' }),
-        el('div', { class: 'rule' }),
-        el('div', { class: 'tagline', text: 'The Crown, The Blade & The Wild' })
+      el('div', { class: 'title-left' },
+        el('div', { class: 'logo-wrap' },
+          el('div', { class: 'title-halo', html: HALO_SVG }),
+          el('div', { class: 'kicker', text: 'Vaelith · The Fractured Veil' }),
+          el('div', { class: 'logo', text: 'Emberwild' }),
+          el('div', { class: 'rule' }),
+          el('div', { class: 'tagline', text: 'The Crown, The Blade & The Wild' })
+        ),
+        this.menuDock
       ),
-      menuDock,
+      this.bossCard,
       (this.footEl = el('div', { class: 'foot' },
         (this.footLeftEl = el('span', { class: 'title-foot-left' })),
         el('div', { class: 'foot-tools' },
@@ -210,6 +320,14 @@ export class TitleScreen {
     );
     this._updateVersionFoot();
     document.getElementById('ui').appendChild(this.el);
+
+    // Lebendige magische Adern auf Menü-Panel & Boss-Chronik-Karte
+    this.menuVeins = mountArcaneVeins(this.menuDock, { palette: 'ember', density: 1.05, opacity: 0.92 });
+    this.loreVeins = mountArcaneVeins(this.bossCard, { palette: 'ember', density: 0.9, opacity: 0.86 });
+    this.backdrop = mountArcaneBackdrop(this.backdropCanvas, { palette: 'ember', transparent: false });
+    this.bossStage = new BossStage3D(this.bossCanvas, {
+      onBossChange: (boss) => this._applyBossInfo(boss),
+    });
 
     // Credits modal
     const credits = el('div', { id: 'credits', class: 'panel interactive', style: 'left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,90vw);' },
@@ -240,6 +358,18 @@ export class TitleScreen {
     });
   }
 
+  _applyBossInfo(boss) {
+    if (!boss) return;
+    this.el.style.setProperty('--boss-accent', boss.accentCss || '#ff8a36');
+    this.bossRealmEl.textContent = boss.realm;
+    this.bossNameEl.textContent = boss.name;
+    this.bossTitleEl.textContent = boss.title;
+    this.bossStoryEl.textContent = boss.story;
+    this.menuVeins?.setPalette(boss.palette);
+    this.loreVeins?.setPalette(boss.palette);
+    this.backdrop?.randomize(boss.palette);
+  }
+
   _toggleMute() {
     const cur = G.settings?.get?.('volume.master') ?? 0.8;
     const next = cur > 0.01 ? 0 : (this._prevVol || 0.8);
@@ -255,62 +385,6 @@ export class TitleScreen {
     G.settings?.set?.('language', next);
     G.i18n?.setLocale?.(next);
     this.langBtn.textContent = next.toUpperCase();
-  }
-
-  _startParticles() {
-    if (this._fxRaf) return;
-    const cv = this.fxCanvas;
-    if (!cv) return;
-    const ctx = cv.getContext('2d');
-    const resize = () => { cv.width = window.innerWidth; cv.height = window.innerHeight; };
-    resize();
-    this._onFxResize = resize;
-    window.addEventListener('resize', resize);
-
-    this._motes = Array.from({ length: 42 }, () => ({
-      x: Math.random() * cv.width,
-      y: Math.random() * cv.height,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: -(0.18 + Math.random() * 0.48),
-      r: 1.2 + Math.random() * 2.4,
-      a: 0.2 + Math.random() * 0.65,
-      teal: Math.random() < 0.28,
-      ph: Math.random() * Math.PI * 2,
-    }));
-
-    const tick = () => {
-      if (!this._fxRaf) return;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      const t = performance.now() * 0.001;
-      for (const m of this._motes) {
-        m.x += m.vx + Math.sin(t * 0.7 + m.ph) * 0.18;
-        m.y += m.vy;
-        if (m.y < -10) { m.y = cv.height + 10; m.x = Math.random() * cv.width; }
-        if (m.x < -10) m.x = cv.width + 10;
-        if (m.x > cv.width + 10) m.x = -10;
-        const pulse = m.a * (0.6 + 0.4 * Math.sin(t * 2.2 + m.ph));
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = m.teal ? `rgba(88, 228, 214, ${pulse.toFixed(3)})` : `rgba(255, 184, 88, ${pulse.toFixed(3)})`;
-        ctx.shadowColor = m.teal ? '#2ed3c6' : '#ff9438';
-        ctx.shadowBlur = 10;
-        ctx.fill();
-      }
-      ctx.shadowBlur = 0;
-      this._fxRaf = requestAnimationFrame(tick);
-    };
-    this._fxRaf = requestAnimationFrame(tick);
-  }
-
-  _stopParticles() {
-    if (this._fxRaf) {
-      cancelAnimationFrame(this._fxRaf);
-      this._fxRaf = 0;
-    }
-    if (this._onFxResize) {
-      window.removeEventListener('resize', this._onFxResize);
-      this._onFxResize = null;
-    }
   }
 
   _buildHeroes() {
@@ -347,8 +421,11 @@ export class TitleScreen {
     G.player?.setActive(false);
     this.el.classList.remove('hidden');
     this.el.style.opacity = '1';
-    this.startDrift();
-    this._startParticles();
+    this.backdrop?.start();
+    this.menuVeins?.start();
+    this.loreVeins?.start();
+    this.bossStage?.start();
+    this.bossStage?.selectBoss(null); // Zufälliger Boss + zufällige Hintergrund-Szene bei jedem Start!
     if (G.authDialog?._updateBadge) G.authDialog._updateBadge();
   }
 
@@ -367,7 +444,10 @@ export class TitleScreen {
 
   hide(ms = 400) {
     this.stopDrift();
-    this._stopParticles();
+    this.bossStage?.stop();
+    this.backdrop?.stop();
+    this.menuVeins?.stop();
+    this.loreVeins?.stop();
     if (G.authDialog?.badgeEl) G.authDialog.badgeEl.style.display = 'none';
     return fade(this.el, false, ms);
   }
@@ -380,6 +460,7 @@ export class TitleScreen {
     const item = (label, sub, fn, id, extraCls = '') => el('button', {
       class: `mi${extraCls ? ' ' + extraCls : ''}`,
       id,
+      onmouseenter: () => this.menuVeins?.pulse(0.85),
       onclick: fn,
     }, label, sub ? el('span', { class: 'sub', text: sub }) : null);
 
@@ -429,18 +510,8 @@ export class TitleScreen {
     ));
   }
 
-  startDrift() {
-    const area = G.world.area;
-    const shots = (area && area.titleShots) || [{ pos: [20, 14, 20], look: [0, 1, 0] }, { pos: [16, 12, 24], look: [0, 1, 0] }];
-    const [a, b] = shots;
-    const keys = [
-      { pos: a.pos, look: a.look, fov: a.fov, dur: 0 },
-      { pos: b.pos, look: b.look, fov: b.fov, dur: 30, ease: 'sine' },
-      { pos: a.pos, look: a.look, fov: a.fov, dur: 30, ease: 'sine' },
-    ];
-    this.cine = G.cam.cinematic(keys, null, { loop: true });
-  }
-
+  // Kompatibilität mit main.js (alte Kirchen-Kamera wird nicht mehr benötigt)
+  startDrift() {}
   stopDrift() { if (this.cine) { this.cine.stop(); this.cine = null; } }
 }
 
