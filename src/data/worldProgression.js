@@ -219,18 +219,18 @@ export function getTerritoryTier(level = 1) {
 export function isPointInProtectedZone(areaId, x, z, options = {}) {
   const { isPlayerClaim = false, ignoreNpcProximity = false } = options;
 
-  // Inside the player's own claim only a small clearance around townsfolk and quest markers applies,
-  // so buildings never land on top of them. Outside claims the wide story sanctuary applies.
-  const npcClearance = isPlayerClaim ? 3.5 : 20.0;
-  const questClearance = isPlayerClaim ? 6.0 : 22.0;
+  // Inside the player's own unlocked claim only a small personal clearance around townsfolk applies,
+  // so every unlocked/activated build district in Hallstein & Wendelauen is reliably buildable!
+  const npcClearance = isPlayerClaim ? 2.6 : 18.0;
+  const questClearance = isPlayerClaim ? 3.5 : 20.0;
 
   // 1. Static declared province sanctuary zones (Citadel, sacred groves, etc.)
   for (const zone of Object.values(PROVINCE_ZONES)) {
     if (zone.areaId !== areaId) continue;
     if (zone.claimable) continue;
-    // A sanctuary that covers the player's own castle courtyard must not block building inside it.
-    // Small nature sanctuaries (groves, ritual sites) inside a claim stay protected.
-    if (isPlayerClaim && zone.type === 'quest_sanctuary') continue;
+    // Inside an active unlocked player claim (Hallstein courtyard or unlocked Wendelauen district),
+    // never block the player from building in their own territory!
+    if (isPlayerClaim) continue;
 
     if (zone.bounds) {
       if (

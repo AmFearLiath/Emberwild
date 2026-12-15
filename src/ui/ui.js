@@ -14,11 +14,13 @@ const CSS = `
 #ui-banner .s:empty { display: none; }
 #ui-banner.compact .t { font-size: 28px; } #ui-banner.compact .s { font-size: 15px; padding: 2px 24px; } #ui-banner.compact .rule { width: 220px; }
 #ui-banner .rule { width: 340px; height: 1px; margin: 10px auto 0; background: linear-gradient(90deg, transparent, var(--ember-deep), transparent); }
-#ui-toasts { position: absolute; left: 22px; bottom: 214px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; pointer-events: none;
-  width: min(430px, 32vw); }
-/* left column above the life globe: toasts must never stack over the melee around the hero (screen centre) */
-.ui-toast { font-family: var(--font-body); font-size: 14px; color: var(--parch-bright); background: rgba(10,10,12,.74); border: 1px solid #4a4038;
-  border-left: 2px solid var(--ember-deep, #a0501e); padding: 5px 12px; border-radius: 2px; text-shadow: 0 1px 2px #000; animation: toastIn .25s ease;
+#ui-toasts { position: absolute; left: 20px; bottom: 132px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none;
+  width: min(440px, 34vw); z-index: 9; }
+/* Transparent, non-blocking floating whispers on the lower-left — never an opaque box in combat */
+.ui-toast { font-family: var(--font-body); font-style: italic; font-size: 14px; line-height: 1.38; color: #f8ecd4;
+  background: linear-gradient(90deg, rgba(10, 7, 5, 0.52) 0%, rgba(10, 7, 5, 0.24) 68%, rgba(10, 7, 5, 0) 100%);
+  border: none; border-left: 2px solid rgba(232, 168, 76, 0.8); padding: 4px 18px 4px 12px; border-radius: 0;
+  text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.95); animation: toastIn .28s ease;
   max-width: 100%; text-align: left; box-sizing: border-box; transition: opacity .35s ease; }
 .ui-toast.out { opacity: 0; }
 @keyframes toastIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }

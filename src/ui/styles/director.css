@@ -1,28 +1,116 @@
-/* Weltereignisse & Krisen (src/worldsys/director.js).
-   Das Banner ist die Kit-Komponente banner() (src/ui/kit/kit.css: .ewk-banner); hier nur Platz und Auftritt:
-   unten mittig über der Actionbar, etwas größer als früher, aber ohne das Spielfeld zu verdecken. */
-#crisis-banner {
-  position: fixed;
-  left: 50%;
-  bottom: calc(206px * var(--hud-s, 1));   /* über Actionbar und Interaktionshinweis */
-  z-index: 10;
-  display: none;
-  width: clamp(330px, 34vw, 470px);
-  transform: translateX(-50%) scale(var(--hud-s, 1));
-  transform-origin: 50% 100%;
-  pointer-events: none;
+/* Weltereignisse & Emergenzen (src/worldsys/director.js):
+   Vollständig transparent, kastenlos und kollisionsfrei über der Actionbar —
+   überschreibt gezielt eventuelle Box-Rahmen von uiKit.banner(), sodass im Kampf
+   kein undurchsichtiges Fenster jemals Sichtfläche verdeckt. */
+#crisis-banner,
+#crisis-banner.ew-banner {
+  position: fixed !important;
+  top: auto !important;
+  bottom: calc(134px * var(--hud-s, 1)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 9 !important;
+  display: none !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 46px 8px !important;
+  min-width: 260px;
+  max-width: min(560px, 76vw);
+  border: none !important;
+  border-radius: 0 !important;
+  background: radial-gradient(ellipse 56% 68% at 50% 50%, rgba(10, 6, 4, 0.56) 0%, rgba(10, 6, 4, 0.22) 56%, rgba(10, 6, 4, 0) 100%) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--parch-bright);
+  pointer-events: none !important;
+  text-align: center;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
 }
-#crisis-banner.active { display: flex; animation: crisisIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
-#crisis-banner .ewk-b-title { font-size: 17px; }
-#crisis-banner .ewk-b-line.l-where { font-size: 11.5px; }
-#crisis-banner .ok { color: #8dffbd; font-weight: 700; }
-#crisis-banner b { color: #fff3dc; }
-#crisis-banner em { font-style: normal; color: #ff8a66; font-weight: 600; }
-#crisis-banner.urgent .ewk-b-foot { color: #ff9c7a; animation: ewkBreath 1.1s ease-in-out infinite; }
+
+#crisis-banner.active,
+#crisis-banner.ew-banner.active {
+  display: flex !important;
+  animation: crisisIn 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
 
 body.build-mode-active #crisis-banner { display: none !important; }
 
+/* Hide any heavy box ornaments / side sigils inside uiKit banner */
+#crisis-banner .ew-bn-sigil,
+#crisis-banner .ew-bn-icon,
+#crisis-banner .ew-bn-corners,
+#crisis-banner::after {
+  display: none !important;
+}
+
+#crisis-banner::before {
+  content: "" !important;
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 148, 78, 0.72), transparent);
+}
+
+#crisis-banner * {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+#crisis-banner .ew-bn-kicker,
+#crisis-banner .crisis-head {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ff9c6e;
+  text-shadow: 0 0 12px rgba(240, 100, 56, 0.65), 0 1px 3px #000;
+}
+
+#crisis-banner .ew-bn-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fff2d8;
+  text-shadow: 0 0 14px rgba(255, 150, 72, 0.45), 0 1px 3px #000;
+}
+
+#crisis-banner .ew-bn-line,
+#crisis-banner .crisis-obj {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: #f6ead2;
+  text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.95);
+}
+
+#crisis-banner .ew-bn-prog {
+  width: 220px !important;
+  height: 3px !important;
+  margin: 4px auto 2px !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-radius: 2px;
+  overflow: hidden;
+}
+#crisis-banner .ew-bn-prog > i,
+#crisis-banner .ew-bn-prog > span {
+  background: linear-gradient(90deg, #b83a14, #ff9a44) !important;
+}
+
+#crisis-banner .ew-bn-foot,
+#crisis-banner .crisis-timer {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: #d6bfa0;
+  text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, 0.95);
+}
+
 @keyframes crisisIn {
-  from { opacity: 0; transform: translateX(-50%) translateY(14px) scale(calc(var(--hud-s, 1) * 0.94)); }
-  to { opacity: 1; transform: translateX(-50%) scale(var(--hud-s, 1)); }
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }

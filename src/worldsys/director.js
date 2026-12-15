@@ -6,6 +6,7 @@ import { G } from '../core/G.js';
 import { loadCSS } from '../ui/dom.js';
 import { gainsOf } from '../ui/herald.js';
 import { banner } from '../ui/kit/components.js';
+import { emergenceCatalogue } from '../core/catalog/emergenceCatalogue.js';
 
 /** Übersetzung mit Rückfall auf den deutschen Originaltext. */
 const tx = (k, p, fb) => { const v = G.t?.(`arcane_hud.event.${k}`, p); return v && v !== `arcane_hud.event.${k}` ? v : fb; };
@@ -13,18 +14,23 @@ const tx = (k, p, fb) => { const v = G.t?.(`arcane_hud.event.${k}`, p); return v
 
 export class AIDirector {
   constructor() {
-    this.timer = 30;         // First crisis check in 30s
-    this.checkInterval = 75; // Evaluate emergent crises every 75s
+    const cfg = emergenceCatalogue.getConfig();
+    this.timer = cfg.firstCheckSec ?? 35;
+    this.checkInterval = cfg.checkIntervalSec ?? 80;
     this.activeCrisis = null;
     this.bannerEl = null;
     this.crisisCount = 0;
     this.queuedWildernessCrisis = null;
+    this._cooldowns = new Map();
   }
 
   init() {
-    loadCSS('director-crisis', './src/ui/styles/director.css?v=6');
+    loadCSS('director-crisis', './src/ui/styles/director.css?v=7');
     this._buildBanner();
     G.director = this;
+    G.events?.on?.('emergence:configChanged', (cfg) => {
+      if (cfg?.checkIntervalSec) this.checkInterval = cfg.checkIntervalSec;
+    });
 
     // Area transitions: check if queued wilderness crisis should trigger upon leaving town
     G.events?.on('area:enter', ({ id }) => {
@@ -95,49 +101,213 @@ export class AIDirector {
     }
   }
 
-  _evaluateEmergentWorldState() {
-    const worldId = G.world?.id;
+  /**
+   * Collect all forbidden built zones in Wendelauen: player custom buildings, active build claims,
+   * Aleit's hut, and Hallstein's North Gate. Emergences ONLY spawn in empty wilderness!
+   */
+  _getProtectedBuildZones(minClearance = 30) {
+    const zones = [
+      { x: 28, z: 121, r: Math.max(24, minClearance) }, // Hallstein North Gate entrance
+    ];
+    const aleit = G.world?.current?.built?.aleitHut;
+    if (aleit && Number.isFinite(aleit.x)) zones.push({ x: aleit.x, z: aleit.z, r: Math.max(22, minClearance * 0.85) });
 
-    // RULE: Attacks and monsters NEVER spawn inside Emberwatch village!
+    // All player-built buildings in greyfields
+    const custom = G.settlement?.getState?.()?.customBuildings || G.character?.settlement?.customBuildings || [];
+    for (const b of custom) {
+      if ((b.areaId === 'greyfields' || !b.areaId) && Number.isFinite(b.x) && Number.isFinite(b.z)) {
+        zones.push({ x: b.x, z: b.z, r: minClearance });
+      }
+    }
+
+    // Active unlocked build claims (only district claims, never a full-map fallback)
+    const claims = G.buildMode?.getActiveTerritoryClaims?.('greyfields') || [];
+    for (const c of claims) {
+      if (!Number.isFinite(c.x) || !Number.isFinite(c.z)) continue;
+      const hs = c.halfSize || c.radius || 28;
+      if (hs < 95) zones.push({ x: c.x, z: c.z, r: hs + 8 });
+    }
+    return zones;
+  }
+
+  /** Find a walkable coordinate in empty, unbuilt Wendelauen wilderness (never on player buildings!). */
+  _findEmptyWildernessSpot(minClearance = 30) {
+    const zones = this._getProtectedBuildZones(minClearance);
+    const isClear = (x, z) => {
+      if (Math.abs(x) > 108 || z < -98 || z > 102) return false;
+      for (const z0 of zones) {
+        if (Math.hypot(x - z0.x, z - z0.z) < z0.r) return false;
+      }
+      return true;
+    };
+
+    const p = G.player;
+    const px = p?.pos?.x ?? 0;
+    const pz = p?.pos?.z ?? 0;
+
+    for (const dist of [18, 28, 42, 60]) {
+      for (let k = 0; k < 12; k++) {
+        const a = (k / 12) * Math.PI * 2 + Math.random() * 0.4;
+        const cx = px + Math.sin(a) * dist;
+        const cz = pz + Math.cos(a) * dist;
+        if (!isClear(cx, cz)) continue;
+        const snap = G.nav?.nearestWalkable ? G.nav.nearestWalkable(cx, cz, 1.0, 5) : { x: cx, z: cz };
+        if (snap && isClear(snap.x, snap.z)) return snap;
+      }
+    }
+
+    const meadows = [
+      { x: -55, z: -20 }, { x: 58, z: -28 }, { x: -42, z: 38 },
+      { x: 64, z: 32 },   { x: -18, z: -48 }, { x: 32, z: -55 },
+      { x: -72, z: 18 },  { x: 12, z: 18 },
+    ];
+    for (const m of meadows) {
+      if (!isClear(m.x, m.z)) continue;
+      const snap = G.nav?.nearestWalkable ? G.nav.nearestWalkable(m.x, m.z, 1.0, 6) : m;
+      if (snap && isClear(snap.x, snap.z)) return snap;
+    }
+    return null;
+  }
+
+  _evaluateEmergentWorldState() {
+    const cfg = emergenceCatalogue.getConfig();
+    if (!cfg.enabled) return;
+
+    const worldId = G.world?.id;
+    const playerLv = G.player?.level || G.character?.level || 1;
+
+    // RULE: Attacks and monsters NEVER spawn inside Hallstein!
     if (worldId === 'town') {
-      // If in town, alert the player that danger gathers outside in the Grey Fields
-      const roll = Math.random();
-      if (roll < 0.4 && !this.queuedWildernessCrisis) {
-        this.queuedWildernessCrisis = 'ash_pack_invasion';
-        G.ui?.toast?.('📡 Wachposten-Bericht: Vor den Toren in den Wendelauen formiert sich die Glutbrut! Verlasse das Dorf, um die Grenze zu verteidigen.', 5.5);
+      if (Math.random() < (cfg.triggerChance || 0.5) * 0.65 && !this.queuedWildernessCrisis) {
+        const next = emergenceCatalogue.pickWeighted('greyfields', playerLv, this._cooldowns);
+        if (next) {
+          this.queuedWildernessCrisis = next.id;
+          G.ui?.toast?.(`Wachposten-Bericht: In den unbebauten Wendelauen bahnt sich „${next.name}“ an.`, 4.5);
+        }
       }
       return;
     }
 
-    // Outside in The Grey Fields: emergent crisis triggers actively in combat wilderness
+    // Outside in The Grey Fields: pick from the full admin-configurable catalog
     if (worldId === 'greyfields') {
-      const roll = Math.random();
-      if (roll < 0.5) {
-        const events = ['ash_pack_invasion', 'caravan_ambush', 'spore_outbreak'];
-        const picked = events[Math.floor(Math.random() * events.length)];
-        this.triggerCrisis(picked);
+      if (Math.random() < (cfg.triggerChance || 0.55)) {
+        const picked = emergenceCatalogue.pickWeighted('greyfields', playerLv, this._cooldowns);
+        if (picked) this.triggerCrisis(picked.id);
       }
     }
   }
 
-  /** Trigger a specific emergent crisis scenario outside the village. */
-  async triggerCrisis(crisisId) {
-    if (this.activeCrisis) return;
+  /** Trigger any emergence scenario from the catalog in empty wilderness. */
+  async triggerCrisis(crisisId, { force = false } = {}) {
+    if (this.activeCrisis) {
+      if (!force) return;
+      this.clearCrisis(true);
+    }
 
-    // If triggered while in town, redirect to wilderness notification
     if (G.world?.id === 'town') {
-      G.ui?.toast?.('Hallstein ist eine befestigte Schutzzone. Krisen und Angriffe finden vor den Toren in den Wendelauen statt.', 4.0);
+      G.ui?.toast?.('Hallstein ist eine befestigte Schutzzone. Emergenzen finden nur in unbebauten Gebieten der Wendelauen statt.', 4.0);
       this.queuedWildernessCrisis = crisisId;
       return;
     }
 
-    if (crisisId === 'ash_pack_invasion') {
-      await this._startAshPackInvasion();
-    } else if (crisisId === 'caravan_ambush') {
-      await this._startCaravanAmbush();
-    } else if (crisisId === 'spore_outbreak') {
-      await this._startSporeOutbreak();
+    const def = emergenceCatalogue.get(crisisId) || emergenceCatalogue.pickWeighted('greyfields', G.player?.level || 1);
+    if (!def) return;
+    await this._startCatalogEmergence(def, { force });
+  }
+
+  /** Generic Multi-Wave Runner for any catalogued emergence (spawns strictly in empty wilderness). */
+  async _startCatalogEmergence(def, { force = false } = {}) {
+    const cfg = emergenceCatalogue.getConfig();
+    const clearance = Math.max(12, def.minBuildClearance || cfg.defaultBuildClearance || 30);
+    const anchor = this._findEmptyWildernessSpot(clearance);
+    if (!anchor) {
+      if (force) G.ui?.toast?.('Kein freies, unbebautes Wildnis-Gebiet in den Wendelauen gefunden.', 3.5);
+      return;
     }
+
+    const waves = Array.isArray(def.waves) && def.waves.length ? def.waves : [
+      { kicker: 'Welle 1', title: def.name, enemies: [{ type: 'ghoul', rank: 'normal', name: 'Glut-Plünderer', count: 3 }] },
+    ];
+
+    this.activeCrisis = {
+      id: def.id,
+      name: def.name,
+      category: def.category || 'invasion',
+      desc: def.desc || '',
+      areaId: G.world?.id,
+      locationName: def.locationHint || 'Unbebaute Wildnis der Wendelauen',
+      markerPos: { x: anchor.x, z: anchor.z },
+      duration: def.duration || 260,
+      cooldown: def.cooldown || 180,
+      isWaveEvent: true,
+      currentWave: 1,
+      totalWaves: waves.length,
+      waveDefs: waves,
+      waveEnemies: [],
+      waveTotal: 0,
+      waveIntermission: 0,
+      ready: false,
+      reward: { ...(def.reward || { xp: 280, gold: 120 }) },
+      onUpdate: (dt) => this._updateWaveLogic(dt),
+    };
+
+    this._cooldowns.set(def.id, Date.now() + (def.cooldown || 180) * 1000);
+    this._showBanner();
+    G.audio?.play?.('world_thunder');
+    const w1 = waves[0];
+    G.ui?.notify?.({
+      kind: 'danger',
+      kicker: w1?.kicker || `Welle 1 von ${waves.length}`,
+      title: def.name,
+      text: def.startAlert || 'In den unbebauten Wendelauen formieren sich Feinde.',
+      urgent: true,
+      key: 'crisis',
+    });
+
+    this._spawnCatalogWave(1);
+    this.activeCrisis.ready = true;
+  }
+
+  _spawnCatalogWave(waveIndex) {
+    const c = this.activeCrisis;
+    if (!c) return;
+    const waveDef = c.waveDefs?.[waveIndex - 1] || c.waveDefs?.[0];
+    if (!waveDef) return;
+
+    const ax = c.markerPos?.x ?? (G.player?.pos?.x ?? 0);
+    const az = c.markerPos?.z ?? (G.player?.pos?.z ?? 0);
+    const expanded = [];
+    for (const grp of waveDef.enemies || []) {
+      const cnt = Math.max(1, Number(grp.count) || 1);
+      for (let i = 0; i < cnt; i++) {
+        expanded.push({ type: grp.type || 'ghoul', rank: grp.rank || 'normal', name: grp.name || 'Angreifer' });
+      }
+    }
+
+    const spawned = [];
+    const total = expanded.length;
+    for (let i = 0; i < total; i++) {
+      const e = expanded[i];
+      const angle = (i / Math.max(1, total)) * Math.PI * 2 + Math.random() * 0.35;
+      const dist = 3.5 + (i % 3) * 2.4;
+      const rx = ax + Math.sin(angle) * dist;
+      const rz = az + Math.cos(angle) * dist;
+      const spot = G.nav?.nearestWalkable ? (G.nav.nearestWalkable(rx, rz, 0.8, 5) || { x: rx, z: rz }) : { x: rx, z: rz };
+      if (G.monsters?.spawn) {
+        const m = G.monsters.spawn(e.type, spot.x, spot.z, { rank: e.rank, name: e.name });
+        if (m) {
+          m.aggro = true;
+          m.target = G.player;
+          m._crisisEvent = true;
+          m._crisisWave = waveIndex;
+          spawned.push(m);
+          G.fx?.burst?.('shadow', spot.x, 0.5, spot.z, { count: 7, scale: 0.65 });
+        }
+      }
+    }
+    c.waveEnemies = spawned;
+    c.waveTotal = spawned.length;
+    this._updateBanner();
   }
 
   /** Crisis 1: Real Multi-Wave Combat Attack in The Grey Fields (Outside Village) */
@@ -245,10 +415,18 @@ export class AIDirector {
         this.activeCrisis.currentWave++;
         const cur = this.activeCrisis.currentWave;
         const tot = this.activeCrisis.totalWaves;
+        const wDef = this.activeCrisis.waveDefs?.[cur - 1];
         G.audio?.play?.('world_thunder');
-        G.ui?.notify?.({ kind: 'danger', kicker: `Welle ${cur} von ${tot}`, title: cur === tot ? 'Der Kriegsfürst betritt das Schlachtfeld' : 'Die Hauptmacht greift an', urgent: true, key: 'crisis' });
+        G.ui?.notify?.({
+          kind: 'danger',
+          kicker: wDef?.kicker || `Welle ${cur} von ${tot}`,
+          title: wDef?.title || (cur === tot ? 'Der Anführer betritt das Schlachtfeld' : 'Die nächste Welle rückt an'),
+          urgent: true,
+          key: 'crisis',
+        });
         this.activeCrisis.duration = Math.max(this.activeCrisis.duration + 70, 180);
-        this._spawnWave(cur);
+        if (this.activeCrisis.waveDefs) this._spawnCatalogWave(cur);
+        else this._spawnWave(cur);
       }
       return;
     }
@@ -574,6 +752,7 @@ export class AIDirector {
 
     G.uiEffects?.play?.('eventEnd', { el: this.bannerEl });
     G.ui?.notify?.({ kind: 'event', title: tx(`names.${c.id}`, null, c.name || c.title || 'Glutbrut-Invasion'), gains: gainsOf(rew), key: 'crisis' });
+    G.events?.emit?.('director:crisisResolved', { id: c.id, title: c.name || c.title || 'Weltereignis', reward: rew });
     this.crisisCount++;
     this.timer = this.checkInterval; // reset cooldown so player has breathing room
   }

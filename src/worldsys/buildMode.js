@@ -40,13 +40,20 @@ import { fieldProps } from './fieldProps.js';
 const TAU = Math.PI * 2;
 const ROT_STEP = Math.PI / 12; // 15° steps
 
-// Default Village Claim in The Grey Fields (covers the entire walkable Wendelauen valley)
+// Progressive Unlockable Build Districts in The Grey Fields (Wendelauen) & Hallstein
 export const DEFAULT_VILLAGE_CLAIMS = {
   greyfields: [
-    { id: 'wendelauen_province', name: 'Die Wendelauen', x: 0, z: -6, halfSize: 122, radius: 122, isProvinceArea: true },
+    // 1. Always unlocked starter hamlet south of the road near Hallstein's North Gate (expands 34m -> 88m!)
+    { id: 'south_gate_hamlet', name: 'Südlicher Weiler am Nordtor', x: 20, z: 92, halfSize: 34, radius: 34, alwaysUnlocked: true },
+    // 2. Unlocks with Settlement Tier 2 or Act I Bell quest (or explicit unlock flag)
+    { id: 'timber_mill_west', name: 'Sägewerkslager West', x: -75, z: 80, halfSize: 38, radius: 38, reqTier: 2, reqQuest: 'silentBell', unlockKey: 'claim_timber_mill_west' },
+    // 3. Unlocks with Settlement Tier 3 or Act II Runes quest
+    { id: 'iron_quarry_north', name: 'Verlassener Eisengrund', x: -65, z: -40, halfSize: 36, radius: 36, reqTier: 3, reqQuest: 'ew_act2_ancient_runes', unlockKey: 'claim_iron_quarry_north' },
+    // 4. Unlocks with Settlement Tier 4 or explicit unlock
+    { id: 'east_meadow_outpost', name: 'Östliche Tal-Siedlung', x: 68, z: 12, halfSize: 38, radius: 38, reqTier: 4, unlockKey: 'claim_east_meadow_outpost' },
   ],
   town: [
-    { id: 'emberwatch_citadel', name: 'Zitadelle Hallstein', x: 0, z: 0, minX: -41.5, maxX: 41.5, minZ: -41.5, maxZ: 41.5, halfSize: 41.5, radius: 41.5, isTownWalls: true },
+    { id: 'emberwatch_citadel', name: 'Zitadelle Hallstein', x: 0, z: 0, minX: -41.5, maxX: 41.5, minZ: -41.5, maxZ: 41.5, halfSize: 41.5, radius: 41.5, isTownWalls: true, alwaysUnlocked: true },
   ],
 };
 
@@ -1378,8 +1385,18 @@ export class BuildModeManager {
     return Object.fromEntries(Object.entries(bp?.cost || {}).map(([k, v]) => [k, Math.ceil(v * mul)]));
   }
 
+  /** Helper: is a progressive build district currently unlocked for the player? */
+  isDistrictUnlocked(claimDef) {
+    if (!claimDef || claimDef.alwaysUnlocked || claimDef.isProvinceArea || claimDef.isTownWalls) return true;
+    if (claimDef.unlockKey && G.unlocks?.has?.(claimDef.unlockKey)) return true;
+    const townTier = G.settlement?.getTownTier?.()?.tier || 1;
+    if (claimDef.reqTier && townTier >= claimDef.reqTier) return true;
+    if (claimDef.reqQuest && G.quests?.state?.(claimDef.reqQuest) === 'done') return true;
+    return false;
+  }
+
   /**
-   * Returns all active territorial claims in the current area.
+   * Returns all active (unlocked) territorial claims in the current area.
    */
   getActiveTerritoryClaims(areaId = G.world?.id) {
     if (areaId === 'town') {
@@ -1388,11 +1405,12 @@ export class BuildModeManager {
     const claims = [];
     const defaults = DEFAULT_VILLAGE_CLAIMS[areaId] || [];
     for (const c of defaults) {
+      if (!this.isDistrictUnlocked(c)) continue;
       if (c.isProvinceArea) {
         claims.push({ ...c });
         continue;
       }
-      const dynamicRadius = getClaimBoundaryRadius(c.id, c.radius || 28);
+      const dynamicRadius = Math.max(c.radius || 34, getClaimBoundaryRadius(c.id, c.radius || 34));
       claims.push({
         ...c,
         radius: dynamicRadius,

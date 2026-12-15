@@ -10,6 +10,7 @@ import { PropKit, loadEnvLibrary } from '../props.js';
 import { SplatPainter, buildGround, buildSky, makeNoise2D, smoothstep } from '../terrain.js';
 import { TOWN_KITS, makeTownPlacer, clonePiece, kitLight, TOWN_COLORS } from './townKit.js';
 import { spawnHallsteinInteractiveDecor, buildWalkableHallsteinWalls } from '../../worldsys/interactiveDecor.js';
+import { wendelauenMigration } from '../../npcs/wendelauenMigration.js';
 import { G } from '../../core/G.js';
 
 const PI = Math.PI;
@@ -243,7 +244,9 @@ export default {
     if (theronHome) npcSpots.push({ id: 'theron', x: 23.6, z: 12.6, rot: 0.5, mode: 'work' });
     if (kaelenHome) npcSpots.push({ id: 'kaelen', x: -22.0, z: -3.0, rot: -1.5, mode: 'work' });
     if (G.npcs) {
-      await Promise.all(npcSpots.map((n) => G.npcs.spawn(n.id, n.x, n.z, n.rot, { ...n, parent: group }).catch((e) => console.warn('[town] npc', n.id, e))));
+      // Skip rural residents who have already moved into player-built Wendelauen buildings
+      const activeSpots = npcSpots.filter((n) => !wendelauenMigration.isMigratedToWendelauen(n.id));
+      await Promise.all(activeSpots.map((n) => G.npcs.spawn(n.id, n.x, n.z, n.rot, { ...n, parent: group }).catch((e) => console.warn('[town] npc', n.id, e))));
     }
     await ctx.progress(0.92, 'Warming the hands…');
 

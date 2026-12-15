@@ -74,11 +74,13 @@ export class Herald {
   /** Im oberen Drittel, etwas zur Mitte hin, und unter allem, was oben schon steht (Kronenleiste, Bossleiste). */
   _place() {
     let y = Math.round(window.innerHeight * 0.24);
-    for (const id of ['crown-hud-bar', 'boss-bar', 'crisis-banner']) {
+    for (const id of ['crown-hud-bar', 'boss-bar', 'ui-banner']) {
       const e = document.getElementById(id);
-      if (!e || (id === 'boss-bar' && !G.ui.bossBar?.visible)) continue;
+      if (!e) continue;
+      if (id === 'boss-bar' && !G.ui.bossBar?.visible) continue;
+      if (id === 'ui-banner' && !e.classList.contains('show')) continue;
       const r = e.getBoundingClientRect();
-      if (r.height > 0 && r.bottom < window.innerHeight * 0.4) y = Math.max(y, r.bottom + (id === 'boss-bar' ? 24 : 8));
+      if (r.height > 0 && r.bottom < window.innerHeight * 0.45) y = Math.max(y, r.bottom + (id === 'boss-bar' ? 24 : 10));
     }
     this.el.style.top = `${Math.round(y)}px`;
   }
@@ -117,7 +119,7 @@ export class Herald {
     if (this.cur) {
       this.cur.t -= dt * (this.queue.length && !this.cur.out ? 1.35 : 1);
       if (this.cur.t <= 0) { if (this.cur.out) { this.cur.el.remove(); this.cur = null; } else this._leave(); }
-    } else if (this.queue.length && free && !(ui._bannerT > 0.2) && !G.buildMode?.active) this._show(this.queue.shift());
+    } else if (this.queue.length && free && !(ui._bannerT > 0.2) && !ui.bannerEl?.classList.contains('show') && !G.buildMode?.active) this._show(this.queue.shift());
   }
 }
 

@@ -12,7 +12,7 @@
 //   Events: 'npc:interact' {id} (clicked + reached), 'npc:talk' {id} (dialogue finished, from ui/dialogue.js)
 import * as THREE from 'three';
 import { G } from '../core/G.js';
-import { NPCS, BARKS } from '../data/text/dialogue.js';
+import { NPCS } from '../data/text/dialogue.js';
 import { QUESTS } from '../data/text/quests.js';
 import { setGlow } from '../world/areas/townKit.js';
 import { VillagerAI, VillageClock, TOWN_POIS } from './villagerAI.js?v=83';
@@ -20,6 +20,7 @@ import { poiRegistry } from './poiRegistry.js';
 import { npcMemory } from './npcMemory.js';
 import { npcSocial } from './npcSocial.js';
 import { npcDialogue } from './npcDialogueEngine.js';
+import { wendelauenMigration } from './wendelauenMigration.js';
 import { pushOutNpc, state as wsState } from '../worldsys/common.js';
 import { hasNpcLook, loadNpcCharacter } from '../engine/characters/characterKit.js';
 import { groundY } from '../world/ground.js';
@@ -553,6 +554,13 @@ export class NpcSystem {
       this._onEnter(id);
       if (id === 'town') {
         setTimeout(() => poiRegistry.syncAll(TOWN_POIS), 250);
+      } else if (id === 'greyfields') {
+        setTimeout(() => wendelauenMigration.spawnMigratedInWendelauen(G.world?.current?.built?.group), 350);
+      }
+    });
+    G.events.on('buildmode:structurePlaced', ({ record } = {}) => {
+      if (record && (record.areaId === 'greyfields' || G.world?.id === 'greyfields')) {
+        wendelauenMigration.onBuildingPlacedInWendelauen(record, G.world?.current?.built?.group);
       }
     });
     G.events.on('settlement:changed', () => { if (G.world?.id === 'town') poiRegistry.syncAll(TOWN_POIS); });
@@ -851,20 +859,19 @@ export class NpcSystem {
     if (p && playing) for (const n of this.list) { const d = Math.hypot(p.pos.x - n.pos.x, p.pos.z - n.pos.z); if (d < 3.6 && d > 1.2) n.greet(); }
     // dialogue partner keeps facing the hero
     for (const n of this.list) if (n.talking && p) n.face(p.pos.x, p.pos.z);
-    // townsfolk mutter to themselves now and then (floating subtitles over the speaker)
+    // townsfolk mutter to themselves now and then (floating subtitles over the speaker); text and anti-repetition: npcDialogueEngine
     this._barkT = (this._barkT ?? 6) - dt;
     if (this._barkT <= 0 && p && playing) {
-      this._barkT = 9 + Math.random() * 10;
-      const near = this.list.filter((n) => !n.talking && !n.bark && ['tobin', 'hesk', 'lys', 'wren', 'aldric', 'mirela'].includes(n.id)
+      const cfg = npcDialogue.cfg || {};
+      const lo = cfg.ambientMin ?? 9, hi = Math.max(lo, cfg.ambientMax ?? 19);
+      this._barkT = lo + Math.random() * (hi - lo);
+      const near = this.list.filter((n) => !n.talking && !n.bark && n.root?.visible !== false && !n.ai?.insideHouse
+        && (n.ai || npcDialogue.npcLines(n.id, 'idle').length)
         && Math.hypot(n.pos.x - p.pos.x, n.pos.z - p.pos.z) < 13);
       if (near.length) {
         const n = near[Math.floor(Math.random() * near.length)];
-        const wrenHome = !!this.get('wren');
-        const pool = n.id === 'tobin' && !wrenHome ? ['Ilka? Ilka!', 'Has anyone seen my girl?', 'She was right here a moment ago.']
-          : n.id === 'mirela' ? ['Potions! Scrolls! Luck, sealed and honest!', 'Fancy a gamble, wanderer?']
-          : n.id === 'aldric' ? ['Bring me steel, not stories.', 'Salvage what you cannot use.']
-          : (BARKS && BARKS.villagers) || [];
-        if (pool.length) n.say(pool[Math.floor(Math.random() * pool.length)], 3.8);
+        const line = npcDialogue.pickAmbient(n);
+        if (line) n.say(line, 3.8);
       }
     }
     // townsfolk markers on the minimap / map (re-added if the quest system replaced the marker list)
