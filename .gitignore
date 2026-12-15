@@ -36,3 +36,4 @@ desktop.ini
 
 # --- Helden-Teile: Vorschaubilder aus tools/hero/build_parts.py ---
 scratch/hero_preview/
+__pycache__/
