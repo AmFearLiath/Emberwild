@@ -4,8 +4,9 @@ import { TIEFEN } from './tiefen.js';
 import { KAMPF, SIGNALE } from './kampf.js';
 import { TESTSONG } from './vaelith-test.js';
 import { STIMMUNGEN } from './stimmungen.js';
+import { VIELFALT } from './vielfalt.js';
 
-export const DEFS = [...ORTE, ...TIEFEN, ...KAMPF, ...SIGNALE, TESTSONG, ...STIMMUNGEN];
+export const DEFS = [...ORTE, ...TIEFEN, ...KAMPF, ...SIGNALE, TESTSONG, ...STIMMUNGEN, ...VIELFALT];
 
 // Orte der Reihe nach: id (Gebiet, provinz:Landschaft, boss:Boss, signal:Anlass), songs am Tag, night bei Nacht (leer = wie am Tag),
 // fight eigener Kampfsong (sonst steigern sich die Schichten des laufenden), pause Stille zwischen zwei Songs in Sekunden
@@ -20,7 +21,7 @@ export const PLACES = [
   o('Rahmen', 'title', 'Titelbild', ['geflecht'], [], { pause: 4 }),
   o('Rahmen', 'ending', 'Abspann', ['wasbleibt'], [], kurz),
   o('Wendelauen', 'town', 'Hallstein', ['hallstein', 'lampen'], ['lampen', 'heimweh'], { pause: 30 }),
-  o('Wendelauen', 'greyfields', 'Wendelauen', ['wendelauen', 'nebelpfad'], ['tau']),
+  o('Wendelauen', 'greyfields', 'Wendelauen', ['wendelauen', 'nebelpfad', 'kiesel'], ['tau']),
   o('Wendelauen', 'hallgrub', 'Hallgrub', ['nebelpfad', 'wendelauen'], ['tau']),
   o('Wendelauen', 'klause', 'Klause', ['tau', 'moosbank'], ['tau', 'wiegenlied'], { pause: 40 }),
   o('Wendelauen', 'welkmoor', 'Welkmoor', ['nebelpfad']),
@@ -30,11 +31,11 @@ export const PLACES = [
   o('Wendelauen', 'stromschlund', 'Stromschlund', ['station', 'nebelpfad'], ['station'], { pause: 35 }),
   o('Tiefen', 'belltower', 'Klangturm', ['laeutwerk'], [], { pause: 15 }),
   o('Tiefen', 'catacombs', 'Versunkenes Archiv', ['archiv'], [], { pause: 20 }),
-  o('Tiefen', 'cistern', 'Zisterne', ['archiv'], [], { pause: 10 }),
+  o('Tiefen', 'cistern', 'Zisterne', ['archiv', 'brunnen'], [], { pause: 10 }),
   o('Tiefen', 'hollow', 'Glutschächte', ['glut'], [], { pause: 15 }),
   o('Tiefen', 'ashthrone', 'Stille Station', ['station'], [], { pause: 15 }),
   o('Tiefen', 'uldrun', 'Kristallhalle von Uldrun', ['kristall'], [], { pause: 20 }),
-  o('Tiefen', 'rift', 'Der Riss', ['naht'], [], { pause: 5 }),
+  o('Tiefen', 'rift', 'Der Riss', ['naht', 'risssingt'], [], { pause: 5 }),
   o('Provinzen', 'province', 'Provinz, allgemein', ['wege', 'wendelauen'], ['tau']),
   ...LANDSCHAFT.map(([id, title, songs]) => o('Provinzen', `provinz:${id}`, title, songs, ['tau'])),
   o('Kämpfe', 'boss', 'Große Gegner, allgemein', ['zaehne'], [], kurz),

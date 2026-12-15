@@ -4,7 +4,7 @@
 import { in_ } from './lagen.js';
 
 /** Die Stimmungen, wie das Audio-Studio sie gruppiert (Feld mood im Song). */
-export const MOODS = { ruhig: 'Ruhig', sentimental: 'Sentimental', mystisch: 'Mystisch', psychedelisch: 'Psychedelisch', sanft: 'Sanft', bedrohlich: 'Bedrohlich' };
+export const MOODS = { ruhig: 'Ruhig', sentimental: 'Sentimental', mystisch: 'Mystisch', psychedelisch: 'Psychedelisch', sanft: 'Sanft', bedrohlich: 'Bedrohlich', episch: 'Episch' };
 
 // ---------------------------------------------------------------------------------------------- ruhig
 const STILL_A = 'c5:2 a4:1 f4 | g4:1.5 a4:.5 c5:2 | d5:1 c5 a4 f4 | bb4:3 a4:1 | c5:2 f5:1 e5 | e5:1.5 d5:.5 c5:2 | d5:1 bb4 g4 bb4 | c5:4';
