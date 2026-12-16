@@ -284,6 +284,11 @@ export class AIDirector {
       }
     }
 
+    const resolveEnemyType = (t) => {
+      if (t === 'brute') return 'knightMolten';
+      if (t === 'skeleton') return 'skeleton';
+      return t || 'ghoul';
+    };
     const spawned = [];
     const total = expanded.length;
     for (let i = 0; i < total; i++) {
@@ -294,8 +299,9 @@ export class AIDirector {
       const rz = az + Math.cos(angle) * dist;
       const spot = G.nav?.nearestWalkable ? (G.nav.nearestWalkable(rx, rz, 0.8, 5) || { x: rx, z: rz }) : { x: rx, z: rz };
       if (G.monsters?.spawn) {
-        const m = G.monsters.spawn(e.type, spot.x, spot.z, { rank: e.rank, name: e.name });
-        if (m) {
+        const spawnType = resolveEnemyType(e.type);
+        const m = G.monsters.spawn(spawnType, spot.x, spot.z, { rank: e.rank, name: e.name, faction: 'enemy' });
+        if (m && m.faction === 'enemy' && m.kind !== 'minion' && !m.owner) {
           m.aggro = true;
           m.target = G.player;
           m._crisisEvent = true;
@@ -389,8 +395,8 @@ export class AIDirector {
       const spot = G.nav?.nearestWalkable ? (G.nav.nearestWalkable(rx, rz, 0.8, 6) || { x: rx, z: rz }) : { x: rx, z: rz };
 
       if (G.monsters?.spawn) {
-        const m = G.monsters.spawn(cfg.type, spot.x, spot.z, { rank: cfg.rank, name: cfg.name });
-        if (m) {
+        const m = G.monsters.spawn(cfg.type, spot.x, spot.z, { rank: cfg.rank, name: cfg.name, faction: 'enemy' });
+        if (m && m.faction === 'enemy' && m.kind !== 'minion' && !m.owner) {
           m.aggro = true;
           m.target = G.player;
           m._crisisEvent = true;
@@ -438,11 +444,17 @@ export class AIDirector {
     if (!this.activeCrisis || !this.activeCrisis.isWaveEvent || !this.activeCrisis.ready) return;
     if (this.activeCrisis.waveIntermission > 0) return;
 
-    // Filter alive monsters belonging to current wave
+    // Filter alive hostile monsters belonging to current wave (never count allied minions/risen undead!)
     const p = G.player;
+    const isHostileWaveFoe = (m) => !!(
+      m && m.alive && m.hp > 0
+      && m.faction === 'enemy'
+      && m.kind !== 'minion'
+      && !m.owner
+      && G.monsters?.list?.includes(m)
+    );
     const alive = this.activeCrisis.waveEnemies.filter((m) => {
-      if (!m.alive || m.hp <= 0) return false;
-      if (!G.monsters?.list?.includes(m)) return false;
+      if (!isHostileWaveFoe(m)) return false;
 
       // Safety check: If enemy somehow fell out of bounds / is too far, pull it towards player
       if (p) {
@@ -492,12 +504,12 @@ export class AIDirector {
     // Spawn real hostile monsters ambushing the donkey
     const enemies = [];
     if (G.monsters?.spawn) {
-      const m1 = G.monsters.spawn('ghoul', px + 14, pz + 11, { rank: 'normal' });
-      const m2 = G.monsters.spawn('ghoul', px + 12, pz + 7, { rank: 'normal' });
-      const m3 = G.monsters.spawn('archer', px + 16, pz + 6, { rank: 'normal' });
+      const m1 = G.monsters.spawn('ghoul', px + 14, pz + 11, { rank: 'normal', faction: 'enemy' });
+      const m2 = G.monsters.spawn('ghoul', px + 12, pz + 7, { rank: 'normal', faction: 'enemy' });
+      const m3 = G.monsters.spawn('archer', px + 16, pz + 6, { rank: 'normal', faction: 'enemy' });
 
       for (const m of [m1, m2, m3]) {
-        if (m) {
+        if (m && m.faction === 'enemy') {
           m.aggro = 999;
           enemies.push(m);
         }
@@ -518,7 +530,7 @@ export class AIDirector {
       ready: true,
       reward: { wood: 120, stone: 90, iron: 55, gold: 100, xp: 280 },
       onUpdate: () => {
-        const alive = enemies.filter((m) => m.alive).length;
+        const alive = enemies.filter((m) => m.alive && m.hp > 0 && m.faction === 'enemy' && !m.owner).length;
         if (alive === 0) {
           this.resolveActiveCrisis();
         }
@@ -646,8 +658,8 @@ export class AIDirector {
     // Also spawn 2 corrupted guardian monsters
     const guards = [];
     if (G.monsters?.spawn) {
-      const g1 = G.monsters.spawn('ghoulCharred', px + 11, pz + 4, { rank: 'normal' });
-      const g2 = G.monsters.spawn('ghoul', px + 9, pz - 2, { rank: 'normal' });
+      const g1 = G.monsters.spawn('ghoulCharred', px + 11, pz + 4, { rank: 'normal', faction: 'enemy' });
+      const g2 = G.monsters.spawn('ghoul', px + 9, pz - 2, { rank: 'normal', faction: 'enemy' });
       if (g1) guards.push(g1);
       if (g2) guards.push(g2);
     }
@@ -703,7 +715,7 @@ export class AIDirector {
     b.line('where', tx('where', { place: tx(`places.${c.id}`, null, c.locationName || tx('place', null, 'Die Wendelauen')) }, ''));
     if (c.isWaveEvent) {
       const cur = c.currentWave || 1;
-      const alive = c.waveEnemies?.filter((e) => e.alive && e.hp > 0 && G.monsters?.list?.includes(e))?.length || 0;
+      const alive = c.waveEnemies?.filter((e) => e && e.alive && e.hp > 0 && e.faction === 'enemy' && e.kind !== 'minion' && !e.owner && G.monsters?.list?.includes(e))?.length || 0;
       const all = c.waveTotal || Math.max(alive, 1);
       const done = Math.max(0, all - alive);
       if (c.waveIntermission > 0) {

@@ -234,6 +234,8 @@ export class MonsterManager {
     m.def = def; m.type = def.id; m.rig = def.rig;
     m.faction = opts.faction || def.faction || 'enemy';
     m.kind = m.faction === 'hero' ? 'minion' : 'monster';
+    // Hostile skeletons spawned in waves/events must use hostile melee AI instead of hero minion AI
+    m.ai = (m.faction !== 'hero' && def.ai === 'minion') ? 'swarm' : def.ai;
     m.alive = true; m.untargetable = false; m.invulnerable = false; m.hidden = false;
     m.rank = opts.rank || def.rank || 'normal';
     m.elite = null; m.aff = null; m.displayName = def.name;
@@ -974,10 +976,14 @@ export class MonsterManager {
       const k = Math.min(1, m.deathT / 2);
       r *= 1 - 0.35 * k; g *= 1 - 0.35 * k; b *= 1 - 0.3 * k; w = Math.max(0.05, 1 - k);
     }
-    // generic per-type ally glow (pass 3, G.minions): def.allyGlow = [emissive r, g, b, glow-part multiplier] — the
-    // Gravecaller's risen dead carry a faint spectral green so they never read as the bone archers they fight
-    const ag = m.alive && m.def && m.def.allyGlow;
+    // generic per-type ally glow (pass 3, G.minions): ONLY for true allied hero minions — never on hostile enemy skeletons
+    const ag = m.alive && m.faction === 'hero' && m.def && m.def.allyGlow;
     if (ag) { er += ag[0]; eg += ag[1]; eb += ag[2]; w *= ag[3] ?? 1; }
+    else if (m.alive && m.faction !== 'hero' && m.def?.id === 'skeleton') {
+      // Visually unmistakable hostile bone-raider tint (warm ash-crimson instead of spectral cyan ally)
+      r *= 0.84; g *= 0.68; b *= 0.60;
+      er += 0.14; eg += 0.03; eb += 0.01;
+    }
     if (m.alive && (m.def?.id === 'ashWarrior' || m.kind === 'ashWarrior' || m.type === 'ashWarrior')) {
       const pulse = Math.sin(now * 7 + (m.id || 0)) * 0.14;
       er += 0.52 + pulse;

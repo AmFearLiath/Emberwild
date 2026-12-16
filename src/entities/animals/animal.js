@@ -283,13 +283,15 @@ export class Animal {
   getRiderRootOffset() {
     const baseOffset = this.species.mountOffset || { y: 0.85, z: -0.06 };
     // Dynamic formula from measured unscaled saddle height (`saddleHeight * scale - 0.86`)
-    const s = this.root?.scale.y || this.species.scale || 0.5;      // Riesenwuchs und Anlagen heben den Sattel mit an
+    const baseScale = this.species.scale || 0.5;
+    const s = this.root?.scale.y || baseScale;      // Riesenwuchs und Anlagen heben den Sattel mit an
     const computedY = this.species.saddleHeight
       ? this.species.saddleHeight * s - 0.86
       : baseOffset.y;
+    const relScale = baseScale > 0 ? s / baseScale : 1;
     return {
       y: computedY + (this.mountBobY || 0),
-      z: baseOffset.z ?? -0.06,
+      z: (baseOffset.z ?? -0.06) * relScale,
     };
   }
 

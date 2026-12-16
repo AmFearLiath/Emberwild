@@ -64,7 +64,18 @@ export class CreatureGenetics {
   /** Größe und Fellfarbe am 3D-Tier. Die Kampfwerte rechnet sheet.js. */
   applyToAnimal(animal) {
     if (!animal?.root) return;
-    const k = (animal.species?.scale || 0.5) * (animal.creature || animal.isPet || animal.isMount ? animal.stats().size : this.size * (this.mutations.includes('titan') ? 1.2 : 1));
+    const rawSize = (animal.creature || animal.isPet || animal.isMount)
+      ? animal.stats().size
+      : this.size * (this.mutations.includes('titan') ? 1.18 : 1);
+    // Gezüchtete Jungtiere wachsen sichtbar heran (78% -> 100%), statt sofort ausgewachsen riesig zu wirken
+    let growK = 1;
+    if (animal.creature?.bornAt) {
+      const elapsed = Math.max(0, Date.now() - animal.creature.bornAt);
+      const frac = Math.min(1, elapsed / (30 * 60e3));
+      growK = 0.78 + 0.22 * frac;
+    }
+    const cappedSize = Math.min(1.42, rawSize);
+    const k = (animal.species?.scale || 0.5) * cappedSize * growK;
     animal.root.scale.set(k, k, k);
     animal.speed = (animal.species?.speed || 3.0) * this.speed;
     animal.maxHp = Math.round((animal.species?.baseHp || 150) * this.stamina);
@@ -106,19 +117,29 @@ export class CreatureGenetics {
 
 /**
  * Kreuzt zwei Tiere. Anlagen mischen sich mit leichtem Aufwärtstrend; Mutationen eines Elternteils gehen mit 70 % über,
- * tragen sie beide, mit 95 %. Der Grad sinkt um eins, außer beide Eltern tragen sie. Höchstens zwei Mutationen.
+ * tragen sie beide, mit 95 %. Mit focusMut wird eine gewählte Eltern-Mutation zu 100 % vererbt (und mit boostGrade um +1 verbessert).
  * fresh: Chance in Prozent auf eine neue Mutation. Die Zahlen zeigt lab.forecast() vorher an.
  */
-export function breedCreatures(parentA, parentB, { fresh = 10 } = {}) {
+export function breedCreatures(parentA, parentB, { fresh = 10, focusMut = null, boostGrade = false } = {}) {
   const a = parentA.genetics, b = parentB.genetics;
   const blend = (k, min, max) => { const w = 0.4 + Math.random() * 0.2; return Math.max(min, Math.min(max, a[k] * w + b[k] * (1 - w) - 0.06 + Math.random() * 0.18)); };
-  const pool = [...new Set([...a.mutations, ...b.mutations])].sort(() => Math.random() - 0.5), mutations = [], mutLv = {};
+  const rawPool = [...new Set([...a.mutations, ...b.mutations])].sort(() => Math.random() - 0.5);
+  // Gewählte Fokus-Mutation zuerst garantieren
+  const pool = focusMut && rawPool.includes(focusMut)
+    ? [focusMut, ...rawPool.filter((x) => x !== focusMut)]
+    : rawPool;
+  const mutations = [], mutLv = {};
   for (const m of pool) {
     const ia = a.mutations.includes(m), ib = b.mutations.includes(m);
-    if (mutations.length >= 2 || Math.random() >= (ia && ib ? 0.95 : 0.7)) continue;
+    const isFocus = m === focusMut;
+    if (mutations.length >= 2 || (!isFocus && Math.random() >= (ia && ib ? 0.95 : 0.7))) continue;
     const g = Math.max(ia ? a.mutLv?.[m] || 1 : 0, ib ? b.mutLv?.[m] || 1 : 0);
     mutations.push(m);
-    mutLv[m] = Math.max(1, ia && ib ? g : g - 1);
+    if (isFocus) {
+      mutLv[m] = Math.min(5, Math.max(1, boostGrade ? g + 1 : g));
+    } else {
+      mutLv[m] = Math.max(1, ia && ib ? g : g - 1);
+    }
   }
   let newMutation = null;
   if (mutations.length < 2 && Math.random() * 100 < fresh) {

@@ -70,13 +70,16 @@ function affixRow(a) {
 
 function box(item, { tag = '', cmp = '', hint = '', delta = null } = {}) {
   const m = tooltipModel(item, { level: G.player?.level || 1 }), pw = itemPower(item), d = m.durability;
+  const tmp = Math.max(0, Math.min(10, item.temper || 0));
+  const wMul = 1 + tmp * 0.06, aMul = 1 + tmp * 0.05;
   const base = [];
-  if (item.dmgMin != null) base.push(`${nf(item.dmgMin)}–${nf(item.dmgMax)} ${t('inventory.damage')}`, `${nf(item.aps, 2)} ${t('item.per_second')}`);
+  if (item.dmgMin != null) base.push(`${nf(Math.round(item.dmgMin * wMul))}–${nf(Math.round(item.dmgMax * wMul))} ${t('inventory.damage')}`, `${nf(item.aps, 2)} ${t('item.per_second')}`);
   if (item.blockChance) base.push(`${nf(item.blockChance)} % ${t('inventory.block_chance')}`);
-  const hero = item.dmgMin != null ? [loc(m.hero.value), t('inventory.dps')] : item.armor ? [nf(item.armor), t('inventory.armor')] : null;
+  if (tmp > 0) base.push(`✦ Labor-Härtung +${tmp} (+${tmp * (item.dmgMin != null ? 6 : 5)} %)`);
+  const hero = item.dmgMin != null ? [loc(m.hero.value), t('inventory.dps')] : item.armor ? [nf(Math.round(item.armor * aMul)), t('inventory.armor')] : null;
   const L = m.legendary;
   return `<article class="it r-${esc(item.rarity)}">${tag ? `<div class="it-tag">${esc(tag)}</div>` : ''}
-    <header><img class="it-pic" alt="" data-uid="${esc(item.uid)}"><div><h4>${esc(m.name)}</h4><p>${esc(rarityName(item))} · ${esc(typeName(item))}${item.hands === 2 ? ` · ${t('item.two_hand')}` : ''}</p></div></header>
+    <header><img class="it-pic" alt="" data-uid="${esc(item.uid)}"><div><h4>${esc(m.name)}${tmp > 0 ? ` +${tmp}` : ''}</h4><p>${esc(rarityName(item))} · ${esc(typeName(item))}${item.hands === 2 ? ` · ${t('item.two_hand')}` : ''}</p></div></header>
     <div class="it-top">${hero ? `<div class="it-hero"><b>${esc(hero[0])}</b><span>${esc(hero[1])}</span></div>` : '<div class="it-hero"></div>'}
       <div class="it-pow"><b>${pw}</b>${delta ? `<i class="${delta > 0 ? 'up' : 'down'}">${delta > 0 ? '+' : '−'}${Math.abs(delta)}</i>` : ''}<span>${t('item.power')}</span></div></div>
     ${base.length ? `<p class="it-base">${base.map(esc).join('<br>')}</p>` : ''}

@@ -81,6 +81,7 @@ export function computeStats(input = {}) {
   addInto(t, input.legacy);     // Freischaltungen der Hauptgeschichte (G.unlocks.heroStats)
   addInto(t, input.settlement); // gebaute Siedlung (settlementStats)
   addInto(t, input.memories);   // Erinnerungen im Resonanzgeflecht (Geschichte, G.talents.memoryStats)
+  addInto(t, input.lab);        // Forschungslabor (Zauber, Schmiede, Gebäude, Vaelith-Magie)
   const mods = new Set(tal.mods);
   for (const b of input.buffs || []) { addInto(t, b.stats); for (const m of b.mods || []) mods.add(m); }
   for (const it of Object.values(equipment)) if (it && it.legendary && it.legendary.mod) mods.add(it.legendary.mod);
@@ -150,6 +151,7 @@ export class StatsSystem {
     G.events.on('item:unequipped', re);
     G.events.on('talents:changed', re);
     G.events.on('player:levelup', re);
+    G.events.on('lab:changed', re);
     // Siedlung: 'settlement:changed' feuert oft (jeder Rohstoff) → nur vormerken, update() vergleicht und rechnet bei Bedarf
     for (const ev of ['settlement:changed', 'buildmode:structureCompleted', 'buildmode:structureDemolished', 'area:enter']) G.events.on(ev, () => { this._townDirty = true; });
     G.events.on('area:enter', () => this.syncCharacter());
@@ -218,6 +220,7 @@ export class StatsSystem {
       starter: !(c && c.gearInit), // pass 3: once the inventory gave the class starter gear as real items, an empty slot is empty
       buffs: this.buffs, extraMods: this.extraMods, memories: G.talents ? G.talents.memoryStats() : null,
       legacy: G.unlocks?.heroStats?.(), settlement: this._town,
+      lab: G.animals?.lab?.heroStats?.() || null,
     });
   }
 

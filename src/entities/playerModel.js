@@ -646,12 +646,13 @@ export class PlayerModel {
     }
 
     const b = this._rideBones;
-    if (this.kit) { this._kitMountPose(b); return; }
+    if (this.kit) { this._kitMountPose(b, mount); return; }
     // Seated straddle pose: thighs angled forward and spread around the mount's barrel, knees bent into stirrups
-    if (b.thighL) b.thighL.rotation.set(-1.12, 0.22, 0.42);
-    if (b.thighR) b.thighR.rotation.set(-1.12, -0.22, -0.42);
-    if (b.shinL) b.shinL.rotation.set(1.15, 0, -0.14);
-    if (b.shinR) b.shinR.rotation.set(1.15, 0, 0.14);
+    const wide = mount?.species?.mountLegSpread || 1;
+    if (b.thighL) b.thighL.rotation.set(-1.12, 0.22 * wide, 0.42 * wide);
+    if (b.thighR) b.thighR.rotation.set(-1.12, -0.22 * wide, -0.42 * wide);
+    if (b.shinL) b.shinL.rotation.set(1.15, 0, -0.14 * wide);
+    if (b.shinR) b.shinR.rotation.set(1.15, 0, 0.14 * wide);
     if (b.footL) b.footL.rotation.set(-0.12, 0, 0);
     if (b.footR) b.footR.rotation.set(-0.12, 0, 0);
 
@@ -674,7 +675,7 @@ export class PlayerModel {
    * nach +Z, links = +X). Unabhängig von den Ruheachsen der Knochen, läuft nach dem Mixer und überschreibt nur Beine
    * (und ohne Angriff/Zauber Oberkörper und Zügelhand).
    */
-  _kitMountPose(b) {
+  _kitMountPose(b, mount) {
     const fig = this.root.children.find((c) => c.name?.startsWith('character_')) || this.root;
     fig.updateMatrixWorld(true);
     const figQ = fig.getWorldQuaternion(_q1);
@@ -689,10 +690,11 @@ export class PlayerModel {
       bone.updateMatrixWorld(true);
     };
     const kid = (bone) => bone?.children.find((c) => c.isBone) || null;
-    aim(b.thighL, b.shinL, 0.42, -0.32, 0.85);
-    aim(b.thighR, b.shinR, -0.42, -0.32, 0.85);
-    aim(b.shinL, b.footL, 0.18, -1, -0.12);
-    aim(b.shinR, b.footR, -0.18, -1, -0.12);
+    const wide = mount?.species?.mountLegSpread || 1;
+    aim(b.thighL, b.shinL, 0.42 * wide, -0.32, 0.85);
+    aim(b.thighR, b.shinR, -0.42 * wide, -0.32, 0.85);
+    aim(b.shinL, b.footL, 0.18 * wide, -1, -0.12);
+    aim(b.shinR, b.footR, -0.18 * wide, -1, -0.12);
     if (this.current) return;      // Angriff/Zauber: Oberkörper gehört der Animation
     const moving = (G.player?.speed || 0) > 0.35;
     if (b.spine) { b.spine.rotateOnWorldAxis(_v3.set(1, 0, 0).applyQuaternion(figQ), moving ? 0.12 : 0.03); b.spine.updateMatrixWorld(true); }

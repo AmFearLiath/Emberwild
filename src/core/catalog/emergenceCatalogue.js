@@ -21,12 +21,13 @@ export const EMERGENCE_CATEGORIES = [
 ];
 
 export const EMERGENCE_ENEMY_TYPES = [
-  { id: 'ghoul',        label: 'Glut-Ghul / Plünderer' },
-  { id: 'ghoulCharred', label: 'Verkohlter Witherling' },
-  { id: 'archer',       label: 'Knochen- / Glut-Schütze' },
-  { id: 'knight',       label: 'Schwarzer Ritter / Gardist' },
-  { id: 'skeleton',     label: 'Skelett-Krieger' },
-  { id: 'brute',        label: 'Schwerer Brecher / Koloss' },
+  { id: 'ghoul',         label: 'Glut-Ghul / Plünderer' },
+  { id: 'ghoulCharred',  label: 'Verkohlter Witherling' },
+  { id: 'archer',        label: 'Knochen- / Glut-Schütze' },
+  { id: 'knight',        label: 'Schwarzer Ritter / Gardist' },
+  { id: 'knightMolten',  label: 'Geschmolzener Koloss / Brecher' },
+  { id: 'shieldbearer',  label: 'Schildwächter' },
+  { id: 'skeleton',      label: 'Knochenjäger (Feind-Skelett)' },
 ];
 
 export const DEFAULT_DIRECTOR_CONFIG = {
@@ -142,7 +143,7 @@ export const DEFAULT_EMERGENCES = [
         kicker: 'Ausbruch · Brutkern',
         title: 'Der Sporen-Hüter erwacht',
         enemies: [
-          { type: 'brute', rank: 'rare', name: 'Ältester Sporenträger', count: 1 },
+          { type: 'shieldbearer', rank: 'rare', name: 'Ältester Sporenträger', count: 1 },
           { type: 'ghoulCharred', rank: 'normal', name: 'Sporen-Brütling', count: 3 },
         ],
       },
@@ -236,7 +237,7 @@ export const DEFAULT_EMERGENCES = [
         kicker: 'Welt-Champion',
         title: 'Der Glut-Koloss von den Auen',
         enemies: [
-          { type: 'brute', rank: 'miniboss', name: 'Glut-Koloss der Tiefe', count: 1 },
+          { type: 'knightMolten', rank: 'miniboss', name: 'Glut-Koloss der Tiefe', count: 1 },
           { type: 'ghoulCharred', rank: 'normal', name: 'Schlacken-Diener', count: 3 },
         ],
       },
@@ -337,7 +338,7 @@ export const DEFAULT_EMERGENCES = [
         kicker: 'Rudel · Leit-Bestie',
         title: 'Der Alpha-Reißer stürzt hervor',
         enemies: [
-          { type: 'brute', rank: 'champion', name: 'Alpha-Glutreißer', count: 1 },
+          { type: 'knightMolten', rank: 'champion', name: 'Alpha-Glutreißer', count: 1 },
           { type: 'ghoul', rank: 'normal', name: 'Rudel-Jäger', count: 2 },
         ],
       },

@@ -1198,7 +1198,7 @@ export function updateMonster(m, dt, M, full) {
     return;
   }
   m.state = 'chase';
-  const prof = PROFILES[m.def.ai] || PROFILES.brute;
+  const prof = PROFILES[m.ai || m.def.ai] || PROFILES.brute;
   prof(m, dt, M);
   if (m.state !== 'attack' && !(m.burrow && m.burrow.phase !== 'up')) locomote(m, M);
   advanceAnim(m, dt);

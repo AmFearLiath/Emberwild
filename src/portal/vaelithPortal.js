@@ -17,9 +17,11 @@ import { vaelithTheme, THEMES } from './vaelithTheme.js';
 import { vaelithSoundscape } from './vaelithSoundscape.js';
 import { vaelithWeatherFX } from './vaelithWeatherFX.js';
 import { VaelithWikiController } from './vaelithWiki.js';
-import { VaelithArchitectController } from './vaelithArchitectPage.js';
+import { VaelithArchitectController, ARCHITECT_MODULES } from './vaelithArchitectPage.js';
+import { VaelithContributeController } from './vaelithContribute.js';
 import { VAELITH_WORLD_ZONES, renderWorldZoneSubpage, findZone, questsOf } from './vaelithWorldZones.js';
 import { vaelithShowcase, SHOWCASE_PAGES } from './vaelithShowcase.js';
+import { authManager } from '../auth/authManager.js';
 import portalDe from '../data/locales/de.js';
 import { itemCatalogue } from '../core/catalog/itemCatalogue.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
@@ -82,6 +84,11 @@ class VaelithPortalApp {
     // Subpage Controllers
     this.wiki = new VaelithWikiController(this);
     this.architect = new VaelithArchitectController(this);
+    this.contribute = new VaelithContributeController(this);
+    this.architectModule = 'hub';
+    this.architectSubArg = null;
+    this.loginTab = 'login';
+    this.portalClientConfig = null;
     this.scrollSpyObserver = null;
 
     // Interactive Teaser Box States
@@ -91,24 +98,29 @@ class VaelithPortalApp {
   }
 
   async init() {
-    // The game's Discord login (implicit grant) returns here because the registered redirect URI is the
-    // portal root. Hand the token on to the game page that started the login instead of dropping it.
+    this.architect.ensurePortalRuntimeEnvironment();
+    // Handle Discord OAuth implicit grant returns (#access_token=...)
     if (window.location.hash.includes('access_token')) {
-      let gamePath = null;
+      let returnTarget = null;
       try {
-        gamePath = sessionStorage.getItem('ew_discord_return') || localStorage.getItem('ew_discord_return');
+        returnTarget = sessionStorage.getItem('ew_discord_return') || localStorage.getItem('ew_discord_return');
         sessionStorage.removeItem('ew_discord_return');
         localStorage.removeItem('ew_discord_return');
       } catch (e) { /* storage blocked */ }
-      const safePath = gamePath && gamePath.startsWith('/') && !gamePath.startsWith('//') ? gamePath : '/play.html';
-      window.location.replace(safePath + window.location.hash);
-      return;
+      if (returnTarget && returnTarget !== '__portal__') {
+        const safePath = returnTarget.startsWith('/') && !returnTarget.startsWith('//') ? returnTarget : '/play.html';
+        window.location.replace(safePath + window.location.hash);
+        return;
+      }
+      // Login was initiated directly from the Portal: let authManager consume the token right here!
+      try { await authManager.init(); } catch (e) { console.warn('[Portal Auth] Discord callback failed:', e); }
+    } else {
+      try { await authManager.init(); } catch (e) { /* optional */ }
     }
-    this.architect.ensurePortalRuntimeEnvironment();
     try { setArtVars(); } catch (e) { /* art vars optional */ }
     vaelithTheme.init();
-    await this.fetchSession();
     await this.fetchServerConfig();
+    await this.fetchSession();
     this.setupListeners();
     this.handleRoute(true);
     window.addEventListener('hashchange', () => this.handleRoute(false));
@@ -116,15 +128,23 @@ class VaelithPortalApp {
 
   async fetchSession() {
     try {
-      const res = await fetch('/api/session');
+      const res = await fetch('/api/session', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        this.currentUser = data.user;
-        return;
+        if (data?.authenticated && data.user) {
+          this.currentUser = data.user;
+          return;
+        }
       }
     } catch (e) {}
 
-    // Fallback: LocalStorage admin session when running via static file server (Python / Live Server)
+    // Local / static hosting fallback: share session seamlessly with authManager (play.html & admin.html)
+    const localUser = authManager.getCurrentUser();
+    if (localUser) {
+      this.currentUser = localUser;
+      return;
+    }
+
     try {
       const raw = localStorage.getItem('emberwild_current_session_v1');
       if (raw) {
@@ -132,7 +152,7 @@ class VaelithPortalApp {
         const usersRaw = localStorage.getItem('emberwild_admin_users_v1');
         if (usersRaw) {
           const users = JSON.parse(usersRaw);
-          this.currentUser = users.find(u => u.id === sess.id) || null;
+          this.currentUser = users.find((u) => u.id === sess.id) || null;
         }
       }
     } catch (err) {}
@@ -140,19 +160,25 @@ class VaelithPortalApp {
 
   async fetchServerConfig() {
     try {
-      const res = await fetch('/api/portal/config');
+      const res = await fetch('/api/portal/config', { cache: 'no-store' });
       if (res.ok) {
         this.serverConfig = await res.json();
-        return;
       }
     } catch (e) {}
 
-    // Fallback: Default client-side portal config if backend server is not running on same origin
-    this.serverConfig = {
-      version: 1,
-      defaultTheme: 'veil',
-      gameAccess: { policy: 'public' },
-    };
+    if (!this.serverConfig) {
+      this.serverConfig = {
+        version: 1,
+        defaultTheme: 'veil',
+        gameAccess: { policy: 'public' },
+      };
+    }
+
+    // Also load static config.json for client-side Discord OAuth fallback on static/PHP webhosting
+    try {
+      const cfgRes = await fetch('config.json', { cache: 'no-store' });
+      if (cfgRes.ok) this.portalClientConfig = await cfgRes.json();
+    } catch (e) {}
   }
 
   setupListeners() {
@@ -178,11 +204,25 @@ class VaelithPortalApp {
     const subParam = parts[1] || null;
 
     // Clean up previous view loops if switching away
-    if (mainRoute !== 'architect' && this.architect.isStudioMounted) {
-      this.architect.unmountStudio();
+    if (this.activeView === 'architect') {
+      if (mainRoute !== 'architect' || subParam !== 'studio') {
+        this.architect.unmountStudio();
+      } else {
+        this.architect.stopAudioDemo(false);
+      }
     }
     if (this.activeView === 'showcase') vaelithShowcase.unmount();
     this.wiki.hideTooltip();
+
+    if (mainRoute === 'contribute' || mainRoute === 'mithelfen') {
+      this.activeView = 'contribute';
+      this.activeSection = 'contribute';
+      this.stopHeroSlideshow();
+      vaelithWeatherFX.unmount();
+      this.render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
 
     if (mainRoute === 'spiel') {
       this.activeView = 'showcase';
@@ -213,13 +253,20 @@ class VaelithPortalApp {
     }
 
     if (mainRoute === 'architect') {
+      const modKey = ['buildings', 'dungeons', 'audio', 'studio'].includes(subParam) ? subParam : 'hub';
+      const extraArg = parts[2] ? decodeURIComponent(parts[2]) : null;
       this.activeView = 'architect';
       this.activeSection = 'architect';
+      this.architectModule = modKey;
+      this.architectSubArg = extraArg;
       this.stopHeroSlideshow();
       vaelithWeatherFX.unmount();
-      this.render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      this.architect.mountStudioInPage(subParam);
+      this.architect.prepareModule(modKey).then(() => {
+        if (this.activeView !== 'architect' || this.architectModule !== modKey) return;
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        this.architect.mountActiveModule(modKey, extraArg);
+      });
       return;
     }
 
@@ -358,7 +405,9 @@ class VaelithPortalApp {
     if (this.activeView === 'archives') {
       mainHtml = `<main class="v-portal-viewport v-subpage-viewport" id="v-wiki-mount">${this.wiki.renderWikiLayout()}</main>`;
     } else if (this.activeView === 'architect') {
-      mainHtml = `<main class="v-portal-viewport v-subpage-viewport">${this.architect.renderArchitectSubpage()}</main>`;
+      mainHtml = `<main class="v-portal-viewport v-subpage-viewport">${this.architect.renderArchitectView(this.architectModule)}</main>`;
+    } else if (this.activeView === 'contribute') {
+      mainHtml = `<main class="v-portal-viewport v-subpage-viewport" id="v-contrib-mount">${this.contribute.render()}</main>`;
     } else if (this.activeView === 'zone') {
       mainHtml = `<main class="v-portal-viewport v-subpage-viewport">${renderWorldZoneSubpage(this.activeZoneId)}</main>`;
     } else if (this.activeView === 'showcase') {
@@ -375,12 +424,15 @@ class VaelithPortalApp {
       `;
     }
 
+    const hideFooter = this.activeView === 'architect' && this.architectModule === 'studio';
+
     root.innerHTML = `
       ${this.renderHeader()}
       ${mainHtml}
-      ${this.activeView === 'architect' ? '' : this.renderFooter()}
+      ${hideFooter ? '' : this.renderFooter()}
       ${this.renderFloatingControls()}
       ${this.renderLaunchModal()}
+      ${this.renderLoginModal()}
     `;
 
     this.bindInteractiveElements();
@@ -388,6 +440,8 @@ class VaelithPortalApp {
     if (this.activeView === 'archives') {
       const wikiMount = document.getElementById('v-wiki-mount');
       if (wikiMount) this.wiki.bindEvents(wikiMount);
+    } else if (this.activeView === 'contribute') {
+      this.contribute.bindEvents();
     } else if (this.activeView === 'home') {
       this.initHeroSlideshowAndWeather();
       this.setupScrollSpy();
@@ -403,25 +457,8 @@ class VaelithPortalApp {
     return `
       <header class="v-portal-header">
         <div class="v-header-container">
-          <a href="#/awakening" class="v-brand" onclick="window.vaelithPortal.navigateTo('awakening'); return false;">
-            <div class="v-brand-symbol">
-              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="20" cy="20" r="18" stroke="url(#gold-grad)" stroke-width="1.5" />
-                <path d="M20 4L34 20L20 36L6 20Z" stroke="#2ed3c6" stroke-width="1.8" fill="rgba(46,211,198,0.12)" />
-                <circle cx="20" cy="20" r="4.5" fill="#ffe4a0" />
-                <defs>
-                  <linearGradient id="gold-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#D4B879" />
-                    <stop offset="0.5" stop-color="#A67C31" />
-                    <stop offset="1" stop-color="#5A421B" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <div class="v-brand-text">
-              <span class="v-brand-title">VAELITH</span>
-              <span class="v-brand-sub">The Fractured Veil</span>
-            </div>
+          <a href="#/awakening" class="v-brand" aria-label="Emberwild Startseite" onclick="window.vaelithPortal.navigateTo('awakening'); return false;">
+            <img src="assets/logo/logo_text.png" alt="Emberwild" class="v-brand-logo-img" />
           </a>
 
           <nav>
@@ -451,19 +488,29 @@ class VaelithPortalApp {
               <li>
                 <a href="#/archives" class="v-nav-link ${this.activeSection === 'archives' ? 'active' : ''}" data-nav="archives">
                   <span class="v-nav-link-main">${vaelithI18n.tp('nav.archives')}</span>
-                  <span class="v-nav-link-sub">Die Wiki (Unterseite)</span>
+                  <span class="v-nav-link-sub">Die Wiki</span>
                 </a>
               </li>
-              <li>
+              <li class="vs-nav-item">
                 <a href="#/architect" class="v-nav-link ${this.activeSection === 'architect' ? 'active' : ''}" data-nav="architect">
                   <span class="v-nav-link-main">${vaelithI18n.tp('nav.architect')}</span>
-                  <span class="v-nav-link-sub">3D-Studio (Unterseite)</span>
+                  <span class="v-nav-link-sub">Editoren & Demos ▾</span>
+                </a>
+                <div class="vs-nav-drop">
+                  <a href="#/architect" class="vs-nav-drop-all">🏛️ Übersicht: The Architect</a>
+                  ${ARCHITECT_MODULES.map((m) => `<a href="#/architect/${m.id}"><span>${m.icon}</span>${m.title}<small>Demo</small></a>`).join('')}
+                </div>
+              </li>
+              <li>
+                <a href="#/contribute" class="v-nav-link ${this.activeSection === 'contribute' ? 'active' : ''}" data-nav="contribute">
+                  <span class="v-nav-link-main">Mithelfen</span>
+                  <span class="v-nav-link-sub">Content erstellen</span>
                 </a>
               </li>
               <li>
                 <a href="#/sanctuary" class="v-nav-link ${this.activeSection === 'sanctuary' ? 'active' : ''}" data-nav="sanctuary">
                   <span class="v-nav-link-main">The Sanctuary</span>
-                  <span class="v-nav-link-sub">Multiplayer & Nexus</span>
+                  <span class="v-nav-link-sub">Multiplayer</span>
                 </a>
               </li>
             </ul>
@@ -531,10 +578,10 @@ class VaelithPortalApp {
                 </div>
               </div>
             ` : `
-              <a href="/api/auth/discord/login" class="v-btn-login-header" id="btn-login-header" title="Mit Discord anmelden">
+              <button type="button" class="v-btn-login-header" id="btn-login-header" title="Anmelden oder Konto erstellen">
                 <span>🔑</span>
                 <span>Anmelden</span>
-              </a>
+              </button>
             `}
 
             <button class="v-mobile-toggle" id="btn-mobile-menu">☰</button>
@@ -1097,8 +1144,8 @@ class VaelithPortalApp {
 
               <div class="v-gc-footer">
                 <button class="v-btn-launch" style="width:100%; justify-content:center;" onclick="window.vaelithPortal.navigateTo('architect')">
-                  <span>🏰</span>
-                  <span>The Architect (3D-Studio) jetzt starten →</span>
+                  <span>🏛️</span>
+                  <span>The Architect: 3D-, Dungeon- & Audio-Demos öffnen →</span>
                 </button>
               </div>
             </div>
@@ -1164,17 +1211,17 @@ class VaelithPortalApp {
       <footer class="v-portal-footer">
         <div class="v-container">
           <div class="v-footer-content">
-            <div class="v-brand" onclick="window.vaelithPortal.navigateTo('awakening')">
-              <span class="v-brand-title">VAELITH</span>
-              <span class="v-brand-sub">The Fractured Veil</span>
-            </div>
+            <a href="#/awakening" class="v-brand" onclick="window.vaelithPortal.navigateTo('awakening'); return false;">
+              <img src="assets/logo/logo_text.png" alt="Emberwild" class="v-brand-logo-img v-brand-logo-footer" />
+            </a>
 
-            <div style="display:flex; gap:24px; font-size:13px; flex-wrap:wrap;">
+            <div style="display:flex; gap:20px; font-size:13px; flex-wrap:wrap;">
               <a href="#/awakening" style="color:var(--v-text-secondary); text-decoration:none;">The Awakening</a>
               <a href="#/world" style="color:var(--v-text-secondary); text-decoration:none;">The World</a>
-              <a href="#/spiel" style="color:var(--v-text-secondary); text-decoration:none;">The Game (Das Spiel)</a>
-              <a href="#/archives" style="color:var(--v-text-secondary); text-decoration:none;">The Archives (Wiki)</a>
-              <a href="#/architect" style="color:var(--v-text-secondary); text-decoration:none;">The Architect (3D-Studio)</a>
+              <a href="#/spiel" style="color:var(--v-text-secondary); text-decoration:none;">The Game</a>
+              <a href="#/archives" style="color:var(--v-text-secondary); text-decoration:none;">The Archives</a>
+              <a href="#/architect" style="color:var(--v-text-secondary); text-decoration:none;">The Architect</a>
+              <a href="#/contribute" style="color:var(--v-accent-energy); text-decoration:none;">Mithelfen</a>
               <a href="#/sanctuary" style="color:var(--v-text-secondary); text-decoration:none;">The Sanctuary</a>
               <a href="admin.html" style="color:var(--v-pale-gold); text-decoration:none;">Admin-Suite</a>
             </div>
@@ -1219,6 +1266,126 @@ class VaelithPortalApp {
         </div>
       </div>
     `;
+  }
+
+  renderLoginModal() {
+    const isReg = this.loginTab === 'register';
+    return `
+      <div class="v-modal-backdrop" id="login-modal-backdrop">
+        <div class="v-launch-modal v-portal-login-modal ewk-sanctuary">
+          <button type="button" class="ewk-sanctuary-close" id="btn-close-login-modal">×</button>
+          <div class="ewk-sanctuary-inner">
+            <div class="ewk-sanctuary-head">
+              <div class="fl l"></div>
+              <div class="ewk-s-plaque">Reichskonto & Anmeldung</div>
+              <div class="fl"></div>
+            </div>
+
+            <button type="button" class="v-login-discord-btn" id="btn-portal-discord-login" style="margin-top:14px;">
+              <span>💬</span>
+              <span>Mit Discord anmelden</span>
+            </button>
+
+            <div class="v-login-divider">oder mit Reichskonto</div>
+
+            <div class="v-login-tabs">
+              <button type="button" class="v-login-tab ${!isReg ? 'active' : ''}" id="v-ltab-login">Anmelden</button>
+              <button type="button" class="v-login-tab ${isReg ? 'active' : ''}" id="v-ltab-register">Registrieren</button>
+            </div>
+
+            <div class="v-login-error" id="v-login-error"></div>
+
+            <form id="v-portal-login-form">
+              <div class="v-login-field">
+                <label for="v-login-user">Benutzername</label>
+                <input type="text" id="v-login-user" autocomplete="username" placeholder="Name deines Kontos" required />
+              </div>
+              <div class="v-login-field" id="v-login-email-row" style="display:${isReg ? 'block' : 'none'};">
+                <label for="v-login-email">E-Mail (optional)</label>
+                <input type="email" id="v-login-email" autocomplete="email" placeholder="name@reich.de" />
+              </div>
+              <div class="v-login-field">
+                <label for="v-login-pass">Passwort</label>
+                <input type="password" id="v-login-pass" autocomplete="${isReg ? 'new-password' : 'current-password'}" placeholder="••••••••" required />
+              </div>
+              <div class="v-login-field" id="v-login-pass2-row" style="display:${isReg ? 'block' : 'none'};">
+                <label for="v-login-pass2">Passwort wiederholen</label>
+                <input type="password" id="v-login-pass2" autocomplete="new-password" placeholder="••••••••" />
+              </div>
+
+              <button type="submit" class="ewk-btn primary" id="v-login-submit" style="width:100%; margin-top:6px;">
+                ${isReg ? 'Konto erstellen & anmelden' : 'Anmelden'}
+              </button>
+            </form>
+
+            <p class="v-login-note">
+              Deine Anmeldung gilt nahtlos für das Webportal, das Spiel und freigeschaltete Werkzeuge.
+            </p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  openLoginModal(tab = 'login') {
+    this.loginTab = tab;
+    const bd = document.getElementById('login-modal-backdrop');
+    if (bd) {
+      this._syncLoginTabUI();
+      bd.classList.add('open');
+      setTimeout(() => document.getElementById('v-login-user')?.focus(), 80);
+    }
+    if (this.soundActive) vaelithSoundscape.playStoneClick();
+  }
+
+  closeLoginModal() {
+    document.getElementById('login-modal-backdrop')?.classList.remove('open');
+  }
+
+  _syncLoginTabUI() {
+    const isReg = this.loginTab === 'register';
+    document.getElementById('v-ltab-login')?.classList.toggle('active', !isReg);
+    document.getElementById('v-ltab-register')?.classList.toggle('active', isReg);
+    const em = document.getElementById('v-login-email-row');
+    const p2 = document.getElementById('v-login-pass2-row');
+    const sub = document.getElementById('v-login-submit');
+    const err = document.getElementById('v-login-error');
+    if (em) em.style.display = isReg ? 'block' : 'none';
+    if (p2) p2.style.display = isReg ? 'block' : 'none';
+    if (sub) sub.textContent = isReg ? 'Konto erstellen & anmelden' : 'Anmelden';
+    if (err) { err.textContent = ''; err.classList.remove('show'); }
+  }
+
+  async startPortalDiscordLogin() {
+    // 1. If the Vaelith Node server is running with Discord OAuth configured, use the server flow
+    if (this.serverConfig?.discord?.loginAvailable) {
+      window.location.href = `/api/auth/discord/login?mode=login&return=${encodeURIComponent('/')}`;
+      return;
+    }
+
+    // 2. Static / PHP hosting fallback: Discord Implicit Grant (returns cleanly to this portal!)
+    const dcCfg = this.portalClientConfig?.discord || {};
+    const clientId = String(dcCfg.clientId || '').trim();
+    if (!clientId) {
+      const err = document.getElementById('v-login-error');
+      if (err) {
+        err.textContent = 'Discord-Anmeldung ist auf diesem Server nicht hinterlegt. Nutze bitte dein Reichskonto unten (Anmelden / Registrieren).';
+        err.classList.add('show');
+      }
+      return;
+    }
+
+    const isLocalHost = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname);
+    const cfgRedirect = dcCfg.redirectUri && !(!isLocalHost && /localhost|127\.0\.0\.1/i.test(dcCfg.redirectUri))
+      ? dcCfg.redirectUri
+      : '';
+    const redirectUri = encodeURIComponent(cfgRedirect || `${window.location.origin}/`);
+    const scope = encodeURIComponent(dcCfg.scope || 'identify email');
+    try {
+      sessionStorage.setItem('ew_discord_return', '__portal__');
+      localStorage.setItem('ew_discord_return', '__portal__');
+    } catch (e) {}
+    window.location.href = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&redirect_uri=${redirectUri}&response_type=token&scope=${scope}`;
   }
 
   // ---------------------------------------------------------------------------
@@ -1326,6 +1493,7 @@ class VaelithPortalApp {
       try {
         await fetch('/api/auth/logout', { method: 'POST', headers: { 'x-vaelith-request': '1' } });
       } catch (e) {}
+      try { authManager.logout(); } catch (e) {}
       localStorage.removeItem('emberwild_current_session_v1');
       this.currentUser = null;
       this.closeProfileFlyout();
@@ -1345,6 +1513,43 @@ class VaelithPortalApp {
     document.getElementById('btn-sanctuary-launch-game')?.addEventListener('click', () => this.openLaunchModal());
     document.getElementById('btn-close-launch-modal')?.addEventListener('click', () => this.closeLaunchModal());
     document.getElementById('btn-cancel-launch')?.addEventListener('click', () => this.closeLaunchModal());
+
+    // Portal Login Modal bindings (works on Node AND static/PHP webhosting without 404!)
+    document.getElementById('btn-login-header')?.addEventListener('click', () => this.openLoginModal('login'));
+    document.getElementById('btn-close-login-modal')?.addEventListener('click', () => this.closeLoginModal());
+    document.getElementById('login-modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'login-modal-backdrop') this.closeLoginModal();
+    });
+    document.getElementById('v-ltab-login')?.addEventListener('click', () => { this.loginTab = 'login'; this._syncLoginTabUI(); });
+    document.getElementById('v-ltab-register')?.addEventListener('click', () => { this.loginTab = 'register'; this._syncLoginTabUI(); });
+    document.getElementById('btn-portal-discord-login')?.addEventListener('click', () => this.startPortalDiscordLogin());
+    document.getElementById('v-portal-login-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('v-login-error');
+      const showErr = (msg) => { if (err) { err.textContent = msg; err.classList.add('show'); } };
+      if (err) err.classList.remove('show');
+      const username = document.getElementById('v-login-user')?.value?.trim() || '';
+      const password = document.getElementById('v-login-pass')?.value || '';
+      if (!username || !password) return showErr('Bitte Benutzername und Passwort eingeben.');
+      try {
+        await authManager.init();
+        let user = null;
+        if (this.loginTab === 'register') {
+          const pass2 = document.getElementById('v-login-pass2')?.value || '';
+          if (password !== pass2) return showErr('Die Passwörter stimmen nicht überein.');
+          const email = document.getElementById('v-login-email')?.value?.trim() || '';
+          user = await authManager.register(username, password, { email, role: 'player' });
+        } else {
+          user = await authManager.login(username, password);
+        }
+        this.currentUser = user;
+        this.closeLoginModal();
+        this.render();
+        this.architect.showPortalToast(`Willkommen, ${user.displayName || user.username}!`);
+      } catch (ex) {
+        showErr(ex?.message || 'Anmeldung fehlgeschlagen.');
+      }
+    });
 
     // Hero Slideshow controls
     document.getElementById('v-slide-prev')?.addEventListener('click', () => {

@@ -109,7 +109,13 @@ export function sheet(c, opts = {}) {
   const sp = speciesOf(c), role = roleOf(c), g = c.genetics, H = opts.hero || hero();
   const gear = opts.gear === null ? {} : role === 'mount' ? getMountEquipmentStats(opts.gear || G.animals?.getMountEquipment?.() || {}) : role === 'pet' ? getPetEquipmentStats(opts.gear || G.animals?.getPetEquipment?.() || {}) : {};
   const bond = bondLevel(c), fed = isFed(c), mix = mixOf(c), m = {};
-  for (const id of g.mutations) { const k = GRADE_K[gradeOf(c, id)]; for (const s in MUT_STATS[id]) m[s] = (m[s] || 0) + MUT_STATS[id][s] * k; }
+  const labRef = G.animals?.lab || null;
+  for (const id of g.mutations) {
+    const masteryMul = labRef?.mutMasteryMul ? labRef.mutMasteryMul(id) : 1;
+    const k = GRADE_K[gradeOf(c, id)] * masteryMul;
+    for (const s in MUT_STATS[id]) m[s] = (m[s] || 0) + MUT_STATS[id][s] * k;
+  }
+  const compB = role === 'pet' && labRef?.companionBonus ? labRef.companionBonus() : {};
   const mx = mix?.stats || {};
   const parts = { life: [], speed: [], energy: [], power: [], armor: [] };
   const mul = (stat, list) => {
@@ -118,14 +124,14 @@ export function sheet(c, opts = {}) {
     return v;
   };
   const tier = c.tier - 1, rar = (RARITY_K[c.rarity] - 1) * 100, gene = (v) => (v - 1) * 100;
-  const life = mul('life', [['tier', tier * 12], ['rarity', rar], ['genes', gene(g.stamina * (0.65 + 0.35 * g.size))], ['train', c.train.life * 3], ['mutation', m.life], ['mix', mx.life], ['bond', bond * 2], ['gear', (gear.lifePct || 0) + (gear.armorBonus || 0) / 2], ['fed', fed ? 5 : 0]]);
-  const power = mul('power', [['tier', tier * 12], ['rarity', rar], ['genes', gene(g.strength)], ['train', c.train.power * 3], ['mutation', m.power], ['mix', mx.power], ['bond', bond * 2], ['gear', gear.powerPct]]);
+  const life = mul('life', [['tier', tier * 12], ['rarity', rar], ['genes', gene(g.stamina * (0.65 + 0.35 * g.size))], ['train', c.train.life * 3], ['mutation', m.life], ['mix', mx.life], ['bond', bond * 2], ['gear', (gear.lifePct || 0) + (gear.armorBonus || 0) / 2], ['fed', fed ? 5 : 0], ['train', compB.lifePct || 0]]);
+  const power = mul('power', [['tier', tier * 12], ['rarity', rar], ['genes', gene(g.strength)], ['train', c.train.power * 3], ['mutation', m.power], ['mix', mx.power], ['bond', bond * 2], ['gear', gear.powerPct], ['train', compB.dmgPct || 0]]);
   const energy = mul('energy', [['tier', (ANIMAL_TIERS[c.tier]?.staminaBonus || 0) / 2], ['genes', gene(g.stamina)], ['train', c.train.energy * 4], ['bond', bond * 2], ['gear', gear.staminaBonus]]);
   const quick = mul('speed', [['tier', (ANIMAL_TIERS[c.tier]?.speedBonus || 0) * 100], ['rarity', ((ANIMAL_RARITIES[c.rarity]?.speedMul || 1) - 1) * 100], ['genes', gene(g.speed)], ['train', c.train.speed * 1.5], ['mutation', m.speed], ['mix', mx.speed], ['gear', gear.speedBonusPct]]);
   const S = { role, parts, mix, fed, bond, gear, size: g.size * (1 + (m.size || 0) / 100) };
   S.energy = Math.round(100 * energy);
-  S.regen = 7 * (1 + ((m.regen || 0) + (mx.regen || 0) + (gear.sprintRechargePct || 0) + (fed ? 15 : 0)) / 100);
-  const armor = (m.armor || 0) + (mx.armor || 0), worn = gear.armorPct || 0;
+  S.regen = 7 * (1 + ((m.regen || 0) + (mx.regen || 0) + (gear.sprintRechargePct || 0) + (fed ? 15 : 0) + (compB.energyRegenPct || 0)) / 100);
+  const armor = (m.armor || 0) + (mx.armor || 0) + (compB.armorPct || 0), worn = gear.armorPct || 0;
   if (armor) parts.armor.push({ k: 'mutation', p: armor });
   if (role === 'mount') {
     S.life = Math.max(1, Math.round(H.hp * 0.8 * (sp.baseHp / 220) * life));
@@ -145,7 +151,7 @@ export function sheet(c, opts = {}) {
     S.armor = clamp(22 + tier * 4 + armor + worn, 0, 75);
     S.guard = 0;
     if (worn) parts.armor.push({ k: 'gear', p: worn });
-    S.lootRange = 16 + (gear.lootRange || 0);
+    S.lootRange = 16 + (gear.lootRange || 0) + (compB.lootRange || 0);
   }
   S.power = Math.max(1, Math.round(H.hit * S.powerPct / 100));
   S.rating = Math.round(40 * (life + power + energy * 0.6 + Math.min(quick, 4) * 0.8) + strainOf(c) * 6);

@@ -33,10 +33,18 @@ export const ICON = {
   sample: svg('<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>'),
   essence: svg('<path d="m12 3 6 8-6 10L6 11z"/><path d="M6 11h12"/>'),
   gold: svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.500 10h4a1.500 1.500 0 0 1 0 3h-3a1.500 1.500 0 0 0 0 3h4"/>'),
+  wood: svg('<path d="M4 15 17 5a3 3 0 0 1 3 4L7 19a2.5 2.5 0 0 1-3-4z"/><circle cx="18" cy="7" r="1.2"/>'),
+  stone: svg('<path d="m5 18 2-9 6-4 6 5-2 8z"/>'),
+  iron: svg('<path d="m4 17 3-6h10l3 6zM7 11l2-4h6l2 4"/>'),
   know: svg('<path d="M4 5c3-1 6 0 8 2 2-2 5-3 8-2v13c-3-1-6 0-8 2-2-2-5-3-8-2z"/><path d="M12 7v13"/>'),
   train: svg('<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>'),
   mutate: svg('<path d="M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9M8.500 6h7M8.500 18h7"/>'),
   breed: svg('<circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><path d="M12 12v8M9 17h6"/>'),
+  companion: svg('<path d="M12 3 5 6v5c0 4.8 3 8.2 7 10 4-1.8 7-5.2 7-10V6z"/><path d="M9.5 11.5 11.5 13.5 15 9.5"/>'),
+  buildings: svg('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-5h6v5M9 12h.01M15 12h.01"/>'),
+  forge: svg('<path d="M4 14h16v3H4zM6 17l-1 4h14l-1-4M13 4l6 6-3 3-6-6zM10 10l-4 4"/>'),
+  spells: svg('<path d="m12 3 2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z"/>'),
+  vaelith: svg('<circle cx="12" cy="12" r="9"/><path d="m12 4 6 8-6 8-6-8z"/><circle cx="12" cy="12" r="2.2"/>'),
   stats: svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
   gear: svg('<path d="M4 8c4-3 12-3 16 0l-2 5c-3 1-9 1-12 0zM8 13v5M16 13v5M6 18h4M14 18h4"/>'),
   bags: svg('<path d="M6 9h12l1 11H5zM9 9V6a3 3 0 0 1 6 0v3M5 13h14"/>'),
@@ -72,11 +80,13 @@ export function mutText(c, m) {
 }
 
 /** Kosten mit roter Schrift, wo etwas fehlt. */
+const RES_LABEL = { samples: 'Proben', essence: 'Essenz', food: 'Nahrung', gold: 'Gold', wood: 'Holz', stone: 'Stein', iron: 'Eisen' };
 export function costRow(cost) {
   const out = el('span', { class: 'cost' });
-  for (const k of ['samples', 'essence', 'food', 'gold']) if (cost?.[k]) {
+  for (const k of ['samples', 'essence', 'food', 'wood', 'stone', 'iron', 'gold']) if (cost?.[k]) {
     const miss = k === 'samples' ? lab.samples < cost[k] : !G.settlement?.canAfford?.({ [k]: cost[k] });
-    out.append(el('span', { class: `c-${k}${miss ? ' miss' : ''}`, title: tl(`res.${k}`), html: `${ICON[k === 'samples' ? 'sample' : k]}<b>${fmt(cost[k])}</b>` }));
+    const tip = k === 'wood' || k === 'stone' || k === 'iron' ? RES_LABEL[k] : (tl(`res.${k}`) || RES_LABEL[k]);
+    out.append(el('span', { class: `c-${k}${miss ? ' miss' : ''}`, title: tip, html: `${ICON[k === 'samples' ? 'sample' : k] || ''}<b>${fmt(cost[k])}</b>` }));
   }
   return out;
 }
@@ -143,7 +153,7 @@ export function fitText(node, text, max, big, small) {
  */
 export class BeastWindow {
   constructor(id, theme, action) {
-    loadCSS('beasts', './src/ui/styles/beasts.css?v=3');
+    loadCSS('beasts', './src/ui/styles/beasts.css?v=4');
     setArtVars(); setBeastArt();
     this.id = id; this.action = action;
     this.stage = new BeastStage(theme);

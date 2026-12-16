@@ -26,17 +26,19 @@ function add(out, key, v) {
 export function itemStats(item) {
   const out = {};
   if (!item || isBroken(item)) return out;
-  if (item.armor) add(out, 'armor', item.armor);
+  const temperMul = 1 + Math.max(0, Math.min(10, item.temper || 0)) * 0.05;
+  if (item.armor) add(out, 'armor', Math.round(item.armor * temperMul));
   if (item.blockChance) add(out, 'blockChance', item.blockChance);
-  for (const im of item.implicits || []) add(out, im.stat, im.value);
+  for (const im of item.implicits || []) add(out, im.stat, im.value * temperMul);
   for (const a of item.affixes || []) {
     const def = AFFIX_BY_ID[a.id];
     if (!def) continue;
+    const val = a.value * temperMul;
     if (a.id === 'dmgFlat') {
-      add(out, 'dmgFlatMin', a.value);
-      add(out, 'dmgFlatMax', flatDmgMax(a.value));
+      add(out, 'dmgFlatMin', val);
+      add(out, 'dmgFlatMax', flatDmgMax(val));
     } else {
-      add(out, def.stat, a.value);
+      add(out, def.stat, val);
     }
   }
   return out;
@@ -58,7 +60,8 @@ export function equipmentStats(equipment) {
 export function weaponDamage(item) {
   if (!item || item.dmgMin == null) return null;
   const f = isBroken(item) ? 0.5 : 1;
-  const min = item.dmgMin * f, max = item.dmgMax * f, aps = item.aps;
+  const temperMul = 1 + Math.max(0, Math.min(10, item.temper || 0)) * 0.06;
+  const min = item.dmgMin * f * temperMul, max = item.dmgMax * f * temperMul, aps = item.aps;
   return { min, max, aps, dps: (min + max) / 2 * aps };
 }
 
@@ -109,7 +112,8 @@ export function itemPower(item) {
     q = sum / affixes.length;
   }
   const rm = (POWER_RARITY[item.rarity] ?? 0.5) + 0.03 * affixes.length + (item.legendary ? 0.05 : 0);
-  return Math.round((item.ilvl || 1) * 10 * rm * (0.92 + 0.16 * q));
+  const temperK = 1 + Math.max(0, Math.min(10, item.temper || 0)) * 0.05;
+  return Math.round((item.ilvl || 1) * 10 * rm * (0.92 + 0.16 * q) * temperK);
 }
 
 /** Number of equipment positions counted by gearPower (two ring slots). */

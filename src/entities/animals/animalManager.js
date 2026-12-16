@@ -623,23 +623,33 @@ export class AnimalManager {
   /** Favoriten stehen in jeder Liste oben und lassen sich nicht abgeben. */
   toggleFav(id) { const c = this.creature(id); if (!c) return false; c.fav = !c.fav; G.save?.autosave?.('stables'); G.events?.emit?.('stables:updated'); return c.fav; }
 
-  breedingStatus(a, b, catalyst = false) {
+  breedingStatus(a, b, catalyst = false, opts = {}) {
     const knowledge = Math.min(lab.know(a?.speciesId), lab.know(b?.speciesId));
     const legacy = !G.character?.unlocks?.campaign || G.character.unlocks.all;
     const lock = (id) => G.unlocks?.lock?.(id), why = (k, p) => G.t(`lab.why.${k}`, p);
     const tier = legacy || (knowledge >= 5 && !lock('breed4')) ? 4 : knowledge >= 2 ? 3 : 2;
-    const cost = { food: knowledge >= 4 ? 6 : 8, essence: catalyst ? 5 : 0 };
+    const hasFocus = !!opts.focusMut;
+    const hasBoost = !!(hasFocus && opts.boostGrade);
+    const cost = {
+      food: knowledge >= 4 ? 6 : 8,
+      essence: (catalyst ? 5 : 0) + (hasFocus ? 10 : 0) + (hasBoost ? 18 : 0),
+      ...(hasFocus ? { samples: 2 + (hasBoost ? 3 : 0) } : {}),
+    };
     const reason = lock('breed') || (catalyst && (lock('catalyst') || (!legacy && knowledge < 3 && why('both3')))) ||
       (this.getStabledAnimals().length >= STABLE_MAX && why('stable_full', { n: STABLE_MAX })) || lab.short(cost) || null;
     return { tier, cost, reason };
   }
 
-  breedStabled(idA, idB, catalyst = false) {
+  breedStabled(idA, idB, catalyst = false, opts = {}) {
     const a = this.creature(idA), b = this.creature(idB);
     if (!a || !b || a === b) return null;
-    const plan = lab.forecast(a, b, catalyst);
+    const plan = lab.forecast(a, b, catalyst, opts);
     if (plan.reason) return null;
-    const { genetics, newMutation } = breedCreatures(a, b, { fresh: plan.fresh });
+    const { genetics, newMutation } = breedCreatures(a, b, {
+      fresh: plan.fresh,
+      focusMut: plan.focusMut,
+      boostGrade: plan.boostGrade,
+    });
     const pool = ['common', 'magic', 'rare', 'legendary', 'unique'], best = Math.max(pool.indexOf(a.rarity), pool.indexOf(b.rarity));
     const speciesId = Math.random() < 0.5 ? a.speciesId : b.speciesId;
     const c = norm({
@@ -649,7 +659,9 @@ export class AnimalManager {
       genetics: genetics.toJSON(), train: plan.train, bond: 50, bornAt: Date.now(), sampleAt: Date.now(),
     });
     c.tier = Math.max(c.tier, Math.min(a.tier, b.tier));
-    G.settlement.spendResources(plan.cost);
+    if (plan.cost.samples) lab.state.samples = Math.max(0, lab.state.samples - plan.cost.samples);
+    const resCost = { food: plan.cost.food, essence: plan.cost.essence, gold: plan.cost.gold };
+    G.settlement.spendResources(resCost);
     this.getStabledAnimals().push(c);
     lab.addSamples(1, true);
     const found = lab.note(c);

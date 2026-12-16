@@ -1477,18 +1477,19 @@ export class SettlementManager {
     const guardBonus = cfg?.safety?.guardBonus ?? 15;
     const defPct = Math.min(100, Math.round((defenseScore / defTarget) * 55 + guards * guardBonus + bastionLv * 12));
     const W = Math.max(10, Math.min(100, defPct));
-    m.safety = W;
+    const bLab = G.animals?.lab?.buildingBonus?.() || {};
+    m.safety = Math.min(100, W + (bLab.safetyBonus || 0));
 
     // 4. Hoffnung & Gemeinschaft (H)
     const tavernLv = this.getBuildingLevel('grand_tavern');
     const tavernBonus = tavernLv * (cfg?.hope?.tavernLevelBonus ?? 25);
     const townTier = this.getTownTier().tier;
-    const H = Math.max(15, Math.min(100, Math.round(30 + tavernBonus + townTier * 8)));
+    const H = Math.max(15, Math.min(100, Math.round(30 + tavernBonus + townTier * 8 + (bLab.moraleBonus || 0))));
     m.hope = H;
 
     // Overall Morale
     const weights = cfg?.weights || { satiety: 0.35, rest: 0.25, safety: 0.20, hope: 0.20 };
-    const overall = (this.getState().questMorale || 0) + Math.round(weights.satiety * S + weights.rest * E + weights.safety * W + weights.hope * H);
+    const overall = (this.getState().questMorale || 0) + Math.round(weights.satiety * S + weights.rest * E + weights.safety * m.safety + weights.hope * H);
     const prevTierId = m.tierId;
 
     m.overall = Math.max(0, Math.min(100, overall));
@@ -1570,7 +1571,14 @@ export class SettlementManager {
     if (out.food > 0 && G.character?.quests?.theAshHarvest?.state === 'done' && !this.getBuildingConfig('ember_farm').paused) {
       out.food += Math.min(3, this.getBuildingLevel('ember_farm'));
     }
-    out.gold = Math.round((out.gold || 0) * (1 + (G.unlocks?.bonus('settlementGoldPct') || 0) / 100));
+    const bLab = G.animals?.lab?.buildingBonus?.() || {};
+    const prodMul = 1 + (bLab.prodPct || 0) / 100;
+    if (prodMul > 1) {
+      for (const k of ['wood', 'stone', 'iron', 'essence', 'food']) {
+        if (out[k] > 0) out[k] = Math.round(out[k] * prodMul);
+      }
+    }
+    out.gold = Math.round((out.gold || 0) * (1 + ((G.unlocks?.bonus('settlementGoldPct') || 0) + (bLab.goldPct || 0)) / 100));
     return out;
   }
 

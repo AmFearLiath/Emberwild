@@ -121,16 +121,20 @@ export class Companion {
     this.model = null; this.actor = null; this.brain = null;
   }
 
-  /** Life / armour / level follow the player (the companion is a peer, a little sturdier than a minion). */
+  /** Life / armour / level follow the player (enhanced by Companion Research in Lab). */
   _syncStats(full) {
     const a = this.actor, P = G.player;
     if (!a || !P) return;
+    const cb = G.animals?.lab?.companionBonus?.() || {};
+    const lifeMul = 0.85 * (1 + (cb.lifePct || 0) / 100);
+    const armMul = 0.85 * (1 + (cb.armorPct || 0) / 100);
     const frac = a.maxHp ? a.hp / a.maxHp : 1;
     a.level = P.level;
-    a.maxHp = Math.max(60, Math.round((P.maxHp || 100) * 0.85));
+    a.maxHp = Math.max(60, Math.round((P.maxHp || 100) * lifeMul));
     a.hp = full ? a.maxHp : Math.min(a.maxHp, Math.max(a.alive ? 1 : 0, frac * a.maxHp));
-    a.armor = Math.round((P.armor || P.stats?.armor || 0) * 0.85);
-    if (P.resist) for (const k of Object.keys(a.resist)) a.resist[k] = Math.min(0.6, (P.resist[k] || 0) * 0.85);
+    a.armor = Math.round((P.armor || P.stats?.armor || 0) * armMul);
+    const extraRes = (cb.armorPct || 0) / 200;
+    if (P.resist) for (const k of Object.keys(a.resist)) a.resist[k] = Math.min(0.75, (P.resist[k] || 0) * 0.85 + extraRes);
   }
 
   _placeNear(fx) {
@@ -199,15 +203,19 @@ export class Companion {
     const dur = m ? m.clipDuration(clip) / rate : 0.5;
     const imp = m ? m.impactTime(clip) / rate : 0.25;
     m?.play(clip, { speed: rate, fade: 0.06, once: true });
+    const cb = G.animals?.lab?.companionBonus?.() || {};
+    const cdScale = Math.max(0.6, 1 - (cb.cdrPct || 0) / 100);
     this.act = { k, t: 0, imp, dur: Math.max(imp + 0.12, dur * 0.85), done: false, tx, tz, target };
-    this.cds.set(k.id, k.cd);
+    this.cds.set(k.id, k.cd * cdScale);
     this.counters.casts++;
     return true;
   }
 
   _hit(pct, extra = {}) {
     const P = G.player;
-    const amt = (G.combat ? G.combat.weaponHit(P, pct) : pct / 10) * 0.6;
+    const cb = G.animals?.lab?.companionBonus?.() || {};
+    const dmgMul = 0.6 * (1 + (cb.dmgPct || 0) / 100);
+    const amt = (G.combat ? G.combat.weaponHit(P, pct) : pct / 10) * dmgMul;
     return { source: this.actor, amount: amt, element: extra.element || 'physical', skillId: extra.skillId || 'companion', ...extra };
   }
 
