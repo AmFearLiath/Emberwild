@@ -1,10 +1,16 @@
-// 3D Boss Showcase Stage for the Title Screen (replaces the old Wendelauen church camera):
-// Loads one of Vaelith's real 3D boss rigs (assets/models/rigs/*.glb), normalizes it onto a
-// glowing Obsidian Rune Altar with counter-rotating arcane rings, floating monolith shards,
-// rising 3D magic embers, dramatic boss-specific 3-point lighting, GLB animations & gentle
-// continuous rotation + mouse parallax.
+// 3D Boss Showcase Stage for the Title Screen:
+// Displays ONLY the 4 newest, graphically flagship bosses in full glory with their complete
+// procedural/rigged bodies and live combat animation choreographies:
+//   1. Varkhul, der Aschenkönig   (varkhul.glb – full GLB combat clip cycle: Idle, Roar, Cleave, Breath, Cast, Stomp)
+//   2. Nereth, die Flutwächterin  (NerethBody – 13-joint water shader, inner sleeper & candle, floating books, combat arm strikes)
+//   3. Corvin Thale, Fadenzieher  (ThaleBody – velvet cloth robe, porcelain mask, needle halo, 4 puppet hands & glowing threads)
+//   4. Ormrath, der Stromfresser  (OrmrathBody – 46 armored basalt rings, split-jaw skull, scorpion tail blade & combat lunges)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FX_UNIFORMS } from '../render/fx/common.js';
+import { ThaleBody, GOLDEN as THALE_GOLD, CRIMSON as THALE_CRIMSON } from '../bosses/thaleBody.js';
+import { NerethBody } from '../bosses/nerethBody.js';
+import { OrmrathBody } from '../bosses/ormrathBody.js';
 
 export const SHOWCASE_BOSSES = [
   {
@@ -18,10 +24,10 @@ export const SHOWCASE_BOSSES = [
     secondaryHex: 0xffcf70,
     rimHex: 0xff3b18,
     accentCss: '#ff8a36',
-    targetHeight: 3.55,
-    yOffset: 0.0,
-    rotSpeed: 0.24,
-    hoverAmp: 0.02,
+    camDist: 8.6,
+    camY: 2.35,
+    lookY: 1.75,
+    rotSpeed: 0.2,
     story: 'Einst der letzte Feldherr der alten Krone, verbrannt im Atem des Großen Bruchs. Auf dem zerborstenen Glutthron schmiedet Varkhul aus geschmolzenem Stein und verlorenen Eiden ein Reich ewiger Asche.',
   },
   {
@@ -35,10 +41,10 @@ export const SHOWCASE_BOSSES = [
     secondaryHex: 0xffa850,
     rimHex: 0x1688a8,
     accentCss: '#52e8e0',
-    targetHeight: 3.65,
-    yOffset: 0.06,
-    rotSpeed: 0.20,
-    hoverAmp: 0.09,
+    camDist: 8.8,
+    camY: 2.4,
+    lookY: 1.78,
+    rotSpeed: 0.16,
     story: 'Aus versunkenen Chroniken und stillem Wasser geformt, bewacht Nereth das Archiv unter den Wendelauen. Tief in ihrer wogenden Brust brennt noch immer die einzige Kerze, die das Wasser nie zu löschen vermochte.',
   },
   {
@@ -52,10 +58,10 @@ export const SHOWCASE_BOSSES = [
     secondaryHex: 0xff2c46,
     rimHex: 0x7b3ad8,
     accentCss: '#ffbf64',
-    targetHeight: 3.55,
-    yOffset: 0.22,
-    rotSpeed: 0.22,
-    hoverAmp: 0.14,
+    camDist: 9.2,
+    camY: 2.55,
+    lookY: 1.85,
+    rotSpeed: 0.15,
     story: 'Hinter einer rissigen Porzellanmaske webt der ehemalige Archivar goldene Resonanzfäden durch das Geflecht. Wer seinem Klang zu lange lauscht, wird selbst zur stummen Figur in seinem ewigen Spiel.',
   },
   {
@@ -69,28 +75,11 @@ export const SHOWCASE_BOSSES = [
     secondaryHex: 0x52e2ff,
     rimHex: 0xc84818,
     accentCss: '#ffa648',
-    targetHeight: 3.25,
-    yOffset: 0.16,
-    rotSpeed: 0.26,
-    hoverAmp: 0.07,
+    camDist: 10.6,
+    camY: 2.85,
+    lookY: 1.7,
+    rotSpeed: 0.18,
     story: 'Sechsundvierzig Panzerringe aus geschwärztem Basalt, gespalten wie ein uralter Riss in der Erde. Ormrath trinkt die Resonanz der zwölf Knoten und bricht durch Gestein, als wäre es trockener Staub.',
-  },
-  {
-    id: 'harrowgast',
-    name: 'Harrowgast',
-    title: 'Der Klagegeist',
-    realm: 'Hügelgräber · Schleiergrenze',
-    glb: 'assets/models/rigs/harrowgast.glb',
-    palette: 'spectral',
-    primaryHex: 0x5ef0b2,
-    secondaryHex: 0x84d4ff,
-    rimHex: 0x208878,
-    accentCss: '#6cf0b8',
-    targetHeight: 3.45,
-    yOffset: 0.14,
-    rotSpeed: 0.23,
-    hoverAmp: 0.12,
-    story: 'Geboren aus den unvollendeten Schwüren der Gefallenen wandert Harrowgast dort, wo der Schleier zwischen Oberwelt und Tiefe am dünnsten ist. Sein Ruf lässt selbst warme Glut zu kaltem Nebel erstarren.',
   },
 ];
 
@@ -107,14 +96,21 @@ export class BossStage3D {
     this.bossIdx = -1;
     this.currentBoss = null;
     this.bossRoot = null;
+    this.activeBody = null; // ThaleBody | NerethBody | OrmrathBody
     this.mixer = null;
-    this.actions = [];
-    this._roarTimer = 6;
+    this.combatClips = [];
+    this.idleAction = null;
+    this._combatIdx = 0;
+    this._combatTimer = 2.8;
+    this._choreoT = 0;
     this._mouseX = 0;
     this._mouseY = 0;
     this._drag = false;
     this._dragX = 0;
     this._userYaw = 0;
+    this._camDist = 8.8;
+    this._camY = 2.4;
+    this._lookY = 1.75;
     this._initScene();
   }
 
@@ -131,70 +127,69 @@ export class BossStage3D {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0x07060a, 0.055);
+    this.scene.fog = new THREE.FogExp2(0x07060a, 0.042);
 
-    this.camera = new THREE.PerspectiveCamera(36, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 80);
-    this.camera.position.set(0.2, 2.35, 7.6);
+    this.camera = new THREE.PerspectiveCamera(38, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
+    this.camera.position.set(0.15, 2.4, 8.8);
     this.camera.lookAt(0, 1.75, 0);
 
-    // Beleuchtung (wird je Boss dynamisch umgefärbt)
-    this.hemiLight = new THREE.HemisphereLight(0xffe8c8, 0x1a1422, 0.85);
+    // 3-Punkt-Beleuchtung + Unterlicht
+    this.hemiLight = new THREE.HemisphereLight(0xffe8c8, 0x1a1422, 0.9);
     this.scene.add(this.hemiLight);
 
-    this.keyLight = new THREE.DirectionalLight(0xffe4bc, 2.55);
-    this.keyLight.position.set(4.2, 6.2, 6.2);
+    this.keyLight = new THREE.DirectionalLight(0xffe4bc, 2.6);
+    this.keyLight.position.set(4.5, 6.8, 6.5);
     this.scene.add(this.keyLight);
 
-    this.rimLight = new THREE.PointLight(0xff6e24, 16, 18, 1.6);
-    this.rimLight.position.set(-3.8, 3.6, -3.2);
+    this.rimLight = new THREE.PointLight(0xff6e24, 18, 22, 1.5);
+    this.rimLight.position.set(-4.2, 4.0, -3.5);
     this.scene.add(this.rimLight);
 
-    this.fillLight = new THREE.PointLight(0x3ce0dc, 10, 16, 1.6);
-    this.fillLight.position.set(3.4, 2.2, -2.5);
+    this.fillLight = new THREE.PointLight(0x3ce0dc, 12, 20, 1.5);
+    this.fillLight.position.set(4.0, 2.6, -2.8);
     this.scene.add(this.fillLight);
 
-    this.underLight = new THREE.PointLight(0xff8a30, 14, 10, 1.8);
-    this.underLight.position.set(0, 0.35, 0.4);
+    this.underLight = new THREE.PointLight(0xff8a30, 14, 12, 1.7);
+    this.underLight.position.set(0, 0.45, 0.6);
     this.scene.add(this.underLight);
 
-    // Bühne: Obsidian-Altar + leuchtende Runenringe + schwebende Monolithen
+    // Obsidian-Runen-Altar
     this.stageGroup = new THREE.Group();
     this.scene.add(this.stageGroup);
 
     const stoneMat = new THREE.MeshStandardMaterial({ color: 0x151318, roughness: 0.72, metalness: 0.28 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x2c231a, roughness: 0.42, metalness: 0.72 });
 
-    const base1 = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.95, 0.32, 32), stoneMat);
+    const base1 = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 3.15, 0.32, 36), stoneMat);
     base1.position.y = -0.34;
     this.stageGroup.add(base1);
 
-    const base2 = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.32, 0.22, 32), trimMat);
+    const base2 = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.52, 0.22, 36), trimMat);
     base2.position.y = -0.09;
     this.stageGroup.add(base2);
 
-    // Zwei gegeneinander rotierende glühende Runen-Ringe
     this.ringMat1 = new THREE.MeshBasicMaterial({ color: 0xff8a36, transparent: true, opacity: 0.78, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
     this.ringMat2 = new THREE.MeshBasicMaterial({ color: 0xffcf70, transparent: true, opacity: 0.48, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
 
-    this.ringOuter = new THREE.Mesh(new THREE.RingGeometry(2.22, 2.36, 48), this.ringMat1);
+    this.ringOuter = new THREE.Mesh(new THREE.RingGeometry(2.42, 2.56, 48), this.ringMat1);
     this.ringOuter.rotation.x = -Math.PI / 2;
     this.ringOuter.position.y = 0.03;
     this.stageGroup.add(this.ringOuter);
 
-    this.ringInner = new THREE.Mesh(new THREE.RingGeometry(1.52, 1.6, 36), this.ringMat2);
+    this.ringInner = new THREE.Mesh(new THREE.RingGeometry(1.68, 1.76, 36), this.ringMat2);
     this.ringInner.rotation.x = -Math.PI / 2;
     this.ringInner.position.y = 0.04;
     this.stageGroup.add(this.ringInner);
 
-    // 6 schwebende Obsidian-Monolith-Splitter im Hintergrund
+    // 6 schwebende Obsidian-Splitter im Hintergrund
     this.shards = [];
     const shardGeo = new THREE.OctahedronGeometry(0.42, 0);
     for (let i = 0; i < 6; i++) {
       const ang = (i / 6) * Math.PI * 2 + 0.35;
-      const dist = 4.6 + (i % 2) * 1.15;
+      const dist = 5.2 + (i % 2) * 1.25;
       const m = new THREE.Mesh(shardGeo, stoneMat);
       m.scale.set(0.55, 2.3 + (i % 3) * 0.65, 0.55);
-      m.position.set(Math.cos(ang) * dist, 1.3 + (i % 3) * 0.75, Math.sin(ang) * dist - 1.5);
+      m.position.set(Math.cos(ang) * dist, 1.4 + (i % 3) * 0.75, Math.sin(ang) * dist - 1.8);
       m.userData = { baseY: m.position.y, phase: i * 1.15, speed: 0.65 + (i % 3) * 0.18 };
       this.stageGroup.add(m);
       this.shards.push(m);
@@ -206,8 +201,8 @@ export class BossStage3D {
     this._emberSeeds = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const r = 1.1 + Math.random() * 3.4;
-      const y = Math.random() * 5.2;
+      const r = 1.2 + Math.random() * 3.8;
+      const y = Math.random() * 5.6;
       pos[i * 3] = Math.cos(a) * r;
       pos[i * 3 + 1] = y;
       pos[i * 3 + 2] = Math.sin(a) * r;
@@ -254,8 +249,7 @@ export class BossStage3D {
     const w = Math.max(1, window.innerWidth);
     const h = Math.max(1, window.innerHeight);
     this.camera.aspect = w / h;
-    // Leichter horizontaler Versatz bei breiten Monitoren, damit der Boss harmonisch rechts vom Menü steht
-    this.camera.setViewOffset(w, h, w > 960 ? -w * 0.045 : 0, 0, w, h);
+    this.camera.setViewOffset(w, h, w > 960 ? -w * 0.04 : 0, 0, w, h);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
   }
@@ -267,21 +261,240 @@ export class BossStage3D {
     this.ringMat1.color.setHex(def.primaryHex);
     this.ringMat2.color.setHex(def.secondaryHex);
     this.emberMat.color.setHex(def.secondaryHex);
+    this._camDist = def.camDist || 8.8;
+    this._camY = def.camY || 2.4;
+    this._lookY = def.lookY || 1.75;
   }
 
   async _loadGlb(url) {
     if (this.cache.has(url)) return this.cache.get(url);
     return new Promise((resolve, reject) => {
-      this.loader.load(
-        url,
-        (gltf) => {
-          this.cache.set(url, gltf);
-          resolve(gltf);
-        },
-        undefined,
-        (err) => reject(err)
-      );
+      this.loader.load(url, (gltf) => { this.cache.set(url, gltf); resolve(gltf); }, undefined, reject);
     });
+  }
+
+  _clearCurrentBoss() {
+    if (this.mixer) { this.mixer.stopAllAction(); this.mixer = null; }
+    this.combatClips = [];
+    this.idleAction = null;
+    if (this.activeBody) {
+      try { this.activeBody.dispose?.(); } catch { /* ignore */ }
+      this.activeBody = null;
+    }
+    while (this.bossHolder.children.length) {
+      this.bossHolder.remove(this.bossHolder.children[0]);
+    }
+    this.bossRoot = null;
+  }
+
+  async _buildFullBody(def) {
+    // 1. Corvin Thale: echter ThaleBody (Samtrobe, Maske, Nadel-Halo, 4 Puppenhände & Resonanzfäden)
+    if (def.id === 'thale') {
+      const gltf = await this._loadGlb(def.glb);
+      const geo = {};
+      gltf.scene.traverse((o) => { if (o.isMesh) geo[o.name] = o.geometry; });
+      const body = new ThaleBody(geo);
+      body.lift = 1; body.liftTo = 1;
+      for (const h of body.hands) { h.on = true; h.show = 1; }
+      body.place(0, 0, 0, false);
+      body.group.scale.setScalar(0.46);
+      body.group.position.set(0, 0.05, 0);
+      return { kind: 'thale', body, root: body.group };
+    }
+
+    // 2. Nereth: echter NerethBody (13-Gelenke-Wasser-Shader, schlafende Kerze, Bücher & Arme)
+    if (def.id === 'nereth') {
+      const gltf = await this._loadGlb(def.glb);
+      const geo = {};
+      gltf.scene.traverse((o) => { if (o.isMesh) geo[o.name] = o.geometry; });
+      const body = new NerethBody(geo);
+      body.level = -0.2;
+      body.rise = 1; body.riseTo = 1;
+      body.place(0, 0, 0);
+      body.group.scale.setScalar(0.49);
+      body.group.position.set(0, 0.04, 0);
+      return { kind: 'nereth', body, root: body.group };
+    }
+
+    // 3. Ormrath: echter OrmrathBody (46 Basalt-Panzerringe, Schädel, gespaltener Kiefer, Skorpionschweif)
+    if (def.id === 'ormrath') {
+      const gltf = await this._loadGlb(def.glb);
+      const geo = {};
+      gltf.scene.traverse((o) => { if (o.isMesh) geo[o.name] = o.geometry; });
+      const body = new OrmrathBody(geo);
+      body.nest(0, 0, 0);
+      body.rise = 1; body.riseTo = 1;
+      body.arch.k = 1; body.arch.to = 1;
+      body.tail.k = 1; body.tail.to = 1;
+      body.group.scale.setScalar(0.28);
+      body.group.position.set(0, 0.04, 0.35);
+      return { kind: 'ormrath', body, root: body.group };
+    }
+
+    // 4. Varkhul: komplettes Rig mit allen echten GLB-Kampfanimationen (Cleave, Breath, Cast, Stomp, Roar)
+    const gltf = await this._loadGlb(def.glb);
+    const root = gltf.scene.clone(true);
+    root.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.frustumCulled = false;
+        if (obj.material && !Array.isArray(obj.material)) {
+          const mat = obj.material.clone();
+          if ('envMapIntensity' in mat) mat.envMapIntensity = 1.2;
+          obj.material = mat;
+        }
+      }
+    });
+    const box = new THREE.Box3().setFromObject(root);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const scale = 3.5 / Math.max(size.y, size.x * 0.72, size.z * 0.72, 0.01);
+    const wrapper = new THREE.Group();
+    root.scale.setScalar(scale);
+    root.position.set(-center.x * scale, -box.min.y * scale + 0.02, -center.z * scale);
+    wrapper.add(root);
+
+    let mixer = null;
+    let idleAction = null;
+    const combatClips = [];
+    if (gltf.animations && gltf.animations.length) {
+      mixer = new THREE.AnimationMixer(root);
+      const idleClip = gltf.animations.find((a) => /idle|stand/i.test(a.name)) || gltf.animations[0];
+      idleAction = mixer.clipAction(idleClip);
+      idleAction.play();
+      // Alle Kampfclips sammeln (Cleave, Breath, Cast, Stomp, Roar, Attack, Leap, Slam)
+      for (const clip of gltf.animations) {
+        if (clip === idleClip || /death|die|walk|run/i.test(clip.name)) continue;
+        const act = mixer.clipAction(clip);
+        act.setLoop(THREE.LoopOnce, 1);
+        act.clampWhenFinished = false;
+        combatClips.push(act);
+      }
+    }
+    return { kind: 'varkhul', body: null, root: wrapper, mixer, idleAction, combatClips };
+  }
+
+  /** Prozedurale Kampfanimations-Choreografie für Thale, Nereth & Ormrath. */
+  _updateProceduralCombat(dt, t) {
+    const b = this.activeBody;
+    const def = this.currentBoss;
+    if (!b || !def) return;
+    this._choreoT += dt;
+    const cyc = this._choreoT % 12; // 12-Sekunden-Kampfzyklus
+
+    if (def.id === 'thale') {
+      // Phase 0..4s: Kampf-Dirigat (4 Hände weit nach vorn, Klauen-Pose, Halo gespreizt)
+      // Phase 4..8s: Karmesin-Fadenriss (Hände schnippen/greifen abwechselnd, karmesinrotes Leuchten)
+      // Phase 8..12s: Erhabene Faden-Haltung
+      if (cyc < 4) {
+        const u = cyc / 4;
+        b.spreadTo = 1.0;
+        b.glow.setHex(THALE_GOLD);
+        b.tiltTo = Math.sin(u * Math.PI * 2) * 0.16;
+        b.hands.forEach((h, i) => {
+          h.busy = true;
+          const s = h.side, up = i < 2;
+          const thrust = Math.sin(u * Math.PI) * 1.8;
+          const p = b.at(2.1 + thrust, s * (up ? 2.8 : 3.7), (up ? 3.9 : 5.7) + Math.sin(t * 2.4 + i) * 0.45);
+          h.aim(p.x, p.y, p.z, 0.1 * s, -0.15, 1, 0, -1, 0);
+          h.pose(up ? 'klaue' : 'offen', 10);
+          h.stiff = 7.5;
+        });
+      } else if (cyc < 8) {
+        const u = (cyc - 4) / 4;
+        b.spreadTo = 1.35;
+        b.glow.setHex(THALE_CRIMSON);
+        b.tiltTo = -0.14;
+        b.hands.forEach((h, i) => {
+          h.busy = true;
+          const s = h.side, up = i < 2;
+          const slash = Math.sin(u * Math.PI * 2 + i * 1.1) * 1.4;
+          const p = b.at(2.8 + (up ? 0.6 : -0.2), s * (2.2 + Math.abs(slash)), (up ? 3.2 : 5.2) + slash * 0.6);
+          h.aim(p.x, p.y, p.z, -s * 0.25, -0.2, 0.95, s * 0.3, -1, 0);
+          h.pose(u > 0.5 ? 'faust' : 'greifen', 12);
+          h.stiff = 9;
+        });
+      } else {
+        b.spreadTo = 0.45;
+        b.glow.setHex(THALE_GOLD);
+        b.tiltTo = 0;
+        for (const h of b.hands) h.busy = false;
+      }
+      b.look.set(Math.sin(t * 0.7) * 3, 4.2, 10);
+      b.update(dt);
+    } else if (def.id === 'nereth') {
+      // Phase 0..4s: Flut-Beschwörung (beide Wasser-Arme hoch erhoben, Fäuste schwellen an)
+      // Phase 4..8s: Rechter & linker Wellen-Hieb nach vorn mit Körperdrehung
+      // Phase 8..12s: Majestätische Wächter-Haltung
+      if (cyc < 4) {
+        b.leanTo = -0.18;
+        b.bowTo = -0.12;
+        b.twistTo = 0;
+        b.U.uFoam.value = 0.75;
+        for (const a of b.arms) {
+          a.busy = true;
+          const p = b.at(1.8, a.side * 2.6, 5.9 + Math.sin(t * 2.5 + a.ph) * 0.35);
+          a.aim(p.x, p.y, p.z, a.side * 0.25, 0.85, 0.45, 0, 0, 1);
+          a.fatTo = 1.45;
+          a.stiff = 6.5;
+        }
+      } else if (cyc < 8) {
+        const u = (cyc - 4) / 4;
+        const rightTurn = u < 0.5 ? 1 : -1;
+        b.leanTo = 0.26;
+        b.bowTo = 0.14;
+        b.twistTo = rightTurn * 0.45;
+        b.U.uFoam.value = 1.0;
+        for (const a of b.arms) {
+          a.busy = true;
+          const strike = a.side === rightTurn;
+          const p = strike
+            ? b.at(3.9, a.side * 1.1, 3.1)
+            : b.at(0.6, a.side * 3.1, 4.8);
+          a.aim(p.x, p.y, p.z, strike ? 0 : a.side * 0.4, strike ? -0.25 : 0.4, 0.9, 0, 1, 0);
+          a.fatTo = strike ? 1.6 : 1.05;
+          a.stiff = 8.5;
+        }
+      } else {
+        b.leanTo = 0;
+        b.bowTo = 0;
+        b.twistTo = 0;
+        b.U.uFoam.value = 0.25;
+        for (const a of b.arms) a.busy = false;
+      }
+      b.look.set(Math.sin(t * 0.6) * 2.5, 4.5, 10);
+      b.update(dt);
+    } else if (def.id === 'ormrath') {
+      // Phase 0..4s: Brüllen & Aufbäumen (Kopf hoch, gespaltener Unterkiefer weit aufgerissen!)
+      // Phase 4..8s: Lauernder Beiß- & Schweif-Schlag (Kopf stößt tief nach vorn-links/rechts, Skorpionschweif schnellt vor)
+      // Phase 8..12s: Drohendes Pendeln
+      if (cyc < 4) {
+        b.want.h = 9.4;
+        b.want.f = 3.2;
+        b.want.s = Math.sin(t * 2.2) * 0.8;
+        b.want.jaw = 1.08;
+        b.shiver = 0.12;
+        b.tail.free = false;
+      } else if (cyc < 8) {
+        const u = (cyc - 4) / 4;
+        const lunge = Math.sin(u * Math.PI);
+        b.want.h = 5.4 + (1 - lunge) * 2.2;
+        b.want.f = 4.2 + lunge * 3.6;
+        b.want.s = Math.sin(u * Math.PI * 2) * 3.0;
+        b.want.jaw = 0.25 + lunge * 0.8;
+        b.shiver = 0;
+        b.tail.free = true;
+        b.tail.tip.set(b.tail.x + Math.sin(u * Math.PI) * 3.2, 7.6 - lunge * 1.8, b.tail.z + 3.4 + lunge * 2.8);
+      } else {
+        b.want.h = 7.8;
+        b.want.f = 3.5;
+        b.want.s = Math.sin(t * 1.2) * 1.8;
+        b.want.jaw = 0.18;
+        b.shiver = 0;
+        b.tail.free = false;
+      }
+      b.look.set(Math.sin(t * 0.8) * 3, 3.2, 12);
+      b.update(dt);
+    }
   }
 
   async selectBoss(index = null) {
@@ -298,84 +511,27 @@ export class BossStage3D {
     this.currentBoss = def;
     this._applyBossTheme(def);
     this._userYaw = 0;
+    this._choreoT = 0;
+    this._combatIdx = 0;
+    this._combatTimer = 1.6;
     this.onBossChange?.(def, idx);
 
-    // Vorheriges Modell sauber entfernen
-    if (this.mixer) { this.mixer.stopAllAction(); this.mixer = null; }
-    this.actions = [];
-    while (this.bossHolder.children.length) {
-      this.bossHolder.remove(this.bossHolder.children[0]);
-    }
-    this.bossRoot = null;
+    this._clearCurrentBoss();
 
     try {
-      const gltf = await this._loadGlb(def.glb);
-      if (this.bossIdx !== idx) return; // Falls Nutzer inzwischen weitergeklickt hat
-
-      const root = gltf.scene.clone(true);
-      // Materialien leicht veredeln (sanfte Rim-Lesbarkeit auf dunklem Hintergrund)
-      root.traverse((obj) => {
-        if (obj.isMesh) {
-          obj.frustumCulled = false;
-          if (obj.material && !Array.isArray(obj.material)) {
-            const mat = obj.material.clone();
-            if ('envMapIntensity' in mat) mat.envMapIntensity = 1.15;
-            if (def.id === 'nereth' && mat.isMeshStandardMaterial) {
-              mat.color.setHex(0x52c8cc);
-              mat.emissive = new THREE.Color(0x114c54);
-              mat.emissiveIntensity = 0.75;
-              mat.roughness = 0.22;
-              mat.metalness = 0.15;
-              mat.transparent = true;
-              mat.opacity = 0.88;
-            }
-            obj.material = mat;
-          }
-        }
-      });
-
-      // Exakte Bounding-Box-Normierung auf den Altar
-      const box = new THREE.Box3().setFromObject(root);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      const maxDim = Math.max(size.y, size.x * 0.72, size.z * 0.72, 0.01);
-      const scale = def.targetHeight / maxDim;
-
-      const wrapper = new THREE.Group();
-      root.scale.setScalar(scale);
-      root.position.set(-center.x * scale, -box.min.y * scale + def.yOffset, -center.z * scale);
-      wrapper.add(root);
-
-      // Für Nereth ein warmes Kerzen-Herzlicht in der Brust ergänzen
-      if (def.id === 'nereth') {
-        const candle = new THREE.PointLight(0xffa850, 9, 6, 1.5);
-        candle.position.set(0, def.targetHeight * 0.56, 0.15);
-        wrapper.add(candle);
+      const built = await this._buildFullBody(def);
+      if (this.bossIdx !== idx) {
+        built.body?.dispose?.();
+        return;
       }
-
-      this.bossHolder.add(wrapper);
-      this.bossRoot = wrapper;
-
-      // Echte GLB-Animationen starten (falls vorhanden, z. B. Varkhul Idle / Roar!)
-      if (gltf.animations && gltf.animations.length) {
-        this.mixer = new THREE.AnimationMixer(root);
-        const idleClip = gltf.animations.find((a) => /idle|stand|breath|hover/i.test(a.name)) || gltf.animations[0];
-        const roarClip = gltf.animations.find((a) => /roar|cast|taunt|attack|cleave/i.test(a.name) && a !== idleClip);
-        if (idleClip) {
-          const act = this.mixer.clipAction(idleClip);
-          act.play();
-          this.actions.push({ kind: 'idle', action: act });
-        }
-        if (roarClip) {
-          const rAct = this.mixer.clipAction(roarClip);
-          rAct.setLoop(THREE.LoopOnce, 1);
-          rAct.clampWhenFinished = false;
-          this.actions.push({ kind: 'accent', action: rAct });
-          this._roarTimer = 5.5;
-        }
-      }
+      this.activeBody = built.body || null;
+      this.mixer = built.mixer || null;
+      this.idleAction = built.idleAction || null;
+      this.combatClips = built.combatClips || [];
+      this.bossHolder.add(built.root);
+      this.bossRoot = built.root;
     } catch (err) {
-      console.warn('[bossStage3D] Modell konnte nicht geladen werden:', def.glb, err);
+      console.warn('[bossStage3D] Boss konnte nicht geladen werden:', def.id, err);
     }
   }
 
@@ -399,30 +555,38 @@ export class BossStage3D {
       last = now;
       const t = now * 0.001;
 
+      // Shader-Zeit weiterlaufen lassen (für Nereths Wasser, Thales Fäden & Ormraths Glühen!)
+      if (FX_UNIFORMS?.uTime) FX_UNIFORMS.uTime.value += dt;
+
+      // Varkhul: echte GLB-Kampfanimationen abwechselnd abspielen
       if (this.mixer) {
         this.mixer.update(dt);
-        const accent = this.actions.find((a) => a.kind === 'accent');
-        const idle = this.actions.find((a) => a.kind === 'idle');
-        if (accent && idle) {
-          this._roarTimer -= dt;
-          if (this._roarTimer <= 0) {
-            this._roarTimer = 9.5 + Math.random() * 4.5;
-            accent.action.reset().fadeIn(0.35).play();
+        if (this.combatClips.length) {
+          this._combatTimer -= dt;
+          if (this._combatTimer <= 0) {
+            const act = this.combatClips[this._combatIdx % this.combatClips.length];
+            this._combatIdx += 1;
+            const dur = Math.max(1.4, act.getClip().duration || 2.2);
+            this._combatTimer = dur + 2.4;
+            act.reset().setEffectiveWeight(1).fadeIn(0.28).play();
             setTimeout(() => {
-              if (this.active && accent.action) accent.action.fadeOut(0.45);
-            }, Math.max(1200, (accent.action.getClip().duration || 2.2) * 1000 - 350));
+              if (this.active && act) act.fadeOut(0.4);
+            }, Math.max(800, (dur - 0.35) * 1000));
           }
         }
       }
 
-      // Majestätische Boss-Rotation + organisches Atmen/Schweben
+      // Thale / Nereth / Ormrath: echte prozedurale Kampfanimationen abspielen
+      if (this.activeBody) {
+        this._updateProceduralCombat(dt, t);
+      }
+
+      // Majestätische Rotation auf dem Altar
       if (this.bossRoot && this.currentBoss) {
         this.bossHolder.rotation.y += dt * this.currentBoss.rotSpeed;
         this.bossRoot.rotation.y = this._userYaw;
-        this.bossRoot.position.y = Math.sin(t * 1.45) * this.currentBoss.hoverAmp;
       }
 
-      // Runen-Ringe & schwebende Monolithen
       this.ringOuter.rotation.z = t * 0.22;
       this.ringInner.rotation.z = -t * 0.36;
       this.underLight.intensity = 12 + Math.sin(t * 2.6) * 3.5;
@@ -432,25 +596,27 @@ export class BossStage3D {
         s.rotation.y = t * 0.18 + s.userData.phase;
       }
 
-      // Spiralförmig aufsteigende 3D-Funken
       const posAttr = this.embers.geometry.attributes.position;
       for (let i = 0; i < posAttr.count; i++) {
         const a0 = this._emberSeeds[i * 3];
         const r = this._emberSeeds[i * 3 + 1];
         const sp = this._emberSeeds[i * 3 + 2];
         let y = posAttr.getY(i) + dt * sp * 0.85;
-        if (y > 5.4) y = 0.05;
+        if (y > 5.6) y = 0.05;
         const a = a0 + t * (0.28 + sp * 0.2);
         posAttr.setXYZ(i, Math.cos(a) * r, y, Math.sin(a) * r);
       }
       posAttr.needsUpdate = true;
 
-      // Sanfte Kamera-Parallaxe
-      const targetX = 0.2 + this._mouseX * 0.65 + Math.sin(t * 0.35) * 0.18;
-      const targetY = 2.32 - this._mouseY * 0.32 + Math.cos(t * 0.28) * 0.08;
-      this.camera.position.x += (targetX - this.camera.position.x) * Math.min(1, dt * 3.2);
-      this.camera.position.y += (targetY - this.camera.position.y) * Math.min(1, dt * 3.2);
-      this.camera.lookAt(0, 1.72, 0);
+      // Sanfte Kamera-Parallaxe mit perfektem Abstand je Boss
+      const targetX = 0.15 + this._mouseX * 0.6 + Math.sin(t * 0.35) * 0.18;
+      const targetY = this._camY - this._mouseY * 0.3 + Math.cos(t * 0.28) * 0.08;
+      const targetZ = this._camDist;
+      const k = Math.min(1, dt * 3.2);
+      this.camera.position.x += (targetX - this.camera.position.x) * k;
+      this.camera.position.y += (targetY - this.camera.position.y) * k;
+      this.camera.position.z += (targetZ - this.camera.position.z) * k;
+      this.camera.lookAt(0, this._lookY, 0);
 
       this.renderer.render(this.scene, this.camera);
       this.raf = requestAnimationFrame(loop);

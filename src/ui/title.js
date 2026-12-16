@@ -52,13 +52,10 @@ const CSS = `
   text-shadow: 0 0 16px rgba(255, 168, 72, 0.45), 0 1px 3px #000;
   margin-bottom: 5px; transition: color 0.6s ease;
 }
-#title .logo {
-  display: inline-block; font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(44px, 5.2vw, 78px); letter-spacing: 0.18em; line-height: 0.98;
-  text-transform: uppercase;
-  background: linear-gradient(180deg, #fff9ea 0%, #f2d9a4 36%, #be8c4a 58%, #e88432 82%, #7a260a 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 24px rgba(255, 134, 46, 0.36)) drop-shadow(0 5px 5px rgba(0, 0, 0, 0.96));
+#title .logo-img {
+  display: block; width: min(370px, 78vw); max-height: 118px; object-fit: contain; object-position: left center;
+  margin: 2px 0 4px;
+  filter: drop-shadow(0 0 22px rgba(255, 134, 46, 0.36)) drop-shadow(0 5px 6px rgba(0, 0, 0, 0.96));
   animation: logoGlow 4.8s ease-in-out infinite;
 }
 @keyframes logoGlow {
@@ -201,6 +198,7 @@ const CSS = `
 @media (max-width: 960px) {
   #title .title-left { left: 50%; top: 5vh; transform: translateX(-50%); width: min(400px, 90vw); }
   #title .logo-wrap { text-align: center; }
+  #title .logo-img { margin: 2px auto 4px; object-position: center; }
   #title .rule { margin: 10px auto 4px; }
   #title .boss-lore-card { display: none; }
 }
@@ -301,7 +299,7 @@ export class TitleScreen {
         el('div', { class: 'logo-wrap' },
           el('div', { class: 'title-halo', html: HALO_SVG }),
           el('div', { class: 'kicker', text: 'Vaelith · The Fractured Veil' }),
-          el('div', { class: 'logo', text: 'Emberwild' }),
+          el('img', { class: 'logo-img', src: 'assets/logo/logo_text.png', alt: 'Emberwild' }),
           el('div', { class: 'rule' }),
           el('div', { class: 'tagline', text: 'The Crown, The Blade & The Wild' })
         ),
