@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { FX_UNIFORMS } from '../render/fx/common.js';
-import { SolvarBody, SOLVAR_GLB } from '../bosses/solvarBody.js';
+import { SolvarBody, SOLVAR_GLB, extractSolvarGeos } from '../bosses/solvarBody.js';
 import { ThaleBody, GOLDEN as THALE_GOLD, CRIMSON as THALE_CRIMSON } from '../bosses/thaleBody.js';
 import { NerethBody } from '../bosses/nerethBody.js';
 import { OrmrathBody } from '../bosses/ormrathBody.js';
@@ -25,9 +25,9 @@ export const SHOWCASE_BOSSES = [
     secondaryHex: 0x4ef2f0,
     rimHex: 0xff6822,
     accentCss: '#ffd06e',
-    camDist: 9.2,
+    camDist: 9.8,
     camY: 2.5,
-    lookY: 1.9,
+    lookY: 1.85,
     rotSpeed: 0.17,
     story: 'Einst der oberste Kristallschmied von Uldrun, der nach dem Großen Bruch gemeinsam mit Hesmet Stillwasser die Stille Station versiegelte. Seit vierhundert Jahren wacht sein Reliquiar-Leib mit drei kreisenden Siegelringen und sechs Richtsplittern über die Schwelle zur Tiefe.',
   },
@@ -42,9 +42,9 @@ export const SHOWCASE_BOSSES = [
     secondaryHex: 0xffa850,
     rimHex: 0x1688a8,
     accentCss: '#52e8e0',
-    camDist: 8.8,
-    camY: 2.4,
-    lookY: 1.78,
+    camDist: 9.6,
+    camY: 2.35,
+    lookY: 1.52,
     rotSpeed: 0.16,
     story: 'Aus versunkenen Chroniken und stillem Wasser geformt, bewacht Nereth das Archiv unter den Wendelauen. Tief in ihrer wogenden Brust brennt noch immer die einzige Kerze, die das Wasser nie zu löschen vermochte.',
   },
@@ -128,7 +128,30 @@ export class BossStage3D {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0x07060a, 0.042);
+    this.scene.fog = new THREE.FogExp2(0x07060a, 0.036);
+
+    // Prozedurale Studio-Umgebungskarte (PMREM), damit brüniertes Messing, Basalt & Gold realistisch spiegeln
+    try {
+      const pmrem = new THREE.PMREMGenerator(this.renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x0e0c12);
+      const addPanel = (col, x, y, z, sx, sy) => {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(sx, sy),
+          new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
+        );
+        m.position.set(x, y, z);
+        m.lookAt(0, 0, 0);
+        envScene.add(m);
+      };
+      addPanel(0xfff0d4,  7,  8,  7, 10, 10);  // Warmes Hauptlicht
+      addPanel(0x52dce6, -9,  5, -5, 10,  8);  // Arkanes Cyan-Gegenlicht
+      addPanel(0xff9c42,  8,  2, -7,  8,  7);  // Glut-Kantenlicht
+      addPanel(0x282438,  0, 11,  0, 14, 14);  // Zenith-Füllung
+      this._envRT = pmrem.fromScene(envScene, 0.04);
+      this.scene.environment = this._envRT.texture;
+      pmrem.dispose();
+    } catch { /* fallback without PMREM */ }
 
     this.camera = new THREE.PerspectiveCamera(38, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
     this.camera.position.set(0.15, 2.4, 8.8);
@@ -289,16 +312,15 @@ export class BossStage3D {
   }
 
   async _buildFullBody(def) {
-    // 1. Solvar, der Schwellenrichter: echter SolvarBody (3 Astrolabium-Siegelringe, Kristallherz, Siegelklinge & 6 Richtsplitter)
+    // 1. Solvar, der Schwellenrichter: echter SolvarBody (Multi-Material PBR, 3 Siegelringe, Kristallherz, Siegelklinge & 6 Splitter)
     if (def.id === 'solvar') {
       const gltf = await this._loadGlb(def.glb);
-      const geo = {};
-      gltf.scene.traverse((o) => { if (o.isMesh) geo[o.name] = o.geometry; });
+      const geo = extractSolvarGeos(gltf.scene);
       const body = new SolvarBody(geo);
       body.setPhase(1);
       body.place(0, 0, 0);
-      body.beamLength = 6.5;
-      body.group.scale.setScalar(0.52);
+      body.beamLength = 6.2;
+      body.group.scale.setScalar(0.47);
       body.group.position.set(0, 0.04, 0);
       return { kind: 'solvar', body, root: body.group };
     }
@@ -323,10 +345,12 @@ export class BossStage3D {
       const geo = {};
       gltf.scene.traverse((o) => { if (o.isMesh) geo[o.name] = o.geometry; });
       const body = new NerethBody(geo);
-      body.level = -0.2;
+      body.level = -0.35;
       body.rise = 1; body.riseTo = 1;
+      if (body.U?.uGlass) body.U.uGlass.value = 0.56;
+      if (body.U?.uTint) body.U.uTint.value.setRGB(1.22, 1.36, 1.42);
       body.place(0, 0, 0);
-      body.group.scale.setScalar(0.49);
+      body.group.scale.setScalar(0.41);
       body.group.position.set(0, 0.04, 0);
       return { kind: 'nereth', body, root: body.group };
     }

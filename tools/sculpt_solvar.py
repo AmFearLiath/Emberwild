@@ -20,47 +20,66 @@ from mathutils import Matrix, Vector, Euler
 
 OUT_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "assets", "models", "rigs", "solvar.glb"))
 
-# Vertex-Color Palette: (R, G, B, GlowMask)
-BASALT      = (0.068, 0.066, 0.084, 0.00)
-BASALT_LITE = (0.145, 0.140, 0.172, 0.02)
-OBSIDIAN    = (0.042, 0.040, 0.056, 0.00)
-BRASS       = (0.780, 0.570, 0.245, 0.08)
-BRASS_DARK  = (0.420, 0.300, 0.135, 0.02)
-ALABASTER   = (0.835, 0.815, 0.775, 0.06)
-VELVET      = (0.095, 0.045, 0.058, 0.00)
-VEIN_SOFT   = (0.940, 0.800, 0.520, 0.65)
-VEIN_GLOW   = (1.000, 0.920, 0.720, 1.00)
+# Material-Slot-Definitionen: (Name, BaseColorRGBA, Metallic, Roughness, EmissiveRGB, EmissiveStrength)
+MAT_DEFS = [
+    ("SolvarBasalt",      (0.115, 0.112, 0.140, 1.0), 0.22, 0.72, (0.0, 0.0, 0.0), 0.0),   # 0
+    ("SolvarBasaltLight", (0.215, 0.210, 0.252, 1.0), 0.30, 0.58, (0.0, 0.0, 0.0), 0.0),   # 1
+    ("SolvarObsidian",    (0.055, 0.052, 0.075, 1.0), 0.42, 0.32, (0.0, 0.0, 0.0), 0.0),   # 2
+    ("SolvarBrass",       (0.840, 0.620, 0.265, 1.0), 0.88, 0.28, (0.0, 0.0, 0.0), 0.0),   # 3
+    ("SolvarAlabaster",   (0.885, 0.855, 0.790, 1.0), 0.06, 0.36, (0.0, 0.0, 0.0), 0.0),   # 4
+    ("SolvarVelvet",      (0.220, 0.062, 0.088, 1.0), 0.05, 0.86, (0.0, 0.0, 0.0), 0.0),   # 5
+    ("SolvarCrystal",     (1.000, 0.860, 0.480, 1.0), 0.12, 0.16, (1.0, 0.76, 0.30), 2.2), # 6
+]
+
+# Farb- & Material-Zuordnung: (R, G, B, GlowMask, MatIndex)
+BASALT      = (0.115, 0.112, 0.140, 0.00, 0)
+BASALT_LITE = (0.215, 0.210, 0.252, 0.02, 1)
+OBSIDIAN    = (0.055, 0.052, 0.075, 0.00, 2)
+BRASS       = (0.840, 0.620, 0.265, 0.08, 3)
+BRASS_DARK  = (0.560, 0.405, 0.175, 0.02, 3)
+ALABASTER   = (0.885, 0.855, 0.790, 0.04, 4)
+VELVET      = (0.220, 0.062, 0.088, 0.00, 5)
+VEIN_SOFT   = (0.960, 0.800, 0.480, 0.68, 6)
+VEIN_GLOW   = (1.000, 0.920, 0.680, 1.00, 6)
 
 
 def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def make_mat():
-    mat = bpy.data.materials.new("SolvarMaterial")
-    mat.use_nodes = True
-    nt = mat.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    vc = nt.nodes.new("ShaderNodeVertexColor")
-    vc.layer_name = "Color"
-    bsdf.inputs["Roughness"].default_value = 0.42
-    bsdf.inputs["Metallic"].default_value = 0.28
-    nt.links.new(vc.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
-    return mat
+def make_materials():
+    mats = []
+    for name, base, met, rough, em_col, em_str in MAT_DEFS:
+        mat = bpy.data.materials.new(name)
+        mat.use_nodes = True
+        nt = mat.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        bsdf.inputs["Base Color"].default_value = base
+        bsdf.inputs["Metallic"].default_value = met
+        bsdf.inputs["Roughness"].default_value = rough
+        if em_str > 0.0 and "Emission Color" in bsdf.inputs:
+            bsdf.inputs["Emission Color"].default_value = (*em_col, 1.0)
+            bsdf.inputs["Emission Strength"].default_value = em_str
+        nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+        mats.append(mat)
+    return mats
 
 
 def paint_verts(bm, verts, col):
+    rgba = col[:4]
+    mat_idx = col[4] if len(col) > 4 else 0
     layer = bm.loops.layers.color.get("Color")
     if layer is None:
         layer = bm.loops.layers.color.new("Color")
     vset = set(verts)
     for f in bm.faces:
+        if all(v in vset for v in f.verts):
+            f.material_index = mat_idx
         for l in f.loops:
             if l.vert in vset:
-                l[layer] = col
+                l[layer] = rgba
 
 
 def add_box(bm, sx, sy, sz, pos=(0, 0, 0), rot=(0, 0, 0), col=BASALT, bevel=0.0):
@@ -186,16 +205,32 @@ def add_torus_ring(bm, R, r_rad, r_thick, segs=48, plane='XZ', pos=(0, 0, 0), co
     return all_v
 
 
-def finalize_mesh(name, bm, mat):
+def apply_box_uvs(bm, scale=0.85):
+    """Saubere Triplanar-/Box-UV-Projektion für nahtlose PBR-Texturen auf jedem Bauteil."""
+    uv_layer = bm.loops.layers.uv.verify()
+    bm.normal_update()
+    for f in bm.faces:
+        nx, ny, nz = abs(f.normal.x), abs(f.normal.y), abs(f.normal.z)
+        for l in f.loops:
+            co = l.vert.co
+            if nx >= ny and nx >= nz:
+                u, v = co.y * scale, co.z * scale
+            elif ny >= nx and ny >= nz:
+                u, v = co.x * scale, co.z * scale
+            else:
+                u, v = co.x * scale, co.y * scale
+            l[uv_layer].uv = (u, v)
+
+
+def finalize_mesh(name, bm, mats):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    apply_box_uvs(bm, scale=0.85)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
-    # Ensure UV layer exists for Three.js shader compatibility
-    if not mesh.uv_layers:
-        mesh.uv_layers.new(name="UVMap")
     obj = bpy.data.objects.new(name, mesh)
-    obj.data.materials.append(mat)
+    for m in mats:
+        obj.data.materials.append(m)
     bpy.context.collection.objects.link(obj)
     return obj
 
@@ -524,22 +559,22 @@ def build_leg(mat):
 
 def main():
     clear_scene()
-    mat = make_mat()
+    mats = make_materials()
 
     objs = [
-        build_torso(mat),
-        build_heart(mat),
-        build_head(mat),
-        build_pauldron(mat),
-        build_upperarm(mat),
-        build_forearm(mat),
-        build_halberd(mat),
-        build_ring_outer(mat),
-        build_ring_mid(mat),
-        build_ring_inner(mat),
-        build_shard(mat),
-        build_skirt(mat),
-        build_leg(mat),
+        build_torso(mats),
+        build_heart(mats),
+        build_head(mats),
+        build_pauldron(mats),
+        build_upperarm(mats),
+        build_forearm(mats),
+        build_halberd(mats),
+        build_ring_outer(mats),
+        build_ring_mid(mats),
+        build_ring_inner(mats),
+        build_shard(mats),
+        build_skirt(mats),
+        build_leg(mats),
     ]
 
     total_tris = 0

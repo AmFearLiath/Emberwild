@@ -253,3 +253,400 @@ body.ew-low-hp .ewk-fx-vignette { opacity: 1; animation: ewkVignette 1.15s ease-
 @media (prefers-reduced-motion: reduce) {
   .ewk-g-flow, .ewk-m-runes svg, .ewk-veins, .ewk-knot, .ewk-runestrip span, .ewk-b-crest::after, .ewk-motes, .ewk-gauge.low .ewk-g-fill { animation: none !important; }
 }
+
+/* ==========================================================================
+   EINHEITLICHE INGAME-RAHMEN-BIBLIOTHEK (.ewk-sanctuary)
+   Verwendet dieselben Schmiederahmen (--tw-frame), dunkles Leder (--tw-leather),
+   Titelschilder (--tw-plaque) und Ranken (--tw-flourish) wie Inventar, Werkstatt,
+   Bestiarium und Chronik – für Titelmenü, Ladebildschirm, Pausenmenü & Einstellungen.
+   ========================================================================== */
+.ewk-sanctuary {
+  position: relative;
+  box-sizing: border-box;
+  color: var(--ewk-ink, #f4e6c8);
+  border: 24px solid transparent;
+  border-image: var(--tw-frame) 56 / 24px round;
+  background:
+    radial-gradient(ellipse 85% 42% at 50% 8%, rgba(196, 134, 58, 0.16), transparent 68%),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.62) 100%),
+    var(--tw-leather, none) 0 0 / 256px 256px,
+    #15100c;
+  background-clip: padding-box;
+  background-origin: padding-box;
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.84),
+    0 6px 18px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(196, 148, 86, 0.22);
+}
+
+.ewk-sanctuary.compact {
+  border-width: 18px;
+  border-image: var(--tw-frame) 56 / 18px round;
+}
+
+.ewk-sanctuary-inner {
+  position: relative;
+  z-index: 3;
+  margin: -8px;
+}
+
+.ewk-sanctuary.compact .ewk-sanctuary-inner {
+  margin: -4px;
+}
+
+/* Einheitlicher Titelschild-Kopf mit Schmiede-Ranken (--tw-plaque & --tw-flourish) */
+.ewk-sanctuary-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: -4px auto 10px;
+}
+.ewk-sanctuary-head .ewk-s-plaque {
+  position: relative;
+  min-width: 190px;
+  height: 36px;
+  padding: 0 34px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: solid transparent;
+  border-width: 0 28px;
+  border-image: var(--tw-plaque) 0 64 fill / 0 28px stretch;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f8e8c8;
+  padding-left: calc(34px + 0.24em);
+  text-shadow: 0 0 14px rgba(255, 144, 58, 0.45), 0 2px 3px #000;
+  white-space: nowrap;
+}
+.ewk-sanctuary-head .fl {
+  width: 78px;
+  height: 13px;
+  flex-shrink: 1;
+  background: var(--tw-flourish) center / 100% 100% no-repeat;
+  opacity: 0.92;
+}
+.ewk-sanctuary-head .fl.l { transform: scaleX(-1); }
+
+/* Schließ-Medaillon im geschmiedeten Stil */
+.ewk-sanctuary-close {
+  position: absolute;
+  top: -22px;
+  right: -22px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  z-index: 6;
+  background: radial-gradient(circle at 40% 35%, #5a544d, #292521 60%, #12100e);
+  border: 2px solid #8a6236;
+  color: #ebd3ad;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 24px;
+  box-shadow: 0 2px 8px #000, inset 0 1px 0 rgba(255, 232, 198, 0.28);
+  transition: color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.ewk-sanctuary-close:hover {
+  color: #fff4dd;
+  border-color: var(--ewk-ember, #ff8a2a);
+  box-shadow: 0 0 14px rgba(255, 146, 56, 0.55), 0 2px 8px #000;
+}
+
+/* Eingelassene Leder-Sektionsbox */
+.ewk-sanctuary-box {
+  position: relative;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 80% 100% at 50% 0%, rgba(196, 138, 66, 0.08), transparent 72%),
+    rgba(9, 7, 6, 0.68);
+  border: 1px solid rgba(182, 136, 74, 0.34);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 224, 174, 0.06);
+}
+
+/* Geschmiedete Ingame-Schaltflächen (einheitlich für Titel, Pause, Settings, Dialoge) */
+.ewk-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #eedcc0;
+  cursor: pointer;
+  background:
+    linear-gradient(180deg, rgba(54, 39, 27, 0.92) 0%, rgba(24, 17, 12, 0.96) 100%);
+  border: 1px solid rgba(188, 140, 76, 0.52);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 232, 184, 0.2),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.68);
+  text-shadow: 0 1px 3px #000;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.18s ease, color 0.14s ease, background 0.18s ease;
+}
+.ewk-btn:hover, .ewk-btn:focus-visible {
+  color: #fff8e8;
+  border-color: #f3c978;
+  background: linear-gradient(180deg, rgba(78, 52, 30, 0.95) 0%, rgba(32, 21, 14, 0.98) 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 0 18px rgba(255, 160, 62, 0.36),
+    inset 0 1px 0 rgba(255, 240, 200, 0.32),
+    0 4px 14px rgba(0, 0, 0, 0.75);
+  outline: none;
+}
+.ewk-btn:active { transform: translateY(1px) scale(0.99); }
+.ewk-btn.primary {
+  border-color: rgba(240, 182, 88, 0.86);
+  color: #fff6de;
+  background: linear-gradient(180deg, rgba(124, 66, 24, 0.95) 0%, rgba(52, 24, 11, 0.98) 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 0 22px rgba(238, 128, 38, 0.34),
+    inset 0 1px 0 rgba(255, 238, 188, 0.38),
+    0 4px 14px rgba(0, 0, 0, 0.72);
+}
+.ewk-btn.primary:hover {
+  border-color: #ffe8a6;
+  background: linear-gradient(180deg, rgba(148, 80, 28, 0.98) 0%, rgba(64, 30, 13, 0.98) 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(255, 158, 56, 0.54),
+    inset 0 1px 0 rgba(255, 246, 210, 0.48);
+}
+.ewk-btn.danger {
+  color: #f4c6ba;
+  border-color: rgba(190, 78, 56, 0.56);
+  background: linear-gradient(180deg, rgba(68, 24, 19, 0.92) 0%, rgba(30, 11, 9, 0.96) 100%);
+}
+.ewk-btn.danger:hover {
+  color: #ffede6;
+  border-color: #ff8c6e;
+  box-shadow: 0 0 0 1px #000, 0 0 18px rgba(232, 72, 48, 0.45), inset 0 1px 0 rgba(255, 200, 180, 0.26);
+}
+.ewk-btn.sm {
+  padding: 6px 13px;
+  font-size: 11.5px;
+  letter-spacing: 0.13em;
+}
+.ewk-btn .sub {
+  display: block;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: #ceb896;
+  margin-top: 1px;
+}
+.ewk-btn.primary .sub { color: #f8e2b4; }
+
+/* Einheitliche Reiterleiste (Tabs) im Schmiede-Stil */
+.ewk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 6px 8px;
+  border-bottom: 1px solid rgba(188, 142, 76, 0.3);
+}
+.ewk-tab {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #bba586;
+  background: rgba(14, 10, 8, 0.55);
+  border: 1px solid rgba(148, 110, 62, 0.25);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.18s ease;
+}
+.ewk-tab:hover {
+  color: #f4e2c2;
+  border-color: rgba(212, 162, 90, 0.55);
+  background: rgba(46, 33, 21, 0.7);
+}
+.ewk-tab.active {
+  color: #fff4d6;
+  border-color: rgba(240, 182, 88, 0.82);
+  background: linear-gradient(180deg, rgba(102, 58, 22, 0.85), rgba(38, 20, 10, 0.92));
+  box-shadow: 0 0 14px rgba(240, 142, 48, 0.28), inset 0 1px 0 rgba(255, 232, 180, 0.28);
+}
+
+/* Einheitliche Einstellungs-Zeilen & Steuerelemente */
+.ewk-set-grp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e8be78;
+  margin: 14px 0 6px;
+}
+.ewk-set-grp:first-child { margin-top: 2px; }
+.ewk-set-grp::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 162, 88, 0.45), transparent);
+}
+.ewk-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 10px;
+  margin-bottom: 4px;
+  border-radius: 5px;
+  background: rgba(10, 8, 7, 0.42);
+  border: 1px solid rgba(164, 122, 68, 0.14);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.ewk-set-row:hover {
+  border-color: rgba(206, 156, 86, 0.34);
+  background: rgba(22, 16, 12, 0.56);
+}
+.ewk-set-lbl {
+  min-width: 0;
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: #f2e4c8;
+  text-align: left;
+}
+.ewk-set-lbl small {
+  display: block;
+  font-size: 12px;
+  color: #a99579;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.ewk-set-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.ewk-set-slider input[type=range] {
+  width: 170px;
+  accent-color: #e89a3e;
+  cursor: pointer;
+}
+.ewk-set-slider span {
+  min-width: 44px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #e6cfa4;
+  font-variant-numeric: tabular-nums;
+}
+.ewk-set-row .seg {
+  display: inline-flex;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(176, 132, 74, 0.45);
+  background: rgba(12, 9, 7, 0.85);
+}
+.ewk-set-row .seg button {
+  padding: 5px 11px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #baa485;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(176, 132, 74, 0.22);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ewk-set-row .seg button:last-child { border-right: 0; }
+.ewk-set-row .seg button:hover { color: #f6e6c4; background: rgba(68, 46, 26, 0.55); }
+.ewk-set-row .seg button.active {
+  color: #fff6de;
+  background: linear-gradient(180deg, rgba(136, 74, 26, 0.92), rgba(62, 30, 12, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.35);
+}
+.ewk-set-row .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.ewk-set-row .toggle .knob {
+  position: relative;
+  width: 42px;
+  height: 22px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #16110e, #241b14);
+  border: 1px solid rgba(170, 128, 72, 0.45);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.ewk-set-row .toggle .knob::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #d6c2a0, #7d6240 70%, #3a2917);
+  box-shadow: 0 1px 4px #000;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1.3), background 0.18s ease;
+}
+.ewk-set-row .toggle.on .knob {
+  background: linear-gradient(180deg, #7c3e14, #4e2208);
+  border-color: rgba(242, 184, 88, 0.85);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6), 0 0 12px rgba(255, 146, 52, 0.35);
+}
+.ewk-set-row .toggle.on .knob::after {
+  transform: translateX(20px);
+  background: radial-gradient(circle at 38% 35%, #fff8dc, #ffbd5c 62%, #a84e14);
+  box-shadow: 0 0 8px rgba(255, 178, 72, 0.85), 0 1px 3px #000;
+}
+.ewk-bind {
+  min-width: 118px;
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: #f4e2c2;
+  background: linear-gradient(180deg, #1b1410, #0d0a08);
+  border: 1px solid rgba(176, 132, 74, 0.52);
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 174, 0.12), 0 2px 5px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.ewk-bind:hover { border-color: #f5c874; color: #fff8e8; }
+.ewk-bind.wait {
+  border-color: #ff9a3c;
+  color: #ffd98e;
+  box-shadow: 0 0 14px rgba(255, 148, 52, 0.55);
+}
+.ewk-bind.swapped { border-color: #78ece2; color: #bffcf6; }

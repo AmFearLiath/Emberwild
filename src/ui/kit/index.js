@@ -14,7 +14,7 @@ let ready = false;
 export function initKit() {
   if (ready) return uiEffects;
   ready = true;
-  loadCSS('ui-kit', './src/ui/kit/kit.css?v=4');
+  loadCSS('ui-kit', './src/ui/kit/kit.css?v=5');
   try { setArtVars(); } catch (e) { console.warn('[kit] art vars', e); }
   uiEffects.init();
   installFxDebug();

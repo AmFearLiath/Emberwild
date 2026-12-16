@@ -304,13 +304,14 @@ export class ViewCamera {
     if (!G.buildMode?.active && inp.pressed('cycleView')) { inp.consume('cycleView'); this.cycleView(); }
     const building = !!G.buildMode?.active;
 
+    const invX = G.settings?.get?.('invertCamX') ? -1 : 1;
     // Third-Person-Maussteuerung: die Kamera folgt immer der Mausbewegung (Fadenkreuz in der Mitte)
     const mouseLook = third && this.wantsPointerLock;
     if (mouseLook) {
       const sens = 0.0026 * (G.settings?.get?.('mouseSensitivity') ?? 1);
       // ohne eingefangenen Zeiger zählt Bewegung über Fenstern der Oberfläche nicht (dort wird geklickt)
       if (inp.locked || !inp.mouse.overUI) {
-        this.yaw = wrapAngle(this.yaw - inp.lookDX * sens);
+        this.yaw = wrapAngle(this.yaw - inp.lookDX * sens * invX);
         this.tpPitch = THREE.MathUtils.clamp(this.tpPitch + inp.lookDY * sens * 0.8, prof.pitchMin, prof.pitchMax);
       }
     }
@@ -319,16 +320,17 @@ export class ViewCamera {
     const last = this._lastMouse;
     if (last && !building && !inp.locked && inp.down('camRotate')) {
       const dx = inp.mouse.x - last.x, dy = inp.mouse.y - last.y;
-      this.yaw = wrapAngle(this.yaw - dx * 0.0065);
+      this.yaw = wrapAngle(this.yaw - dx * 0.0065 * invX);
       if (third) this.tpPitch = THREE.MathUtils.clamp(this.tpPitch + dy * 0.0045, prof.pitchMin, prof.pitchMax);
     }
     const turn = (inp.down('camLeft') ? 1 : 0) - (inp.down('camRight') ? 1 : 0);
-    if (turn && !building) this.yaw = wrapAngle(this.yaw + turn * 1.8 * dt);
+    if (turn && !building) this.yaw = wrapAngle(this.yaw + turn * 1.8 * invX * dt);
 
     // Zoom über dem Spielfeld
     if (inp.wheel !== 0 && !inp.mouse.overUI) {
-      if (third) this.tpDistance = THREE.MathUtils.clamp(this.tpDistance + inp.wheel * 0.006, prof.min, prof.max);
-      else this.setZoom(this.zoomTarget + inp.wheel * 0.012);
+      const zoomMul = Math.max(0.3, Math.min(2.5, Number(G.settings?.get?.('camZoomSpeed') ?? 1) || 1));
+      if (third) this.tpDistance = THREE.MathUtils.clamp(this.tpDistance + inp.wheel * 0.006 * zoomMul, prof.min, prof.max);
+      else this.setZoom(this.zoomTarget + inp.wheel * 0.012 * zoomMul);
     }
   }
 

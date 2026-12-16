@@ -24,6 +24,7 @@ import portalDe from '../data/locales/de.js';
 import { itemCatalogue } from '../core/catalog/itemCatalogue.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
 import { npcCatalogue } from '../core/catalog/npcCatalogue.js';
+import { setArtVars } from '../ui/inventory/panelStyle.js';
 
 export const HERO_SLIDES = [
   {
@@ -104,6 +105,7 @@ class VaelithPortalApp {
       return;
     }
     this.architect.ensurePortalRuntimeEnvironment();
+    try { setArtVars(); } catch (e) { /* art vars optional */ }
     vaelithTheme.init();
     await this.fetchSession();
     await this.fetchServerConfig();
@@ -1194,24 +1196,25 @@ class VaelithPortalApp {
   renderLaunchModal() {
     return `
       <div class="v-modal-backdrop" id="launch-modal-backdrop">
-        <div class="v-launch-modal">
-          <button class="v-modal-close" id="btn-close-launch-modal">×</button>
-          <div style="font-size:44px; margin-bottom:12px;">⚔️</div>
-          <h3 style="font-family:var(--v-font-display); font-size:26px; color:var(--v-pale-gold); margin-bottom:10px;">
-            Eintritt nach Vaelith
-          </h3>
-          <p style="color:var(--v-text-primary); font-size:18px; line-height:1.6; margin-bottom:28px;">
-            Spiel jetzt starten?
-          </p>
-
-          <div style="display:flex; gap:14px; justify-content:center;">
-            <button class="v-btn-secondary" id="btn-cancel-launch" style="min-width:130px;">
-              Abbruch
-            </button>
-            <a href="play.html" class="v-btn-launch" id="btn-confirm-launch" style="padding:11px 28px; min-width:160px; justify-content:center;">
-              <span>⚔️</span>
-              <span>Spiel starten</span>
-            </a>
+        <div class="v-launch-modal ewk-sanctuary">
+          <button type="button" class="ewk-sanctuary-close" id="btn-close-launch-modal">×</button>
+          <div class="ewk-sanctuary-inner">
+            <div class="ewk-sanctuary-head">
+              <div class="fl l"></div>
+              <div class="ewk-s-plaque">Eintritt nach Vaelith</div>
+              <div class="fl"></div>
+            </div>
+            <p style="color:#efe0c4; font-family:var(--v-font-serif); font-style:italic; font-size:17px; line-height:1.6; margin:16px 0 24px;">
+              Die Tore von Hallstein stehen offen. Spiel jetzt starten?
+            </p>
+            <div style="display:flex; gap:12px; justify-content:center;">
+              <button type="button" class="ewk-btn sm" id="btn-cancel-launch" style="min-width:130px;">
+                Abbruch
+              </button>
+              <a href="play.html" class="ewk-btn primary" id="btn-confirm-launch" style="padding:10px 26px; min-width:170px; text-decoration:none;">
+                Spiel starten
+              </a>
+            </div>
           </div>
         </div>
       </div>

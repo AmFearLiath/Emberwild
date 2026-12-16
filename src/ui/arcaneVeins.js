@@ -23,6 +23,8 @@ export const BACKDROP_SCENES = [
   'fate_threads',
 ];
 
+export const MIST_SCENE = 'magical_mist';
+
 let _lastScene = '';
 export function pickRandomScene(exclude = _lastScene) {
   const pool = BACKDROP_SCENES.filter((s) => s !== exclude);
@@ -294,115 +296,241 @@ export function mountArcaneBackdrop(canvas, { scene = null, palette = 'gold', tr
   let progressBoost = 0;
   let state = null;
 
+  const spawnBloomOrb = (randomY = false) => ({
+    x: w * (0.06 + Math.random() * 0.88),
+    y: randomY ? h * (0.22 + Math.random() * 0.78) : h + 18 + Math.random() * 50,
+    dissolveY: h * (0.12 + Math.random() * 0.44),
+    r: 2.2 + Math.random() * 3.0,
+    vy: -(16 + Math.random() * 24),
+    swayAmp: 12 + Math.random() * 20,
+    swayFreq: 0.45 + Math.random() * 0.65,
+    ph: Math.random() * Math.PI * 2,
+    sec: Math.random() < 0.36,
+    fadeIn: randomY ? 1 : 0,
+  });
+
+  const triggerMiniFirework = (bursts, x, y, sec) => {
+    if (bursts.length > 14) bursts.shift();
+    const count = 7 + Math.floor(Math.random() * 5);
+    const sparks = [];
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
+      const spd = 22 + Math.random() * 38;
+      sparks.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 6,
+        r: 1.0 + Math.random() * 1.4,
+        twinkle: Math.random() * Math.PI * 2,
+      });
+    }
+    bursts.push({ x, y, age: 0, dur: 1.15 + Math.random() * 0.45, sec, sparks });
+  };
+
+  const drawBloomOrbsAndBursts = (orbs, bursts, dt, t, boost, alphaMul = 1.0) => {
+    for (let i = 0; i < orbs.length; i++) {
+      const o = orbs[i];
+      o.fadeIn = Math.min(1, o.fadeIn + dt * 0.9);
+      o.y += o.vy * dt * (0.85 + boost * 0.25);
+      const x = o.x + Math.sin(t * o.swayFreq + o.ph) * o.swayAmp;
+      const distToApex = Math.max(0, o.y - o.dissolveY);
+      const preBloom = distToApex < 46 ? 1 + (1 - distToApex / 46) * 0.65 : 1;
+
+      if (o.y <= o.dissolveY) {
+        triggerMiniFirework(bursts, x, o.y, o.sec);
+        orbs[i] = spawnBloomOrb(false);
+        continue;
+      }
+
+      const col = o.sec ? pal.b : pal.a;
+      const flick = 0.72 + 0.28 * Math.sin(t * 2.4 + o.ph);
+      const rad = o.r * 4.4 * preBloom;
+      const g = ctx.createRadialGradient(x, o.y, 0, x, o.y, rad);
+      g.addColorStop(0, rgba([255, 252, 238], 0.88 * o.fadeIn * flick * alphaMul));
+      g.addColorStop(0.28, rgba(col, 0.44 * o.fadeIn * flick * alphaMul));
+      g.addColorStop(0.68, rgba(col, 0.10 * o.fadeIn * alphaMul));
+      g.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, o.y, rad, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Zarter leuchtender Kernpunkt
+      ctx.fillStyle = rgba([255, 253, 242], 0.92 * o.fadeIn * alphaMul);
+      ctx.beginPath();
+      ctx.arc(x, o.y, o.r * 0.52 * preBloom, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Feine, dezente Sternenfunken-Feuerwerke beim Auflösen der Bläschen
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.age += dt;
+      const u = b.age / b.dur;
+      if (u >= 1) { bursts.splice(i, 1); continue; }
+      const col = b.sec ? pal.b : pal.a;
+      const fadeOut = Math.pow(1 - u, 1.55) * alphaMul;
+
+      // Sanfter Auflösungs-Lichtblitz & hauchzarter Lichtring
+      if (u < 0.55) {
+        const ru = u / 0.55;
+        const ringR = 5 + ru * 30;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, ringR, 0, Math.PI * 2);
+        ctx.strokeStyle = rgba(col, (1 - ru) * 0.34 * alphaMul);
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        const fg = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 22 * (1 - ru * 0.3));
+        fg.addColorStop(0, rgba([255, 252, 238], (1 - ru) * 0.55 * alphaMul));
+        fg.addColorStop(0.45, rgba(col, (1 - ru) * 0.24 * alphaMul));
+        fg.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Funkelnde Mini-Sternenfunken mit sanfter Bremsung & feinem Schweif
+      for (const sp of b.sparks) {
+        const px = sp.x, py = sp.y;
+        sp.vx *= Math.exp(-dt * 2.2);
+        sp.vy = sp.vy * Math.exp(-dt * 2.2) + dt * 11;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        const tw = 0.55 + 0.45 * Math.sin(t * 14 + sp.twinkle);
+
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(sp.x, sp.y);
+        ctx.strokeStyle = rgba(col, fadeOut * 0.55 * tw);
+        ctx.lineWidth = sp.r * 0.85;
+        ctx.stroke();
+
+        const sg = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, sp.r * 3.4);
+        sg.addColorStop(0, rgba([255, 252, 238], fadeOut * 0.9 * tw));
+        sg.addColorStop(0.45, rgba(col, fadeOut * 0.45 * tw));
+        sg.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * 3.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  };
+
   const initSceneState = () => {
     const cx = w * 0.5, cy = h * 0.5;
-    if (currentScene === 'veil_nexus') {
-      const count = Math.min(54, Math.max(28, Math.round((w * h) / 28000)));
+    const sharedOrbs = (n) => ({
+      orbs: Array.from({ length: n }, () => spawnBloomOrb(true)),
+      bursts: [],
+    });
+
+    if (currentScene === 'magical_mist') {
+      // Weicher, vielschichtiger magischer Nebel für das Pausenmenü & Einstellungen
+      state = {
+        clouds: Array.from({ length: 13 }, (_, i) => ({
+          x: Math.random() * w,
+          y: h * (0.08 + (i / 13) * 0.88) + (Math.random() - 0.5) * 90,
+          rx: Math.max(w, h) * (0.24 + Math.random() * 0.24),
+          ry: Math.max(w, h) * (0.14 + Math.random() * 0.14),
+          vx: (i % 2 === 0 ? 1 : -1) * (8 + Math.random() * 14),
+          ph: Math.random() * Math.PI * 2,
+          tone: i % 3, // 0 = pal.a (Gold/Glut), 1 = pal.b (Arkan-Cyan), 2 = tiefes Nebel-Indigo
+          alpha: 0.065 + Math.random() * 0.07,
+        })),
+        wisps: Array.from({ length: 4 }, (_, i) => ({
+          baseY: h * (0.22 + i * 0.21),
+          amp: 26 + i * 11,
+          speed: 0.18 + i * 0.06,
+          ph: i * 1.65,
+          sec: i % 2 === 1,
+        })),
+        ...sharedOrbs(10),
+      };
+    } else if (currentScene === 'veil_nexus') {
+      const count = Math.min(28, Math.max(16, Math.round((w * h) / 62000)));
       state = {
         nodes: Array.from({ length: count }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 26,
-          vy: (Math.random() - 0.5) * 26,
-          r: 1.8 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.5) * 16,
+          r: 1.4 + Math.random() * 1.9,
           ph: Math.random() * Math.PI * 2,
           sec: Math.random() < 0.38,
         })),
         rings: [],
-        nextRing: 0.4,
+        nextRing: 1.2,
+        ...sharedOrbs(12),
       };
     } else if (currentScene === 'ember_storm') {
       state = {
-        sparks: Array.from({ length: 110 }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.35) * 38,
-          vy: -(28 + Math.random() * 95),
-          r: 1.0 + Math.random() * 3.1,
-          life: Math.random(),
-          ph: Math.random() * Math.PI * 2,
-          hot: Math.random() < 0.35,
+        clouds: Array.from({ length: 6 }, (_, i) => ({
+          x: (i / 6) * w,
+          y: h * (0.25 + (i % 3) * 0.26),
+          rx: w * 0.32,
+          ry: h * 0.18,
+          vx: 10 + i * 2.5,
+          ph: i * 1.3,
         })),
-        ribbons: Array.from({ length: 5 }, (_, i) => ({
-          y: h * (0.25 + i * 0.16),
-          amp: 28 + i * 16,
-          freq: 0.0022 + i * 0.0005,
-          speed: 0.4 + i * 0.15,
-          ph: i * 1.4,
-        })),
+        ...sharedOrbs(18),
       };
     } else if (currentScene === 'drowned_archive') {
       state = {
-        bubbles: Array.from({ length: 70 }, () => ({
+        ...sharedOrbs(16),
+        glyphs: Array.from({ length: 8 }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 1.2 + Math.random() * 4.5,
-          vy: -(12 + Math.random() * 36),
-          ph: Math.random() * Math.PI * 2,
-          gold: Math.random() < 0.28,
-        })),
-        glyphs: Array.from({ length: 16 }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          size: 14 + Math.random() * 18,
+          size: 12 + Math.random() * 14,
           rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.35,
-          vy: -(6 + Math.random() * 14),
+          vrot: (Math.random() - 0.5) * 0.25,
+          vy: -(5 + Math.random() * 9),
           ph: Math.random() * Math.PI * 2,
         })),
       };
     } else if (currentScene === 'astral_astrolabe') {
       state = {
-        stars: Array.from({ length: 120 }, () => ({
+        stars: Array.from({ length: 65 }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 0.7 + Math.random() * 2.0,
+          r: 0.6 + Math.random() * 1.5,
           ph: Math.random() * Math.PI * 2,
-          sec: Math.random() < 0.3,
+          sec: Math.random() < 0.32,
         })),
         orbits: [
-          { r: Math.min(w, h) * 0.24, speed: 0.14, dashes: [12, 8], sec: false, nodes: 4 },
-          { r: Math.min(w, h) * 0.36, speed: -0.09, dashes: [4, 10], sec: true, nodes: 6 },
-          { r: Math.min(w, h) * 0.49, speed: 0.055, dashes: [22, 12], sec: false, nodes: 12 },
+          { r: Math.min(w, h) * 0.26, speed: 0.11, dashes: [12, 10], sec: false, nodes: 3 },
+          { r: Math.min(w, h) * 0.38, speed: -0.075, dashes: [4, 12], sec: true, nodes: 4 },
+          { r: Math.min(w, h) * 0.50, speed: 0.045, dashes: [20, 14], sec: false, nodes: 6 },
         ],
         cx, cy,
+        ...sharedOrbs(12),
       };
     } else if (currentScene === 'crystal_aurora') {
       state = {
-        curtains: Array.from({ length: 6 }, (_, i) => ({
-          baseY: h * (0.18 + i * 0.13),
-          amp: 45 + i * 14,
-          speed: 0.35 + i * 0.1,
-          ph: i * 1.15,
+        veils: Array.from({ length: 5 }, (_, i) => ({
+          x: w * (0.12 + i * 0.2),
+          y: h * (0.28 + (i % 2) * 0.32),
+          rx: Math.max(w, h) * (0.28 + (i % 3) * 0.08),
+          ry: Math.max(w, h) * 0.22,
+          vx: (i % 2 === 0 ? 1 : -1) * (9 + i * 2),
+          ph: i * 1.4,
           sec: i % 2 === 1,
         })),
-        shards: Array.from({ length: 28 }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          sz: 8 + Math.random() * 20,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.45,
-          vy: -(8 + Math.random() * 20),
-          sec: Math.random() < 0.45,
-        })),
+        ...sharedOrbs(15),
       };
     } else {
-      // fate_threads
+      // fate_threads (ruhiger, feiner und mit aufsteigenden Sternenfunken-Bläschen)
       state = {
-        threads: Array.from({ length: 14 }, (_, i) => ({
-          y0: (h / 13) * i,
-          y1: (h / 13) * ((i + 3) % 14),
-          amp: 18 + Math.random() * 44,
-          speed: 0.6 + Math.random() * 0.9,
+        threads: Array.from({ length: 8 }, (_, i) => ({
+          y0: (h / 7) * i,
+          y1: (h / 7) * ((i + 2) % 8),
+          amp: 16 + Math.random() * 32,
+          speed: 0.35 + Math.random() * 0.45,
           ph: Math.random() * Math.PI * 2,
           sec: i % 3 === 0,
         })),
-        beads: Array.from({ length: 34 }, () => ({
-          ti: Math.floor(Math.random() * 14),
-          u: Math.random(),
-          speed: 0.08 + Math.random() * 0.18,
-          r: 2.2 + Math.random() * 2.8,
-        })),
+        ...sharedOrbs(14),
       };
     }
   };
@@ -445,9 +573,50 @@ export function mountArcaneBackdrop(canvas, { scene = null, palette = 'gold', tr
 
     ctx.globalCompositeOperation = 'lighter';
 
-    if (currentScene === 'veil_nexus') {
+    if (currentScene === 'magical_mist') {
+      // 1. Weiche, volumetrische Nebelwolken im langsamen Gegenlauf (kein einziger harter Rand!)
+      ctx.globalCompositeOperation = 'screen';
+      const mistIndigo = [44, 58, 78];
+      for (const cl of state.clouds) {
+        cl.x += cl.vx * dt;
+        if (cl.x < -cl.rx) cl.x = w + cl.rx;
+        if (cl.x > w + cl.rx) cl.x = -cl.rx;
+        const cy = cl.y + Math.sin(t * 0.32 + cl.ph) * 28;
+        const breathe = 0.82 + 0.18 * Math.sin(t * 0.55 + cl.ph);
+        const col = cl.tone === 0 ? pal.a : cl.tone === 1 ? pal.b : mistIndigo;
+        ctx.save();
+        ctx.translate(cl.x, cy);
+        ctx.scale(1, cl.ry / cl.rx);
+        const mg = ctx.createRadialGradient(0, 0, cl.rx * 0.05, 0, 0, cl.rx);
+        mg.addColorStop(0, rgba(col, cl.alpha * breathe));
+        mg.addColorStop(0.42, rgba(col, cl.alpha * 0.48 * breathe));
+        mg.addColorStop(0.75, rgba(col, cl.alpha * 0.14 * breathe));
+        mg.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = mg;
+        ctx.beginPath();
+        ctx.arc(0, 0, cl.rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      // 2. Hauchzarte wallende Nebelschwaden am unteren & oberen Bildrand
+      for (const wp of state.wisps) {
+        const col = wp.sec ? pal.b : pal.a;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 40) {
+          const y = wp.baseY + Math.sin(x * 0.0024 + t * wp.speed + wp.ph) * wp.amp + Math.cos(x * 0.005 - t * wp.speed * 0.7) * 12;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = rgba(col, 0.045);
+        ctx.lineWidth = 72;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+      // 3. Wenige, sanft verglimmende Nebel-Glühwürmchen mit feinem Funken-Auflösen
+      ctx.globalCompositeOperation = 'lighter';
+      drawBloomOrbsAndBursts(state.orbs, state.bursts, dt, t, boost, 0.72);
+    } else if (currentScene === 'veil_nexus') {
       const { nodes, rings } = state;
-      const maxDist = Math.min(210, Math.max(130, w * 0.14));
+      const maxDist = Math.min(200, Math.max(120, w * 0.13));
       for (const n of nodes) {
         n.x += n.vx * dt * boost;
         n.y += n.vy * dt * boost;
@@ -465,100 +634,71 @@ export function mountArcaneBackdrop(canvas, { scene = null, palette = 'gold', tr
             const f = 1 - d / maxDist;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
-            const mx = (a.x + b.x) * 0.5 + Math.sin(t * 1.4 + i) * 14 * f;
-            const my = (a.y + b.y) * 0.5 + Math.cos(t * 1.2 + j) * 14 * f;
+            const mx = (a.x + b.x) * 0.5 + Math.sin(t * 1.1 + i) * 12 * f;
+            const my = (a.y + b.y) * 0.5 + Math.cos(t * 0.95 + j) * 12 * f;
             ctx.quadraticCurveTo(mx, my, b.x, b.y);
-            ctx.strokeStyle = rgba(a.sec ? pal.b : pal.a, f * f * 0.42 * boost);
-            ctx.lineWidth = 0.8 + f * 1.3;
+            ctx.strokeStyle = rgba(a.sec ? pal.b : pal.a, f * f * 0.28 * boost);
+            ctx.lineWidth = 0.7 + f * 0.9;
             ctx.stroke();
           }
         }
       }
       for (const n of nodes) {
-        const p = 0.55 + 0.45 * Math.sin(t * 2.4 + n.ph);
+        const p = 0.55 + 0.45 * Math.sin(t * 2.0 + n.ph);
         const col = n.sec ? pal.b : pal.a;
-        const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 5);
-        g.addColorStop(0, rgba([255, 250, 232], 0.9 * p));
-        g.addColorStop(0.35, rgba(col, 0.45 * p));
+        const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 4.2);
+        g.addColorStop(0, rgba([255, 250, 232], 0.75 * p));
+        g.addColorStop(0.38, rgba(col, 0.34 * p));
         g.addColorStop(1, rgba(col, 0));
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r * 5, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r * 4.2, 0, Math.PI * 2);
         ctx.fill();
       }
       state.nextRing -= dt;
       if (state.nextRing <= 0 && nodes.length) {
-        state.nextRing = 1.6 + Math.random() * 1.6;
+        state.nextRing = 2.6 + Math.random() * 2.2;
         const pick = nodes[Math.floor(Math.random() * nodes.length)];
-        rings.push({ x: pick.x, y: pick.y, r: 4, maxR: 150 + Math.random() * 110, sec: pick.sec });
+        rings.push({ x: pick.x, y: pick.y, r: 4, maxR: 130 + Math.random() * 80, sec: pick.sec });
       }
       for (let i = rings.length - 1; i >= 0; i--) {
         const rg = rings[i];
-        rg.r += dt * 75 * boost;
-        const alpha = (1 - rg.r / rg.maxR) * 0.45;
+        rg.r += dt * 55 * boost;
+        const alpha = (1 - rg.r / rg.maxR) * 0.32;
         if (alpha <= 0.01) { rings.splice(i, 1); continue; }
         ctx.beginPath();
         ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
         ctx.strokeStyle = rgba(rg.sec ? pal.b : pal.a, alpha);
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       }
+      drawBloomOrbsAndBursts(state.orbs, state.bursts, dt, t, boost, 0.9);
     } else if (currentScene === 'ember_storm') {
-      for (const rb of state.ribbons) {
+      // Weiche Glut-Schwaden statt harter Bänder + dezente Sternenfunken-Bläschen
+      for (const cl of state.clouds) {
+        cl.x += cl.vx * dt;
+        if (cl.x > w + cl.rx) cl.x = -cl.rx;
+        const cy = cl.y + Math.sin(t * 0.4 + cl.ph) * 24;
+        const rg = ctx.createRadialGradient(cl.x, cy, 10, cl.x, cy, cl.rx);
+        rg.addColorStop(0, rgba(pal.a, 0.075 * boost));
+        rg.addColorStop(0.55, rgba(pal.b, 0.025 * boost));
+        rg.addColorStop(1, rgba(pal.a, 0));
+        ctx.fillStyle = rg;
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 28) {
-          const y = rb.y + Math.sin(x * rb.freq + t * rb.speed + rb.ph) * rb.amp;
-          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = rgba(pal.a, 0.09 * boost);
-        ctx.lineWidth = 24;
-        ctx.stroke();
-      }
-      for (const s of state.sparks) {
-        s.x += (s.vx + Math.sin(t * 1.9 + s.ph) * 28) * dt * boost;
-        s.y += s.vy * dt * boost;
-        if (s.y < -15) { s.y = h + 15; s.x = Math.random() * w; }
-        if (s.x < -15) s.x = w + 15;
-        if (s.x > w + 15) s.x = -15;
-        const col = s.hot ? pal.b : pal.a;
-        const flick = 0.55 + 0.45 * Math.sin(t * 5.2 + s.ph);
-        ctx.beginPath();
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(s.x - s.vx * 0.06, s.y - s.vy * 0.06);
-        ctx.strokeStyle = rgba(col, 0.72 * flick);
-        ctx.lineWidth = s.r * 1.1;
-        ctx.stroke();
-        const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.8);
-        g.addColorStop(0, rgba([255, 250, 232], 0.9 * flick));
-        g.addColorStop(0.4, rgba(col, 0.45 * flick));
-        g.addColorStop(1, rgba(col, 0));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * 3.8, 0, Math.PI * 2);
+        ctx.arc(cl.x, cy, cl.rx, 0, Math.PI * 2);
         ctx.fill();
       }
+      drawBloomOrbsAndBursts(state.orbs, state.bursts, dt, t, boost, 0.95);
     } else if (currentScene === 'drowned_archive') {
-      // Caustic-Wellenbänder
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < 4; i++) {
         ctx.beginPath();
-        const baseY = h * (0.12 + i * 0.13);
-        for (let x = 0; x <= w; x += 24) {
-          const y = baseY + Math.sin(x * 0.005 + t * (0.7 + i * 0.12) + i) * 24 + Math.cos(x * 0.011 - t * 0.5) * 10;
+        const baseY = h * (0.2 + i * 0.2);
+        for (let x = 0; x <= w; x += 28) {
+          const y = baseY + Math.sin(x * 0.0042 + t * (0.45 + i * 0.08) + i) * 20 + Math.cos(x * 0.009 - t * 0.35) * 8;
           if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = rgba(i % 2 ? pal.b : pal.a, 0.14 * boost);
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-      }
-      for (const b of state.bubbles) {
-        b.y += b.vy * dt * boost;
-        b.x += Math.sin(t * 1.4 + b.ph) * 14 * dt;
-        if (b.y < -20) { b.y = h + 20; b.x = Math.random() * w; }
-        const col = b.gold ? pal.b : pal.a;
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.strokeStyle = rgba(col, 0.55);
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = rgba(i % 2 ? pal.b : pal.a, 0.09 * boost);
+        ctx.lineWidth = 1.6;
         ctx.stroke();
       }
       for (const gl of state.glyphs) {
@@ -568,16 +708,17 @@ export function mountArcaneBackdrop(canvas, { scene = null, palette = 'gold', tr
         ctx.save();
         ctx.translate(gl.x, gl.y);
         ctx.rotate(gl.rot);
-        ctx.strokeStyle = rgba(pal.b, 0.28 * (0.6 + 0.4 * Math.sin(t * 2 + gl.ph)));
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = rgba(pal.b, 0.18 * (0.6 + 0.4 * Math.sin(t * 1.6 + gl.ph)));
+        ctx.lineWidth = 1.0;
         ctx.strokeRect(-gl.size * 0.5, -gl.size * 0.5, gl.size, gl.size);
         ctx.restore();
       }
+      drawBloomOrbsAndBursts(state.orbs, state.bursts, dt, t, boost, 0.95);
     } else if (currentScene === 'astral_astrolabe') {
       const cx = w * 0.5, cy = h * 0.5;
       for (const s of state.stars) {
-        const p = 0.35 + 0.65 * Math.sin(t * 2.2 + s.ph);
-        ctx.fillStyle = rgba(s.sec ? pal.b : pal.a, 0.65 * p);
+        const p = 0.3 + 0.7 * Math.sin(t * 1.8 + s.ph);
+        ctx.fillStyle = rgba(s.sec ? pal.b : pal.a, 0.52 * p);
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -590,96 +731,66 @@ export function mountArcaneBackdrop(canvas, { scene = null, palette = 'gold', tr
         ctx.setLineDash(ob.dashes);
         ctx.beginPath();
         ctx.arc(0, 0, ob.r, 0, Math.PI * 2);
-        ctx.strokeStyle = rgba(col, 0.28 * boost);
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = rgba(col, 0.2 * boost);
+        ctx.lineWidth = 1.2;
         ctx.stroke();
         ctx.setLineDash([]);
         for (let k = 0; k < ob.nodes; k++) {
           const ang = (k / ob.nodes) * Math.PI * 2;
           const nx = Math.cos(ang) * ob.r, ny = Math.sin(ang) * ob.r;
-          const g = ctx.createRadialGradient(nx, ny, 0, nx, ny, 14);
-          g.addColorStop(0, rgba([255, 250, 232], 0.9));
-          g.addColorStop(0.4, rgba(col, 0.5));
+          const g = ctx.createRadialGradient(nx, ny, 0, nx, ny, 12);
+          g.addColorStop(0, rgba([255, 250, 232], 0.8));
+          g.addColorStop(0.4, rgba(col, 0.38));
           g.addColorStop(1, rgba(col, 0));
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(nx, ny, 14, 0, Math.PI * 2);
+          ctx.arc(nx, ny, 12, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
       }
+      drawBloomOrbsAndBursts(state.orbs, state.bursts, dt, t, boost, 0.88);
     } else if (currentScene === 'crystal_aurora') {
-      for (const c of state.curtains) {
-        const col = c.sec ? pal.b : pal.a;
-        const grad = ctx.createLinearGradient(0, c.baseY - 90, 0, c.baseY + 90);
-        grad.addColorStop(0, rgba(col, 0));
-        grad.addColorStop(0.5, rgba(col, 0.16 * boost));
-        grad.addColorStop(1, rgba(col, 0));
-        ctx.beginPath();
-        ctx.moveTo(0, c.baseY + 90);
-        for (let x = 0; x <= w; x += 26) {
-          const y = c.baseY + Math.sin(x * 0.004 + t * c.speed + c.ph) * c.amp;
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(w, c.baseY + 90);
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-      }
-      for (const sh of state.shards) {
-        sh.y += sh.vy * dt * boost;
-        sh.rot += sh.vr * dt;
-        if (sh.y < -35) { sh.y = h + 35; sh.x = Math.random() * w; }
-        const col = sh.sec ? pal.b : pal.a;
+      // Sanfte, weich auslaufende Äther-Nebelschleier (keine harten geometrischen Bänder mehr!)
+      for (const v of state.veils) {
+        v.x += v.vx * dt;
+        if (v.x < -v.rx) v.x = w + v.rx;
+        if (v.x > w + v.rx) v.x = -v.rx;
+        const cy = v.y + Math.sin(t * 0.38 + v.ph) * 32;
+        const col = v.sec ? pal.b : pal.a;
         ctx.save();
-        ctx.translate(sh.x, sh.y);
-        ctx.rotate(sh.rot);
+        ctx.translate(v.x, cy);
+        ctx.scale(1, v.ry / v.rx);
+        const ag = ctx.createRadialGradient(0, 0, 10, 0, 0, v.rx);
+        ag.addColorStop(0, rgba(col, 0.11 * boost));
+        ag.addColorStop(0.5, rgba(col, 0.045 * boost));
+        ag.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = ag;
         ctx.beginPath();
-        ctx.moveTo(0, -sh.sz);
-        ctx.lineTo(sh.sz * 0.45, 0);
-        ctx.lineTo(0, sh.sz);
-        ctx.lineTo(-sh.sz * 0.45, 0);
-        ctx.closePath();
-        ctx.strokeStyle = rgba(col, 0.48);
-        ctx.fillStyle = rgba(col, 0.12);
-        ctx.lineWidth = 1.2;
+        ctx.arc(0, 0, v.rx, 0, Math.PI * 2);
         ctx.fill();
-        ctx.stroke();
         ctx.restore();
       }
+      drawBloomOrbsAndBursts(state.orbs, state.bursts, dt, t, boost, 0.92);
     } else {
       // fate_threads
       const evalThread = (th, u) => {
         const x = u * w;
         const yBase = lerp(th.y0, th.y1, u);
-        const wave = Math.sin(u * Math.PI * 3 + t * th.speed + th.ph) * th.amp * Math.sin(u * Math.PI);
+        const wave = Math.sin(u * Math.PI * 2.5 + t * th.speed + th.ph) * th.amp * Math.sin(u * Math.PI);
         return { x, y: yBase + wave };
       };
       for (const th of state.threads) {
         ctx.beginPath();
-        for (let i = 0; i <= 32; i++) {
-          const p = evalThread(th, i / 32);
+        for (let i = 0; i <= 28; i++) {
+          const p = evalThread(th, i / 28);
           if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
         }
-        ctx.strokeStyle = rgba(th.sec ? pal.b : pal.a, 0.24 * boost);
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = rgba(th.sec ? pal.b : pal.a, 0.15 * boost);
+        ctx.lineWidth = 1.05;
         ctx.stroke();
       }
-      for (const bd of state.beads) {
-        bd.u += dt * bd.speed * boost;
-        if (bd.u > 1) bd.u -= 1;
-        const th = state.threads[bd.ti % state.threads.length];
-        const p = evalThread(th, bd.u);
-        const col = th.sec ? pal.b : pal.a;
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, bd.r * 5);
-        g.addColorStop(0, rgba([255, 250, 232], 0.95));
-        g.addColorStop(0.35, rgba(col, 0.55));
-        g.addColorStop(1, rgba(col, 0));
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, bd.r * 5, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      drawBloomOrbsAndBursts(state.orbs, state.bursts, dt, t, boost, 0.92);
     }
 
     ctx.globalCompositeOperation = 'source-over';

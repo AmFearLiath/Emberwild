@@ -183,8 +183,10 @@ export class PostFX {
     composer.addPass(this.bokeh);
 
     const bp = this.bloomParams;
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(Math.max(2, size.x * preset.bloomScale), Math.max(2, size.y * preset.bloomScale)), bp.strength, bp.radius, bp.threshold);
-    this.bloom.enabled = !!preset.bloom;
+    const bloomMul = this._bloomUserMul ?? (G.settings?.get?.('bloomIntensity') ?? 1);
+    this._bloomUserMul = bloomMul;
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(Math.max(2, size.x * preset.bloomScale), Math.max(2, size.y * preset.bloomScale)), bp.strength * bloomMul, bp.radius, bp.threshold);
+    this.bloom.enabled = !!preset.bloom && bloomMul > 0.01;
     composer.addPass(this.bloom);
 
     this.gradePass = new ShaderPass(GradingShader);
@@ -232,9 +234,19 @@ export class PostFX {
   setBloom(b = {}) {
     Object.assign(this.bloomParams, b);
     if (!this.bloom) return;
-    if (b.strength !== undefined) this.bloom.strength = b.strength;
+    const mul = this._bloomUserMul ?? 1;
+    if (b.strength !== undefined) this.bloom.strength = b.strength * mul;
     if (b.radius !== undefined) this.bloom.radius = b.radius;
     if (b.threshold !== undefined) this.bloom.threshold = b.threshold;
+    this.bloom.enabled = !!this.preset?.bloom && mul > 0.01;
+  }
+
+  /** Benutzermultiplikator 0..1.5 für Bloom-/Magie-Glanz aus den Einstellungen. */
+  setBloomMultiplier(mul) {
+    this._bloomUserMul = Math.min(1.5, Math.max(0, Number(mul) || 0));
+    if (!this.bloom) return;
+    this.bloom.strength = (this.bloomParams.strength ?? 0.35) * this._bloomUserMul;
+    this.bloom.enabled = !!this.preset?.bloom && this._bloomUserMul > 0.01;
   }
 
   /** Depth of field for photo mode. */

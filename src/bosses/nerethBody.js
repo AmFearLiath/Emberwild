@@ -56,7 +56,7 @@ const VERT = /* glsl */`
     p += normal * (w * 0.03 * (fl + color.r * 0.5) * (1.0 - face * 0.85) * uAmp + uBoil * 0.09 * sin(p.y * 9.0 + uT * 17.0 + p.x * 6.0));
     #ifdef RIG
     mat4 m = uB[int(aJ.x)] * aW.x + uB[int(aJ.y)] * aW.y + uB[int(aJ.z)] * aW.z + uB[int(aJ.w)] * aW.w;
-    vec4 W4 = m * vec4(p, 1.0); vN = normalize(mat3(m) * normal);
+    vec4 W4 = modelMatrix * (m * vec4(p, 1.0)); vN = normalize(mat3(modelMatrix) * (mat3(m) * normal));
     #else
     #ifdef FIST
     p.y = p.y < 0.0 ? p.y : p.y * uGrow; p.xz *= 1.0 + (1.0 - uGrow) * 0.6;
@@ -136,11 +136,11 @@ const INNER_FRAG = /* glsl */`
 function innerMat(U, main, defines = {}) { return new THREE.ShaderMaterial({ uniforms: U, defines, side: THREE.DoubleSide, vertexShader: INNER + main, fragmentShader: INNER_FRAG }); }
 const PAGE_V = /* glsl */`attribute vec4 aS; void main() { float y = 0.35 + 5.0 * fract(aS.x + uT * 0.018 * (0.6 + aS.w)); float r = girth(y) * 0.82 * sqrt(0.15 + 0.85 * aS.y); float ch = smoothstep(3.3, 3.9, y); r = mix(r, girth(y) * 0.9, ch); float a = aS.z * 6.2832 + uT * (0.35 + 0.5 * aS.w) * (aS.w > 0.5 ? 1.0 : 0.8);
   vec3 p = position; p.z += sin(p.y * 7.0 + uT * 2.0 + aS.x * 30.0) * 0.05 + p.x * p.x * 0.5; float s = (0.75 + 0.5 * aS.w) * uFill * (1.0 - 0.45 * ch) * (ch > 0.5 && aS.w > 0.45 ? 0.0 : 1.0); p *= s; vec3 n = normal; mat3 m = rotY(a + aS.y * 5.0 + sin(uT * 0.7 + aS.z * 9.0)) * rotX(aS.w * 6.0 + uT * 0.6 * (aS.y - 0.5)); p = m * p; n = m * n;
-  p += vec3(sin(a) * r, y, cos(a) * r); mat4 M = bodyMat(y); vec4 W = M * vec4(p, 1.0); vN = mat3(M) * n; vW = W.xyz; vQ = uv; vK = s; vI = vec3(0.78, 0.7, 0.52) * (0.75 + 0.4 * aS.y); vec4 mv = viewMatrix * W; vFog = fxFog(-mv.z); gl_Position = projectionMatrix * mv; }`;
+  p += vec3(sin(a) * r, y, cos(a) * r); mat4 M = bodyMat(y); vec4 W = modelMatrix * (M * vec4(p, 1.0)); vN = mat3(modelMatrix) * (mat3(M) * n); vW = W.xyz; vQ = uv; vK = s; vI = vec3(0.78, 0.7, 0.52) * (0.75 + 0.4 * aS.y); vec4 mv = viewMatrix * W; vFog = fxFog(-mv.z); gl_Position = projectionMatrix * mv; }`;
 const BOOK_V = /* glsl */`attribute vec4 aS; attribute vec4 color; attribute vec3 aC; void main() { float y = 0.5 + aS.x * 3.6 + sin(uT * 0.5 + aS.z * 9.0) * 0.2; float r = girth(y) * 0.66; float a = aS.z * 6.2832 + uT * (0.18 + 0.2 * aS.w); float s = (0.9 + 0.5 * aS.w) * uFill;
-  mat3 m = rotY(a + aS.w * 5.0 + uT * 0.2) * rotX(aS.y * 6.0 + uT * 0.35); vec3 p = m * (position * s) + vec3(sin(a) * r, y, cos(a) * r); mat4 M = bodyMat(y); vec4 W = M * vec4(p, 1.0); vN = mat3(M) * (m * normal); vW = W.xyz; vQ = vec2(0.0); vK = s; vI = mix(color.rgb, aC * color.rgb * 1.4, color.a); vec4 mv = viewMatrix * W; vFog = fxFog(-mv.z); gl_Position = projectionMatrix * mv; }`;
+  mat3 m = rotY(a + aS.w * 5.0 + uT * 0.2) * rotX(aS.y * 6.0 + uT * 0.35); vec3 p = m * (position * s) + vec3(sin(a) * r, y, cos(a) * r); mat4 M = bodyMat(y); vec4 W = modelMatrix * (M * vec4(p, 1.0)); vN = mat3(modelMatrix) * (mat3(M) * (m * normal)); vW = W.xyz; vQ = vec2(0.0); vK = s; vI = mix(color.rgb, aC * color.rgb * 1.4, color.a); vec4 mv = viewMatrix * W; vFog = fxFog(-mv.z); gl_Position = projectionMatrix * mv; }`;
 const LINK_V = /* glsl */`attribute vec4 aS; attribute vec4 color; vec3 at(float u) { float y = -0.4 + 5.1 * u; float a = aS.y + u * 8.5 + uT * 0.22; float r = girth(max(y, 0.0)) * (0.86 + 0.06 * sin(u * 20.0 + uT)); return vec3(sin(a) * r, y, cos(a) * r); }
-  void main() { float u = aS.x; vec3 c = at(u), t = normalize(at(u + 0.01) - c), o = normalize(cross(t, vec3(0.0, 1.0, 0.0) + t.zxy * 0.3)), k = cross(o, t); mat3 m = aS.z > 0.5 ? mat3(o, t, k) : mat3(k, t, -o); vec3 p = c + m * (position * 1.25 * uFill); mat4 M = bodyMat(max(c.y, 0.0)); vec4 W = M * vec4(p, 1.0); vN = mat3(M) * (m * normal); vW = W.xyz; vQ = vec2(0.0); vK = uFill; vI = color.rgb * 1.6; vec4 mv = viewMatrix * W; vFog = fxFog(-mv.z); gl_Position = projectionMatrix * mv; }`;
+  void main() { float u = aS.x; vec3 c = at(u), t = normalize(at(u + 0.01) - c), o = normalize(cross(t, vec3(0.0, 1.0, 0.0) + t.zxy * 0.3)), k = cross(o, t); mat3 m = aS.z > 0.5 ? mat3(o, t, k) : mat3(k, t, -o); vec3 p = c + m * (position * 1.25 * uFill); mat4 M = bodyMat(max(c.y, 0.0)); vec4 W = modelMatrix * (M * vec4(p, 1.0)); vN = mat3(modelMatrix) * (mat3(M) * (m * normal)); vW = W.xyz; vQ = vec2(0.0); vK = uFill; vI = color.rgb * 1.6; vec4 mv = viewMatrix * W; vFog = fxFog(-mv.z); gl_Position = projectionMatrix * mv; }`;
 function instanced(base, n, fill, extra) {
   const g = new THREE.InstancedBufferGeometry(); g.index = base.index; for (const k of ['position', 'normal', 'uv', 'color']) if (base.attributes[k]) g.setAttribute(k, base.attributes[k]); const s = new Float32Array(n * 4); for (let i = 0; i < n; i++) s.set(fill(i), i * 4); g.setAttribute('aS', new THREE.InstancedBufferAttribute(s, 4)); extra?.(g, n); g.instanceCount = n; return g;
 }
@@ -245,7 +245,7 @@ export class NerethBody {
     const vis = r > 0.02; this.skin.a.visible = this.skin.b.visible = vis; this.pages.visible = this.books.visible = this.chain.visible = vis && this.U.uFill.value > 0.02;
     // die Schlafende in der Brust
     const Z = this.sleeper; if (!this.free) { Z.visible = r > 0.35; _a.set(0, 4.1 + Math.sin(t * 0.7) * 0.06, 0.06).applyMatrix4(B[2]); Z.position.copy(_a); Z.quaternion.setFromEuler(_e.set(this.lean * 0.4 + Math.sin(t * 0.5) * 0.05, this.yaw + Math.sin(t * 0.3) * 0.25, Math.sin(t * 0.43) * 0.06)); Z.scale.setScalar(0.95 * clamp(r * 1.4 - 0.4, 0.01, 1)); }
-    Z.updateMatrixWorld(true); this.heart.set(0, 0.27, 0).applyMatrix4(this.candle.matrixWorld); this.U.uHeart.value.copy(this.heart); const fs = (this.flameK ?? 1) * Z.scale.x * (Z.visible ? 1 : 0); this.flames.set(0, this.heart.x, this.heart.y - 0.02, this.heart.z, 0.62 * fs); this.U.uHeartK.value = (this.heartK ?? 1) * (Z.visible ? 1 : 0) * (0.94 + 0.06 * Math.sin(t * 11) * Math.sin(t * 7.3));
+    Z.updateMatrixWorld(true); this.heart.set(0, 0.27, 0).applyMatrix4(this.candle.matrixWorld); this.U.uHeart.value.copy(this.heart); const gScale = Math.max(0.1, this.group.scale.y || 1); const fs = (this.flameK ?? 1) * Z.scale.x * gScale * (Z.visible ? 1 : 0); this.flames.set(0, this.heart.x, this.heart.y - 0.02 * gScale, this.heart.z, 0.62 * fs); this.U.uHeartK.value = (this.heartK ?? 1) * (Z.visible ? 1 : 0) * (0.94 + 0.06 * Math.sin(t * 11) * Math.sin(t * 7.3));
     for (const f of this.fists) f.update(dt, lv);
   }
   /** Wasserfaust aus dem Vorrat. */

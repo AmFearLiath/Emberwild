@@ -31,7 +31,7 @@ const nf = (n) => Number(n || 0).toLocaleString(G.i18n?.getLocale?.() === 'en' ?
 export class Hud {
   init() {
     arcaneEffects.init();
-    loadCSS('hud', './src/ui/styles/hud.css?v=9');
+    loadCSS('hud', './src/ui/styles/hud.css?v=10');
     this.scale = 1;
     this.showsLevelUp = true;   // progression skips its fallback banner
     this.fakeBar = null;
@@ -154,7 +154,12 @@ export class Hud {
     this._wrapOverlay();
 
     // ---- Ereignisse
-    G.events.on('settings:changed', ({ key }) => { if (key === 'keybinds') this._refreshKeys(); });
+    G.events.on('settings:changed', ({ key }) => {
+      if (key === 'keybinds') this._refreshKeys();
+      if (key === 'hudScale') this.resize();
+      if (key === 'showMinimap' || key === 'showQuestTracker' || key === 'showNameplates' || key === 'uiAnimations') this._applyHudPrefs();
+    });
+    this._applyHudPrefs();
     G.events.on('player:levelup', ({ level } = {}) => this.levelUp(level));
     G.events.on('player:xp', () => this._flashXp());
     G.events.on('skill:cast', ({ skillId }) => this._onSkillCast(skillId));
@@ -180,12 +185,12 @@ export class Hud {
     this.el.classList.toggle('hidden', !on);
     if (!on) this._hideTip();
     if (on && !was) {
-      // die Leiste wächst aus dem Boden
-      this.bar.classList.remove('ewk-rise');
+      // die Leiste wächst sauber aus dem Boden (eigene Klasse ewk-bar-rise, ohne Kollision mit .ewk-rise aus kit.css)
+      this.bar.classList.remove('ewk-bar-rise');
       void this.bar.offsetWidth;
-      this.bar.classList.add('ewk-rise');
+      this.bar.classList.add('ewk-bar-rise');
       clearTimeout(this._riseT);
-      this._riseT = setTimeout(() => this.bar.classList.remove('ewk-rise'), 1600);
+      this._riseT = setTimeout(() => this.bar.classList.remove('ewk-bar-rise'), 1600);
     }
   }
 
@@ -330,10 +335,20 @@ export class Hud {
 
   _hideTip() { this.tipEl.classList.add('hidden'); }
 
+  _applyHudPrefs() {
+    const s = G.settings;
+    if (!s) return;
+    document.body.classList.toggle('ew-hide-minimap', s.get('showMinimap') === false);
+    document.body.classList.toggle('ew-hide-quests', s.get('showQuestTracker') === false);
+    document.body.classList.toggle('ew-reduced-motion', s.get('uiAnimations') === false);
+    if (this.nameplates) this.nameplates.enabled = s.get('showNameplates') !== false;
+  }
+
   // ------------------------------------------------------------------ Maß
   resize() {
     const W = window.innerWidth, H = window.innerHeight;
-    this.scale = clamp(Math.min(W / 1480, H / 832), 0.68, 1.25);
+    const userScale = clamp(Number(G.settings?.get?.('hudScale') ?? 1) || 1, 0.75, 1.3);
+    this.scale = clamp(Math.min(W / 1480, H / 832) * userScale, 0.62, 1.38);
     document.documentElement.style.setProperty('--hud-s', this.scale.toFixed(4));
     this.k = this.scale * Math.min(window.devicePixelRatio || 1, 2);
     this.minimap?.resize(this.scale);

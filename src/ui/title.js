@@ -1,60 +1,101 @@
-// AAA Title Screen for Vaelith · Emberwild:
-// Replaces the old Wendelauen church camera with a live 3D rotating & animated Boss Showcase
-// (Varkhul, Nereth, Corvin Thale, Ormrath, Harrowgast) on a glowing Obsidian Rune Altar,
-// layered over a randomized 6-scene procedural magical backdrop, with living arcane energy
-// veins pulsing through both the forged menu sanctuary and the boss story chronicle card.
+// Einheitlicher AAA-Titelbildschirm für Vaelith · Emberwild (src/ui/title.js):
+// Live-3D-Boss-Showcase der 4 grafisch aufwändigsten Flaggschiff-Bosse (Solvar, Nereth, Corvin Thale, Ormrath)
+// mit ihren echten Kampfanimationen, eingebettet in dieselbe geschmiedete Ingame-UI-Bibliothek
+// (.ewk-sanctuary: --tw-frame, --tw-leather, --tw-plaque, --tw-flourish, .ewk-btn) wie das gesamte Spiel.
 import { G } from '../core/G.js';
 import { el, injectCSS, fade } from './dom.js';
 import { verifyEngineState } from '../engine/verification.js';
+import { initKit, roots } from './kit/index.js';
 import { mountArcaneVeins, mountArcaneBackdrop } from './arcaneVeins.js';
 import { BossStage3D } from './bossStage3D.js';
 
 const CSS = `
 #title {
-  position: absolute; inset: 0; pointer-events: auto; overflow: hidden; user-select: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  overflow: hidden;
+  user-select: none;
   background: #050406;
   --boss-accent: #ff8a36;
 }
 #title .title-backdrop-canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 #title .title-boss-canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; cursor: grab;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: grab;
 }
 #title .title-boss-canvas:active { cursor: grabbing; }
 #title .shade {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
   background:
     radial-gradient(ellipse 56% 62% at 54% 48%, transparent 24%, rgba(4, 3, 6, 0.72) 100%),
-    linear-gradient(90deg, rgba(5, 4, 7, 0.88) 0%, rgba(5, 4, 7, 0.48) 32%, transparent 56%, rgba(5, 4, 7, 0.52) 100%),
-    linear-gradient(180deg, rgba(5, 4, 7, 0.62) 0%, transparent 22%, transparent 74%, rgba(5, 4, 7, 0.92) 100%);
+    linear-gradient(90deg, rgba(5, 4, 7, 0.88) 0%, rgba(5, 4, 7, 0.45) 32%, transparent 56%, rgba(5, 4, 7, 0.5) 100%),
+    linear-gradient(180deg, rgba(5, 4, 7, 0.55) 0%, transparent 20%, transparent 74%, rgba(5, 4, 7, 0.92) 100%);
 }
 
-/* Left Column: Crest + Forged Obsidian Menu Panel with Living Veins */
+/* Linke Spalte: Logo klar weiter oben platziert + geschmiedetes Ingame-Menü-Sanctuary */
 #title .title-left {
-  position: absolute; left: clamp(22px, 4.8vw, 78px); top: 50%; transform: translateY(-52%);
-  z-index: 5; width: min(420px, 88vw); display: flex; flex-direction: column; gap: 18px;
+  position: absolute;
+  left: clamp(22px, 4.4vw, 72px);
+  top: clamp(22px, 3.8vh, 44px);
+  z-index: 5;
+  width: min(426px, 88vw);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   pointer-events: none;
 }
 
 #title .logo-wrap {
-  position: relative; text-align: left; padding-left: 4px;
-  animation: titleCrestIn 1.05s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  position: relative;
+  text-align: left;
+  padding-left: 6px;
+  animation: titleCrestIn 1.0s cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
 #title .title-halo {
-  position: absolute; left: 42%; top: 44%; width: 320px; height: 320px;
-  transform: translate(-50%, -50%); pointer-events: none; opacity: 0.2; z-index: -1;
+  position: absolute;
+  left: 38%;
+  top: 46%;
+  width: 310px;
+  height: 310px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.18;
+  z-index: -1;
   animation: titleHaloSpin 72s linear infinite;
 }
 #title .kicker {
-  font-family: var(--font-display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.4em;
-  text-transform: uppercase; color: var(--boss-accent);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--boss-accent);
   text-shadow: 0 0 16px rgba(255, 168, 72, 0.45), 0 1px 3px #000;
-  margin-bottom: 5px; transition: color 0.6s ease;
+  margin-bottom: 4px;
+  transition: color 0.6s ease;
 }
 #title .logo-img {
-  display: block; width: min(370px, 78vw); max-height: 118px; object-fit: contain; object-position: left center;
-  margin: 2px 0 4px;
+  display: block;
+  width: min(372px, 78vw);
+  max-height: 116px;
+  object-fit: contain;
+  object-position: left center;
+  margin: 0 0 4px;
   filter: drop-shadow(0 0 22px rgba(255, 134, 46, 0.36)) drop-shadow(0 5px 6px rgba(0, 0, 0, 0.96));
   animation: logoGlow 4.8s ease-in-out infinite;
 }
@@ -63,162 +104,204 @@ const CSS = `
   50% { filter: drop-shadow(0 0 36px rgba(255, 158, 66, 0.54)) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.96)); }
 }
 @keyframes titleHaloSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
-@keyframes titleCrestIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes titleCrestIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
 
-#title .rule { position: relative; width: 88%; height: 12px; margin: 10px 0 4px; }
+#title .rule { position: relative; width: 88%; height: 12px; margin: 8px 0 4px; }
 #title .rule::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 1px;
   background: linear-gradient(90deg, var(--boss-accent), rgba(255, 212, 134, 0.85) 36%, rgba(168, 122, 62, 0.4) 78%, transparent);
 }
 #title .rule::after {
-  content: ""; position: absolute; left: 0; top: 1px; width: 8px; height: 8px; transform: rotate(45deg);
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
   background: radial-gradient(circle, #fff6d6, var(--boss-accent) 60%, #4e1504);
   box-shadow: 0 0 12px var(--boss-accent);
 }
 #title .tagline {
-  font-family: var(--font-display); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
-  color: rgba(242, 228, 200, 0.86); text-shadow: 0 1px 4px #000;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(242, 228, 200, 0.86);
+  text-shadow: 0 1px 4px #000;
 }
 
-/* Forged Obsidian-Gold Menu Sanctuary with Arcane Veins */
+/* Geschmiedetes Ingame-Menü-Sanctuary (--tw-frame + --tw-leather + Adern + Wurzeln) */
 #title .menu-dock {
-  position: relative; width: 100%; padding: 18px 20px 16px; border-radius: 12px; overflow: hidden;
-  background:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(196, 132, 56, 0.16), transparent 72%),
-    linear-gradient(180deg, rgba(18, 14, 12, 0.82) 0%, rgba(8, 7, 9, 0.92) 100%);
-  border: 1px solid rgba(206, 158, 88, 0.56);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.92), 0 24px 60px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 232, 178, 0.2);
-  backdrop-filter: blur(12px);
+  position: relative;
+  width: 100%;
+  overflow: visible;
   pointer-events: auto;
-  animation: titleMenuIn 0.85s 0.12s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation: titleMenuIn 0.85s 0.1s cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
-@keyframes titleMenuIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes titleMenuIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+#title .menu-roots {
+  left: -34px;
+  right: -34px;
+  bottom: -32px;
+  height: 70px;
+  z-index: -1;
+  opacity: 0.8;
+}
 
-#title .menu { display: flex; flex-direction: column; align-items: stretch; gap: 7px; position: relative; z-index: 3; }
-
-#title .mi {
-  position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-size: 15.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
-  padding: 10px 20px; color: #eadbc0; border-radius: 7px;
-  background: linear-gradient(180deg, rgba(34, 25, 19, 0.72), rgba(14, 11, 10, 0.82));
-  border: 1px solid rgba(182, 138, 76, 0.36);
-  cursor: pointer; text-shadow: 0 1px 3px #000;
-  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, color 0.16s ease, box-shadow 0.2s ease;
+#title .menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  position: relative;
+  z-index: 3;
 }
-#title .mi:hover, #title .mi:focus-visible {
-  color: #fff8e8; border-color: var(--boss-accent); transform: translateX(3px); outline: none;
-  background: linear-gradient(180deg, rgba(64, 42, 24, 0.88), rgba(24, 16, 12, 0.94));
-  box-shadow: 0 0 22px rgba(255, 162, 62, 0.35), inset 0 1px 0 rgba(255, 238, 194, 0.28);
-}
-#title .mi.featured {
-  padding: 13px 20px;
-  border-color: rgba(240, 182, 88, 0.82);
-  background: linear-gradient(180deg, rgba(102, 54, 20, 0.9) 0%, rgba(38, 19, 10, 0.95) 100%);
-  box-shadow: 0 0 24px rgba(235, 128, 38, 0.32), inset 0 1px 0 rgba(255, 236, 182, 0.35);
-  color: #fff6de;
-}
-#title .mi.featured:hover {
-  border-color: #ffe8a6;
-  box-shadow: 0 0 32px rgba(255, 158, 56, 0.56), inset 0 1px 0 rgba(255, 244, 204, 0.45);
-}
-#title .mi .sub {
-  display: block; font-family: var(--font-body); font-style: italic; font-size: 12px; font-weight: 400;
-  letter-spacing: 0.04em; text-transform: none; color: #ccb694; margin-top: 2px;
-}
-#title .mi.featured .sub { color: #f8e0b0; }
+#title .menu .ewk-btn { width: 100%; font-size: 14.5px; letter-spacing: 0.18em; padding: 10px 18px; }
+#title .menu .ewk-btn.primary { padding: 12px 18px; }
 #title .menu-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-#title .menu-row-2 .mi { font-size: 13px; letter-spacing: 0.14em; padding: 9px 10px; }
+#title .menu-row-2 .ewk-btn { font-size: 12px; letter-spacing: 0.13em; padding: 9px 10px; }
 
-/* Right-Side Boss Chronicle Story Card with Living Veins */
+/* Rechte Boss-Chronik-Karte im selben geschmiedeten Ingame-Rahmen (.ewk-sanctuary.compact) */
 #title .boss-lore-card {
-  position: absolute; right: clamp(22px, 4vw, 60px); bottom: clamp(56px, 7.5vh, 88px); left: auto; top: auto; z-index: 5;
-  width: min(360px, 86vw); padding: 18px 20px 15px; border-radius: 12px; overflow: hidden;
-  background:
-    radial-gradient(ellipse 85% 45% at 50% 0%, rgba(196, 138, 66, 0.14), transparent 72%),
-    linear-gradient(180deg, rgba(16, 13, 15, 0.8) 0%, rgba(7, 6, 9, 0.92) 100%);
-  border: 1px solid rgba(202, 156, 88, 0.48);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 22px 54px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 228, 174, 0.18);
-  backdrop-filter: blur(12px);
+  position: absolute;
+  right: clamp(22px, 4vw, 58px);
+  bottom: clamp(54px, 7vh, 84px);
+  left: auto;
+  top: auto;
+  z-index: 5;
+  width: min(372px, 86vw);
+  overflow: visible;
   pointer-events: auto;
-  animation: titleBossCardIn 0.95s 0.22s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation: titleBossCardIn 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
-@keyframes titleBossCardIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
-#title .boss-lore-inner { position: relative; z-index: 3; display: grid; gap: 6px; }
+@keyframes titleBossCardIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+#title .boss-lore-inner { display: grid; gap: 5px; }
 #title .boss-lore-realm {
-  font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.26em;
-  text-transform: uppercase; color: var(--boss-accent); text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--boss-accent);
+  text-shadow: 0 1px 2px #000;
 }
 #title .boss-lore-name {
-  font-family: var(--font-display); font-size: 25px; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: #fff2d4; line-height: 1.1;
-  text-shadow: 0 0 18px rgba(255, 160, 62, 0.32), 0 2px 3px #000;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff2d4;
+  line-height: 1.1;
+  text-shadow: 0 0 16px rgba(255, 160, 62, 0.32), 0 2px 3px #000;
 }
 #title .boss-lore-title {
-  font-family: var(--font-body); font-style: italic; font-size: 14px; color: #dfcaa4; margin-top: -2px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14px;
+  color: #dfcaa4;
+  margin-top: -2px;
 }
 #title .boss-lore-rule {
-  height: 1px; margin: 4px 0 4px;
-  background: linear-gradient(90deg, var(--boss-accent), rgba(212, 166, 92, 0.45) 55%, transparent);
+  height: 10px;
+  margin: 2px 0;
+  background: var(--tw-flourish) left center / 140px 10px no-repeat;
+  opacity: 0.85;
 }
 #title .boss-lore-story {
-  font-family: var(--font-body); font-size: 13.8px; line-height: 1.55; color: #e2d4bc;
+  font-family: var(--font-body);
+  font-size: 13.6px;
+  line-height: 1.54;
+  color: #e6d8be;
   text-shadow: 0 1px 2px #000;
 }
 #title .boss-lore-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
 }
-#title .boss-drag-hint { font-size: 11px; color: rgba(214, 198, 172, 0.62); letter-spacing: 0.04em; }
-#title .boss-next-btn {
-  padding: 5px 12px; border-radius: 5px; font-family: var(--font-display); font-size: 11px;
-  letter-spacing: 0.14em; text-transform: uppercase; color: #fae6be; cursor: pointer;
-  background: rgba(24, 18, 14, 0.85); border: 1px solid rgba(206, 158, 88, 0.55);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
-}
-#title .boss-next-btn:hover {
-  border-color: var(--boss-accent); color: #fff8e8; box-shadow: 0 0 14px rgba(255, 168, 72, 0.35);
-}
+#title .boss-drag-hint { font-size: 11px; color: rgba(214, 198, 172, 0.65); letter-spacing: 0.04em; }
 
-/* Bottom Status & Utility Bar */
+/* Fußleiste */
 #title .foot {
-  position: absolute; left: 22px; right: 22px; bottom: 12px; z-index: 6;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  font-size: 12px; color: rgba(214, 198, 172, 0.72); text-shadow: 0 1px 3px #000;
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(214, 198, 172, 0.74);
+  text-shadow: 0 1px 3px #000;
   pointer-events: auto;
 }
 #title .foot-tools { display: flex; align-items: center; gap: 8px; }
 #title .foot-btn {
-  padding: 4px 10px; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: #e6d2ae; background: rgba(16, 12, 9, 0.82); border: 1px solid rgba(184, 139, 74, 0.45);
-  border-radius: 4px; cursor: pointer; text-decoration: none;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ebd7b4;
+  background: linear-gradient(180deg, rgba(44, 32, 22, 0.88), rgba(18, 13, 10, 0.94));
+  border: 1px solid rgba(186, 140, 76, 0.48);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 174, 0.15), 0 2px 6px rgba(0, 0, 0, 0.65);
   transition: border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
-#title .foot-btn:hover { border-color: #ffd882; color: #fff6e2; box-shadow: 0 0 10px rgba(255, 176, 72, 0.35); }
+#title .foot-btn:hover { border-color: #ffd882; color: #fff6e2; box-shadow: 0 0 12px rgba(255, 176, 72, 0.35); }
 
-/* Responsive Stacking on Narrow Screens */
 @media (max-width: 960px) {
-  #title .title-left { left: 50%; top: 5vh; transform: translateX(-50%); width: min(400px, 90vw); }
+  #title .title-left { left: 50%; top: 3vh; transform: translateX(-50%); width: min(400px, 90vw); }
   #title .logo-wrap { text-align: center; }
-  #title .logo-img { margin: 2px auto 4px; object-position: center; }
-  #title .rule { margin: 10px auto 4px; }
+  #title .logo-img { margin: 0 auto 4px; object-position: center; }
+  #title .rule { margin: 8px auto 4px; }
   #title .boss-lore-card { display: none; }
 }
 
-/* Upgraded Heroes & Credits Modals */
-#credits .body { padding: 18px 30px 26px; max-height: 60vh; text-align: center; line-height: 1.7; }
-#credits h3 { font-family: var(--font-display); letter-spacing: 0.2em; font-weight: normal; color: var(--ember-hot); font-size: 13px; text-transform: uppercase; margin: 18px 0 4px; }
-#heroes .body { padding: 14px 18px 18px; max-height: 62vh; }
+/* Einheitliche Helden- & Mitwirkende-Dialoge (.ewk-sanctuary) */
+#credits, #heroes {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(580px, 92vw);
+  z-index: 65;
+}
+#credits.hidden, #heroes.hidden { display: none; }
+#credits .body { padding: 10px 18px 16px; max-height: 58vh; text-align: center; line-height: 1.7; }
+#credits h3 { font-family: var(--font-display); letter-spacing: 0.2em; font-weight: 700; color: #f0c06c; font-size: 12.5px; text-transform: uppercase; margin: 16px 0 4px; }
+#heroes .body { padding: 10px 10px 12px; max-height: 60vh; }
 #heroes .hero-row {
-  display: flex; align-items: center; gap: 12px; padding: 11px 14px; margin-bottom: 8px; border-radius: 6px;
-  border: 1px solid rgba(176, 134, 74, 0.38); background: linear-gradient(90deg, rgba(24, 18, 13, 0.85), rgba(12, 10, 9, 0.82));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(176, 134, 74, 0.36);
+  background: rgba(12, 9, 7, 0.68);
   transition: border-color 0.15s ease;
 }
-#heroes .hero-row.last { border-color: rgba(242, 168, 72, 0.75); box-shadow: 0 0 14px rgba(235, 132, 38, 0.2); }
+#heroes .hero-row.last { border-color: rgba(242, 168, 72, 0.78); box-shadow: 0 0 14px rgba(235, 132, 38, 0.22); }
 #heroes .hero-info { flex: 1; min-width: 0; }
-#heroes .hero-name { font-family: var(--font-display); font-size: 16.5px; letter-spacing: 0.08em; color: #fae4b8; }
+#heroes .hero-name { font-family: var(--font-display); font-size: 16px; letter-spacing: 0.08em; color: #fae4b8; }
 #heroes .hero-sub { font-size: 12.5px; color: #c4b092; margin-top: 2px; }
-#heroes .btn { padding: 6px 14px; font-size: 12.5px; }
 #heroes .hero-del.armed { color: #ff8a6a; border-color: #a33; }
-#heroes .note { font-size: 12.5px; color: var(--parch-dim); text-align: center; margin-top: 10px; }
+#heroes .note { font-size: 12.5px; color: var(--parch-dim); text-align: center; margin-top: 10px; font-style: italic; }
 `;
 
 const HALO_SVG = `<svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -238,24 +321,31 @@ export class TitleScreen {
   }
 
   init() {
+    initKit();
     injectCSS('title', CSS);
+
     this.backdropCanvas = el('canvas', { class: 'title-backdrop-canvas' });
     this.bossCanvas = el('canvas', { class: 'title-boss-canvas' });
     this.menuEl = el('div', { class: 'menu' });
 
-    this.menuDock = el('div', { class: 'menu-dock ew-arcane-shell' },
-      el('div', { class: 'ew-shimmer-track' }),
-      this.menuEl
+    this.menuDock = el('div', { class: 'menu-dock ewk-sanctuary compact' },
+      roots({
+        w: 440, h: 70, from: 'bottom', seed: 11, knots: 2, tone: 'ember', wrapCls: 'menu-roots',
+        anchors: [
+          { x: 52, y: 64, a: -162, len: 64, w: 6, depth: 2 },
+          { x: 388, y: 64, a: -18, len: 64, w: 6, depth: 2 },
+        ],
+      }),
+      el('div', { class: 'ewk-sanctuary-inner' }, this.menuEl)
     );
 
-    // Boss Chronicle Story Card
+    // Boss Chronicle Story Card im selben geschmiedeten Ingame-Rahmen
     this.bossRealmEl = el('div', { class: 'boss-lore-realm' });
     this.bossNameEl = el('div', { class: 'boss-lore-name' });
     this.bossTitleEl = el('div', { class: 'boss-lore-title' });
     this.bossStoryEl = el('div', { class: 'boss-lore-story' });
-    this.bossCard = el('aside', { class: 'boss-lore-card ew-arcane-shell' },
-      el('div', { class: 'ew-shimmer-track' }),
-      el('div', { class: 'boss-lore-inner' },
+    this.bossCard = el('aside', { class: 'boss-lore-card ewk-sanctuary compact' },
+      el('div', { class: 'ewk-sanctuary-inner boss-lore-inner' },
         this.bossRealmEl,
         this.bossNameEl,
         this.bossTitleEl,
@@ -265,12 +355,12 @@ export class TitleScreen {
           el('span', { class: 'boss-drag-hint', text: 'Ziehen zum Drehen' }),
           el('button', {
             type: 'button',
-            class: 'boss-next-btn',
+            class: 'ewk-btn sm',
             text: 'Nächster Wächter ↻',
             onclick: () => {
               G.audio?.play?.('ui_click');
-              this.menuVeins?.pulse(1.2);
-              this.loreVeins?.pulse(1.3);
+              this.menuVeins?.pulse(1.1);
+              this.loreVeins?.pulse(1.2);
               this.bossStage?.nextBoss();
             },
           })
@@ -319,35 +409,49 @@ export class TitleScreen {
     this._updateVersionFoot();
     document.getElementById('ui').appendChild(this.el);
 
-    // Lebendige, dezente magische Adern auf Menü-Panel & Boss-Chronik-Karte
-    this.menuVeins = mountArcaneVeins(this.menuDock, { palette: 'ember', density: 0.55, opacity: 0.78 });
-    this.loreVeins = mountArcaneVeins(this.bossCard, { palette: 'ember', density: 0.5, opacity: 0.75 });
+    this.menuVeins = mountArcaneVeins(this.menuDock, { palette: 'ember', density: 0.45, opacity: 0.68 });
+    this.loreVeins = mountArcaneVeins(this.bossCard, { palette: 'ember', density: 0.45, opacity: 0.65 });
     this.backdrop = mountArcaneBackdrop(this.backdropCanvas, { palette: 'ember', transparent: false });
     this.bossStage = new BossStage3D(this.bossCanvas, {
       onBossChange: (boss) => this._applyBossInfo(boss),
     });
 
-    // Credits modal
-    const credits = el('div', { id: 'credits', class: 'panel interactive', style: 'left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,90vw);' },
-      el('div', { class: 'panel-title', text: 'Credits' }),
-      el('button', { class: 'panel-close', text: '×', onclick: () => G.ui.close('credits') }),
-      el('div', { class: 'body scroll' },
-        el('div', { class: 'dim', text: 'EMBERWILD ist ein eigenständiges Action-RPG in der Welt von Vaelith.' }),
-        el('h3', { text: 'Technik' }), el('div', { text: 'three.js (MIT), reine ES-Module ohne Bundler, Hallstein Living Minds KI' }),
-        el('h3', { text: 'Grafik & 3D-Welten' }), el('div', { text: 'Handgefertigte Blender-PBR-Modelle, dynamisches Wetter & Resonanz-Beleuchtung' }),
-        el('h3', { text: 'Musik & Klang' }), el('div', { text: 'Web Audio API Klangsynthese & atmosphärische Soundscapes' }),
-        el('h3', { text: 'Welt & Geschichte' }), el('div', { text: 'Burg Hallstein, die Wendelauen, Uldrun, Kaelor & das Vaelith-Geflecht' }),
-        el('div', { style: 'margin-top:22px', class: 'dim', text: 'Danke, dass du der Glut folgst.' }))
+    // Einheitlicher Mitwirkende-Dialog (.ewk-sanctuary)
+    const credits = el('div', { id: 'credits', class: 'ewk-sanctuary interactive hidden' },
+      el('button', { type: 'button', class: 'ewk-sanctuary-close', text: '×', onclick: () => G.ui.close('credits') }),
+      el('div', { class: 'ewk-sanctuary-inner' },
+        el('div', { class: 'ewk-sanctuary-head' },
+          el('div', { class: 'fl l' }),
+          el('div', { class: 'ewk-s-plaque', text: 'Mitwirkende' }),
+          el('div', { class: 'fl' })
+        ),
+        el('div', { class: 'body scroll' },
+          el('div', { class: 'dim', text: 'EMBERWILD ist ein eigenständiges Action-RPG in der Welt von Vaelith.' }),
+          el('h3', { text: 'Technik' }), el('div', { text: 'three.js (MIT), reine ES-Module ohne Bundler, Hallstein Living Minds KI' }),
+          el('h3', { text: 'Grafik & 3D-Welten' }), el('div', { text: 'Handgefertigte Blender-PBR-Modelle, dynamisches Wetter & Resonanz-Beleuchtung' }),
+          el('h3', { text: 'Musik & Klang' }), el('div', { text: 'Web Audio API Klangsynthese & atmosphärische Soundscapes' }),
+          el('h3', { text: 'Welt & Geschichte' }), el('div', { text: 'Burg Hallstein, die Wendelauen, Uldrun, Kaelor & das Vaelith-Geflecht' }),
+          el('div', { style: 'margin-top:22px', class: 'dim', text: 'Danke, dass du der Glut folgst.' }))
+      )
     );
     G.ui.register('credits', { el: credits, modal: true });
 
-    // Hero select modal
+    // Einheitlicher Held-wählen-Dialog (.ewk-sanctuary)
     this.heroList = el('div', { class: 'list' });
-    const heroes = el('div', { id: 'heroes', class: 'panel interactive', style: 'left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);' },
-      el('div', { class: 'panel-title', text: G.t?.('menu.choose_hero_title') || 'Held wählen' }),
-      el('button', { class: 'panel-close', text: '×', onclick: () => G.ui.close('heroes') }),
-      el('div', { class: 'body scroll' }, this.heroList,
-        el('div', { class: 'note', text: G.t?.('menu.shared_stash_note') || 'Alle Helden teilen sich die Beutetruhe in Hallstein.' })));
+    const heroes = el('div', { id: 'heroes', class: 'ewk-sanctuary interactive hidden' },
+      el('button', { type: 'button', class: 'ewk-sanctuary-close', text: '×', onclick: () => G.ui.close('heroes') }),
+      el('div', { class: 'ewk-sanctuary-inner' },
+        el('div', { class: 'ewk-sanctuary-head' },
+          el('div', { class: 'fl l' }),
+          el('div', { class: 'ewk-s-plaque', text: G.t?.('menu.choose_hero_title') || 'Held wählen' }),
+          el('div', { class: 'fl' })
+        ),
+        el('div', { class: 'body scroll' },
+          this.heroList,
+          el('div', { class: 'note', text: G.t?.('menu.shared_stash_note') || 'Alle Helden teilen sich die Beutetruhe in Hallstein.' })
+        )
+      )
+    );
     G.ui.register('heroes', { el: heroes, modal: true, onOpen: () => this._buildHeroes() });
 
     G.events.on('locale:changed', () => {
@@ -395,20 +499,30 @@ export class TitleScreen {
       const areaId = c.location?.area;
       const areaName = (areaId && G.world.registry?.get?.(areaId)?.name) || areaId || '';
       const done = c.flags?.gameCompleted ? ' · Solvar bezwungen' : '';
-      const del = el('button', { class: 'btn hero-del', text: G.t?.('menu.delete') || 'Löschen', onclick: (e) => {
-        e.stopPropagation();
-        const conf = G.t?.('menu.delete_confirm') || 'Sicher?';
-        const delTxt = G.t?.('menu.delete') || 'Löschen';
-        if (!del.classList.contains('armed')) { del.classList.add('armed'); del.textContent = conf; setTimeout(() => { if (del.isConnected) { del.classList.remove('armed'); del.textContent = delTxt; } }, 3000); return; }
-        G.save.remove(c.id);
-        this._buildHeroes();
-        this._buildMenu();
-      } });
+      const del = el('button', {
+        type: 'button',
+        class: 'ewk-btn sm danger hero-del',
+        text: G.t?.('menu.delete') || 'Löschen',
+        onclick: (e) => {
+          e.stopPropagation();
+          const conf = G.t?.('menu.delete_confirm') || 'Sicher?';
+          const delTxt = G.t?.('menu.delete') || 'Löschen';
+          if (!del.classList.contains('armed')) {
+            del.classList.add('armed');
+            del.textContent = conf;
+            setTimeout(() => { if (del.isConnected) { del.classList.remove('armed'); del.textContent = delTxt; } }, 3000);
+            return;
+          }
+          G.save.remove(c.id);
+          this._buildHeroes();
+          this._buildMenu();
+        },
+      });
       list.appendChild(el('div', { class: 'hero-row' + (last && last.id === c.id ? ' last' : ''), dataset: { hero: c.id } },
         el('div', { class: 'hero-info' },
           el('div', { class: 'hero-name', text: c.name || 'Wanderer' }),
           el('div', { class: 'hero-sub', text: `${cap(c.cls)} · ${G.t?.('common.level') || 'Stufe'} ${c.level || 1}${areaName ? ' · ' + areaName : ''}${done}` })),
-        el('button', { class: 'btn primary hero-play', text: G.t?.('menu.play') || 'Spielen', onclick: (e) => { e.stopPropagation(); G.ui.close('heroes'); this.onContinue?.(c); } }),
+        el('button', { type: 'button', class: 'ewk-btn sm primary hero-play', text: G.t?.('menu.play') || 'Spielen', onclick: (e) => { e.stopPropagation(); G.ui.close('heroes'); this.onContinue?.(c); } }),
         del));
     }
   }
@@ -423,7 +537,7 @@ export class TitleScreen {
     this.menuVeins?.start();
     this.loreVeins?.start();
     this.bossStage?.start();
-    this.bossStage?.selectBoss(null); // Zufälliger Boss + zufällige Hintergrund-Szene bei jedem Start!
+    this.bossStage?.selectBoss(null);
     if (G.authDialog?._updateBadge) G.authDialog._updateBadge();
   }
 
@@ -431,7 +545,7 @@ export class TitleScreen {
     const report = verifyEngineState();
     if (this.footLeftEl) {
       this.footLeftEl.textContent = report.footerLeft;
-      this.footLeftEl.style.color = report.mismatch ? '#ff6b6b' : 'rgba(214, 198, 172, 0.72)';
+      this.footLeftEl.style.color = report.mismatch ? '#ff6b6b' : 'rgba(214, 198, 172, 0.74)';
     }
     if (this.footRightEl) this.footRightEl.textContent = report.footerRight;
     if (this.muteBtn) {
@@ -456,9 +570,10 @@ export class TitleScreen {
     m.innerHTML = '';
     const last = G.save.lastCharacter();
     const item = (label, sub, fn, id, extraCls = '') => el('button', {
-      class: `mi${extraCls ? ' ' + extraCls : ''}`,
+      type: 'button',
+      class: `ewk-btn${extraCls ? ' ' + extraCls : ''}`,
       id,
-      onmouseenter: () => this.menuVeins?.pulse(0.85),
+      onmouseenter: () => this.menuVeins?.pulse(0.8),
       onclick: fn,
     }, label, sub ? el('span', { class: 'sub', text: sub }) : null);
 
@@ -470,7 +585,7 @@ export class TitleScreen {
         `${last.name} · ${cap(last.cls)} · ${G.t?.('common.level') || 'Stufe'} ${last.level || 1}${areaName ? ` · ${areaName}` : ''}`,
         () => this.onContinue?.(last),
         'title-continue',
-        'featured'
+        'primary'
       ));
     }
 
@@ -495,7 +610,7 @@ export class TitleScreen {
       ));
     }
 
-    m.appendChild(item(G.t?.('menu.new_game') || 'Neues Spiel', null, () => this.onNewGame?.(), 'title-new', last ? '' : 'featured'));
+    m.appendChild(item(G.t?.('menu.new_game') || 'Neues Spiel', null, () => this.onNewGame?.(), 'title-new', last ? '' : 'primary'));
     m.appendChild(item('3D-Architektur-Studio', 'Bauplan- & Gebäude-Werkstatt', () => this.onWorkshop?.(), 'title-workshop'));
 
     if (G.auth?.isAdmin?.() || G.auth?.hasPermission?.('canAccessAdmin')) {
@@ -504,11 +619,10 @@ export class TitleScreen {
 
     m.appendChild(el('div', { class: 'menu-row-2' },
       item(G.t?.('menu.settings') || 'Einstellungen', null, () => G.ui.open('settings'), 'title-settings'),
-      item(G.t?.('menu.credits') || 'Credits', null, () => G.ui.open('credits'), 'title-credits')
+      item(G.t?.('menu.credits') || 'Mitwirkende', null, () => G.ui.open('credits'), 'title-credits')
     ));
   }
 
-  // Kompatibilität mit main.js (alte Kirchen-Kamera wird nicht mehr benötigt)
   startDrift() {}
   stopDrift() { if (this.cine) { this.cine.stop(); this.cine = null; } }
 }

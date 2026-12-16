@@ -36,7 +36,9 @@ export class SolvarActor extends BossActor {
     this.body = body;
     this.group.add(body.group);
     G.scene.add(this.group);
-    this.flashMats = body.mats.map((m) => ({ m, base: new THREE.Color(0), baseI: 1 }));
+    this.flashMats = body.mats
+      .filter((m) => m.name !== 'SolvarCrystal')
+      .map((m) => ({ m, base: new THREE.Color(0), baseI: 1 }));
     this.ex = { impact_Intro: 3.8, impact_Roar: 1.0, impact_Death: 2.2 };
     this.script = null;
     this.poseMode = null; // { kind, t, dur }

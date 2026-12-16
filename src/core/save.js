@@ -418,7 +418,9 @@ export class SaveSystem {
   update(realDt) {
     if (!G.character || G.state !== 'playing') return;
     G.character.stats.playtime += realDt;
+    const interval = Number(G.settings?.get?.('autosaveInterval') ?? AUTOSAVE_INTERVAL);
+    if (interval <= 0) return;
     this._timer += realDt;
-    if (this._timer >= AUTOSAVE_INTERVAL) this.autosave('interval');
+    if (this._timer >= interval) this.autosave('interval');
   }
 }

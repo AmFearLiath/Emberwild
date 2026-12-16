@@ -1,131 +1,163 @@
-// AAA Arcane Sanctuary Pause Menu:
-// Randomized semi-transparent procedural magical backdrop over the blurred live game world,
-// forged obsidian-gold sanctuary card entwined with living pulsing arcane energy veins
-// reacting to every button hover, live Hero HP/MP & World telemetry, and instant Save feedback.
+// Einheitliches Arkanes Pausenmenü (src/ui/pause.js):
+// Volumetrischer, langsam treibender magischer Nebel (MIST_SCENE) über der weichgezeichneten Spielwelt,
+// geschmiedeter Ingame-Rahmen (.ewk-sanctuary: --tw-frame, --tw-leather, --tw-plaque, --tw-flourish, Wurzeln),
+// echte HUD-Lebens-/Manaleisten (gauge), dezente magische Adern UND nahtlos integrierte erweiterte Einstellungen!
 import { G } from '../core/G.js';
 import { el, injectCSS } from './dom.js';
-import { mountArcaneVeins, mountArcaneBackdrop } from './arcaneVeins.js';
+import { initKit, gauge, roots } from './kit/index.js';
+import { mountArcaneVeins, mountArcaneBackdrop, MIST_SCENE } from './arcaneVeins.js';
 
-const PAUSE_PALETTES = ['gold', 'ember', 'abyss', 'crimson', 'storm', 'spectral'];
+const PAUSE_PALETTES = ['gold', 'ember', 'abyss', 'spectral', 'storm'];
 
 const CSS = `
-#pause { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#pause {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
 #pause.hidden { display: none; }
+
+/* Weicher, magisch-abgedunkelter Schleier über der lebenden Spielwelt */
 #pause .pause-backdrop {
-  position: absolute; inset: 0; z-index: 0;
-  background: radial-gradient(ellipse at 50% 45%, rgba(14, 10, 9, 0.56), rgba(4, 3, 5, 0.88) 100%);
-  backdrop-filter: blur(9px);
-  animation: pauseFade 0.24s ease;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 48%, rgba(14, 12, 16, 0.44), rgba(5, 4, 8, 0.84) 100%);
+  backdrop-filter: blur(11px) saturate(0.88);
+  animation: pauseFade 0.28s ease;
 }
 #pause .pause-fx-canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.85;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
 }
 @keyframes pauseFade { from { opacity: 0; } to { opacity: 1; } }
 
+/* Geschmiedetes Ingame-Panel (.ewk-sanctuary) mit weicher Breiten-Umschaltung für integrierte Einstellungen */
 #pause .pause-card {
-  position: relative; z-index: 2; width: min(430px, 90vw); padding: 26px 28px 22px;
-  border-radius: 12px; text-align: center; overflow: hidden;
-  background:
-    radial-gradient(ellipse 90% 44% at 50% 0%, rgba(204, 134, 54, 0.22), transparent 72%),
-    linear-gradient(180deg, rgba(22, 16, 13, 0.94) 0%, rgba(9, 8, 9, 0.98) 100%);
-  border: 1px solid rgba(212, 164, 92, 0.68);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.95), 0 28px 72px rgba(0, 0, 0, 0.92), 0 0 38px rgba(232, 134, 46, 0.16), inset 0 1px 0 rgba(255, 234, 182, 0.24);
+  position: relative;
+  z-index: 2;
+  width: min(468px, 92vw);
+  text-align: center;
+  overflow: visible;
+  transition: width 0.26s cubic-bezier(0.2, 0.85, 0.3, 1);
   animation: pauseIn 0.26s cubic-bezier(0.2, 0.85, 0.3, 1);
 }
-@keyframes pauseIn { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: none; } }
+#pause .pause-card.mode-settings {
+  width: min(780px, 94vw);
+}
+@keyframes pauseIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
 
-#pause .pause-inner { position: relative; z-index: 3; }
+#pause .pause-roots {
+  left: -46px;
+  right: -46px;
+  bottom: -36px;
+  height: 82px;
+  z-index: -1;
+  opacity: 0.86;
+}
 
 #pause .pause-kicker {
-  font-family: var(--font-display); font-size: 10.5px; letter-spacing: 0.34em; text-transform: uppercase;
-  color: #78ece2; text-shadow: 0 0 12px rgba(46, 211, 198, 0.55); margin-bottom: 4px;
-}
-#pause .pause-title {
-  font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-  background: linear-gradient(180deg, #fff8e6 0%, #f0cf8c 58%, #b97c34 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 16px rgba(255, 148, 56, 0.42)) drop-shadow(0 2px 3px #000);
-}
-#pause .pause-rule {
-  position: relative; width: 76%; height: 10px; margin: 10px auto 12px;
-}
-#pause .pause-rule::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(218, 170, 94, 0.85) 50%, transparent);
-}
-#pause .pause-rule::after {
-  content: ""; position: absolute; left: 50%; top: 0; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg);
-  background: radial-gradient(circle, #fff8dc, #ff9d42 60%, #4e1504);
-  box-shadow: 0 0 12px rgba(255, 162, 62, 0.85);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #7eece2;
+  text-shadow: 0 0 12px rgba(46, 211, 198, 0.45), 0 1px 2px #000;
+  margin-bottom: 6px;
 }
 
-/* Live Hero & World Telemetry Pill */
+/* Helden- & Welt-Telemetrie in eingelassener Lederbox mit echten Ingame-Leisten */
 #pause .pause-meta {
-  display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; margin-bottom: 16px;
-  border-radius: 7px; background: rgba(7, 6, 7, 0.72); border: 1px solid rgba(188, 142, 76, 0.36);
-  box-shadow: inset 0 1px 0 rgba(255, 230, 178, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0 14px;
 }
-#pause .pause-hero { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #f8e4bc; letter-spacing: 0.06em; }
-#pause .pause-world { font-family: var(--font-body); font-style: italic; font-size: 12.5px; color: #c4ae8e; }
-#pause .pause-vitals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-#pause .pause-vbar {
-  height: 5px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(0, 0, 0, 0.65);
+#pause .pause-hero {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fae6be;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 2px #000;
 }
-#pause .pause-vbar i { display: block; height: 100%; width: 100%; border-radius: 4px; transition: width 0.25s ease; }
-#pause .pause-vbar.hp i { background: linear-gradient(90deg, #8e1e14, #e84830, #ff8d6a); box-shadow: 0 0 8px rgba(232, 72, 48, 0.6); }
-#pause .pause-vbar.mp i { background: linear-gradient(90deg, #164e8c, #2f96e8, #78e6ff); box-shadow: 0 0 8px rgba(72, 184, 255, 0.6); }
+#pause .pause-world {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13px;
+  color: #c7b190;
+}
+#pause .pause-vitals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+#pause .pause-vitals .ewk-gauge { --gh: 13px; }
 
-#pause .pause-actions { display: flex; flex-direction: column; gap: 8px; }
-#pause .pbtn {
-  position: relative; width: 100%; padding: 10px 18px; border-radius: 7px;
-  font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-  color: #eedcc0; cursor: pointer;
-  background: linear-gradient(180deg, rgba(40, 30, 22, 0.84), rgba(18, 13, 10, 0.92));
-  border: 1px solid rgba(188, 142, 76, 0.44);
-  box-shadow: inset 0 1px 0 rgba(255, 228, 174, 0.14), 0 3px 10px rgba(0, 0, 0, 0.68);
-  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.18s ease, color 0.14s ease;
+#pause .pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-#pause .pbtn:hover {
-  transform: translateY(-1px); color: #fff8e8; border-color: #ffd882;
-  box-shadow: 0 0 18px rgba(255, 168, 68, 0.38), inset 0 1px 0 rgba(255, 236, 190, 0.26);
+#pause .pause-actions .ewk-btn { width: 100%; }
+#pause .pause-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
-#pause .pbtn.primary {
-  padding: 12px 18px; color: #fff6de; border-color: rgba(240, 182, 88, 0.85);
-  background: linear-gradient(180deg, rgba(114, 62, 22, 0.94), rgba(46, 22, 10, 0.96));
-  box-shadow: 0 0 20px rgba(235, 128, 38, 0.34), inset 0 1px 0 rgba(255, 236, 190, 0.34);
+#pause .pause-row-2 .ewk-btn {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  padding: 9px 10px;
 }
-#pause .pbtn.primary:hover {
-  border-color: #ffe8a6; box-shadow: 0 0 28px rgba(255, 158, 56, 0.58);
+#pause .pause-hint {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: rgba(210, 192, 164, 0.68);
+  font-style: italic;
 }
-#pause .pbtn.danger {
-  margin-top: 4px; color: #f2c2b6; border-color: rgba(186, 76, 54, 0.54);
-  background: linear-gradient(180deg, rgba(60, 22, 18, 0.86), rgba(26, 10, 9, 0.94));
-}
-#pause .pbtn.danger:hover {
-  color: #ffeae4; border-color: #ff8c6e; box-shadow: 0 0 18px rgba(230, 72, 48, 0.45);
-}
-#pause .pause-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-#pause .pause-row-2 .pbtn { font-size: 12px; letter-spacing: 0.12em; padding: 9px 10px; }
-#pause .pause-hint { margin-top: 12px; font-size: 11.5px; color: rgba(204, 186, 158, 0.65); }
+
+#pause .pause-view.hidden { display: none; }
+#pause .pause-settings-host { margin-top: 2px; }
 `;
 
 export class PauseMenu {
+  constructor() {
+    this.mode = 'menu'; // 'menu' | 'settings'
+  }
+
   init() {
+    initKit();
+    G.ui.pause = this;
     injectCSS('pause', CSS);
 
     this.fxCanvas = el('canvas', { class: 'pause-fx-canvas' });
-    this.titleEl = el('div', { class: 'pause-title', text: G.t?.('pause.title') || 'Pausiert' });
+    this.plaqueEl = el('div', { class: 'ewk-s-plaque', text: G.t?.('pause.title') || 'Pausiert' });
     this.heroEl = el('div', { class: 'pause-hero' });
     this.worldEl = el('div', { class: 'pause-world' });
-    this.hpFill = el('i');
-    this.mpFill = el('i');
+    this.hpGauge = gauge({ kind: 'hp', anchor: 'left' });
+    this.mpGauge = gauge({ kind: 'mp', anchor: 'left' });
 
-    const pulseVeins = () => this.veins?.pulse(0.95);
+    const pulseVeins = () => this.veins?.pulse(0.85);
 
     this.resumeBtn = el('button', {
       type: 'button',
-      class: 'pbtn primary',
+      class: 'ewk-btn primary',
       id: 'pause-resume',
       text: G.t?.('pause.resume') || 'Fortsetzen',
       onmouseenter: pulseVeins,
@@ -133,7 +165,7 @@ export class PauseMenu {
     });
     this.saveBtn = el('button', {
       type: 'button',
-      class: 'pbtn',
+      class: 'ewk-btn',
       id: 'pause-save',
       text: 'Spielstand sichern',
       onmouseenter: pulseVeins,
@@ -141,7 +173,7 @@ export class PauseMenu {
         try {
           G.save?.write?.('manual_pause');
           G.uiEffects?.burst?.(this.saveBtn, 'gold', 8);
-          this.veins?.pulse(1.4);
+          this.veins?.pulse(1.3);
           this.saveBtn.textContent = '✓ Gespeichert';
           G.audio?.play?.('ui_confirm');
           setTimeout(() => { if (this.saveBtn) this.saveBtn.textContent = 'Spielstand sichern'; }, 1800);
@@ -150,15 +182,15 @@ export class PauseMenu {
     });
     this.settingsBtn = el('button', {
       type: 'button',
-      class: 'pbtn',
+      class: 'ewk-btn',
       id: 'pause-settings',
       text: G.t?.('pause.settings') || 'Einstellungen',
       onmouseenter: pulseVeins,
-      onclick: () => G.ui.open('settings'),
+      onclick: () => this.openSettingsInline(),
     });
     this.photoBtn = el('button', {
       type: 'button',
-      class: 'pbtn',
+      class: 'ewk-btn',
       id: 'pause-photo',
       text: 'Fotomodus',
       onmouseenter: pulseVeins,
@@ -169,7 +201,7 @@ export class PauseMenu {
     });
     this.adminBtn = el('button', {
       type: 'button',
-      class: 'pbtn hidden',
+      class: 'ewk-btn hidden',
       id: 'pause-admin',
       text: 'Verwaltung (F9)',
       onmouseenter: pulseVeins,
@@ -180,85 +212,160 @@ export class PauseMenu {
     });
     this.quitBtn = el('button', {
       type: 'button',
-      class: 'pbtn danger',
+      class: 'ewk-btn danger',
       id: 'pause-quit',
       text: G.t?.('pause.quit_title') || 'Speichern & zum Titel',
       onmouseenter: pulseVeins,
       onclick: () => this.onQuit?.(),
     });
 
-    this.cardEl = el('div', { class: 'pause-card ew-arcane-shell interactive' },
-      el('div', { class: 'ew-shimmer-track' }),
-      el('div', { class: 'pause-inner' },
+    this.menuView = el('div', { class: 'pause-view' },
+      el('div', { class: 'ewk-sanctuary-box pause-meta' },
+        this.heroEl,
+        this.worldEl,
+        el('div', { class: 'pause-vitals' }, this.hpGauge.el, this.mpGauge.el)
+      ),
+      el('div', { class: 'pause-actions' },
+        this.resumeBtn,
+        this.saveBtn,
+        el('div', { class: 'pause-row-2' }, this.settingsBtn, this.photoBtn),
+        this.adminBtn,
+        this.quitBtn
+      ),
+      el('div', { class: 'pause-hint', text: 'Drücke Esc zum Fortsetzen' })
+    );
+
+    this.settingsHost = el('div', { class: 'pause-settings-host' });
+    this.settingsView = el('div', { class: 'pause-view hidden' }, this.settingsHost);
+
+    this.cardEl = el('div', { class: 'pause-card ewk-sanctuary interactive' },
+      roots({
+        w: 520, h: 82, from: 'bottom', seed: 19, knots: 3, tone: 'ember', wrapCls: 'pause-roots',
+        anchors: [
+          { x: 64, y: 74, a: -165, len: 74, w: 7, depth: 2 },
+          { x: 76, y: 66, a: -124, len: 48, w: 5, depth: 1 },
+          { x: 456, y: 74, a: -15, len: 74, w: 7, depth: 2 },
+          { x: 444, y: 66, a: -56, len: 48, w: 5, depth: 1 },
+        ],
+      }),
+      el('button', {
+        type: 'button',
+        class: 'ewk-sanctuary-close',
+        text: '×',
+        title: 'Schließen (Esc)',
+        onclick: () => {
+          if (this.mode === 'settings') this.setMode('menu');
+          else G.ui.close('pause');
+        },
+      }),
+      el('div', { class: 'ewk-sanctuary-inner' },
         el('div', { class: 'pause-kicker', text: 'Vaelith · Emberwild' }),
-        this.titleEl,
-        el('div', { class: 'pause-rule' }),
-        el('div', { class: 'pause-meta' },
-          this.heroEl,
-          this.worldEl,
-          el('div', { class: 'pause-vitals' },
-            el('div', { class: 'pause-vbar hp' }, this.hpFill),
-            el('div', { class: 'pause-vbar mp' }, this.mpFill)
-          )
+        el('div', { class: 'ewk-sanctuary-head' },
+          el('div', { class: 'fl l' }),
+          this.plaqueEl,
+          el('div', { class: 'fl' })
         ),
-        el('div', { class: 'pause-actions' },
-          this.resumeBtn,
-          this.saveBtn,
-          el('div', { class: 'pause-row-2' }, this.settingsBtn, this.photoBtn),
-          this.adminBtn,
-          this.quitBtn
-        ),
-        el('div', { class: 'pause-hint', text: 'Drücke Esc zum Fortsetzen' })
+        this.menuView,
+        this.settingsView
       )
     );
 
     this.el = el('div', { id: 'pause', class: 'hidden' },
-      el('div', { class: 'pause-backdrop', onclick: () => G.ui.close('pause') }),
+      el('div', {
+        class: 'pause-backdrop',
+        onclick: () => {
+          if (this.mode === 'settings') this.setMode('menu');
+          else G.ui.close('pause');
+        },
+      }),
       this.fxCanvas,
       this.cardEl
     );
 
-    this.veins = mountArcaneVeins(this.cardEl, { palette: 'gold', density: 0.55, opacity: 0.76 });
-    this.backdrop = mountArcaneBackdrop(this.fxCanvas, { palette: 'gold', transparent: true });
+    this.veins = mountArcaneVeins(this.cardEl, { palette: 'gold', density: 0.48, opacity: 0.68 });
+    this.backdrop = mountArcaneBackdrop(this.fxCanvas, { scene: MIST_SCENE, palette: 'gold', transparent: true });
+
+    // Esc innerhalb der integrierten Einstellungen kehrt zuerst sauber ins Pausenmenü zurück
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && G.ui?.isOpen?.('pause') && this.mode === 'settings' && !G.input?.capturing) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        this.setMode('menu');
+      }
+    }, true);
 
     G.ui.register('pause', {
       el: this.el,
       modal: true,
       pauses: true,
       onOpen: () => {
-        const c = G.character;
-        const p = G.player;
-        const t = G.clock?.getTime?.();
-        const areaName = (G.world?.id && G.t?.(`areas.${G.world.id}`)) || G.world?.area?.name || 'Hallstein';
-        this.heroEl.textContent = c ? `${c.name} · Stufe ${p?.level || c.level || 1}` : 'Wanderer';
-        this.worldEl.textContent = t
-          ? `${areaName} · ${t.timeStr} Uhr · Tag ${t.day} (${t.phase?.label || ''})`
-          : areaName;
-
-        const hpPct = p && p.maxHp > 0 ? Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100)) : 100;
-        const mpPct = p && p.maxMp > 0 ? Math.max(0, Math.min(100, (p.mp / p.maxMp) * 100)) : 100;
-        this.hpFill.style.width = `${hpPct.toFixed(1)}%`;
-        this.mpFill.style.width = `${mpPct.toFixed(1)}%`;
-
-        if (this.titleEl) this.titleEl.textContent = G.t?.('pause.title') || 'Pausiert';
-        if (this.resumeBtn) this.resumeBtn.textContent = G.t?.('pause.resume') || 'Fortsetzen';
-        if (this.settingsBtn) this.settingsBtn.textContent = G.t?.('pause.settings') || 'Einstellungen';
-        if (this.quitBtn) this.quitBtn.textContent = G.t?.('pause.quit_title') || 'Speichern & zum Titel';
-        const canAdmin = !!(G.auth?.isAdmin?.() || G.auth?.hasPermission?.('canAccessAdmin'));
-        this.adminBtn.classList.toggle('hidden', !canAdmin);
-
-        // Jedes Mal beim Pausieren zufällige magische Hintergrundanimation & Ader-Palette!
+        this.setMode('menu');
+        this._refreshTelemetry();
         const pal = PAUSE_PALETTES[Math.floor(Math.random() * PAUSE_PALETTES.length)];
         this.veins?.setPalette(pal);
-        this.backdrop?.randomize(pal);
-        this.backdrop?.start();
+        this.backdrop?.setPalette(pal);
+        this.backdrop?.start(MIST_SCENE);
         this.veins?.start();
-        this.veins?.pulse(1.1);
+        this.veins?.pulse(1.0);
       },
       onClose: () => {
+        if (this.mode === 'settings') {
+          G.ui?.settings?.unmountEmbedded?.();
+          this.mode = 'menu';
+          this.cardEl.classList.remove('mode-settings');
+        }
         this.backdrop?.stop();
         this.veins?.stop();
       },
     });
+  }
+
+  _refreshTelemetry() {
+    const c = G.character;
+    const p = G.player;
+    const t = G.clock?.getTime?.();
+    const areaName = (G.world?.id && G.t?.(`areas.${G.world.id}`)) || G.world?.area?.name || 'Hallstein';
+    this.heroEl.textContent = c ? `${c.name} · Stufe ${p?.level || c.level || 1}` : 'Wanderer';
+    this.worldEl.textContent = t
+      ? `${areaName} · ${t.timeStr} Uhr · Tag ${t.day} (${t.phase?.label || ''})`
+      : areaName;
+
+    const hp = p ? Math.ceil(Math.max(0, p.hp)) : 100;
+    const maxHp = p && p.maxHp > 0 ? Math.round(p.maxHp) : 100;
+    const mp = p ? Math.floor(Math.max(0, p.resource ?? p.mp ?? 0)) : 100;
+    const maxMp = p && (p.resourceMax || p.maxMp) > 0 ? Math.round(p.resourceMax || p.maxMp) : 100;
+    this.hpGauge.set(hp, maxHp, `${hp} / ${maxHp}`);
+    this.mpGauge.set(mp, maxMp, `${mp} / ${maxMp}`);
+
+    if (this.resumeBtn) this.resumeBtn.textContent = G.t?.('pause.resume') || 'Fortsetzen';
+    if (this.settingsBtn) this.settingsBtn.textContent = G.t?.('pause.settings') || 'Einstellungen';
+    if (this.quitBtn) this.quitBtn.textContent = G.t?.('pause.quit_title') || 'Speichern & zum Titel';
+    const canAdmin = !!(G.auth?.isAdmin?.() || G.auth?.hasPermission?.('canAccessAdmin'));
+    this.adminBtn.classList.toggle('hidden', !canAdmin);
+  }
+
+  openSettingsInline() {
+    this.setMode('settings');
+  }
+
+  setMode(next) {
+    this.mode = next === 'settings' ? 'settings' : 'menu';
+    const isSet = this.mode === 'settings';
+    this.cardEl.classList.toggle('mode-settings', isSet);
+    this.menuView.classList.toggle('hidden', isSet);
+    this.settingsView.classList.toggle('hidden', !isSet);
+    if (this.plaqueEl) {
+      this.plaqueEl.textContent = isSet
+        ? (G.t?.('settings.title') || 'Einstellungen')
+        : (G.t?.('pause.title') || 'Pausiert');
+    }
+    if (isSet) {
+      G.ui?.settings?.mountEmbedded?.(this.settingsHost, { onBack: () => this.setMode('menu') });
+    } else {
+      G.ui?.settings?.unmountEmbedded?.();
+      this._refreshTelemetry();
+    }
+    this.veins?.pulse(0.9);
+    setTimeout(() => this.veins?.resize?.(), 280);
   }
 }

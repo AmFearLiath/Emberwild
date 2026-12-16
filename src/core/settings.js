@@ -62,17 +62,28 @@ export const DEFAULTS = {
   language: 'de',                  // de | en
   quality: 'medium',               // low | medium | high
   volume: { master: 0.8, music: 0.6, sfx: 0.85, ambience: 0.7, ui: 0.7 },
+  muteUnfocused: false,            // Ton pausieren, wenn der Browser-Tab im Hintergrund liegt
   wasd: false,                     // camera-relative WASD movement
   cameraView: 'iso',               // iso | third (engine/camera/viewCamera.js)
   tpMouseLook: true,               // Third-Person: Kamera folgt der Maus (Pointer Lock)
   mouseSensitivity: 1,             // Faktor für die Maussteuerung der Kamera
+  camZoomSpeed: 1,                 // Faktor für die Zoom-Geschwindigkeit
+  invertCamX: false,               // Horizontale Kameradrehung umkehren
   damageNumbers: true,
   showFps: false,
+  showMinimap: true,               // Minimap & Kompass im HUD anzeigen
+  showQuestTracker: true,          // Chronik-Aufgabenliste rechts im HUD anzeigen
+  showNameplates: true,            // Namensschilder & Lebensbalken über Gegnern
+  uiAnimations: true,              // UI-Bewegungen & Licht-Animationen
+  hudScale: 1,                     // 0.8..1.25 Skalierungsfaktor für HUD-Elemente
   screenShake: 1,                  // 0..1 multiplier
   brightness: 1,                   // 0.6..1.6 gamma/exposure on top of the area grading (1 = neutral)
+  bloomIntensity: 1,               // 0..1.5 Multiplikator auf den Magie-/Bloom-Glanz
+  shadows: true,                   // Dynamische Echtzeit-Schatten
   renderScale: 1,                  // 0.5..1 multiplier on the preset's pixel ratio
   autoResolution: true,            // lower the resolution automatically while frames take too long
   lootFilter: false,               // hide common items on the ground
+  autosaveInterval: 30,            // 0 (Aus), 30, 60, 180 oder 300 Sekunden
   dungeonResetTimer: 15,           // Dungeon reset timer in minutes (15, 30, 60 or 0 for instant)
   keybinds: defaultKeybinds(),
 };
