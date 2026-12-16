@@ -26,7 +26,7 @@ export class BossActor {
     this.rank = def.rank || 'boss';
     this.sfx = def.sound || def.id;                  // boss_<sfx>_<action> sound ids
     this.type = def.audioType || this.sfx;           // audio hooks: boss:killed → monster(type, 'death')
-    const ban = getBanner(def.bannerId || def.id) || {};
+    const ban = getBanner(def.bannerId || def.id, G.i18n?.getLocale?.() || 'de') || {};
     this.banner = ban;
     this.name = ban.name || def.name || def.id; this.displayName = this.name; this.title = ban.title || def.title || '';
     this.phases = def.phases || [0.66, 0.33];

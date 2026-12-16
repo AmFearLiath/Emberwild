@@ -246,6 +246,25 @@ const FALLBACK_LORE = [
   'Tief unter dem Gestein warten die vergessenen Hallen von Kaelor auf einen Erben beider Welten.',
 ];
 
+const FALLBACK_TIPS_EN = [
+  'Hold the left mouse button to move smoothly toward your cursor.',
+  'Press Space to perform a dodge roll — granting brief invulnerability.',
+  'The folk of Hallstein remember your deeds and trade news by the evening council fire.',
+  'Build workshops or homes in the Wendelauen and matching Hallstein residents will move there.',
+  'Press K to bind up to 8 unlocked skills onto your action bar.',
+  'Hold Alt to highlight loot on the ground and active villager tasks.',
+  'Press B to open 3D Build Mode inside Hallstein and unlocked Wendelauen building zones.',
+  'Offer townsfolk a small gift during conversation to build trust and deepen relationships.',
+];
+const FALLBACK_LORE_EN = [
+  'Four hundred years ago the Vaelith Weave tore apart. Chroniclers call it the Great Breaking.',
+  'Since the Breaking, the twelve resonance nodes have slumbered beneath seals of stone and crystal.',
+  'Where the Veil frays, ember dust drifts into the valleys — yet every healed site strengthens the Weave.',
+  'Hallstein Castle is the last bright hearth standing on the edge of the Wendelauen.',
+  'Beneath the great cathedral in the Wendelauen rests the Sunken Archive under still waters.',
+  'Deep below the bedrock, the forgotten halls of Kaelor await an heir of both worlds.',
+];
+
 export class LoadingScreen {
   constructor() {
     this.tips = FALLBACK_TIPS;
@@ -331,37 +350,34 @@ export class LoadingScreen {
   }
 
   _lorePool() {
-    const isDe = (G.i18n?.getLocale?.() || G.settings?.get?.('language')) === 'de';
-    if (isDe) {
-      const locAreaLore = this.areaId ? G.t?.(`loading.area_lore.${this.areaId}`) : null;
-      if (Array.isArray(locAreaLore) && locAreaLore.length && Math.random() < 0.6) return locAreaLore;
-      const locLore = G.t?.('loading.fallback_lore');
-      if (Array.isArray(locLore) && locLore.length) return locLore;
-    }
+    const lang = G.i18n?.getLocale?.() || G.settings?.get?.('language') || 'de';
+    const locAreaLore = this.areaId ? G.t?.(`loading.area_lore.${this.areaId}`) : null;
+    if (Array.isArray(locAreaLore) && locAreaLore.length && Math.random() < 0.6) return locAreaLore;
+    const locLore = G.t?.('loading.fallback_lore');
+    if (Array.isArray(locLore) && locLore.length) return locLore;
     const a = this.areaLore && this.areaId && Array.isArray(this.areaLore[this.areaId]) ? this.areaLore[this.areaId] : [];
     const area = a.map((x) => (typeof x === 'string' ? x : x.text || '')).filter(Boolean);
-    return area.length && Math.random() < 0.6 ? area : this.lore;
+    if (area.length && Math.random() < 0.6) return area;
+    return lang === 'en' ? FALLBACK_LORE_EN : this.lore;
   }
 
   _pick() {
     const pool = this._lorePool();
     this.loreEl.textContent = pool[Math.floor(Math.random() * pool.length)];
     this.tipEl.innerHTML = '';
-    const isDe = (G.i18n?.getLocale?.() || G.settings?.get?.('language')) === 'de';
+    const lang = G.i18n?.getLocale?.() || G.settings?.get?.('language') || 'de';
     let tipPool = null;
-    if (isDe) {
-      const locAreaTips = this.areaId ? G.t?.(`loading.area_tips.${this.areaId}`) : null;
-      if (Array.isArray(locAreaTips) && locAreaTips.length && Math.random() < 0.5) tipPool = locAreaTips;
-      else {
-        const locTips = G.t?.('loading.fallback_tips');
-        if (Array.isArray(locTips) && locTips.length) tipPool = locTips;
-      }
+    const locAreaTips = this.areaId ? G.t?.(`loading.area_tips.${this.areaId}`) : null;
+    if (Array.isArray(locAreaTips) && locAreaTips.length && Math.random() < 0.5) tipPool = locAreaTips;
+    else {
+      const locTips = G.t?.('loading.fallback_tips');
+      if (Array.isArray(locTips) && locTips.length) tipPool = locTips;
     }
     if (!tipPool) {
       const at = this.areaTips && this.areaId && Array.isArray(this.areaTips[this.areaId]) ? this.areaTips[this.areaId] : null;
-      tipPool = at && at.length && Math.random() < 0.5 ? at : this.tips;
+      tipPool = at && at.length && Math.random() < 0.5 ? at : (lang === 'en' ? FALLBACK_TIPS_EN : this.tips);
     }
-    const prefix = G.t?.('loading.tip_prefix') || 'Hinweis';
+    const prefix = G.t?.('loading.tip_prefix') || (lang === 'en' ? 'Tip' : 'Hinweis');
     this.tipEl.append(el('b', { text: prefix }), document.createTextNode(tipPool[Math.floor(Math.random() * tipPool.length)]));
   }
 

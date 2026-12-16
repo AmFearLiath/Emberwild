@@ -7,6 +7,7 @@
 //   4. Ormrath, der Stromfresser    (OrmrathBody – 46 armored basalt rings, split-jaw skull, scorpion tail blade & combat lunges)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { G } from '../core/G.js';
 import { FX_UNIFORMS } from '../render/fx/common.js';
 import { SolvarBody, SOLVAR_GLB, extractSolvarGeos } from '../bosses/solvarBody.js';
 import { ThaleBody, GOLDEN as THALE_GOLD, CRIMSON as THALE_CRIMSON } from '../bosses/thaleBody.js';
@@ -18,7 +19,9 @@ export const SHOWCASE_BOSSES = [
     id: 'solvar',
     name: 'Solvar',
     title: 'Der Schwellenrichter',
+    title_en: 'Judge of the Threshold',
     realm: 'Die Stille Station · Siegelherz',
+    realm_en: 'The Silent Station · Seal Heart',
     glb: SOLVAR_GLB,
     palette: 'gold',
     primaryHex: 0xffc458,
@@ -30,12 +33,15 @@ export const SHOWCASE_BOSSES = [
     lookY: 1.85,
     rotSpeed: 0.17,
     story: 'Einst der oberste Kristallschmied von Uldrun, der nach dem Großen Bruch gemeinsam mit Hesmet Stillwasser die Stille Station versiegelte. Seit vierhundert Jahren wacht sein Reliquiar-Leib mit drei kreisenden Siegelringen und sechs Richtsplittern über die Schwelle zur Tiefe.',
+    story_en: 'Once Uldrun’s chief crystal smith, who sealed the Silent Station alongside Hesmet Stillwater after the Great Breaking. For four hundred years his reliquary body has guarded the threshold to the depths with three orbiting seal rings and six Verdict Shards.',
   },
   {
     id: 'nereth',
     name: 'Nereth',
     title: 'Die Flutwächterin',
+    title_en: 'The Flood Warden',
     realm: 'Versunkenes Archiv · Tiefe Wasser',
+    realm_en: 'Sunken Archive · Deep Waters',
     glb: 'assets/models/rigs/nereth.glb',
     palette: 'abyss',
     primaryHex: 0x3ce0dc,
@@ -47,12 +53,15 @@ export const SHOWCASE_BOSSES = [
     lookY: 1.52,
     rotSpeed: 0.16,
     story: 'Aus versunkenen Chroniken und stillem Wasser geformt, bewacht Nereth das Archiv unter den Wendelauen. Tief in ihrer wogenden Brust brennt noch immer die einzige Kerze, die das Wasser nie zu löschen vermochte.',
+    story_en: 'Shaped from sunken chronicles and still water, Nereth watches over the archive beneath the Wendelauen. Deep within her surging chest still burns the single candle the tide could never extinguish.',
   },
   {
     id: 'thale',
     name: 'Corvin Thale',
     title: 'Der Fadenzieher',
+    title_en: 'The Threadpuller',
     realm: 'Der Klangturm · Oberste Kammer',
+    realm_en: 'The Chiming Tower · Upper Chamber',
     glb: 'assets/models/rigs/thale.glb',
     palette: 'crimson',
     primaryHex: 0xffbe5c,
@@ -64,12 +73,15 @@ export const SHOWCASE_BOSSES = [
     lookY: 1.85,
     rotSpeed: 0.15,
     story: 'Hinter einer rissigen Porzellanmaske webt der ehemalige Archivar goldene Resonanzfäden durch das Geflecht. Wer seinem Klang zu lange lauscht, wird selbst zur stummen Figur in seinem ewigen Spiel.',
+    story_en: 'Behind a cracked porcelain mask, the former archivist weaves golden resonance threads through the Weave. Whoever listens too long becomes another silent marionette in his endless play.',
   },
   {
     id: 'ormrath',
     name: 'Ormrath',
     title: 'Der Stromfresser',
+    title_en: 'The Stream Devourer',
     realm: 'Stromschlund · Kristalltiefe',
+    realm_en: 'Stream Maw · Crystal Depths',
     glb: 'assets/models/rigs/ormrath.glb',
     palette: 'storm',
     primaryHex: 0xff9b38,
@@ -81,6 +93,7 @@ export const SHOWCASE_BOSSES = [
     lookY: 1.7,
     rotSpeed: 0.18,
     story: 'Sechsundvierzig Panzerringe aus geschwärztem Basalt, gespalten wie ein uralter Riss in der Erde. Ormrath trinkt die Resonanz der zwölf Knoten und bricht durch Gestein, als wäre es trockener Staub.',
+    story_en: 'Forty-six armored rings of blackened basalt, split like an ancient fissure in the earth. Ormrath drinks the resonance of the twelve nodes and tears through bedrock as though it were dry dust.',
   },
 ];
 
@@ -93,6 +106,9 @@ export class BossStage3D {
     this.loader = new GLTFLoader();
     this.cache = new Map();
     this.active = false;
+    G.events?.on?.('locale:changed', () => {
+      if (this.currentBoss) this.onBossChange?.(this._localizedDef(this.currentBoss), this.bossIdx);
+    });
     this.raf = 0;
     this.bossIdx = -1;
     this.currentBoss = null;
@@ -573,6 +589,13 @@ export class BossStage3D {
     }
   }
 
+  _localizedDef(def) {
+    if (!def) return def;
+    const isEn = (G.i18n?.getLocale?.() || G.settings?.get?.('language')) === 'en';
+    if (!isEn) return def;
+    return { ...def, title: def.title_en || def.title, realm: def.realm_en || def.realm, story: def.story_en || def.story };
+  }
+
   async selectBoss(index = null) {
     let idx = index;
     if (idx === null || idx === undefined) {
@@ -590,7 +613,7 @@ export class BossStage3D {
     this._choreoT = 0;
     this._combatIdx = 0;
     this._combatTimer = 1.6;
-    this.onBossChange?.(def, idx);
+    this.onBossChange?.(this._localizedDef(def), idx);
 
     this._clearCurrentBoss();
 
@@ -702,6 +725,9 @@ export class BossStage3D {
 
   stop() {
     this.active = false;
+    G.events?.on?.('locale:changed', () => {
+      if (this.currentBoss) this.onBossChange?.(this._localizedDef(this.currentBoss), this.bossIdx);
+    });
     if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
     window.removeEventListener('resize', this._onResize);
     window.removeEventListener('mousemove', this._onMouseMove);

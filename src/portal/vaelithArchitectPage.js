@@ -18,73 +18,106 @@ import { buildingWorkshop } from '../workshop/buildingWorkshop.js';
 import { workshopUI } from '../workshop/workshopUI.js';
 import { buildingLibrary } from '../workshop/buildingLibrary.js';
 import { PART_REGISTRY, preloadArchitecturalTextures } from '../worldsys/buildingBlueprints.js';
+import { vaelithI18n } from './vaelithI18n.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const P = (de, en) => vaelithI18n.pick(de, en);
+const L = (v) => vaelithI18n.loc(v);
 
 export const ARCHITECT_MODULES = [
   {
     id: 'buildings',
     icon: '🏗️',
-    title: '3D-Gebäudeeditor',
-    short: 'Bauplan- & Architektur-Studio',
-    badge: 'Live WebGL Demo',
+    title: { de: '3D-Gebäudeeditor', en: '3D Building Editor' },
+    short: { de: 'Bauplan- & Architektur-Studio', en: 'Blueprint & Architecture Studio' },
+    badge: { de: 'Live WebGL Demo', en: 'Live WebGL Demo' },
     heroImg: 'assets/portal/showcase/gebaeude_studio_0.jpg',
-    lead: 'Entwirf Häuser, Schmieden, Türme und ganze Gutshöfe direkt im Browser aus über 100 modularen Bauteilen mit Magnet-Snapping und wählbaren Fassaden-Stilen.',
-    features: [
-      'Freies Bauen in Echtzeit-3D mit Wänden, Dächern, Böden, Treppen & Dekorationen',
-      '14 Fassaden-Stile & 6 Dachdeckungen — mit einem Klick wechselbar',
-      'Im Demo-Modus ohne Berechtigung frei testbar & als EWB1-Code exportierbar',
-    ],
+    lead: {
+      de: 'Entwirf Häuser, Schmieden, Türme und ganze Gutshöfe direkt im Browser aus über 100 modularen Bauteilen mit Magnet-Snapping und wählbaren Fassaden-Stilen.',
+      en: 'Design cottages, forges, towers, and entire estates directly in the browser from over 100 modular 3D pieces with magnetic snapping and swappable facade styles.',
+    },
+    features: {
+      de: [
+        'Freies Bauen in Echtzeit-3D mit Wänden, Dächern, Böden, Treppen & Dekorationen',
+        '14 Fassaden-Stile & 6 Dachdeckungen — mit einem Klick wechselbar',
+        'Im Demo-Modus ohne Berechtigung frei testbar & als EWB1-Code exportierbar',
+      ],
+      en: [
+        'Freeform real-time 3D building with walls, roofs, floors, stairs & props',
+        '14 facade styles & 6 roof coverings — switchable with a single click',
+        'Freely testable in demo mode without permissions & exportable as EWB1 code',
+      ],
+    },
   },
   {
     id: 'dungeons',
     icon: '🕯️',
-    title: 'Dungeon-Editor',
-    short: 'Kammern, Fallen & Boss-Arenen',
-    badge: 'Interaktive Demo-Sandbox',
+    title: { de: 'Dungeon-Editor', en: 'Dungeon Editor' },
+    short: { de: 'Kammern, Fallen & Boss-Arenen', en: 'Chambers, Traps & Boss Arenas' },
+    badge: { de: 'Interaktive Demo-Sandbox', en: 'Interactive Demo Sandbox' },
     heroImg: 'assets/portal/showcase/dungeon_editor_0.jpg',
-    lead: 'Zeichne Gewölbe, Katakomben und Kristallkavernen auf einem Kachelraster, setze Gegner-Gruppen, Fallen, Schatztruhen und Lichtstimmungen.',
-    features: [
-      '10 eigenständige Dungeon-Themen von Gruft bis Uldrun-Kristallkammer',
-      'Interaktive Grundriss-Sandbox direkt im Browser (Demo ohne Schreibrechte)',
-      'Sofort als JSON-Entwurf kopierbar oder im Demo-Dungeon direkt spielbar',
-    ],
+    lead: {
+      de: 'Zeichne Gewölbe, Katakomben und Kristallkavernen auf einem Kachelraster, setze Gegner-Gruppen, Fallen, Schatztruhen und Lichtstimmungen.',
+      en: 'Paint vaults, catacombs, and crystal caverns on a tile grid, placing enemy packs, traps, treasure chests, and atmospheric lighting.',
+    },
+    features: {
+      de: [
+        '10 eigenständige Dungeon-Themen von Gruft bis Uldrun-Kristallkammer',
+        'Interaktive Grundriss-Sandbox direkt im Browser (Demo ohne Schreibrechte)',
+        'Sofort als JSON-Entwurf kopierbar oder im Demo-Dungeon direkt spielbar',
+      ],
+      en: [
+        '10 distinct dungeon themes from forgotten crypts to Uldrun crystal halls',
+        'Interactive floorplan sandbox directly in the browser (demo without write rights)',
+        'Copyable as JSON instantly or playable right away in the demo dungeon',
+      ],
+    },
   },
   {
     id: 'audio',
     icon: '🎼',
-    title: 'Audio-Studio',
-    short: 'Dynamische Spielmusik & Klangräume',
-    badge: 'Live WebAudio Demo',
+    title: { de: 'Audio-Studio', en: 'Audio Studio' },
+    short: { de: 'Dynamische Spielmusik & Klangräume', en: 'Adaptive Game Score & Soundscapes' },
+    badge: { de: 'Live WebAudio Demo', en: 'Live WebAudio Demo' },
     heroImg: 'assets/portal/showcase/audio_studio_0.jpg',
-    lead: 'Alle Stücke in Emberwild werden direkt im Browser aus Spuren und Instrumenten gerechnet und schalten im Kampf nahtlos durch vier Intensitätsstufen.',
-    features: [
-      'Alle Spielstücke direkt hier im Browser anhören & live testen',
-      'Dynamische 4-Stufen-Intensität: Ruhe, Spannung, Kampf & Höhepunkt',
-      'Echtzeit-Frequenzanalyse, Spuren-Übersicht & Gebietszuordnung im Demo-Modus',
-    ],
+    lead: {
+      de: 'Alle Stücke in Emberwild werden direkt im Browser aus Spuren und Instrumenten gerechnet und schalten im Kampf nahtlos durch vier Intensitätsstufen.',
+      en: 'Every track in Emberwild is synthesized live in the browser from modular instrument tracks and transitions seamlessly through four combat intensity layers.',
+    },
+    features: {
+      de: [
+        'Alle Spielstücke direkt hier im Browser anhören & live testen',
+        'Dynamische 4-Stufen-Intensität: Ruhe, Spannung, Kampf & Höhepunkt',
+        'Echtzeit-Frequenzanalyse, Spuren-Übersicht & Gebietszuordnung im Demo-Modus',
+      ],
+      en: [
+        'Listen to and test every game composition live right in your browser',
+        'Dynamic 4-layer intensity: Calm, Tension, Combat & Climax',
+        'Real-time frequency analyzer, track overview & zone mapping in demo mode',
+      ],
+    },
   },
 ];
 
 const DUNGEON_DEMO_THEMES = [
-  { id: 'crypt', name: 'Vergessene Gruft', floor: '#2a2623', wall: '#524942', accent: '#c99b52', desc: 'Kalter Bruchstein, flackernde Kohlenbecken und stille Steinsarkophage.' },
-  { id: 'ember', name: 'Glutschächte', floor: '#2c1c18', wall: '#633528', accent: '#ff7b3b', desc: 'Basaltgänge über flüssiger Glut, Eisengitter und heiße Dampfspalten.' },
-  { id: 'archive', name: 'Versunkenes Archiv', floor: '#18292c', wall: '#2e5158', accent: '#48dfd2', desc: 'Überflutete Bibliothekshallen, treibende Pergamente und blaugrünes Leuchten.' },
-  { id: 'uldrun', name: 'Uldrun-Kristallhallen', floor: '#1f1d2e', wall: '#463f6e', accent: '#b78cff', desc: 'Singende Resonanzsäulen tief unter den Wendelauen.' },
-  { id: 'catacombs', name: 'Knochen-Katakomben', floor: '#24221f', wall: '#4b453d', accent: '#d8cfa8', desc: 'Enge Grabnischen, Fallgitter und uralte Wächtersiegel.' },
+  { id: 'crypt', name: { de: 'Vergessene Gruft', en: 'Forgotten Crypt' }, floor: '#2a2623', wall: '#524942', accent: '#c99b52', desc: { de: 'Kalter Bruchstein, flackernde Kohlenbecken und stille Steinsarkophage.', en: 'Cold rough stone, flickering braziers, and silent stone sarcophagi.' } },
+  { id: 'ember', name: { de: 'Glutschächte', en: 'Ember Shafts' }, floor: '#2c1c18', wall: '#633528', accent: '#ff7b3b', desc: { de: 'Basaltgänge über flüssiger Glut, Eisengitter und heiße Dampfspalten.', en: 'Basalt galleries above molten ember, iron grates, and hissing steam vents.' } },
+  { id: 'archive', name: { de: 'Versunkenes Archiv', en: 'Sunken Archive' }, floor: '#18292c', wall: '#2e5158', accent: '#48dfd2', desc: { de: 'Überflutete Bibliothekshallen, treibende Pergamente und blaugrünes Leuchten.', en: 'Flooded library halls, drifting parchment, and teal resonance glow.' } },
+  { id: 'uldrun', name: { de: 'Uldrun-Kristallhallen', en: 'Uldrun Crystal Halls' }, floor: '#1f1d2e', wall: '#463f6e', accent: '#b78cff', desc: { de: 'Singende Resonanzsäulen tief unter den Wendelauen.', en: 'Singing resonance pillars deep beneath the Wendelauen.' } },
+  { id: 'catacombs', name: { de: 'Knochen-Katakomben', en: 'Bone Catacombs' }, floor: '#24221f', wall: '#4b453d', accent: '#d8cfa8', desc: { de: 'Enge Grabnischen, Fallgitter und uralte Wächtersiegel.', en: 'Narrow burial niches, portcullises, and ancient ward seals.' } },
 ];
 
 const DUNGEON_TOOLS = [
-  { id: 'floor', icon: '⬜', label: 'Boden', color: '#453e37' },
-  { id: 'wall', icon: '🧱', label: 'Mauer', color: '#7b6c5a' },
-  { id: 'door', icon: '🚪', label: 'Tor', color: '#c89b52' },
-  { id: 'pillar', icon: '🏛️', label: 'Säule', color: '#8e8478' },
-  { id: 'spawn', icon: '🧭', label: 'Eingang', color: '#39d98a' },
-  { id: 'enemy', icon: '⚔️', label: 'Gegner', color: '#eb5757' },
-  { id: 'trap', icon: '⚠️', label: 'Falle', color: '#f2994a' },
-  { id: 'chest', icon: '💎', label: 'Schatz', color: '#f2c94c' },
-  { id: 'boss', icon: '👑', label: 'Boss', color: '#bb6bd9' },
-  { id: 'erase', icon: '🧹', label: 'Leeren', color: '#141210' },
+  { id: 'floor', icon: '⬜', label: { de: 'Boden', en: 'Floor' }, color: '#453e37' },
+  { id: 'wall', icon: '🧱', label: { de: 'Mauer', en: 'Wall' }, color: '#7b6c5a' },
+  { id: 'door', icon: '🚪', label: { de: 'Tor', en: 'Gate' }, color: '#c89b52' },
+  { id: 'pillar', icon: '🏛️', label: { de: 'Säule', en: 'Pillar' }, color: '#8e8478' },
+  { id: 'spawn', icon: '🧭', label: { de: 'Eingang', en: 'Entrance' }, color: '#39d98a' },
+  { id: 'enemy', icon: '⚔️', label: { de: 'Gegner', en: 'Enemy' }, color: '#eb5757' },
+  { id: 'trap', icon: '⚠️', label: { de: 'Falle', en: 'Trap' }, color: '#f2994a' },
+  { id: 'chest', icon: '💎', label: { de: 'Schatz', en: 'Chest' }, color: '#f2c94c' },
+  { id: 'boss', icon: '👑', label: { de: 'Boss', en: 'Boss' }, color: '#bb6bd9' },
+  { id: 'erase', icon: '🧹', label: { de: 'Leeren', en: 'Erase' }, color: '#141210' },
 ];
 
 export class VaelithArchitectController {
@@ -117,7 +150,10 @@ export class VaelithArchitectController {
           this.showPermissionRequiredModal();
           return {
             success: false,
-            errors: ['Speichern erfordert ein Konto mit Architekten-Berechtigung (The Architect). Im Demo-Modus kannst du deinen Entwurf jederzeit über „Teilen“ als EWB1-Code exportieren!'],
+            errors: [P(
+              'Speichern erfordert ein Konto mit Architekten-Berechtigung (The Architect). Im Demo-Modus kannst du deinen Entwurf jederzeit über „Teilen“ als EWB1-Code exportieren!',
+              'Saving requires an account with Architect permission (The Architect). In demo mode you can export your draft anytime via "Share" as an EWB1 code!'
+            )],
           };
         }
         const res = this._origSaveToLibrary();
@@ -191,21 +227,23 @@ export class VaelithArchitectController {
         <div class="ewk-sanctuary-inner">
           <div class="ewk-sanctuary-head">
             <div class="fl l"></div>
-            <div class="ewk-s-plaque">The Architect · Demo-Modus</div>
+            <div class="ewk-s-plaque">${P('The Architect · Demo-Modus', 'The Architect · Demo Mode')}</div>
             <div class="fl"></div>
           </div>
           <p style="color:#efe0c4; font-size:14.5px; line-height:1.6; margin:14px 0;">
-            Alle Werkzeuge stehen dir ohne Berechtigung im <strong>vollständigen Interaktiv- & Demo-Modus</strong> offen.
-            Das direkte Speichern in die offizielle Server-Bibliothek erfordert eine freigeschaltete <strong>Architekten- oder Creator-Rolle</strong>.
+            ${P(
+              'Alle Werkzeuge stehen dir ohne Berechtigung im <strong>vollständigen Interaktiv- & Demo-Modus</strong> offen. Das direkte Speichern in die offizielle Server-Bibliothek erfordert eine freigeschaltete <strong>Architekten- oder Creator-Rolle</strong>.',
+              'All tools are open to you without permissions in <strong>full interactive demo mode</strong>. Saving directly to the official server library requires an approved <strong>Architect or Creator role</strong>.'
+            )}
           </p>
           <div style="padding:12px 14px; border-radius:4px; background:rgba(0,0,0,0.35); border:1px solid rgba(196,150,76,0.28); margin-bottom:16px; font-size:13px; color:#d7c6a5;">
-            <strong>Aktueller Status:</strong> ${user ? `${esc(user.displayName || user.username)} (${esc(user.role || 'Spieler')})` : 'Gast (Demo-Modus)'}<br>
-            • <strong>Als Gast:</strong> Nutze jederzeit <em>„Teilen“</em> oder <em>„JSON exportieren“</em>, um deinen Entwurf zu sichern oder unter <em>Mithelfen</em> einzureichen.<br>
-            • <strong>Als Creator / Admin:</strong> Nach der Anmeldung stehen dir die direkten Speicherfunktionen offen.
+            <strong>${P('Aktueller Status:', 'Current Status:')}</strong> ${user ? `${esc(user.displayName || user.username)} (${esc(user.role || P('Spieler', 'Player'))})` : P('Gast (Demo-Modus)', 'Guest (Demo Mode)')}<br>
+            • ${P('<strong>Als Gast:</strong> Nutze jederzeit <em>„Teilen“</em> oder <em>„JSON exportieren“</em>, um deinen Entwurf zu sichern oder unter <em>Mithelfen</em> einzureichen.', '<strong>As Guest:</strong> Use <em>"Share"</em> or <em>"Export JSON"</em> at any time to save your draft or submit it under <em>Contribute</em>.')}<br>
+            • ${P('<strong>Als Creator / Admin:</strong> Nach der Anmeldung stehen dir die direkten Speicherfunktionen offen.', '<strong>As Creator / Admin:</strong> Direct server saving unlocks as soon as you sign in.')}
           </div>
           <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-            <button type="button" class="ewk-btn sm" id="v-arch-perm-ok">Weiter in der Demo</button>
-            <button type="button" class="ewk-btn primary sm" id="v-arch-perm-login">Anmelden</button>
+            <button type="button" class="ewk-btn sm" id="v-arch-perm-ok">${P('Weiter in der Demo', 'Continue Demo')}</button>
+            <button type="button" class="ewk-btn primary sm" id="v-arch-perm-login">${P('Anmelden', 'Sign In')}</button>
           </div>
         </div>
       </div>
@@ -238,11 +276,11 @@ export class VaelithArchitectController {
 
   renderModuleTabs(current) {
     const tabs = [
-      { id: 'hub', href: '#/architect', label: '🏛️ Übersicht' },
-      { id: 'buildings', href: '#/architect/buildings', label: '🏗️ 3D-Gebäudeeditor' },
-      { id: 'dungeons', href: '#/architect/dungeons', label: '🕯️ Dungeon-Editor' },
-      { id: 'audio', href: '#/architect/audio', label: '🎼 Audio-Studio' },
-      { id: 'studio', href: '#/architect/studio', label: '⚡ 3D-Studio (Live Demo)' },
+      { id: 'hub', href: '#/architect', label: P('🏛️ Übersicht', '🏛️ Overview') },
+      { id: 'buildings', href: '#/architect/buildings', label: P('🏗️ 3D-Gebäudeeditor', '🏗️ 3D Building Editor') },
+      { id: 'dungeons', href: '#/architect/dungeons', label: P('🕯️ Dungeon-Editor', '🕯️ Dungeon Editor') },
+      { id: 'audio', href: '#/architect/audio', label: P('🎼 Audio-Studio', '🎼 Audio Studio') },
+      { id: 'studio', href: '#/architect/studio', label: P('⚡ 3D-Studio (Live Demo)', '⚡ 3D Studio (Live Demo)') },
     ];
     return `
       <div class="v-arch-module-tabs">
@@ -257,14 +295,16 @@ export class VaelithArchitectController {
     return `
       <div class="v-demo-banner">
         <div>
-          <strong>${canSave ? `✓ Autorisierter Zugang (${esc(user?.displayName || user?.username || 'Admin')})` : '✦ Interaktiver Demo-Modus (Keine Berechtigung erforderlich)'}</strong>
+          <strong>${canSave
+            ? P(`✓ Autorisierter Zugang (${esc(user?.displayName || user?.username || 'Admin')})`, `✓ Authorized Access (${esc(user?.displayName || user?.username || 'Admin')})`)
+            : P('✦ Interaktiver Demo-Modus (Keine Berechtigung erforderlich)', '✦ Interactive Demo Mode (No Permission Required)')}</strong>
           <p>${canSave
-            ? `Du bist angemeldet und kannst im ${esc(moduleName)} Entwürfe erstellen, exportieren und direkt einreichen.`
-            : `Teste ${esc(moduleName)} direkt hier im Browser. Speichern auf dem Live-Server bleibt gesperrt – lokale Exporte & Vorschauen sind jederzeit aktiv.`}</p>
+            ? P(`Du bist angemeldet und kannst im ${esc(moduleName)} Entwürfe erstellen, exportieren und direkt einreichen.`, `You are signed in and can create, export, and submit drafts directly in ${esc(moduleName)}.`)
+            : P(`Teste ${esc(moduleName)} direkt hier im Browser. Speichern auf dem Live-Server bleibt gesperrt – lokale Exporte & Vorschauen sind jederzeit aktiv.`, `Try ${esc(moduleName)} right here in the browser. Saving to the live server stays locked — local exports & previews are always available.`)}</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          ${!canSave ? `<button type="button" class="vs-btn-ghost" onclick="window.vaelithPortal.openLoginModal()">🔑 Konto anmelden</button>` : ''}
-          <a href="#/contribute" class="vs-btn-ghost">🤝 Beitrag einreichen</a>
+          ${!canSave ? `<button type="button" class="vs-btn-ghost" onclick="window.vaelithPortal.openLoginModal()">🔑 ${P('Konto anmelden', 'Sign In')}</button>` : ''}
+          <a href="#/contribute" class="vs-btn-ghost">🤝 ${P('Beitrag einreichen', 'Submit Contribution')}</a>
         </div>
       </div>
     `;
@@ -280,10 +320,13 @@ export class VaelithArchitectController {
           <div class="vs-page-hero-bg" style="background-image:url('assets/portal/hero_veil.jpg');"></div>
           <div class="vs-page-hero-inner">
             <div class="vs-crumbs"><a href="#/awakening">Portal</a><span>›</span><span class="vs-crumb-curr">The Architect</span></div>
-            <div class="v-eyebrow">DIE WERKSTATT DER WELTENBAUER · DREI MODULE</div>
+            <div class="v-eyebrow">${P('DIE WERKSTATT DER WELTENBAUER · DREI MODULE', 'THE WORLD-BUILDER SUITE · THREE MODULES')}</div>
             <h1 class="vs-page-title">The Architect</h1>
             <p class="vs-page-lead">
-              Bauwerke in Echtzeit-3D, unterirdische Dungeons und dynamische Spielmusik — alle drei Kreativ-Module von Emberwild laufen direkt im Browser und lassen sich ohne Berechtigungen im Demo-Modus ausprobieren.
+              ${P(
+                'Bauwerke in Echtzeit-3D, unterirdische Dungeons und dynamische Spielmusik — alle drei Kreativ-Module von Emberwild laufen direkt im Browser und lassen sich ohne Berechtigungen im Demo-Modus ausprobieren.',
+                'Real-time 3D architecture, subterranean dungeons, and adaptive game scores — all three Emberwild creative modules run right in your browser and can be tried freely in demo mode without permissions.'
+              )}
             </p>
             ${this.renderModuleTabs('hub')}
           </div>
@@ -296,18 +339,18 @@ export class VaelithArchitectController {
               ${ARCHITECT_MODULES.map((m) => `
                 <article class="v-arch-card">
                   <div class="v-arch-card-media" style="background-image:url('${m.heroImg}');">
-                    <span class="v-arch-card-badge">${esc(m.badge)}</span>
+                    <span class="v-arch-card-badge">${esc(L(m.badge))}</span>
                   </div>
                   <div class="v-arch-card-body">
-                    <div class="v-eyebrow">${m.icon} ${esc(m.short)}</div>
-                    <h3>${esc(m.title)}</h3>
-                    <p>${esc(m.lead)}</p>
+                    <div class="v-eyebrow">${m.icon} ${esc(L(m.short))}</div>
+                    <h3>${esc(L(m.title))}</h3>
+                    <p>${esc(L(m.lead))}</p>
                     <ul class="v-arch-feature-list">
-                      ${m.features.map((f) => `<li>${esc(f)}</li>`).join('')}
+                      ${L(m.features).map((f) => `<li>${esc(f)}</li>`).join('')}
                     </ul>
                     <div class="v-arch-card-foot">
                       <a href="#/architect/${m.id}" class="v-btn-launch" style="text-decoration:none; padding:9px 16px; font-size:12.5px;">
-                        <span>${m.icon}</span><span>Modul & Demo öffnen →</span>
+                        <span>${m.icon}</span><span>${P('Modul & Demo öffnen →', 'Open Module & Demo →')}</span>
                       </a>
                     </div>
                   </div>
@@ -325,16 +368,20 @@ export class VaelithArchitectController {
   // ---------------------------------------------------------------------------
   renderBuildingsModulePage() {
     const presets = buildingLibrary.getOfficialBlueprints();
+    const modName = P('3D-Gebäudeeditor', '3D Building Editor');
     return `
       <div class="v-arch-page">
         <section class="vs-page-hero" style="min-height:400px;">
           <div class="vs-page-hero-bg" style="background-image:url('assets/portal/showcase/gebaeude_studio_0.jpg');"></div>
           <div class="vs-page-hero-inner">
-            <div class="vs-crumbs"><a href="#/awakening">Portal</a><span>›</span><a href="#/architect">The Architect</a><span>›</span><span class="vs-crumb-curr">3D-Gebäudeeditor</span></div>
-            <div class="v-eyebrow">MODUL I · ARCHITEKTUR & SIEDLUNGSBAU</div>
-            <h1 class="vs-page-title">3D-Gebäudeeditor</h1>
+            <div class="vs-crumbs"><a href="#/awakening">Portal</a><span>›</span><a href="#/architect">The Architect</a><span>›</span><span class="vs-crumb-curr">${modName}</span></div>
+            <div class="v-eyebrow">${P('MODUL I · ARCHITEKTUR & SIEDLUNGSBAU', 'MODULE I · ARCHITECTURE & SETTLEMENT BUILDING')}</div>
+            <h1 class="vs-page-title">${modName}</h1>
             <p class="vs-page-lead">
-              Konstruiere begehbare Gebäude für Hallstein und die Wendelauen aus ${PART_REGISTRY.length} modularen 3D-Bauteilen — direkt im Browser ohne Start der Spiel-Engine.
+              ${P(
+                `Konstruiere begehbare Gebäude für Hallstein und die Wendelauen aus ${PART_REGISTRY.length} modularen 3D-Bauteilen — direkt im Browser ohne Start der Spiel-Engine.`,
+                `Construct walk-in buildings for Hallstein and the Wendelauen from ${PART_REGISTRY.length} modular 3D pieces — right in your browser without launching the game engine.`
+              )}
             </p>
             ${this.renderModuleTabs('buildings')}
           </div>
@@ -342,30 +389,33 @@ export class VaelithArchitectController {
 
         <section class="vs-section">
           <div class="v-container">
-            ${this.renderPermissionBanner('3D-Gebäudeeditor')}
+            ${this.renderPermissionBanner(modName)}
 
             <div class="vs-split">
               <div>
-                <div class="v-eyebrow">SO FUNKTIONIERT DER EDITOR</div>
-                <h2 class="v-title-monumental v-title-compact">Vom einzelnen Balken zur ganzen Festung</h2>
+                <div class="v-eyebrow">${P('SO FUNKTIONIERT DER EDITOR', 'HOW THE EDITOR WORKS')}</div>
+                <h2 class="v-title-monumental v-title-compact">${P('Vom einzelnen Balken zur ganzen Festung', 'From a Single Beam to a Full Stronghold')}</h2>
                 <p class="v-lead-text">
-                  Jedes Bauwerk entsteht auf einem feinen 3D-Raster mit intelligentem Magnet-Snapping. Wände, Fenster, Tore, Dachgiebel, Balkone, Kamine und Arbeitsplätze rasten passgenau ein — inklusive automatischer Kollisions- und Wege-Geometrie.
+                  ${P(
+                    'Jedes Bauwerk entsteht auf einem feinen 3D-Raster mit intelligentem Magnet-Snapping. Wände, Fenster, Tore, Dachgiebel, Balkone, Kamine und Arbeitsplätze rasten passgenau ein — inklusive automatischer Kollisions- und Wege-Geometrie.',
+                    'Every structure rises on a fine 3D grid with smart magnetic snapping. Walls, windows, gates, gables, balconies, chimneys, and workstations lock into place — complete with automatic collision and pathfinding geometry.'
+                  )}
                 </p>
                 <ul class="v-arch-feature-list">
-                  <li><strong>${PART_REGISTRY.length} 3D-Bauteile</strong> aus Fundamenten, Mauern, Fachwerk, Dächern, Fenstern, Säulen & Dekorationen</li>
-                  <li><strong>Material- & Stil-Wechsel:</strong> 14 Fassaden-Stile und 6 Dachdeckungen lassen sich jederzeit live umschalten</li>
-                  <li><strong>Kompakter EWB1-Code:</strong> Jeder Demo-Entwurf kann ohne Konto geteilt, kopiert und in der Community eingereicht werden</li>
-                  <li><strong>Direkte Spielintegration:</strong> Freigegebene Baupläne erscheinen unmittelbar im Baumenü von Hallstein & den Wendelauen</li>
+                  <li>${P(`<strong>${PART_REGISTRY.length} 3D-Bauteile</strong> aus Fundamenten, Mauern, Fachwerk, Dächern, Fenstern, Säulen & Dekorationen`, `<strong>${PART_REGISTRY.length} 3D parts</strong> spanning foundations, walls, timber framing, roofs, windows, pillars & props`)}</li>
+                  <li>${P('<strong>Material- & Stil-Wechsel:</strong> 14 Fassaden-Stile und 6 Dachdeckungen lassen sich jederzeit live umschalten', '<strong>Material & Style Switching:</strong> 14 facade styles and 6 roof coverings can be swapped live at any time')}</li>
+                  <li>${P('<strong>Kompakter EWB1-Code:</strong> Jeder Demo-Entwurf kann ohne Konto geteilt, kopiert und in der Community eingereicht werden', '<strong>Compact EWB1 Code:</strong> Any demo draft can be shared, copied, and submitted to the community without an account')}</li>
+                  <li>${P('<strong>Direkte Spielintegration:</strong> Freigegebene Baupläne erscheinen unmittelbar im Baumenü von Hallstein & den Wendelauen', '<strong>Direct In-Game Integration:</strong> Approved blueprints appear immediately inside the build menu of Hallstein & the Wendelauen')}</li>
                 </ul>
                 <div class="vs-cta-row">
                   <a href="#/architect/studio" class="v-btn-launch" style="text-decoration:none;">
-                    <span>🏗️</span><span>3D-Gebäudeeditor Demo starten</span>
+                    <span>🏗️</span><span>${P('3D-Gebäudeeditor Demo starten', 'Launch 3D Building Editor Demo')}</span>
                   </a>
-                  <a href="#/contribute" class="vs-btn-ghost">Bauplan-Idee einreichen</a>
+                  <a href="#/contribute" class="vs-btn-ghost">${P('Bauplan-Idee einreichen', 'Submit Blueprint Idea')}</a>
                 </div>
               </div>
               <div class="vs-stack">
-                <img src="assets/portal/showcase/gebaeude_studio_0.jpg" alt="3D-Gebäudeeditor Vorschau" class="vs-shot" />
+                <img src="assets/portal/showcase/gebaeude_studio_0.jpg" alt="${P('3D-Gebäudeeditor Vorschau', '3D Building Editor Preview')}" class="vs-shot" />
               </div>
             </div>
           </div>
@@ -374,20 +424,20 @@ export class VaelithArchitectController {
         <section class="vs-section vs-band">
           <div class="v-container">
             <div class="v-section-head v-section-head-compact">
-              <div class="v-eyebrow">DIREKT IN DER 3D-DEMO LADEN</div>
-              <h2 class="v-title-monumental v-title-compact">Offizielle Vorlagen zum Ausprobieren</h2>
+              <div class="v-eyebrow">${P('DIREKT IN DER 3D-DEMO LADEN', 'LOAD DIRECTLY INTO THE 3D DEMO')}</div>
+              <h2 class="v-title-monumental v-title-compact">${P('Offizielle Vorlagen zum Ausprobieren', 'Official Templates to Explore')}</h2>
             </div>
             <div class="v-contrib-grid">
               ${presets.slice(0, 6).map((p) => `
                 <div class="v-contrib-card">
                   <div class="v-contrib-card-top">
                     <div class="v-contrib-icon">🏛️</div>
-                    <span class="v-contrib-need">${(p.parts?.length || 0)} Teile</span>
+                    <span class="v-contrib-need">${(p.parts?.length || 0)} ${P('Teile', 'parts')}</span>
                   </div>
                   <h3>${esc(p.metadata?.name || p.name || p.id)}</h3>
-                  <p>${esc(p.metadata?.description || 'Offizieller Bauplan aus der Hallsteiner Architektur-Bibliothek. Frei inspizierbar & umbaubar im Demo-Modus.')}</p>
+                  <p>${esc(p.metadata?.description || P('Offizieller Bauplan aus der Hallsteiner Architektur-Bibliothek. Frei inspizierbar & umbaubar im Demo-Modus.', 'Official blueprint from the Hallstein architectural library. Freely inspectable & remixable in demo mode.'))}</p>
                   <div class="v-contrib-actions">
-                    <a href="#/architect/studio/${encodeURIComponent(p.id)}" class="vs-btn-ghost" style="padding:8px 14px; font-size:12.5px;">🏗️ In 3D-Demo laden →</a>
+                    <a href="#/architect/studio/${encodeURIComponent(p.id)}" class="vs-btn-ghost" style="padding:8px 14px; font-size:12.5px;">🏗️ ${P('In 3D-Demo laden →', 'Load in 3D Demo →')}</a>
                   </div>
                 </div>
               `).join('')}
@@ -412,24 +462,24 @@ export class VaelithArchitectController {
         <div class="v-arch-subbar">
           <div class="v-arch-subbar-left">
             <button class="v-wiki-back-btn" onclick="window.vaelithPortal.navigateTo('architect/buildings')">
-              ← Zur Modul-Erklärung
+              ${P('← Zur Modul-Erklärung', '← Back to Module Overview')}
             </button>
             <div class="v-arch-title-pill">
-              <strong>🏗️ 3D-GEBÄUDEEDITOR</strong>
-              <span>Live WebGL Studio (${PART_REGISTRY.length} Bauteile · ${canSave ? 'Speichern aktiv' : 'Demo-Modus'})</span>
+              <strong>🏗️ ${P('3D-GEBÄUDEEDITOR', '3D BUILDING EDITOR')}</strong>
+              <span>${P(`Live WebGL Studio (${PART_REGISTRY.length} Bauteile · ${canSave ? 'Speichern aktiv' : 'Demo-Modus'})`, `Live WebGL Studio (${PART_REGISTRY.length} parts · ${canSave ? 'Saving enabled' : 'Demo Mode'})`)}</span>
             </div>
           </div>
 
           <div class="v-arch-subbar-right">
             <div class="v-arch-preset-switcher">
-              <label>Vorlage laden:</label>
+              <label>${P('Vorlage laden:', 'Load Template:')}</label>
               <select id="v-arch-preset-select" class="v-wsb-select">
-                <option value="">— Bauwerk-Vorlage wählen —</option>
-                <optgroup label="Offizielle Meister-Bauwerke (${presets.length})">
+                <option value="">${P('— Bauwerk-Vorlage wählen —', '— Choose Blueprint Template —')}</option>
+                <optgroup label="${P(`Offizielle Meister-Bauwerke (${presets.length})`, `Official Master Blueprints (${presets.length})`)}">
                   ${presets.map((p) => `<option value="${p.id}">🏛️ ${esc(p.metadata?.name || p.name)}</option>`).join('')}
                 </optgroup>
                 ${userBps.length > 0 ? `
-                  <optgroup label="Eigene Entwürfe (${userBps.length})">
+                  <optgroup label="${P(`Eigene Entwürfe (${userBps.length})`, `Your Drafts (${userBps.length})`)}">
                     ${userBps.map((u) => `<option value="${u.id}">📐 ${esc(u.metadata?.name || u.name)}</option>`).join('')}
                   </optgroup>
                 ` : ''}
@@ -439,8 +489,8 @@ export class VaelithArchitectController {
             <div class="v-arch-perm-badge ${canSave ? 'authorized' : 'demo'}">
               <span class="v-apb-dot"></span>
               <span>${canSave
-                ? `Autorisiert (${esc(user?.username || user?.displayName || 'Admin')}) · Speichern aktiv`
-                : 'Demo-Modus (ohne Berechtigung) · Frei bauen & EWB1-Export aktiv'}</span>
+                ? P(`Autorisiert (${esc(user?.username || user?.displayName || 'Admin')}) · Speichern aktiv`, `Authorized (${esc(user?.username || user?.displayName || 'Admin')}) · Saving active`)
+                : P('Demo-Modus (ohne Berechtigung) · Frei bauen & EWB1-Export aktiv', 'Demo Mode (no permission needed) · Free build & EWB1 export active')}</span>
             </div>
           </div>
         </div>
@@ -454,16 +504,20 @@ export class VaelithArchitectController {
   // 4. DUNGEON-EDITOR EXPLANATION & LIVE INTERACTIVE DEMO (#/architect/dungeons)
   // ---------------------------------------------------------------------------
   renderDungeonsModulePage() {
+    const modName = P('Dungeon-Editor', 'Dungeon Editor');
     return `
       <div class="v-arch-page">
         <section class="vs-page-hero" style="min-height:400px;">
           <div class="vs-page-hero-bg" style="background-image:url('assets/portal/showcase/dungeon_editor_0.jpg');"></div>
           <div class="vs-page-hero-inner">
-            <div class="vs-crumbs"><a href="#/awakening">Portal</a><span>›</span><a href="#/architect">The Architect</a><span>›</span><span class="vs-crumb-curr">Dungeon-Editor</span></div>
-            <div class="v-eyebrow">MODUL II · GEWÖLBE, FALLEN & BOSSKAMMERN</div>
-            <h1 class="vs-page-title">Dungeon-Editor</h1>
+            <div class="vs-crumbs"><a href="#/awakening">Portal</a><span>›</span><a href="#/architect">The Architect</a><span>›</span><span class="vs-crumb-curr">${modName}</span></div>
+            <div class="v-eyebrow">${P('MODUL II · GEWÖLBE, FALLEN & BOSSKAMMERN', 'MODULE II · VAULTS, TRAPS & BOSS CHAMBERS')}</div>
+            <h1 class="vs-page-title">${modName}</h1>
             <p class="vs-page-lead">
-              Entwirf spielbare Dungeons Kachel für Kachel: Räume, Korridore, Säulen, Monster-Spawns, Fallen, Schatztruhen und finale Bosskammern — inklusive sofortiger Live-Sandbox im Demo-Modus.
+              ${P(
+                'Entwirf spielbare Dungeons Kachel für Kachel: Räume, Korridore, Säulen, Monster-Spawns, Fallen, Schatztruhen und finale Bosskammern — inklusive sofortiger Live-Sandbox im Demo-Modus.',
+                'Craft playable dungeons tile by tile: chambers, corridors, pillars, monster spawns, traps, treasure chests, and final boss arenas — complete with an instant live sandbox in demo mode.'
+              )}
             </p>
             ${this.renderModuleTabs('dungeons')}
           </div>
@@ -471,64 +525,67 @@ export class VaelithArchitectController {
 
         <section class="vs-section">
           <div class="v-container">
-            ${this.renderPermissionBanner('Dungeon-Editor')}
+            ${this.renderPermissionBanner(modName)}
 
             <div class="v-section-head v-section-head-compact">
-              <div class="v-eyebrow">INTERAKTIVE BROWSER-DEMO · DIREKT ZEICHNEN</div>
-              <h2 class="v-title-monumental v-title-compact">Dungeon-Grundriss Sandbox</h2>
-              <p class="v-lead-text">Klicke oder ziehe über das 16×16-Kachelraster, um Kammern, Wände, Gegner und Bosse zu setzen. Rechts entsteht live der exportierbare Dungeon-Bauplan.</p>
+              <div class="v-eyebrow">${P('INTERAKTIVE BROWSER-DEMO · DIREKT ZEICHNEN', 'INTERACTIVE BROWSER DEMO · PAINT DIRECTLY')}</div>
+              <h2 class="v-title-monumental v-title-compact">${P('Dungeon-Grundriss Sandbox', 'Dungeon Floorplan Sandbox')}</h2>
+              <p class="v-lead-text">${P(
+                'Klicke oder ziehe über das 16×16-Kachelraster, um Kammern, Wände, Gegner und Bosse zu setzen. Rechts entsteht live der exportierbare Dungeon-Bauplan.',
+                'Click or drag across the 16×16 tile grid to place chambers, walls, enemies, and bosses. On the right, the exportable dungeon blueprint updates in real time.'
+              )}</p>
             </div>
 
             <div class="v-dng-demo" id="v-dng-demo-root">
               <div class="v-dng-panel">
-                <h4>1. Werkzeuge & Pinsel</h4>
+                <h4>${P('1. Werkzeuge & Pinsel', '1. Tools & Brushes')}</h4>
                 <div class="v-dng-tools" id="v-dng-tools">
                   ${DUNGEON_TOOLS.map((t, i) => `
                     <button type="button" class="v-dng-tool ${i === 0 ? 'active' : ''}" data-dng-tool="${t.id}">
-                      <span>${t.icon}</span><span>${t.label}</span>
+                      <span>${t.icon}</span><span>${esc(L(t.label))}</span>
                     </button>
                   `).join('')}
                 </div>
 
-                <h4>2. Dungeon-Thema</h4>
+                <h4>${P('2. Dungeon-Thema', '2. Dungeon Theme')}</h4>
                 <select id="v-dng-theme" class="v-wsb-select" style="width:100%;">
-                  ${DUNGEON_DEMO_THEMES.map((th) => `<option value="${th.id}">${esc(th.name)}</option>`).join('')}
+                  ${DUNGEON_DEMO_THEMES.map((th) => `<option value="${th.id}">${esc(L(th.name))}</option>`).join('')}
                 </select>
                 <p id="v-dng-theme-desc" style="font-size:12px; color:var(--v-text-muted); margin:0; line-height:1.45;">
-                  ${esc(DUNGEON_DEMO_THEMES[0].desc)}
+                  ${esc(L(DUNGEON_DEMO_THEMES[0].desc))}
                 </p>
 
-                <h4>3. Vorlagen & Schnellaktionen</h4>
+                <h4>${P('3. Vorlagen & Schnellaktionen', '3. Templates & Quick Actions')}</h4>
                 <div style="display:grid; gap:7px;">
-                  <button type="button" class="vs-btn-ghost" id="v-dng-preset-crypt" style="justify-content:center; padding:8px 10px; font-size:12px;">🕯️ Beispiel: Gruft-Kammer</button>
-                  <button type="button" class="vs-btn-ghost" id="v-dng-preset-arena" style="justify-content:center; padding:8px 10px; font-size:12px;">👑 Beispiel: Boss-Arena</button>
-                  <button type="button" class="vs-btn-ghost" id="v-dng-clear" style="justify-content:center; padding:8px 10px; font-size:12px;">🧹 Raster leeren</button>
+                  <button type="button" class="vs-btn-ghost" id="v-dng-preset-crypt" style="justify-content:center; padding:8px 10px; font-size:12px;">🕯️ ${P('Beispiel: Gruft-Kammer', 'Preset: Crypt Chamber')}</button>
+                  <button type="button" class="vs-btn-ghost" id="v-dng-preset-arena" style="justify-content:center; padding:8px 10px; font-size:12px;">👑 ${P('Beispiel: Boss-Arena', 'Preset: Boss Arena')}</button>
+                  <button type="button" class="vs-btn-ghost" id="v-dng-clear" style="justify-content:center; padding:8px 10px; font-size:12px;">🧹 ${P('Raster leeren', 'Clear Grid')}</button>
                 </div>
               </div>
 
               <div class="v-dng-canvas-wrap">
                 <canvas id="v-dng-canvas" class="v-dng-canvas" width="512" height="512"></canvas>
                 <div style="font-size:12px; color:var(--v-text-muted); text-align:center;">
-                  Linksklick/Ziehen: gewählte Kachel zeichnen · Rechtsklick: Kachel entfernen
+                  ${P('Linksklick/Ziehen: gewählte Kachel zeichnen · Rechtsklick: Kachel entfernen', 'Left-click/Drag: paint selected tile · Right-click: erase tile')}
                 </div>
               </div>
 
               <div class="v-dng-panel">
-                <h4>Live-Statistik (Demo)</h4>
+                <h4>${P('Live-Statistik (Demo)', 'Live Stats (Demo)')}</h4>
                 <div class="v-dng-stats" id="v-dng-stats">
-                  <div class="v-dng-stat"><strong id="v-dng-c-floor">0</strong>Bodenkacheln</div>
-                  <div class="v-dng-stat"><strong id="v-dng-c-enemy">0</strong>Gegner-Spawns</div>
-                  <div class="v-dng-stat"><strong id="v-dng-c-loot">0</strong>Schätze / Fallen</div>
-                  <div class="v-dng-stat"><strong id="v-dng-c-valid">—</strong>Prüfstatus</div>
+                  <div class="v-dng-stat"><strong id="v-dng-c-floor">0</strong>${P('Bodenkacheln', 'Floor Tiles')}</div>
+                  <div class="v-dng-stat"><strong id="v-dng-c-enemy">0</strong>${P('Gegner-Spawns', 'Enemy Spawns')}</div>
+                  <div class="v-dng-stat"><strong id="v-dng-c-loot">0</strong>${P('Schätze / Fallen', 'Loot / Traps')}</div>
+                  <div class="v-dng-stat"><strong id="v-dng-c-valid">—</strong>${P('Prüfstatus', 'Validation')}</div>
                 </div>
 
-                <h4>Export (Demo JSON)</h4>
+                <h4>${P('Export (Demo JSON)', 'Export (Demo JSON)')}</h4>
                 <textarea id="v-dng-json" class="v-dng-code" readonly></textarea>
                 <div style="display:grid; gap:8px;">
-                  <button type="button" class="vs-btn-ghost" id="v-dng-copy" style="justify-content:center; padding:8px 10px; font-size:12.5px;">📋 JSON-Entwurf kopieren</button>
-                  <button type="button" class="vs-btn-ghost" id="v-dng-download" style="justify-content:center; padding:8px 10px; font-size:12.5px;">💾 Als .json herunterladen</button>
+                  <button type="button" class="vs-btn-ghost" id="v-dng-copy" style="justify-content:center; padding:8px 10px; font-size:12.5px;">📋 ${P('JSON-Entwurf kopieren', 'Copy JSON Draft')}</button>
+                  <button type="button" class="vs-btn-ghost" id="v-dng-download" style="justify-content:center; padding:8px 10px; font-size:12.5px;">💾 ${P('Als .json herunterladen', 'Download .json')}</button>
                   <a href="play.html?dungeon=vergessene-gruft" target="_blank" rel="noopener" class="v-btn-launch" style="justify-content:center; text-decoration:none; padding:9px 12px; font-size:12.5px;">
-                    <span>🕯️</span><span>Demo-Dungeon im Spiel testen</span>
+                    <span>🕯️</span><span>${P('Demo-Dungeon im Spiel testen', 'Play Demo Dungeon In-Game')}</span>
                   </a>
                 </div>
               </div>
@@ -539,20 +596,23 @@ export class VaelithArchitectController {
         <section class="vs-section vs-band">
           <div class="v-container vs-split">
             <div>
-              <div class="v-eyebrow">DER VOLLSTÄNDIGE INGAME-EDITOR</div>
-              <h2 class="v-title-monumental v-title-compact">Vom 2D-Grundriss direkt in die 3D-Kammer</h2>
+              <div class="v-eyebrow">${P('DER VOLLSTÄNDIGE INGAME-EDITOR', 'THE FULL IN-GAME EDITOR')}</div>
+              <h2 class="v-title-monumental v-title-compact">${P('Vom 2D-Grundriss direkt in die 3D-Kammer', 'From 2D Floorplan Straight into 3D Chambers')}</h2>
               <p class="v-lead-text">
-                Der vollständige Dungeon-Editor in der Verwaltung verwandelt deine Grundrisse automatisch in 3D-Räume mit dynamischem Fackel- und Kristalllicht, NavMesh-Wegfindung, versiegelten Boss-Toren und skalierten Beutetabellen.
+                ${P(
+                  'Der vollständige Dungeon-Editor in der Verwaltung verwandelt deine Grundrisse automatisch in 3D-Räume mit dynamischem Fackel- und Kristalllicht, NavMesh-Wegfindung, versiegelten Boss-Toren und skalierten Beutetabellen.',
+                  'The full Dungeon Editor inside the Admin Suite automatically turns floorplans into 3D chambers with dynamic torch & crystal lighting, NavMesh pathfinding, sealed boss gates, and scaled loot tables.'
+                )}
               </p>
               <ul class="v-arch-feature-list">
-                <li><strong>Automatische Wand- & Bogen-Verbindung:</strong> Ecken, Säulen und Gewölbe passen sich automatisch an Nachbarkacheln an</li>
-                <li><strong>Begegnungs-Steuerung:</strong> Lege Rudel, Elite-Wächter, Fallen-Auslöser und Boss-Phasen exakt fest</li>
-                <li><strong>1-Klick-Testlauf:</strong> Ein Klick startet deinen Entwurf direkt mit deinem Helden in der Spiel-Engine</li>
+                <li>${P('<strong>Automatische Wand- & Bogen-Verbindung:</strong> Ecken, Säulen und Gewölbe passen sich automatisch an Nachbarkacheln an', '<strong>Automatic Wall & Arch Stitching:</strong> Corners, columns, and vaults adapt automatically to neighboring tiles')}</li>
+                <li>${P('<strong>Begegnungs-Steuerung:</strong> Lege Rudel, Elite-Wächter, Fallen-Auslöser und Boss-Phasen exakt fest', '<strong>Encounter Control:</strong> Define packs, elite guardians, trap triggers, and boss phases with precision')}</li>
+                <li>${P('<strong>1-Klick-Testlauf:</strong> Ein Klick startet deinen Entwurf direkt mit deinem Helden in der Spiel-Engine', '<strong>One-Click Playtest:</strong> Launch your layout directly inside the game engine with your hero')}</li>
               </ul>
             </div>
             <figure class="vs-frame">
-              <img src="assets/portal/showcase/dungeon_editor_0.jpg" alt="Dungeon-Editor Vorschau" class="vs-shot" />
-              <figcaption>Die mitgelieferte „Vergessene Gruft“ im 3D-Dungeon-Editor.</figcaption>
+              <img src="assets/portal/showcase/dungeon_editor_0.jpg" alt="${P('Dungeon-Editor Vorschau', 'Dungeon Editor Preview')}" class="vs-shot" />
+              <figcaption>${P('Die mitgelieferte „Vergessene Gruft“ im 3D-Dungeon-Editor.', 'The included "Forgotten Crypt" inside the 3D Dungeon Editor.')}</figcaption>
             </figure>
           </div>
         </section>
@@ -568,18 +628,22 @@ export class VaelithArchitectController {
     const songs = (M.DEFS || []).filter((d) => d.kind !== 'signal' && !String(d.id).startsWith('ruf-'));
     const places = M.PLACES || [];
     const where = (id) => places.filter((p) => (p.songs || []).includes(id) || (p.night || []).includes(id) || p.fight === id).map((p) => p.title);
-    const LEVELS = ['Ruhe', 'Spannung', 'Kampf', 'Höhepunkt'];
+    const LEVELS = P(['Ruhe', 'Spannung', 'Kampf', 'Höhepunkt'], ['Calm', 'Tension', 'Combat', 'Climax']);
+    const modName = P('Audio-Studio', 'Audio Studio');
 
     return `
       <div class="v-arch-page">
         <section class="vs-page-hero" style="min-height:400px;">
           <div class="vs-page-hero-bg" style="background-image:url('assets/portal/showcase/audio_studio_0.jpg');"></div>
           <div class="vs-page-hero-inner">
-            <div class="vs-crumbs"><a href="#/awakening">Portal</a><span>›</span><a href="#/architect">The Architect</a><span>›</span><span class="vs-crumb-curr">Audio-Studio</span></div>
-            <div class="v-eyebrow">MODUL III · PROZEDURALE MUSIK & KLANGDESIGN</div>
-            <h1 class="vs-page-title">Audio-Studio & Musik-Editor</h1>
+            <div class="vs-crumbs"><a href="#/awakening">Portal</a><span>›</span><a href="#/architect">The Architect</a><span>›</span><span class="vs-crumb-curr">${modName}</span></div>
+            <div class="v-eyebrow">${P('MODUL III · PROZEDURALE MUSIK & KLANGDESIGN', 'MODULE III · PROCEDURAL MUSIC & SOUND DESIGN')}</div>
+            <h1 class="vs-page-title">${P('Audio-Studio & Musik-Editor', 'Audio Studio & Music Editor')}</h1>
             <p class="vs-page-lead">
-              Emberwild streamt keine starren MP3-Schleifen: Alle Instrumente werden live im Browser synthetisiert und reagieren dynamisch auf Tageszeit, Gebiet und Kampfintensität.
+              ${P(
+                'Emberwild streamt keine starren MP3-Schleifen: Alle Instrumente werden live im Browser synthetisiert und reagieren dynamisch auf Tageszeit, Gebiet und Kampfintensität.',
+                'Emberwild does not stream static MP3 loops: every instrument is synthesized live in the browser and adapts dynamically to time of day, region, and combat intensity.'
+              )}
             </p>
             ${this.renderModuleTabs('audio')}
           </div>
@@ -587,28 +651,34 @@ export class VaelithArchitectController {
 
         <section class="vs-section">
           <div class="v-container">
-            ${this.renderPermissionBanner('Audio-Studio')}
+            ${this.renderPermissionBanner(modName)}
 
             <div class="vs-player" id="v-arch-audio-player">
               <div class="vs-player-head">
                 <div>
-                  <div class="v-eyebrow">LIVE AUDIO-STUDIO DEMO · ECHTZEIT-SYNTHESE IM BROWSER</div>
-                  <h2 id="v-aud-title">Wähle eine Komposition aus der Bibliothek</h2>
-                  <p id="v-aud-about" class="vs-muted">Klicke auf eines der ${songs.length} offiziellen Stücke, um den Live-Synthesizer zu starten und die vier dynamischen Kampfschichten in Echtzeit zu testen.</p>
+                  <div class="v-eyebrow">${P('LIVE AUDIO-STUDIO DEMO · ECHTZEIT-SYNTHESE IM BROWSER', 'LIVE AUDIO STUDIO DEMO · REAL-TIME BROWSER SYNTHESIS')}</div>
+                  <h2 id="v-aud-title">${P('Wähle eine Komposition aus der Bibliothek', 'Choose a Composition from the Library')}</h2>
+                  <p id="v-aud-about" class="vs-muted">${P(
+                    `Klicke auf eines der ${songs.length} offiziellen Stücke, um den Live-Synthesizer zu starten und die vier dynamischen Kampfschichten in Echtzeit zu testen.`,
+                    `Click any of the ${songs.length} official pieces to fire up the live synthesizer and audition all four adaptive combat layers in real time.`
+                  )}</p>
                   <div class="v-aud-meta-row" id="v-aud-meta"></div>
                 </div>
                 <div class="vs-player-ctrl">
-                  <button type="button" class="vs-play" id="v-aud-play" disabled aria-label="Abspielen / Stopp">▶</button>
+                  <button type="button" class="vs-play" id="v-aud-play" disabled aria-label="${P('Abspielen / Stopp', 'Play / Stop')}">▶</button>
                 </div>
               </div>
 
               <canvas class="vs-viz" id="v-aud-viz" width="1200" height="170"></canvas>
               <div class="vs-progress" id="v-aud-progress"><i></i><span></span></div>
 
-              <div class="vs-levels" role="group" aria-label="Dynamische Kampf-Intensität">
+              <div class="vs-levels" role="group" aria-label="${P('Dynamische Kampf-Intensität', 'Dynamic Combat Intensity')}">
                 ${LEVELS.map((l, i) => `<button type="button" class="vs-level ${i === 0 ? 'active' : ''}" data-aud-level="${i}"><b>${i}</b>${l}</button>`).join('')}
               </div>
-              <p class="vs-muted vs-center">Stufe 0–3 schaltet zusätzliche Instrumentenspuren & Rhythmus-Schichten live hinzu — identisch zur Kampf-Engine im Spiel.</p>
+              <p class="vs-muted vs-center">${P(
+                'Stufe 0–3 schaltet zusätzliche Instrumentenspuren & Rhythmus-Schichten live hinzu — identisch zur Kampf-Engine im Spiel.',
+                'Levels 0–3 engage additional instrument tracks & percussion layers live — identical to the in-game combat engine.'
+              )}</p>
 
               <div class="v-aud-track-list" id="v-aud-tracks"></div>
 
@@ -616,9 +686,9 @@ export class VaelithArchitectController {
                 ${songs.map((s) => `
                   <button type="button" class="vs-song" data-aud-song="${esc(s.id)}">
                     <strong>${esc(s.name)}</strong>
-                    <small>${s.kind === 'fight' || s.kind === 'boss' ? '⚔️ Kampf · ' : ''}${s.mood ? esc(s.mood[0].toUpperCase() + s.mood.slice(1)) + ' · ' : ''}${esc(where(s.id).slice(0, 2).join(' · ') || 'Studio')}</small>
+                    <small>${s.kind === 'fight' || s.kind === 'boss' ? P('⚔️ Kampf · ', '⚔️ Combat · ') : ''}${s.mood ? esc(s.mood[0].toUpperCase() + s.mood.slice(1)) + ' · ' : ''}${esc(where(s.id).slice(0, 2).join(' · ') || 'Studio')}</small>
                   </button>
-                `).join('') || '<p class="vs-muted">Keine Musikstücke geladen.</p>'}
+                `).join('') || `<p class="vs-muted">${P('Keine Musikstücke geladen.', 'No music tracks loaded.')}</p>`}
               </div>
             </div>
           </div>
@@ -627,25 +697,28 @@ export class VaelithArchitectController {
         <section class="vs-section vs-band">
           <div class="v-container vs-split">
             <div>
-              <div class="v-eyebrow">KOMPONIEREN OHNE EXTERNE SOFTWARE</div>
-              <h2 class="v-title-monumental v-title-compact">Notenraster, Spuren & Gebiets-Zuweisung</h2>
+              <div class="v-eyebrow">${P('KOMPONIEREN OHNE EXTERNE SOFTWARE', 'COMPOSE WITHOUT EXTERNAL SOFTWARE')}</div>
+              <h2 class="v-title-monumental v-title-compact">${P('Notenraster, Spuren & Gebiets-Zuweisung', 'Note Grid, Tracks & Zone Assignment')}</h2>
               <p class="v-lead-text">
-                Das vollständige Audio-Studio bietet ein komplettes Notenraster pro Spur und Abschnitt, eigene Synthesizer-Instrumente (Harfe, Streicher, Hörner, Schlagwerk, Kristallklänge) sowie eine direkte Verknüpfung an Tag-, Nacht- und Boss-Szenen.
+                ${P(
+                  'Das vollständige Audio-Studio bietet ein komplettes Notenraster pro Spur und Abschnitt, eigene Synthesizer-Instrumente (Harfe, Streicher, Hörner, Schlagwerk, Kristallklänge) sowie eine direkte Verknüpfung an Tag-, Nacht- und Boss-Szenen.',
+                  'The full Audio Studio offers a complete note grid per track and section, custom synth instruments (harp, strings, horns, percussion, crystal chimes), and direct assignment to day, night, and boss scenes.'
+                )}
               </p>
               <ul class="v-arch-feature-list">
-                <li><strong>4 adaptive Ebenen:</strong> Jeder Track definiert genau, ab welcher Kampf-Stufe er einsetzt</li>
-                <li><strong>Null Download-Ballast:</strong> Komplette Soundtracks belegen nur wenige Kilobyte als Partitur-Daten</li>
-                <li><strong>Community-Kompositionen:</strong> Du kannst Musikideen, Stimmungen oder Partituren direkt über <em>Mithelfen</em> beitragen</li>
+                <li>${P('<strong>4 adaptive Ebenen:</strong> Jeder Track definiert genau, ab welcher Kampf-Stufe er einsetzt', '<strong>4 Adaptive Layers:</strong> Each track defines the exact combat intensity level at which it enters')}</li>
+                <li>${P('<strong>Null Download-Ballast:</strong> Komplette Soundtracks belegen nur wenige Kilobyte als Partitur-Daten', '<strong>Zero Download Bloat:</strong> Complete soundtracks take only a few kilobytes as live score data')}</li>
+                <li>${P('<strong>Community-Kompositionen:</strong> Du kannst Musikideen, Stimmungen oder Partituren direkt über <em>Mithelfen</em> beitragen', '<strong>Community Compositions:</strong> Submit musical ideas, moods, or score drafts directly via <em>Contribute</em>')}</li>
               </ul>
               <div class="vs-cta-row">
-                <a href="#/contribute" class="v-btn-launch" style="text-decoration:none;"><span>🎵</span><span>Musik-Konzept beitragen</span></a>
-                ${this.canUserSaveBlueprints() ? `<a href="admin.html#musik" target="_blank" rel="noopener" class="vs-btn-ghost">🎼 Vollständiges Admin-Studio öffnen</a>` : ''}
+                <a href="#/contribute" class="v-btn-launch" style="text-decoration:none;"><span>🎵</span><span>${P('Musik-Konzept beitragen', 'Contribute Music Concept')}</span></a>
+                ${this.canUserSaveBlueprints() ? `<a href="admin.html#musik" target="_blank" rel="noopener" class="vs-btn-ghost">🎼 ${P('Vollständiges Admin-Studio öffnen', 'Open Full Admin Studio')}</a>` : ''}
               </div>
             </div>
             <div class="vs-stack vs-stack-3">
-              <img src="assets/portal/showcase/audio_studio_0.jpg" alt="Audio-Studio Song-Editor" class="vs-shot" />
-              <img src="assets/portal/showcase/audio_studio_1.jpg" alt="Audio-Studio Spuren" class="vs-shot" />
-              <img src="assets/portal/showcase/audio_studio_2.jpg" alt="Audio-Studio Orte" class="vs-shot" />
+              <img src="assets/portal/showcase/audio_studio_0.jpg" alt="${P('Audio-Studio Song-Editor', 'Audio Studio Song Editor')}" class="vs-shot" />
+              <img src="assets/portal/showcase/audio_studio_1.jpg" alt="${P('Audio-Studio Spuren', 'Audio Studio Tracks')}" class="vs-shot" />
+              <img src="assets/portal/showcase/audio_studio_2.jpg" alt="${P('Audio-Studio Orte', 'Audio Studio Locations')}" class="vs-shot" />
             </div>
           </div>
         </section>
@@ -712,7 +785,7 @@ export class VaelithArchitectController {
         if (!bpId) return;
         await buildingWorkshop.openWorkshop(bpId);
         workshopUI.render();
-        this.showPortalToast(`Vorlage „${e.target.options[e.target.selectedIndex].text}“ geladen.`);
+        this.showPortalToast(P(`Vorlage „${e.target.options[e.target.selectedIndex].text}“ geladen.`, `Template "${e.target.options[e.target.selectedIndex].text}" loaded.`));
       };
     }
   }
@@ -810,7 +883,9 @@ export class VaelithArchitectController {
       if (elEnemy) elEnemy.textContent = String(enemies);
       if (elLoot) elLoot.textContent = String(loot);
       if (elValid) {
-        elValid.textContent = hasSpawn && hasBoss ? '✓ Spielbar' : (!hasSpawn ? 'Eingang fehlt' : 'Boss fehlt');
+        elValid.textContent = hasSpawn && hasBoss
+          ? P('✓ Spielbar', '✓ Playable')
+          : (!hasSpawn ? P('Eingang fehlt', 'Missing entrance') : P('Boss fehlt', 'Missing boss'));
         elValid.style.color = hasSpawn && hasBoss ? '#5be8a6' : '#f2b866';
       }
       if (elJson) {
@@ -865,7 +940,7 @@ export class VaelithArchitectController {
       themeSel.onchange = () => {
         st.themeId = themeSel.value;
         const descEl = document.getElementById('v-dng-theme-desc');
-        if (descEl) descEl.textContent = themeObj().desc;
+        if (descEl) descEl.textContent = L(themeObj().desc);
         render();
       };
     }
@@ -878,8 +953,8 @@ export class VaelithArchitectController {
     });
     document.getElementById('v-dng-copy')?.addEventListener('click', async () => {
       const txt = document.getElementById('v-dng-json')?.value || '';
-      try { await navigator.clipboard.writeText(txt); this.showPortalToast('Dungeon-Entwurf in die Zwischenablage kopiert!'); }
-      catch (e) { this.showPortalToast('Bitte Text im Feld markieren & kopieren.'); }
+      try { await navigator.clipboard.writeText(txt); this.showPortalToast(P('Dungeon-Entwurf in die Zwischenablage kopiert!', 'Dungeon draft copied to clipboard!')); }
+      catch (e) { this.showPortalToast(P('Bitte Text im Feld markieren & kopieren.', 'Please select and copy the text manually.')); }
     });
     document.getElementById('v-dng-download')?.addEventListener('click', () => {
       const txt = document.getElementById('v-dng-json')?.value || '{}';
@@ -889,7 +964,7 @@ export class VaelithArchitectController {
       a.download = `emberwild-dungeon-${st.themeId}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      this.showPortalToast('Dungeon-Entwurf als .json gespeichert.');
+      this.showPortalToast(P('Dungeon-Entwurf als .json gespeichert.', 'Dungeon draft saved as .json.'));
     });
 
     render();
@@ -948,7 +1023,7 @@ export class VaelithArchitectController {
       tracksEl.innerHTML = list.map((tr) => {
         const minLv = tr.minLevel ?? tr.level ?? 0;
         const active = st.level >= minLv;
-        return `<div class="v-aud-track-chip ${active ? 'active' : ''}"><span>🎵 ${esc(tr.name || tr.inst || tr.id || 'Spur')}</span><small>ab Stufe ${minLv}</small></div>`;
+        return `<div class="v-aud-track-chip ${active ? 'active' : ''}"><span>🎵 ${esc(tr.name || tr.inst || tr.id || P('Spur', 'Track'))}</span><small>${P(`ab Stufe ${minLv}`, `from lvl ${minLv}`)}</small></div>`;
       }).join('');
     };
 
@@ -957,7 +1032,7 @@ export class VaelithArchitectController {
       if (!def) return;
       document.querySelectorAll('[data-aud-song]').forEach((b) => b.classList.toggle('active', b.dataset.audSong === id));
       if (titleEl) titleEl.textContent = def.name;
-      if (aboutEl) aboutEl.textContent = def.about || 'Prozedurale Komposition aus dem Emberwild Audio-Studio.';
+      if (aboutEl) aboutEl.textContent = def.about || P('Prozedurale Komposition aus dem Emberwild Audio-Studio.', 'Procedural composition from the Emberwild Audio Studio.');
       await this._playAudioSong(id, { playBtn, progEl, canvas, metaEl, renderTracks });
     };
 
@@ -993,9 +1068,9 @@ export class VaelithArchitectController {
     if (ui.metaEl) {
       ui.metaEl.innerHTML = [
         song.bpm ? `<span class="v-aud-pill">⏱️ ${song.bpm} BPM</span>` : '',
-        song.key ? `<span class="v-aud-pill">🎼 Tonart ${esc(song.key)}</span>` : '',
-        `<span class="v-aud-pill">🎚️ ${(song.tracks || []).length} Instrumenten-Spuren</span>`,
-        `<span class="v-aud-pill">🔒 Demo-Wiedergabe</span>`,
+        song.key ? `<span class="v-aud-pill">🎼 ${P('Tonart', 'Key')} ${esc(song.key)}</span>` : '',
+        `<span class="v-aud-pill">🎚️ ${(song.tracks || []).length} ${P('Instrumenten-Spuren', 'Instrument Tracks')}</span>`,
+        `<span class="v-aud-pill">🔒 ${P('Demo-Wiedergabe', 'Demo Playback')}</span>`,
       ].join('');
     }
     ui.renderTracks?.(song);
@@ -1011,7 +1086,7 @@ export class VaelithArchitectController {
     ui.playBtn.disabled = true; ui.playBtn.textContent = '…';
     ui.progEl.classList.add('on');
     const bar = ui.progEl.querySelector('i'), txt = ui.progEl.querySelector('span');
-    if (txt) txt.textContent = 'Instrumente werden im Browser synthetisiert …';
+    if (txt) txt.textContent = P('Instrumente werden im Browser synthetisiert …', 'Synthesizing instruments in the browser…');
     await bank.load(song, { ms: 20000, progress: (k) => { if (bar) bar.style.width = `${Math.round(k * 100)}%`; } });
     if (st.job !== job) return;
 

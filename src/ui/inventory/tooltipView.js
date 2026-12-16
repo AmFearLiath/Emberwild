@@ -75,7 +75,7 @@ function box(item, { tag = '', cmp = '', hint = '', delta = null } = {}) {
   const base = [];
   if (item.dmgMin != null) base.push(`${nf(Math.round(item.dmgMin * wMul))}–${nf(Math.round(item.dmgMax * wMul))} ${t('inventory.damage')}`, `${nf(item.aps, 2)} ${t('item.per_second')}`);
   if (item.blockChance) base.push(`${nf(item.blockChance)} % ${t('inventory.block_chance')}`);
-  if (tmp > 0) base.push(`✦ Labor-Härtung +${tmp} (+${tmp * (item.dmgMin != null ? 6 : 5)} %)`);
+  if (tmp > 0) base.push(t('inventory.temper_line', { n: tmp, pct: tmp * (item.dmgMin != null ? 6 : 5) }));
   const hero = item.dmgMin != null ? [loc(m.hero.value), t('inventory.dps')] : item.armor ? [nf(Math.round(item.armor * aMul)), t('inventory.armor')] : null;
   const L = m.legendary;
   return `<article class="it r-${esc(item.rarity)}">${tag ? `<div class="it-tag">${esc(tag)}</div>` : ''}

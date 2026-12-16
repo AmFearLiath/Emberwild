@@ -73,8 +73,16 @@ export default {
   "pause": {
     "title": "Pausiert",
     "resume": "Weiterspielen",
+    "save": "Spielstand sichern",
+    "saved": "✓ Gespeichert",
     "settings": "Einstellungen",
-    "quit_title": "Speichern & zum Hauptmenü"
+    "photo": "Fotomodus",
+    "admin": "Verwaltung (F9)",
+    "quit_title": "Speichern & zum Hauptmenü",
+    "esc_hint": "Drücke Esc zum Fortsetzen",
+    "close_esc": "Schließen (Esc)",
+    "hero_meta": "{name} · Stufe {level}",
+    "world_meta": "{area} · {time} Uhr · Tag {day}{phase}"
   },
   "quests_ui": {
     "bonds_text": "Was du in den Erzählungen entscheidest, spricht sich herum. Die Dörfer lohnen es dir mit besserem Lohn, die anderen mit Erinnerung.",
@@ -1825,6 +1833,7 @@ export default {
     }
   },
   "inventory": {
+    "temper_line": "✦ Labor-Härtung +{n} (+{pct} %)",
     "hero": "Held",
     "bag": "Inventar",
     "stash": "Beutetruhe",
@@ -3468,9 +3477,43 @@ export default {
       "essence": "Essenz",
       "food": "Nahrung",
       "gold": "Gold",
+      "wood": "Holz",
+      "stone": "Stein",
+      "iron": "Eisen",
       "samples_tip": "Jedes eigene Tier gibt alle 12 Minuten eine Probe, legendäre und einzigartige zwei. Neue Tiere und Nachwuchs bringen weitere.",
       "essence_tip": "Essenz aus der Siedlung und von besiegten Gegnern",
       "food_tip": "Nahrung aus der Siedlung"
+    },
+    "nav": {
+      "grp_beasts": "Tier- & Genforschung",
+      "grp_realm": "Reichs- & Arkanforschung",
+      "train_title": "Stärken & Rarität",
+      "train_sub": "Werte, Fell & Aufstieg",
+      "mutate_sub": "Erforschen & Meistern",
+      "breed_title": "Gezielte Zucht",
+      "breed_sub": "Vererbung & Grad-Boost",
+      "companion": "Begleiter",
+      "companion_sub": "Gefährte & Begleittiere",
+      "buildings": "Gebäude",
+      "buildings_sub": "Siedlung & Architektur",
+      "forge": "Waffen & Rüstung",
+      "forge_sub": "Härten (+10) & Schmiede",
+      "spells": "Zauber",
+      "spells_sub": "Klassen-Skills & Arkanes",
+      "vaelith": "Vaelith-Magie",
+      "vaelith_sub": "Fäden & aktive Riten"
+    },
+    "global_emblem": {
+      "title": "Forschungslabor von Hallstein",
+      "text": "Verbessere Begleiter, Siedlungsgebäude, Ausrüstung, Zauber und die uralte Magie des Vaelith-Geflechts — alle Fortschritte wirken sofort im Spiel."
+    },
+    "rarity": {
+      "title": "Rarität verbessern",
+      "text": "Erhöhe die Seltenheitsstufe dieses Tieres direkt im Labor — steigert alle Grundwerte, das Tempo und die Ausstrahlung.",
+      "max_label": "{name} (Maximum)",
+      "preview_hint": "Fahre über den Knopf für eine Live-Vorschau der neuen Werte und Aura.",
+      "max_hint": "Dieses Tier hat die höchste Seltenheitsstufe erreicht.",
+      "do": "Auf „{name}“ aufwerten"
     },
     "take": "Proben nehmen ({n} bereit)",
     "take_none": "Tiere ruhen",
@@ -3532,7 +3575,14 @@ export default {
       "top": "Höchster Grad",
       "lower": "Auf {n} senken",
       "remove": "Entfernen",
-      "more": "Unbekannte Ecken deckst du mit einem Versuch auf."
+      "more": "Unbekannte Ecken deckst du mit einem Versuch auf.",
+      "unknown_tag": "{name} (Noch unbekannt)",
+      "unknown_hint": "Du kannst diese Mutation direkt gezielt im Labor erforschen oder durch ein offenes Experiment an diesem Tier entdecken.",
+      "study_do": "Gezielt erforschen",
+      "mastery_title": "Mutations-Meisterschaft {cur} / V",
+      "mastery_desc": "Stärkt „{name}“ auf ALLEN deinen Tieren um +{curPct} % (nächster Rang: +{nextPct} %) + Helden-Affinität.",
+      "improve_do": "Mutation verbessern ({next})",
+      "mastery_max": "✓ Maximale Meisterschaft"
     },
     "breed": {
       "pick_for": "Partner für {name}",
@@ -3563,7 +3613,144 @@ export default {
       "gen": "Generation {n}",
       "fresh_hit": "Neue Mutation: {name}",
       "again": "Noch einmal",
-      "look": "Im Bestiarium ansehen"
+      "look": "Im Bestiarium ansehen",
+      "text_focus": "Kreuzung mit gezielter Mutations-Vererbung: Wähle eine Eltern-Mutation, um sie zu 100 % weiterzugeben oder im Grad zu steigern.",
+      "focus_title": "Gezielte Mutations-Vererbung",
+      "focus_random": "Zufall (Standard)",
+      "boost_max": "Höchster Grad (V) wird vollständig bewahrt",
+      "boost_do": "Grad bei Vererbung verbessern ({cur} → {next})",
+      "boost_hint": "Verstärkt die gezielt vererbte Mutation um +1 Grad (+3 Proben, +18 Essenz).",
+      "tag_boost": "100 % · Grad +1",
+      "tag_focus": "100 % (Gezielt)"
+    },
+    "common": {
+      "research_rank": "Auf Rang {rank} forschen",
+      "done_tag": "✓ Vollständig erforscht"
+    },
+    "companion": {
+      "title": "Begleiter-Forschung & Ausbildung",
+      "text": "Alle Fortschritte hier stärken sowohl deinen Kampfgefährten (Taste B) als auch dein aktives Begleittier dauerhaft.",
+      "sum_dmg": "⚔️ +{n} % Schaden",
+      "sum_life": "❤️ +{n} % Leben",
+      "sum_armor": "🛡️ +{n} % Rüstung",
+      "sum_cdr": "⚡ −{n} % Cooldown",
+      "sum_loot": "🧭 +{n} m Beute",
+      "nodes": {
+        "might": { "name": "Kampfinstinkt", "desc": "+7 % Schaden für Gefährten & Begleittiere" },
+        "vitality": { "name": "Zähigkeit & Band", "desc": "+8 % Max-Leben & +6 % Heilung für Begleiter" },
+        "armor": { "name": "Schutzpanzerung", "desc": "+4 % Rüstung & Widerstände für Begleiter" },
+        "cadence": { "name": "Kampf-Rhythmus", "desc": "−5 % Abklingzeit & +8 % Energie-Regen" },
+        "forage": { "name": "Spürsinn & Beute", "desc": "+3 m Sammel-Radius & +4 % Magiefund" }
+      }
+    },
+    "buildings": {
+      "title": "Gebäude- & Siedlungsforschung",
+      "text": "Verbessere Bauweisen, Ertragszyklen, Verteidigung und Moral aller Bauwerke in Hallstein und den Wendelauen.",
+      "sum_prod": "🪵 +{n} % Ertrag",
+      "sum_gold": "💰 +{n} % Siedlungs-Gold",
+      "sum_safety": "🏰 +{n} Sicherheit",
+      "sum_morale": "🌿 +{n} Moral",
+      "nodes": {
+        "harvest": { "name": "Werkstatt-Effizienz", "desc": "+8 % Rohstoff-Ertrag pro Siedlungs-Zyklus" },
+        "trade": { "name": "Handels-Logistik", "desc": "+10 % Siedlungs-Gold & +4 % Goldfund" },
+        "fortress": { "name": "Festungsbau & Schutz", "desc": "+6 Siedlungs-Sicherheit & +4 % Helden-Rüstung" },
+        "harmony": { "name": "Heilgärten & Moral", "desc": "+4 Siedlungs-Moral & +18 Max-Leben für den Helden" },
+        "mastery": { "name": "Architektur-Meister", "desc": "+5 % Erfahrungsgewinn & +4 % Gesamtschaden" }
+      }
+    },
+    "forge": {
+      "title": "Waffen & Rüstungen härten (+1 bis +10)",
+      "text": "Jede Härtungsstufe erhöht den Grundschaden von Waffen um +6 % und Rüstung sowie Affixe aller angelegten Stücke um +5 % — dauerhaft gespeichert.",
+      "empty": "Lege im Inventar (I) Waffen oder Rüstungen an, um sie hier zu härten.",
+      "stat_dmg": "Schaden: {min}–{max} ({dps} DPS)",
+      "stat_armor": "Rüstung: {val}",
+      "stat_item": "Stufe {lvl} · {n} Affixe",
+      "sharpen_do": "Auf +{n} schärfen",
+      "temper_do": "Auf +{n} härten",
+      "max_tag": "✓ +{max} Meisterstück",
+      "global_title": "Globale Schmiedekunst",
+      "global_text": "Dauerhafte Beherrschung aller Waffen- und Rüstungsklassen.",
+      "nodes": {
+        "weapons": { "name": "Waffenschmiede-Kunst", "desc": "+4 % Waffenschaden & +3 % Kritischer Schaden" },
+        "armor": { "name": "Rüstungshärtung", "desc": "+5 % Rüstung & +2 % Alle Widerstände" }
+      },
+      "slots": {
+        "weapon": "Hauptwaffe",
+        "offhand": "Nebenhand",
+        "helm": "Helm",
+        "chest": "Brustschutz",
+        "gloves": "Handschuhe",
+        "boots": "Stiefel",
+        "belt": "Gürtel",
+        "amulet": "Amulett",
+        "ring1": "Ring I",
+        "ring2": "Ring II"
+      }
+    },
+    "spells": {
+      "title": "Zauber & Fertigkeiten erforschen",
+      "text": "Erhöhe den Rang einzelner Klassen-Zauber direkt im Labor (+1 echter Fertigkeitsrang je Forschungsstufe) und meistere arkane Grundlagen.",
+      "rank_line": "{name} · Rang {rank}",
+      "sub_line": "Labor-Forschung: +{rk} Rang (max. +5) · Element: {elem}",
+      "do": "Zauber auf +{n} forschen",
+      "max_tag": "✓ Meistergrad (V)",
+      "global_title": "Arkane Zauberstudien",
+      "elem": {
+        "physical": "Physisch",
+        "fire": "Feuer",
+        "frost": "Frost",
+        "lightning": "Blitz",
+        "shadow": "Schatten"
+      },
+      "nodes": {
+        "power": { "name": "Arkane Verstärkung", "desc": "+4 % Elementar- & Zauberschaden" },
+        "cdr": { "name": "Ader-Beschleunigung", "desc": "+3 % Abklingzeit-Reduktion & +3 % Zaubertempo" },
+        "flow": { "name": "Quell-Kapazität", "desc": "+10 Max-Ressource & +6 % Ressourcen-Gewinn" }
+      }
+    },
+    "vaelith": {
+      "title": "Die Magie des Vaelith-Geflechts",
+      "text": "Entschlüssle die fünf Fäden von Vaelith für dauerhafte passive Kräfte — und wirke freigeschaltete Resonanz-Riten direkt hier als 10-Minuten-Segen auf deinen Helden.",
+      "level_line": "{name} · Stufe {cur} / V",
+      "passive_line": "Passiv: {desc}",
+      "rite_line": "Ritus „{rite}“: {desc}",
+      "active_line": "✦ Ritus aktiv — noch {time} Min.",
+      "research_do": "Faden erforschen ({next})",
+      "max_tag": "✓ Faden entschlüsselt",
+      "renew_do": "Ritus erneuern",
+      "cast_do": "Vaelith-Ritus wirken",
+      "threads": {
+        "glut": {
+          "name": "Glutkern",
+          "rite": "Segen der Glut",
+          "passive": "+4 % Feuerschaden & +2 % Krit-Chance je Rang",
+          "rite_desc": "10 Min. aktiver Buff: entfacht das innere Feuer (+Schaden, +Feuerschaden, +Krit)"
+        },
+        "schleier": {
+          "name": "Schleierfluss",
+          "rite": "Mantel des Schleiers",
+          "passive": "+3 % Lauftempo & +2 % Alle Widerstände je Rang",
+          "rite_desc": "10 Min. aktiver Buff: hüllt dich in einen Schutzschleier (+Tempo, +Schadensreduktion, +Rüstung)"
+        },
+        "resonanz": {
+          "name": "Ader-Resonanz",
+          "rite": "Fluss des Geflechts",
+          "passive": "+5 % Ressourcen-Gewinn & +2 % Abklingzeit-Reduktion je Rang",
+          "rite_desc": "10 Min. aktiver Buff: beschleunigt Zauber & Fluss (+Ressourcen-Gewinn, +CDR, +Zaubertempo)"
+        },
+        "tiefe": {
+          "name": "Tiefenwille",
+          "rite": "Herz von Uldrun",
+          "passive": "+25 Max-Leben & +1,5 Leben/s je Rang",
+          "rite_desc": "10 Min. aktiver Buff: stärkt Blut & Ausdauer (+Max-Leben %, +Regeneration, +Lebensraub)"
+        },
+        "geflecht": {
+          "name": "Geflecht-Harmonie",
+          "rite": "Auge des Geflechts",
+          "passive": "+5 % Erfahrung & +5 % Magiefund je Rang",
+          "rite_desc": "10 Min. aktiver Buff: lenkt Wissen & Schätze zu dir (+XP, +Magiefund, +Goldfund)"
+        }
+      }
     },
     "or": " oder ",
     "why": {
@@ -3571,6 +3758,24 @@ export default {
       "essence": "Zu wenig Essenz",
       "food": "Zu wenig Nahrung",
       "gold": "Zu wenig Gold",
+      "wood": "Zu wenig Holz",
+      "stone": "Zu wenig Stein",
+      "iron": "Zu wenig Eisen",
+      "rarity_max": "Höchste Rarität (Einzigartig) erreicht",
+      "need_know": "Benötigt Artenwissen Stufe {n}",
+      "mut_known": "Mutation bereits erforscht",
+      "mut_first": "Mutation zuerst erforschen",
+      "mut_master_max": "Höchste Meisterschaft (V) erreicht",
+      "unknown_branch": "Unbekannter Zweig",
+      "max_level": "Maximale Stufe erreicht",
+      "no_equip": "Kein Gegenstand angelegt",
+      "temper_max": "Maximale Härtung (+{max}) erreicht",
+      "unknown_spell": "Unbekannter Zauber",
+      "spell_max": "Meistergrad (V) erreicht",
+      "unknown_thread": "Unbekannter Vaelith-Faden",
+      "thread_max": "Faden vollständig entschlüsselt (V)",
+      "unknown_rite": "Unbekannter Ritus",
+      "need_thread1": "Zuerst Stufe I dieses Fadens erforschen",
       "master": "Diese Art kennst du in- und auswendig.",
       "max": "Höchster Rang erreicht",
       "know": "Braucht Wissen {n} über diese Art",
@@ -3589,7 +3794,18 @@ export default {
     "msg": {
       "samples": "{n} Proben gewonnen",
       "discovered": "Entdeckt: {name}",
-      "know": "{name}: Forschungsstufe {n}"
+      "know": "{name}: Forschungsstufe {n}",
+      "mut_studied": "Mutation erforscht: {name}",
+      "mut_mastery": "{name}-Forschung auf Rang {n} verbessert!",
+      "companion": "Begleiter-Forschung „{name}“ auf Rang {n} verbessert!",
+      "building": "Gebäude-Forschung „{name}“ auf Rang {n} verbessert!",
+      "forge": "Schmiede-Forschung „{name}“ auf Rang {n} verbessert!",
+      "sharpened": "{name} auf +{n} geschärft!",
+      "tempered": "{name} auf +{n} gehärtet!",
+      "spell": "Zauber „{name}“ auf Forschungsrang {n} verbessert (+1 Fertigkeitsrang)!",
+      "spell_global": "Zauberstudie „{name}“ auf Rang {n} verbessert!",
+      "vaelith": "Vaelith-Faden „{name}“ auf Stufe {n} erforscht!",
+      "vaelith_rite": "{icon} Vaelith-Ritus „{name}“ gewirkt (10 Min. aktiv)!"
     }
   }
 };

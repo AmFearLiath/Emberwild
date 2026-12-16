@@ -85,7 +85,7 @@ export function costRow(cost) {
   const out = el('span', { class: 'cost' });
   for (const k of ['samples', 'essence', 'food', 'wood', 'stone', 'iron', 'gold']) if (cost?.[k]) {
     const miss = k === 'samples' ? lab.samples < cost[k] : !G.settlement?.canAfford?.({ [k]: cost[k] });
-    const tip = k === 'wood' || k === 'stone' || k === 'iron' ? RES_LABEL[k] : (tl(`res.${k}`) || RES_LABEL[k]);
+    const tip = tl(`res.${k}`) || RES_LABEL[k];
     out.append(el('span', { class: `c-${k}${miss ? ' miss' : ''}`, title: tip, html: `${ICON[k === 'samples' ? 'sample' : k] || ''}<b>${fmt(cost[k])}</b>` }));
   }
   return out;

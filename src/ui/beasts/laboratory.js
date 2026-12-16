@@ -24,22 +24,22 @@ import { BeastWindow, tb, tl, btn, face, fitText, statList, mutChips, mutText, c
 const BEAST_FIELDS = new Set(['know', 'train', 'mutate', 'breed']);
 const NAV_GROUPS = [
   {
-    label: 'Tier- & Genforschung',
+    label: () => tl('nav.grp_beasts') || 'Tier- & Genforschung',
     items: [
       { id: 'know',      title: () => tl('field.know'),      sub: () => tl('field.know_sub') },
-      { id: 'train',     title: () => 'Stärken & Rarität',   sub: () => 'Werte, Fell & Aufstieg' },
-      { id: 'mutate',    title: () => tl('field.mutate'),    sub: () => 'Erforschen & Meistern' },
-      { id: 'breed',     title: () => 'Gezielte Zucht',      sub: () => 'Vererbung & Grad-Boost' },
+      { id: 'train',     title: () => tl('nav.train_title') || 'Stärken & Rarität', sub: () => tl('nav.train_sub') || 'Werte, Fell & Aufstieg' },
+      { id: 'mutate',    title: () => tl('field.mutate'),    sub: () => tl('nav.mutate_sub') || 'Erforschen & Meistern' },
+      { id: 'breed',     title: () => tl('nav.breed_title') || 'Gezielte Zucht', sub: () => tl('nav.breed_sub') || 'Vererbung & Grad-Boost' },
     ],
   },
   {
-    label: 'Reichs- & Arkanforschung',
+    label: () => tl('nav.grp_realm') || 'Reichs- & Arkanforschung',
     items: [
-      { id: 'companion', title: () => 'Begleiter',           sub: () => 'Gefährte & Begleittiere' },
-      { id: 'buildings', title: () => 'Gebäude',             sub: () => 'Siedlung & Architektur' },
-      { id: 'forge',     title: () => 'Waffen & Rüstung',    sub: () => 'Härten (+10) & Schmiede' },
-      { id: 'spells',    title: () => 'Zauber',              sub: () => 'Klassen-Skills & Arkanes' },
-      { id: 'vaelith',   title: () => 'Vaelith-Magie',       sub: () => 'Fäden & aktive Riten' },
+      { id: 'companion', title: () => tl('nav.companion') || 'Begleiter',        sub: () => tl('nav.companion_sub') || 'Gefährte & Begleittiere' },
+      { id: 'buildings', title: () => tl('nav.buildings') || 'Gebäude',          sub: () => tl('nav.buildings_sub') || 'Siedlung & Architektur' },
+      { id: 'forge',     title: () => tl('nav.forge') || 'Waffen & Rüstung',     sub: () => tl('nav.forge_sub') || 'Härten (+10) & Schmiede' },
+      { id: 'spells',    title: () => tl('nav.spells') || 'Zauber',              sub: () => tl('nav.spells_sub') || 'Klassen-Skills & Arkanes' },
+      { id: 'vaelith',   title: () => tl('nav.vaelith') || 'Vaelith-Magie',      sub: () => tl('nav.vaelith_sub') || 'Fäden & aktive Riten' },
     ],
   },
 ];
@@ -79,8 +79,41 @@ export class Laboratory extends BeastWindow {
   build() {
     this.resEl = el('div', { class: 'lb-res' });
     this.nav = el('nav', { class: 'lb-nav' });
+    this._buildNav();
+    this.grabEl = el('div', { class: 'bw-grab' });
+    this.headEl = el('div', { class: 'bw-name' });
+    this.mid = el('main', { class: 'lb-mid' }, this.grabEl, this.headEl);
+    this.strip = el('div', { class: 'lb-strip' });
+    this.desk = el('section', { class: 'lb-desk' });
+    this.titleEl = el('h2', { text: tl('title') });
+    this.pickEl = el('button', { type: 'button', class: 'lb-pick', title: tl('pick.tip'), onclick: () => this._choose() });
+    this.closeEl = el('button', { type: 'button', class: 'iv-close', text: '×', title: tb('close'), onclick: () => this.close() });
+    this.root.replaceChildren(
+      el('header', { class: 'lb-head' }, this.titleEl, this.resEl, this.pickEl),
+      this.nav,
+      this.mid,
+      this.strip,
+      this.desk,
+      this.closeEl,
+    );
+    this.grab(this.grabEl);
+    if (!this._locBound) {
+      this._locBound = true;
+      G.events?.on?.('locale:changed', () => {
+        if (!this.built) return;
+        this.titleEl.textContent = tl('title');
+        this.pickEl.title = tl('pick.tip');
+        this.closeEl.title = tb('close');
+        this._buildNav();
+        if (this.isOpen()) this.render();
+      });
+    }
+  }
+
+  _buildNav() {
+    this.nav.replaceChildren();
     for (const grp of NAV_GROUPS) {
-      this.nav.append(el('div', { class: 'lb-nav-grp', text: grp.label }));
+      this.nav.append(el('div', { class: 'lb-nav-grp', text: grp.label() }));
       for (const item of grp.items) {
         this.nav.append(el('button', {
           type: 'button',
@@ -89,21 +122,6 @@ export class Laboratory extends BeastWindow {
         }, el('span', { class: 'ic', html: ICON[item.id] || ICON.vaelith }), el('b', { text: item.title() }), el('small', { text: item.sub() })));
       }
     }
-    this.grabEl = el('div', { class: 'bw-grab' });
-    this.headEl = el('div', { class: 'bw-name' });
-    this.mid = el('main', { class: 'lb-mid' }, this.grabEl, this.headEl);
-    this.strip = el('div', { class: 'lb-strip' });
-    this.desk = el('section', { class: 'lb-desk' });
-    this.pickEl = el('button', { type: 'button', class: 'lb-pick', title: tl('pick.tip'), onclick: () => this._choose() });
-    this.root.replaceChildren(
-      el('header', { class: 'lb-head' }, el('h2', { text: tl('title') }), this.resEl, this.pickEl),
-      this.nav,
-      this.mid,
-      this.strip,
-      this.desk,
-      el('button', { type: 'button', class: 'iv-close', text: '×', title: tb('close'), onclick: () => this.close() }),
-    );
-    this.grab(this.grabEl);
   }
 
   stageRect() { return this.mid.getBoundingClientRect(); }
@@ -149,8 +167,8 @@ export class Laboratory extends BeastWindow {
         return;
       } else {
         this.headEl.append(el('div', { class: 'bw-empty lb-global-emblem' },
-          el('h3', { text: 'Forschungslabor von Hallstein' }),
-          el('p', { text: 'Verbessere Begleiter, Siedlungsgebäude, Ausrüstung, Zauber und die uralte Magie des Vaelith-Geflechts — alle Fortschritte wirken sofort im Spiel.' }),
+          el('h3', { text: tl('global_emblem.title') || 'Forschungslabor von Hallstein' }),
+          el('p', { text: tl('global_emblem.text') || 'Verbessere Begleiter, Siedlungsgebäude, Ausrüstung, Zauber und die uralte Magie des Vaelith-Geflechts — alle Fortschritte wirken sofort im Spiel.' }),
         ));
       }
     }
@@ -179,8 +197,8 @@ export class Laboratory extends BeastWindow {
       pill('samples', 'sample', lab.samples, tl('res.samples')),
       take,
       pill('essence', 'essence', s.essence || 0, tl('res.essence')),
-      pill('iron', 'iron', s.iron || 0, 'Eisen'),
-      pill('gold', 'gold', G.character?.gold || 0, 'Gold'),
+      pill('iron', 'iron', s.iron || 0, tl('res.iron') || 'Eisen'),
+      pill('gold', 'gold', G.character?.gold || 0, tl('res.gold') || 'Gold'),
     );
   }
 
@@ -232,15 +250,15 @@ export class Laboratory extends BeastWindow {
     const rarOffer = lab.upgradeRarity(c);
     const curLabel = tb(`rarity.${c.rarity}`);
     const nextLabel = rarOffer.nextRarity ? tb(`rarity.${rarOffer.nextRarity}`) : null;
-    P.append(el('h3', { text: 'Rarität verbessern' }), el('p', { class: 'soft', text: 'Erhöhe die Seltenheitsstufe dieses Tieres direkt im Labor — steigert alle Grundwerte, das Tempo und die Ausstrahlung.' }));
+    P.append(el('h3', { text: tl('rarity.title') || 'Rarität verbessern' }), el('p', { class: 'soft', text: tl('rarity.text') || '' }));
     const rarBox = el('div', { class: `lb-rcard lb-rar-box r-${rarOffer.nextRarity || c.rarity}` },
       el('div', { class: 'lb-rcard-head' },
         el('div', {},
-          el('b', { text: nextLabel ? `${curLabel} → ${nextLabel}` : `${curLabel} (Maximum)` }),
-          el('p', { class: 'soft', text: nextLabel ? 'Fahre über den Knopf für eine Live-Vorschau der neuen Werte und Aura.' : 'Dieses Tier hat die höchste Seltenheitsstufe erreicht.' }),
+          el('b', { text: nextLabel ? `${curLabel} → ${nextLabel}` : tl('rarity.max_label', { name: curLabel }) }),
+          el('p', { class: 'soft', text: nextLabel ? tl('rarity.preview_hint') : tl('rarity.max_hint') }),
         ),
       ),
-      nextLabel ? this._do(rarOffer, `Auf „${nextLabel}“ aufwerten`, { sound: 'ui_quest_complete', color: '#ffd88a' }) : null,
+      nextLabel ? this._do(rarOffer, tl('rarity.do', { name: nextLabel }), { sound: 'ui_quest_complete', color: '#ffd88a' }) : null,
     );
     P.append(rarBox);
 
@@ -302,10 +320,10 @@ export class Laboratory extends BeastWindow {
     const card = el('div', { class: 'mcard', style: `--mc:${col}` });
     if (!known) {
       card.append(
-        el('h4', { text: `${tb(`mut.${m}.name`)} (Noch unbekannt)` }),
-        el('p', { text: 'Du kannst diese Mutation direkt gezielt im Labor erforschen oder durch ein offenes Experiment an diesem Tier entdecken.' }),
+        el('h4', { text: tl('mut.unknown_tag', { name: tb(`mut.${m}.name`) }) }),
+        el('p', { text: tl('mut.unknown_hint') }),
         el('div', { class: 'two' },
-          this._do(lab.studyMutation(m), 'Gezielt erforschen', { color: col, sound: 'ui_quest_complete' }),
+          this._do(lab.studyMutation(m), tl('mut.study_do'), { color: col, sound: 'ui_quest_complete' }),
           this._do(lab.discover(c), tl('mut.discover'), { cls: 'quiet', color: '#ffffff', sound: 'ui_quest_complete', then: (r) => { this.mut = r; } }),
         ),
       );
@@ -320,12 +338,12 @@ export class Laboratory extends BeastWindow {
       card.append(el('div', { class: 'lb-mut-mastery' },
         el('div', { class: 'lb-rcard-head' },
           el('div', {},
-            el('b', { text: `Mutations-Meisterschaft ${mastery ? GRADES[mastery] : '0'} / V` }),
-            el('p', { class: 'soft', text: `Stärkt „${tb(`mut.${m}.name`)}“ auf ALLEN deinen Tieren um +${mastery * 8} % (nächster Rang: +${Math.min(5, mastery + 1) * 8} %) + Helden-Affinität.` }),
+            el('b', { text: tl('mut.mastery_title', { cur: mastery ? GRADES[mastery] : '0' }) }),
+            el('p', { class: 'soft', text: tl('mut.mastery_desc', { name: tb(`mut.${m}.name`), curPct: mastery * 8, nextPct: Math.min(5, mastery + 1) * 8 }) }),
           ),
           this._pips(mastery, 5),
         ),
-        mastery < 5 ? this._do(lab.improveMutationMastery(m), `Mutation verbessern (${GRADES[mastery + 1]})`, { color: col, sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: '✓ Maximale Meisterschaft' }),
+        mastery < 5 ? this._do(lab.improveMutationMastery(m), tl('mut.improve_do', { next: GRADES[mastery + 1] }), { color: col, sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: tl('mut.mastery_max') }),
       ));
     }
     P.append(card);
@@ -341,7 +359,7 @@ export class Laboratory extends BeastWindow {
         el('div', { class: 'two' }, btn(tl('breed.again'), () => { const [a, b] = this.pair; this.sel = a; this.mate = b; this.born = null; this.render(); }, 'quiet'), btn(tl('breed.look'), () => { this.born = null; G.ui.bestiary.show(n.id); }))));
       return;
     }
-    P.append(el('h3', { text: tl('breed.title') }), el('p', { class: 'soft', text: 'Kreuzung mit gezielter Mutations-Vererbung: Wähle eine Eltern-Mutation, um sie zu 100 % weiterzugeben oder im Grad zu steigern.' }));
+    P.append(el('h3', { text: tl('breed.title') }), el('p', { class: 'soft', text: tl('breed.text_focus') || tl('breed.text') }));
     const lock = G.unlocks?.lock?.('breed');
     if (lock) P.append(el('p', { class: 'warn', text: lock }));
     const others = list.filter((x) => x.id !== c.id), pickMate = () => openPicker(this, { mateFor: c, value: this.mate, onPick: (id) => { this.mate = id; this.focusMut = null; this.render(); } });
@@ -356,9 +374,9 @@ export class Laboratory extends BeastWindow {
     const parentMuts = [...new Set([...(c.genetics?.mutations || []), ...(mate.genetics?.mutations || [])])];
     if (this.focusMut && !parentMuts.includes(this.focusMut)) this.focusMut = null;
     if (parentMuts.length) {
-      P.append(el('h3', { text: 'Gezielte Mutations-Vererbung' }));
+      P.append(el('h3', { text: tl('breed.focus_title') }));
       const pills = el('div', { class: 'lb-focus-pills' },
-        el('button', { type: 'button', class: !this.focusMut ? 'on' : '', text: 'Zufall (Standard)', onclick: () => { this.focusMut = null; this.boostGrade = false; G.audio?.play?.('ui_click'); this.render(); } }),
+        el('button', { type: 'button', class: !this.focusMut ? 'on' : '', text: tl('breed.focus_random'), onclick: () => { this.focusMut = null; this.boostGrade = false; G.audio?.play?.('ui_click'); this.render(); } }),
         ...parentMuts.map((m) => {
           const maxG = Math.max(gradeOf(c, m), gradeOf(mate, m));
           return el('button', {
@@ -376,8 +394,8 @@ export class Laboratory extends BeastWindow {
         P.append(el('label', { class: `cat${curMaxG >= 5 ? ' off' : ''}` },
           el('input', { type: 'checkbox', checked: this.boostGrade && curMaxG < 5, disabled: curMaxG >= 5, onchange: (e) => { this.boostGrade = e.target.checked; this.render(); } }),
           el('span', {},
-            el('b', { text: curMaxG >= 5 ? 'Höchster Grad (V) wird vollständig bewahrt' : `Grad bei Vererbung verbessern (${GRADES[curMaxG]} → ${GRADES[curMaxG + 1]})` }),
-            el('small', { text: 'Verstärkt die gezielt vererbte Mutation um +1 Grad (+3 Proben, +18 Essenz).' }),
+            el('b', { text: curMaxG >= 5 ? tl('breed.boost_max') : tl('breed.boost_do', { cur: GRADES[curMaxG], next: GRADES[curMaxG + 1] }) }),
+            el('small', { text: tl('breed.boost_hint') }),
           ),
         ));
       }
@@ -389,7 +407,7 @@ export class Laboratory extends BeastWindow {
     P.append(el('h3', { text: tl('breed.forecast') }), el('div', { class: 'genes' }, Object.entries(f.genes).map(([k, [lo, hi]]) => el('div', {}, el('span', { text: tl(`breed.gene_${k}`) }), el('span', { class: 'span' }, el('i', { style: `left:${pos(lo)}%;width:${pos(hi) - pos(lo)}%` })), el('b', { text: `${pct(lo)}–${pct(hi)} %` })))));
     const ul = el('ul', { class: 'odds' }, row(tl('breed.species'), f.species.map(speciesName).join(tl('or'))));
     for (const [m, n] of Object.entries(f.muts)) {
-      const tag = m === f.focusMut ? (f.boostGrade ? '100 % · Grad +1' : '100 % (Gezielt)') : `${n} %`;
+      const tag = m === f.focusMut ? (f.boostGrade ? tl('breed.tag_boost') : tl('breed.tag_focus')) : `${n} %`;
       ul.append(row(tb(`mut.${m}.name`), tag));
     }
     ul.append(row(tl('breed.fresh'), `${f.fresh} %`), row(tl('breed.rank'), f.rankUp ? tl('breed.rank_up', { a: GRADES[f.rank], b: GRADES[f.rank + 1], n: f.rankUp }) : GRADES[f.rank]));
@@ -413,29 +431,31 @@ export class Laboratory extends BeastWindow {
   _companion(_c, P) {
     const cb = lab.companionBonus();
     P.append(
-      el('h3', { text: 'Begleiter-Forschung & Ausbildung' }),
-      el('p', { class: 'soft', text: 'Alle Fortschritte hier stärken sowohl deinen Kampfgefährten (Taste B) als auch dein aktives Begleittier dauerhaft.' }),
+      el('h3', { text: tl('companion.title') }),
+      el('p', { class: 'soft', text: tl('companion.text') }),
       el('div', { class: 'lb-summary-strip' },
-        el('span', { text: `⚔️ +${cb.dmgPct} % Schaden` }),
-        el('span', { text: `❤️ +${cb.lifePct} % Leben` }),
-        el('span', { text: `🛡️ +${cb.armorPct} % Rüstung` }),
-        el('span', { text: `⚡ −${cb.cdrPct} % Cooldown` }),
-        el('span', { text: `🧭 +${cb.lootRange} m Beute` }),
+        el('span', { text: tl('companion.sum_dmg', { n: cb.dmgPct }) }),
+        el('span', { text: tl('companion.sum_life', { n: cb.lifePct }) }),
+        el('span', { text: tl('companion.sum_armor', { n: cb.armorPct }) }),
+        el('span', { text: tl('companion.sum_cdr', { n: cb.cdrPct }) }),
+        el('span', { text: tl('companion.sum_loot', { n: cb.lootRange }) }),
       ),
     );
     for (const node of COMPANION_NODES) {
       const rk = lab.compRank(node.id);
       const offer = lab.researchCompanion(node.id);
+      const nName = tl(`companion.nodes.${node.id}.name`) || node.name;
+      const nDesc = tl(`companion.nodes.${node.id}.desc`) || node.perRank;
       P.append(el('div', { class: 'lb-rcard' },
         el('div', { class: 'lb-rcard-head' },
           el('span', { class: 'lb-emj', text: node.icon }),
           el('div', {},
-            el('b', { text: `${node.name} ${rk ? GRADES[rk] : '0'} / V` }),
-            el('p', { class: 'soft', text: node.perRank }),
+            el('b', { text: `${nName} ${rk ? GRADES[rk] : '0'} / V` }),
+            el('p', { class: 'soft', text: nDesc }),
             this._pips(rk, node.max),
           ),
         ),
-        rk < node.max ? this._do(offer, `Auf Rang ${GRADES[rk + 1]} forschen`, { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: '✓ Vollständig erforscht' }),
+        rk < node.max ? this._do(offer, tl('common.research_rank', { rank: GRADES[rk + 1] }), { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: tl('common.done_tag') }),
       ));
     }
   }
@@ -444,28 +464,30 @@ export class Laboratory extends BeastWindow {
   _buildings(_c, P) {
     const bb = lab.buildingBonus();
     P.append(
-      el('h3', { text: 'Gebäude- & Siedlungsforschung' }),
-      el('p', { class: 'soft', text: 'Verbessere Bauweisen, Ertragszyklen, Verteidigung und Moral aller Bauwerke in Hallstein und den Wendelauen.' }),
+      el('h3', { text: tl('buildings.title') }),
+      el('p', { class: 'soft', text: tl('buildings.text') }),
       el('div', { class: 'lb-summary-strip' },
-        el('span', { text: `🪵 +${bb.prodPct} % Ertrag` }),
-        el('span', { text: `💰 +${bb.goldPct} % Siedlungs-Gold` }),
-        el('span', { text: `🏰 +${bb.safetyBonus} Sicherheit` }),
-        el('span', { text: `🌿 +${bb.moraleBonus} Moral` }),
+        el('span', { text: tl('buildings.sum_prod', { n: bb.prodPct }) }),
+        el('span', { text: tl('buildings.sum_gold', { n: bb.goldPct }) }),
+        el('span', { text: tl('buildings.sum_safety', { n: bb.safetyBonus }) }),
+        el('span', { text: tl('buildings.sum_morale', { n: bb.moraleBonus }) }),
       ),
     );
     for (const node of BUILDING_NODES) {
       const rk = lab.buildRank(node.id);
       const offer = lab.researchBuilding(node.id);
+      const nName = tl(`buildings.nodes.${node.id}.name`) || node.name;
+      const nDesc = tl(`buildings.nodes.${node.id}.desc`) || node.perRank;
       P.append(el('div', { class: 'lb-rcard' },
         el('div', { class: 'lb-rcard-head' },
           el('span', { class: 'lb-emj', text: node.icon }),
           el('div', {},
-            el('b', { text: `${node.name} ${rk ? GRADES[rk] : '0'} / V` }),
-            el('p', { class: 'soft', text: node.perRank }),
+            el('b', { text: `${nName} ${rk ? GRADES[rk] : '0'} / V` }),
+            el('p', { class: 'soft', text: nDesc }),
             this._pips(rk, node.max),
           ),
         ),
-        rk < node.max ? this._do(offer, `Auf Rang ${GRADES[rk + 1]} forschen`, { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: '✓ Vollständig erforscht' }),
+        rk < node.max ? this._do(offer, tl('common.research_rank', { rank: GRADES[rk + 1] }), { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: tl('common.done_tag') }),
       ));
     }
   }
@@ -477,54 +499,57 @@ export class Laboratory extends BeastWindow {
     const equipped = slots.filter((sl) => !!eq[sl]);
 
     P.append(
-      el('h3', { text: 'Waffen & Rüstungen härten (+1 bis +10)' }),
-      el('p', { class: 'soft', text: 'Jede Härtungsstufe erhöht den Grundschaden von Waffen um +6 % und Rüstung sowie Affixe aller angelegten Stücke um +5 % — dauerhaft gespeichert.' }),
+      el('h3', { text: tl('forge.title') }),
+      el('p', { class: 'soft', text: tl('forge.text') }),
     );
 
     if (!equipped.length) {
-      P.append(el('p', { class: 'warn', text: 'Lege im Inventar (I) Waffen oder Rüstungen an, um sie hier zu härten.' }));
+      P.append(el('p', { class: 'warn', text: tl('forge.empty') }));
     } else {
       for (const slot of equipped) {
         const it = eq[slot];
         const tmp = it.temper || 0;
         const w = weaponDamage(it);
         const st = itemStats(it);
+        const slotName = tl(`forge.slots.${slot}`) || EQUIP_SLOT_LABELS[slot] || slot;
         const statText = w
-          ? `Schaden: ${Math.round(w.min)}–${Math.round(w.max)} (${w.dps.toFixed(1)} DPS)`
+          ? tl('forge.stat_dmg', { min: Math.round(w.min), max: Math.round(w.max), dps: w.dps.toFixed(1) })
           : st.armor
-            ? `Rüstung: ${Math.round(st.armor)}`
-            : `Stufe ${it.ilvl || 1} · ${(it.affixes || []).length} Affixe`;
+            ? tl('forge.stat_armor', { val: Math.round(st.armor) })
+            : tl('forge.stat_item', { lvl: it.ilvl || 1, n: (it.affixes || []).length });
         const offer = lab.temperEquipped(slot);
         P.append(el('div', { class: `lb-rcard lb-gear-card r-${it.rarity || 'common'}` },
           el('div', { class: 'lb-rcard-head' },
             el('span', { class: 'lb-emj', text: w ? '⚔️' : '🛡️' }),
             el('div', {},
-              el('b', { class: 'rar', text: `${it.name || EQUIP_SLOT_LABELS[slot]}${tmp ? ` +${tmp}` : ''}` }),
-              el('p', { class: 'soft', text: `${EQUIP_SLOT_LABELS[slot]} · ${statText}` }),
+              el('b', { class: 'rar', text: `${it.name || slotName}${tmp ? ` +${tmp}` : ''}` }),
+              el('p', { class: 'soft', text: `${slotName} · ${statText}` }),
               this._pips(tmp, TEMPER_MAX),
             ),
           ),
           tmp < TEMPER_MAX
-            ? this._do(offer, `Auf +${tmp + 1} ${w ? 'schärfen' : 'härten'}`, { sound: 'ui_confirm' })
-            : el('span', { class: 'lb-max-tag', text: `✓ +${TEMPER_MAX} Meisterstück` }),
+            ? this._do(offer, tl(w ? 'forge.sharpen_do' : 'forge.temper_do', { n: tmp + 1 }), { sound: 'ui_confirm' })
+            : el('span', { class: 'lb-max-tag', text: tl('forge.max_tag', { max: TEMPER_MAX }) }),
         ));
       }
     }
 
-    P.append(el('h3', { text: 'Globale Schmiedekunst' }), el('p', { class: 'soft', text: 'Dauerhafte Beherrschung aller Waffen- und Rüstungsklassen.' }));
+    P.append(el('h3', { text: tl('forge.global_title') }), el('p', { class: 'soft', text: tl('forge.global_text') }));
     for (const node of FORGE_NODES) {
       const rk = lab.forgeRank(node.id);
       const offer = lab.researchForge(node.id);
+      const nName = tl(`forge.nodes.${node.id}.name`) || node.name;
+      const nDesc = tl(`forge.nodes.${node.id}.desc`) || node.perRank;
       P.append(el('div', { class: 'lb-rcard' },
         el('div', { class: 'lb-rcard-head' },
           el('span', { class: 'lb-emj', text: node.icon }),
           el('div', {},
-            el('b', { text: `${node.name} ${rk ? GRADES[rk] : '0'} / V` }),
-            el('p', { class: 'soft', text: node.perRank }),
+            el('b', { text: `${nName} ${rk ? GRADES[rk] : '0'} / V` }),
+            el('p', { class: 'soft', text: nDesc }),
             this._pips(rk, node.max),
           ),
         ),
-        rk < node.max ? this._do(offer, `Auf Rang ${GRADES[rk + 1]} forschen`, { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: '✓ Vollständig erforscht' }),
+        rk < node.max ? this._do(offer, tl('common.research_rank', { rank: GRADES[rk + 1] }), { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: tl('common.done_tag') }),
       ));
     }
   }
@@ -535,42 +560,46 @@ export class Laboratory extends BeastWindow {
     const classSkills = SKILLS[cls] || [];
 
     P.append(
-      el('h3', { text: 'Zauber & Fertigkeiten erforschen' }),
-      el('p', { class: 'soft', text: 'Erhöhe den Rang einzelner Klassen-Zauber direkt im Labor (+1 echter Fertigkeitsrang je Forschungsstufe) und meistere arkane Grundlagen.' }),
+      el('h3', { text: tl('spells.title') }),
+      el('p', { class: 'soft', text: tl('spells.text') }),
     );
 
     for (const sk of classSkills) {
       const rk = lab.spellRank(sk.id);
       const totalRank = G.skills?.rank?.(sk.id) || (1 + rk);
       const name = G.t?.(`skills.${sk.id}.name`) || sk.name;
+      const elemKey = sk.element || 'physical';
+      const elemName = tl(`spells.elem.${elemKey}`) || elemKey;
       const offer = lab.researchSpell(sk.id);
       P.append(el('div', { class: 'lb-rcard' },
         el('div', { class: 'lb-rcard-head' },
           el('span', { class: 'lb-emj', text: '✨' }),
           el('div', {},
-            el('b', { text: `${name} · Rang ${totalRank}` }),
-            el('p', { class: 'soft', text: `Labor-Forschung: +${rk} Rang (max. +5) · Element: ${sk.element || 'physisch'}` }),
+            el('b', { text: tl('spells.rank_line', { name, rank: totalRank }) }),
+            el('p', { class: 'soft', text: tl('spells.sub_line', { rk, elem: elemName }) }),
             this._pips(rk, 5),
           ),
         ),
-        rk < 5 ? this._do(offer, `Zauber auf +${rk + 1} forschen`, { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: '✓ Meistergrad (V)' }),
+        rk < 5 ? this._do(offer, tl('spells.do', { n: rk + 1 }), { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: tl('spells.max_tag') }),
       ));
     }
 
-    P.append(el('h3', { text: 'Arkane Zauberstudien' }));
+    P.append(el('h3', { text: tl('spells.global_title') }));
     for (const node of SPELL_GLOBAL_NODES) {
       const rk = lab.spellGlobalRank(node.id);
       const offer = lab.researchSpellGlobal(node.id);
+      const nName = tl(`spells.nodes.${node.id}.name`) || node.name;
+      const nDesc = tl(`spells.nodes.${node.id}.desc`) || node.perRank;
       P.append(el('div', { class: 'lb-rcard' },
         el('div', { class: 'lb-rcard-head' },
           el('span', { class: 'lb-emj', text: node.icon }),
           el('div', {},
-            el('b', { text: `${node.name} ${rk ? GRADES[rk] : '0'} / V` }),
-            el('p', { class: 'soft', text: node.perRank }),
+            el('b', { text: `${nName} ${rk ? GRADES[rk] : '0'} / V` }),
+            el('p', { class: 'soft', text: nDesc }),
             this._pips(rk, node.max),
           ),
         ),
-        rk < node.max ? this._do(offer, `Auf Rang ${GRADES[rk + 1]} forschen`, { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: '✓ Vollständig erforscht' }),
+        rk < node.max ? this._do(offer, tl('common.research_rank', { rank: GRADES[rk + 1] }), { sound: 'ui_quest_complete' }) : el('span', { class: 'lb-max-tag', text: tl('common.done_tag') }),
       ));
     }
   }
@@ -578,8 +607,8 @@ export class Laboratory extends BeastWindow {
   // ------------------------------------------------------------------ 9) Vaelith-Magie erforschen & aktiv nutzen
   _vaelith(_c, P) {
     P.append(
-      el('h3', { text: 'Die Magie des Vaelith-Geflechts' }),
-      el('p', { class: 'soft', text: 'Entschlüssle die fünf Fäden von Vaelith für dauerhafte passive Kräfte — und wirke freigeschaltete Resonanz-Riten direkt hier als 10-Minuten-Segen auf deinen Helden.' }),
+      el('h3', { text: tl('vaelith.title') }),
+      el('p', { class: 'soft', text: tl('vaelith.text') }),
     );
 
     for (const th of VAELITH_THREADS) {
@@ -587,23 +616,27 @@ export class Laboratory extends BeastWindow {
       const active = lab.activeVaelithBuff(th.id);
       const resOffer = lab.researchVaelith(th.id);
       const riteOffer = lab.invokeVaelithRite(th.id);
+      const thName = tl(`vaelith.threads.${th.id}.name`) || th.name;
+      const thRite = tl(`vaelith.threads.${th.id}.rite`) || th.riteName;
+      const thPassive = tl(`vaelith.threads.${th.id}.passive`) || th.passiveDesc;
+      const thRiteDesc = tl(`vaelith.threads.${th.id}.rite_desc`) || th.riteDesc;
 
       const card = el('div', { class: `lb-rcard lb-vaelith-card${active ? ' active' : ''}`, style: `--mc:${th.color}` },
         el('div', { class: 'lb-rcard-head' },
           el('span', { class: 'lb-emj', text: th.icon }),
           el('div', {},
-            el('b', { text: `${th.name} · Stufe ${rk ? GRADES[rk] : '0'} / V` }),
-            el('p', { class: 'soft', text: `Passiv: ${th.passiveDesc}` }),
-            el('p', { class: 'soft lb-rite-desc', text: `Ritus „${th.riteName}“: ${th.riteDesc}` }),
+            el('b', { text: tl('vaelith.level_line', { name: thName, cur: rk ? GRADES[rk] : '0' }) }),
+            el('p', { class: 'soft', text: tl('vaelith.passive_line', { desc: thPassive }) }),
+            el('p', { class: 'soft lb-rite-desc', text: tl('vaelith.rite_line', { rite: thRite, desc: thRiteDesc }) }),
             this._pips(rk, th.max),
           ),
         ),
-        active ? el('div', { class: 'lb-active-rite', text: `✦ Ritus aktiv — noch ${fmtTimer(active.dur - (active.t || 0))} Min.` }) : null,
+        active ? el('div', { class: 'lb-active-rite', text: tl('vaelith.active_line', { time: fmtTimer(active.dur - (active.t || 0)) }) }) : null,
         el('div', { class: 'two' },
           rk < th.max
-            ? this._do(resOffer, `Faden erforschen (${GRADES[rk + 1]})`, { color: th.color, sound: 'ui_quest_complete' })
-            : el('span', { class: 'lb-max-tag', text: '✓ Faden entschlüsselt' }),
-          this._do(riteOffer, active ? 'Ritus erneuern' : 'Vaelith-Ritus wirken', { cls: rk >= 1 ? 'glow' : 'quiet', color: th.color, sound: 'skill_teleport' }),
+            ? this._do(resOffer, tl('vaelith.research_do', { next: GRADES[rk + 1] }), { color: th.color, sound: 'ui_quest_complete' })
+            : el('span', { class: 'lb-max-tag', text: tl('vaelith.max_tag') }),
+          this._do(riteOffer, active ? tl('vaelith.renew_do') : tl('vaelith.cast_do'), { cls: rk >= 1 ? 'glow' : 'quiet', color: th.color, sound: 'skill_teleport' }),
         ),
       );
       P.append(card);

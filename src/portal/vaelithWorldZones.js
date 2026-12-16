@@ -1,18 +1,15 @@
 /**
  * VAELITH – THE FRACTURED VEIL
- * World Zones & Interactive Region Subpage Atlas ("Die Zonen der Spielwelt")
- *
- * Die Gebiete entsprechen den Spielgebieten (G.world.registry, Namen aus data/locales/de.js `areas`/`areas_sub`).
- * Quests werden über die Ziel-Gebiete ihrer Aufgaben zugeordnet, Bewohner über ihre IDs im NPC-Katalog.
- * Alte Routen (#/world/emberwatch, #/world/kaelor) bleiben gültig: emberwatch = Hallstein, kaelor = Uldrun.
+ * World Zones & Interactive Region Subpage Atlas (Fully Multilingual DE / EN)
  */
 
 import { itemCatalogue } from '../core/catalog/itemCatalogue.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
 import { npcCatalogue } from '../core/catalog/npcCatalogue.js';
-import de from '../data/locales/de.js';
+import { vaelithI18n } from './vaelithI18n.js';
 
 const SHOT = (n) => `assets/portal/shots/${n}.webp`;
+const P = (de, en) => vaelithI18n.pick(de, en);
 
 export const VAELITH_WORLD_ZONES = [
   {
@@ -40,6 +37,25 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Der Rissobelisk', desc: 'Über den Obelisken öffnest du Geflechtrisse – Prüfungen mit eigenen Wächtern.', tag: 'Resonanzknoten' },
       { name: 'Das Burgtor', desc: 'Hier beginnt alles: Im „Sturm auf Hallstein“ zerschlägst du die Welklinge vor dem Tor.', tag: 'Story' },
     ],
+    en: {
+      name: 'Hallstein & The Market Fire',
+      subtitle: 'The hearth of Hallstein — fortress, market square, and home to everyone who stands by you',
+      realmLabel: '☀️ Overworld · Ardun',
+      dangerLevel: 'Level 1+ (Safe Haven)',
+      climate: 'Mild upland winds, forge smoke by day, the great hearth fire by night',
+      summary: 'Hallstein Keep in the Brannmark: home to 24 villagers with living daily routines, the heart of your settlement-building, and the departure point to the Wendelauen and down to Uldrun.',
+      fullLore: `
+        <p><strong>Hallstein</strong> is the beating heart of the Wendelauen. Behind fieldstone walls and timber-framed gables glows the forge of smith <strong>Hedda Brunnhart</strong>; healer <strong>Maren Lichtweg</strong> — your mother Aleit’s old friend — tends the wounded, while <strong>Captain Oswin Hagen</strong> and his watch hold the gate.</p>
+        <p>Every resident follows a living rhythm: morning shifts in workshops and fields, midday market, evening by the fire, and night watch. They remember what you do, spread rumors, and ask for your aid. In Build Mode, Hallstein grows with you — from camp to fortress.</p>
+      `,
+      landmarks: [
+        { name: 'The Market Fire', desc: 'Heart of the village. At dusk residents gather here to trade news and rumors.', tag: 'Settlement' },
+        { name: 'Hedda’s Forge', desc: 'Hedda Brunnhart and apprentice Darin Eisenarm forge weapons and temper gear.', tag: 'Craft' },
+        { name: 'Maren’s Infirmary', desc: 'Maren Lichtweg recognizes your mother’s shard immediately and points you toward the Belltower.', tag: 'Story' },
+        { name: 'The Rift Obelisk', desc: 'Opens unstable Weave Rifts — scalable trials with unique Rift Guardians.', tag: 'Resonance Node' },
+        { name: 'The Keep Gate', desc: 'Where everything begins: repel the withered assault at the gates of Hallstein.', tag: 'Story' },
+      ],
+    },
     resourceFilter: (it) => it.civilization === 'oberwelt' && (it.category === 'resources' || it.category === 'food' || it.category === 'tools'),
   },
   {
@@ -66,6 +82,24 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Siegel im Ahnenhain', desc: 'Wo die Ströme sich kreuzen. Hier erwacht Vaelith, der Wanderer.', tag: 'Resonanzknoten' },
       { name: 'Wegweiser & Reisekarte', desc: 'Von den Wendelauen aus reist du zu Hallgrub, Klause, Welkmoor, Rabenklamm, Hügelgräbern, Stillfurt und zum Stromschlund.', tag: 'Reise' },
     ],
+    en: {
+      name: 'The Wendelauen & Ancestral Grove',
+      subtitle: 'Where the harvest never came — open borderlands between Hallstein and the thresholds',
+      realmLabel: '☀️ Overworld · Brannmark',
+      dangerLevel: 'Level 1–12 (Open Borderlands)',
+      climate: 'Wind over withered fields, creek mist along the Wendelbach, ember-laced storms',
+      summary: 'Meadows, homesteads, and woods around the Wendelbach. Home to the Builders’ survey stones, the Ancestral Grove seal, and wayposts leading across the province.',
+      fullLore: `
+        <p>Beyond Hallstein’s gate stretch <strong>The Wendelauen</strong>: pastures, farms, the glasshouse, and your mother’s herbalist cottage in Wendelhain. For years the soil has withered while ash-withered beasts creep from the furrows.</p>
+        <p>The <strong>Survey Stones of the First Builders</strong> reveal where the three currents run. In the <strong>Ancestral Grove</strong> they converge — binding stone and crystal, warmth and frost, over what the Builders sealed away.</p>
+      `,
+      landmarks: [
+        { name: 'Herb Cottage in Wendelhain', desc: 'Aleit’s home. Her final word sets your journey in motion.', tag: 'Story' },
+        { name: 'The Survey Stones', desc: 'Three ancient markers along the path, west farm, and glasshouse that read the Builders’ currents.', tag: 'Resonance Node' },
+        { name: 'Ancestral Grove Seal', desc: 'Where the three currents cross and Vaelith, the Wanderer, awakens.', tag: 'Resonance Node' },
+        { name: 'Wayposts & Travel Map', desc: 'Links the Wendelauen to Hallgrub, Ulrek’s Hermitage, Welkmoor, Raven Gorge, Barrows, Stillfurt, and the Current Maw.', tag: 'Travel' },
+      ],
+    },
     resourceFilter: (it) => it.civilization === 'oberwelt' && (it.category === 'weapon' || it.category === 'armor' || it.category === 'resources'),
   },
   {
@@ -90,6 +124,22 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Die Glockenstube', desc: 'Arena des Fadenziehers, hoch über den Wendelauen.', tag: 'Boss' },
       { name: 'Notiz „U.“ im Turm', desc: 'Eine der verstreuten Notizen deines Vaters Ulrek.', tag: 'Story' },
     ],
+    en: {
+      name: 'The Belltower',
+      subtitle: 'The bell tolls for no one — and every strike widens the rift',
+      realmLabel: '☀️ Overworld · North End of the Wendelauen',
+      dangerLevel: 'Level 6–8 · Boss: Corvin Thale',
+      climate: 'Echoing stairs, wind howling through the louvers, luminous threads woven between beams',
+      summary: 'Standing at the northern ridge of the Wendelauen, its bell has rung untouched for weeks. At the belfry waits Corvin Thale, the Puppeteer — the first major boss of the main story.',
+      fullLore: `
+        <p>Maren recognizes at once which tower Aleit meant: the <strong>Belltower</strong>. Its bell tolls on its own, tearing the Weave wider with every peal.</p>
+        <p>At the summit, <strong>Corvin Thale, the Puppeteer</strong>, pulls invisible resonance threads. Defeating him uncovers an inscription bearing your father’s mark — pointing downward.</p>
+      `,
+      landmarks: [
+        { name: 'The Belfry', desc: 'Boss arena of Corvin Thale, high above the Wendelauen.', tag: 'Boss' },
+        { name: 'Note “U.” in the Tower', desc: 'One of the scattered notes left behind by your father Ulrek.', tag: 'Story' },
+      ],
+    },
     resourceFilter: (it) => it.rarityGrade === 'R2' || it.rarityGrade === 'R3',
   },
   {
@@ -115,6 +165,23 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Die Tiefentreppe', desc: 'Nur mit Morvels Schlüssel zu öffnen.', tag: 'Ruine' },
       { name: 'Morvels Flutbuch', desc: 'Drei verstreute Seiten in Ebene 2 – eine eigene Nebenquest.', tag: 'Story' },
     ],
+    en: {
+      name: 'The Sunken Archive',
+      subtitle: 'Beneath the chapel, the water remembers',
+      realmLabel: '✨ Threshold · Beneath the Belltower',
+      dangerLevel: 'Level 10–16 · Archivist Morvel & Nereth',
+      climate: 'Cold flooded vaults, turquoise resonance runes, echoing drips in the dark',
+      summary: 'A pre-Fracture archive drowned for centuries. Archivist Morvel guards the key to the deep stair, while Nereth the Floodwarden keeps your father’s records submerged.',
+      fullLore: `
+        <p><strong>The Sunken Archive</strong> sleeps beneath the chapel and Belltower. Its keeper never left: <strong>Archivist Morvel</strong> recorded every rising tide — his pages later reveal where the flood truly came from.</p>
+        <p>Past the deep stair, <strong>Nereth, the Floodwarden</strong>, keeps the Flood Chamber drowned so no one may read what lies inside. Behind her rest your father’s schematics — and the way down into the Ember Shafts.</p>
+      `,
+      landmarks: [
+        { name: 'The Flood Chamber', desc: 'Nereth’s arena, where the water rises with each phase.', tag: 'Boss' },
+        { name: 'The Deep Stair', desc: 'Unlocked only with Archivist Morvel’s key.', tag: 'Ruin' },
+        { name: 'Morvel’s Flood Ledger', desc: 'Three scattered pages on Tier 2 — a dedicated side quest.', tag: 'Story' },
+      ],
+    },
     resourceFilter: (it) => it.rarityGrade === 'R3' || it.rarityGrade === 'R4',
   },
   {
@@ -140,6 +207,23 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Grabstelle des Schachtbrechers', desc: 'Arena der blinden Grabmaschine.', tag: 'Boss' },
       { name: 'Kiste mit Uldrun-Siegel', desc: 'Auftakt der Nebenquest „Händler aus der Tiefe“.', tag: 'Story' },
     ],
+    en: {
+      name: 'The Ember Shafts',
+      subtitle: 'Where the world still burns',
+      realmLabel: '✨ Threshold · Energy Conduits from Uldrun',
+      dangerLevel: 'Level 16–20 · The Shaftbreaker',
+      climate: 'Glowing conduits, showers of sparks, searing heat from ruptured shafts',
+      summary: 'Ancient energy veins from Uldrun lie exposed and smoldering since the Fracture. Deep within, a blind excavation construct — the Shaftbreaker — still carves the rock without orders.',
+      fullLore: `
+        <p>Your father’s plans point straight down: <strong>The Ember Shafts</strong> are the conduit arteries that once linked Uldrun to the surface. Exposed since the Fracture, they burn endlessly.</p>
+        <p>Deep in the galleries, <strong>the Shaftbreaker</strong> digs on as if nobody ever countermanded its task. Beyond it stands the gate to the Silent Station, and on Tier 1 lies a crate stamped with Uldrun’s seal.</p>
+      `,
+      landmarks: [
+        { name: 'The Exposed Conduits', desc: 'Glowing energy arteries from Uldrun cutting through solid basalt.', tag: 'Ruin' },
+        { name: 'Shaftbreaker’s Pit', desc: 'Arena of the blind subterranean excavator.', tag: 'Boss' },
+        { name: 'Uldrun-Sealed Crate', desc: 'Begins the side quest “Merchants from the Deep”.', tag: 'Story' },
+      ],
+    },
     resourceFilter: (it) => it.civilization === 'unterwelt' && it.category === 'resources',
   },
   {
@@ -165,6 +249,23 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Das Herz der Station', desc: 'In Ketten gelegt. Vergisst es deine Signatur, gibt es keinen Weg mehr nach unten.', tag: 'Resonanzknoten' },
       { name: 'Die tiefere Schwelle', desc: 'Der Abstieg in die Kristallhalle von Uldrun.', tag: 'Reise' },
     ],
+    en: {
+      name: 'The Silent Station',
+      subtitle: 'Seat of Solvar, the Threshold Arbiter',
+      realmLabel: '✨ Threshold · First Station to Uldrun',
+      dangerLevel: 'Level 20–22 · Solvar, the Threshold Arbiter',
+      climate: 'Silent halls, still-flame braziers, suspended crystal shards in cold light',
+      summary: 'The first transit hall on the road to Uldrun. Solvar, once Chief Crystalsmith of Uldrun, has kept the threshold sealed since the Fracture with three orbiting seal rings.',
+      fullLore: `
+        <p><strong>The Silent Station</strong> is a Builder transit station that once united Ardun and Uldrun. Its arbiter <strong>Solvar</strong> — a reliquary of basalt, brass, and crystal — allows no one past untested. Whether you are worthy of Uldrun is decided by his trial in combat.</p>
+        <p>Winning his recognition concludes Part I (“The Threshold Opens”). Later you return — first to defend the Station’s Heart from the Order of Silence, then to descend into Uldrun’s Crystal Hall.</p>
+      `,
+      landmarks: [
+        { name: 'Solvar’s Seal Hall', desc: 'Three-phase battle against the Threshold Arbiter and his six judgment shards.', tag: 'Boss' },
+        { name: 'Heart of the Station', desc: 'Bound in chains. If it forgets your signature, the descent closes forever.', tag: 'Resonance Node' },
+        { name: 'The Deeper Threshold', desc: 'Descent into the Crystal Hall of Uldrun.', tag: 'Travel' },
+      ],
+    },
     resourceFilter: (it) => it.rarityGrade === 'R5' || it.rarityGrade === 'R6',
   },
   {
@@ -190,6 +291,23 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Die Tiefenkammer', desc: 'Versiegelt. Dahinter wartet der Siegelwächter – und Ulreks letztes Pultbuch.', tag: 'Boss' },
       { name: 'Das Netz von Uldrun', desc: 'Stationen und Linien durch fünf Bezirke – auf der Unterwelt-Karte im Spiel und hier im Portal.', tag: 'Reise' },
     ],
+    en: {
+      name: 'Uldrun & The Crystal Hall',
+      subtitle: 'The Underworld — a city kept bright only because its citizens take turns singing',
+      realmLabel: '🔥 Underworld · Uldrun',
+      dangerLevel: 'Level 22+ · Deepwardens & Seal Guardian',
+      climate: 'Crystal luminescence, choral resonance from the forges, geothermal warmth',
+      summary: 'Beneath the bedrock lies Uldrun: ore terraces, royal halls, crystal forges, deepworks, and the silent lines of a fractured transit network. Here once ruled King Ulrek — your father.',
+      fullLore: `
+        <p>Beyond the Silent Station lies the <strong>Crystal Hall of Uldrun</strong>, the first chamber beneath the stone. Uldrun stays bright because its inhabitants sing in shifts — yet for two decades one voice has been missing, leaving three outer lamps dim.</p>
+        <p>At the northern lectern rests the truth about <strong>King Ulrek of Uldrun</strong>: why he ascended to the surface and his hope for a child of both worlds. The Underworld map spans five districts connected by main lines, galleries, and stream rails, many still broken.</p>
+      `,
+      landmarks: [
+        { name: 'The Crystal Hall', desc: 'First chamber beneath the stone, housing the Resonance Core and outer ring lamps.', tag: 'Settlement' },
+        { name: 'The Deep Chamber', desc: 'Sealed tight. Beyond waits the Seal Guardian — and Ulrek’s final ledger.', tag: 'Boss' },
+        { name: 'The Uldrun Transit Network', desc: 'Stations and lines across five districts — viewable in-game and right here in the portal.', tag: 'Travel' },
+      ],
+    },
     resourceFilter: (it) => it.civilization === 'unterwelt',
   },
   {
@@ -214,6 +332,22 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Der Rissobelisk', desc: 'In Hallstein. Öffnet den Weg in den Riss.', tag: 'Resonanzknoten' },
       { name: 'Wächterarenen', desc: 'Drei Risswächter mit eigenen Mustern und Phasen.', tag: 'Boss' },
     ],
+    en: {
+      name: 'The Rift',
+      subtitle: 'A wound torn into the world',
+      realmLabel: '✨ The Weave · Via the Rift Obelisk',
+      dangerLevel: 'Scales with you · Rift Guardians',
+      climate: 'Refracted light, ticking silence, floating stone islands',
+      summary: 'Weave Rifts are scalable trials outside ordinary space. Enter through Hallstein’s Rift Obelisk to face three unique Rift Guardians: the Ninefold Maw, the Weeping Colossus, and the Ashen Hierophant.',
+      fullLore: `
+        <p>Where the Weave tears open, <strong>Rifts</strong> form — pockets where echoes are trapped and time ticks differently. In the main story you enter to free “the outline of a hand”, a captive echo from Mondrach.</p>
+        <p>Every Rift ends with a Guardian guarding loot found nowhere else in Ardun or Uldrun.</p>
+      `,
+      landmarks: [
+        { name: 'The Rift Obelisk', desc: 'Stands in Hallstein and opens the gateway into the Rift.', tag: 'Resonance Node' },
+        { name: 'Guardian Arenas', desc: 'Three distinct Rift Guardians with unique attack patterns and phases.', tag: 'Boss' },
+      ],
+    },
     resourceFilter: (it) => it.rarityGrade === 'R4' || it.rarityGrade === 'R5',
   },
   {
@@ -237,6 +371,21 @@ export const VAELITH_WORLD_ZONES = [
     landmarks: [
       { name: 'Der Schlund', desc: 'Arena des Weltbosses am Wasserfall.', tag: 'Boss' },
     ],
+    en: {
+      name: 'The Current Maw',
+      subtitle: 'Something drinks from the stream',
+      realmLabel: '☀️ Overworld · World Boss of the Wendelauen',
+      dangerLevel: 'Level 12 · Ormrath the Stream-Devourer',
+      climate: 'Roaring waterfall, churned riverbed, embers drifting through mist',
+      summary: 'Rumors spread from level 5 onward: something is draining the current at the Maw. Ormrath the Stream-Devourer awaits as the Wendelauen world boss.',
+      fullLore: `
+        <p>At the southeastern edge of the Wendelauen, the river plunges into a chasm. Lately the Wendelbach has lost its force — for <strong>Ormrath the Stream-Devourer</strong> drinks directly from the current.</p>
+        <p>The side quest “What Drinks the Current” guides you there. Ormrath is a true world boss: colossal, deliberate, and deadly to the unprepared.</p>
+      `,
+      landmarks: [
+        { name: 'The Maw', desc: 'World boss arena at the foot of the waterfall.', tag: 'Boss' },
+      ],
+    },
     resourceFilter: (it) => it.rarityGrade === 'R3',
   },
   {
@@ -264,6 +413,25 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Knoten in der Rabenklamm', desc: 'Der zweite Strom.', tag: 'Resonanzknoten' },
       { name: 'Knoten unter den Hügelgräbern', desc: 'Der dritte Strom.', tag: 'Resonanzknoten' },
     ],
+    en: {
+      name: 'Welkmoor, Raven Gorge & The Barrows',
+      subtitle: 'Where the blight began — the three nodes of the currents',
+      realmLabel: '☀️ Overworld · Landmarks of the Wendelauen',
+      dangerLevel: 'Level 8–14 · Loose Embers',
+      climate: 'Bog mist, raven calls echoing through the gorge, wind across burial mounds',
+      summary: 'Key expedition sites across the province: Hallgrub Quarry, Ulrek’s Hermitage at the spring basin, Welkmoor, Raven Gorge, and the Barrows — three of which hold the nodes that must sound together.',
+      fullLore: `
+        <p>Your father wrote that a single key is never enough: <strong>the three currents must resonate together.</strong> Their nodes rest in <strong>Welkmoor</strong> where the blight began, in the basin of <strong>Raven Gorge</strong>, and inside the stone ring of the <strong>Barrows</strong>.</p>
+        <p>Before that, your search for the First Builders leads through <strong>Hallgrub Quarry</strong> — source of the seal stone — and to <strong>Ulrek’s Hermitage</strong> by the Wendelbach spring.</p>
+      `,
+      landmarks: [
+        { name: 'Hallgrub Quarry', desc: 'Where the stone for the ancient seals was quarried. Holds three Builder inscriptions.', tag: 'Ruin' },
+        { name: 'Ulrek’s Hermitage', desc: 'Beside the Wendelbach spring — holding your father’s writing desk.', tag: 'Story' },
+        { name: 'Welkmoor Node', desc: 'The first resonance current.', tag: 'Resonance Node' },
+        { name: 'Raven Gorge Node', desc: 'The second resonance current.', tag: 'Resonance Node' },
+        { name: 'Barrows Node', desc: 'The third resonance current.', tag: 'Resonance Node' },
+      ],
+    },
     resourceFilter: (it) => it.civilization === 'oberwelt' && it.category === 'resources',
   },
   {
@@ -288,15 +456,38 @@ export const VAELITH_WORLD_ZONES = [
       { name: 'Der Stillschrein', desc: 'Mit dem Register des Ordens.', tag: 'Story' },
       { name: 'Hof der Stillsteine', desc: 'Die Brüder laden hier die Steine, die das Siegel schließen sollen.', tag: 'Siedlung' },
     ],
+    en: {
+      name: 'Stillfurt Abbey',
+      subtitle: 'Chapterhouse of the Order of Silence',
+      realmLabel: '☀️ Overworld · By the Ford',
+      dangerLevel: 'Level 14–20 (Order of Silence)',
+      climate: 'Hushed cloisters, silent belfries, dampening stones lining the courtyard',
+      summary: 'The Order of Silence has watched over the seals since the Fracture. At Stillfurt the brothers charge dampening stones meant to shut the seal again — yet a name is missing from their ledger.',
+      fullLore: `
+        <p>Word of the opened seal travels fast. <strong>Brida Stillmann</strong>, Seal-Keeper of the Order, arrives in Hallstein; <strong>Prior Anselm Grauwald</strong> commands the chapterhouse by the ford.</p>
+        <p>The Order seeks to lock Vaelith away once more. Whether you oppose, negotiate, or persuade them, inside the <strong>Still-Shrine</strong> lies the ledger recording what the Order knows of those who came before you.</p>
+      `,
+      landmarks: [
+        { name: 'The Still-Shrine', desc: 'Houses the guarded register of the Order of Silence.', tag: 'Story' },
+        { name: 'Courtyard of Still-Stones', desc: 'Where the brothers charge stones designed to reseal the Weave.', tag: 'Settlement' },
+      ],
+    },
     resourceFilter: (it) => it.civilization === 'oberwelt' && it.category === 'tools',
   },
 ];
 
-/** Alte Kennungen bleiben als Routen gültig. */
 const ZONE_ALIAS = { hallstein: 'emberwatch', town: 'emberwatch', wendelauen: 'greyfields', uldrun: 'kaelor', unterwelt: 'kaelor', archiv: 'catacombs', station: 'ashthrone' };
 export const findZone = (id) => VAELITH_WORLD_ZONES.find((z) => z.id === (ZONE_ALIAS[id] || id)) || VAELITH_WORLD_ZONES[0];
 
-/** Quests einer Zone: über die Ziel-Gebiete ihrer Aufgaben (wie im Spiel), sonst über das Startgebiet. */
+/** Returns a view of a zone localized to the active portal language. */
+export function localizeZone(raw) {
+  if (!raw) return raw;
+  if (vaelithI18n.isEn() && raw.en) {
+    return { ...raw, ...raw.en };
+  }
+  return raw;
+}
+
 export function questsOf(zone) {
   const set = new Set(zone.areas);
   return questCatalogue.getAll().filter((q) => {
@@ -311,21 +502,22 @@ function npcsOf(zone) {
   return zone.npcIds.map((id) => all.find((n) => n.id === id)).filter(Boolean);
 }
 
-export function renderWorldZoneSubpage(zoneId, activeTab = 'all', searchQuery = '') {
-  const zone = findZone(zoneId);
-  const regionalQuests = questsOf(zone);
-  const regionalNpcs = npcsOf(zone);
-  const sampleItems = itemCatalogue.getAll(zone.resourceFilter).slice(0, 16);
+export function renderWorldZoneSubpage(zoneId) {
+  const rawZone = findZone(zoneId);
+  const zone = localizeZone(rawZone);
+  const gloc = vaelithI18n.gameLocale();
+  const regionalQuests = questsOf(rawZone);
+  const regionalNpcs = npcsOf(rawZone);
+  const sampleItems = itemCatalogue.getAll(rawZone.resourceFilter).slice(0, 16);
 
   return `
     <div class="v-zone-subpage" id="v-zone-subpage-root" data-zone-id="${zone.id}">
-      <!-- ZONE HERO BANNER WITH LIVE WEATHER CANVAS -->
       <section class="v-zone-hero" style="background-image: linear-gradient(180deg, rgba(13,12,11,0.45) 0%, rgba(13,12,11,0.96) 100%), url('${zone.heroImage}');">
         <canvas id="v-zone-weather-canvas" class="v-hero-weather-canvas"></canvas>
         <div class="v-zone-hero-content">
           <div class="v-wiki-breadcrumb">
             <button class="v-wiki-back-btn" onclick="window.vaelithPortal.navigateTo('world')">
-              ← Zurück zur Weltübersicht (The World)
+              ${P('← Zurück zur Weltübersicht (The World)', '← Back to World Atlas (The World)')}
             </button>
             <span class="v-wiki-crumb-sep">/</span>
             <span class="v-wiki-crumb-curr">${zone.realmLabel}</span>
@@ -334,71 +526,47 @@ export function renderWorldZoneSubpage(zoneId, activeTab = 'all', searchQuery = 
           <div class="v-zone-badges">
             <span class="v-zone-badge-realm">${zone.realmLabel}</span>
             <span class="v-zone-badge-danger">⚔️ ${zone.dangerLevel}</span>
-            <span class="v-zone-badge-climate">🌦️ Klima: ${zone.climate}</span>
+            <span class="v-zone-badge-climate">🌦️ ${P('Klima', 'Climate')}: ${zone.climate}</span>
           </div>
 
           <h1 class="v-zone-title">${zone.name}</h1>
           <p class="v-zone-subtitle">${zone.subtitle}</p>
 
-          <!-- Quick Zone Switcher Pills -->
           <div class="v-zone-switcher-bar">
-            ${VAELITH_WORLD_ZONES.map(z => `
-              <button
-                class="v-zone-switch-pill ${z.id === zone.id ? 'active' : ''}"
-                onclick="window.vaelithPortal.openZonePage('${z.id}')"
-              >
-                ${z.name.split(' & ')[0].split(', ')[0]}
-              </button>
-            `).join('')}
+            ${VAELITH_WORLD_ZONES.map((z) => {
+              const lz = localizeZone(z);
+              return `
+                <button class="v-zone-switch-pill ${z.id === zone.id ? 'active' : ''}" onclick="window.vaelithPortal.openZonePage('${z.id}')">
+                  ${lz.name.split(' & ')[0].split(', ')[0]}
+                </button>`;
+            }).join('')}
           </div>
         </div>
       </section>
 
-      <!-- REGION CATEGORY & FILTER NAVIGATION BAR -->
       <div class="v-zone-nav-sticky">
         <div class="v-zone-nav-container">
           <div class="v-zone-tabs-list" id="v-zone-tabs-list">
-            <button class="v-zone-tab-btn active" data-tab="all">
-              🌐 Alle Bereiche
-            </button>
-            <button class="v-zone-tab-btn" data-tab="lore">
-              📖 Chronik & Geografie
-            </button>
-            <button class="v-zone-tab-btn" data-tab="landmarks">
-              📍 Orte & Resonanzknoten (${zone.landmarks.length})
-            </button>
-            <button class="v-zone-tab-btn" data-tab="quests">
-              📜 Quests & Missionen (${regionalQuests.length})
-            </button>
-            <button class="v-zone-tab-btn" data-tab="resources">
-              ⚒️ Ressourcen & Ausrüstung (${sampleItems.length})
-            </button>
-            <button class="v-zone-tab-btn" data-tab="npcs">
-              👥 Persönlichkeiten (${regionalNpcs.length})
-            </button>
+            <button class="v-zone-tab-btn active" data-tab="all">🌐 ${P('Alle Bereiche', 'All Sections')}</button>
+            <button class="v-zone-tab-btn" data-tab="lore">📖 ${P('Chronik & Geografie', 'Chronicle & Lore')}</button>
+            <button class="v-zone-tab-btn" data-tab="landmarks">📍 ${P('Orte & Resonanzknoten', 'Landmarks & Nodes')} (${zone.landmarks.length})</button>
+            <button class="v-zone-tab-btn" data-tab="quests">📜 ${P('Quests & Missionen', 'Quests & Missions')} (${regionalQuests.length})</button>
+            <button class="v-zone-tab-btn" data-tab="resources">⚒️ ${P('Ressourcen & Ausrüstung', 'Resources & Gear')} (${sampleItems.length})</button>
+            <button class="v-zone-tab-btn" data-tab="npcs">👥 ${P('Persönlichkeiten', 'Characters')} (${regionalNpcs.length})</button>
           </div>
 
-          <!-- Quick Search Filter in Region -->
           <div class="v-zone-search-box">
             <span class="v-zsb-icon">🔍</span>
-            <input
-              type="text"
-              class="v-zone-search-input"
-              id="v-zone-search-input"
-              placeholder="In dieser Region suchen..."
-              oninput="window.vaelithPortal.filterZoneContent(this.value)"
-            />
+            <input type="text" class="v-zone-search-input" id="v-zone-search-input" placeholder="${P('In dieser Region suchen...', 'Search this region...')}" oninput="window.vaelithPortal.filterZoneContent(this.value)" />
           </div>
         </div>
       </div>
 
-      <!-- ZONE CONTENT BODY -->
       <div class="v-zone-body-container">
-        <!-- 1. CHRONIK & LORE SECTION -->
         <section class="v-zone-panel" data-panel="lore">
           <div class="v-zone-card">
             <div class="v-zone-card-head">
-              <h2>📖 Chronik & Bedeutung der Region</h2>
+              <h2>📖 ${P('Chronik & Bedeutung der Region', 'Chronicle & Significance')}</h2>
               <span class="v-zone-badge-realm">${zone.realmLabel}</span>
             </div>
             <div class="v-zone-rich-lore">${zone.fullLore}</div>
@@ -407,22 +575,21 @@ export function renderWorldZoneSubpage(zoneId, activeTab = 'all', searchQuery = 
                 ${zone.gallery.map((src) => `<a class="v-zone-gallery-shot" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${zone.name}" loading="lazy"></a>`).join('')}
               </div>` : ''}
             <div class="v-zone-climate-box" style="margin-top:20px; padding:14px; background:rgba(0,0,0,0.3); border-radius:4px; border:1px solid rgba(212,184,121,0.2);">
-              <div style="font-weight:700; color:var(--v-pale-gold); margin-bottom:4px;">🌦️ Klimatische Bedingungen & Äther-Resonanz:</div>
+              <div style="font-weight:700; color:var(--v-pale-gold); margin-bottom:4px;">🌦️ ${P('Klimatische Bedingungen & Äther-Resonanz:', 'Climate & Resonance Conditions:')}</div>
               <p style="margin:0; font-size:13.5px; color:var(--v-text-secondary);">${zone.climate}</p>
             </div>
           </div>
         </section>
 
-        <!-- 2. BEDEUTENDE ORTE & POIS SECTION -->
         <section class="v-zone-panel" data-panel="landmarks">
           <div class="v-zone-card">
             <div class="v-zone-card-head">
-              <h2>🏛️ Bedeutende Orte & Vaelith-Knotenpunkte (${zone.landmarks.length})</h2>
+              <h2>🏛️ ${P('Bedeutende Orte & Vaelith-Knotenpunkte', 'Landmarks & Vaelith Nodes')} (${zone.landmarks.length})</h2>
               <div class="v-zone-subcat-pills">
-                <span class="v-zsp-pill active" onclick="window.vaelithPortal.filterLandmarkType('all')">Alle</span>
-                <span class="v-zsp-pill" onclick="window.vaelithPortal.filterLandmarkType('settlement')">Siedlungen</span>
-                <span class="v-zsp-pill" onclick="window.vaelithPortal.filterLandmarkType('node')">Resonanzknoten</span>
-                <span class="v-zsp-pill" onclick="window.vaelithPortal.filterLandmarkType('ruin')">Ruinen</span>
+                <span class="v-zsp-pill active" onclick="window.vaelithPortal.filterLandmarkType('all')">${P('Alle', 'All')}</span>
+                <span class="v-zsp-pill" onclick="window.vaelithPortal.filterLandmarkType('settlement')">${P('Siedlungen', 'Settlements')}</span>
+                <span class="v-zsp-pill" onclick="window.vaelithPortal.filterLandmarkType('node')">${P('Resonanzknoten', 'Nodes')}</span>
+                <span class="v-zsp-pill" onclick="window.vaelithPortal.filterLandmarkType('ruin')">${P('Ruinen', 'Ruins')}</span>
               </div>
             </div>
             <div class="v-zone-landmarks-grid" id="v-zone-landmarks-grid">
@@ -431,7 +598,7 @@ export function renderWorldZoneSubpage(zoneId, activeTab = 'all', searchQuery = 
                   <h4>📍 ${lm.name}</h4>
                   <p>${lm.desc}</p>
                   <div style="display:flex; gap:8px; margin-top:10px;">
-                    <span class="v-rlp-chip">${lm.tag || 'Ort'}</span>
+                    <span class="v-rlp-chip">${lm.tag || P('Ort', 'Site')}</span>
                   </div>
                 </div>
               `).join('')}
@@ -439,40 +606,38 @@ export function renderWorldZoneSubpage(zoneId, activeTab = 'all', searchQuery = 
           </div>
         </section>
 
-        <!-- 3. QUESTS & MISSIONEN SECTION -->
         <section class="v-zone-panel" data-panel="quests">
           <div class="v-zone-card">
             <div class="v-zone-card-head">
-              <h2>📜 Quests & Handlungsstränge (${regionalQuests.length})</h2>
-              <button class="v-btn v-btn-secondary v-btn-sm" onclick="window.vaelithPortal.openWikiSection('quests')">Im Archiv öffnen →</button>
+              <h2>📜 ${P('Quests & Handlungsstränge', 'Quests & Storylines')} (${regionalQuests.length})</h2>
+              <button class="v-btn v-btn-secondary v-btn-sm" onclick="window.vaelithPortal.openWikiSection('quests')">${P('Im Archiv öffnen →', 'Open in Archives →')}</button>
             </div>
             <div class="v-zone-quests-list" id="v-zone-quests-list">
-              ${regionalQuests.length > 0 ? regionalQuests.map(q => `
+              ${regionalQuests.length > 0 ? regionalQuests.map((q) => `
                 <div class="v-zone-quest-row" onclick="window.vaelithPortal.openWikiQuest('${q.id}')">
                   <div>
-                    <span class="v-wqc-act-badge">Akt ${q.act || 1}</span>
-                    <span class="v-wqc-act-badge" style="opacity:.75">${q.kind === 'main' ? 'Hauptquest' : 'Nebenquest'}</span>
-                    <strong class="v-zqr-title">${de.quests?.[q.id]?.title || questCatalogue.getTitle(q) || q.title}</strong>
-                    <p class="v-zqr-desc">${de.quests?.[q.id]?.summary || questCatalogue.getSummary(q) || q.summary || ''}</p>
+                    <span class="v-wqc-act-badge">${P('Akt', 'Act')} ${q.act || 1}</span>
+                    <span class="v-wqc-act-badge" style="opacity:.75">${q.kind === 'main' ? P('Hauptquest', 'Main Quest') : P('Nebenquest', 'Side Quest')}</span>
+                    <strong class="v-zqr-title">${gloc.quests?.[q.id]?.title || questCatalogue.getTitle(q) || q.title}</strong>
+                    <p class="v-zqr-desc">${gloc.quests?.[q.id]?.summary || questCatalogue.getSummary(q) || q.summary || ''}</p>
                   </div>
-                  <span class="v-wic-inspect-link">Details ansehen →</span>
+                  <span class="v-wic-inspect-link">${P('Details ansehen →', 'View Details →')}</span>
                 </div>
               `).join('') : `
-                <div style="padding:24px; text-align:center; color:var(--v-text-muted);">In dieser Region liegen aktuell keine Hauptquests.</div>
+                <div style="padding:24px; text-align:center; color:var(--v-text-muted);">${P('In dieser Region liegen aktuell keine Hauptquests.', 'There are currently no main quests recorded in this region.')}</div>
               `}
             </div>
           </div>
         </section>
 
-        <!-- 4. RESSOURCEN & AUSRÜSTUNG SECTION -->
         <section class="v-zone-panel" data-panel="resources">
           <div class="v-zone-card">
             <div class="v-zone-card-head">
-              <h2>⚒️ Regionale Ressourcen, Beute & Artefakte (${sampleItems.length})</h2>
-              <button class="v-btn v-btn-secondary v-btn-sm" onclick="window.vaelithPortal.openWikiSection('items')">Item-Katalog öffnen →</button>
+              <h2>⚒️ ${P('Regionale Ressourcen, Beute & Artefakte', 'Regional Resources, Loot & Artifacts')} (${sampleItems.length})</h2>
+              <button class="v-btn v-btn-secondary v-btn-sm" onclick="window.vaelithPortal.openWikiSection('items')">${P('Item-Katalog öffnen →', 'Open Item Codex →')}</button>
             </div>
             <div class="v-zone-items-mini-grid" id="v-zone-items-grid">
-              ${sampleItems.map(it => `
+              ${sampleItems.map((it) => `
                 <div class="v-zone-mini-item" onclick="window.vaelithPortal.openWikiItem('${it.id}')">
                   <span class="v-zmi-icon">${it.icon || '📦'}</span>
                   <div class="v-zmi-info">
@@ -485,20 +650,19 @@ export function renderWorldZoneSubpage(zoneId, activeTab = 'all', searchQuery = 
           </div>
         </section>
 
-        <!-- 5. NPCS & PERSÖNLICHKEITEN SECTION -->
         <section class="v-zone-panel" data-panel="npcs">
           <div class="v-zone-card">
             <div class="v-zone-card-head">
-              <h2>👥 Ansässige Persönlichkeiten & Fraktionen (${regionalNpcs.length})</h2>
-              <button class="v-btn v-btn-secondary v-btn-sm" onclick="window.vaelithPortal.openWikiSection('npcs')">Alle NPCs im Wiki →</button>
+              <h2>👥 ${P('Ansässige Persönlichkeiten & Fraktionen', 'Notable Residents & Factions')} (${regionalNpcs.length})</h2>
+              <button class="v-btn v-btn-secondary v-btn-sm" onclick="window.vaelithPortal.openWikiSection('npcs')">${P('Alle NPCs im Wiki →', 'All NPCs in Wiki →')}</button>
             </div>
             <div class="v-zone-npcs-list" id="v-zone-npcs-list">
-              ${regionalNpcs.map(n => `
+              ${regionalNpcs.map((n) => `
                 <div class="v-zone-npc-row" onclick="window.vaelithPortal.openWikiSection('npcs', '${n.name.replace(/'/g, '')}')">
                   <span class="v-znr-avatar">${n.gender === 'female' ? '🧝‍♀️' : '🧙‍♂️'}</span>
                   <div>
                     <strong class="v-znr-name">${n.name}</strong>
-                    <span>${n.jobTitle || n.title}${n.story ? ' · Hauptgeschichte' : ` · ${n.workSpot?.label || 'Hallstein'}`}</span>
+                    <span>${n.jobTitle || n.title}${n.story ? ` · ${P('Hauptgeschichte', 'Main Story')}` : ` · ${n.workSpot?.label || 'Hallstein'}`}</span>
                   </div>
                 </div>
               `).join('')}
@@ -509,4 +673,3 @@ export function renderWorldZoneSubpage(zoneId, activeTab = 'all', searchQuery = 
     </div>
   `;
 }
-

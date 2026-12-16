@@ -167,16 +167,16 @@ export class PauseMenu {
       type: 'button',
       class: 'ewk-btn',
       id: 'pause-save',
-      text: 'Spielstand sichern',
+      text: G.t?.('pause.save') || 'Spielstand sichern',
       onmouseenter: pulseVeins,
       onclick: () => {
         try {
           G.save?.write?.('manual_pause');
           G.uiEffects?.burst?.(this.saveBtn, 'gold', 8);
           this.veins?.pulse(1.3);
-          this.saveBtn.textContent = '✓ Gespeichert';
+          this.saveBtn.textContent = G.t?.('pause.saved') || '✓ Gespeichert';
           G.audio?.play?.('ui_confirm');
-          setTimeout(() => { if (this.saveBtn) this.saveBtn.textContent = 'Spielstand sichern'; }, 1800);
+          setTimeout(() => { if (this.saveBtn) this.saveBtn.textContent = G.t?.('pause.save') || 'Spielstand sichern'; }, 1800);
         } catch (e) { console.warn('[pause] save failed', e); }
       },
     });
@@ -192,7 +192,7 @@ export class PauseMenu {
       type: 'button',
       class: 'ewk-btn',
       id: 'pause-photo',
-      text: 'Fotomodus',
+      text: G.t?.('pause.photo') || 'Fotomodus',
       onmouseenter: pulseVeins,
       onclick: () => {
         G.ui.close('pause');
@@ -203,7 +203,7 @@ export class PauseMenu {
       type: 'button',
       class: 'ewk-btn hidden',
       id: 'pause-admin',
-      text: 'Verwaltung (F9)',
+      text: G.t?.('pause.admin') || 'Verwaltung (F9)',
       onmouseenter: pulseVeins,
       onclick: () => {
         G.ui.close('pause');
@@ -219,6 +219,7 @@ export class PauseMenu {
       onclick: () => this.onQuit?.(),
     });
 
+    this.hintEl = el('div', { class: 'pause-hint', text: G.t?.('pause.esc_hint') || 'Drücke Esc zum Fortsetzen' });
     this.menuView = el('div', { class: 'pause-view' },
       el('div', { class: 'ewk-sanctuary-box pause-meta' },
         this.heroEl,
@@ -232,12 +233,22 @@ export class PauseMenu {
         this.adminBtn,
         this.quitBtn
       ),
-      el('div', { class: 'pause-hint', text: 'Drücke Esc zum Fortsetzen' })
+      this.hintEl
     );
 
     this.settingsHost = el('div', { class: 'pause-settings-host' });
     this.settingsView = el('div', { class: 'pause-view hidden' }, this.settingsHost);
 
+    this.closeBtn = el('button', {
+      type: 'button',
+      class: 'ewk-sanctuary-close',
+      text: '×',
+      title: G.t?.('pause.close_esc') || 'Schließen (Esc)',
+      onclick: () => {
+        if (this.mode === 'settings') this.setMode('menu');
+        else G.ui.close('pause');
+      },
+    });
     this.cardEl = el('div', { class: 'pause-card ewk-sanctuary interactive' },
       roots({
         w: 520, h: 82, from: 'bottom', seed: 19, knots: 3, tone: 'ember', wrapCls: 'pause-roots',
@@ -248,16 +259,7 @@ export class PauseMenu {
           { x: 444, y: 66, a: -56, len: 48, w: 5, depth: 1 },
         ],
       }),
-      el('button', {
-        type: 'button',
-        class: 'ewk-sanctuary-close',
-        text: '×',
-        title: 'Schließen (Esc)',
-        onclick: () => {
-          if (this.mode === 'settings') this.setMode('menu');
-          else G.ui.close('pause');
-        },
-      }),
+      this.closeBtn,
       el('div', { class: 'ewk-sanctuary-inner' },
         el('div', { class: 'pause-kicker', text: 'Vaelith · Emberwild' }),
         el('div', { class: 'ewk-sanctuary-head' },
@@ -294,6 +296,15 @@ export class PauseMenu {
       }
     }, true);
 
+    G.events?.on?.('locale:changed', () => {
+      if (this.plaqueEl) {
+        this.plaqueEl.textContent = this.mode === 'settings'
+          ? (G.t?.('settings.title') || 'Einstellungen')
+          : (G.t?.('pause.title') || 'Pausiert');
+      }
+      this._refreshTelemetry();
+    });
+
     G.ui.register('pause', {
       el: this.el,
       modal: true,
@@ -325,9 +336,11 @@ export class PauseMenu {
     const p = G.player;
     const t = G.clock?.getTime?.();
     const areaName = (G.world?.id && G.t?.(`areas.${G.world.id}`)) || G.world?.area?.name || 'Hallstein';
-    this.heroEl.textContent = c ? `${c.name} · Stufe ${p?.level || c.level || 1}` : 'Wanderer';
+    this.heroEl.textContent = c
+      ? (G.t?.('pause.hero_meta', { name: c.name, level: p?.level || c.level || 1 }) || `${c.name} · Stufe ${p?.level || c.level || 1}`)
+      : 'Wanderer';
     this.worldEl.textContent = t
-      ? `${areaName} · ${t.timeStr} Uhr · Tag ${t.day} (${t.phase?.label || ''})`
+      ? (G.t?.('pause.world_meta', { area: areaName, time: t.timeStr, day: t.day, phase: t.phase?.label ? ` (${t.phase.label})` : '' }) || `${areaName} · ${t.timeStr} Uhr · Tag ${t.day} (${t.phase?.label || ''})`)
       : areaName;
 
     const hp = p ? Math.ceil(Math.max(0, p.hp)) : 100;
@@ -338,8 +351,13 @@ export class PauseMenu {
     this.mpGauge.set(mp, maxMp, `${mp} / ${maxMp}`);
 
     if (this.resumeBtn) this.resumeBtn.textContent = G.t?.('pause.resume') || 'Fortsetzen';
+    if (this.saveBtn) this.saveBtn.textContent = G.t?.('pause.save') || 'Spielstand sichern';
     if (this.settingsBtn) this.settingsBtn.textContent = G.t?.('pause.settings') || 'Einstellungen';
+    if (this.photoBtn) this.photoBtn.textContent = G.t?.('pause.photo') || 'Fotomodus';
+    if (this.adminBtn) this.adminBtn.textContent = G.t?.('pause.admin') || 'Verwaltung (F9)';
     if (this.quitBtn) this.quitBtn.textContent = G.t?.('pause.quit_title') || 'Speichern & zum Titel';
+    if (this.hintEl) this.hintEl.textContent = G.t?.('pause.esc_hint') || 'Drücke Esc zum Fortsetzen';
+    if (this.closeBtn) this.closeBtn.title = G.t?.('pause.close_esc') || 'Schließen (Esc)';
     const canAdmin = !!(G.auth?.isAdmin?.() || G.auth?.hasPermission?.('canAccessAdmin'));
     this.adminBtn.classList.toggle('hidden', !canAdmin);
   }

@@ -258,9 +258,9 @@ export class Lab {
       essence: t('why.essence') || 'Zu wenig Essenz',
       food: t('why.food') || 'Zu wenig Nahrung',
       gold: t('why.gold') || 'Zu wenig Gold',
-      wood: 'Zu wenig Holz',
-      stone: 'Zu wenig Stein',
-      iron: 'Zu wenig Eisen',
+      wood: t('why.wood') || 'Zu wenig Holz',
+      stone: t('why.stone') || 'Zu wenig Stein',
+      iron: t('why.iron') || 'Zu wenig Eisen',
     };
     for (const k of ['essence', 'food', 'gold', 'wood', 'stone', 'iron']) {
       if (cost[k] && !(s?.canAfford({ [k]: cost[k] }))) return labels[k];
@@ -328,9 +328,9 @@ export class Lab {
     const reqKnow = idx >= 3 ? 4 : idx >= 2 ? 3 : idx >= 1 ? 2 : 1;
     const spKnow = this.know(speciesOf(c).id);
     const why = !nextRar
-      ? 'Höchste Rarität (Einzigartig) erreicht'
+      ? (t('why.rarity_max') || 'Höchste Rarität (Einzigartig) erreicht')
       : spKnow < reqKnow
-        ? `Benötigt Artenwissen Stufe ${reqKnow}`
+        ? (t('why.need_know', { n: reqKnow }) || `Benötigt Artenwissen Stufe ${reqKnow}`)
         : null;
     const cost = nextRar ? (RARITY_UPGRADE_COST[nextRar] || {}) : {};
     const o = this._change(c, why, cost, (x) => {
@@ -397,21 +397,25 @@ export class Lab {
   /** Eine bestimmte Mutation eigenständig im Labor erforschen (auch ohne Träger-Tier). */
   studyMutation(mut) {
     const known = this.knownMut(mut);
-    return this._offer(known ? 'Mutation bereits erforscht' : null, { samples: 3, essence: 20, gold: 80 }, () => {
+    return this._offer(known ? (t('why.mut_known') || 'Mutation bereits erforscht') : null, { samples: 3, essence: 20, gold: 80 }, () => {
       this.state.known[mut] = true;
-      G.ui?.toast?.(`Mutation erforscht: ${G.t(`beasts.mut.${mut}.name`)}`, 3.5);
+      G.ui?.toast?.(t('msg.mut_studied', { name: G.t(`beasts.mut.${mut}.name`) }), 3.5);
     });
   }
 
   /** Globale Meisterschaft einer Mutation verbessern (Rang I–V: +8% Mutationswirkung pro Rang auf allen Tieren). */
   improveMutationMastery(mut) {
     const rk = this.mutMastery(mut);
-    const why = !this.knownMut(mut) ? 'Mutation zuerst erforschen' : rk >= 5 ? 'Höchste Meisterschaft (V) erreicht' : null;
+    const why = !this.knownMut(mut)
+      ? (t('why.mut_first') || 'Mutation zuerst erforschen')
+      : rk >= 5
+        ? (t('why.mut_master_max') || 'Höchste Meisterschaft (V) erreicht')
+        : null;
     const cost = { samples: 2 + rk, essence: 16 + rk * 14, gold: 90 + rk * 85 };
     return this._offer(why, cost, () => {
       this.state.mutMastery[mut] = rk + 1;
       for (const a of [G.animals?.activeMount, G.animals?.activePet]) if (a) a._sheet = null;
-      G.ui?.toast?.(`${G.t(`beasts.mut.${mut}.name`)}-Forschung auf Rang ${rk + 1} verbessert!`, 3.2);
+      G.ui?.toast?.(t('msg.mut_mastery', { name: G.t(`beasts.mut.${mut}.name`), n: rk + 1 }), 3.2);
     });
   }
 
@@ -449,37 +453,40 @@ export class Lab {
   // ------------------------------------------------------------------ 5) Begleiter erforschen & verbessern
   researchCompanion(nodeId) {
     const def = COMPANION_NODES.find((n) => n.id === nodeId);
-    if (!def) return this._offer('Unbekannter Zweig', {}, () => false);
+    if (!def) return this._offer(t('why.unknown_branch') || 'Unbekannter Zweig', {}, () => false);
     const rk = this.compRank(nodeId);
-    return this._offer(rk >= def.max ? 'Maximale Stufe erreicht' : null, def.cost(rk), () => {
+    const nodeName = t(`companion.nodes.${nodeId}.name`) || def.name;
+    return this._offer(rk >= def.max ? (t('why.max_level') || 'Maximale Stufe erreicht') : null, def.cost(rk), () => {
       this.state.companion[nodeId] = rk + 1;
       for (const a of [G.animals?.activeMount, G.animals?.activePet]) if (a) a._sheet = null;
       G.companion?._syncStats?.(false);
-      G.ui?.toast?.(`Begleiter-Forschung „${def.name}“ auf Rang ${rk + 1} verbessert!`, 3.2);
+      G.ui?.toast?.(t('msg.companion', { name: nodeName, n: rk + 1 }), 3.2);
     });
   }
 
   // ------------------------------------------------------------------ 6) Gebäude & Siedlung erforschen
   researchBuilding(nodeId) {
     const def = BUILDING_NODES.find((n) => n.id === nodeId);
-    if (!def) return this._offer('Unbekannter Zweig', {}, () => false);
+    if (!def) return this._offer(t('why.unknown_branch') || 'Unbekannter Zweig', {}, () => false);
     const rk = this.buildRank(nodeId);
-    return this._offer(rk >= def.max ? 'Maximale Stufe erreicht' : null, def.cost(rk), () => {
+    const nodeName = t(`buildings.nodes.${nodeId}.name`) || def.name;
+    return this._offer(rk >= def.max ? (t('why.max_level') || 'Maximale Stufe erreicht') : null, def.cost(rk), () => {
       this.state.buildings[nodeId] = rk + 1;
       G.settlement?.updateMorale?.();
       G.events?.emit?.('settlement:changed', { research: nodeId, rank: rk + 1 });
-      G.ui?.toast?.(`Gebäude-Forschung „${def.name}“ auf Rang ${rk + 1} verbessert!`, 3.2);
+      G.ui?.toast?.(t('msg.building', { name: nodeName, n: rk + 1 }), 3.2);
     });
   }
 
   // ------------------------------------------------------------------ 7) Waffen & Rüstungen verbessern
   researchForge(nodeId) {
     const def = FORGE_NODES.find((n) => n.id === nodeId);
-    if (!def) return this._offer('Unbekannter Zweig', {}, () => false);
+    if (!def) return this._offer(t('why.unknown_branch') || 'Unbekannter Zweig', {}, () => false);
     const rk = this.forgeRank(nodeId);
-    return this._offer(rk >= def.max ? 'Maximale Stufe erreicht' : null, def.cost(rk), () => {
+    const nodeName = t(`forge.nodes.${nodeId}.name`) || def.name;
+    return this._offer(rk >= def.max ? (t('why.max_level') || 'Maximale Stufe erreicht') : null, def.cost(rk), () => {
       this.state.forge[nodeId] = rk + 1;
-      G.ui?.toast?.(`Schmiede-Forschung „${def.name}“ auf Rang ${rk + 1} verbessert!`, 3.2);
+      G.ui?.toast?.(t('msg.forge', { name: nodeName, n: rk + 1 }), 3.2);
     });
   }
 
@@ -487,7 +494,7 @@ export class Lab {
   temperEquipped(slot) {
     const eq = G.character?.equipment || {};
     const item = eq[slot];
-    if (!item) return this._offer('Kein Gegenstand angelegt', {}, () => false);
+    if (!item) return this._offer(t('why.no_equip') || 'Kein Gegenstand angelegt', {}, () => false);
     const cur = Math.max(0, Math.min(TEMPER_MAX, item.temper || 0));
     const isWeapon = slot === 'weapon' || item.dmgMin != null;
     const cost = {
@@ -496,10 +503,11 @@ export class Lab {
       gold: 75 + cur * 85,
       ...(cur >= 5 ? { samples: cur - 3 } : {}),
     };
-    return this._offer(cur >= TEMPER_MAX ? `Maximale Härtung (+${TEMPER_MAX}) erreicht` : null, cost, () => {
+    const slotLabel = t(`forge.slots.${slot}`) || EQUIP_SLOT_LABELS[slot] || slot;
+    return this._offer(cur >= TEMPER_MAX ? (t('why.temper_max', { max: TEMPER_MAX }) || `Maximale Härtung (+${TEMPER_MAX}) erreicht`) : null, cost, () => {
       item.temper = cur + 1;
       G.events?.emit?.('inventory:changed', { slot, item });
-      G.ui?.toast?.(`${item.name || EQUIP_SLOT_LABELS[slot] || slot} auf +${item.temper} ${isWeapon ? 'geschärft' : 'gehärtet'}!`, 3.2);
+      G.ui?.toast?.(t(isWeapon ? 'msg.sharpened' : 'msg.tempered', { name: item.name || slotLabel, n: item.temper }), 3.2);
     });
   }
 
@@ -508,47 +516,50 @@ export class Lab {
     const cls = G.player?.cls || G.character?.cls || 'ironclad';
     const list = SKILLS[cls] || [];
     const sk = list.find((s) => s.id === skillId);
-    if (!sk) return this._offer('Unbekannter Zauber', {}, () => false);
+    if (!sk) return this._offer(t('why.unknown_spell') || 'Unbekannter Zauber', {}, () => false);
     const rk = this.spellRank(skillId);
     const cost = { essence: 14 + rk * 12, samples: rk >= 2 ? rk : 0, gold: 80 + rk * 75 };
-    return this._offer(rk >= 5 ? 'Meistergrad (V) erreicht' : null, cost, () => {
+    return this._offer(rk >= 5 ? (t('why.spell_max') || 'Meistergrad (V) erreicht') : null, cost, () => {
       this.state.spells[skillId] = rk + 1;
-      G.ui?.toast?.(`Zauber „${G.t?.(`skills.${skillId}.name`) || sk.name}“ auf Forschungsrang ${rk + 1} verbessert (+1 Fertigkeitsrang)!`, 3.5);
+      G.ui?.toast?.(t('msg.spell', { name: G.t?.(`skills.${skillId}.name`) || sk.name, n: rk + 1 }), 3.5);
     });
   }
 
   researchSpellGlobal(nodeId) {
     const def = SPELL_GLOBAL_NODES.find((n) => n.id === nodeId);
-    if (!def) return this._offer('Unbekannter Zweig', {}, () => false);
+    if (!def) return this._offer(t('why.unknown_branch') || 'Unbekannter Zweig', {}, () => false);
     const rk = this.spellGlobalRank(nodeId);
-    return this._offer(rk >= def.max ? 'Maximale Stufe erreicht' : null, def.cost(rk), () => {
+    const nodeName = t(`spells.nodes.${nodeId}.name`) || def.name;
+    return this._offer(rk >= def.max ? (t('why.max_level') || 'Maximale Stufe erreicht') : null, def.cost(rk), () => {
       this.state.spellGlobal[nodeId] = rk + 1;
-      G.ui?.toast?.(`Zauberstudie „${def.name}“ auf Rang ${rk + 1} verbessert!`, 3.2);
+      G.ui?.toast?.(t('msg.spell_global', { name: nodeName, n: rk + 1 }), 3.2);
     });
   }
 
   // ------------------------------------------------------------------ 9) Vaelith-Magie erforschen & aktiv nutzen
   researchVaelith(threadId) {
     const th = VAELITH_THREADS.find((x) => x.id === threadId);
-    if (!th) return this._offer('Unbekannter Vaelith-Faden', {}, () => false);
+    if (!th) return this._offer(t('why.unknown_thread') || 'Unbekannter Vaelith-Faden', {}, () => false);
     const rk = this.vaelithRank(threadId);
     const cost = { samples: 1 + rk, essence: 20 + rk * 18, gold: 100 + rk * 110 };
-    return this._offer(rk >= th.max ? 'Faden vollständig entschlüsselt (V)' : null, cost, () => {
+    const thName = t(`vaelith.threads.${threadId}.name`) || th.name;
+    return this._offer(rk >= th.max ? (t('why.thread_max') || 'Faden vollständig entschlüsselt (V)') : null, cost, () => {
       this.state.vaelith[threadId] = rk + 1;
-      G.ui?.toast?.(`Vaelith-Faden „${th.name}“ auf Stufe ${rk + 1} erforscht!`, 3.5);
+      G.ui?.toast?.(t('msg.vaelith', { name: thName, n: rk + 1 }), 3.5);
     });
   }
 
   /** Aktiver Vaelith-Ritus: nutzt den erforschten Faden als echten 10-Minuten-Buff auf dem Helden. */
   invokeVaelithRite(threadId) {
     const th = VAELITH_THREADS.find((x) => x.id === threadId);
-    if (!th) return this._offer('Unbekannter Ritus', {}, () => false);
+    if (!th) return this._offer(t('why.unknown_rite') || 'Unbekannter Ritus', {}, () => false);
     const rk = this.vaelithRank(threadId);
-    return this._offer(rk < 1 ? 'Zuerst Stufe I dieses Fadens erforschen' : null, th.riteCost, () => {
+    const riteName = t(`vaelith.threads.${threadId}.rite`) || th.riteName;
+    return this._offer(rk < 1 ? (t('why.need_thread1') || 'Zuerst Stufe I dieses Fadens erforschen') : null, th.riteCost, () => {
       const stats = th.riteBuff(rk);
       G.stats?.addBuff?.({
         id: `vaelith_${th.id}`,
-        name: `${th.riteName} (${rk})`,
+        name: `${riteName} (${rk})`,
         icon: th.icon,
         stats,
         dur: 600,
@@ -559,7 +570,7 @@ export class Lab {
         G.fx?.burst?.('beam_sparkle', p.pos.x, 1.1, p.pos.z, { count: 22, color: parseInt(th.color.slice(1), 16) || 0x63ecd2 });
       }
       G.audio?.play?.('skill_teleport');
-      G.ui?.toast?.(`${th.icon} Vaelith-Ritus „${th.riteName}“ gewirkt (10 Min. aktiv)!`, 4.0);
+      G.ui?.toast?.(t('msg.vaelith_rite', { icon: th.icon, name: riteName }), 4.0);
     });
   }
 

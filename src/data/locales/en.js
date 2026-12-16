@@ -73,8 +73,16 @@ export default {
   "pause": {
     "title": "Paused",
     "resume": "Resume",
+    "save": "Save Game",
+    "saved": "✓ Saved",
     "settings": "Settings",
-    "quit_title": "Save & Quit to Title"
+    "photo": "Photo Mode",
+    "admin": "Admin Suite (F9)",
+    "quit_title": "Save & Quit to Title",
+    "esc_hint": "Press Esc to resume",
+    "close_esc": "Close (Esc)",
+    "hero_meta": "{name} · Level {level}",
+    "world_meta": "{area} · {time} · Day {day}{phase}"
   },
   "quests_ui": {
     "bonds_text": "What you decide in the tales gets around. The villages repay it with better pay, the others with memory.",
@@ -1058,6 +1066,17 @@ export default {
         "report": "Bring the reading to Gerlach in Hallstein"
       }
     },
+    "stromfresser": {
+      "title": "What Drinks From the Stream",
+      "summary": "Gerlach's inkwell keeps creeping across his desk. Something huge is stirring beneath the Wendelauen.",
+      "description": "For days the ground in Hallstein has trembled just before dawn. Gerlach mapped the tremors: they do not scatter at random, they circle a crater to the southeast where the ember stream lies bare. Shepherds call it the Stream Maw.",
+      "completeText": "A burrower. An ordinary burrower, drinking from the stream for four hundred years. I will never again call anything too small to matter.",
+      "objectives": {
+        "reach": "Go to the crater at the Stream Maw",
+        "boss": "Strike the Stream Heart and defeat Ormrath",
+        "report": "Tell Gerlach what you saw"
+      }
+    },
     "fatherNotes": {
       "title": "Ulrek's Scattered Notes",
       "summary": "Your father left more than one letter. Gerlach has found hints of five more notes signed \"U.\".",
@@ -1814,6 +1833,7 @@ export default {
     }
   },
   "inventory": {
+    "temper_line": "✦ Lab Tempering +{n} (+{pct}%)",
     "hero": "Hero",
     "bag": "Inventory",
     "stash": "Stash",
@@ -3457,9 +3477,43 @@ export default {
       "essence": "Essence",
       "food": "Food",
       "gold": "Gold",
+      "wood": "Wood",
+      "stone": "Stone",
+      "iron": "Iron",
       "samples_tip": "Each of your animals yields one sample every 12 minutes, legendary and unique ones two. New animals and offspring add more.",
       "essence_tip": "Essence from the settlement and defeated enemies",
       "food_tip": "Food from the settlement"
+    },
+    "nav": {
+      "grp_beasts": "Beast & Gene Research",
+      "grp_realm": "Realm & Arcane Research",
+      "train_title": "Strengths & Rarity",
+      "train_sub": "Stats, Coat & Ascension",
+      "mutate_sub": "Study & Mastery",
+      "breed_title": "Focused Breeding",
+      "breed_sub": "Inheritance & Grade Boost",
+      "companion": "Companions",
+      "companion_sub": "Ally & Combat Pets",
+      "buildings": "Buildings",
+      "buildings_sub": "Settlement & Architecture",
+      "forge": "Weapons & Armor",
+      "forge_sub": "Tempering (+10) & Forge",
+      "spells": "Spells",
+      "spells_sub": "Class Skills & Arcana",
+      "vaelith": "Vaelith Magic",
+      "vaelith_sub": "Threads & Active Rites"
+    },
+    "global_emblem": {
+      "title": "Hallstein Research Laboratory",
+      "text": "Upgrade companions, settlement structures, equipment, spells, and the ancient magic of the Vaelith Weave — every breakthrough takes effect immediately in-game."
+    },
+    "rarity": {
+      "title": "Upgrade Rarity",
+      "text": "Elevate this creature’s rarity directly in the lab — boosting all core attributes, speed, and aura.",
+      "max_label": "{name} (Maximum)",
+      "preview_hint": "Hover the button for a live preview of upgraded stats and aura.",
+      "max_hint": "This creature has reached the highest rarity tier.",
+      "do": "Ascend to “{name}”"
     },
     "take": "Take samples ({n} ready)",
     "take_none": "Animals resting",
@@ -3521,7 +3575,14 @@ export default {
       "top": "Highest grade",
       "lower": "Lower to {n}",
       "remove": "Remove",
-      "more": "Unknown corners are revealed by an experiment."
+      "more": "Unknown corners are revealed by an experiment.",
+      "unknown_tag": "{name} (Undiscovered)",
+      "unknown_hint": "Research this mutation directly in the lab or discover it via an open experiment on this creature.",
+      "study_do": "Study Directly",
+      "mastery_title": "Mutation Mastery {cur} / V",
+      "mastery_desc": "Strengthens “{name}” across ALL your creatures by +{curPct}% (next rank: +{nextPct}%) + hero affinity.",
+      "improve_do": "Improve Mutation ({next})",
+      "mastery_max": "✓ Maximum Mastery"
     },
     "breed": {
       "pick_for": "Partner for {name}",
@@ -3552,7 +3613,144 @@ export default {
       "gen": "Generation {n}",
       "fresh_hit": "New mutation: {name}",
       "again": "Again",
-      "look": "View in bestiary"
+      "look": "View in bestiary",
+      "text_focus": "Crossbreeding with targeted mutation inheritance: pick a parent mutation to pass it on at 100% chance or raise its grade.",
+      "focus_title": "Targeted Mutation Inheritance",
+      "focus_random": "Random (Default)",
+      "boost_max": "Maximum grade (V) is fully preserved",
+      "boost_do": "Boost grade on inheritance ({cur} → {next})",
+      "boost_hint": "Elevates the targeted mutation by +1 grade (+3 samples, +18 essence).",
+      "tag_boost": "100% · Grade +1",
+      "tag_focus": "100% (Focused)"
+    },
+    "common": {
+      "research_rank": "Research Rank {rank}",
+      "done_tag": "✓ Fully Researched"
+    },
+    "companion": {
+      "title": "Companion Research & Training",
+      "text": "Every breakthrough here permanently strengthens both your combat ally (Key B) and your active companion beast.",
+      "sum_dmg": "⚔️ +{n}% Damage",
+      "sum_life": "❤️ +{n}% Life",
+      "sum_armor": "🛡️ +{n}% Armor",
+      "sum_cdr": "⚡ −{n}% Cooldown",
+      "sum_loot": "🧭 +{n} m Pickup",
+      "nodes": {
+        "might": { "name": "Battle Instinct", "desc": "+7% Damage for allies & companion beasts" },
+        "vitality": { "name": "Toughness & Bond", "desc": "+8% Max Life & +6% Healing for companions" },
+        "armor": { "name": "Warded Plating", "desc": "+4% Armor & Resistances for companions" },
+        "cadence": { "name": "Combat Cadence", "desc": "−5% Cooldown & +8% Energy Regen" },
+        "forage": { "name": "Keen Scent & Spoils", "desc": "+3 m Pickup Radius & +4% Magic Find" }
+      }
+    },
+    "buildings": {
+      "title": "Building & Settlement Research",
+      "text": "Improve masonry, yield cycles, defenses, and morale across all structures in Hallstein and the Wendelauen.",
+      "sum_prod": "🪵 +{n}% Yield",
+      "sum_gold": "💰 +{n}% Town Gold",
+      "sum_safety": "🏰 +{n} Safety",
+      "sum_morale": "🌿 +{n} Morale",
+      "nodes": {
+        "harvest": { "name": "Workshop Efficiency", "desc": "+8% Resource yield per settlement cycle" },
+        "trade": { "name": "Trade Logistics", "desc": "+10% Settlement Gold & +4% Gold Find" },
+        "fortress": { "name": "Fortification & Ward", "desc": "+6 Settlement Safety & +4% Hero Armor" },
+        "harmony": { "name": "Healing Gardens & Morale", "desc": "+4 Settlement Morale & +18 Hero Max Life" },
+        "mastery": { "name": "Architectural Mastery", "desc": "+5% Experience Gain & +4% Overall Damage" }
+      }
+    },
+    "forge": {
+      "title": "Temper Weapons & Armor (+1 to +10)",
+      "text": "Each temper tier raises weapon base damage by +6% and armor plus affixes of equipped gear by +5% — permanently saved.",
+      "empty": "Equip weapons or armor in your Inventory (I) to temper them here.",
+      "stat_dmg": "Damage: {min}–{max} ({dps} DPS)",
+      "stat_armor": "Armor: {val}",
+      "stat_item": "Level {lvl} · {n} Affixes",
+      "sharpen_do": "Sharpen to +{n}",
+      "temper_do": "Temper to +{n}",
+      "max_tag": "✓ +{max} Masterwork",
+      "global_title": "Global Smithing Mastery",
+      "global_text": "Permanent mastery across all weapon and armor classes.",
+      "nodes": {
+        "weapons": { "name": "Bladesmith Artistry", "desc": "+4% Weapon Damage & +3% Critical Damage" },
+        "armor": { "name": "Armor Tempering", "desc": "+5% Armor & +2% All Resistances" }
+      },
+      "slots": {
+        "weapon": "Main Hand",
+        "offhand": "Off-Hand",
+        "helm": "Helm",
+        "chest": "Chest Armor",
+        "gloves": "Gloves",
+        "boots": "Boots",
+        "belt": "Belt",
+        "amulet": "Amulet",
+        "ring1": "Ring I",
+        "ring2": "Ring II"
+      }
+    },
+    "spells": {
+      "title": "Spell & Skill Research",
+      "text": "Raise individual class skill ranks directly in the lab (+1 true skill rank per research tier) and master arcane foundations.",
+      "rank_line": "{name} · Rank {rank}",
+      "sub_line": "Lab Research: +{rk} Rank (max +5) · Element: {elem}",
+      "do": "Research Spell to +{n}",
+      "max_tag": "✓ Master Rank (V)",
+      "global_title": "Arcane Spell Studies",
+      "elem": {
+        "physical": "Physical",
+        "fire": "Fire",
+        "frost": "Frost",
+        "lightning": "Lightning",
+        "shadow": "Shadow"
+      },
+      "nodes": {
+        "power": { "name": "Arcane Amplification", "desc": "+4% Elemental & Spell Damage" },
+        "cdr": { "name": "Vein Acceleration", "desc": "+3% Cooldown Reduction & +3% Cast Speed" },
+        "flow": { "name": "Wellspring Capacity", "desc": "+10 Max Resource & +6% Resource Gain" }
+      }
+    },
+    "vaelith": {
+      "title": "Magic of the Vaelith Weave",
+      "text": "Decipher the five threads of Vaelith for permanent passive power — and invoke unlocked resonance rites here as 10-minute blessings on your hero.",
+      "level_line": "{name} · Tier {cur} / V",
+      "passive_line": "Passive: {desc}",
+      "rite_line": "Rite “{rite}”: {desc}",
+      "active_line": "✦ Rite active — {time} min remaining",
+      "research_do": "Study Thread ({next})",
+      "max_tag": "✓ Thread Deciphered",
+      "renew_do": "Renew Rite",
+      "cast_do": "Invoke Vaelith Rite",
+      "threads": {
+        "glut": {
+          "name": "Ember Core",
+          "rite": "Blessing of the Ember",
+          "passive": "+4% Fire Damage & +2% Crit Chance per rank",
+          "rite_desc": "10 min active buff: kindles inner fire (+Damage, +Fire Damage, +Crit)"
+        },
+        "schleier": {
+          "name": "Veil Current",
+          "rite": "Mantle of the Veil",
+          "passive": "+3% Move Speed & +2% All Resistances per rank",
+          "rite_desc": "10 min active buff: wraps you in a protective veil (+Speed, +Damage Reduction, +Armor)"
+        },
+        "resonanz": {
+          "name": "Vein Resonance",
+          "rite": "Flow of the Weave",
+          "passive": "+5% Resource Gain & +2% Cooldown Reduction per rank",
+          "rite_desc": "10 min active buff: accelerates casting & flow (+Resource Gain, +CDR, +Cast Speed)"
+        },
+        "tiefe": {
+          "name": "Will of the Deep",
+          "rite": "Heart of Uldrun",
+          "passive": "+25 Max Life & +1.5 Life/s per rank",
+          "rite_desc": "10 min active buff: fortifies blood & endurance (+Max Life %, +Regeneration, +Life Steal)"
+        },
+        "geflecht": {
+          "name": "Weave Harmony",
+          "rite": "Eye of the Weave",
+          "passive": "+5% Experience & +5% Magic Find per rank",
+          "rite_desc": "10 min active buff: draws knowledge & treasure to you (+XP, +Magic Find, +Gold Find)"
+        }
+      }
     },
     "or": " or ",
     "why": {
@@ -3560,6 +3758,24 @@ export default {
       "essence": "Not enough essence",
       "food": "Not enough food",
       "gold": "Not enough gold",
+      "wood": "Not enough wood",
+      "stone": "Not enough stone",
+      "iron": "Not enough iron",
+      "rarity_max": "Highest rarity (Unique) reached",
+      "need_know": "Requires Species Knowledge Tier {n}",
+      "mut_known": "Mutation already researched",
+      "mut_first": "Research this mutation first",
+      "mut_master_max": "Maximum mastery (V) reached",
+      "unknown_branch": "Unknown research branch",
+      "max_level": "Maximum rank reached",
+      "no_equip": "No item equipped",
+      "temper_max": "Maximum tempering (+{max}) reached",
+      "unknown_spell": "Unknown spell",
+      "spell_max": "Master rank (V) reached",
+      "unknown_thread": "Unknown Vaelith thread",
+      "thread_max": "Thread fully deciphered (V)",
+      "unknown_rite": "Unknown rite",
+      "need_thread1": "Research Tier I of this thread first",
       "master": "You know this species inside out.",
       "max": "Highest rank reached",
       "know": "Needs knowledge {n} of this species",
@@ -3578,7 +3794,18 @@ export default {
     "msg": {
       "samples": "{n} samples gained",
       "discovered": "Discovered: {name}",
-      "know": "{name}: research level {n}"
+      "know": "{name}: research level {n}",
+      "mut_studied": "Mutation researched: {name}",
+      "mut_mastery": "{name} mastery improved to rank {n}!",
+      "companion": "Companion research “{name}” improved to rank {n}!",
+      "building": "Building research “{name}” improved to rank {n}!",
+      "forge": "Forge research “{name}” improved to rank {n}!",
+      "sharpened": "{name} sharpened to +{n}!",
+      "tempered": "{name} tempered to +{n}!",
+      "spell": "Spell “{name}” researched to rank {n} (+1 skill rank)!",
+      "spell_global": "Arcane study “{name}” improved to rank {n}!",
+      "vaelith": "Vaelith thread “{name}” studied to tier {n}!",
+      "vaelith_rite": "{icon} Vaelith Rite “{name}” invoked (active for 10 min)!"
     }
   }
 };

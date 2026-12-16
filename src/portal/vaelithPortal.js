@@ -19,45 +19,59 @@ import { vaelithWeatherFX } from './vaelithWeatherFX.js';
 import { VaelithWikiController } from './vaelithWiki.js';
 import { VaelithArchitectController, ARCHITECT_MODULES } from './vaelithArchitectPage.js';
 import { VaelithContributeController } from './vaelithContribute.js';
-import { VAELITH_WORLD_ZONES, renderWorldZoneSubpage, findZone, questsOf } from './vaelithWorldZones.js';
+import { VAELITH_WORLD_ZONES, renderWorldZoneSubpage, findZone, questsOf, localizeZone } from './vaelithWorldZones.js';
 import { vaelithShowcase, SHOWCASE_PAGES } from './vaelithShowcase.js';
 import { authManager } from '../auth/authManager.js';
-import portalDe from '../data/locales/de.js';
 import { itemCatalogue } from '../core/catalog/itemCatalogue.js';
 import { questCatalogue } from '../core/catalog/questCatalogue.js';
 import { npcCatalogue } from '../core/catalog/npcCatalogue.js';
 import { setArtVars } from '../ui/inventory/panelStyle.js';
 
+const tp = (k, v) => vaelithI18n.tp(k, v);
+const L = (v) => vaelithI18n.loc(v);
+
 export const HERO_SLIDES = [
   {
     id: 'slide_awakening',
-    chapter: 'DIE CHRONIK DES ERWACHENS',
-    title: 'Der Funke zweier Welten',
-    narrative: 'Du schlägst die Augen auf, als der Donner über das verfallene Dach des Hauses deiner Mutter rollt. Regen prasselt gegen das brüchige Holz, doch in deiner Hand pulsiert ein fremdartiges Licht. Das Amulett aus Basalt und Bernstein, das dein Vater vor seinem Verschwinden zurückließ, erwacht zum ersten Mal zum Leben. Ein uralter Schleier reißt auf.',
+    chapter: { de: 'DIE CHRONIK DES ERWACHENS', en: 'THE CHRONICLE OF AWAKENING' },
+    title: { de: 'Der Funke zweier Welten', en: 'The Spark of Two Worlds' },
+    narrative: {
+      de: 'Du schlägst die Augen auf, als der Donner über das verfallene Dach des Hauses deiner Mutter rollt. Regen prasselt gegen das brüchige Holz, doch in deiner Hand pulsiert ein fremdartiges Licht. Das Amulett aus Basalt und Bernstein, das dein Vater vor seinem Verschwinden zurückließ, erwacht zum ersten Mal zum Leben. Ein uralter Schleier reißt auf.',
+      en: 'You open your eyes as thunder rolls across the worn roof of your mother’s cottage. Rain lashes the timber, yet a strange radiance pulses inside your palm. The basalt-and-amber amulet your father left behind awakens for the first time — and an ancient veil begins to part.',
+    },
     bgImage: 'assets/portal/hero_veil.jpg',
     weatherMode: 'thunderstorm',
   },
   {
     id: 'slide_overworld_call',
-    chapter: 'DIE GRAUEN FELDER',
-    title: 'Der Pfad durch die Glut',
-    narrative: 'Draußen vor den Toren von Hallstein weht der Wind goldenen Blütenstaub und verwehten Sand über die alten Grenzsteine. Die Wächter sprechen von Monstern und verbotenem Boden – doch jeder Schritt, den du setzt, lässt die im Boden verborgenen Leitungen summen. Du bist kein gewöhnlicher Wanderer; dein Blut ruft die schlummernden Resonanzknoten wach.',
+    chapter: { de: 'DIE WENDELAUEN', en: 'THE WENDELAUEN' },
+    title: { de: 'Der Pfad durch die Glut', en: 'The Path Through the Embers' },
+    narrative: {
+      de: 'Draußen vor den Toren von Hallstein weht der Wind goldenen Blütenstaub und verwehten Sand über die alten Grenzsteine. Die Wächter sprechen von Monstern und verbotenem Boden – doch jeder Schritt, den du setzt, lässt die im Boden verborgenen Leitungen summen. Du bist kein gewöhnlicher Wanderer; dein Blut ruft die schlummernden Resonanzknoten wach.',
+      en: 'Beyond the gates of Hallstein, wind sweeps golden pollen and drifting ash across the ancient border stones. The watchmen speak of monsters and forbidden ground — yet every step you take makes the conduits buried beneath the earth hum. You are no ordinary traveler; your blood calls the dormant resonance nodes awake.',
+    },
     bgImage: 'assets/portal/overworld.jpg',
     weatherMode: 'sunlit_pollen',
   },
   {
     id: 'slide_depths',
-    chapter: 'DIE STADT UNTER DEM STEIN',
-    title: 'Die Lampen von Uldrun',
-    narrative: 'Jenseits der stillen Station öffnet sich die Kristallhalle von Uldrun. Die Stadt unter dem Stein bleibt nur hell, weil ihre Bewohner reihum singen – doch seit zwei Jahrzehnten fehlt eine Stimme. Hier regierte einst König Ulrek, dein Vater, bevor er nach oben ging, um eine Brücke zwischen Himmel und Tiefe zu finden.',
+    chapter: { de: 'DIE STADT UNTER DEM STEIN', en: 'THE CITY BENEATH THE STONE' },
+    title: { de: 'Die Lampen von Uldrun', en: 'The Lamps of Uldrun' },
+    narrative: {
+      de: 'Jenseits der stillen Station öffnet sich die Kristallhalle von Uldrun. Die Stadt unter dem Stein bleibt nur hell, weil ihre Bewohner reihum singen – doch seit zwei Jahrzehnten fehlt eine Stimme. Hier regierte einst König Ulrek, dein Vater, bevor er nach oben ging, um eine Brücke zwischen Himmel und Tiefe zu finden.',
+      en: 'Beyond the Silent Station opens the Crystal Hall of Uldrun. The city beneath the stone stays bright only because its people take turns singing — yet for twenty years one voice has been missing. Here ruled King Ulrek, your father, before ascending in search of a bridge between sky and deep.',
+    },
     bgImage: 'assets/portal/underworld.jpg',
     weatherMode: 'underworld_embers',
   },
   {
     id: 'slide_weave_destiny',
-    chapter: 'DAS NEUE ZEITALTER',
-    title: 'Die Architekten der Zukunft',
-    narrative: 'Wenn die sieben Resonanzstufen des Vaelith-Geflechts ineinandergreifen, schwindet der Bruch der Jahrhunderte. Städte wachsen empor, wo zuvor nur Trümmer lagen. Du stehst an der Schwelle, die beiden Zivilisationen zu vereinen – nicht als Bezwinger, sondern als Baumeister eines neuen Reiches.',
+    chapter: { de: 'DAS NEUE ZEITALTER', en: 'THE NEW AGE' },
+    title: { de: 'Die Architekten der Zukunft', en: 'The Architects of Tomorrow' },
+    narrative: {
+      de: 'Wenn die sieben Resonanzstufen des Vaelith-Geflechts ineinandergreifen, schwindet der Bruch der Jahrhunderte. Städte wachsen empor, wo zuvor nur Trümmer lagen. Du stehst an der Schwelle, die beiden Zivilisationen zu vereinen – nicht als Bezwinger, sondern als Baumeister eines neuen Reiches.',
+      en: 'When the seven resonance stages of the Vaelith Weave interlock, the fracture of centuries yields. Cities rise where only ruins stood. You stand at the threshold to reunite both civilizations — not as a conqueror, but as the architect of a new realm.',
+    },
     bgImage: 'assets/portal/weave.jpg',
     weatherMode: 'weave_synapse',
   },
@@ -465,52 +479,52 @@ class VaelithPortalApp {
             <ul class="v-nav-menu" id="portal-nav-menu">
               <li>
                 <a href="#/awakening" class="v-nav-link ${this.activeSection === 'awakening' ? 'active' : ''}" data-nav="awakening">
-                  <span class="v-nav-link-main">${vaelithI18n.tp('nav.awakening')}</span>
-                  <span class="v-nav-link-sub">Hauptseite & Story</span>
+                  <span class="v-nav-link-main">${tp('nav.awakening')}</span>
+                  <span class="v-nav-link-sub">${tp('nav.awakening.sub')}</span>
                 </a>
               </li>
               <li>
                 <a href="#/world" class="v-nav-link ${this.activeSection === 'world' ? 'active' : ''}" data-nav="world">
-                  <span class="v-nav-link-main">${vaelithI18n.tp('nav.world')}</span>
-                  <span class="v-nav-link-sub">Zonen & Regionen</span>
+                  <span class="v-nav-link-main">${tp('nav.world')}</span>
+                  <span class="v-nav-link-sub">${tp('nav.world.sub')}</span>
                 </a>
               </li>
               <li class="vs-nav-item">
                 <a href="#/spiel" class="v-nav-link ${this.activeSection === 'spiel' ? 'active' : ''}" data-nav="spiel">
-                  <span class="v-nav-link-main">The Game</span>
-                  <span class="v-nav-link-sub">Alles über das Spiel ▾</span>
+                  <span class="v-nav-link-main">${tp('nav.game')}</span>
+                  <span class="v-nav-link-sub">${tp('nav.game.sub')}</span>
                 </a>
                 <div class="vs-nav-drop">
-                  <a href="#/spiel" class="vs-nav-drop-all">🎮 Übersicht: Das Spiel</a>
-                  ${SHOWCASE_PAGES.map((p) => `<a href="#/spiel/${p.id}"><span>${p.icon}</span>${p.nav}</a>`).join('')}
+                  <a href="#/spiel" class="vs-nav-drop-all">🎮 ${tp('nav.game.all')}</a>
+                  ${SHOWCASE_PAGES.map((p) => `<a href="#/spiel/${p.id}"><span>${p.icon}</span>${L(p.nav)}</a>`).join('')}
                 </div>
               </li>
               <li>
                 <a href="#/archives" class="v-nav-link ${this.activeSection === 'archives' ? 'active' : ''}" data-nav="archives">
-                  <span class="v-nav-link-main">${vaelithI18n.tp('nav.archives')}</span>
-                  <span class="v-nav-link-sub">Die Wiki</span>
+                  <span class="v-nav-link-main">${tp('nav.archives')}</span>
+                  <span class="v-nav-link-sub">${tp('nav.archives.sub')}</span>
                 </a>
               </li>
               <li class="vs-nav-item">
                 <a href="#/architect" class="v-nav-link ${this.activeSection === 'architect' ? 'active' : ''}" data-nav="architect">
-                  <span class="v-nav-link-main">${vaelithI18n.tp('nav.architect')}</span>
-                  <span class="v-nav-link-sub">Editoren & Demos ▾</span>
+                  <span class="v-nav-link-main">${tp('nav.architect')}</span>
+                  <span class="v-nav-link-sub">${tp('nav.architect.sub')}</span>
                 </a>
                 <div class="vs-nav-drop">
-                  <a href="#/architect" class="vs-nav-drop-all">🏛️ Übersicht: The Architect</a>
-                  ${ARCHITECT_MODULES.map((m) => `<a href="#/architect/${m.id}"><span>${m.icon}</span>${m.title}<small>Demo</small></a>`).join('')}
+                  <a href="#/architect" class="vs-nav-drop-all">🏛️ ${tp('nav.architect.all')}</a>
+                  ${ARCHITECT_MODULES.map((m) => `<a href="#/architect/${m.id}"><span>${m.icon}</span>${L(m.title)}<small>${tp('nav.architect.demo')}</small></a>`).join('')}
                 </div>
               </li>
               <li>
                 <a href="#/contribute" class="v-nav-link ${this.activeSection === 'contribute' ? 'active' : ''}" data-nav="contribute">
-                  <span class="v-nav-link-main">Mithelfen</span>
-                  <span class="v-nav-link-sub">Content erstellen</span>
+                  <span class="v-nav-link-main">${tp('nav.contribute')}</span>
+                  <span class="v-nav-link-sub">${tp('nav.contribute.sub')}</span>
                 </a>
               </li>
               <li>
                 <a href="#/sanctuary" class="v-nav-link ${this.activeSection === 'sanctuary' ? 'active' : ''}" data-nav="sanctuary">
-                  <span class="v-nav-link-main">The Sanctuary</span>
-                  <span class="v-nav-link-sub">Multiplayer</span>
+                  <span class="v-nav-link-main">${tp('nav.sanctuary')}</span>
+                  <span class="v-nav-link-sub">${tp('nav.sanctuary.sub')}</span>
                 </a>
               </li>
             </ul>
@@ -520,19 +534,19 @@ class VaelithPortalApp {
             <!-- 1. "Spiel starten" Button (vor dem Profil/Login) -->
             <button class="v-btn-launch" id="btn-open-launch-modal">
               <span>⚔️</span>
-              <span>${vaelithI18n.tp('nav.launch_game')}</span>
+              <span>${tp('nav.launch_game')}</span>
             </button>
 
             <!-- 2. Profil oder Login-Button ganz rechts außen -->
             ${user ? `
               <div class="v-header-profile-wrap">
-                <button class="v-profile-badge-btn" id="btn-toggle-profile" title="Spielerprofil & Account öffnen">
+                <button class="v-profile-badge-btn" id="btn-toggle-profile" title="${tp('nav.profile.tip')}">
                   <div class="v-pbb-avatar-frame">
                     <img src="${user?.discord?.avatar || 'assets/icons/portraits/portrait_ironclad.png'}" alt="Avatar" class="v-pbb-avatar" />
                   </div>
                   <div class="v-pbb-meta">
                     <span class="v-pbb-name">${user.displayName || user.username}</span>
-                    <span class="v-pbb-role">${user.role || 'Wanderer'}</span>
+                    <span class="v-pbb-role">${user.role || tp('nav.profile.wanderer')}</span>
                   </div>
                   <span class="v-pbb-arrow">▾</span>
                 </button>
@@ -545,7 +559,7 @@ class VaelithPortalApp {
                     </div>
                     <div>
                       <h4 class="v-pfo-name">${user.displayName || user.username}</h4>
-                      <span class="v-pfo-badge">Rang: ${user.role || 'Wanderer'}</span>
+                      <span class="v-pfo-badge">${tp('nav.profile.rank')}: ${user.role || tp('nav.profile.wanderer')}</span>
                       <div class="v-pfo-sub">ID: ${user.id.slice(0, 10)}...</div>
                     </div>
                   </div>
@@ -553,34 +567,34 @@ class VaelithPortalApp {
                   <div class="v-pfo-body">
                     <div class="v-pfo-discord-status ${isDiscordLinked ? 'linked' : ''}">
                       <span>💬 Discord:</span>
-                      <strong>${isDiscordLinked ? `@${user.discord.username}` : 'Nicht verknüpft'}</strong>
+                      <strong>${isDiscordLinked ? `@${user.discord.username}` : tp('nav.profile.not_linked')}</strong>
                     </div>
 
                     <div class="v-pfo-links">
                       <a href="#/architect" class="v-pfo-link" onclick="window.vaelithPortal.navigateTo('architect'); window.vaelithPortal.closeProfileFlyout();">
                         <span>🏛️</span>
-                        <span>3D-Studio & Eigene Baupläne</span>
+                        <span>${tp('nav.profile.studio')}</span>
                       </a>
                       <a href="#/archives" class="v-pfo-link" onclick="window.vaelithPortal.navigateTo('archives'); window.vaelithPortal.closeProfileFlyout();">
                         <span>📖</span>
-                        <span>Wissensarchiv & Lesezeichen</span>
+                        <span>${tp('nav.profile.wiki')}</span>
                       </a>
                       <a href="#/sanctuary" class="v-pfo-link" onclick="window.vaelithPortal.navigateTo('sanctuary'); window.vaelithPortal.closeProfileFlyout();">
                         <span>🏰</span>
-                        <span>The Sanctuary (Multiplayer)</span>
+                        <span>${tp('nav.profile.sanctuary')}</span>
                       </a>
                     </div>
                   </div>
 
                   <div class="v-pfo-footer">
-                    <button class="v-btn-secondary v-btn-sm" id="btn-flyout-logout" style="width:100%; justify-content:center;">Abmelden</button>
+                    <button class="v-btn-secondary v-btn-sm" id="btn-flyout-logout" style="width:100%; justify-content:center;">${tp('nav.logout')}</button>
                   </div>
                 </div>
               </div>
             ` : `
-              <button type="button" class="v-btn-login-header" id="btn-login-header" title="Anmelden oder Konto erstellen">
+              <button type="button" class="v-btn-login-header" id="btn-login-header" title="${tp('nav.login.tip')}">
                 <span>🔑</span>
-                <span>Anmelden</span>
+                <span>${tp('nav.login')}</span>
               </button>
             `}
 
@@ -600,17 +614,15 @@ class VaelithPortalApp {
     const isSound = vaelithTheme.isSoundEnabled();
 
     return `
-      <aside class="v-portal-floating-controls" id="v-portal-floating-controls" aria-label="Portal Einstellungen">
-        <!-- Sprachauswahl -->
-        <button class="v-pfc-btn" id="btn-toggle-lang" title="Sprache wechseln (DE / EN)">
+      <aside class="v-portal-floating-controls" id="v-portal-floating-controls" aria-label="Portal Settings">
+        <button class="v-pfc-btn" id="btn-toggle-lang" title="${tp('nav.lang.tip')}">
           <span class="v-pfc-icon">🌐</span>
           <span class="v-pfc-label">${lang.toUpperCase()}</span>
         </button>
 
-        <!-- Themewahl als echtes Dropdown -->
-        <div class="v-pfc-theme-wrap" title="Portal-Design / Farbthema wählen">
+        <div class="v-pfc-theme-wrap" title="${tp('nav.theme.tip')}">
           <span class="v-pfc-icon">🎨</span>
-          <select class="v-pfc-theme-select" id="sel-portal-theme" aria-label="Theme wählen">
+          <select class="v-pfc-theme-select" id="sel-portal-theme" aria-label="${tp('nav.theme.label')}">
             ${THEMES.map(t => `
               <option value="${t.id}" ${t.id === currentTheme ? 'selected' : ''}>
                 ${t.name}
@@ -619,10 +631,9 @@ class VaelithPortalApp {
           </select>
         </div>
 
-        <!-- Tonsteuerung -->
-        <button class="v-pfc-btn ${isSound ? 'active' : ''}" id="btn-toggle-sound" title="${isSound ? 'Ton ausschalten' : 'Hintergrund-Klangteppich aktivieren'}">
+        <button class="v-pfc-btn ${isSound ? 'active' : ''}" id="btn-toggle-sound" title="${isSound ? tp('nav.sound.tip_on') : tp('nav.sound.tip_off')}">
           <span class="v-pfc-icon">${isSound ? '🔊' : '🔇'}</span>
-          <span class="v-pfc-label">${isSound ? 'Ton An' : 'Ton Aus'}</span>
+          <span class="v-pfc-label">${isSound ? tp('nav.sound.on') : tp('nav.sound.off')}</span>
         </button>
       </aside>
     `;
@@ -677,20 +688,20 @@ class VaelithPortalApp {
 
           <!-- Discrete Chapter Marker directly beneath title -->
           <div class="v-hero-chapter-line">
-            <span class="v-hero-chapter-txt" id="v-hero-chapter-txt">${slide.chapter}</span>
+            <span class="v-hero-chapter-txt" id="v-hero-chapter-txt">${L(slide.chapter)}</span>
             <span class="v-hero-chapter-sep">·</span>
-            <span class="v-hero-story-title" id="v-hero-story-title">${slide.title}</span>
+            <span class="v-hero-story-title" id="v-hero-story-title">${L(slide.title)}</span>
           </div>
 
           <!-- Pure, Subtle Story Narrative (Discreet, seamlessly embedded) -->
           <div class="v-hero-story-container" id="v-hero-story-container">
-            <p class="v-hero-narrative" id="v-hero-narrative">${slide.narrative}</p>
+            <p class="v-hero-narrative" id="v-hero-narrative">${L(slide.narrative)}</p>
           </div>
         </div>
 
         <!-- Minimalist Navigation Arrows & Progress - Anchored near bottom edge -->
         <div class="v-hero-slideshow-nav">
-          <button class="v-slide-arrow-btn" id="v-slide-prev" title="Vorheriges Kapitel" aria-label="Vorheriges Kapitel">
+          <button class="v-slide-arrow-btn" id="v-slide-prev" title="${tp('hero.prev')}" aria-label="${tp('hero.prev')}">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <div class="v-slide-counter" id="v-slide-counter">
@@ -698,7 +709,7 @@ class VaelithPortalApp {
             <span class="v-sc-sep">/</span>
             <span class="v-sc-total">${HERO_SLIDES.length}</span>
           </div>
-          <button class="v-slide-arrow-btn" id="v-slide-next" title="Nächstes Kapitel" aria-label="Nächstes Kapitel">
+          <button class="v-slide-arrow-btn" id="v-slide-next" title="${tp('hero.next')}" aria-label="${tp('hero.next')}">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
@@ -746,9 +757,9 @@ class VaelithPortalApp {
     const narEl = document.getElementById('v-hero-narrative');
     const counterCur = document.querySelector('.v-sc-current');
 
-    if (chapterEl) chapterEl.textContent = slide.chapter;
-    if (titleEl) titleEl.textContent = slide.title;
-    if (narEl) narEl.textContent = slide.narrative;
+    if (chapterEl) chapterEl.textContent = L(slide.chapter);
+    if (titleEl) titleEl.textContent = L(slide.title);
+    if (narEl) narEl.textContent = L(slide.narrative);
     if (counterCur) counterCur.textContent = String(this.currentSlideIndex + 1);
 
     // Switch real-time weather FX mode
@@ -775,88 +786,65 @@ class VaelithPortalApp {
     return `
       <section class="v-world-section" id="sec-world">
         <div class="v-container">
-          <!-- Dignified, compact section header without sprawling 5-line clutter -->
           <div class="v-section-head v-section-head-compact">
-            <div class="v-eyebrow">ARDUN & ULDRUN · ATLAS DER ZWEI WELTEN</div>
-            <h2 class="v-title-monumental v-title-compact">Die Reiche von Vaelith</h2>
-            <p class="v-lead-text">
-              Zwei getrennte Zivilisationen, verbunden durch ein uraltes Geflecht. Wähle eine Weltansicht als Hauptkategorie oder erkunde direkt die regionalen Zonen.
-            </p>
+            <div class="v-eyebrow">${tp('world.eyebrow')}</div>
+            <h2 class="v-title-monumental v-title-compact">${tp('world.title')}</h2>
+            <p class="v-lead-text">${tp('world.lead')}</p>
           </div>
 
-          <!-- THE TWO PRIMARY WORLD REALITIES AS INTERACTIVE MAIN CATEGORIES -->
           <div class="v-duality-main-row">
-            <!-- 1. Oberwelt Card (Hauptkategorie) -->
             <div
               class="v-duality-main-card ${this.worldRealmFilter === 'oberwelt' ? 'selected' : ''}"
               onclick="window.vaelithPortal.setRealmFilter('${this.worldRealmFilter === 'oberwelt' ? 'all' : 'oberwelt'}')"
             >
               <div class="v-dmc-bg" style="background-image: linear-gradient(180deg, rgba(13,12,11,0.2) 0%, rgba(13,12,11,0.94) 100%), url('assets/portal/overworld.jpg');"></div>
               <div class="v-dmc-content">
-                <div class="v-dmc-badge">☀️ HAUPTKATEGORIE: OBERWELT</div>
-                <h3 class="v-dmc-title">Ardun · Sonnenglanz & Bollwerk</h3>
-                <p class="v-dmc-desc">
-                  Die Provinzen der Oberwelt mit Burg Hallstein, den Wendelauen, dem Klangturm und Schauplätzen vom Welkmoor bis Stillfurt. Geprägt von Fachwerk, Quaderstein und wärmenden Schmiedefeuern.
-                </p>
+                <div class="v-dmc-badge">${tp('world.over.badge')}</div>
+                <h3 class="v-dmc-title">${tp('world.over.title')}</h3>
+                <p class="v-dmc-desc">${tp('world.over.desc')}</p>
                 <div class="v-dmc-footer">
-                  <span class="v-dmc-count">🏛️ ${oberweltZones.length} Regionen</span>
-                  <span class="v-dmc-action">${this.worldRealmFilter === 'oberwelt' ? '✓ Filter aktiv (Klick zum Lösen)' : 'Regionen filtern →'}</span>
+                  <span class="v-dmc-count">🏛️ ${tp('world.regions_count', { n: oberweltZones.length })}</span>
+                  <span class="v-dmc-action">${this.worldRealmFilter === 'oberwelt' ? tp('world.filter_active') : tp('world.filter_cta')}</span>
                 </div>
               </div>
             </div>
 
-            <!-- 2. Unterwelt Card (Hauptkategorie) -->
             <div
               class="v-duality-main-card ${this.worldRealmFilter === 'unterwelt' ? 'selected' : ''}"
               onclick="window.vaelithPortal.setRealmFilter('${this.worldRealmFilter === 'unterwelt' ? 'all' : 'unterwelt'}')"
             >
               <div class="v-dmc-bg" style="background-image: linear-gradient(180deg, rgba(13,12,11,0.2) 0%, rgba(13,12,11,0.94) 100%), url('assets/portal/underworld.jpg');"></div>
               <div class="v-dmc-content">
-                <div class="v-dmc-badge">🔥 HAUPTKATEGORIE: UNTERWELT</div>
-                <h3 class="v-dmc-title">Uldrun · Kristallhalle & Tiefenwerke</h3>
-                <p class="v-dmc-desc">
-                  Die Stadt unter dem Stein: Erzhalden, Königshallen, Kristallschmieden und Tiefenwerke, verbunden durch ein Netz alter Stationen. Davor die Schwelle – Archiv, Glutschächte und die stille Station.
-                </p>
+                <div class="v-dmc-badge">${tp('world.under.badge')}</div>
+                <h3 class="v-dmc-title">${tp('world.under.title')}</h3>
+                <p class="v-dmc-desc">${tp('world.under.desc')}</p>
                 <div class="v-dmc-footer">
-                  <span class="v-dmc-count">🔮 ${unterweltZones.length} Regionen</span>
-                  <span class="v-dmc-action">${this.worldRealmFilter === 'unterwelt' ? '✓ Filter aktiv (Klick zum Lösen)' : 'Regionen filtern →'}</span>
+                  <span class="v-dmc-count">🔮 ${tp('world.regions_count', { n: unterweltZones.length })}</span>
+                  <span class="v-dmc-action">${this.worldRealmFilter === 'unterwelt' ? tp('world.filter_active') : tp('world.filter_cta')}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Fine-Grained Subcategory Filter Pills -->
           <div class="v-world-filter-bar">
-            <button
-              class="v-world-filter-btn ${this.worldRealmFilter === 'all' ? 'active' : ''}"
-              onclick="window.vaelithPortal.setRealmFilter('all')"
-            >
-              🌍 Alle Regionen (${VAELITH_WORLD_ZONES.length})
+            <button class="v-world-filter-btn ${this.worldRealmFilter === 'all' ? 'active' : ''}" onclick="window.vaelithPortal.setRealmFilter('all')">
+              ${tp('world.pill.all', { n: VAELITH_WORLD_ZONES.length })}
             </button>
-            <button
-              class="v-world-filter-btn ${this.worldRealmFilter === 'oberwelt' ? 'active' : ''}"
-              onclick="window.vaelithPortal.setRealmFilter('oberwelt')"
-            >
-              ☀️ Nur Oberwelt (${oberweltZones.length})
+            <button class="v-world-filter-btn ${this.worldRealmFilter === 'oberwelt' ? 'active' : ''}" onclick="window.vaelithPortal.setRealmFilter('oberwelt')">
+              ${tp('world.pill.over', { n: oberweltZones.length })}
             </button>
-            <button
-              class="v-world-filter-btn ${this.worldRealmFilter === 'unterwelt' ? 'active' : ''}"
-              onclick="window.vaelithPortal.setRealmFilter('unterwelt')"
-            >
-              🔥 Nur Unterwelt (${VAELITH_WORLD_ZONES.filter(z => z.realm === 'unterwelt').length})
+            <button class="v-world-filter-btn ${this.worldRealmFilter === 'unterwelt' ? 'active' : ''}" onclick="window.vaelithPortal.setRealmFilter('unterwelt')">
+              ${tp('world.pill.under', { n: VAELITH_WORLD_ZONES.filter(z => z.realm === 'unterwelt').length })}
             </button>
-            <button
-              class="v-world-filter-btn ${this.worldRealmFilter === 'vaelith' ? 'active' : ''}"
-              onclick="window.vaelithPortal.setRealmFilter('vaelith')"
-            >
-              ✨ Schwelle & Geflecht (${VAELITH_WORLD_ZONES.filter(z => z.realm === 'vaelith').length})
+            <button class="v-world-filter-btn ${this.worldRealmFilter === 'vaelith' ? 'active' : ''}" onclick="window.vaelithPortal.setRealmFilter('vaelith')">
+              ${tp('world.pill.veil', { n: VAELITH_WORLD_ZONES.filter(z => z.realm === 'vaelith').length })}
             </button>
           </div>
 
-          <!-- Clickable Region Cards (Subcategories) with Comprehensive Info -->
           <div class="v-region-grid v-region-grid-interactive">
-            ${zones.map(zone => {
-              const questCount = questsOf(zone).length;
+            ${zones.map(rawZone => {
+              const zone = localizeZone(rawZone);
+              const questCount = questsOf(rawZone).length;
               return `
                 <article
                   class="v-region-card v-region-card-clickable"
@@ -879,8 +867,8 @@ class VaelithPortalApp {
                     </div>
 
                     <div class="v-region-card-footer">
-                      <span class="v-rcf-stat">📜 ${questCount} Quests · 🌦️ ${zone.climate.split(',')[0]}</span>
-                      <span class="v-rcf-cta">Regions-Unterseite öffnen →</span>
+                      <span class="v-rcf-stat">📜 ${tp('world.card.quests', { n: questCount })} · 🌦️ ${zone.climate.split(',')[0]}</span>
+                      <span class="v-rcf-cta">${tp('world.card.cta')}</span>
                     </div>
                   </div>
                 </article>
@@ -913,16 +901,16 @@ class VaelithPortalApp {
     const imgEl = document.getElementById('v-arch-preview-img');
 
     if (presetKey === 'cottage') {
-      if (titleEl) titleEl.textContent = 'Fachwerk-Bauernhaus (Zweistöckig)';
-      if (descEl) descEl.textContent = 'Klassisches Wohnhaus mit Dielenboden, Fensterfront, Ziegeldach und Balkon.';
+      if (titleEl) titleEl.textContent = tp('gateway.studio.p_cottage.t');
+      if (descEl) descEl.textContent = tp('gateway.studio.p_cottage.d');
       if (imgEl) imgEl.src = 'assets/portal/hero_veil.jpg';
     } else if (presetKey === 'tavern') {
-      if (titleEl) titleEl.textContent = 'Taverne Zum Goldenen Funken';
-      if (descEl) descEl.textContent = 'Prunkvolle Festhalle mit massivem Bruchstein, Eichendielen und 6x6 Ziegeldach.';
+      if (titleEl) titleEl.textContent = tp('gateway.studio.p_tavern.t');
+      if (descEl) descEl.textContent = tp('gateway.studio.p_tavern.d');
       if (imgEl) imgEl.src = 'assets/portal/overworld.jpg';
     } else {
-      if (titleEl) titleEl.textContent = 'Wachturm der Wendelauen';
-      if (descEl) descEl.textContent = 'Verteidigungsturm mit Zinnen, Quadersteinsockel und 360-Grad Aussichtsplattform.';
+      if (titleEl) titleEl.textContent = tp('gateway.studio.p_tower.t');
+      if (descEl) descEl.textContent = tp('gateway.studio.p_tower.d');
       if (imgEl) imgEl.src = 'assets/portal/underworld.jpg';
     }
     if (this.soundActive) vaelithSoundscape.playStoneClick();
@@ -938,77 +926,44 @@ class VaelithPortalApp {
     const sampleQuests = questCatalogue.getAll().slice(0, 3);
     const sampleNpcs = npcCatalogue.getAll().slice(0, 3);
 
+    const gloc = vaelithI18n.gameLocale();
     return `
       <section class="v-subpages-gateway-section">
         <div class="v-container">
           <div class="v-section-head v-section-head-compact" style="margin-bottom:32px;">
-            <div class="v-eyebrow">PORTAL-WERKZEUGE & ENZYKLOPÄDIE</div>
-            <h2 class="v-title-monumental v-title-compact">Zwei Säulen des Portals</h2>
-            <p class="v-lead-text">
-              Tauche ein in das allumfassende Wissensarchiv oder gestalte deine eigenen Gebäude direkt im 3D-WebGL-Studio.
-            </p>
+            <div class="v-eyebrow">${tp('gateway.eyebrow')}</div>
+            <h2 class="v-title-monumental v-title-compact">${tp('gateway.title')}</h2>
+            <p class="v-lead-text">${tp('gateway.lead')}</p>
           </div>
 
           <div class="v-gateway-grid v-gateway-grid-elevated">
-            <!-- =========================================================
-                 GATEWAY 1: THE ARCHIVES (Interaktive Wiki-Vorschau)
-                 ========================================================= -->
             <div class="v-gateway-card v-gc-elevated">
               <div class="v-gc-header">
-                <div class="v-gc-badge">📖 ENZYKLOPÄDIE & DATENBANK</div>
-                <h3 class="v-gc-title">The Archives · Das Wissensarchiv</h3>
+                <div class="v-gc-badge">${tp('gateway.arch.badge')}</div>
+                <h3 class="v-gc-title">${tp('gateway.arch.title')}</h3>
                 <p class="v-gc-lead">
-                  Vollständig katalogisiert: Über <strong>${totalItems.toLocaleString('de-DE')} Items</strong> (R1–R6),
-                  <strong>${totalRecipes} Handwerksrezepte</strong>, <strong>${totalQuests} Quests</strong> und <strong>${totalNpcs} NPCs</strong> mit In-Game Tooltips.
+                  ${tp('gateway.arch.lead', { items: vaelithI18n.num(totalItems), recipes: totalRecipes, quests: totalQuests, npcs: totalNpcs })}
                 </p>
 
-                <!-- Search Input with direct wiki redirection -->
                 <div class="v-gc-search-box">
                   <span class="v-gcs-icon">🔍</span>
                   <input
                     type="text"
                     class="v-gcs-input"
-                    placeholder="Waffe, Quest, NPC oder Erz suchen & Enter drücken..."
+                    placeholder="${tp('gateway.arch.search_ph')}"
                     onkeydown="if(event.key==='Enter'){ window.vaelithPortal.wiki.searchQuery=this.value; window.vaelithPortal.navigateTo('archives'); }"
                   />
                 </div>
 
-                <!-- Interactive Category Preview Tabs -->
                 <div class="v-gat-tabs-bar">
-                  <button
-                    class="v-gat-tab-btn ${this.activeArchiveTeaserTab === 'items' ? 'active' : ''}"
-                    data-gat-tab="items"
-                    onclick="window.vaelithPortal.setArchiveTeaserTab('items')"
-                  >
-                    ⚔️ Items
-                  </button>
-                  <button
-                    class="v-gat-tab-btn ${this.activeArchiveTeaserTab === 'quests' ? 'active' : ''}"
-                    data-gat-tab="quests"
-                    onclick="window.vaelithPortal.setArchiveTeaserTab('quests')"
-                  >
-                    📜 Quests
-                  </button>
-                  <button
-                    class="v-gat-tab-btn ${this.activeArchiveTeaserTab === 'npcs' ? 'active' : ''}"
-                    data-gat-tab="npcs"
-                    onclick="window.vaelithPortal.setArchiveTeaserTab('npcs')"
-                  >
-                    👥 Personen
-                  </button>
-                  <button
-                    class="v-gat-tab-btn ${this.activeArchiveTeaserTab === 'lore' ? 'active' : ''}"
-                    data-gat-tab="lore"
-                    onclick="window.vaelithPortal.setArchiveTeaserTab('lore')"
-                  >
-                    🏛️ Chronik
-                  </button>
+                  <button class="v-gat-tab-btn ${this.activeArchiveTeaserTab === 'items' ? 'active' : ''}" data-gat-tab="items" onclick="window.vaelithPortal.setArchiveTeaserTab('items')">${tp('gateway.arch.tab.items')}</button>
+                  <button class="v-gat-tab-btn ${this.activeArchiveTeaserTab === 'quests' ? 'active' : ''}" data-gat-tab="quests" onclick="window.vaelithPortal.setArchiveTeaserTab('quests')">${tp('gateway.arch.tab.quests')}</button>
+                  <button class="v-gat-tab-btn ${this.activeArchiveTeaserTab === 'npcs' ? 'active' : ''}" data-gat-tab="npcs" onclick="window.vaelithPortal.setArchiveTeaserTab('npcs')">${tp('gateway.arch.tab.npcs')}</button>
+                  <button class="v-gat-tab-btn ${this.activeArchiveTeaserTab === 'lore' ? 'active' : ''}" data-gat-tab="lore" onclick="window.vaelithPortal.setArchiveTeaserTab('lore')">${tp('gateway.arch.tab.lore')}</button>
                 </div>
               </div>
 
-              <!-- Interactive Tab Views Container -->
               <div class="v-gat-content-stage">
-                <!-- View Items -->
                 <div class="v-gat-view ${this.activeArchiveTeaserTab === 'items' ? 'active' : ''}" data-gat-view="items">
                   <div class="v-gat-items-preview">
                     ${sampleLegendaries.map(it => `
@@ -1018,29 +973,27 @@ class VaelithPortalApp {
                           <strong class="v-gir-name" style="color:var(--v-pale-gold);">${it.name}</strong>
                           <span class="v-gir-sub">${it.rarityGrade || 'R5'} · ${itemCatalogue.getCategoryName(it.category)}</span>
                         </div>
-                        <span class="v-wic-inspect-link">Inspektor →</span>
+                        <span class="v-wic-inspect-link">${tp('gateway.arch.inspector')}</span>
                       </div>
                     `).join('')}
                   </div>
                 </div>
 
-                <!-- View Quests -->
                 <div class="v-gat-view ${this.activeArchiveTeaserTab === 'quests' ? 'active' : ''}" data-gat-view="quests">
                   <div class="v-gat-items-preview">
                     ${sampleQuests.map(q => `
                       <div class="v-gat-item-row" onclick="window.vaelithPortal.openWikiQuest('${q.id}')">
                         <span class="v-gir-icon">📜</span>
                         <div class="v-gir-details">
-                          <strong class="v-gir-name">${portalDe.quests?.[q.id]?.title || questCatalogue.getTitle(q) || q.title}</strong>
-                          <span class="v-gir-sub">Akt ${q.act || 1} · ${q.kind === 'main' ? 'Hauptquest' : 'Nebenquest'}</span>
+                          <strong class="v-gir-name">${gloc.quests?.[q.id]?.title || questCatalogue.getTitle(q) || q.title}</strong>
+                          <span class="v-gir-sub">${tp('gateway.arch.act', { n: q.act || 1 })} · ${q.kind === 'main' ? tp('gateway.arch.main_quest') : tp('gateway.arch.side_quest')}</span>
                         </div>
-                        <span class="v-wic-inspect-link">Details →</span>
+                        <span class="v-wic-inspect-link">${tp('gateway.arch.details')}</span>
                       </div>
                     `).join('')}
                   </div>
                 </div>
 
-                <!-- View NPCs -->
                 <div class="v-gat-view ${this.activeArchiveTeaserTab === 'npcs' ? 'active' : ''}" data-gat-view="npcs">
                   <div class="v-gat-items-preview">
                     ${sampleNpcs.map(n => `
@@ -1050,23 +1003,22 @@ class VaelithPortalApp {
                           <strong class="v-gir-name">${n.name}</strong>
                           <span class="v-gir-sub">${n.jobTitle || n.title}</span>
                         </div>
-                        <span class="v-wic-inspect-link">Profil →</span>
+                        <span class="v-wic-inspect-link">${tp('gateway.arch.profile')}</span>
                       </div>
                     `).join('')}
                   </div>
                 </div>
 
-                <!-- View Lore -->
                 <div class="v-gat-view ${this.activeArchiveTeaserTab === 'lore' ? 'active' : ''}" data-gat-view="lore">
                   <div class="v-gat-lore-teaser">
                     <p style="font-style:italic; font-size:13.5px; color:var(--v-text-secondary); margin:0 0 10px;">
-                      „Das Amulett aus Bernstein und Tiefenbasalt pulsiert in deiner Hand. Vor dir öffnet sich der zerrissene Schleier zweier Welten...“
+                      ${vaelithI18n.pick('„Das Amulett aus Bernstein und Tiefenbasalt pulsiert in deiner Hand. Vor dir öffnet sich der zerrissene Schleier zweier Welten...“', '“The amulet of amber and deep basalt pulses in your palm. Before you parts the fractured veil of two worlds...”')}
                     </p>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                      <a class="v-rlp-chip" href="#/spiel/geschichte">Teil I: Das Vermächtnis</a>
-                      <a class="v-rlp-chip" href="#/spiel/geschichte">Teil II: Die vergessene Vergangenheit</a>
-                      <a class="v-rlp-chip" href="#/spiel/geschichte">Akt III: Die verborgene Welt</a>
-                      <a class="v-rlp-chip" href="#/spiel/geschichte">Akt IV: Uldrun</a>
+                      <a class="v-rlp-chip" href="#/spiel/geschichte">${vaelithI18n.pick('Teil I: Das Vermächtnis', 'Part I: The Legacy')}</a>
+                      <a class="v-rlp-chip" href="#/spiel/geschichte">${vaelithI18n.pick('Teil II: Die vergessene Vergangenheit', 'Part II: The Forgotten Past')}</a>
+                      <a class="v-rlp-chip" href="#/spiel/geschichte">${vaelithI18n.pick('Akt III: Die verborgene Welt', 'Act III: The Hidden World')}</a>
+                      <a class="v-rlp-chip" href="#/spiel/geschichte">${vaelithI18n.pick('Akt IV: Uldrun', 'Act IV: Uldrun')}</a>
                     </div>
                   </div>
                 </div>
@@ -1075,68 +1027,40 @@ class VaelithPortalApp {
               <div class="v-gc-footer">
                 <button class="v-btn-launch" style="width:100%; justify-content:center;" onclick="window.vaelithPortal.navigateTo('archives')">
                   <span>📖</span>
-                  <span>The Archives (Wiki-Unterseite) öffnen →</span>
+                  <span>${tp('gateway.arch.cta')}</span>
                 </button>
               </div>
             </div>
 
-            <!-- =========================================================
-                 GATEWAY 2: THE ARCHITECT (Interaktives 3D-Studio Showcase)
-                 ========================================================= -->
             <div class="v-gateway-card v-gc-elevated">
               <div class="v-gc-header">
-                <div class="v-gc-badge" style="color:var(--v-accent-energy); border-color:rgba(46,211,198,0.3);">
-                  🏛️ EINGEBETTETES 3D-STUDIO
-                </div>
-                <h3 class="v-gc-title">The Architect · 3D-Designer</h3>
-                <p class="v-gc-lead">
-                  Erstelle, editiere und inspiziere Bauwerke <strong>direkt im Browser ohne Spielstart</strong>.
-                  Mit magnetischem 3D-Snapping, 14 Fassaden-Stilen, 6 Dachdeckungen und Mehrebenen-Planer.
-                </p>
+                <div class="v-gc-badge" style="color:var(--v-accent-energy); border-color:rgba(46,211,198,0.3);">${tp('gateway.studio.badge')}</div>
+                <h3 class="v-gc-title">${tp('gateway.studio.title')}</h3>
+                <p class="v-gc-lead">${tp('gateway.studio.lead')}</p>
 
-                <!-- Interactive Blueprint Presets Bar -->
                 <div class="v-gat-tabs-bar">
-                  <button
-                    class="v-gat-tab-btn v-arch-preset-btn ${this.activeArchitectPreset === 'cottage' ? 'active' : ''}"
-                    data-arch-preset="cottage"
-                    onclick="window.vaelithPortal.setArchitectTeaserPreset('cottage')"
-                  >
-                    🏡 Bauernhaus
-                  </button>
-                  <button
-                    class="v-gat-tab-btn v-arch-preset-btn ${this.activeArchitectPreset === 'tavern' ? 'active' : ''}"
-                    data-arch-preset="tavern"
-                    onclick="window.vaelithPortal.setArchitectTeaserPreset('tavern')"
-                  >
-                    🍺 Taverne
-                  </button>
-                  <button
-                    class="v-gat-tab-btn v-arch-preset-btn ${this.activeArchitectPreset === 'tower' ? 'active' : ''}"
-                    data-arch-preset="tower"
-                    onclick="window.vaelithPortal.setArchitectTeaserPreset('tower')"
-                  >
-                    🏰 Wachturm
-                  </button>
+                  <button class="v-gat-tab-btn v-arch-preset-btn ${this.activeArchitectPreset === 'cottage' ? 'active' : ''}" data-arch-preset="cottage" onclick="window.vaelithPortal.setArchitectTeaserPreset('cottage')">${tp('gateway.studio.preset.cottage')}</button>
+                  <button class="v-gat-tab-btn v-arch-preset-btn ${this.activeArchitectPreset === 'tavern' ? 'active' : ''}" data-arch-preset="tavern" onclick="window.vaelithPortal.setArchitectTeaserPreset('tavern')">${tp('gateway.studio.preset.tavern')}</button>
+                  <button class="v-gat-tab-btn v-arch-preset-btn ${this.activeArchitectPreset === 'tower' ? 'active' : ''}" data-arch-preset="tower" onclick="window.vaelithPortal.setArchitectTeaserPreset('tower')">${tp('gateway.studio.preset.tower')}</button>
                 </div>
               </div>
 
-              <!-- Interactive 3D Blueprint Preview Stage -->
               <div class="v-gat-content-stage">
                 <div class="v-arch-preview-box">
                   <div class="v-arch-preview-screen">
-                    <img id="v-arch-preview-img" src="assets/portal/hero_veil.jpg" alt="Blueprint Preview" class="v-arch-pimg" />
+                    <img id="v-arch-preview-img" src="${this.activeArchitectPreset === 'tavern' ? 'assets/portal/overworld.jpg' : this.activeArchitectPreset === 'tower' ? 'assets/portal/underworld.jpg' : 'assets/portal/hero_veil.jpg'}" alt="Blueprint Preview" class="v-arch-pimg" />
                     <div class="v-arch-grid-overlay"></div>
                     <div class="v-arch-3d-badge">3D WebGL Studio</div>
                   </div>
                   <div class="v-arch-info-block">
-                    <strong id="v-arch-preview-title" style="color:var(--v-pale-gold); font-size:15px;">Fachwerk-Bauernhaus (Zweistöckig)</strong>
+                    <strong id="v-arch-preview-title" style="color:var(--v-pale-gold); font-size:15px;">${tp(`gateway.studio.p_${this.activeArchitectPreset}.t`)}</strong>
                     <p id="v-arch-preview-desc" style="font-size:12.5px; color:var(--v-text-secondary); margin:4px 0 10px;">
-                      Klassisches Wohnhaus mit Dielenboden, Fensterfront, Ziegeldach und Balkon.
+                      ${tp(`gateway.studio.p_${this.activeArchitectPreset}.d`)}
                     </p>
                     <div class="v-gc-pills" style="margin-top:0;">
-                      <span>🧱 14 Fassaden-Stile</span>
-                      <span>🏠 6 Dachdeckungen</span>
-                      <span>⚡ Magnet-Snapping</span>
+                      <span>${tp('gateway.studio.pill1')}</span>
+                      <span>${tp('gateway.studio.pill2')}</span>
+                      <span>${tp('gateway.studio.pill3')}</span>
                     </div>
                   </div>
                 </div>
@@ -1145,7 +1069,7 @@ class VaelithPortalApp {
               <div class="v-gc-footer">
                 <button class="v-btn-launch" style="width:100%; justify-content:center;" onclick="window.vaelithPortal.navigateTo('architect')">
                   <span>🏛️</span>
-                  <span>The Architect: 3D-, Dungeon- & Audio-Demos öffnen →</span>
+                  <span>${tp('gateway.studio.cta')}</span>
                 </button>
               </div>
             </div>
@@ -1163,42 +1087,31 @@ class VaelithPortalApp {
       <section class="v-sanctuary-section" id="sec-sanctuary">
         <div class="v-container">
           <div class="v-section-head v-section-head-compact">
-            <div class="v-eyebrow">MULTIPLAYER-PORTAL · DER REICHS-NEXUS</div>
-            <h2 class="v-title-monumental v-title-compact">The Sanctuary</h2>
-            <p class="v-lead-text">
-              Der zentrale Zufluchtsort und zukünftige Nexus für Multiplayer-Gilden, gemeinsame Reichs-Siedlungen und weltumspannende Expeditionen.
-            </p>
+            <div class="v-eyebrow">${tp('sanctuary.eyebrow')}</div>
+            <h2 class="v-title-monumental v-title-compact">${tp('sanctuary.title')}</h2>
+            <p class="v-lead-text">${tp('sanctuary.lead')}</p>
           </div>
 
           <div class="v-sanctuary-nexus-grid">
-            <!-- Feature Pillar 1 -->
             <div class="v-sng-card">
               <div class="v-sng-icon">🏰</div>
-              <h3 class="v-sng-title">Gemeinsames Bauen & Reichs-Siedlungen</h3>
-              <p class="v-sng-text">
-                Gestalte monumentale Siedlungen im 3D-Designer vor und platziere sie mit deiner Gilde auf dedizierten Servern. Synchronisierte Ressourcenketten und gemeinschaftliche Baugenehmigungen.
-              </p>
-              <span class="v-sng-badge ready">✓ Bauplan-Bibliothek aktiv</span>
+              <h3 class="v-sng-title">${tp('sanctuary.c1.title')}</h3>
+              <p class="v-sng-text">${tp('sanctuary.c1.text')}</p>
+              <span class="v-sng-badge ready">${tp('sanctuary.c1.badge')}</span>
             </div>
 
-            <!-- Feature Pillar 2 -->
             <div class="v-sng-card">
               <div class="v-sng-icon">⚔️</div>
-              <h3 class="v-sng-title">Koop-Expeditionen in die Vaelith-Risse</h3>
-              <p class="v-sng-text">
-                Schließe dich mit bis zu 4 Spielern zusammen, um die instanziierten Archiv und versiegelten Erbauer-Gewölbe von Uldrun zu erkunden und R6-Resonanzsteine zu bergen.
-              </p>
-              <span class="v-sng-badge progress">⚡ In Entwicklung</span>
+              <h3 class="v-sng-title">${tp('sanctuary.c2.title')}</h3>
+              <p class="v-sng-text">${tp('sanctuary.c2.text')}</p>
+              <span class="v-sng-badge progress">${tp('sanctuary.c2.badge')}</span>
             </div>
 
-            <!-- Feature Pillar 3 -->
             <div class="v-sng-card">
               <div class="v-sng-icon">⚖️</div>
-              <h3 class="v-sng-title">Reichsweiter Live-Marktplatz</h3>
-              <p class="v-sng-text">
-                Wirtschaftssimulation und freier Handel: Verkaufe geerntete Oberwelt-Hölzer und Getreide an Handwerker in Uldrun oder handle seltene Dunkelstahl-Waffen mit dynamischen Wechselkursen.
-              </p>
-              <span class="v-sng-badge concept">💡 Konzept & Marktrechner</span>
+              <h3 class="v-sng-title">${tp('sanctuary.c3.title')}</h3>
+              <p class="v-sng-text">${tp('sanctuary.c3.text')}</p>
+              <span class="v-sng-badge concept">${tp('sanctuary.c3.badge')}</span>
             </div>
           </div>
         </div>
@@ -1216,30 +1129,26 @@ class VaelithPortalApp {
             </a>
 
             <div style="display:flex; gap:20px; font-size:13px; flex-wrap:wrap;">
-              <a href="#/awakening" style="color:var(--v-text-secondary); text-decoration:none;">The Awakening</a>
-              <a href="#/world" style="color:var(--v-text-secondary); text-decoration:none;">The World</a>
-              <a href="#/spiel" style="color:var(--v-text-secondary); text-decoration:none;">The Game</a>
-              <a href="#/archives" style="color:var(--v-text-secondary); text-decoration:none;">The Archives</a>
-              <a href="#/architect" style="color:var(--v-text-secondary); text-decoration:none;">The Architect</a>
-              <a href="#/contribute" style="color:var(--v-accent-energy); text-decoration:none;">Mithelfen</a>
-              <a href="#/sanctuary" style="color:var(--v-text-secondary); text-decoration:none;">The Sanctuary</a>
-              <a href="admin.html" style="color:var(--v-pale-gold); text-decoration:none;">Admin-Suite</a>
+              <a href="#/awakening" style="color:var(--v-text-secondary); text-decoration:none;">${tp('nav.awakening')}</a>
+              <a href="#/world" style="color:var(--v-text-secondary); text-decoration:none;">${tp('nav.world')}</a>
+              <a href="#/spiel" style="color:var(--v-text-secondary); text-decoration:none;">${tp('nav.game')}</a>
+              <a href="#/archives" style="color:var(--v-text-secondary); text-decoration:none;">${tp('nav.archives')}</a>
+              <a href="#/architect" style="color:var(--v-text-secondary); text-decoration:none;">${tp('nav.architect')}</a>
+              <a href="#/contribute" style="color:var(--v-accent-energy); text-decoration:none;">${tp('nav.contribute')}</a>
+              <a href="#/sanctuary" style="color:var(--v-text-secondary); text-decoration:none;">${tp('nav.sanctuary')}</a>
+              <a href="admin.html" style="color:var(--v-pale-gold); text-decoration:none;">${tp('nav.admin')}</a>
             </div>
           </div>
 
           <div class="v-footer-bottom">
-            <span>© 2026 Vaelith – The Fractured Veil · Offizielles Webportal & Spielarchitektur</span>
-            <span>EmberEngine v2.0 · ${itemCatalogue.getAll().length.toLocaleString('de-DE')} Items · ${SHOWCASE_PAGES.map((p) => `<a href="#/spiel/${p.id}" style="color:inherit; text-decoration:none;">${p.nav}</a>`).join(' · ')}</span>
+            <span>${tp('footer.copy')}</span>
+            <span>${tp('footer.engine', { items: vaelithI18n.num(itemCatalogue.getAll().length) })} · ${SHOWCASE_PAGES.map((p) => `<a href="#/spiel/${p.id}" style="color:inherit; text-decoration:none;">${L(p.nav)}</a>`).join(' · ')}</span>
           </div>
         </div>
       </footer>
     `;
   }
 
-  // ---------------------------------------------------------------------------
-  // 4. SIMPLIFIED GAME LAUNCH DIALOG:
-  // "Eintritt nach Vaelith" - "Spiel jetzt starten?" - "Abbruch" oder "Spiel starten"
-  // ---------------------------------------------------------------------------
   renderLaunchModal() {
     return `
       <div class="v-modal-backdrop" id="launch-modal-backdrop">
@@ -1248,18 +1157,18 @@ class VaelithPortalApp {
           <div class="ewk-sanctuary-inner">
             <div class="ewk-sanctuary-head">
               <div class="fl l"></div>
-              <div class="ewk-s-plaque">Eintritt nach Vaelith</div>
+              <div class="ewk-s-plaque">${tp('launch.modal.title')}</div>
               <div class="fl"></div>
             </div>
             <p style="color:#efe0c4; font-family:var(--v-font-serif); font-style:italic; font-size:17px; line-height:1.6; margin:16px 0 24px;">
-              Die Tore von Hallstein stehen offen. Spiel jetzt starten?
+              ${tp('launch.modal.prompt')}
             </p>
             <div style="display:flex; gap:12px; justify-content:center;">
               <button type="button" class="ewk-btn sm" id="btn-cancel-launch" style="min-width:130px;">
-                Abbruch
+                ${tp('common.cancel')}
               </button>
               <a href="play.html" class="ewk-btn primary" id="btn-confirm-launch" style="padding:10px 26px; min-width:170px; text-decoration:none;">
-                Spiel starten
+                ${tp('launch.btn.confirm')}
               </a>
             </div>
           </div>
@@ -1277,50 +1186,48 @@ class VaelithPortalApp {
           <div class="ewk-sanctuary-inner">
             <div class="ewk-sanctuary-head">
               <div class="fl l"></div>
-              <div class="ewk-s-plaque">Reichskonto & Anmeldung</div>
+              <div class="ewk-s-plaque">${tp('login.title')}</div>
               <div class="fl"></div>
             </div>
 
             <button type="button" class="v-login-discord-btn" id="btn-portal-discord-login" style="margin-top:14px;">
               <span>💬</span>
-              <span>Mit Discord anmelden</span>
+              <span>${tp('login.discord')}</span>
             </button>
 
-            <div class="v-login-divider">oder mit Reichskonto</div>
+            <div class="v-login-divider">${tp('login.divider')}</div>
 
             <div class="v-login-tabs">
-              <button type="button" class="v-login-tab ${!isReg ? 'active' : ''}" id="v-ltab-login">Anmelden</button>
-              <button type="button" class="v-login-tab ${isReg ? 'active' : ''}" id="v-ltab-register">Registrieren</button>
+              <button type="button" class="v-login-tab ${!isReg ? 'active' : ''}" id="v-ltab-login">${tp('login.tab.login')}</button>
+              <button type="button" class="v-login-tab ${isReg ? 'active' : ''}" id="v-ltab-register">${tp('login.tab.register')}</button>
             </div>
 
             <div class="v-login-error" id="v-login-error"></div>
 
             <form id="v-portal-login-form">
               <div class="v-login-field">
-                <label for="v-login-user">Benutzername</label>
-                <input type="text" id="v-login-user" autocomplete="username" placeholder="Name deines Kontos" required />
+                <label for="v-login-user">${tp('login.user')}</label>
+                <input type="text" id="v-login-user" autocomplete="username" placeholder="${tp('login.user.ph')}" required />
               </div>
               <div class="v-login-field" id="v-login-email-row" style="display:${isReg ? 'block' : 'none'};">
-                <label for="v-login-email">E-Mail (optional)</label>
-                <input type="email" id="v-login-email" autocomplete="email" placeholder="name@reich.de" />
+                <label for="v-login-email">${tp('login.email')}</label>
+                <input type="email" id="v-login-email" autocomplete="email" placeholder="${tp('login.email.ph')}" />
               </div>
               <div class="v-login-field">
-                <label for="v-login-pass">Passwort</label>
+                <label for="v-login-pass">${tp('login.pass')}</label>
                 <input type="password" id="v-login-pass" autocomplete="${isReg ? 'new-password' : 'current-password'}" placeholder="••••••••" required />
               </div>
               <div class="v-login-field" id="v-login-pass2-row" style="display:${isReg ? 'block' : 'none'};">
-                <label for="v-login-pass2">Passwort wiederholen</label>
+                <label for="v-login-pass2">${tp('login.pass2')}</label>
                 <input type="password" id="v-login-pass2" autocomplete="new-password" placeholder="••••••••" />
               </div>
 
               <button type="submit" class="ewk-btn primary" id="v-login-submit" style="width:100%; margin-top:6px;">
-                ${isReg ? 'Konto erstellen & anmelden' : 'Anmelden'}
+                ${isReg ? tp('login.submit.register') : tp('login.submit.login')}
               </button>
             </form>
 
-            <p class="v-login-note">
-              Deine Anmeldung gilt nahtlos für das Webportal, das Spiel und freigeschaltete Werkzeuge.
-            </p>
+            <p class="v-login-note">${tp('login.note')}</p>
           </div>
         </div>
       </div>
@@ -1352,7 +1259,7 @@ class VaelithPortalApp {
     const err = document.getElementById('v-login-error');
     if (em) em.style.display = isReg ? 'block' : 'none';
     if (p2) p2.style.display = isReg ? 'block' : 'none';
-    if (sub) sub.textContent = isReg ? 'Konto erstellen & anmelden' : 'Anmelden';
+    if (sub) sub.textContent = isReg ? tp('login.submit.register') : tp('login.submit.login');
     if (err) { err.textContent = ''; err.classList.remove('show'); }
   }
 
@@ -1369,7 +1276,7 @@ class VaelithPortalApp {
     if (!clientId) {
       const err = document.getElementById('v-login-error');
       if (err) {
-        err.textContent = 'Discord-Anmeldung ist auf diesem Server nicht hinterlegt. Nutze bitte dein Reichskonto unten (Anmelden / Registrieren).';
+        err.textContent = tp('login.err.no_discord');
         err.classList.add('show');
       }
       return;
@@ -1530,13 +1437,13 @@ class VaelithPortalApp {
       if (err) err.classList.remove('show');
       const username = document.getElementById('v-login-user')?.value?.trim() || '';
       const password = document.getElementById('v-login-pass')?.value || '';
-      if (!username || !password) return showErr('Bitte Benutzername und Passwort eingeben.');
+      if (!username || !password) return showErr(tp('login.err.empty'));
       try {
         await authManager.init();
         let user = null;
         if (this.loginTab === 'register') {
           const pass2 = document.getElementById('v-login-pass2')?.value || '';
-          if (password !== pass2) return showErr('Die Passwörter stimmen nicht überein.');
+          if (password !== pass2) return showErr(tp('login.err.mismatch'));
           const email = document.getElementById('v-login-email')?.value?.trim() || '';
           user = await authManager.register(username, password, { email, role: 'player' });
         } else {
@@ -1545,9 +1452,9 @@ class VaelithPortalApp {
         this.currentUser = user;
         this.closeLoginModal();
         this.render();
-        this.architect.showPortalToast(`Willkommen, ${user.displayName || user.username}!`);
+        this.architect.showPortalToast(tp('login.welcome', { name: user.displayName || user.username }));
       } catch (ex) {
-        showErr(ex?.message || 'Anmeldung fehlgeschlagen.');
+        showErr(ex?.message || tp('login.err.failed'));
       }
     });
 
