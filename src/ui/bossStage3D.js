@@ -1,34 +1,35 @@
 // 3D Boss Showcase Stage for the Title Screen:
 // Displays ONLY the 4 newest, graphically flagship bosses in full glory with their complete
 // procedural/rigged bodies and live combat animation choreographies:
-//   1. Varkhul, der Aschenkönig   (varkhul.glb – full GLB combat clip cycle: Idle, Roar, Cleave, Breath, Cast, Stomp)
-//   2. Nereth, die Flutwächterin  (NerethBody – 13-joint water shader, inner sleeper & candle, floating books, combat arm strikes)
-//   3. Corvin Thale, Fadenzieher  (ThaleBody – velvet cloth robe, porcelain mask, needle halo, 4 puppet hands & glowing threads)
-//   4. Ormrath, der Stromfresser  (OrmrathBody – 46 armored basalt rings, split-jaw skull, scorpion tail blade & combat lunges)
+//   1. Solvar, der Schwellenrichter (SolvarBody – 3 Astrolabe rings, crystal heart, 4.9m Seal Halberd & 6 floating Verdict Shards)
+//   2. Nereth, die Flutwächterin    (NerethBody – 13-joint water shader, inner sleeper & candle, floating books, combat arm strikes)
+//   3. Corvin Thale, Fadenzieher    (ThaleBody – velvet cloth robe, porcelain mask, needle halo, 4 puppet hands & glowing threads)
+//   4. Ormrath, der Stromfresser    (OrmrathBody – 46 armored basalt rings, split-jaw skull, scorpion tail blade & combat lunges)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { FX_UNIFORMS } from '../render/fx/common.js';
+import { SolvarBody, SOLVAR_GLB } from '../bosses/solvarBody.js';
 import { ThaleBody, GOLDEN as THALE_GOLD, CRIMSON as THALE_CRIMSON } from '../bosses/thaleBody.js';
 import { NerethBody } from '../bosses/nerethBody.js';
 import { OrmrathBody } from '../bosses/ormrathBody.js';
 
 export const SHOWCASE_BOSSES = [
   {
-    id: 'varkhul',
-    name: 'Varkhul',
-    title: 'Der Aschenkönig',
-    realm: 'Stille Station · Glutthron',
-    glb: 'assets/models/rigs/varkhul.glb',
-    palette: 'ember',
-    primaryHex: 0xff6e24,
-    secondaryHex: 0xffcf70,
-    rimHex: 0xff3b18,
-    accentCss: '#ff8a36',
-    camDist: 8.6,
-    camY: 2.35,
-    lookY: 1.75,
-    rotSpeed: 0.2,
-    story: 'Einst der letzte Feldherr der alten Krone, verbrannt im Atem des Großen Bruchs. Auf dem zerborstenen Glutthron schmiedet Varkhul aus geschmolzenem Stein und verlorenen Eiden ein Reich ewiger Asche.',
+    id: 'solvar',
+    name: 'Solvar',
+    title: 'Der Schwellenrichter',
+    realm: 'Die Stille Station · Siegelherz',
+    glb: SOLVAR_GLB,
+    palette: 'gold',
+    primaryHex: 0xffc458,
+    secondaryHex: 0x4ef2f0,
+    rimHex: 0xff6822,
+    accentCss: '#ffd06e',
+    camDist: 9.2,
+    camY: 2.5,
+    lookY: 1.9,
+    rotSpeed: 0.17,
+    story: 'Einst der oberste Kristallschmied von Uldrun, der nach dem Großen Bruch gemeinsam mit Hesmet Stillwasser die Stille Station versiegelte. Seit vierhundert Jahren wacht sein Reliquiar-Leib mit drei kreisenden Siegelringen und sechs Richtsplittern über die Schwelle zur Tiefe.',
   },
   {
     id: 'nereth',
@@ -288,7 +289,21 @@ export class BossStage3D {
   }
 
   async _buildFullBody(def) {
-    // 1. Corvin Thale: echter ThaleBody (Samtrobe, Maske, Nadel-Halo, 4 Puppenhände & Resonanzfäden)
+    // 1. Solvar, der Schwellenrichter: echter SolvarBody (3 Astrolabium-Siegelringe, Kristallherz, Siegelklinge & 6 Richtsplitter)
+    if (def.id === 'solvar') {
+      const gltf = await this._loadGlb(def.glb);
+      const geo = {};
+      gltf.scene.traverse((o) => { if (o.isMesh) geo[o.name] = o.geometry; });
+      const body = new SolvarBody(geo);
+      body.setPhase(1);
+      body.place(0, 0, 0);
+      body.beamLength = 6.5;
+      body.group.scale.setScalar(0.52);
+      body.group.position.set(0, 0.04, 0);
+      return { kind: 'solvar', body, root: body.group };
+    }
+
+    // 2. Corvin Thale: echter ThaleBody (Samtrobe, Maske, Nadel-Halo, 4 Puppenhände & Resonanzfäden)
     if (def.id === 'thale') {
       const gltf = await this._loadGlb(def.glb);
       const geo = {};
@@ -373,13 +388,50 @@ export class BossStage3D {
     return { kind: 'varkhul', body: null, root: wrapper, mixer, idleAction, combatClips };
   }
 
-  /** Prozedurale Kampfanimations-Choreografie für Thale, Nereth & Ormrath. */
+  /** Prozedurale Kampfanimations-Choreografie für Solvar, Thale, Nereth & Ormrath. */
   _updateProceduralCombat(dt, t) {
     const b = this.activeBody;
     const def = this.currentBoss;
     if (!b || !def) return;
     this._choreoT += dt;
     const cyc = this._choreoT % 12; // 12-Sekunden-Kampfzyklus
+
+    if (def.id === 'solvar') {
+      // 0..4s: Phase 1 (Siegel-Gold) – wuchtiger Hellebarden-Siegelhieb
+      // 4..8s: Phase 2 (Glut-Bernstein) – 6 Richtsplitter kreisen im Kampf-Orbit + Richtspruch
+      // 8..12s: Phase 3 (Kristall-Cyan) – offenes Brustherz feuert den Prismen-Strahl!
+      if (cyc < 4) {
+        const u = cyc / 4;
+        b.setPhase(1);
+        b.applyCombatPose('sweep', (u * 1.5) % 1);
+        for (const sh of b.shards) sh.busy = false;
+      } else if (cyc < 8) {
+        const u = (cyc - 4) / 4;
+        b.setPhase(2);
+        b.applyCombatPose(u < 0.5 ? 'volley' : 'judgment', (u * 2) % 1);
+        for (let i = 0; i < b.shards.length; i++) {
+          const sh = b.shards[i];
+          sh.busy = true;
+          sh.stiff = 10;
+          const a = t * 2.8 + (i / b.shards.length) * Math.PI * 2;
+          sh.aim(Math.sin(a) * 3.1, 2.7 + Math.sin(t * 4 + i) * 0.45, Math.cos(a) * 3.1, Math.cos(a), 0.25, -Math.sin(a));
+        }
+      } else {
+        const u = (cyc - 8) / 4;
+        b.setPhase(3);
+        b.applyCombatPose('beam', u);
+        for (let i = 0; i < b.shards.length; i++) {
+          const sh = b.shards[i];
+          sh.busy = true;
+          sh.stiff = 9;
+          const spX = (2.1 + sh.rank * 0.72) * sh.side;
+          sh.aim(spX, 4.7 - sh.rank * 0.75, 0.35, 0, 0.15, 1);
+        }
+      }
+      b.look.set(Math.sin(t * 0.7) * 3, 2.6, 10);
+      b.update(dt);
+      return;
+    }
 
     if (def.id === 'thale') {
       // Phase 0..4s: Kampf-Dirigat (4 Hände weit nach vorn, Klauen-Pose, Halo gespreizt)

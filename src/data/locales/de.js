@@ -565,7 +565,7 @@ export default {
       "Die Welklinge im Archiv treiben nicht im Wasser. Sie gehen auf dem Grund.",
       "Archivar Morvel hat die Kerzen des Archivs vierzig Jahre lang brennen lassen. Sein Echo tut es noch immer.",
       "Funkenkobolde entstehen, wo Glut zu schnell aus einem Riss tritt.",
-      "Niemand weiß, wer Ystra den Befehl gab, die Schwelle zu hüten. Sie selbst vielleicht auch nicht mehr."
+      "Solvar schmiedete die zwölf Siegel der stillen Station mit eigener Hand – und ließ sich selbst in ihr Kristallherz binden."
     ],
     "gathering_ash": "Sammle die Glut…",
     "clearing_ground": "Räume das alte Terrain…",
@@ -600,9 +600,9 @@ export default {
         "Die glühenden Ströme bewegen sich wie träge Tiere. Die Brücken haben Ingenieure aus Uldrun vor dem Bruch gebaut."
       ],
       "ashthrone": [
-        "Die stille Station: Kristalllampen ohne Licht, Gleise ohne Wagen und eine Wächterin, die lange genug gewartet hat.",
-        "Der Boden der Station ist älter als ihre Wächterin. Wenn Ystras Zorn entbrennt, stürzt das Gestein in die Tiefe.",
-        "Die Glut um die Plattform steigt mit Ystras Zorn. Bleib nahe der Mitte."
+        "Die stille Station: Kristalllampen ohne Licht, Gleise ohne Wagen und ein Richter aus Basalt und Messing, der vierhundert Jahre gewartet hat.",
+        "Der Boden der Station ist älter als seine Siegel. Wenn Solvars Astrolabium-Ringe glühen, stürzt das Gestein in die Tiefe.",
+        "Weiche Solvars sechs schwebenden Richtsplittern aus – und wenn sein Kristallherz in der dritten Phase aufbricht, meide seinen Prismen-Strahl."
       ],
       "rift": [
         "Ein Geflechtriss: ein Ort, an dem sich die Verwerfungen sammeln, grob zusammengenäht aus allem, was die Glut berührt hat.",
@@ -628,7 +628,7 @@ export default {
         "Bezwinge den Schachtbrecher auf Ebene 2, um das Tor zur stillen Station zu öffnen."
       ],
       "ashthrone": [
-        "Ystra zerbricht in der zweiten Phase den Boden und lässt in der dritten die Glut steigen. Bleib auf festem Grund."
+        "Solvar zerbricht in der zweiten Phase den Boden und entfesselt in der dritten sein überladenes Kristallherz. Bleib auf festem Grund und achte auf seine sechs Richtsplitter."
       ],
       "rift": [
         "Elite-Gegner füllen den Riss-Balken deutlich schneller als normale Gegner. Bei 100 % erscheint der Wächter."
@@ -844,12 +844,12 @@ export default {
     },
     "ashKing": {
       "title": "Die stille Station",
-      "summary": "Betritt die stille Station und stelle dich Ystra, der Hüterin der Schwelle.",
-      "description": "Die erste Station auf dem Weg nach Uldrun. Ihre Wächterin hält den Weg seit dem Bruch verschlossen, so wie es ihr aufgetragen wurde. Ob sie dich durchlässt, entscheidet sich im Kampf.",
-      "completeText": "Die Station hat dich erkannt. Von nun an holt sie dich zurück, wenn du fällst.",
+      "summary": "Betritt die stille Station und stelle dich Solvar, dem Schwellenrichter.",
+      "description": "Die erste Station auf dem Weg nach Uldrun. Solvar, der einstige oberste Kristallschmied von Uldrun, hält die Schwelle seit dem Bruch verschlossen. Nur wer seinen Richtspruch besteht, erhält den Zugang zur Tiefe.",
+      "completeText": "Solvar hat die Siegelklinge gesenkt, und die Station hat dich erkannt. Von nun an holt sie dich zurück, wenn du fällst.",
       "objectives": {
         "throne": "Betritt die stille Station",
-        "varkhul": "Bezwinge Ystra, die Hüterin der Schwelle"
+        "varkhul": "Bezwinge Solvar, den Schwellenrichter"
       }
     },
     "firstBuilders": {
@@ -928,7 +928,7 @@ export default {
     "silentStation": {
       "title": "Die Station verstummt",
       "summary": "Der Orden bringt die stille Station zum Schweigen. Vergisst sie deine Signatur, gibt es keine Rekonstruktion und keinen Weg nach Uldrun.",
-      "description": "Vaelith spürt, wie die Station leiser wird. Der Orden hat in der Halle, in der Ystra Wache stand, Stillfeuer entzündet und das Herz der Station in Ketten gelegt. Prior Anselm Grauwald führt sie selbst an.",
+      "description": "Vaelith spürt, wie die Station leiser wird. Der Orden hat in der Halle, in der Solvar Wache stand, Stillfeuer entzündet und das Herz der Station in Ketten gelegt. Prior Anselm Grauwald führt sie selbst an.",
       "completeText": "Einen Zeugen. Er will einen Zeugen. Dann soll er einen haben, und zwar das ganze Tal.",
       "objectives": {
         "fires": "Lösche die Stillfeuer in der stillen Station",
@@ -1349,7 +1349,7 @@ export default {
     "belltower": "Die Glocke läutet für niemanden",
     "catacombs": "Unter der Kapelle erinnert sich das Wasser",
     "hollow": "Wo die Welt noch brennt",
-    "ashthrone": "Sitz Ystras, Hüterin der Schwelle",
+    "ashthrone": "Sitz Solvars, des Schwellenrichters",
     "rift": "Eine Wunde in der Welt",
     "town": "Das Feuer von Hallstein"
   },

@@ -47,7 +47,7 @@ export const SHOWCASE_PAGES = [
   { id: 'karten', icon: '🗺️', nav: 'Karten', title: 'Karten von Ardun & Uldrun', eyebrow: 'OBERWELT & UNTERWELT', shot: 'map_ardun_view',
     teaser: 'Die Reisekarte der Wendelauen und das Netz der Stationen unter dem Stein – zum Erkunden.' },
   { id: 'bosse', icon: '💀', nav: 'Die großen Gegner', title: 'Die großen Gegner', eyebrow: 'BOSSE · ZWISCHENGEGNER · RISSWÄCHTER', shot: 'boss_nereth_1',
-    teaser: 'Corvin Thale, Nereth, Ystra, Ormrath – und alles, was zwischen ihnen lauert.' },
+    teaser: 'Corvin Thale, Nereth, Solvar, Ormrath – und alles, was zwischen ihnen lauert.' },
   { id: 'bauen', icon: '🏗️', nav: 'Bausysteme', title: 'Bauen & Siedeln', eyebrow: 'BAU-MODUS · BAUKATALOG · AUSBAUSTUFEN', shot: 'bau_modus_0',
     teaser: 'Vom Weiler-Lager zur Provinz-Herrschaft: Gebäude setzen, Wege pflastern, Hallstein wachsen lassen.' },
   { id: 'gebaeude-studio', icon: '🏛️', nav: '3D-Gebäudestudio', title: 'Das 3D-Gebäudestudio', eyebrow: 'WERKZEUG · LÄUFT IM BROWSER', shot: 'studio_ui_0',
@@ -225,7 +225,7 @@ export class VaelithShowcase {
     const chapterOf = (q) => (q.act || 1) === 1 ? (q.order < PART_TWO ? 'p1' : 'p2') : `a${q.act}`;
     const actInfo = (n) => STORY_ACTS.find((a) => a.id === n);
     const CHAPTERS = {
-      p1: { num: 'I', title: de.quests_ui?.part_one || 'Das Vermächtnis', text: 'Aleit stirbt und hinterlässt einen Splitter. Der Klangturm läutet ohne Hand, unter ihm liegt ein Archiv unter Wasser, darunter brennen die Glutschächte – und am Ende wartet Ystra an der Schwelle.' },
+      p1: { num: 'I', title: de.quests_ui?.part_one || 'Das Vermächtnis', text: 'Aleit stirbt und hinterlässt einen Splitter. Der Klangturm läutet ohne Hand, unter ihm liegt ein Archiv unter Wasser, darunter brennen die Glutschächte – und am Ende wartet Solvar, der Schwellenrichter, an der Stillen Station.' },
       p2: { num: 'II', title: de.quests_ui?.part_two || 'Die vergessene Vergangenheit', text: 'Wer waren die ersten Erbauer? Die Spur führt in den Steinbruch, zur Klause deines Vaters und zu drei Knoten, die zugleich klingen müssen. Im Ahnenhain erwacht Vaelith – und der Orden der Stille will ihn wieder einschließen.' },
       a3: { num: 'III', title: actInfo(3)?.title?.replace(/^Akt [IVX]+ – /, '') || 'Die verborgene Welt', text: 'Das Geflecht ist auch außerhalb der Brannmark gebrochen. Fünf Fäden – Stein, Orden, Krone, Schleier und Tiefe – führen durch die Provinzen bis an die Schwelle zur Kristallhalle.' },
       a4: { num: 'IV', title: actInfo(4)?.title?.replace(/^Akt [IVX]+ – /, '') || 'Vaelith erwacht', text: 'In Uldrun bleibt es hell, weil die Bewohner reihum singen. Doch eine Stimme fehlt – und in der Tiefenkammer liegt die Wahrheit über König Ulrek.' },

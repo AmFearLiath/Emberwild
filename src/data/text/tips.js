@@ -69,7 +69,7 @@ export const lore = [
   "The witherlings of the archive do not float. They walk along the bottom.",
   "Archivist Morvel kept the archive candles lit for forty years. His echo keeps them lit still.",
   "Spark imps are born where ember leaks too fast from a rift.",
-  "No one knows who ordered Ystra to keep the threshold. Perhaps she no longer knows either.",
+  "Solvar forged the twelve seals of the Silent Station with his own hands – and bound himself into its crystal heart.",
   "The bell in the Chiming Tower was never cast to call people. It keeps the beat of a seal.",
   "Burrowers swallow the ember dust, and, some say, the memories buried in it.",
   "No crow in the Wendelauen has eaten grain in a generation.",
@@ -95,7 +95,7 @@ export const AREA_LORE = {
   belltower: ["The Chiming Tower: one hundred and twelve steps, and a bell that has rung for weeks with no hand on the rope.", "Magister Thale wanted to hear the voice beneath the weave, and laid both hands in its threads. The seal closed over his wrists. The hands never stopped playing.", "When the threads go slack, Thale sinks to the floor. Strike then: he is at his weakest."],
   catacombs: ["The Sunken Archive: the water rose on the night of the Breaking, and it has never gone down.", "Some archive walls were bricked up in haste. The cracks are where the haste shows.", "Archivist Morvel guards the deep stair with a key he no longer remembers is his.", "At the bottom lies the flood chamber, where Nereth keeps watch. Her tide rises when she is wounded."],
   hollow: ["The Ember Shafts: power conduits from Uldrun, torn open since the Breaking. The ember in them still glows.", "The Shaftbreaker digs at the gate of the station. While it works, the gate opens for no one.", "The glowing rivers move like slow animals. The bridges were built by Uldrun engineers before the Breaking."],
-  ashthrone: ["The Silent Station: crystal lamps without light, rails without carts, and a keeper who has waited long enough.", "The station floor is older than its keeper. When Ystra grows angry, it remembers it can fall.", "The ember around the platform rises with Ystra’s fury. Stay close to the middle."],
+  ashthrone: ["The Silent Station: crystal lamps without light, rails without carts, and a judge of basalt and brass who has waited four hundred years.", "The station floor is older than its seals. When Solvar's astrolabe rings ignite, the stone remembers it can fall.", "Watch Solvar's six floating verdict shards – and when his crystal heart opens in the third phase, roll clear of his prism beam."],
   rift: ["A Weave Rift: a place where the withering gathers, stitched together from everything the ember has touched.", "Rift guardians are what is left when a withering is given a body and a deadline."],
 };
 
@@ -106,7 +106,7 @@ export const AREA_TIPS = {
   belltower: ["The bell’s sound rings stun anyone they catch. Roll through a ring as it reaches you. And strike his hands when they rest on the floor: the threads can be torn."],
   catacombs: ["Strike a cracked wall twice to break it open. Hidden rooms hold chests and urns.", "Level 2 has a station. Level 3 ends in the flood chamber, where Nereth waits."],
   hollow: ["Ember burns. The rivers can only be crossed by the old stone bridges.", "Defeat the Shaftbreaker on level 2 to open the gate to the Silent Station."],
-  ashthrone: ["Ystra breaks the floor in her second phase and raises the ember in her third. Keep to solid tiles."],
+  ashthrone: ["Solvar breaks the floor in his second phase and unleashes his overloaded crystal heart in his third. Keep to solid tiles and dodge his six verdict shards."],
   rift: ["Elites fill the rift bar faster than common foes. The guardian comes at 100 %."],
 };
 

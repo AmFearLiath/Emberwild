@@ -130,7 +130,7 @@ const QUICK_AREAS = [
   { id: 'belltower',  name: 'The Chiming Tower',          sub: 'Akt I · Boss-Arena (Corvin Thale)',           icon: 'sunder',       color: '#d8b07a' },
   { id: 'catacombs',  name: 'The Sunken Archive',   sub: 'Akt II · Dungeon (3 Ebenen)',                icon: 'bonewake',     color: '#86c4d8', levels: [1, 2, 3] },
   { id: 'hollow',     name: 'The Ember Shafts',      sub: 'Akt III · Vulkan-Schlucht (2 Ebenen)',       icon: 'cinderBolt',   color: '#ff8a48', levels: [1, 2] },
-  { id: 'ashthrone',  name: 'The Silent Station',          sub: 'Finale · Boss-Arena (Ystra)',              icon: 'heavensBreak', color: '#ff5a46' },
+  { id: 'ashthrone',  name: 'The Silent Station',          sub: 'Finale · Boss-Arena (Solvar)',             icon: 'heavensBreak', color: '#ffc458' },
   { id: 'uldrun',     name: 'Kristallhalle von Uldrun',    sub: 'Akt III · Schwelle unter dem Stein',       icon: 'heavensBreak', color: '#8fd8ff' },
   { id: 'rift',       name: 'The Rift (Endgame)',      sub: 'Prozeduraler Endgame-Dungeon',               icon: 'soulDrain',    color: '#c48aff' },
 ];

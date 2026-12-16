@@ -1,5 +1,5 @@
 // Zwei Sequenzen (Story: documents/STORY_BIBEL_EMBERWILD.md):
-//  * 'threshold': nach dem Sieg über Ystra in der stillen Station. Erzählung und Karte, KEIN Abspann: die Geschichte
+//  * 'threshold': nach dem Sieg über Solvar in der stillen Station. Erzählung und Karte, KEIN Abspann: die Geschichte
 //    geht weiter (Gerlach, „Inschriften der ersten Erbauer“).
 //  * 'finale': nach der letzten Hauptquest des bisherigen Inhalts (ui/ending.js sucht sie über die höchste order).
 //    Erzählung über Schwarz, dann der Abspann, dann eine Karte „Fortsetzung folgt“. Kommen neue Hauptquests dazu,
@@ -9,7 +9,7 @@
 // Sprachwahl: endingFor(locale) liefert die deutsche oder englische Fassung (Standard: Deutsch).
 
 const ENDING_DE = [
-  { t: 0.5, dur: 4.6, cue: 'throne', text: 'Ystra senkt die Klinge. Die Hüterin der Schwelle sieht dich lange an und tritt beiseite.' },
+  { t: 0.5, dur: 4.6, cue: 'throne', text: 'Solvar kniet nieder und senkt die Siegelklinge. Seine drei Astrolabium-Ringe kommen zur Ruhe, und der Schwellenrichter tritt beiseite.' },
   { t: 5.6, dur: 4.4, cue: 'lava', text: 'Tief in der Station erwachen die Kristalllampen, eine nach der anderen. Eine Stimme aus Glas nennt einen Namen: deinen.' },
   { t: 10.4, dur: 4.2, cue: 'sky', text: 'Weit unten liegt der Weg nach Uldrun offen. Oben ist der Klangturm verstummt.' },
   { t: 15.0, dur: 5.0, cue: 'fields', text: 'In den Wendelauen wird das verwelkte Gras an den Wurzeln wieder grün.' },
@@ -19,7 +19,7 @@ const ENDING_DE = [
 ];
 
 const ENDING_EN = [
-  { t: 0.5, dur: 4.6, cue: 'throne', text: 'Ystra lowers her blade. The Keeper of the Threshold looks at you for a long time, and steps aside.' },
+  { t: 0.5, dur: 4.6, cue: 'throne', text: 'Solvar kneels and lowers his seal blade. His three astrolabe rings come to rest, and the Judge of the Threshold steps aside.' },
   { t: 5.6, dur: 4.4, cue: 'lava', text: 'Deep in the station the crystal lamps wake, one by one. A voice of glass speaks a name: yours.' },
   { t: 10.4, dur: 4.2, cue: 'sky', text: 'Far below, the road to Uldrun lies open. Above, the Chiming Tower has fallen silent.' },
   { t: 15.0, dur: 5.0, cue: 'fields', text: 'Across the Wendelauen the withered grass is turning green at the roots.' },
@@ -61,7 +61,7 @@ const CREDITS_DE = [
   { h: 'Welt' }, { t: 'Burg Hallstein · Die Wendelauen · Der Klangturm' }, { t: 'Das versunkene Archiv · Die Glutschächte · Die stille Station' },
   { h: 'Resonanz-Pfade' }, { t: 'Glutwächter · Fadenweber · Echorufer' },
   { h: 'Die Leute von Hallstein' }, { t: 'Hauptmann Oswin Hagen · Maren Lichtweg · Hedda Brunnhart' }, { t: 'Tamsin Weel · Jorin · Ilka · Gerlach · Pim' },
-  { h: 'Die Wächter' }, { t: 'Corvin Thale, der Fadenzieher · Archivar Morvel · Nereth, die Flutwächterin' }, { t: 'Der Schachtbrecher · Ystra, Hüterin der Schwelle' },
+  { h: 'Die Wächter' }, { t: 'Corvin Thale, der Fadenzieher · Archivar Morvel · Nereth, die Flutwächterin' }, { t: 'Der Schachtbrecher · Solvar, der Schwellenrichter' },
   { h: 'Das Geflecht' }, { t: 'Vaelith' },
   { h: 'In Erinnerung an' }, { t: 'Aleit aus Wendelhain' },
   { h: 'Musik & Klang' }, { t: 'Live im Browser erzeugt, Note für Note' },
@@ -79,7 +79,7 @@ const CREDITS_EN = [
   { h: 'World' }, { t: 'Hallstein Castle · The Wendelauen · The Chiming Tower' }, { t: 'The Sunken Archive · The Ember Shafts · The Silent Station' },
   { h: 'Resonance Paths' }, { t: 'Ember Warden · Threadweaver · Echo Caller' },
   { h: 'The Folk of Hallstein' }, { t: 'Captain Oswin Hagen · Maren Lichtweg · Hedda Brunnhart' }, { t: 'Tamsin Weel · Jorin · Ilka · Gerlach · Pim' },
-  { h: 'The Wardens' }, { t: 'Corvin Thale, the Threadpuller · Archivist Morvel · Nereth, the Flood Warden' }, { t: 'The Shaftbreaker · Ystra, Keeper of the Threshold' },
+  { h: 'The Wardens' }, { t: 'Corvin Thale, the Threadpuller · Archivist Morvel · Nereth, the Flood Warden' }, { t: 'The Shaftbreaker · Solvar, Judge of the Threshold' },
   { h: 'The Weave' }, { t: 'Vaelith' },
   { h: 'In memory of' }, { t: 'Aleit of Wendelhain' },
   { h: 'Music & Sound' }, { t: 'Synthesized live in your browser, note by note' },

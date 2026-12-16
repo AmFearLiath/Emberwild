@@ -145,23 +145,23 @@ export const VAELITH_WORLD_ZONES = [
   {
     id: 'ashthrone',
     name: 'Die stille Station',
-    subtitle: 'Sitz Ystras, Hüterin der Schwelle',
+    subtitle: 'Sitz Solvars, des Schwellenrichters',
     realm: 'vaelith',
     realmLabel: '✨ Schwelle · Erste Station nach Uldrun',
-    dangerLevel: 'Stufe 20–22 · Ystra, Hüterin der Schwelle',
+    dangerLevel: 'Stufe 20–22 · Solvar, der Schwellenrichter',
     weatherMode: 'weave_synapse',
     climate: 'Schweigende Hallen, Stillfeuer, schwebende Splitter im Licht',
     heroImage: SHOT('boss_ystra_0'),
     gallery: [SHOT('boss_ystra_1')],
     areas: ['ashthrone'],
     npcIds: ['vaelith', 'brida', 'anselm'],
-    summary: 'Die erste Station auf dem Weg nach Uldrun. Ystra hält den Weg seit dem Bruch verschlossen, so wie es ihr aufgetragen wurde. Später will der Orden der Stille die Station für immer zum Schweigen bringen.',
+    summary: 'Die erste Station auf dem Weg nach Uldrun. Solvar, der einstige oberste Kristallschmied Uldruns, hält die Schwelle seit dem Bruch mit drei kreisenden Siegelringen verschlossen. Später will der Orden der Stille die Station für immer zum Schweigen bringen.',
     fullLore: `
-      <p><strong>Die stille Station</strong> ist ein Bahnhof der ersten Erbauer – ein Halt im Netz, das Ardun und Uldrun einst verband. Ihre Wächterin <strong>Ystra</strong> öffnet niemandem. Ob sie dich durchlässt, entscheidet sich im Kampf.</p>
-      <p>Mit ihrem Fall endet der erste Teil der Geschichte: „Die Schwelle ist offen“. Später kehrst du zurück – erst, um das Herz der Station gegen den Orden zu verteidigen, dann, um tiefer hinabzusteigen, in die Kristallhalle von Uldrun.</p>
+      <p><strong>Die stille Station</strong> ist ein Bahnhof der ersten Erbauer – ein Halt im Netz, das Ardun und Uldrun einst verband. Ihr Richter <strong>Solvar</strong>, ein Reliquiar aus Basalt, Messing und Kristall, lässt niemanden ungestraft passieren. Ob du den Weg nach Uldrun verdienst, entscheidet sein Richtspruch im Kampf.</p>
+      <p>Mit seiner Anerkennung endet der erste Teil der Geschichte: „Die Schwelle ist offen“. Später kehrst du zurück – erst, um das Herz der Station gegen den Orden zu verteidigen, dann, um tiefer hinabzusteigen, in die Kristallhalle von Uldrun.</p>
     `,
     landmarks: [
-      { name: 'Ystras Halle', desc: 'Kampf in drei Phasen gegen die Hüterin der Schwelle.', tag: 'Boss' },
+      { name: 'Solvars Siegelhalle', desc: 'Kampf in drei Phasen gegen den Schwellenrichter und seine sechs Richtsplitter.', tag: 'Boss' },
       { name: 'Das Herz der Station', desc: 'In Ketten gelegt. Vergisst es deine Signatur, gibt es keinen Weg mehr nach unten.', tag: 'Resonanzknoten' },
       { name: 'Die tiefere Schwelle', desc: 'Der Abstieg in die Kristallhalle von Uldrun.', tag: 'Reise' },
     ],

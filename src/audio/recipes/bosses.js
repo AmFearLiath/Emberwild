@@ -275,15 +275,15 @@ export default [
     return o;
   }],
 
-  // ================================================================ Varkhul, the Ash King
-  ['boss_varkhul_roar', 'Ystra roar: deep demonic bellow wreathed in fire', (s) => {
+  // ================================================================ Solvar, der Schwellenrichter (Savegame-ID: varkhul)
+  ['boss_varkhul_roar', 'Solvar Richtspruch: tiefer Resonanz-Hall der Siegelringe', (s) => {
     const o = s.buf(2.8);
     s.add(o, roar(s, { dur: 2.5, f0: 52, vowel: ['a', 'o'], shift: 0.7 }), 0, 1);
     s.add(o, DEMON(s, { dur: 2.4, f0: 38, fpeak: 46, f1: 34, att: 0.15 }), 0, 0.5);
     s.add(o, fire(s, { dur: 2.4, att: 0.2, t60: 1.8, crack: 0.5 }), 0.1, 0.5);
     return s.reverb(o, { room: 0.88, wet: 0.3 });
   }, { lufs: -11, range: 5 }],
-  ['boss_varkhul_cleave', 'Ystra great cleaver sweep (cone)', (s) => {
+  ['boss_varkhul_cleave', 'Solvar Siegelhieb: weiter Schwung der Resonanz-Hellebarde', (s) => {
     const o = s.buf(1.5);
     s.add(o, whoosh(s, { dur: 0.8, f0: 150, f1: 1400, q: 1.2, at: 0.6 }), 0, 1);
     s.add(o, whoosh(s, { dur: 0.8, f0: 80, f1: 300, q: 0.8, at: 0.6, color: 'brown' }), 0, 0.8);
@@ -291,27 +291,27 @@ export default [
     s.add(o, thump(s, { f0: 140, f1: 34, dur: 0.8, t60: 0.5, click: 0.5, drive: 2.2 }), 0.5, 0.9);
     return o;
   }],
-  ['boss_varkhul_breath_start', 'Ystra inhales and ignites his fire breath', (s) => {
+  ['boss_varkhul_breath_start', 'Solvar Prismen-Strahl: Kristallherz lädt auf und zündet', (s) => {
     const o = s.buf(1.2);
     const inh = s.noise(0.8, 'pink'); s.bp(inh, [[0, 400], [0.8, 1600, 'e']], 1.2); s.mul(inh, s.swell(0.8, 0.95, 2, 0.05));
     s.add(o, inh, 0, 0.7);
     s.add(o, fire(s, { dur: 0.6, att: 0.02, t60: 0.5, crack: 0.5, roar: 0.8 }), 0.75, 1);
     return o;
   }],
-  ['boss_varkhul_breath_loop', 'Ystra fire breath sustained roar (loop)', (s) => {
+  ['boss_varkhul_breath_loop', 'Solvar Prismen-Strahl: anhaltender Resonanz-Strahl (Loop)', (s) => {
     const dur = 2.8, o = fire(s, { dur, att: 0.01, t60: 99, crack: 0.6, roar: 1.0, f0: 900, f1: 1100 });
     s.mul(o, s.randomWalk(dur, 5, 0.75, 1, 0.1));
     s.add(o, DEMON(s, { dur, f0: 50, f1: 48, att: 0.01, vowel: 'a' }), 0, 0.25);
     return o;
   }, { lufs: -18 }],
-  ['boss_varkhul_meteor_call', 'Ystra calls meteors: dark chant and sky rumble', (s) => {
+  ['boss_varkhul_meteor_call', 'Solvar Richtspruch von oben: Kristall-Beschwörung', (s) => {
     const o = s.buf(2.0);
     s.add(o, DEMON(s, { dur: 1.4, f0: 60, fpeak: 75, f1: 55, vowel: ['o', 'a'] }), 0, 0.6);
     s.add(o, rumble(s, { dur: 2.0, f: 120, t60: 1.8, att: 0.5 }), 0, 0.8);
     s.add(o, riser(s, { dur: 1.6, f0: 150, f1: 900 }), 0.2, 0.3);
     return o;
   }],
-  ['boss_varkhul_meteor_impact', 'Ystra meteor impact', (s) => explosion(s, { dur: 1.6, size: 1.1, debris: 0.5, fire: 0.6 }), { cap: 4, interval: 0.06, lufs: -12 }],
+  ['boss_varkhul_meteor_impact', 'Solvar Siegel-Einschlag', (s) => explosion(s, { dur: 1.6, size: 1.1, debris: 0.5, fire: 0.6 }), { cap: 4, interval: 0.06, lufs: -12 }],
   ['boss_varkhul_floor_break', 'Transition 1: floor breaks and falls into lava', (s) => {
     const o = s.buf(4.6);
     for (let i = 0; i < 6; i++) s.add(o, crack(s, { dur: 0.15, hp: 300, bp: s.r(500, 1200), q: 0.7, t60: 0.06 }), i * 0.18, 0.7);
@@ -329,26 +329,26 @@ export default [
     s.add(o, riser(s, { dur: 3.0, f0: 60, f1: 300, tone: 0.5 }), 0.5, 0.3);
     return o;
   }, { lufs: -12, range: 6 }],
-  ['boss_varkhul_flame_wave', 'Ystra flame wave: expanding ring of fire', (s) => {
+  ['boss_varkhul_flame_wave', 'Solvar Resonanz-Welle: expandierender Siegelring', (s) => {
     const o = s.buf(1.6);
     s.add(o, fire(s, { dur: 1.5, att: 0.05, t60: 1.0, crack: 0.6, roar: 0.9, f1: 2600 }), 0, 1);
     s.add(o, whoosh(s, { dur: 1.2, f0: 200, f1: 1200, f2: 300, q: 0.8, at: 0.2 }), 0, 0.6);
     return o;
   }, { cap: 3, interval: 0.1 }],
-  ['boss_varkhul_leap', 'Ystra leaps toward the hero', (s) => {
+  ['boss_varkhul_leap', 'Solvar Schwellenstoß: schnelles Gleiten auf den Helden', (s) => {
     const o = s.buf(1.1);
     s.add(o, DEMON(s, { dur: 0.6, f0: 65, fpeak: 80, f1: 60 }), 0, 0.6);
     s.add(o, whoosh(s, { dur: 1.0, f0: 120, f1: 1000, q: 1, at: 0.6, color: 'pink' }), 0, 1);
     return o;
   }],
-  ['boss_varkhul_land', 'Ystra lands: crushing impact', (s) => {
+  ['boss_varkhul_land', 'Solvar Hellebarden-Rammstoß: schwerer Aufprall', (s) => {
     const o = s.buf(1.8);
     s.add(o, thump(s, { f0: 130, f1: 30, dur: 1.2, t60: 0.8, click: 0.8, drive: 2.5 }), 0, 1);
     s.add(o, crumble(s, { dur: 1.7, count: 22, rumbleAmt: 0.8 }), 0, 0.8);
     s.add(o, fire(s, { dur: 1.0, att: 0.02, t60: 0.6, crack: 0.4 }), 0, 0.4);
     return o;
   }, { lufs: -11 }],
-  ['boss_varkhul_summon', 'Ystra summons cinder imps: fiery portal swirl and screeches', (s) => {
+  ['boss_varkhul_summon', 'Solvar ruft Siegel-Konstrukte und aktiviert Klingenringe', (s) => {
     const o = s.buf(2.0);
     s.add(o, swirl(s, { dur: 1.6, f0: 150, f1: 500, noiseAmt: 0.6, att: 0.4, t60: 0.6 }), 0, 0.6);
     s.add(o, fire(s, { dur: 1.6, att: 0.4, t60: 0.8, crack: 0.5 }), 0, 0.6);
@@ -376,18 +376,18 @@ export default [
     const lo = rumble(s, { dur, f: 90, t60: 99, att: 0.01 });
     return s.add(o, lo, 0, 0.6);
   }, { lufs: -22 }],
-  ['boss_varkhul_step', 'Ystra footstep: quake and lava hiss', (s) => {
+  ['boss_varkhul_step', 'Solvar Schritt: schweres Basalt-Hall-Echo', (s) => {
     const o = thud(s, { dur: 0.6, f: 38, cloth: 0 });
     return s.add(o, hiss(s, { dur: 0.5, f: 3000, att: 0.02, t60: 0.3 }), 0.02, 0.25);
   }, { vars: 2, lufs: -19, interval: 0.2 }],
-  ['boss_varkhul_hurt', 'Ystra hurt snarl', (s) => DEMON(s, { dur: 0.7, f0: 70, fpeak: 85, f1: 60 }), { vars: 2, interval: 0.4 }],
-  ['boss_varkhul_enrage', 'Ystra enrages (phase 3): roar and flare', (s) => {
+  ['boss_varkhul_hurt', 'Solvar Treffer-Resonanz', (s) => DEMON(s, { dur: 0.7, f0: 70, fpeak: 85, f1: 60 }), { vars: 2, interval: 0.4 }],
+  ['boss_varkhul_enrage', 'Solvar Phase 3: Kristallherz überlädt in Cyan', (s) => {
     const o = s.buf(2.4);
     s.add(o, roar(s, { dur: 2.0, f0: 56, vowel: ['a', 'a'] }), 0, 1);
     s.add(o, explosion(s, { dur: 1.6, size: 0.8, debris: 0.2, fire: 0.9 }), 0.3, 0.5);
     return o;
   }, { lufs: -11, range: 5 }],
-  ['boss_varkhul_death', 'Ystra dies: final roar, fiery explosion, the throne collapses', (s) => {
+  ['boss_varkhul_death', 'Solvar kniet nieder: Siegelringe kommen zur Ruhe', (s) => {
     const o = s.buf(6.0);
     s.add(o, roar(s, { dur: 3.0, f0: 54, vowel: ['a', 'u'] }), 0, 0.9);
     s.add(o, DEMON(s, { dur: 3.0, f0: 42, fpeak: 50, f1: 28, att: 0.1 }), 0, 0.5);

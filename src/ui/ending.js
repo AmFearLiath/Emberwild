@@ -355,7 +355,7 @@ export class Ending {
     const p = G.player;
     if (carry.length && G.loot?.drop && p) {
       carry.forEach((it, k) => { const a = k * 2.4; G.loot.drop(it, p.pos.x + Math.cos(a) * 1.6, p.pos.z + Math.sin(a) * 1.6, { burst: true, delay: k * 0.08 }); });
-      G.ui?.toast?.(`Your bag and the stash were full: ${carry.length} of Ystra's spoils lie at your feet.`, 6);
+      G.ui?.toast?.(`Your bag and the stash were full: ${carry.length} of Solvar's spoils lie at your feet.`, 6);
     }
     if (this._stashed) G.ui?.toast?.(`${this._stashed} item${this._stashed > 1 ? 's' : ''} you could not carry from the Silent Station wait in your stash.`, 6);
     this._stashed = 0;

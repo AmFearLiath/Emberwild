@@ -3,7 +3,7 @@ import de from '../../../data/locales/de.js';
 
 const WHO = {
   ghoul: 'Ghul', ghoulDrowned: 'Ertrunkener Ghul', ghoulCharred: 'Verkohlter Ghul', knight: 'Ritter', knightMolten: 'Glutritter', archer: 'Bogenschütze', imp: 'Kobold', shieldbearer: 'Schildträger', bloater: 'Blähling', burrower: 'Wühler', skeleton: 'Skelett', skeletonMage: 'Skelettmagier', golem: 'Golem',
-  harrowgast: 'Harrowgast', siltAbbot: 'Schlickabt', slagjaw: 'Schlackenkiefer', thale: 'Corvin Thale', nereth: 'Nereth', varkhul: 'Varkhul', guardian: 'Wächter', ormrath: 'Ormrath',
+  harrowgast: 'Dornmahd', siltAbbot: 'Archivar Morvel', slagjaw: 'Schachtbrecher', thale: 'Corvin Thale', nereth: 'Nereth', varkhul: 'Solvar', guardian: 'Wächter', ormrath: 'Ormrath',
 };
 const WHAT = {
   impact: 'Einschlag', shockwave: 'Druckwelle', explode: 'Explosion', start: 'Beginn', loop: 'Dauerton', end: 'Ende', aftershock: 'Nachbeben', rumble: 'Grollen', erupt: 'Ausbruch', hit: 'Treffer', pull: 'Ziehen', fall: 'Sturz', field_loop: 'Feld, Dauerton', bounce: 'Übersprung', arrive: 'Ankunft', break: 'Zerbrechen', orbit_loop: 'Kreisen, Dauerton', strike: 'Blitzschlag', frost: 'Frost', split: 'Teilung',

@@ -281,7 +281,7 @@ export const DIALOGUE = {
       'Ich werde schwören. Du wirst den Splitter auflegen. Dann gehört mein Wort nicht mehr nur mir.',
     ] },
     { when: { silentStation: 'active' }, lines: [
-      'Die Station wird leiser. Ich spüre es wie Taubheit in einer Hand. Der Orden hat in Ystras Halle Stillfeuer entzündet und ihr Herz in Ketten gelegt.',
+      'Die Station wird leiser. Ich spüre es wie Taubheit in einer Hand. Der Orden hat in Solvars Halle Stillfeuer entzündet und ihr Herz in Ketten gelegt.',
       'Wenn sie verstummt, vergisst sie deine Signatur. Dann gibt es keine Rückkehr nach dem Fallen und keinen Weg nach Uldrun.',
       'Lösch die Feuer. Befreie das Herz. Und wenn du Anselm triffst, hör ihn an, bevor du urteilst. Das ist mehr, als ich damals getan habe.',
     ] },
@@ -525,7 +525,7 @@ export const DIALOGUE = {
       'Ruh dich aus. Der Weg nach unten läuft dir nicht davon.',
     ] },
     { when: { ashKing: 'active' }, lines: [
-      'Ystra hütet die Schwelle seit dem Bruch. Sie ist kein Ungeheuer. Sie tut, was man ihr aufgetragen hat.',
+      'Solvar richtet über die Schwelle seit dem Bruch. Er war einst der größte Kristallschmied Uldruns – kein Ungeheuer, sondern ein Eid in Stein und Messing.',
       'Wenn der Boden der Station erwacht, bleib in Bewegung.',
       'Geh mit der Glut, Kind. Und komm mit ihr zurück.',
     ] },

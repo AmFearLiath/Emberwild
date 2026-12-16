@@ -15,23 +15,31 @@ import { ORDER } from '../engine/core/gameLoop.js';
 import { BossActor } from './core.js';
 import { THALE } from './thale.js';
 import { NERETH } from './nereth.js';
-import { VARKHUL } from './varkhul.js';
+import { SOLVAR } from './solvar.js';
+import { VARKHUL_LEGACY } from './varkhul_legacy.js';
 import { ORMRATH } from './ormrath.js';
 import { installOrmrathLair } from './ormrathLair.js';
 import { GUARDIANS, GUARDIAN_IDS } from './guardians.js';
 import { Darkness } from './fxkit.js';
 
-export const BOSS_DEFS = { bellWarden: THALE, motherDrowned: NERETH, varkhul: VARKHUL, ormrath: ORMRATH };
+export const BOSS_DEFS = { bellWarden: THALE, motherDrowned: NERETH, varkhul: SOLVAR, ormrath: ORMRATH, varkhulLegacy: VARKHUL_LEGACY };
 /** Where each boss lives (G.debug.boss teleports there when the area is registered). */
 export const BOSS_AREAS = {
   bellWarden: { area: 'belltower', level: 1 },        // the arena passes the boss level (8) itself
   motherDrowned: { area: 'catacombs', level: 3 },     // catacombs level 3 = cistern arena (monster level 15)
-  varkhul: { area: 'ashthrone', level: 1 },           // boss level 22 from the arena
+  varkhul: { area: 'ashthrone', level: 1 },           // Solvar, der Schwellenrichter (level 22)
   ormrath: { area: 'stromschlund', level: 1 },        // weltlicher Boss, Stufe nach dem Helden (ormrathLair.js)
+  varkhulLegacy: { area: 'ashthrone', level: 1 },     // archivierter Legacy-Boss (varkhul_legacy.glb)
 };
 /** Boss level when nothing else says (the arenas pass their own). */
-export const BOSS_LEVEL = { bellWarden: 8, motherDrowned: 16, varkhul: 22, ormrath: 12 };
-const ALIAS = { mother: 'motherDrowned', nereth: 'motherDrowned', flutwaechterin: 'motherDrowned', motherofthedrowned: 'motherDrowned', bellwarden: 'bellWarden', warden: 'bellWarden', thale: 'bellWarden', fadenzieher: 'bellWarden', ashking: 'varkhul', lindwurm: 'ormrath' };
+export const BOSS_LEVEL = { bellWarden: 8, motherDrowned: 16, varkhul: 22, ormrath: 12, varkhulLegacy: 22 };
+const ALIAS = {
+  mother: 'motherDrowned', nereth: 'motherDrowned', flutwaechterin: 'motherDrowned', motherofthedrowned: 'motherDrowned',
+  bellwarden: 'bellWarden', warden: 'bellWarden', thale: 'bellWarden', fadenzieher: 'bellWarden',
+  solvar: 'varkhul', schwellenrichter: 'varkhul', siegelschmied: 'varkhul', ystra: 'varkhul', ashking: 'varkhul',
+  varkhullegacy: 'varkhulLegacy',
+  lindwurm: 'ormrath', stromfresser: 'ormrath',
+};
 
 export class BossSystem {
   constructor() {

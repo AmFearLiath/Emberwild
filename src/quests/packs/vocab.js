@@ -204,7 +204,7 @@ export const KNOWLEDGE = [
   { re: /\bStillstein\w*|\bStillstone\w*/, after: 'orderOfSilence', why: 'Stillsteine erklärt erst „Die Hüter der Stille“.' },
   { re: /\bNereth\b/, after: 'beneathChapel', why: 'Nereth begegnet man erst im versunkenen Archiv.' },
   { re: /\bMorvel\w*/, after: 'silentBell', why: 'Morvel kennt man erst nach dem Klangturm.' },
-  { re: /\bYstra\w*/, after: 'intoHollow', why: 'Ystra begegnet man erst in der stillen Station.' },
+  { re: /\b(?:Solvar|Ystra)\w*/, after: 'intoHollow', why: 'Solvar, dem Schwellenrichter, begegnet man erst in der stillen Station.' },
 ];
 /** Wörter der alten Welt (ASHFALL) und Klischees: nie (Story-Bibel §5, §7). [Muster, stattdessen] */
 export const FORBIDDEN = [

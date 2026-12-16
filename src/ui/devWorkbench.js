@@ -103,7 +103,7 @@ const QUICK_AREAS = [
   { id: 'belltower',     name: 'Der Klangturm',         sub: 'Boss: Corvin Thale',              icon: 'sunder',       color: '#d8b47c' },
   { id: 'catacombs',     name: 'Das versunkene Archiv', sub: 'Dungeon · 3 Ebenen',               icon: 'bonewake',     color: '#86c4d8', levels: [1, 2, 3] },
   { id: 'hollow',        name: 'Die Glutschächte',      sub: 'Dungeon · 2 Ebenen',               icon: 'cinderBolt',   color: '#ff965a', levels: [1, 2] },
-  { id: 'ashthrone',     name: 'Die stille Station',    sub: 'Boss: Ystra · Station Wendelgrund', icon: 'heavensBreak', color: '#ff705c' },
+  { id: 'ashthrone',     name: 'Die stille Station',    sub: 'Boss: Solvar · Station Wendelgrund', icon: 'heavensBreak', color: '#ffc458' },
   { id: 'uldrun',        name: 'Kristallhalle von Uldrun', sub: 'Akt III · Schwelle unter dem Stein', icon: 'heavensBreak', color: '#8fd8ff' },
   { id: 'hallgrub',      name: 'Steinbruch Hallgrub',   sub: 'Schauplatz · Erste Erbauer',       icon: 'anvilDrop',    color: '#c9b496' },
   { id: 'klause',        name: 'Ulreks Klause',         sub: 'Schauplatz · Wendelbach',          icon: 'precision',    color: '#9ecae6' },

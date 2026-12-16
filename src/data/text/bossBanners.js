@@ -21,10 +21,17 @@ export const BOSS_BANNERS = {
     color: '#7fd0c0',
   },
   varkhul: {
-    id: 'varkhul', name: 'Ystra', title: 'Hüterin der Schwelle', kind: 'boss', area: 'ashthrone',
-    intro: 'Der Weg nach unten bleibt verschlossen. So lautet mein Auftrag, und ich habe ihn nie gebrochen.',
-    phases: { 2: 'Die Station erwacht unter ihren Schritten.', 3: 'Die Kristallleitungen glühen auf.' },
-    death: 'Ystra senkt die Klinge. Die Station spricht einen Namen aus: deinen.',
+    id: 'varkhul', name: 'Solvar', title: 'der Schwellenrichter', kind: 'boss', area: 'ashthrone',
+    intro: 'Vor vierhundert Jahren schmiedete ich dieses Siegel mit eigener Hand. Niemand tritt hinab, dessen Signatur den Richtspruch nicht trägt.',
+    phases: { 2: 'Die Siegelringe glühen auf – der Boden der Station bricht ein.', 3: 'Das Kristallherz bricht auf. Die Leitungen von Uldrun erwachen.' },
+    death: 'Solvar kniet nieder und senkt die Siegelklinge. Die Station spricht einen Namen aus: deinen.',
+    color: '#ffc458',
+  },
+  varkhulLegacy: {
+    id: 'varkhulLegacy', name: 'Varkhul (Archiv)', title: 'der alte Aschenkönig', kind: 'boss', area: 'ashthrone',
+    intro: 'Ein verbranntes Echo aus einer längst untergegangenen Chronik.',
+    phases: { 2: 'Der Boden bricht auf.', 3: 'Die Glut steigt.' },
+    death: 'Das Echo zerfällt zu kalter Asche.',
     color: '#ff5a2a',
   },
   // ── Weltbosse (kein Teil der Hauptquest) ──
@@ -92,7 +99,7 @@ export const BOSS_BANNERS = {
 const ALIASES = {
   bellwarden: 'bellWarden', warden: 'bellWarden', bell_warden: 'bellWarden',
   mother: 'motherDrowned', motherofthedrowned: 'motherDrowned', mother_drowned: 'motherDrowned', motherdrowned: 'motherDrowned',
-  ashking: 'varkhul', varkhul: 'varkhul', ystra: 'varkhul', nereth: 'motherDrowned', morvel: 'siltAbbot', schachtbrecher: 'slagjaw', dornmahd: 'harrowgast', taktgeber: 'bellWarden', thale: 'bellWarden', fadenzieher: 'bellWarden', brakk: 'morrowGrimtallow', stromfresser: 'ormrath', lindwurm: 'ormrath',
+  ashking: 'varkhul', varkhul: 'varkhul', solvar: 'varkhul', schwellenrichter: 'varkhul', siegelschmied: 'varkhul', ystra: 'varkhul', varkhullegacy: 'varkhulLegacy', nereth: 'motherDrowned', morvel: 'siltAbbot', schachtbrecher: 'slagjaw', dornmahd: 'harrowgast', taktgeber: 'bellWarden', thale: 'bellWarden', fadenzieher: 'bellWarden', brakk: 'morrowGrimtallow', stromfresser: 'ormrath', lindwurm: 'ormrath',
   harrowgast: 'harrowgast', siltabbot: 'siltAbbot', abbot: 'siltAbbot', slagjaw: 'slagjaw',
   ninefoldmaw: 'ninefoldMaw', grievingcolossus: 'grievingColossus', ashenhierophant: 'ashenHierophant',
   morrowgrimtallow: 'morrowGrimtallow', morrow: 'morrowGrimtallow',

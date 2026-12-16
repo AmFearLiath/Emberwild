@@ -44,7 +44,7 @@ export const DIFFICULTIES = [
     recommendedPower: 420,
     unlock: { allOf: [{ difficulty: 'torment2' }, { anyOf: [{ level: 28 }, { power: 420 }] }] },
     unlockText: 'Reach level 28 or wear gear of power 420.',
-    blurb: 'Only Ystra laughs down here.',
+    blurb: 'Only Solvar’s astrolabe keeps turning down here.',
   },
 ];
 

@@ -565,7 +565,7 @@ export default {
       "The witherlings of the archive do not float. They walk along the bottom.",
       "Archivist Morvel kept the archive candles lit for forty years. His echo keeps them lit still.",
       "Spark imps are born where ember leaks too fast from a rift.",
-      "No one knows who ordered Ystra to keep the threshold. Perhaps she no longer knows either."
+      "Solvar forged the twelve seals of the Silent Station with his own hands – and bound himself into its crystal heart."
     ],
     "gathering_ash": "Gathering the ember…",
     "clearing_ground": "Clearing the old ground…",
@@ -600,9 +600,9 @@ export default {
         "The glowing rivers move like slow animals. The bridges were built by Uldrun engineers before the Breaking."
       ],
       "ashthrone": [
-        "The Silent Station: crystal lamps without light, rails without carts, and a keeper who has waited long enough.",
-        "The station floor is older than its keeper. When Ystra grows angry, it remembers it can fall.",
-        "The ember around the platform rises with Ystra’s fury. Stay close to the middle."
+        "The Silent Station: crystal lamps without light, rails without carts, and a judge of basalt and brass who has waited four hundred years.",
+        "The station floor is older than its seals. When Solvar's astrolabe rings ignite, the stone remembers it can fall.",
+        "Watch Solvar's six floating verdict shards – and when his crystal heart opens in the third phase, roll clear of his prism beam."
       ],
       "rift": [
         "A Weave Rift: a place where the withering gathers, stitched together from everything the ember has touched.",
@@ -628,7 +628,7 @@ export default {
         "Defeat the Shaftbreaker on level 2 to open the gate to the Silent Station."
       ],
       "ashthrone": [
-        "Ystra breaks the floor in her second phase and raises the ember in her third. Keep to solid tiles."
+        "Solvar breaks the floor in his second phase and unleashes his overloaded crystal heart in his third. Keep to solid tiles and dodge his six verdict shards."
       ],
       "rift": [
         "Elites fill the rift bar faster than common foes. The guardian comes at 100 %."
@@ -844,12 +844,12 @@ export default {
     },
     "ashKing": {
       "title": "The Silent Station",
-      "summary": "Enter the Silent Station and face Ystra, Keeper of the Threshold.",
-      "description": "The first station on the road to Uldrun. Its keeper has held the way shut since the Breaking, as she was ordered. Whether she lets you pass will be settled in battle.",
-      "completeText": "The station has recognised you. From now on it brings you back when you fall.",
+      "summary": "Enter the Silent Station and face Solvar, Judge of the Threshold.",
+      "description": "The first station on the road to Uldrun. Solvar, once master crystal-smith of Uldrun, has kept the threshold sealed since the Breaking. Only one who endures his verdict may pass into the deep.",
+      "completeText": "Solvar has lowered his seal blade, and the station has recognised you. From now on it brings you back when you fall.",
       "objectives": {
         "throne": "Enter the Silent Station",
-        "varkhul": "Defeat Ystra, Keeper of the Threshold"
+        "varkhul": "Defeat Solvar, Judge of the Threshold"
       }
     },
     "firstBuilders": {
@@ -928,7 +928,7 @@ export default {
     "silentStation": {
       "title": "The Station Falls Silent",
       "summary": "The Order is silencing the Silent Station. If it forgets your signature, there is no reconstruction and no road to Uldrun.",
-      "description": "Vaelith feels the station going quiet. The Order has lit still fires in the hall where Ystra stood guard and chained the station's heart. Prior Anselm Grauwald himself leads them.",
+      "description": "Vaelith feels the station going quiet. The Order has lit still fires in the hall where Solvar stood guard and chained the station's heart. Prior Anselm Grauwald himself leads them.",
       "completeText": "A witness. He wants a witness. Then let him have one, and let it be the whole valley.",
       "objectives": {
         "fires": "Douse the still fires in the Silent Station",

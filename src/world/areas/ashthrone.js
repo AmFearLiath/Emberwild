@@ -25,7 +25,7 @@ const LAND_Z = 27;           // landing (arrival ledge)
 export default {
   id: 'ashthrone',
   name: 'The Silent Station',
-  subtitle: 'Seat of Ystra, Keeper of the Threshold',
+  subtitle: 'Seat of Solvar, Judge of the Threshold',
   music: 'ashthrone',
   ambience: 'ashthrone',
   footstep: 'stone',

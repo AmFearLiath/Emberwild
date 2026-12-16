@@ -55,7 +55,7 @@ export const LEGENDARIES = [
   L('cinderstepGreaves', 'cycloneFireTrail', ['boots'], 'Cinderstep Greaves', 'Every step a coal. Every circle a pyre.', '#ff9a66'),
   L('pauldronsFallingSky', 'skyfallAftershock', ['shoulders'], 'Pauldrons of the Falling Sky', 'The sky fell on Ardun once. These remember how it landed.'),
   L('bulwarkLastGate', 'rushDrag', ['shield'], 'Bulwark of the Last Gate', 'It held the gate of Hallstein for a night and a day. Then it went looking for the enemy.'),
-  L('gaolersGrasp', 'hookCone', ['gloves'], "Gaoler's Grasp", "Ystra's jailers never lost a prisoner. They only lost the keys."),
+  L('gaolersGrasp', 'hookCone', ['gloves'], "Gaoler's Grasp", "Solvar's seal-wardens never lost a threshold. They only forgot who held the key."),
   L('anvilheart', 'anvilTriple', ['amulet'], 'Anvilheart', 'Beaten three times on a drowned forge, and still it rings.'),
   L('tectonicMaul', 'quakeTrident', ['maul2h'], 'Tectonic Maul', 'Strike the ground hard enough and the ground strikes back.'),
   // ── Hexweaver ──

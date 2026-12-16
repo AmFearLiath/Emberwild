@@ -120,11 +120,11 @@ export const QUESTS = [
   {
     id: 'ashKing', kind: 'main', order: 6, title: 'The Silent Station', giver: 'oda',
     requires: ['intoHollow'], autoStart: true,
-    summary: 'Enter the Silent Station and face Ystra, Keeper of the Threshold.',
+    summary: 'Enter the Silent Station and face Solvar, Judge of the Threshold.',
     description: 'The first station on the road to Uldrun. Its keeper has held the way shut since the Breaking, as she was ordered. Whether she lets you pass will be settled in battle.',
     objectives: [
       { id: 'throne', type: 'reach', target: 'ashthrone', count: 1, area: 'ashthrone', text: 'Enter the Silent Station', marker: { area: 'hollow', target: 'throneGate', level: 2 } },
-      { id: 'varkhul', type: 'killBoss', target: 'varkhul', count: 1, area: 'ashthrone', text: 'Defeat Ystra, Keeper of the Threshold', marker: { area: 'ashthrone', target: 'varkhul' } },
+      { id: 'varkhul', type: 'killBoss', target: 'varkhul', count: 1, area: 'ashthrone', text: 'Defeat Solvar, Judge of the Threshold', marker: { area: 'ashthrone', target: 'varkhul' } },
     ],
     rewards: { xp: 23500, gold: 5000, item: { rarity: 'legendary' } },
     turnIn: null,
@@ -227,7 +227,7 @@ export const QUESTS = [
     id: 'silentStation', kind: 'main', order: 13, act: 1, title: 'The Station Falls Silent', giver: 'vaelith',
     requires: ['orderOfSilence'], autoStart: true,
     summary: 'The Order is silencing the Silent Station. If it forgets your signature, there is no reconstruction and no road to Uldrun.',
-    description: 'Vaelith feels the station going quiet. The Order has lit still fires in the hall where Ystra stood guard and chained the station\'s heart. Prior Anselm Grauwald himself leads them.',
+    description: 'Vaelith feels the station going quiet. The Order has lit still fires in the hall where Solvar stood guard and chained the station\'s heart. Prior Anselm Grauwald himself leads them.',
     objectives: [
       { id: 'fires', type: 'interact', target: 'stationFire', count: 2, area: 'ashthrone', text: 'Douse the still fires in the Silent Station', marker: { area: 'ashthrone', target: 'stationFire' } },
       { id: 'heart', type: 'interact', target: 'stationHeart', count: 1, area: 'ashthrone', text: 'Free the station\'s heart from the Order\'s chains', marker: { area: 'ashthrone', target: 'stationHeart' } },

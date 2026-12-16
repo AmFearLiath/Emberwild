@@ -41,7 +41,7 @@ export const PLACES = [
   o('Kämpfe', 'boss', 'Große Gegner, allgemein', ['zaehne'], [], kurz),
   o('Kämpfe', 'boss:bellWarden', 'Corvin Thale, der Fadenzieher', ['fadenzieher'], [], kurz),
   o('Kämpfe', 'boss:motherDrowned', 'Nereth, die Flutwächterin', ['letztekerze'], [], kurz),
-  o('Kämpfe', 'boss:varkhul', 'Varkhul', ['letzterton'], [], kurz),
+  o('Kämpfe', 'boss:varkhul', 'Solvar, der Schwellenrichter', ['letzterton'], [], kurz),
   o('Kämpfe', 'boss:ormrath', 'Ormrath', ['stromfresser'], [], kurz),
   o('Signale', 'signal:boss_intro', 'Boss erscheint', ['ruf-boss'], [], kurz),
   o('Signale', 'signal:boss_defeated', 'Boss besiegt', ['ruf-sieg'], [], kurz),

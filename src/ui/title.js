@@ -394,7 +394,7 @@ export class TitleScreen {
     for (const c of chars) {
       const areaId = c.location?.area;
       const areaName = (areaId && G.world.registry?.get?.(areaId)?.name) || areaId || '';
-      const done = c.flags?.gameCompleted ? ' · Ystra besiegt' : '';
+      const done = c.flags?.gameCompleted ? ' · Solvar bezwungen' : '';
       const del = el('button', { class: 'btn hero-del', text: G.t?.('menu.delete') || 'Löschen', onclick: (e) => {
         e.stopPropagation();
         const conf = G.t?.('menu.delete_confirm') || 'Sicher?';

@@ -207,7 +207,7 @@ Weitere Questakten: `src/quests/packs/akten/`, Regeln in `questsystem/QUEST_HAND
 | Silt Abbot (Archiv) | **Archivar Morvel** | Gelehrter aus der Zeit vor dem Bruch, dessen Echo mit der Archivmaschine verschmolzen ist. |
 | Mother of the Drowned (Archiv) | **Nereth, die Flutwächterin** | Morvels Schülerin. Sie brachte ihm jeden Abend eine Kerze, bis er sie bat, das Archiv zu fluten. Sie tat es und blieb unten. Das Wasser nahm ihre Gestalt an und hält seither Wache, eine riesige Frau aus Wasser voller Bücher, Seiten und Ketten. In ihrer Brust schläft die echte Nereth mit der letzten brennenden Kerze. Feuer an den Wandleuchtern legt sie frei. Besiegt fällt das Wasser in sich zusammen, sie stellt die Kerze ab und verlischt. Die Halle bleibt trocken, die Kerze brennt weiter. Ersetzt das frühere Tentakelwesen. |
 | Slagjaw (Schächte) | **Der Schachtbrecher** | Riesige Grabmaschine Uldruns, die seit dem Bruch blind weiterarbeitet. |
-| Varkhul (Station) | **Ystra, Hüterin der Schwelle** | Letzte Wächterin der stillen Station, dazu bestimmt, den Weg verschlossen zu halten. Erkennt am Ende die Signatur des Helden. |
+| Varkhul (Station, archiviert als `varkhul_legacy.glb`) | **Solvar, der Schwellenrichter** | Oberster Kristallschmied Uldruns, der nach dem Großen Bruch gemeinsam mit Hesmet Stillwasser die Stille Station versiegelte und sich selbst in das Stationsherz binden ließ. Sein Reliquiar-Leib aus Basalt, Messing und Kristall trägt drei kreisende Astrolabium-Siegelringe, eine 4,9 m Resonanz-Siegelklinge und sechs schwebende Richtsplitter. Erkennt nach dem Richtspruch die Signatur des Helden. |
 | Morrow Grimtallow (Elite) | **Brakk Erdfresser** | Einst Totengräber am Ahnenhain, jetzt seltener Elite-Welkling. Ziel der Nebenquest „Ein Name in der Erde“ (Hedda Brunnhart). |
 | (neu) | **Ormrath, der Stromfresser** | Lindwurm im Stromschlund, kein Teil der Hauptquest. Ein Wühler, also ein Grabtier, das seit dem Bruch an einem offenen Glutstrom trinkt und vierhundert Jahre gewachsen ist. Sein Panzer trägt Kristall. Er folgt dem Schlag des Stromherzens und wird im Tod zu Stein. Nebenquest „Was am Strom trinkt“ (Gerlach). |
 
@@ -275,6 +275,6 @@ Echorufer Kristall, Störung, Chor. Jeder Strang hat fünf Ringe; je mehr Punkte
 | Corvin Thale, der Fadenzieher | Corvin Thale, the Threadpuller |
 | Nereth, die Flutwächterin | Nereth, the Flood Warden |
 | Der Schachtbrecher | The Shaftbreaker |
-| Ystra, Hüterin der Schwelle | Ystra, Keeper of the Threshold |
+| Solvar, der Schwellenrichter | Solvar, Judge of the Threshold |
 | Glutwächter / Fadenweber / Echorufer | Ember Warden / Threadweaver / Echo Caller |
 | Glut / Resonanz / Essenz | Ember / Resonance / Essence |
