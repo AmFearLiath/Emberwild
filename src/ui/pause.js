@@ -218,7 +218,7 @@ export class PauseMenu {
       this.cardEl
     );
 
-    this.veins = mountArcaneVeins(this.cardEl, { palette: 'gold', density: 1.05, opacity: 0.94 });
+    this.veins = mountArcaneVeins(this.cardEl, { palette: 'gold', density: 0.55, opacity: 0.76 });
     this.backdrop = mountArcaneBackdrop(this.fxCanvas, { palette: 'gold', transparent: true });
 
     G.ui.register('pause', {

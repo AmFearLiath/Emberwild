@@ -138,11 +138,11 @@ export class BossStage3D {
     this.camera.lookAt(0, 1.75, 0);
 
     // Beleuchtung (wird je Boss dynamisch umgefärbt)
-    this.hemiLight = new THREE.HemisphereLight(0xffe8c8, 0x16101c, 0.65);
+    this.hemiLight = new THREE.HemisphereLight(0xffe8c8, 0x1a1422, 0.85);
     this.scene.add(this.hemiLight);
 
-    this.keyLight = new THREE.DirectionalLight(0xffe0b2, 2.1);
-    this.keyLight.position.set(4.5, 6.5, 5.2);
+    this.keyLight = new THREE.DirectionalLight(0xffe4bc, 2.55);
+    this.keyLight.position.set(4.2, 6.2, 6.2);
     this.scene.add(this.keyLight);
 
     this.rimLight = new THREE.PointLight(0xff6e24, 16, 18, 1.6);

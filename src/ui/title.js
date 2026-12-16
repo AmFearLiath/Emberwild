@@ -134,8 +134,8 @@ const CSS = `
 
 /* Right-Side Boss Chronicle Story Card with Living Veins */
 #title .boss-lore-card {
-  position: absolute; right: clamp(20px, 4vw, 64px); bottom: clamp(54px, 7.5vh, 88px); z-index: 5;
-  width: min(370px, 86vw); padding: 18px 20px 15px; border-radius: 12px; overflow: hidden;
+  position: absolute; right: clamp(22px, 4vw, 60px); bottom: clamp(56px, 7.5vh, 88px); left: auto; top: auto; z-index: 5;
+  width: min(360px, 86vw); padding: 18px 20px 15px; border-radius: 12px; overflow: hidden;
   background:
     radial-gradient(ellipse 85% 45% at 50% 0%, rgba(196, 138, 66, 0.14), transparent 72%),
     linear-gradient(180deg, rgba(16, 13, 15, 0.8) 0%, rgba(7, 6, 9, 0.92) 100%);
@@ -321,9 +321,9 @@ export class TitleScreen {
     this._updateVersionFoot();
     document.getElementById('ui').appendChild(this.el);
 
-    // Lebendige magische Adern auf Menü-Panel & Boss-Chronik-Karte
-    this.menuVeins = mountArcaneVeins(this.menuDock, { palette: 'ember', density: 1.05, opacity: 0.92 });
-    this.loreVeins = mountArcaneVeins(this.bossCard, { palette: 'ember', density: 0.9, opacity: 0.86 });
+    // Lebendige, dezente magische Adern auf Menü-Panel & Boss-Chronik-Karte
+    this.menuVeins = mountArcaneVeins(this.menuDock, { palette: 'ember', density: 0.55, opacity: 0.78 });
+    this.loreVeins = mountArcaneVeins(this.bossCard, { palette: 'ember', density: 0.5, opacity: 0.75 });
     this.backdrop = mountArcaneBackdrop(this.backdropCanvas, { palette: 'ember', transparent: false });
     this.bossStage = new BossStage3D(this.bossCanvas, {
       onBossChange: (boss) => this._applyBossInfo(boss),

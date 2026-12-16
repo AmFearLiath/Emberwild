@@ -211,7 +211,7 @@ export class LoadingScreen {
     document.getElementById('ui').appendChild(this.el);
 
     this.backdrop = mountArcaneBackdrop(this.bgCanvas, { palette: 'gold', transparent: false });
-    this.veins = mountArcaneVeins(this.cardEl, { palette: 'gold', density: 1.0, opacity: 0.9 });
+    this.veins = mountArcaneVeins(this.cardEl, { palette: 'gold', density: 0.55, opacity: 0.76 });
 
     this._loadText();
   }

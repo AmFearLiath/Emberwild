@@ -36,17 +36,19 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const mixRgb = (a, b, t) => [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))];
 
 // ============================================================================
-// 1. MAGISCHE ADERN FÜR PANELS (mountArcaneVeins)
+// 1. REALISTISCHE, DEZENTE MAGISCHE ADERN FÜR PANELS (mountArcaneVeins)
 // ============================================================================
 /**
- * Erzeugt ein lebendiges, organisches Geflecht aus leuchtenden magischen Adern,
- * das sich von den Ecken und Rändern durch das Panel schlingt.
+ * Erzeugt wenige, hochrealistische, organisch verzweigte magische Adern (Kintsugi-/Wurzel-Risse),
+ * die sich dezent an 2–3 Ecken ins Obsidian-Material einbetten und die Panel-Mitte ruhig lassen.
  */
-export function mountArcaneVeins(hostEl, { palette = 'gold', density = 1, opacity = 0.9 } = {}) {
+export function mountArcaneVeins(hostEl, { palette = 'gold', density = 0.6, opacity = 0.8 } = {}) {
   const cv = document.createElement('canvas');
   cv.className = 'ew-veins-canvas';
   cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;border-radius:inherit;';
-  hostEl.style.position = hostEl.style.position || 'relative';
+  // Niemals ein CSS-position:absolute/fixed überschreiben!
+  const cs = typeof getComputedStyle === 'function' ? getComputedStyle(hostEl) : null;
+  if (cs && cs.position === 'static') hostEl.style.position = 'relative';
   hostEl.prepend(cv);
 
   const ctx = cv.getContext('2d');
@@ -59,68 +61,87 @@ export function mountArcaneVeins(hostEl, { palette = 'gold', density = 1, opacit
   let veins = [];
   let pulses = [];
 
+  // Organische Midpoint-Subdivision: macht aus groben Punkten feine, realistische Stein-/Magie-Adern
+  const subdivideOrganic = (pts, jitter = 5.5, passes = 2) => {
+    let cur = pts;
+    for (let p = 0; p < passes; p++) {
+      const next = [cur[0]];
+      const amp = jitter / (p + 1);
+      for (let i = 0; i < cur.length - 1; i++) {
+        const a = cur[i], b = cur[i + 1];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const offset = (Math.random() - 0.5) * 2 * Math.min(amp, len * 0.28);
+        next.push({ x: (a.x + b.x) * 0.5 + nx * offset, y: (a.y + b.y) * 0.5 + ny * offset });
+        next.push(b);
+      }
+      cur = next;
+    }
+    return cur;
+  };
+
   const buildVeinTree = () => {
     veins = [];
     pulses = [];
     if (w < 40 || h < 40) return;
 
-    // Ursprungspunkte an den 4 Ecken + Seitenmitten, damit die Adern den Rahmen umklammern
+    // Nur 2–3 elegante Ursprungs-Ecken (diagonal gegenüberliegend -> ausgewogen, niemals überladen!)
     const anchors = [
-      { x: 0, y: 0, ang: 0.65 },
-      { x: w, y: 0, ang: Math.PI - 0.65 },
-      { x: 0, y: h, ang: -0.65 },
-      { x: w, y: h, ang: -Math.PI + 0.65 },
-      { x: w * 0.5, y: 0, ang: Math.PI * 0.5 },
-      { x: w * 0.5, y: h, ang: -Math.PI * 0.5 },
-      { x: 0, y: h * 0.5, ang: 0 },
-      { x: w, y: h * 0.5, ang: Math.PI },
+      { x: w, y: 0, ang: Math.PI - 0.36, len: Math.min(w, h) * 0.52, sec: false },
+      { x: 0, y: h, ang: -0.34, len: Math.min(w, h) * 0.5, sec: true },
     ];
+    if (density >= 0.75) {
+      anchors.push({ x: 0, y: 0, ang: 0.24, len: Math.min(w, h) * 0.32, sec: false });
+    }
 
-    const growBranch = (x0, y0, ang, len, depth, width, useSecondary) => {
-      const steps = Math.max(5, Math.round(len / 20));
-      const pts = [{ x: x0, y: y0 }];
+    const growVein = (x0, y0, ang, totalLen, depth, baseWidth, isSec) => {
+      const segs = Math.max(4, Math.round(totalLen / 34));
+      const raw = [{ x: x0, y: y0 }];
       let x = x0, y = y0, a = ang;
-      const stepLen = len / steps;
+      const step = totalLen / segs;
 
-      for (let i = 1; i <= steps; i++) {
-        // Organisches Schlängeln entlang der Panel-Ränder und sanft ins Innere
-        a += (Math.random() - 0.5) * 0.55;
-        x += Math.cos(a) * stepLen;
-        y += Math.sin(a) * stepLen;
-        x = Math.max(-4, Math.min(w + 4, x));
-        y = Math.max(-4, Math.min(h + 4, y));
-        pts.push({ x, y });
+      for (let i = 1; i <= segs; i++) {
+        // Leichtes organisches Abbiegen, bleibt bevorzugt in Randnähe
+        a += (Math.random() - 0.5) * 0.42;
+        x += Math.cos(a) * step;
+        y += Math.sin(a) * step;
+        x = Math.max(2, Math.min(w - 2, x));
+        y = Math.max(2, Math.min(h - 2, y));
+        raw.push({ x, y });
 
-        if (depth > 0 && i >= 2 && i < steps - 1 && Math.random() < 0.36 * density) {
-          const forkSign = Math.random() < 0.5 ? 1 : -1;
-          growBranch(x, y, a + forkSign * (0.42 + Math.random() * 0.55), len * (0.46 + Math.random() * 0.24), depth - 1, width * 0.64, Math.random() < 0.42 ? !useSecondary : useSecondary);
+        // Sparsame, natürliche Verästelung in feine Kapillaren
+        if (depth > 0 && i >= 1 && i < segs && Math.random() < (depth === 2 ? 0.42 : 0.28)) {
+          const sign = Math.random() < 0.5 ? 1 : -1;
+          growVein(
+            x, y,
+            a + sign * (0.48 + Math.random() * 0.45),
+            totalLen * (0.36 + Math.random() * 0.22),
+            depth - 1,
+            baseWidth * 0.58,
+            isSec
+          );
         }
       }
 
-      const vein = { pts, width, depth, secondary: useSecondary, phase: Math.random() * Math.PI * 2 };
+      const pts = subdivideOrganic(raw, depth === 2 ? 5.2 : 3.2, 2);
+      const vein = { pts, baseWidth, depth, secondary: isSec, phase: Math.random() * Math.PI * 2 };
       veins.push(vein);
 
-      if (depth >= 1 || Math.random() < 0.45) {
+      // Nur auf Hauptadern einen langsamen, edlen Licht-Impuls setzen
+      if (depth >= 2) {
         pulses.push({
           vein,
           t: Math.random(),
-          speed: 0.16 + Math.random() * 0.26,
-          size: 2.2 + depth * 1.1,
+          speed: 0.11 + Math.random() * 0.08,
+          size: 2.1,
         });
       }
     };
 
-    const diag = Math.hypot(w, h);
-    anchors.forEach((an, idx) => {
-      const isCorner = idx < 4;
-      const baseLen = isCorner ? diag * (0.34 + Math.random() * 0.14) : Math.min(w, h) * (0.28 + Math.random() * 0.12);
-      growBranch(an.x, an.y, an.ang + (Math.random() - 0.5) * 0.25, baseLen, isCorner ? 2 : 1, isCorner ? 1.85 : 1.35, idx % 2 === 1);
-      if (isCorner && density >= 0.8) {
-        // Zweite feine Rand-Ader entlang der Kante
-        const edgeAng = idx === 0 ? 0.08 : idx === 1 ? Math.PI - 0.08 : idx === 2 ? -0.08 : -Math.PI + 0.08;
-        growBranch(an.x, an.y, edgeAng, w * (0.36 + Math.random() * 0.18), 1, 1.3, idx % 2 === 0);
-      }
-    });
+    for (const an of anchors) {
+      growVein(an.x, an.y, an.ang, an.len, 2, 1.9, an.sec);
+    }
   };
 
   const resize = () => {
@@ -146,17 +167,20 @@ export function mountArcaneVeins(hostEl, { palette = 'gold', density = 1, opacit
     return { x: lerp(p0.x, p1.x, u), y: lerp(p0.y, p1.y, u) };
   };
 
-  const drawPath = (pts) => {
-    if (pts.length < 2) return;
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 1; i < pts.length - 1; i++) {
-      const mx = (pts[i].x + pts[i + 1].x) * 0.5;
-      const my = (pts[i].y + pts[i + 1].y) * 0.5;
-      ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+  // Zeichnet eine organisch verjüngende Ader (dick an der Wurzel -> hauchfein an der Spitze)
+  const drawTapered = (pts, startW, colorFn, offsetY = 0) => {
+    const n = pts.length - 1;
+    if (n < 1) return;
+    for (let i = 0; i < n; i++) {
+      const f = 1 - i / n;
+      const taper = Math.pow(f, 0.72);
+      ctx.beginPath();
+      ctx.moveTo(pts[i].x, pts[i].y + offsetY);
+      ctx.lineTo(pts[i + 1].x, pts[i + 1].y + offsetY);
+      ctx.strokeStyle = colorFn(f);
+      ctx.lineWidth = Math.max(0.35, startW * taper);
+      ctx.stroke();
     }
-    const last = pts[pts.length - 1];
-    ctx.lineTo(last.x, last.y);
   };
 
   let lastTs = 0;
@@ -165,63 +189,60 @@ export function mountArcaneVeins(hostEl, { palette = 'gold', density = 1, opacit
     const dt = Math.min(0.05, lastTs ? (ts - lastTs) * 0.001 : 0.016);
     lastTs = ts;
     const t = ts * 0.001;
-    surge = Math.max(0, surge - dt * 1.45);
+    surge = Math.max(0, surge - dt * 1.35);
 
     ctx.clearRect(0, 0, w, h);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    const boost = intensity + surge * 0.85;
+    const boost = intensity + surge * 0.7;
 
-    // 1. Basis-Adern (sanftes Atmen + glühender Kern)
+    // 1. Eingravierte Obsidian-Furche + weiches Subsurface-Leuchten + feiner verjüngender Kern
     for (const v of veins) {
       const col = v.secondary ? pal.b : pal.a;
-      const breath = 0.55 + 0.45 * Math.sin(t * 1.6 + v.phase);
-      const alphaOuter = (0.14 + 0.14 * breath) * opacity * Math.min(1.8, boost);
-      const alphaCore = (0.28 + 0.24 * breath) * opacity * Math.min(1.9, boost);
+      const coreCol = mixRgb(col, [255, 246, 224], 0.45);
+      const breath = 0.62 + 0.38 * Math.sin(t * 1.25 + v.phase);
 
-      drawPath(v.pts);
-      ctx.strokeStyle = rgba(col, alphaOuter);
-      ctx.lineWidth = v.width * 3.1;
-      ctx.stroke();
+      // Feine dunkle Riss-Tiefe (lässt die Ader im Stein eingebettet wirken)
+      drawTapered(v.pts, v.baseWidth * 1.5, (f) => `rgba(0,0,0,${(0.55 * f * opacity).toFixed(3)})`, 1.0);
 
-      drawPath(v.pts);
-      ctx.strokeStyle = rgba(mixRgb(col, [255, 248, 228], 0.38), alphaCore);
-      ctx.lineWidth = Math.max(0.6, v.width * 0.85);
-      ctx.stroke();
+      // Sanfter, dezenter Subsurface-Glow
+      drawTapered(v.pts, v.baseWidth * 3.4, (f) => rgba(col, (0.06 + 0.07 * breath) * f * opacity * Math.min(1.5, boost)));
+
+      // Feiner glühender Kern
+      drawTapered(v.pts, v.baseWidth * 0.9, (f) => rgba(coreCol, (0.24 + 0.24 * breath) * Math.pow(f, 0.55) * opacity * Math.min(1.6, boost)));
     }
 
-    // 2. Wandernde Energie-Impulse entlang der Adern
+    // 2. Langsame, edle Licht-Impulse entlang der Hauptadern
     ctx.globalCompositeOperation = 'lighter';
     for (const p of pulses) {
-      p.t += dt * p.speed * (1 + surge * 1.5);
-      if (p.t > 1.15) p.t = -0.15;
+      p.t += dt * p.speed * (1 + surge * 1.2);
+      if (p.t > 1.35) p.t = -0.35;
       if (p.t < 0 || p.t > 1) continue;
 
       const col = p.vein.secondary ? pal.b : pal.a;
       const head = sampleVein(p.vein.pts, p.t);
-      const tail = sampleVein(p.vein.pts, Math.max(0, p.t - 0.14));
+      const tail = sampleVein(p.vein.pts, Math.max(0, p.t - 0.16));
+      const fadeEnd = Math.sin(p.t * Math.PI);
 
-      // Leuchtender Schweif
       const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
       grad.addColorStop(0, rgba(col, 0));
-      grad.addColorStop(0.65, rgba(col, 0.52 * opacity * Math.min(1.6, boost)));
-      grad.addColorStop(1, rgba([255, 250, 232], 0.92 * opacity));
+      grad.addColorStop(0.7, rgba(col, 0.46 * fadeEnd * opacity * Math.min(1.5, boost)));
+      grad.addColorStop(1, rgba([255, 250, 234], 0.85 * fadeEnd * opacity));
       ctx.beginPath();
       ctx.moveTo(tail.x, tail.y);
       ctx.lineTo(head.x, head.y);
       ctx.strokeStyle = grad;
-      ctx.lineWidth = p.vein.width * 1.55;
+      ctx.lineWidth = Math.max(0.8, p.vein.baseWidth * 1.15 * (1 - p.t * 0.5));
       ctx.stroke();
 
-      // Glühender Impuls-Kopf
-      const rg = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, p.size * 3.2);
-      rg.addColorStop(0, rgba([255, 252, 238], 0.95 * opacity));
-      rg.addColorStop(0.35, rgba(col, 0.55 * opacity));
+      const rg = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, p.size * 3.0);
+      rg.addColorStop(0, rgba([255, 252, 238], 0.85 * fadeEnd * opacity));
+      rg.addColorStop(0.38, rgba(col, 0.4 * fadeEnd * opacity));
       rg.addColorStop(1, rgba(col, 0));
       ctx.fillStyle = rg;
       ctx.beginPath();
-      ctx.arc(head.x, head.y, p.size * 3.2, 0, Math.PI * 2);
+      ctx.arc(head.x, head.y, p.size * 3.0, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
