@@ -45,6 +45,23 @@ export const ICON = {
   forge: svg('<path d="M4 14h16v3H4zM6 17l-1 4h14l-1-4M13 4l6 6-3 3-6-6zM10 10l-4 4"/>'),
   spells: svg('<path d="m12 3 2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z"/>'),
   vaelith: svg('<circle cx="12" cy="12" r="9"/><path d="m12 4 6 8-6 8-6-8z"/><circle cx="12" cy="12" r="2.2"/>'),
+  rarity: svg('<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/>'),
+  cadence: svg('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.5 2"/>'),
+  forage: svg('<circle cx="12" cy="12" r="9"/><path d="m16.2 7.8-2.4 6.2-6 2.2 2.4-6.2z"/>'),
+  harvest: svg('<path d="M12 21V9"/><path d="M12 13c-4 0-7-2.8-7-7 4.2 0 7 2.8 7 7z"/><path d="M12 10c4 0 7-2.8 7-7-4.2 0-7 2.8-7 7z"/>'),
+  fortress: svg('<path d="M4 21h16M6 21V8h12v13M4 8V4h3v2h3V4h4v2h3V4h3v4M10 21v-5a2 2 0 0 1 4 0v5"/>'),
+  harmony: svg('<path d="M12 21c-4.5-3-7-6.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 14.5 16.5 18 12 21z"/><path d="M12 10v6M9 13h6"/>'),
+  mastery: svg('<path d="M3 20h18M5 17 12 4l7 13"/><path d="M9 13h6"/>'),
+  weapons: svg('<path d="m4 20 5-5M9 15 19 5l1-1-1 1M13 6l5 5M6 12l6 6"/>'),
+  temper: svg('<path d="M12 3c2.5 3.5 5 5.5 5 9a5 5 0 0 1-10 0c0-1.9.9-3.6 2-5 .3 1.4 1.2 2.4 2.2 2.5C10.8 7.5 11.4 5.2 12 3z"/>'),
+  flow: svg('<path d="M12 3c4 4.5 6 7.4 6 10.2a6 6 0 0 1-12 0C6 10.4 8 7.5 12 3z"/>'),
+  fire: svg('<path d="M12 2.5c3 4 5.5 6.4 5.5 10a5.5 5.5 0 1 1-11 0c0-2.1 1-4 2.3-5.6.3 1.5 1.3 2.6 2.4 2.7C10.9 7.5 11.4 5 12 2.5z"/>'),
+  frost: svg('<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>'),
+  lightning: svg('<path d="M13 2 4.5 13.5h6.5L9.5 22 19.5 10.5H13z"/>'),
+  shadow: svg('<path d="M18.5 14.5A7.5 7.5 0 0 1 9.5 5.5a7.5 7.5 0 1 0 9 9z"/>'),
+  physical: svg('<path d="m5 19 10-10M15 9l4-4M13 5l6 6M4 15l5 5"/>'),
+  veil: svg('<path d="M3 10c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0"/>'),
+  crystal: svg('<path d="m12 2 7 7-7 13L5 9z"/><path d="M5 9h14M12 2v20"/>'),
   stats: svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
   gear: svg('<path d="M4 8c4-3 12-3 16 0l-2 5c-3 1-9 1-12 0zM8 13v5M16 13v5M6 18h4M14 18h4"/>'),
   bags: svg('<path d="M6 9h12l1 11H5zM9 9V6a3 3 0 0 1 6 0v3M5 13h14"/>'),
@@ -153,7 +170,7 @@ export function fitText(node, text, max, big, small) {
  */
 export class BeastWindow {
   constructor(id, theme, action) {
-    loadCSS('beasts', './src/ui/styles/beasts.css?v=4');
+    loadCSS('beasts', './src/ui/styles/beasts.css?v=5');
     setArtVars(); setBeastArt();
     this.id = id; this.action = action;
     this.stage = new BeastStage(theme);

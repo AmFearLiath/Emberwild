@@ -3625,11 +3625,47 @@ export default {
     },
     "common": {
       "research_rank": "Auf Rang {rank} forschen",
-      "done_tag": "✓ Vollständig erforscht"
+      "done_tag": "✓ Vollständig erforscht",
+      "prev_item": "Vorherige Auswahl",
+      "next_item": "Nächste Auswahl",
+      "drag_hint": "Ziehen zum Drehen · Mausrad zum Zoomen"
     },
     "companion": {
       "title": "Begleiter-Forschung & Ausbildung",
       "text": "Alle Fortschritte hier stärken sowohl deinen Kampfgefährten (Taste B) als auch dein aktives Begleittier dauerhaft.",
+      "tracks_title": "Ausbildungszweige",
+      "view_ally": "Kampfgefährte",
+      "view_pet": "Begleittier",
+      "state_active": "Im Einsatz",
+      "state_standby": "In Bereitschaft",
+      "dossier_sub": "{role} · {hp} Leben · {armor} Rüstung",
+      "summon_btn": "Kampfgefährten rufen",
+      "dismiss_btn": "Gefährten entlassen",
+      "m_dmg": "Schadensbonus",
+      "m_life": "Gefährten-Leben",
+      "m_armor": "Schutzbonus",
+      "m_cdr": "Abklingzeit",
+      "m_loot": "Beuteradius",
+      "ally_names": {
+        "ironclad": "Brann der Glutwächter",
+        "hexweaver": "Isolde die Fadenweberin",
+        "gravecaller": "Morwen die Echoruferin"
+      },
+      "ally_roles": {
+        "ironclad": "Schildträger · Nahkampf",
+        "hexweaver": "Elementarwirkerin · Fernkampf",
+        "gravecaller": "Echobeschwörerin · Schatten"
+      },
+      "skills": {
+        "sunder": "Spalten",
+        "quake": "Erderschütterer",
+        "roar": "Eisenbrüllen",
+        "bolt": "Glutbolzen",
+        "frost": "Reifexplosion",
+        "arc": "Blitzpeitsche",
+        "shards": "Knochensplitter",
+        "wail": "Schreckensklage"
+      },
       "sum_dmg": "⚔️ +{n} % Schaden",
       "sum_life": "❤️ +{n} % Leben",
       "sum_armor": "🛡️ +{n} % Rüstung",
@@ -3646,6 +3682,102 @@ export default {
     "buildings": {
       "title": "Gebäude- & Siedlungsforschung",
       "text": "Verbessere Bauweisen, Ertragszyklen, Verteidigung und Moral aller Bauwerke in Hallstein und den Wendelauen.",
+      "selected_title": "Ausgewähltes Bauwerk",
+      "grp_hallstein": "Meister-Bauwerke in Hallstein",
+      "grp_blueprints": "Architektur-Baupläne & Provinz",
+      "tier_short": "Stufe {n} / 3",
+      "unbuilt_short": "Noch nicht erbaut",
+      "placed_tag": "{n}× erbaut",
+      "blueprint_tag": "Bauplan",
+      "per_cycle": "pro Zyklus",
+      "base_n": "Basis {n}",
+      "footprint": "Grundfläche",
+      "build_cost": "Baukosten",
+      "m_prod": "Ertragsbonus",
+      "m_gold": "Siedlungs-Gold",
+      "m_safety": "Sicherheit",
+      "m_morale": "Moral",
+      "m_mastery": "Architektur-XP",
+      "depts": {
+        "citadel": "Zitadelle",
+        "housing": "Wohnen & Gemeinschaft",
+        "production": "Gewerbe & Handel",
+        "defense": "Wehr & Mauern",
+        "husbandry": "Ställe & Weiden",
+        "sanctuary": "Andacht & Schleier"
+      },
+      "defs": {
+        "lumber_mill": {
+          "name": "Sägewerk & Zimmermannshof", "cat": "Rohstoffe & Handwerk",
+          "desc": "Verarbeitet Stämme aus dem Umland zu edlem Bauholz und versorgt die Werkstätten von Hallstein.",
+          "t1": "Holzfäller-Schuppen", "b1": "+14 Holz pro Zyklus · Arbeitsplatz für Kael",
+          "t2": "Gattersägewerk", "b2": "+28 Holz & +10 Gold pro Zyklus",
+          "t3": "Meister-Zimmermannsgilde", "b3": "+48 Holz & +22 Gold pro Zyklus · Kiefernhain"
+        },
+        "mason_guild": {
+          "name": "Steinmetz-Gilde & Erzlager", "cat": "Rohstoffe & Handwerk",
+          "desc": "Bricht Quadersteine und schmilzt Roheisen für Mauern, Türme und schwere Rüstungen.",
+          "t1": "Steinmetz-Bauhütte", "b1": "+12 Stein, +6 Eisen · Held: +3 % Rüstung",
+          "t2": "Erzlager & Kranwerk", "b2": "+24 Stein, +14 Eisen · Held: +6 % Rüstung",
+          "t3": "Großmeister-Steinbruch", "b3": "+40 Stein, +24 Eisen · Held: +10 % Rüstung"
+        },
+        "druid_sanctuary": {
+          "name": "Druiden-Gewächshaus & Heilgarten", "cat": "Natur & Landwirtschaft",
+          "desc": "Ein blühender Hain im Nordosten von Hallstein, in dem seltene Heilpflanzen und Natur-Essenz kultiviert werden.",
+          "t1": "Kräuter-Hain", "b1": "+6 Essenz · Held: +15 Max-Leben & +0,8 LP/s",
+          "t2": "Blühendes Druiden-Gewächshaus", "b2": "+13 Essenz · Held: +33 Max-Leben & +1,5 LP/s",
+          "t3": "Herzbaum von Hallstein", "b3": "+22 Essenz · Held: +55 Max-Leben & +2,5 LP/s"
+        },
+        "royal_stables": {
+          "name": "Königliches Gestüt & Tiergehege", "cat": "Natur & Landwirtschaft",
+          "desc": "Beheimatet gezähmte Reitpferde und treue Begleithunde auf den Südost-Koppeln von Hallstein.",
+          "t1": "Pferdekoppel", "b1": "Edles Schimmel-Reitpferd · +4 % Lauftempo",
+          "t2": "Reitstall & Hundezwinger", "b2": "2 Reitpferde & Begleit-Husky · +7 % Lauftempo",
+          "t3": "Königliches Wildtier-Gestüt", "b3": "Schimmel, Ross, Husky & Kronenhirsch · +10 % Tempo"
+        },
+        "arcane_forge": {
+          "name": "Runen-Schmiede & Schmelzofen", "cat": "Rohstoffe & Handwerk",
+          "desc": "Die zentrale Schmiede-Werkstatt von Hedda im Westviertel. Schmiedet Waffen und härtet Rüstungen mit Runenfeuer.",
+          "t1": "Erz-Schmelzofen", "b1": "+10 Eisen, +15 Gold · Held: +4 % Waffenschaden",
+          "t2": "Glutstahl-Hammerwerk", "b2": "+20 Eisen, +30 Gold · Held: +8 % Waffenschaden",
+          "t3": "Arkanes Runen-Arsenal", "b3": "+34 Eisen, +50 Gold · Held: +13 % Waffenschaden"
+        },
+        "watch_bastion": {
+          "name": "Nordtor-Bastion & Wachturm", "cat": "Verteidigung & Wehr",
+          "desc": "Sichert das Nordtor gegen die Glutbrut an der Wehrmauer, rekrutiert Schildwache Torin und schärft den Kampffokus.",
+          "t1": "Wachposten & Rüstkammer", "b1": "Rekrutiert Schildwache Torin · Held: +3 % Krit-Chance",
+          "t2": "Steinerner Wachturm", "b2": "Großer Steinturm am Nordtor · Held: +5 % Krit-Chance",
+          "t3": "Ordens-Bastion der Wachsamkeit", "b3": "Festungs-Bastion · Held: +8 % Krit-Chance"
+        },
+        "grand_tavern": {
+          "name": "Festtafel & Kontor „Goldener Funke“", "cat": "Kultur & Gemeinschaft",
+          "desc": "Ein warmes Gasthaus mit Handelskontor im Ostviertel. Schankwirt Balin versorgt die Bürger und zieht Karawanen an.",
+          "t1": "Schankstand & Festtafel", "b1": "Rekrutiert Schankwirt Balin · +30 Gold/Zyklus",
+          "t2": "Gasthaus „Zum Goldenen Funken“", "b2": "+60 Gold/Zyklus · +13 % Goldfund · Bürger-Moral",
+          "t3": "Großes Gilden- & Handelskontor", "b3": "+100 Gold/Zyklus · +20 % Goldfund"
+        },
+        "ember_monument": {
+          "name": "Monument des Ordens der Stille", "cat": "Kultur & Gemeinschaft",
+          "desc": "Das strahlende Wahrzeichen von Hallstein auf dem südlichen Ordensplatz. Verbindet geheilte Haine mit dem Herzen der Stadt.",
+          "t1": "Schrein der Ersten Flamme", "b1": "+8 Essenz, +20 Gold · +8 % XP & +3 % Alle Werte",
+          "t2": "Runen-Obelisk der Erneuerung", "b2": "+16 Essenz, +45 Gold · +15 % XP & +5 % Alle Werte",
+          "t3": "Kathedral-Monument von Emberwild", "b3": "Krone von Hallstein · +25 % XP & +9 % Alle Werte"
+        },
+        "ember_farm": {
+          "name": "Ember-Farm, Kornkammer & Stallungen", "cat": "Natur & Landwirtschaft",
+          "desc": "Baut lebenswichtiges Ur-Getreide an und beherbergt Kühe, Schafe, Schweine und Alpakas in weitläufigen Koppeln.",
+          "t1": "Hofgut, Ackerfurchen & Gehege", "b1": "+22 Nahrung/Zyklus · Kuh & Schaf · Bauer Gerwin",
+          "t2": "Kornkammer, Mühle & Stall", "b2": "+48 Nahrung, +8 Essenz · Kühe, Stier, Schafe & Schweine",
+          "t3": "Meister-Gutshof & Goldene Kornkammer", "b3": "+85 Nahrung/Zyklus · Held: +70 Max-Leben & +2,5 LP/s"
+        },
+        "ember_plantation": {
+          "name": "Ember-Plantage, Obsthaine & Kräuterfelder", "cat": "Natur & Landwirtschaft",
+          "desc": "Weitläufige Beete, sonnige Rebspaliere und Beerenhaine. Versorgt Hallstein mit Nahrung und alchemistischen Kräutern.",
+          "t1": "Plantage-Beete & Beerensträucher", "b1": "+20 Nahrung, +5 Essenz · Pflanzerin Veda",
+          "t2": "Obsthain, Rebspaliere & Kräutergarten", "b2": "+45 Nahrung, +14 Essenz, +20 Gold · Held: +38 Leben",
+          "t3": "Große Meister-Plantage von Emberwild", "b3": "+80 Nahrung, +28 Essenz · +65 Leben & +3 % Alle Werte"
+        }
+      },
       "sum_prod": "🪵 +{n} % Ertrag",
       "sum_gold": "💰 +{n} % Siedlungs-Gold",
       "sum_safety": "🏰 +{n} Sicherheit",
@@ -3660,8 +3792,20 @@ export default {
     },
     "forge": {
       "title": "Waffen & Rüstungen härten (+1 bis +10)",
-      "text": "Jede Härtungsstufe erhöht den Grundschaden von Waffen um +6 % und Rüstung sowie Affixe aller angelegten Stücke um +5 % — dauerhaft gespeichert.",
-      "empty": "Lege im Inventar (I) Waffen oder Rüstungen an, um sie hier zu härten.",
+      "text": "Wähle oben eine Waffe oder Rüstung aus. Jede Härtungsstufe erhöht den Waffenschaden um +6 % sowie Rüstung und Affixe um +5 % — dauerhaft gespeichert.",
+      "empty": "Lege im Inventar (I) Waffen oder Rüstungen an, um sie hier in 3D zu prüfen und zu härten.",
+      "grp_equipped": "Angelegte Ausrüstung",
+      "grp_bag": "Im Inventar (Tasche)",
+      "equipped_tag": "Angelegt",
+      "bag_tag": "Tasche",
+      "temper_bonus": "Härtungs-Bonus",
+      "m_dps": "Waffen-DPS",
+      "m_armor": "Rüstungswert",
+      "m_power": "Gegenstandsmacht",
+      "m_temper": "Härtungsstufe",
+      "m_weapons": "Waffenkunst",
+      "m_armor_m": "Rüstungskunst",
+      "m_affixes": "Eigenschaften",
       "stat_dmg": "Schaden: {min}–{max} ({dps} DPS)",
       "stat_armor": "Rüstung: {val}",
       "stat_item": "Stufe {lvl} · {n} Affixe",
@@ -3679,6 +3823,8 @@ export default {
         "offhand": "Nebenhand",
         "helm": "Helm",
         "chest": "Brustschutz",
+        "legs": "Beinschutz",
+        "shoulders": "Schultern",
         "gloves": "Handschuhe",
         "boots": "Stiefel",
         "belt": "Gürtel",
@@ -3689,7 +3835,14 @@ export default {
     },
     "spells": {
       "title": "Zauber & Fertigkeiten erforschen",
-      "text": "Erhöhe den Rang einzelner Klassen-Zauber direkt im Labor (+1 echter Fertigkeitsrang je Forschungsstufe) und meistere arkane Grundlagen.",
+      "text": "Wähle oben einen Klassen-Zauber für die 3D-Katalysator-Analyse (+1 echter Fertigkeitsrang je Stufe) und meistere arkane Grundlagen.",
+      "grp_class": "Klassen-Zauber & Fertigkeiten",
+      "rank_short": "Rang",
+      "m_rank": "Fertigkeitsrang",
+      "m_lab": "Labor-Bonus",
+      "m_power": "Zauberkraft",
+      "m_cdr": "Abklingzeit",
+      "m_flow": "Quell-Fluss",
       "rank_line": "{name} · Rang {rank}",
       "sub_line": "Labor-Forschung: +{rk} Rang (max. +5) · Element: {elem}",
       "do": "Zauber auf +{n} forschen",
@@ -3710,7 +3863,8 @@ export default {
     },
     "vaelith": {
       "title": "Die Magie des Vaelith-Geflechts",
-      "text": "Entschlüssle die fünf Fäden von Vaelith für dauerhafte passive Kräfte — und wirke freigeschaltete Resonanz-Riten direkt hier als 10-Minuten-Segen auf deinen Helden.",
+      "text": "Wähle eine Ecke im Pentagramm der fünf Fäden. Entschlüssle dauerhafte Kräfte und wirke freigeschaltete Resonanz-Riten als 10-Minuten-Segen.",
+      "rite_badge_on": "Ritus aktiv",
       "level_line": "{name} · Stufe {cur} / V",
       "passive_line": "Passiv: {desc}",
       "rite_line": "Ritus „{rite}“: {desc}",
@@ -3722,30 +3876,35 @@ export default {
       "threads": {
         "glut": {
           "name": "Glutkern",
+          "short": "Glut",
           "rite": "Segen der Glut",
           "passive": "+4 % Feuerschaden & +2 % Krit-Chance je Rang",
           "rite_desc": "10 Min. aktiver Buff: entfacht das innere Feuer (+Schaden, +Feuerschaden, +Krit)"
         },
         "schleier": {
           "name": "Schleierfluss",
+          "short": "Schleier",
           "rite": "Mantel des Schleiers",
           "passive": "+3 % Lauftempo & +2 % Alle Widerstände je Rang",
           "rite_desc": "10 Min. aktiver Buff: hüllt dich in einen Schutzschleier (+Tempo, +Schadensreduktion, +Rüstung)"
         },
         "resonanz": {
           "name": "Ader-Resonanz",
+          "short": "Resonanz",
           "rite": "Fluss des Geflechts",
           "passive": "+5 % Ressourcen-Gewinn & +2 % Abklingzeit-Reduktion je Rang",
           "rite_desc": "10 Min. aktiver Buff: beschleunigt Zauber & Fluss (+Ressourcen-Gewinn, +CDR, +Zaubertempo)"
         },
         "tiefe": {
           "name": "Tiefenwille",
+          "short": "Tiefe",
           "rite": "Herz von Uldrun",
           "passive": "+25 Max-Leben & +1,5 Leben/s je Rang",
           "rite_desc": "10 Min. aktiver Buff: stärkt Blut & Ausdauer (+Max-Leben %, +Regeneration, +Lebensraub)"
         },
         "geflecht": {
           "name": "Geflecht-Harmonie",
+          "short": "Geflecht",
           "rite": "Auge des Geflechts",
           "passive": "+5 % Erfahrung & +5 % Magiefund je Rang",
           "rite_desc": "10 Min. aktiver Buff: lenkt Wissen & Schätze zu dir (+XP, +Magiefund, +Goldfund)"

@@ -3625,11 +3625,47 @@ export default {
     },
     "common": {
       "research_rank": "Research Rank {rank}",
-      "done_tag": "✓ Fully Researched"
+      "done_tag": "✓ Fully Researched",
+      "prev_item": "Previous selection",
+      "next_item": "Next selection",
+      "drag_hint": "Drag to rotate · Scroll to zoom"
     },
     "companion": {
       "title": "Companion Research & Training",
       "text": "Every breakthrough here permanently strengthens both your combat ally (Key B) and your active companion beast.",
+      "tracks_title": "Training Disciplines",
+      "view_ally": "Combat Ally",
+      "view_pet": "Companion Beast",
+      "state_active": "Active",
+      "state_standby": "On Standby",
+      "dossier_sub": "{role} · {hp} Life · {armor} Armor",
+      "summon_btn": "Summon Combat Ally",
+      "dismiss_btn": "Dismiss Ally",
+      "m_dmg": "Damage Bonus",
+      "m_life": "Ally Life",
+      "m_armor": "Armor Bonus",
+      "m_cdr": "Cooldown",
+      "m_loot": "Pickup Radius",
+      "ally_names": {
+        "ironclad": "Brann the Ember Warden",
+        "hexweaver": "Isolde the Threadweaver",
+        "gravecaller": "Morwen the Echo Caller"
+      },
+      "ally_roles": {
+        "ironclad": "Shieldbearer · Melee",
+        "hexweaver": "Elementalist · Ranged",
+        "gravecaller": "Echo Summoner · Shadow"
+      },
+      "skills": {
+        "sunder": "Sunder",
+        "quake": "Earthshaker",
+        "roar": "Iron Roar",
+        "bolt": "Cinder Bolt",
+        "frost": "Rime Burst",
+        "arc": "Arc Lash",
+        "shards": "Bone Shards",
+        "wail": "Dread Wail"
+      },
       "sum_dmg": "⚔️ +{n}% Damage",
       "sum_life": "❤️ +{n}% Life",
       "sum_armor": "🛡️ +{n}% Armor",
@@ -3646,6 +3682,102 @@ export default {
     "buildings": {
       "title": "Building & Settlement Research",
       "text": "Improve masonry, yield cycles, defenses, and morale across all structures in Hallstein and the Wendelauen.",
+      "selected_title": "Selected Structure",
+      "grp_hallstein": "Hallstein Master Buildings",
+      "grp_blueprints": "Architectural Blueprints & Province",
+      "tier_short": "Tier {n} / 3",
+      "unbuilt_short": "Not yet built",
+      "placed_tag": "{n}× built",
+      "blueprint_tag": "Blueprint",
+      "per_cycle": "per cycle",
+      "base_n": "base {n}",
+      "footprint": "Footprint",
+      "build_cost": "Build Cost",
+      "m_prod": "Yield Bonus",
+      "m_gold": "Town Gold",
+      "m_safety": "Safety",
+      "m_morale": "Morale",
+      "m_mastery": "Architecture XP",
+      "depts": {
+        "citadel": "Citadel",
+        "housing": "Housing & Community",
+        "production": "Craft & Trade",
+        "defense": "Walls & Defense",
+        "husbandry": "Stables & Pastures",
+        "sanctuary": "Shrines & Veil"
+      },
+      "defs": {
+        "lumber_mill": {
+          "name": "Lumber Mill & Carpenter's Yard", "cat": "Resources & Craft",
+          "desc": "Turns timber from the surrounding woods into fine lumber to supply Hallstein's workshops.",
+          "t1": "Woodcutter's Shed", "b1": "+14 Wood per cycle · Workstation for Kael",
+          "t2": "Frame Sawmill", "b2": "+28 Wood & +10 Gold per cycle",
+          "t3": "Master Carpenters' Guild", "b3": "+48 Wood & +22 Gold per cycle · Pine Grove"
+        },
+        "mason_guild": {
+          "name": "Masons' Guild & Ore Yard", "cat": "Resources & Craft",
+          "desc": "Quarries dressed stone and smelts pig iron for walls, watchtowers, and heavy armor.",
+          "t1": "Stonemason's Hut", "b1": "+12 Stone, +6 Iron · Hero: +3% Armor",
+          "t2": "Ore Yard & Crane Works", "b2": "+24 Stone, +14 Iron · Hero: +6% Armor",
+          "t3": "Grandmaster Quarry", "b3": "+40 Stone, +24 Iron · Hero: +10% Armor"
+        },
+        "druid_sanctuary": {
+          "name": "Druid Greenhouse & Healing Garden", "cat": "Nature & Farming",
+          "desc": "A lush grove in northeastern Hallstein cultivating rare healing herbs and natural essence.",
+          "t1": "Herb Grove", "b1": "+6 Essence · Hero: +15 Max Life & +0.8 HP/s",
+          "t2": "Blooming Druid Greenhouse", "b2": "+13 Essence · Hero: +33 Max Life & +1.5 HP/s",
+          "t3": "Heart-Tree of Hallstein", "b3": "+22 Essence · Hero: +55 Max Life & +2.5 HP/s"
+        },
+        "royal_stables": {
+          "name": "Royal Stud & Animal Paddock", "cat": "Nature & Farming",
+          "desc": "Shelters tamed riding horses and loyal companion hounds across Hallstein's southeastern paddocks.",
+          "t1": "Horse Paddock", "b1": "Noble White Steed · +4% Move Speed",
+          "t2": "Riding Stables & Kennel", "b2": "2 Riding Horses & Companion Husky · +7% Move Speed",
+          "t3": "Royal Wilds Stud", "b3": "White Steed, Charger, Husky & Crown Stag · +10% Speed"
+        },
+        "arcane_forge": {
+          "name": "Rune Forge & Smelting Hearth", "cat": "Resources & Craft",
+          "desc": "Hedda's central smithy in the West Quarter. Forges weapons and tempers armor in runic fire.",
+          "t1": "Ore Smelter", "b1": "+10 Iron, +15 Gold · Hero: +4% Weapon Damage",
+          "t2": "Embersteel Hammerworks", "b2": "+20 Iron, +30 Gold · Hero: +8% Weapon Damage",
+          "t3": "Arcane Rune Arsenal", "b3": "+34 Iron, +50 Gold · Hero: +13% Weapon Damage"
+        },
+        "watch_bastion": {
+          "name": "Northgate Bastion & Watchtower", "cat": "Defense & Garrison",
+          "desc": "Secures the North Gate against ember-brood along the ramparts, recruits Shieldguard Torin, and sharpens combat focus.",
+          "t1": "Guard Post & Armory", "b1": "Recruits Shieldguard Torin · Hero: +3% Crit Chance",
+          "t2": "Stone Watchtower", "b2": "Tall Stone Tower at the North Gate · Hero: +5% Crit Chance",
+          "t3": "Order Bastion of Vigilance", "b3": "Fortified Bastion · Hero: +8% Crit Chance"
+        },
+        "grand_tavern": {
+          "name": "Feast Hall & Trading Post “Golden Spark”", "cat": "Culture & Community",
+          "desc": "A warm inn and trade house in the East Quarter. Innkeeper Balin hosts townsfolk and draws merchant caravans.",
+          "t1": "Taproom & Feast Table", "b1": "Recruits Innkeeper Balin · +30 Gold/cycle",
+          "t2": "Inn “At the Golden Spark”", "b2": "+60 Gold/cycle · +13% Gold Find · Town Morale",
+          "t3": "Grand Guild & Trade House", "b3": "+100 Gold/cycle · +20% Gold Find"
+        },
+        "ember_monument": {
+          "name": "Monument of the Order of Silence", "cat": "Culture & Community",
+          "desc": "Hallstein's radiant landmark on the southern Order Plaza, linking healed groves to the heart of the stronghold.",
+          "t1": "Shrine of the First Flame", "b1": "+8 Essence, +20 Gold · +8% XP & +3% All Stats",
+          "t2": "Rune Obelisk of Renewal", "b2": "+16 Essence, +45 Gold · +15% XP & +5% All Stats",
+          "t3": "Cathedral Monument of Emberwild", "b3": "Crown of Hallstein · +25% XP & +9% All Stats"
+        },
+        "ember_farm": {
+          "name": "Ember Farm, Granary & Stables", "cat": "Nature & Farming",
+          "desc": "Grows vital ancient grain and houses cattle, sheep, pigs, and alpacas across generous pastures.",
+          "t1": "Homestead, Furrows & Pen", "b1": "+22 Food/cycle · Cow & Sheep · Farmer Gerwin",
+          "t2": "Granary, Mill & Barn", "b2": "+48 Food, +8 Essence · Cows, Bull, Sheep & Pigs",
+          "t3": "Master Estate & Golden Granary", "b3": "+85 Food/cycle · Hero: +70 Max Life & +2.5 HP/s"
+        },
+        "ember_plantation": {
+          "name": "Ember Plantation, Orchards & Herb Fields", "cat": "Nature & Farming",
+          "desc": "Sunlit trellises, berry groves, and herb beds supplying Hallstein with fresh produce and alchemical botanicals.",
+          "t1": "Plantation Beds & Berry Bushes", "b1": "+20 Food, +5 Essence · Planter Veda",
+          "t2": "Orchard, Trellises & Herb Garden", "b2": "+45 Food, +14 Essence, +20 Gold · Hero: +38 Life",
+          "t3": "Grand Master Plantation of Emberwild", "b3": "+80 Food, +28 Essence · +65 Life & +3% All Stats"
+        }
+      },
       "sum_prod": "🪵 +{n}% Yield",
       "sum_gold": "💰 +{n}% Town Gold",
       "sum_safety": "🏰 +{n} Safety",
@@ -3660,8 +3792,20 @@ export default {
     },
     "forge": {
       "title": "Temper Weapons & Armor (+1 to +10)",
-      "text": "Each temper tier raises weapon base damage by +6% and armor plus affixes of equipped gear by +5% — permanently saved.",
-      "empty": "Equip weapons or armor in your Inventory (I) to temper them here.",
+      "text": "Select a weapon or piece of armor above. Each temper tier raises weapon base damage by +6% and armor plus affixes by +5% — permanently saved.",
+      "empty": "Equip weapons or armor in your Inventory (I) to inspect them in 3D and temper them here.",
+      "grp_equipped": "Equipped Gear",
+      "grp_bag": "In Inventory (Bag)",
+      "equipped_tag": "Equipped",
+      "bag_tag": "Bag",
+      "temper_bonus": "Temper Bonus",
+      "m_dps": "Weapon DPS",
+      "m_armor": "Armor Value",
+      "m_power": "Item Power",
+      "m_temper": "Temper Tier",
+      "m_weapons": "Weapon Mastery",
+      "m_armor_m": "Armor Mastery",
+      "m_affixes": "Affixes",
       "stat_dmg": "Damage: {min}–{max} ({dps} DPS)",
       "stat_armor": "Armor: {val}",
       "stat_item": "Level {lvl} · {n} Affixes",
@@ -3679,6 +3823,8 @@ export default {
         "offhand": "Off-Hand",
         "helm": "Helm",
         "chest": "Chest Armor",
+        "legs": "Legs",
+        "shoulders": "Shoulders",
         "gloves": "Gloves",
         "boots": "Boots",
         "belt": "Belt",
@@ -3689,7 +3835,14 @@ export default {
     },
     "spells": {
       "title": "Spell & Skill Research",
-      "text": "Raise individual class skill ranks directly in the lab (+1 true skill rank per research tier) and master arcane foundations.",
+      "text": "Select a class skill above for 3D catalyst analysis (+1 true skill rank per research tier) and master arcane foundations.",
+      "grp_class": "Class Spells & Skills",
+      "rank_short": "Rank",
+      "m_rank": "Skill Rank",
+      "m_lab": "Lab Bonus",
+      "m_power": "Spell Power",
+      "m_cdr": "Cooldown",
+      "m_flow": "Resource Flow",
       "rank_line": "{name} · Rank {rank}",
       "sub_line": "Lab Research: +{rk} Rank (max +5) · Element: {elem}",
       "do": "Research Spell to +{n}",
@@ -3710,7 +3863,8 @@ export default {
     },
     "vaelith": {
       "title": "Magic of the Vaelith Weave",
-      "text": "Decipher the five threads of Vaelith for permanent passive power — and invoke unlocked resonance rites here as 10-minute blessings on your hero.",
+      "text": "Select a corner of the five-thread pentagram. Decipher permanent passive forces and invoke unlocked resonance rites as 10-minute blessings.",
+      "rite_badge_on": "Rite Active",
       "level_line": "{name} · Tier {cur} / V",
       "passive_line": "Passive: {desc}",
       "rite_line": "Rite “{rite}”: {desc}",
@@ -3722,30 +3876,35 @@ export default {
       "threads": {
         "glut": {
           "name": "Ember Core",
+          "short": "Ember",
           "rite": "Blessing of the Ember",
           "passive": "+4% Fire Damage & +2% Crit Chance per rank",
           "rite_desc": "10 min active buff: kindles inner fire (+Damage, +Fire Damage, +Crit)"
         },
         "schleier": {
           "name": "Veil Current",
+          "short": "Veil",
           "rite": "Mantle of the Veil",
           "passive": "+3% Move Speed & +2% All Resistances per rank",
           "rite_desc": "10 min active buff: wraps you in a protective veil (+Speed, +Damage Reduction, +Armor)"
         },
         "resonanz": {
           "name": "Vein Resonance",
+          "short": "Resonance",
           "rite": "Flow of the Weave",
           "passive": "+5% Resource Gain & +2% Cooldown Reduction per rank",
           "rite_desc": "10 min active buff: accelerates casting & flow (+Resource Gain, +CDR, +Cast Speed)"
         },
         "tiefe": {
           "name": "Will of the Deep",
+          "short": "Depth",
           "rite": "Heart of Uldrun",
           "passive": "+25 Max Life & +1.5 Life/s per rank",
           "rite_desc": "10 min active buff: fortifies blood & endurance (+Max Life %, +Regeneration, +Life Steal)"
         },
         "geflecht": {
           "name": "Weave Harmony",
+          "short": "Weave",
           "rite": "Eye of the Weave",
           "passive": "+5% Experience & +5% Magic Find per rank",
           "rite_desc": "10 min active buff: draws knowledge & treasure to you (+XP, +Magic Find, +Gold Find)"

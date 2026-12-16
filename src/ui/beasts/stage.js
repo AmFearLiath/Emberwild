@@ -1,11 +1,55 @@
-// 3D-Bühnen der Tiere, gezeichnet statt der Welt, solange ein Fenster offen ist (G.view, render/post.js).
-//   'grove'  Lichtung bei Nacht: Bestiarium     'lab'  Messingpodest mit Erbgutspirale: Forschung
-//   stage.show() / hide() / setCreature(tier) / preview(tier|null) / place(cx, cy, höhe) / update(dt) / pulse(farbe) / play(clip)
-// preview() zeigt Fell, Farbe und Größe, wie sie nach einer Forschung wären, ohne das Tier zu ändern.
+// 3D-Bühnen für Bestiarium ('grove') und Forschungszentrum ('lab'), gezeichnet statt der Welt (G.view, render/post.js).
+// Unterstützte Bühnen-Modi im Labor:
+//   setCreature(tier)     — animiertes Tier mit Fell-Adern & Erbgutspirale
+//   setCompanion(cls)     — animierter 3D-Kampfgefährte (PlayerModel)
+//   setBuilding(spec)     — echtes 3D-Siedlungsgebäude (.glb) oder Bauplan (buildBlueprintMeshes)
+//   setItem(item)         — echte 3D-Waffe / Rüstung aus equipment.glb / hero parts mit Raritäts- & Härtungsaura
+//   setSpellFocus(opts)   — 3D-Arkan-Katalysator mit Elementar-Aura & Messing-Armillarsphäre
+//   setVaelithLoom(opts)  — 3D-Vaelith-Astrolabium der fünf Fäden mit leuchtenden Prismen & Ritus-Ringen
 import * as THREE from 'three';
 import { G } from '../../core/G.js';
 import { speciesOf, sheet } from '../../entities/animals/sheet.js';
 import { auraOf, stageFur } from '../../entities/animals/aura.js';
+import { PlayerModel } from '../../entities/playerModel.js';
+import { buildBlueprintMeshes, preloadArchitecturalTextures } from '../../worldsys/buildingBlueprints.js';
+import { PARTS, partFile, partLook } from '../../data/hero/parts.js';
+import { createDyeMaterial } from '../../entities/hero/dye.js';
+
+const EQUIP_GLB = 'assets/models/equipment.glb';
+const BUILDING_GLBS = {
+  lumber_mill: 'assets/models/custom/building_lumber_mill.glb',
+  mason_guild: 'assets/models/custom/building_mason_guild.glb',
+  druid_sanctuary: 'assets/models/custom/building_druid_greenhouse.glb',
+  royal_stables: 'assets/models/custom/building_royal_stables.glb',
+  arcane_forge: 'assets/models/custom/building_arcane_forge.glb',
+  watch_bastion: 'assets/models/custom/building_watch_bastion.glb',
+  grand_tavern: 'assets/models/custom/building_grand_tavern.glb',
+  ember_monument: 'assets/models/custom/building_order_monument.glb',
+  ember_farm: 'assets/models/custom/building_ember_farm.glb',
+  ember_plantation: 'assets/models/custom/building_ember_plantation.glb',
+};
+const RARITY_ACCENT = {
+  common: 0xb8c4c0,
+  magic: 0x5c94ff,
+  rare: 0xffc648,
+  legendary: 0xff7028,
+  unique: 0xffd878,
+};
+const ELEM_ACCENT = {
+  physical: 0xf2b866,
+  fire: 0xff6e32,
+  frost: 0x5ae2ff,
+  lightning: 0x9b8cff,
+  shadow: 0xc25eff,
+};
+const VAELITH_COLORS = {
+  glut: 0xff7a3b,
+  schleier: 0x64d8e8,
+  resonanz: 0x8f9bff,
+  tiefe: 0x47e6b2,
+  geflecht: 0xf5c76b,
+};
+const VAELITH_IDS = ['glut', 'schleier', 'resonanz', 'tiefe', 'geflecht'];
 
 const TAU = Math.PI * 2, FOV = 22;
 const NOISE = `
@@ -193,18 +237,20 @@ export class BeastStage {
 
   // ------------------------------------------------------------------ Tier
   async setCreature(c) {
-    const id = c ? `${c.id}|${c.speciesId}` : null;
-    if (id && id === this._id) { this._c = c; this.look(c); return; }
-    this._id = id; this._c = c;
+    const id = c ? `creature|${c.id}|${c.speciesId}` : null;
+    if (id && id === this._id && this._mode === 'creature') { this._c = c; this.look(c); return; }
+    this._id = id; this._c = c; this._mode = c ? 'creature' : null;
     const tick = this._tick = (this._tick || 0) + 1;
     if (!c) { this._drop(); return; }
     this._build();
+    if (this.helix) this.helix.visible = true;
     const sp = speciesOf(c);
     let gltf;
     try { gltf = await G.assets.loadGLB(sp.model, { force: true }); } catch (e) { console.warn('[tierbuehne]', sp.model, e); return; }
     if (tick !== this._tick) return;
-    const swap = !!this.root;
+    const swap = !!(this.root || this._prop);
     this._drop();
+    this._mode = 'creature';
     const root = this.root = G.assets.cloneSkinned(gltf.scene);
     this._orig = new Map();
     root.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; this._orig.set(o, o.material); } });
@@ -218,6 +264,393 @@ export class BeastStage {
     this.look(this._c);
     this._grow = swap ? 0.9 : 0.8;
     this._next = 5 + rnd() * 5;
+  }
+
+  // ------------------------------------------------------------------ Kampfgefährte (PlayerModel)
+  async setCompanion(cls = 'ironclad') {
+    const id = `companion|${cls}`;
+    if (id === this._id && this._mode === 'companion') return;
+    this._id = id; this._c = null;
+    const tick = this._tick = (this._tick || 0) + 1;
+    this._build();
+    if (this.helix) this.helix.visible = false;
+    const pm = new PlayerModel(cls);
+    try { await pm.load(); } catch (e) { console.warn('[tierbuehne] companion', cls, e); pm.dispose(); return; }
+    if (tick !== this._tick) { pm.dispose(); return; }
+    this._drop();
+    this._mode = 'companion';
+    this._playerModel = pm;
+    pm.root.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
+    pm.update(0.016);
+    pm.root.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(pm.root), d = b.getSize(_v);
+    const scale = 1.76 / Math.max(d.y, 1.4);
+    const wrap = new THREE.Group();
+    wrap.add(pm.root);
+    pm.root.scale.setScalar(scale);
+    pm.root.position.set(-(b.min.x + b.max.x) * 0.5 * scale, -b.min.y * scale, -(b.min.z + b.max.z) * 0.5 * scale);
+    this._prop = wrap;
+    this._propMeta = { kind: 'companion', cls, nextPose: 4.5 };
+    this.turn.add(wrap);
+    this._setAccent(cls === 'hexweaver' ? 0x6cd8ff : cls === 'gravecaller' ? 0xb484ff : 0xffb862);
+    this._grow = 0.85;
+    this.yaw = 0.42;
+  }
+
+  playCompanionFlourish() {
+    if (this._mode !== 'companion' || !this._playerModel) return;
+    const cls = this._propMeta?.cls || 'ironclad';
+    const clip = cls === 'hexweaver' ? 'Cast' : cls === 'gravecaller' ? 'CastOmni' : 'Attack1';
+    this._playerModel.play(clip, { once: true, fade: 0.14 });
+  }
+
+  // ------------------------------------------------------------------ Siedlungsgebäude (GLB oder Bauplan)
+  async setBuilding(spec) {
+    if (!spec) { this._drop(); this._id = null; return; }
+    const id = `building|${spec.kind}|${spec.id}`;
+    if (id === this._id && this._mode === 'building') return;
+    this._id = id; this._c = null;
+    const tick = this._tick = (this._tick || 0) + 1;
+    this._build();
+    if (this.helix) this.helix.visible = false;
+
+    const container = new THREE.Group();
+    let loaded = false;
+    const glbPath = spec.glb || BUILDING_GLBS[spec.id];
+    if (glbPath && G.assets?.loadGLB) {
+      try {
+        const gltf = await G.assets.loadGLB(glbPath);
+        if (tick !== this._tick) return;
+        if (gltf?.scene) {
+          container.add(gltf.scene.clone(true));
+          loaded = true;
+        }
+      } catch (e) { console.warn('[tierbuehne] building glb', glbPath, e); }
+    }
+    if (!loaded && spec.blueprint) {
+      try {
+        preloadArchitecturalTextures();
+        buildBlueprintMeshes(spec.blueprint, container, { includeLight: false, isPreview: false });
+        loaded = container.children.length > 0;
+      } catch (e) { console.warn('[tierbuehne] blueprint', spec.id, e); }
+    }
+    if (tick !== this._tick) return;
+    if (!loaded) return;
+
+    this._drop();
+    this._mode = 'building';
+    const animParts = {};
+    container.traverse((o) => {
+      if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; }
+      if (o.name === 'SawmillBlade') animParts.blade = o;
+      if (o.name === 'ForgeGrindWheel') animParts.wheel = o;
+      if (o.name === 'GreenhouseCrystal' || o.name === 'ForgeRuneCrystal' || o.name === 'MonumentCrystal') {
+        animParts.crystal = o;
+        animParts.crystalY = o.position.y;
+      }
+      if (o.name === 'MonumentRingOuter') animParts.ringOuter = o;
+      if (o.name === 'MonumentRingInner') animParts.ringInner = o;
+    });
+    container.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(container);
+    const d = b.getSize(_v);
+    const horiz = Math.max(d.x, d.z, 0.01);
+    const scale = Math.min(2.38 / horiz, 1.85 / Math.max(d.y, 0.01));
+    const wrap = new THREE.Group();
+    wrap.add(container);
+    container.scale.setScalar(scale);
+    container.position.set(-(b.min.x + b.max.x) * 0.5 * scale, -b.min.y * scale + 0.01, -(b.min.z + b.max.z) * 0.5 * scale);
+
+    this._prop = wrap;
+    this._propMeta = { kind: 'building', animParts };
+    this.turn.add(wrap);
+    const accent = spec.id === 'druid_sanctuary' ? 0x64f0b0 : spec.id === 'arcane_forge' ? 0xff9442 : spec.id === 'ember_monument' ? 0xffd46a : 0x58e2c6;
+    this._setAccent(accent);
+    this._grow = 0.84;
+    this.yaw = 0.62;
+  }
+
+  // ------------------------------------------------------------------ Waffen & Rüstungen (equipment.glb / hero parts)
+  async setItem(item) {
+    if (!item) { this._drop(); this._id = null; return; }
+    const v = item.visual || {};
+    const tmp = Math.max(0, Math.min(10, item.temper || 0));
+    const id = `item|${item.uid || item.id}|${v.model || ''}|${tmp}|${item.rarity || ''}`;
+    if (id === this._id && this._mode === 'item') return;
+    this._id = id; this._c = null;
+    const tick = this._tick = (this._tick || 0) + 1;
+    this._build();
+    if (this.helix) this.helix.visible = false;
+
+    const modelId = v.model || (item.slot === 'weapon' ? 'wpn_sword1h_a' : item.slot === 'offhand' ? 'shield_a' : item.slot === 'helm' ? 'helm_a' : item.slot === 'chest' ? 'chest_a' : item.slot === 'ring1' || item.slot === 'ring2' ? 'drop_ring' : item.slot === 'amulet' ? 'drop_amulet' : item.slot === 'belt' ? 'drop_belt' : item.slot === 'boots' ? 'drop_boots' : item.slot === 'gloves' ? 'drop_gloves' : 'wpn_sword1h_a');
+    let builtMesh = null;
+    const ownedMats = [];
+    const ownedGeos = [];
+    try {
+      if (PARTS[modelId]) {
+        const gltf = await G.assets.loadGLB(partFile(modelId, 'm'), { force: true });
+        if (tick !== this._tick) return;
+        const dye = Array.isArray(v.dye) ? v.dye : null;
+        const mat = createDyeMaterial(partLook(modelId, dye ? { dye } : null));
+        ownedMats.push(mat);
+        const grp = new THREE.Group();
+        gltf.scene.traverse((m) => {
+          if (!m.isMesh) return;
+          const mesh = new THREE.Mesh(m.geometry, mat);
+          if (PARTS[modelId].rigid) mesh.applyMatrix4(m.matrixWorld);
+          mesh.castShadow = mesh.receiveShadow = true;
+          mesh.frustumCulled = false;
+          grp.add(mesh);
+        });
+        if (grp.children.length) builtMesh = grp;
+      } else if (G.assets?.has?.(EQUIP_GLB)) {
+        const gltf = await G.assets.loadGLB(EQUIP_GLB);
+        if (tick !== this._tick) return;
+        const src = gltf?.scene?.getObjectByName(modelId);
+        if (src) {
+          const clone = src.clone(true);
+          clone.position.set(0, 0, 0); clone.rotation.set(0, 0, 0); clone.scale.set(1, 1, 1);
+          clone.traverse((m) => {
+            if (!m.isMesh) return;
+            const applyTint = (orig) => {
+              const nm = orig.clone();
+              if (v.tint && /body/i.test(nm.name || '') && nm.color) nm.color.multiply(new THREE.Color(v.tint));
+              if (tmp > 0 && nm.emissive) {
+                nm.emissive.lerp(new THREE.Color(0xff8a30), Math.min(0.65, tmp * 0.06));
+                nm.emissiveIntensity = Math.max(nm.emissiveIntensity || 0, 0.2 + tmp * 0.14);
+              }
+              ownedMats.push(nm);
+              return nm;
+            };
+            m.material = Array.isArray(m.material) ? m.material.map(applyTint) : applyTint(m.material);
+            m.castShadow = m.receiveShadow = true;
+            m.frustumCulled = false;
+          });
+          builtMesh = clone;
+        }
+      }
+    } catch (e) { console.warn('[tierbuehne] item mesh', modelId, e); }
+    if (tick !== this._tick) { for (const m of ownedMats) m.dispose(); return; }
+
+    // Edler Kristall-Relikt-Fallback, falls ein Gegenstand kein eigenes 3D-Node besitzt
+    if (!builtMesh) {
+      const col = RARITY_ACCENT[item.rarity] || 0x63ecd2;
+      const geo = new THREE.OctahedronGeometry(0.45, 0);
+      const mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.45 + tmp * 0.08, roughness: 0.22, metalness: 0.78 });
+      ownedGeos.push(geo); ownedMats.push(mat);
+      builtMesh = new THREE.Mesh(geo, mat);
+    }
+
+    const sameItem = this._mode === 'item' && this._lastItemUid && this._lastItemUid === (item.uid || item.id);
+    this._drop();
+    this._mode = 'item';
+    this._lastItemUid = item.uid || item.id;
+    const wrap = new THREE.Group();
+    const inner = new THREE.Group();
+    inner.add(builtMesh);
+    // Heroische Schrägstellung für Waffen
+    if (String(modelId).startsWith('wpn_') || item.dmgMin != null) {
+      inner.rotation.set(0.14, 0.4, -0.34);
+    } else if (modelId === 'drop_ring' || modelId === 'drop_amulet') {
+      inner.rotation.set(0.55, 0.25, 0);
+    }
+    inner.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(inner);
+    const d = b.getSize(_v);
+    const span = Math.max(d.x, d.y, d.z, 0.01);
+    const scale = 1.48 / span;
+    const holder = new THREE.Group();
+    holder.add(inner);
+    inner.scale.setScalar(scale);
+    inner.position.set(-(b.min.x + b.max.x) * 0.5 * scale, -(b.min.y + b.max.y) * 0.5 * scale, -(b.min.z + b.max.z) * 0.5 * scale);
+    holder.position.y = 0.96;
+    wrap.add(holder);
+
+    // Schmiede-Runenring & Härtungs-Halo um den schwebenden Gegenstand
+    const rarCol = RARITY_ACCENT[item.rarity] || 0x63ecd2;
+    const haloGeo = new THREE.TorusGeometry(0.76, 0.014, 10, 72);
+    const haloMat = new THREE.MeshBasicMaterial({ color: tmp > 0 ? 0xffa84a : rarCol, transparent: true, opacity: 0.35 + tmp * 0.055, blending: THREE.AdditiveBlending, depthWrite: false });
+    const halo = new THREE.Mesh(haloGeo, haloMat);
+    halo.position.y = 0.96;
+    halo.rotation.x = Math.PI * 0.38;
+    wrap.add(halo);
+    ownedGeos.push(haloGeo); ownedMats.push(haloMat);
+
+    // Zusätzlicher innerer Glutfaden ab Härtung +1
+    let emberRing = null;
+    if (tmp > 0) {
+      const eGeo = new THREE.TorusGeometry(0.54, 0.01, 8, 60);
+      const eMat = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: Math.min(0.95, 0.3 + tmp * 0.07), blending: THREE.AdditiveBlending, depthWrite: false });
+      emberRing = new THREE.Mesh(eGeo, eMat);
+      emberRing.position.y = 0.96;
+      emberRing.rotation.x = -Math.PI * 0.32;
+      wrap.add(emberRing);
+      ownedGeos.push(eGeo); ownedMats.push(eMat);
+    }
+
+    this._prop = wrap;
+    this._propMeta = { kind: 'item', holder, halo, emberRing, baseY: 0.96, temper: tmp, rarCol, ownedMats, ownedGeos, previewBoost: false };
+    this.turn.add(wrap);
+    this._setAccent(tmp >= 5 ? 0xff9a3c : rarCol);
+    this._grow = sameItem ? 0.94 : 0.85;
+    if (!sameItem) this.yaw = 0.4;
+  }
+
+  previewItemTemper(on) {
+    if (this._mode === 'item' && this._propMeta) {
+      this._propMeta.previewBoost = !!on;
+    }
+  }
+
+  // ------------------------------------------------------------------ Zauber-Katalysator (3D Elementar-Fokus)
+  setSpellFocus({ element = 'fire', rank = 1, id = 'spell' } = {}) {
+    const key = `spell|${id}|${element}|${rank}`;
+    if (key === this._id && this._mode === 'spell') return;
+    this._id = key; this._c = null;
+    this._tick = (this._tick || 0) + 1;
+    this._build();
+    if (this.helix) this.helix.visible = false;
+    this._drop();
+    this._mode = 'spell';
+
+    const col = ELEM_ACCENT[element] || 0x63ecd2;
+    const ownedGeos = [], ownedMats = [];
+    const wrap = new THREE.Group();
+    const center = new THREE.Group();
+    center.position.y = 0.98;
+    wrap.add(center);
+
+    const coreGeo = new THREE.OctahedronGeometry(0.32 + rank * 0.018, 1);
+    const coreMat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.0 + rank * 0.25, roughness: 0.14, metalness: 0.35, flatShading: true });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    center.add(core);
+    ownedGeos.push(coreGeo); ownedMats.push(coreMat);
+
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xc2904a, metalness: 0.92, roughness: 0.28, emissive: col, emissiveIntensity: 0.14 });
+    ownedMats.push(brassMat);
+    const r1Geo = new THREE.TorusGeometry(0.62, 0.022, 12, 84);
+    const r2Geo = new THREE.TorusGeometry(0.84, 0.018, 12, 96);
+    const r1 = new THREE.Mesh(r1Geo, brassMat);
+    const r2 = new THREE.Mesh(r2Geo, brassMat);
+    r1.rotation.set(0.65, 0.2, 0);
+    r2.rotation.set(-0.55, 0.7, 0.3);
+    center.add(r1, r2);
+    ownedGeos.push(r1Geo, r2Geo);
+
+    const shardGeo = new THREE.ConeGeometry(0.065, 0.26, 5);
+    const shardMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: col, emissiveIntensity: 1.35, roughness: 0.2, metalness: 0.4 });
+    ownedGeos.push(shardGeo); ownedMats.push(shardMat);
+    const shards = [];
+    const count = 5 + Math.min(5, rank);
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(shardGeo, shardMat);
+      const a = (i / count) * TAU;
+      m.position.set(Math.cos(a) * 0.95, Math.sin(a * 2) * 0.18, Math.sin(a) * 0.95);
+      m.rotation.z = Math.PI;
+      center.add(m);
+      shards.push({ mesh: m, a, r: 0.92 + (i % 2) * 0.12 });
+    }
+
+    this._prop = wrap;
+    this._propMeta = { kind: 'spell', center, core, r1, r2, shards, rank, ownedGeos, ownedMats };
+    this.turn.add(wrap);
+    this._setAccent(col);
+    this._grow = 0.88;
+  }
+
+  // ------------------------------------------------------------------ Vaelith-Geflecht 3D-Astrolabium (5 Fäden)
+  setVaelithLoom({ ranks = {}, activeIds = [], selectedId = 'glut' } = {}) {
+    const key = `vaelith|${JSON.stringify(ranks)}|${activeIds.join(',')}|${selectedId}`;
+    if (key === this._id && this._mode === 'vaelith') return;
+    this._id = key; this._c = null;
+    this._tick = (this._tick || 0) + 1;
+    this._build();
+    if (this.helix) this.helix.visible = false;
+    this._drop();
+    this._mode = 'vaelith';
+
+    const ownedGeos = [], ownedMats = [];
+    const wrap = new THREE.Group();
+    const center = new THREE.Group();
+    center.position.y = 0.95;
+    wrap.add(center);
+
+    const selCol = VAELITH_COLORS[selectedId] || 0x63ecd2;
+    const heartGeo = new THREE.IcosahedronGeometry(0.28, 0);
+    const heartMat = new THREE.MeshStandardMaterial({ color: selCol, emissive: selCol, emissiveIntensity: 1.35, roughness: 0.15, metalness: 0.4 });
+    const heart = new THREE.Mesh(heartGeo, heartMat);
+    center.add(heart);
+    ownedGeos.push(heartGeo); ownedMats.push(heartMat);
+
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xc2904a, metalness: 0.92, roughness: 0.28 });
+    const ringGeo1 = new THREE.TorusGeometry(1.06, 0.02, 12, 96);
+    const ringGeo2 = new THREE.TorusGeometry(0.68, 0.016, 10, 72);
+    const ring1 = new THREE.Mesh(ringGeo1, brassMat);
+    const ring2 = new THREE.Mesh(ringGeo2, brassMat);
+    ring1.rotation.x = Math.PI / 2;
+    ring2.rotation.set(0.75, 0.4, 0);
+    center.add(ring1, ring2);
+    ownedGeos.push(ringGeo1, ringGeo2); ownedMats.push(brassMat);
+
+    const prismGeo = new THREE.OctahedronGeometry(0.14, 0);
+    const beamGeo = new THREE.CylinderGeometry(0.011, 0.011, 1.0, 6);
+    ownedGeos.push(prismGeo, beamGeo);
+
+    const nodes = [];
+    const activeSet = new Set(activeIds);
+    for (let i = 0; i < VAELITH_IDS.length; i++) {
+      const tid = VAELITH_IDS[i];
+      const rk = ranks[tid] || 0;
+      const col = VAELITH_COLORS[tid];
+      const isSel = tid === selectedId;
+      const isAct = activeSet.has(tid);
+      const a = (i / 5) * TAU;
+      const R = 1.02;
+      const pMat = new THREE.MeshStandardMaterial({
+        color: rk > 0 ? col : 0x394a48,
+        emissive: col,
+        emissiveIntensity: rk > 0 ? (0.45 + rk * 0.26 + (isSel ? 0.55 : 0) + (isAct ? 0.55 : 0)) : 0.08,
+        roughness: 0.2,
+        metalness: 0.5,
+      });
+      const prism = new THREE.Mesh(prismGeo, pMat);
+      const s = 0.78 + rk * 0.09 + (isSel ? 0.22 : 0);
+      prism.scale.set(s, s * 1.45, s);
+      prism.position.set(Math.cos(a) * R, 0, Math.sin(a) * R);
+      center.add(prism);
+      ownedMats.push(pMat);
+
+      // Leuchtfaden zum Zentrum
+      const bMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: rk > 0 ? (0.35 + rk * 0.1 + (isAct ? 0.25 : 0)) : 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
+      const beam = new THREE.Mesh(beamGeo, bMat);
+      beam.position.set(Math.cos(a) * R * 0.5, 0, Math.sin(a) * R * 0.5);
+      beam.rotation.z = Math.PI / 2;
+      beam.rotation.y = -a;
+      center.add(beam);
+      ownedMats.push(bMat);
+
+      let halo = null;
+      if (isSel || isAct) {
+        const hGeo = new THREE.TorusGeometry(0.24, 0.012, 8, 36);
+        const hMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: isAct ? 0.92 : 0.6, blending: THREE.AdditiveBlending, depthWrite: false });
+        halo = new THREE.Mesh(hGeo, hMat);
+        halo.position.copy(prism.position);
+        center.add(halo);
+        ownedGeos.push(hGeo); ownedMats.push(hMat);
+      }
+      nodes.push({ prism, halo, a, baseY: (rk > 0 ? 0.08 : -0.05) + (isSel ? 0.14 : 0) });
+    }
+
+    this._prop = wrap;
+    this._propMeta = { kind: 'vaelith', center, heart, ring1, ring2, nodes, ownedGeos, ownedMats };
+    this.turn.add(wrap);
+    this._setAccent(selCol);
+    this._grow = 0.88;
+  }
+
+  _setAccent(hex) {
+    this.accent.set(hex || (this.theme === 'lab' ? 0x2fe0c0 : 0xffb060));
+    if (this.rim) this.rim.color.copy(this.accent).lerp(new THREE.Color(0x3affd8), 0.28);
   }
 
   _clip(re) { return this.clips.find((c) => re.test(c.name)); }
@@ -234,10 +667,19 @@ export class BeastStage {
   }
 
   _drop() {
-    if (!this.root) return;
-    this._undress();
-    this.turn.remove(this.root); this.mixer?.stopAllAction(); G.assets.disposeSkeletons(this.root);
-    this.root = this.mixer = this._act = null;
+    if (this.root) {
+      this._undress();
+      this.turn.remove(this.root); this.mixer?.stopAllAction(); G.assets.disposeSkeletons(this.root);
+      this.root = this.mixer = this._act = null;
+    }
+    if (this._prop) {
+      this.turn.remove(this._prop);
+      if (this._playerModel) { this._playerModel.dispose(); this._playerModel = null; }
+      for (const m of this._propMeta?.ownedMats || []) { try { m.dispose(); } catch (e) {} }
+      for (const g of this._propMeta?.ownedGeos || []) { try { g.dispose(); } catch (e) {} }
+      this._prop = null;
+      this._propMeta = null;
+    }
   }
   _undress() { for (const m of this._dyes || []) m.dispose(); this._dyes = []; this.fur?.dispose(); this.fur = null; for (const [o, m] of this._orig || []) o.material = m; }
 
@@ -261,7 +703,7 @@ export class BeastStage {
 
   // ------------------------------------------------------------------ Anzeige
   show() { if (this.active) return; this._build(); this.key.castShadow = G.renderer.shadowMap.enabled; this.active = true; this.zoom = this._zoom = 1; this._placed = false; G.view = this.view; }
-  hide() { if (!this.active) return; this.active = false; this._drop(); this._id = this._look = null; if (G.view === this.view) G.view = null; }
+  hide() { if (!this.active) return; this.active = false; this._drop(); this._id = this._look = this._mode = null; if (G.view === this.view) G.view = null; }
   pulse(color) { this._flash = 1; this._pulse = 0.02; this._grow = 0.94; if (this.scan) { this.scan.visible = true; this._scanT = 0; this.scan.material.color.set(color || this.accent).multiplyScalar(2); } }
   place(cx, cy, hpx) { this._to = { cx, cy, hpx }; if (!this._placed) { Object.assign(this, this._to); this._placed = true; } }
 
@@ -291,6 +733,66 @@ export class BeastStage {
       this.mixer.update(dt);
       if (this._act && (this._actT -= dt) < 0.3) { this._act.fadeOut(0.3); this._base?.reset().fadeIn(0.3).play(); this._act = null; }
       if (!this._act && (this._next -= dt) < 0) { this._next = 8 + rnd() * 8; this.play(rnd() < 0.5 ? /eating/i : /idle_2/i); }
+    } else if (this._prop) {
+      this._prop.scale.setScalar(this._grow);
+      const pm = this._propMeta;
+      if (pm?.kind === 'companion' && this._playerModel) {
+        this._playerModel.update(dt);
+        pm.nextPose -= dt;
+        if (pm.nextPose <= 0) {
+          pm.nextPose = 7.5 + rnd() * 5;
+          this.playCompanionFlourish();
+        }
+      } else if (pm?.kind === 'building') {
+        if (Math.abs(this.spin) < 0.04) this.yaw += dt * 0.14;
+        const ap = pm.animParts || {};
+        if (ap.blade) ap.blade.rotation.z += dt * 2.2;
+        if (ap.wheel) ap.wheel.rotation.x += dt * 2.0;
+        if (ap.crystal) { ap.crystal.position.y = ap.crystalY + Math.sin(this.t * 2.1) * 0.12; ap.crystal.rotation.y += dt * 0.9; }
+        if (ap.ringOuter) ap.ringOuter.rotation.y += dt * 0.45;
+        if (ap.ringInner) ap.ringInner.rotation.y -= dt * 0.65;
+      } else if (pm?.kind === 'item') {
+        if (Math.abs(this.spin) < 0.04) this.yaw += dt * 0.28;
+        const bob = Math.sin(this.t * 2.1) * 0.055;
+        pm.holder.position.y = pm.baseY + bob;
+        pm.halo.position.y = pm.baseY + bob;
+        pm.halo.rotation.z += dt * (pm.previewBoost ? 1.8 : 0.65);
+        pm.halo.material.opacity = pm.previewBoost ? 0.92 : (0.35 + pm.temper * 0.055);
+        if (pm.emberRing) {
+          pm.emberRing.position.y = pm.baseY + bob;
+          pm.emberRing.rotation.z -= dt * 0.95;
+        }
+      } else if (pm?.kind === 'spell') {
+        if (Math.abs(this.spin) < 0.04) this.yaw += dt * 0.22;
+        pm.center.position.y = 0.98 + Math.sin(this.t * 2.0) * 0.05;
+        pm.core.rotation.y += dt * (0.7 + pm.rank * 0.16);
+        pm.core.rotation.x += dt * 0.35;
+        pm.r1.rotation.z += dt * 0.55;
+        pm.r2.rotation.y -= dt * 0.45;
+        for (let i = 0; i < pm.shards.length; i++) {
+          const s = pm.shards[i];
+          const a = s.a + this.t * (0.55 + pm.rank * 0.08);
+          s.mesh.position.set(Math.cos(a) * s.r, Math.sin(this.t * 2.2 + i) * 0.16, Math.sin(a) * s.r);
+          s.mesh.rotation.y = -a;
+        }
+      } else if (pm?.kind === 'vaelith') {
+        if (Math.abs(this.spin) < 0.04) this.yaw += dt * 0.18;
+        pm.heart.rotation.y += dt * 0.65;
+        pm.heart.rotation.x += dt * 0.3;
+        pm.ring1.rotation.z += dt * 0.25;
+        pm.ring2.rotation.y -= dt * 0.42;
+        for (let i = 0; i < pm.nodes.length; i++) {
+          const nd = pm.nodes[i];
+          const y = nd.baseY + Math.sin(this.t * 1.9 + i * 1.25) * 0.055;
+          nd.prism.position.y = y;
+          nd.prism.rotation.y += dt * 0.9;
+          if (nd.halo) {
+            nd.halo.position.y = y;
+            nd.halo.rotation.x = this.t * 0.9 + i;
+            nd.halo.rotation.y = this.t * 0.6;
+          }
+        }
+      }
     }
     this._flash = Math.max(0, this._flash - dt * 1.5);
     const u = this.back.uniforms, W = innerWidth, H = innerHeight, z = this._zoom, cam = this.camera;
@@ -299,7 +801,7 @@ export class BeastStage {
     if (this.ring) {
       this.ring.material.uniforms.uPulse.value = this._pulse; this.ring.material.uniforms.uColor.value.copy(this.accent).multiplyScalar(1.5);
       if (this.scan.visible) { this._scanT += dt * 0.8; const k = this._scanT; this.scan.position.y = Math.sin(Math.min(1, k) * Math.PI) * 1.9; this.scan.material.opacity = Math.sin(Math.min(1, k) * Math.PI); this.scan.visible = k < 1; }
-      this._spiral();
+      if (this.helix?.visible) this._spiral();
     }
     this.pts.material.uniforms.uPx.value = H * Math.min(devicePixelRatio || 1, 1.5);
     const look = 0.78, dist = (1.72 * H) / (this.hpx * z) / (2 * Math.tan((FOV * Math.PI) / 360));

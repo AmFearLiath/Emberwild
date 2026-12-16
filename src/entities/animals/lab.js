@@ -105,6 +105,8 @@ export const EQUIP_SLOT_LABELS = {
   offhand: 'Nebenhand',
   helm: 'Helm',
   chest: 'Brustschutz',
+  legs: 'Beinschutz',
+  shoulders: 'Schultern',
   gloves: 'Handschuhe',
   boots: 'Stiefel',
   belt: 'Gürtel',
@@ -490,11 +492,10 @@ export class Lab {
     });
   }
 
-  /** Angelegte Waffe oder Rüstung direkt härten (+1 bis +10, live in itemStats.js & G.stats). */
-  temperEquipped(slot) {
-    const eq = G.character?.equipment || {};
-    const item = eq[slot];
+  /** Beliebige Waffe oder Rüstung (angelegt oder aus der Tasche) direkt härten (+1 bis +10). */
+  temperItem(item, slotHint = null) {
     if (!item) return this._offer(t('why.no_equip') || 'Kein Gegenstand angelegt', {}, () => false);
+    const slot = slotHint || item.slot || 'weapon';
     const cur = Math.max(0, Math.min(TEMPER_MAX, item.temper || 0));
     const isWeapon = slot === 'weapon' || item.dmgMin != null;
     const cost = {
@@ -509,6 +510,12 @@ export class Lab {
       G.events?.emit?.('inventory:changed', { slot, item });
       G.ui?.toast?.(t(isWeapon ? 'msg.sharpened' : 'msg.tempered', { name: item.name || slotLabel, n: item.temper }), 3.2);
     });
+  }
+
+  /** Angelegte Waffe oder Rüstung direkt härten (+1 bis +10, live in itemStats.js & G.stats). */
+  temperEquipped(slot) {
+    const eq = G.character?.equipment || {};
+    return this.temperItem(eq[slot], slot);
   }
 
   // ------------------------------------------------------------------ 8) Zauber erforschen & verbessern
