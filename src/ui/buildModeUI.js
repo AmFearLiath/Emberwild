@@ -216,14 +216,22 @@ export class BuildModeUI {
   // ------------------------------------------------------------------------------------------------ Abteilungen
 
   _depts() {
-    const have = new Set(catalogFor(this.area).map((b) => homeOf(b).dept));
-    return DEPARTMENTS.filter((d) => d.id === 'workshop' || have.has(d.id));
+    const showAll = !!G.character?.unlocks?.all;
+    const have = new Set(
+      catalogFor(this.area)
+        .filter((b) => showAll || !lockOf(b))
+        .map((b) => homeOf(b).dept),
+    );
+    return DEPARTMENTS.filter((d) => (d.id === 'workshop' && (showAll || G.unlocks?.isCategoryUnlocked?.('workshop'))) || have.has(d.id));
   }
 
   _rail(bm) {
     const tool = bm.tool;
     const show = tool === 'build';
     const depts = show ? [{ id: 'quick', label: 'Griffbereit' }, ...this._depts()] : [];
+    if (show && this.dept !== 'quick' && !depts.some((d) => d.id === this.dept)) {
+      this.dept = depts[1]?.id || 'quick';
+    }
     const key = JSON.stringify([show, this.dept, !!this.query, this.area]);
     if (key === this._railKey) return;
     this._railKey = key;
@@ -252,7 +260,8 @@ export class BuildModeUI {
   }
 
   _catalog(bm) {
-    const all = catalogFor(this.area);
+    const showAll = !!G.character?.unlocks?.all;
+    const all = catalogFor(this.area).filter((b) => showAll || !lockOf(b));
     const isOpen = new Map(all.map((b) => [b.id, lockOf(b)]));
     const quick = this.dept === 'quick' && !this.query;
     let rows = all.filter((b) => (this.query ? matches(b, this.query) : quick ? this.favs.has(b.id) || this.recent.includes(b.id) : homeOf(b).dept === this.dept));

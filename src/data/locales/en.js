@@ -1046,6 +1046,197 @@ export default {
         "report": "Speak with Vaelith in Hallstein"
       }
     },
+    "roadToWendelhain": {
+      "title": "Tracks Toward Wendelhain",
+      "summary": "Clear the withered stragglers along the Wendelhain roads and check the east and west farms before entering Hallstein's inner council.",
+      "description": "The gate holds, yet Captain Oswin Hagen refuses to let the outer farms burn unseen. Follow the road through the Wendelauen to the East Farm and the West Farm, break the withered stragglers, and report to Maren Lichtweg inside Hallstein.",
+      "completeText": "The outer farms are breathing again. Maren takes your mother's shard in both hands and looks north toward the Chiming Tower.",
+      "objectives": {
+        "east": "Check the East Farm in the Wendelauen",
+        "west": "Check the West Farm (Markhof)",
+        "clear": "Clear 8 witherlings along the Wendelauen roads",
+        "report": "Report to Maren Lichtweg in Hallstein"
+      }
+    },
+    "stonesOfHallgrub": {
+      "title": "The Wedges of Hallgrub",
+      "summary": "Fetch resonant quarry wedges from Hallgrub Quarry so Hedda can brace the descent beneath the Chiming Tower.",
+      "description": "The stairs under the Chiming Tower have shifted in the damp. Smith Hedda Brunnhart remembers old resonance wedges stacked in Hallgrub Quarry east of the Wendelauen. Clear the quarry floor and bring her word.",
+      "completeText": "Good stone never forgets its weight. Hedda's braces will hold the stair into the Sunken Archive.",
+      "objectives": {
+        "quarry": "Reach Hallgrub Quarry east of the Wendelauen",
+        "floor": "Inspect the quarry floor and clear the seepages",
+        "report": "Report to Hedda at the smithy in Hallstein"
+      }
+    },
+    "hermitByTheBrook": {
+      "title": "The Brook's Cold Ledger",
+      "summary": "Follow the cold current of Morvel's key to the old hermitage on the Wendel brook before facing the Flood Warden.",
+      "description": "Morvel's crystal key hums whenever you turn west toward the Wendel brook. Maren urges you to visit the abandoned hermitage there and check the ford before opening the deep flood chamber.",
+      "completeText": "The brook runs colder than the season allows. Whatever Nereth holds back below is tied to this water.",
+      "objectives": {
+        "brook": "Travel to the Hermitage on the Wendel Brook",
+        "ford": "Inspect the brook ford",
+        "report": "Return to Maren in Hallstein"
+      }
+    },
+    "moorAndGorge": {
+      "title": "Fen and Gorge",
+      "summary": "Before descending into the Ember Shafts, scout the Witherfen and Raven Gorge where ember-tainted witherlings are gathering.",
+      "description": "The rift beneath the archive has woken beasts in the outer reaches. Oswin asks you to walk both the Witherfen causeway and the narrows of Raven Gorge to thin their numbers before you descend into the Ember Shafts.",
+      "completeText": "The outer roads are quieter now—and the red glow beneath the archive calls from below.",
+      "objectives": {
+        "moor": "Cross the causeway in the Witherfen",
+        "gorge": "Scout the narrows of Raven Gorge",
+        "hunt": "Defeat 10 witherlings in the outer reaches"
+      }
+    },
+    "barrowsOfTheFirst": {
+      "title": "The Barrows of the First",
+      "summary": "Search the western and eastern barrows for older mason marks matching your father's script.",
+      "description": "Gerlach compares your quarry rubbings with the oldest maps in his satchel. Before the Breaking, the first builders raised barrows north of the Wendelauen. Walk both barrows and see whether those same marks were carved there.",
+      "completeText": "The same hand, centuries earlier—and your father knew how to read it. Now look at the bearing stones.",
+      "objectives": {
+        "west": "Inspect the western barrow",
+        "east": "Inspect the eastern barrow",
+        "report": "Bring your notes to Gerlach in Hallstein"
+      }
+    },
+    "gorgeOfRibs": {
+      "title": "Beneath the Rib Gate",
+      "summary": "Examine the ancient Rib Gate in the Stream Gorge where the underground current surfaces.",
+      "description": "Before you follow the Wendel brook to its spring, Gerlach wants a look at the Stream Gorge—where rib-shaped arches of dark stone rise out of the gravel. Clear the burrowers beneath the gate.",
+      "completeText": "Those ribs are conduits, child—just like the Ember Shafts, only carved to carry water instead of fire.",
+      "objectives": {
+        "gate": "Reach the Rib Gate in the Stream Gorge",
+        "burrowers": "Defeat 6 burrowers around the gorge",
+        "report": "Report to Gerlach in Hallstein"
+      }
+    },
+    "threeProvincesWait": {
+      "title": "Three Open Borders",
+      "summary": "Speak with Tamsin and Gerlach about the three realms beyond the Wendelauen before waking the three nodes.",
+      "description": "Tamsin's riders bring news from Brannmark, Malsken, and the Still Lands: the outer provinces feel the ground humming already. Speak with Tamsin and Gerlach to prepare the resonance.",
+      "completeText": "All three borders are listening. Now go and wake the three streams.",
+      "objectives": {
+        "tamsin": "Speak with Tamsin Weel about the outer provinces",
+        "gerlach": "Confirm the bearing with Gerlach"
+      }
+    },
+    "cloisterCourt": {
+      "title": "The Court of Stillford",
+      "summary": "Return to Stillford Priory's inner court and inspect the silent shrine before the Order strikes the Silent Station.",
+      "description": "Brida's scouts left behind more than still stones. Vaelith asks you to walk the cloister court of Stillford and inspect the silent shrine so you know what Anselm is preparing to ignite.",
+      "completeText": "They have already lit the tinder. Hurry to the Silent Station before it forgets your name.",
+      "objectives": {
+        "court": "Enter the cloister court of Stillford Priory",
+        "shrine": "Inspect the silent shrine",
+        "report": "Report to Vaelith in Hallstein"
+      }
+    },
+    "provincialEchoes": {
+      "title": "Echoes in the Rifts",
+      "summary": "Before marching into the outer provinces, enter a Weave Rift via Hallstein's obelisk and calm the fractured echo.",
+      "description": "Vaelith's oath sent a ripple through every frayed seam in Ardun. Enter a Weave Rift through Hallstein's obelisk and defeat 8 rift-born foes so the outer provinces can answer without tearing.",
+      "completeText": "The rift settles like cold water. Now look outward—Brannmark's walls are calling.",
+      "objectives": {
+        "enter": "Enter a Weave Rift via Hallstein's obelisk",
+        "clear": "Defeat 8 rift-born witherlings inside the Weave Rift",
+        "report": "Speak with Vaelith in Hallstein"
+      }
+    },
+    "erzhaldenEcho": {
+      "title": "The Forge-Halls of Erzhalden",
+      "summary": "Deep in the Crystal Hall of Uldrun, old crystal constructs still patrol the ore rails of Erzhalden.",
+      "description": "Hedda's eyes shine at the thought of Uldrun's crystal forges, yet the awakened constructs in the side galleries block every cart. Enter Uldrun, clear 8 crystal constructs, and report back to Hedda.",
+      "completeText": "Now the rails are quiet, and my hammer knows what kind of anvil awaits below.",
+      "objectives": {
+        "constructs": "Defeat 8 crystal constructs in Uldrun",
+        "report": "Report to Hedda Brunnhart in Hallstein"
+      }
+    },
+    "brokenLineSurvey": {
+      "title": "The Broken Lines",
+      "summary": "Before opening King Ulrek's northern lectern, walk the Crystal Hall of Uldrun and speak with Maren about what the old stones demand.",
+      "description": "Four sealed lines still lie silent beneath Uldrun. Vaelith asks you to enter the Crystal Hall once more to test the air around the sealed tracks, then speak with Maren before approaching Ulrek's lectern.",
+      "completeText": "Maren nods slowly. \"Whatever your father wrote at that lectern, read it with steady hands.\"",
+      "objectives": {
+        "uldrun": "Survey the sealed tracks in the Crystal Hall of Uldrun",
+        "maren": "Speak with Maren Lichtweg in Hallstein"
+      }
+    },
+    "firstVeilSeam": {
+      "title": "The First Seam of the Veil",
+      "summary": "Ulrek's ledger points beyond the western Veil toward Yeonewenia. Enter a Weave Rift and stabilize the first veil anchor.",
+      "description": "Now that King Ulrek's plan is no longer a secret, the western Veil is thinning faster. Enter a Weave Rift through Hallstein's obelisk, touch the Veil Seam Anchor, and defeat 10 rift-born constructs.",
+      "completeText": "Through the stabilized seam, the warm wind of Yeonewenia carries the scent of pine and salt—someone is waiting on the far side.",
+      "objectives": {
+        "seam": "Stabilize the Veil Seam Anchor inside a Weave Rift",
+        "foes": "Defeat 10 rift-born constructs",
+        "report": "Return to Vaelith in Hallstein"
+      }
+    },
+    "stillwaterLedger": {
+      "title": "The Stillwater Ledger",
+      "summary": "Gerlach discovers a hidden vault in the deepest level of the Sunken Archive holding Hesmet Stillwater's original survey.",
+      "description": "Hesmet Stillwater sealed the Silent Station alongside Solvar four centuries ago. Gerlach believes her own survey lies in a dry alcove on the third level of the Sunken Archive. Recover it and bring it to Maren.",
+      "completeText": "Stillwater did not seal Uldrun out of hatred—she sealed it to buy Ardun four hundred winters to heal.",
+      "objectives": {
+        "vault": "Open Hesmet Stillwater's vault in the Sunken Archive (Level 3)",
+        "report": "Bring Stillwater's ledger to Maren in Hallstein"
+      }
+    },
+    "crownAndSteam": {
+      "title": "Crown and Steam",
+      "summary": "Malsken's Crown marches on the border provinces with steam-driven anchors. Secure the border post and forge neutral seals with Hedda.",
+      "description": "Tamsin's riders report royal surveyors planting boundary posts in the open provinces. Inspect the Crown Border Post on the world map, then speak with Hedda Brunnhart to stamp neutral guild seals for Hallstein.",
+      "completeText": "Let the Crown keep its crystal chair—the free provinces now answer to Hallstein's seal.",
+      "objectives": {
+        "post": "Neutralize the Crown Border Post in the outer provinces (world map)",
+        "hedda": "Speak with Hedda Brunnhart at the smithy"
+      }
+    },
+    "shatteredLine": {
+      "title": "The Shattered Line",
+      "summary": "In Uldrun, the sealed Silent Lines stir. Clear the obsidian shieldbearers and strike the deep chime to open the way toward Last Halt.",
+      "description": "The sealed tracks of Uldrun are waking on their own. Descend into the Crystal Hall, defeat 8 shieldbearers guarding the deep chime, and sound the chime to clear the line.",
+      "completeText": "A low note rolls down the dark rails—for the first time in four centuries, Last Halt answers.",
+      "objectives": {
+        "guards": "Defeat 8 shieldbearers in Uldrun",
+        "chime": "Sound the Deep Chime of Uldrun",
+        "report": "Report to Vaelith in Hallstein"
+      }
+    },
+    "lastHaltUldrun": {
+      "title": "Last Halt at the Fracture",
+      "summary": "Reach the beacon of Last Halt in Uldrun and retrieve King Ulrek's counterweight before the Fracture widens.",
+      "description": "At the far end of the Crystal Hall lies the beacon of Last Halt. Activate the beacon, recover Ulrek's counterweight, and bring it to Vaelith.",
+      "completeText": "Stone and crystal balance once more. Only one riddle remains: why the Seven Realms were veiled.",
+      "objectives": {
+        "beacon": "Awaken the Last Halt Beacon in Uldrun",
+        "report": "Deliver the counterweight to Vaelith"
+      }
+    },
+    "archiveOfCersia": {
+      "title": "The Glass Archives of Cersia",
+      "summary": "Recover a Cersian glass-tablet from a deep Weave Rift to learn why the Seven Realms were hidden behind the Veil.",
+      "description": "Gerlach's chronometer trembles toward the east: Cersia's glass libraries drifted into the Weave during the Breaking. Enter a Weave Rift, claim the glass-tablet, and bring it to Gerlach.",
+      "completeText": "The Seven Realms were never banished—they were sheltered until Ardun learned to sing in five voices instead of one.",
+      "objectives": {
+        "tablet": "Recover the Cersian Glass-Tablet inside a Weave Rift",
+        "report": "Bring the glass-tablet to Gerlach in Hallstein"
+      }
+    },
+    "okumiraHeart": {
+      "title": "The Heart of Okumira",
+      "summary": "All five threads converge at the Heart Anchor in Uldrun. Attune the anchor and usher in the First Dawn of Ardun.",
+      "description": "Stone, Order, Crown, Veil, and Deep—every thread you have woven meets at the Heart Anchor beneath Uldrun. Descend one final time, attune the anchor, and return to Vaelith in Hallstein.",
+      "completeText": "The five threads hold—not as chains, but as a bridge. Across Ardun and Uldrun, the First Dawn breaks.",
+      "objectives": {
+        "heart": "Attune the Heart Anchor beneath Uldrun",
+        "report": "Speak with Vaelith in Hallstein"
+      }
+    },
     "wildTamer": {
       "title": "Tracks in the Weave",
       "summary": "Wild mounts in Brannmark are leaving faint ember tracks where the weave touches the grass.",

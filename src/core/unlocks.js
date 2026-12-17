@@ -155,6 +155,52 @@ export const UNLOCK_DEFS = {
     effect: 'Leben und Schaden +5 %',
     bonus: { hero_lifePct: 5, hero_dmgPct: 5 },
   },
+
+  // ── Aktionsleiste (Slots 5–8) & Laborzweige ─────────────────────────────────
+  bar_slot_5: {
+    id: 'bar_slot_5', kind: 'feature', quest: 'silentBell',
+    name: '5. Zauberplatz der Aktionsleiste',
+    hint: 'Freigeschaltet durch „Der Turm, der von selbst läutet“ (Akt I).',
+    effect: 'Schaltet den fünften Platz der Aktionsleiste frei',
+  },
+  bar_slot_6: {
+    id: 'bar_slot_6', kind: 'feature', quest: 'intoHollow',
+    name: '6. Zauberplatz der Aktionsleiste',
+    hint: 'Freigeschaltet durch „In die Glutschächte“ (Akt I).',
+    effect: 'Schaltet den sechsten Platz der Aktionsleiste frei',
+  },
+  bar_slot_7: {
+    id: 'bar_slot_7', kind: 'feature', quest: 'vaelithUnbound',
+    name: '7. Zauberplatz der Aktionsleiste',
+    hint: 'Freigeschaltet durch „Dort, wo sich die Ströme kreuzen“ (Akt II).',
+    effect: 'Schaltet den siebten Platz der Aktionsleiste frei',
+  },
+  bar_slot_8: {
+    id: 'bar_slot_8', kind: 'feature', quest: 'uldrunChorus',
+    name: '8. Zauberplatz der Aktionsleiste',
+    hint: 'Freigeschaltet durch „Die Lampen von Uldrun“ (Akt IV).',
+    effect: 'Schaltet den achten Platz der Aktionsleiste frei',
+  },
+  feat_lab_vaelith: {
+    id: 'feat_lab_vaelith', kind: 'feature', quest: 'vaelithUnbound',
+    name: 'Vaelith-Magie im Forschungslabor',
+    hint: 'Freigeschaltet durch „Dort, wo sich die Ströme kreuzen“ (Akt II).',
+    effect: 'Öffnet den Zweig „Vaelith-Magie“ im Forschungslabor',
+  },
+  feat_act5_veil: {
+    id: 'feat_act5_veil', kind: 'feature', quest: 'firstVeilSeam',
+    name: 'Schleier-Resonanz (Akt V)',
+    hint: 'Freigeschaltet durch „Die erste Naht im Schleier“ (Akt V).',
+    effect: 'Essenz-Ausbeute in Rissen +25 %',
+    bonus: { riftEssence: 15 },
+  },
+  feat_act6_crown: {
+    id: 'feat_act6_crown', kind: 'feature', quest: 'okumiraHeart',
+    name: 'Herz von Ardun (Akt VI)',
+    hint: 'Freigeschaltet durch „Das Herz von Okumira“ (Akt VI).',
+    effect: 'Leben und Schaden +10 %, Verkaufspreise +15 %',
+    bonus: { hero_lifePct: 10, hero_dmgPct: 10, sellPct: 15 },
+  },
 };
 
 const CAT_TO_UNLOCK = Object.fromEntries(

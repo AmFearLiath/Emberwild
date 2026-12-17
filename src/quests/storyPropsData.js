@@ -119,4 +119,22 @@ export const STORY_PROPS = [
     at: { x: 6, z: 11 }, label: 'Glutspur eines wilden Leithengstes', sub: 'story.touch', dialog: false, color: 0x9ae6b4 },
   { id: 'riftChronometer', quest: 'riftSurvey', kind: 'crystal', area: 'rift',
     at: { room: 1 }, label: 'Schleier-Chronometer (Zeitmessung)', sub: 'story.touch', dialog: false, color: 0xd8f0ff },
+
+  // ── Act V & VI (Der erste Schleier & Die Bruchlande) ──────────────────────────
+  { id: 'riftVeilSeam', quest: 'firstVeilSeam', kind: 'crystal', area: 'rift',
+    at: { room: 1 }, label: 'Schleier-Nahtanker', sub: 'story.touch', dialog: false, color: 0x99d8ff },
+  { id: 'stillwaterVault', quest: 'stillwaterLedger', kind: 'note', area: 'catacombs', level: 3,
+    at: { room: 1 }, label: 'Stillwassers Tresor', sub: 'story.read',
+    say: '„Wir versiegelten die Station nicht aus Zorn, sondern um Ardun vierhundert Winter Zeit zu erkaufen.“', color: 0x70a8ff },
+  { id: 'crownBorderPost', quest: 'crownAndSteam', kind: 'stone', area: 'province',
+    at: { spot: 'waystone' }, label: 'Grenzpfosten der Krone', sub: 'story.touch', dialog: false, color: 0xffaa44 },
+  { id: 'uldrunDeepChime', quest: 'shatteredLine', kind: 'crystal', area: 'uldrun',
+    at: { x: 18, z: -12 }, label: 'Tiefengeläut von Uldrun', sub: 'story.touch', dialog: false, color: 0x77ddff },
+  { id: 'uldrunLastHalt', quest: 'lastHaltUldrun', kind: 'brazier', area: 'uldrun',
+    at: { x: -18, z: -18 }, label: 'Leuchtfeuer von Letzter Halt', sub: 'story.touch', dialog: false, color: 0xffd070 },
+  { id: 'cersiaTablet', quest: 'archiveOfCersia', kind: 'note', area: 'rift',
+    at: { room: 2 }, label: 'Glastafel von Cersia', sub: 'story.read',
+    say: '„Sieben Reiche wurden nicht verbannt, sondern verborgen – bis Ardun wieder fünfstimmig singt.“', color: 0xb8f0ff },
+  { id: 'okumiraAnchor', quest: 'okumiraHeart', kind: 'crystal', area: 'uldrun',
+    at: { x: 0, z: -24 }, label: 'Herzanker von Okumira', sub: 'story.touch', dialog: false, color: 0xffb850 },
 ];

@@ -60,8 +60,23 @@ export const QUESTS = [
     completeText: 'The gate holds. Captain Hagen lets you in and does not ask where you learned to fight like that.',
   },
   {
-    id: 'silentBell', kind: 'main', order: 2, title: 'The Tower That Rings Itself', giver: 'oda',
-    requires: ['ashAtTheGate'], autoStart: false,   // erst bei Maren in Hallstein (sie erkennt Aleits Splitter)
+    id: 'roadToWendelhain', kind: 'main', order: 2, act: 1, title: 'Tracks Toward Wendelhain', giver: 'bram',
+    requires: ['ashAtTheGate'], autoStart: true,
+    summary: 'Clear the withered stragglers along the Wendelhain roads and check the east and west farms before entering Hallstein\'s inner council.',
+    description: 'The gate holds, yet Captain Oswin Hagen refuses to let the outer farms burn unseen. Follow the road through the Wendelauen to the East Farm and the West Farm, break the withered stragglers, and report to Maren Lichtweg inside Hallstein.',
+    objectives: [
+      { id: 'east', type: 'reach', target: 'eastFarm', count: 1, area: 'greyfields', text: 'Check the East Farm in the Wendelauen', marker: { area: 'greyfields', target: 'eastFarm' } },
+      { id: 'west', type: 'reach', target: 'westFarm', count: 1, area: 'greyfields', text: 'Check the West Farm (Markhof)', marker: { area: 'greyfields', target: 'westFarm' } },
+      { id: 'clear', type: 'killType', target: 'ghoul', count: 8, area: 'greyfields', text: 'Clear 8 witherlings along the Wendelauen roads', marker: { area: 'greyfields', target: 'road' } },
+      { id: 'report', type: 'talk', target: 'oda', count: 1, area: 'town', text: 'Report to Maren Lichtweg in Hallstein', marker: { area: 'town', target: 'oda' } },
+    ],
+    rewards: { xp: 850, gold: 240, item: { rarity: 'magic', slot: 'boots' } },
+    turnIn: 'oda',
+    completeText: 'The outer farms are breathing again. Maren takes your mother\'s shard in both hands and looks north toward the Chiming Tower.',
+  },
+  {
+    id: 'silentBell', kind: 'main', order: 3, title: 'The Tower That Rings Itself', giver: 'oda',
+    requires: ['roadToWendelhain'], autoStart: false,   // erst bei Maren in Hallstein (sie erkennt Aleits Splitter)
     summary: 'Climb the Chiming Tower and bring the Threadpuller to rest.',
     description: 'Maren Lichtweg recognises your mother\'s shard at once. Aleit can only have meant one tower: the Chiming Tower at the north end of the Wendelauen. For weeks its bell has rung with no hand on the rope, and every stroke draws more of the withered. Follow the north road and find out who is ringing it.',
     objectives: [
@@ -75,8 +90,22 @@ export const QUESTS = [
     completeText: 'The bell falls silent. In the base of the tower an inscription glows, in a script you never learned and can read all the same.',
   },
   {
-    id: 'beneathChapel', kind: 'main', order: 3, title: 'Beneath the Chiming Tower', giver: 'oda',
+    id: 'stonesOfHallgrub', kind: 'main', order: 4, act: 1, title: 'The Wedges of Hallgrub', giver: 'aldric',
     requires: ['silentBell'], autoStart: true,
+    summary: 'Fetch resonant quarry wedges from Hallgrub Quarry so Hedda can brace the descent beneath the Chiming Tower.',
+    description: 'The stairs under the Chiming Tower have shifted in the damp. Smith Hedda Brunnhart remembers old resonance wedges stacked in Hallgrub Quarry east of the Wendelauen. Clear the quarry floor and bring her word.',
+    objectives: [
+      { id: 'quarry', type: 'reach', target: 'arrival', count: 1, area: 'hallgrub', text: 'Reach Hallgrub Quarry east of the Wendelauen', marker: { area: 'hallgrub', target: 'arrival' } },
+      { id: 'floor', type: 'reach', target: 'floor', count: 1, area: 'hallgrub', text: 'Inspect the quarry floor and clear the seepages', marker: { area: 'hallgrub', target: 'floor' } },
+      { id: 'report', type: 'talk', target: 'aldric', count: 1, area: 'town', text: 'Report to Hedda at the smithy in Hallstein', marker: { area: 'town', target: 'aldric' } },
+    ],
+    rewards: { xp: 2400, gold: 720, item: { rarity: 'rare', slot: 'gloves' } },
+    turnIn: 'aldric',
+    completeText: 'Good stone never forgets its weight. Hedda\'s braces will hold the stair into the Sunken Archive.',
+  },
+  {
+    id: 'beneathChapel', kind: 'main', order: 5, title: 'Beneath the Chiming Tower', giver: 'oda',
+    requires: ['stonesOfHallgrub'], autoStart: true,
     summary: 'Descend into the Sunken Archive and take Archivist Morvel\'s key.',
     description: 'The inscription in the tower bears your father\'s mark and points downward: to an archive from before the Breaking that has stood under water for centuries. Its archivist never left. He keeps the key to the deep stair.',
     objectives: [
@@ -89,8 +118,22 @@ export const QUESTS = [
     completeText: 'The key is crystal, cold, and heavier than it has any right to be. Far below, water stirs.',
   },
   {
-    id: 'whatSleeps', kind: 'main', order: 4, title: 'The Flood Warden', giver: 'oda',
+    id: 'hermitByTheBrook', kind: 'main', order: 6, act: 1, title: 'The Brook\'s Cold Ledger', giver: 'oda',
     requires: ['beneathChapel'], autoStart: true,
+    summary: 'Follow the cold current of Morvel\'s key to the old hermitage on the Wendel brook before facing the Flood Warden.',
+    description: 'Morvel\'s crystal key hums whenever you turn west toward the Wendel brook. Maren urges you to visit the abandoned hermitage there and check the ford before opening the deep flood chamber.',
+    objectives: [
+      { id: 'brook', type: 'reach', target: 'arrival', count: 1, area: 'klause', text: 'Travel to the Hermitage on the Wendel Brook', marker: { area: 'klause', target: 'arrival' } },
+      { id: 'ford', type: 'reach', target: 'ford', count: 1, area: 'klause', text: 'Inspect the brook ford', marker: { area: 'klause', target: 'ford' } },
+      { id: 'report', type: 'talk', target: 'oda', count: 1, area: 'town', text: 'Return to Maren in Hallstein', marker: { area: 'town', target: 'oda' } },
+    ],
+    rewards: { xp: 4500, gold: 1150 },
+    turnIn: 'oda',
+    completeText: 'The brook runs colder than the season allows. Whatever Nereth holds back below is tied to this water.',
+  },
+  {
+    id: 'whatSleeps', kind: 'main', order: 7, title: 'The Flood Warden', giver: 'oda',
+    requires: ['hermitByTheBrook'], autoStart: true,
     summary: 'Open the deep stair and defeat Nereth, the Flood Warden.',
     description: 'Morvel\'s key opens the stair to the flood chamber. There Nereth keeps the archive under water so that no one can read what it holds. Behind her lie your father\'s records.',
     objectives: [
@@ -104,8 +147,22 @@ export const QUESTS = [
     completeText: 'The water drains into a rift that glows red from below. Between the shelves you find pages in your father\'s hand: plans of a station deep beneath the Ember Shafts.',
   },
   {
-    id: 'intoHollow', kind: 'main', order: 5, title: 'Into the Ember Shafts', giver: 'oda',
+    id: 'moorAndGorge', kind: 'main', order: 8, act: 1, title: 'Fen and Gorge', giver: 'bram',
     requires: ['whatSleeps'], autoStart: true,
+    summary: 'Before descending into the Ember Shafts, scout the Witherfen and Raven Gorge where ember-tainted witherlings are gathering.',
+    description: 'The rift beneath the archive has woken beasts in the outer reaches. Oswin asks you to walk both the Witherfen causeway and the narrows of Raven Gorge to thin their numbers before you descend into the Ember Shafts.',
+    objectives: [
+      { id: 'moor', type: 'reach', target: 'causeway', count: 1, area: 'welkmoor', text: 'Cross the causeway in the Witherfen', marker: { area: 'welkmoor', target: 'causeway' } },
+      { id: 'gorge', type: 'reach', target: 'narrows', count: 1, area: 'rabenklamm', text: 'Scout the narrows of Raven Gorge', marker: { area: 'rabenklamm', target: 'narrows' } },
+      { id: 'hunt', type: 'killType', target: 'ghoul', count: 10, text: 'Defeat 10 witherlings in the outer reaches' },
+    ],
+    rewards: { xp: 8900, gold: 1850, item: { rarity: 'rare', slot: 'belt' } },
+    turnIn: null,
+    completeText: 'The outer roads are quieter now—and the red glow beneath the archive calls from below.',
+  },
+  {
+    id: 'intoHollow', kind: 'main', order: 9, title: 'Into the Ember Shafts', giver: 'oda',
+    requires: ['moorAndGorge'], autoStart: true,
     summary: 'Cross the Ember Shafts, defeat the Shaftbreaker and open the gate to the Silent Station.',
     description: 'Your father\'s plans show old power conduits from Uldrun that have lain open and glowing since the Breaking. A digging machine still works down there, blind and without orders. Behind it lies the gate of the station.',
     objectives: [
@@ -118,7 +175,7 @@ export const QUESTS = [
     completeText: 'The gate slides aside. Beyond it a hall of crystal leads down into the deep, and it is utterly silent.',
   },
   {
-    id: 'ashKing', kind: 'main', order: 6, title: 'The Silent Station', giver: 'oda',
+    id: 'ashKing', kind: 'main', order: 10, title: 'The Silent Station', giver: 'oda',
     requires: ['intoHollow'], autoStart: true,
     summary: 'Enter the Silent Station and face Solvar, Judge of the Threshold.',
     description: 'The first station on the road to Uldrun. Its keeper has held the way shut since the Breaking, as she was ordered. Whether she lets you pass will be settled in battle.',
@@ -133,7 +190,7 @@ export const QUESTS = [
   },
   // ── Akt II: Die vergessene Vergangenheit (quests/act2.js) ──────────────
   {
-    id: 'firstBuilders', kind: 'main', order: 7, act: 1, title: 'Inscriptions of the First Builders', giver: 'oda',
+    id: 'firstBuilders', kind: 'main', order: 11, act: 2, title: 'Inscriptions of the First Builders', giver: 'oda',
     requires: ['ashKing'], autoStart: false,   // nach der Station erst heim zu Maren
     summary: 'Find the inscriptions of the first builders in Hallgrub Quarry and bring your copies to Gerlach.',
     description: 'The stranger at the station spoke of the first builders. Gerlach knows where their stone came from: the old Hallgrub quarry east of the Wendelauen, abandoned since the Breaking. Since the station woke, signs have surfaced on its walls that no one saw before.',
@@ -148,8 +205,22 @@ export const QUESTS = [
     completeText: 'U. and A. Child, these notes were written by your father. And the script he wrote in was his mother tongue.',
   },
   {
-    id: 'crossingStreams', kind: 'main', order: 8, act: 1, title: 'Where the Streams Cross', giver: 'hesk',
+    id: 'barrowsOfTheFirst', kind: 'main', order: 12, act: 2, title: 'The Barrows of the First', giver: 'hesk',
     requires: ['firstBuilders'], autoStart: true,
+    summary: 'Search the western and eastern barrows for older mason marks matching your father\'s script.',
+    description: 'Gerlach compares your quarry rubbings with the oldest maps in his satchel. Before the Breaking, the first builders raised barrows north of the Wendelauen. Walk both barrows and see whether those same marks were carved there.',
+    objectives: [
+      { id: 'west', type: 'reach', target: 'west', count: 1, area: 'huegelgraeber', text: 'Inspect the western barrow', marker: { area: 'huegelgraeber', target: 'west' } },
+      { id: 'east', type: 'reach', target: 'east', count: 1, area: 'huegelgraeber', text: 'Inspect the eastern barrow', marker: { area: 'huegelgraeber', target: 'east' } },
+      { id: 'report', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Bring your notes to Gerlach in Hallstein', marker: { area: 'town', target: 'hesk' } },
+    ],
+    rewards: { xp: 5600, gold: 1000 },
+    turnIn: 'hesk',
+    completeText: 'The same hand, centuries earlier—and your father knew how to read it. Now look at the bearing stones.',
+  },
+  {
+    id: 'crossingStreams', kind: 'main', order: 13, act: 2, title: 'Where the Streams Cross', giver: 'hesk',
+    requires: ['barrowsOfTheFirst'], autoStart: true,
     summary: 'Read the builders\' bearing stones in the Wendelauen and follow their streams to where they cross.',
     description: 'Gerlach knows three boundary stones from old field maps that never matched any boundary. If they are bearing stones of the first builders, they point somewhere. Your Weave-sight shows you what runs beneath them.',
     objectives: [
@@ -164,8 +235,22 @@ export const QUESTS = [
     completeText: 'A lock needs a door. "Where the water first stood" - give me time with my books.',
   },
   {
-    id: 'firstWater', kind: 'main', order: 9, act: 1, title: 'Where the Water First Stood', giver: 'hesk',
+    id: 'gorgeOfRibs', kind: 'main', order: 14, act: 2, title: 'Beneath the Rib Gate', giver: 'hesk',
     requires: ['crossingStreams'], autoStart: true,
+    summary: 'Examine the ancient Rib Gate in the Stream Gorge where the underground current surfaces.',
+    description: 'Before you follow the Wendel brook to its spring, Gerlach wants a look at the Stream Gorge—where rib-shaped arches of dark stone rise out of the gravel. Clear the burrowers beneath the gate.',
+    objectives: [
+      { id: 'gate', type: 'reach', target: 'gate', count: 1, area: 'stromschlund', text: 'Reach the Rib Gate in the Stream Gorge', marker: { area: 'stromschlund', target: 'gate' } },
+      { id: 'burrowers', type: 'killType', target: 'burrower', count: 6, text: 'Defeat 6 burrowers around the gorge' },
+      { id: 'report', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Report to Gerlach in Hallstein', marker: { area: 'town', target: 'hesk' } },
+    ],
+    rewards: { xp: 6400, gold: 1150 },
+    turnIn: 'hesk',
+    completeText: 'Those ribs are conduits, child—just like the Ember Shafts, only carved to carry water instead of fire.',
+  },
+  {
+    id: 'firstWater', kind: 'main', order: 15, act: 2, title: 'Where the Water First Stood', giver: 'hesk',
+    requires: ['gorgeOfRibs'], autoStart: true,
     summary: 'Find the spring of the Wendel brook and the hermitage where your father worked.',
     description: 'Archivist Morvel kept a record of every flood. The water that filled the archive did not come from the cistern but from the spring of the Wendel brook, up in the woods. A hermitage stands there that belongs to no one. Your father wrote of the place "where the water first stood".',
     objectives: [
@@ -178,8 +263,21 @@ export const QUESTS = [
     completeText: 'He loved her, child. It is written nowhere in this letter, and yet it is in every line.',
   },
   {
-    id: 'threeNodes', kind: 'main', order: 10, act: 1, title: 'Three Streams, One Tone', giver: 'hesk',
+    id: 'threeProvincesWait', kind: 'main', order: 16, act: 2, title: 'Three Open Borders', giver: 'mirela',
     requires: ['firstWater'], autoStart: true,
+    summary: 'Speak with Tamsin and Gerlach about the three realms beyond the Wendelauen before waking the three nodes.',
+    description: 'Tamsin\'s riders bring news from Brannmark, Malsken, and the Still Lands: the outer provinces feel the ground humming already. Speak with Tamsin and Gerlach to prepare the resonance.',
+    objectives: [
+      { id: 'tamsin', type: 'talk', target: 'mirela', count: 1, area: 'town', text: 'Speak with Tamsin Weel about the outer provinces', marker: { area: 'town', target: 'mirela' } },
+      { id: 'gerlach', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Confirm the bearing with Gerlach', marker: { area: 'town', target: 'hesk' } },
+    ],
+    rewards: { xp: 7400, gold: 1300 },
+    turnIn: 'hesk',
+    completeText: 'All three borders are listening. Now go and wake the three streams.',
+  },
+  {
+    id: 'threeNodes', kind: 'main', order: 17, act: 2, title: 'Three Streams, One Tone', giver: 'hesk',
+    requires: ['threeProvincesWait'], autoStart: true,
     summary: 'Attune the three nodes your father named with the shard: in the Witherfen, in Raven Gorge and beneath the Barrows.',
     description: 'Your father wrote that a key alone is not enough: the three streams must sound at once. Their nodes lie in the Witherfen, where the withering began, in the basin of Raven Gorge and in the stone circle of the Barrows. Gerlach warns that loose embers will break out when you touch them.',
     objectives: [
@@ -193,7 +291,7 @@ export const QUESTS = [
     completeText: 'My candle flames all lean the same way now. Towards the Ancestors\' Grove.',
   },
   {
-    id: 'vaelithUnbound', kind: 'main', order: 11, act: 1, title: 'The One Where the Streams Cross', giver: 'hesk',
+    id: 'vaelithUnbound', kind: 'main', order: 18, act: 2, title: 'The One Where the Streams Cross', giver: 'hesk',
     requires: ['threeNodes'], autoStart: true,
     summary: 'Open the seal in the Ancestors\' Grove with the shard and face whatever the first builders locked away.',
     description: 'All three streams are sounding. The seal in the Ancestors\' Grove answers now: stone and crystal, warmth and cold. Whoever touches it with a key from both worlds will wake its guardians, and then, perhaps, what lies beneath.',
@@ -209,7 +307,7 @@ export const QUESTS = [
     completeText: 'Aleit saw him, the night you were born, standing in her garden. I did not believe her. Forgive me, Aleit.',
   },
   {
-    id: 'orderOfSilence', kind: 'main', order: 12, act: 1, title: 'Keepers of the Silence', giver: 'oda',
+    id: 'orderOfSilence', kind: 'main', order: 19, act: 3, title: 'Keepers of the Silence', giver: 'oda',
     requires: ['vaelithUnbound'], autoStart: true,
     summary: 'A grey-robed envoy of the Order of Silence waits at Hallstein\'s gate. The Order wants Vaelith sealed again.',
     description: 'Word of the open seal has travelled fast. The Order of Silence, keepers of the seals since the Breaking, has sent an envoy to Hallstein, At Stillford, the Order\'s old house by the ford, the brothers are charging still stones meant to close the seal again.',
@@ -224,8 +322,22 @@ export const QUESTS = [
     completeText: 'They are not wrong to fear me. They are only wrong about what fear should make them do.',
   },
   {
-    id: 'silentStation', kind: 'main', order: 13, act: 1, title: 'The Station Falls Silent', giver: 'vaelith',
+    id: 'cloisterCourt', kind: 'main', order: 20, act: 3, title: 'The Court of Stillford', giver: 'vaelith',
     requires: ['orderOfSilence'], autoStart: true,
+    summary: 'Return to Stillford Priory\'s inner court and inspect the silent shrine before the Order strikes the Silent Station.',
+    description: 'Brida\'s scouts left behind more than still stones. Vaelith asks you to walk the cloister court of Stillford and inspect the silent shrine so you know what Anselm is preparing to ignite.',
+    objectives: [
+      { id: 'court', type: 'reach', target: 'court', count: 1, area: 'stillfurt', text: 'Enter the cloister court of Stillford Priory', marker: { area: 'stillfurt', target: 'court' } },
+      { id: 'shrine', type: 'reach', target: 'shrine', count: 1, area: 'stillfurt', text: 'Inspect the silent shrine', marker: { area: 'stillfurt', target: 'shrine' } },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Report to Vaelith in Hallstein', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 9200, gold: 1650 },
+    turnIn: 'vaelith',
+    completeText: 'They have already lit the tinder. Hurry to the Silent Station before it forgets your name.',
+  },
+  {
+    id: 'silentStation', kind: 'main', order: 21, act: 3, title: 'The Station Falls Silent', giver: 'vaelith',
+    requires: ['cloisterCourt'], autoStart: true,
     summary: 'The Order is silencing the Silent Station. If it forgets your signature, there is no reconstruction and no road to Uldrun.',
     description: 'Vaelith feels the station going quiet. The Order has lit still fires in the hall where Solvar stood guard and chained the station\'s heart. Prior Anselm Grauwald himself leads them.',
     objectives: [
@@ -239,7 +351,7 @@ export const QUESTS = [
     completeText: 'A witness. He wants a witness. Then let him have one, and let it be the whole valley.',
   },
   {
-    id: 'oathAtTheSeal', kind: 'main', order: 14, act: 1, title: 'An Oath at the Seal', giver: 'vaelith',
+    id: 'oathAtTheSeal', kind: 'main', order: 22, act: 3, title: 'An Oath at the Seal', giver: 'vaelith',
     requires: ['silentStation'], autoStart: true,
     summary: 'At the open seal, Vaelith will swear his oath before the Order. You carry the key that binds it.',
     description: 'Prior Anselm will not seal Vaelith again if Vaelith binds himself: an oath spoken at the seal where he was locked away, witnessed by the Order and sealed with the shard of stone and crystal.',
@@ -251,10 +363,24 @@ export const QUESTS = [
     turnIn: 'oda',
     completeText: 'An oath before witnesses. Aleit would have liked that. She never trusted anything that was said in the dark.',
   },
+  {
+    id: 'provincialEchoes', kind: 'main', order: 23, act: 3, thread: 'schleier', title: 'Echoes in the Rifts', giver: 'vaelith',
+    requires: ['oathAtTheSeal'], autoStart: true,
+    summary: 'Before marching into the outer provinces, enter a Weave Rift via Hallstein\'s obelisk and calm the fractured echo.',
+    description: 'Vaelith\'s oath sent a ripple through every frayed seam in Ardun. Enter a Weave Rift through Hallstein\'s obelisk and defeat 8 rift-born foes so the outer provinces can answer without tearing.',
+    objectives: [
+      { id: 'enter', type: 'reach', target: 'rift', count: 1, area: 'rift', text: 'Enter a Weave Rift via Hallstein\'s obelisk', marker: { area: 'town', target: 'obelisk' } },
+      { id: 'clear', type: 'killType', target: 'ghoul', count: 8, area: 'rift', text: 'Defeat 8 rift-born witherlings inside the Weave Rift' },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Speak with Vaelith in Hallstein', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 11700, gold: 2350, item: { rarity: 'rare', slot: 'ring' } },
+    turnIn: 'vaelith',
+    completeText: 'The rift settles like cold water. Now look outward—Brannmark\'s walls are calling.',
+  },
   // ── Act III: Die verborgene Welt & Die fünf Fäden über ganz Ardun ─────────
   {
-    id: 'brokenWeave', kind: 'main', order: 15, act: 3, thread: 'stein', title: 'The Broken Weave', giver: 'vaelith',
-    requires: ['oathAtTheSeal'], autoStart: true,
+    id: 'brokenWeave', kind: 'main', order: 24, act: 3, thread: 'stein', title: 'The Broken Weave', giver: 'vaelith',
+    requires: ['provincialEchoes'], autoStart: true,
     summary: 'Hallstein\'s three nodes ring, yet the outer provinces of Brannmark stay silent. In two distant villages, a grey-eyed mason left hollows sized for your shard.',
     description: 'After Vaelith\'s oath, Oswin\'s scouts bring word from across Brannmark: wherever old walls hold back the hills, a single brick was left out at chest height—and behind each gap rests a hollow your shard fits. Visit both assigned Brannmark provinces on the world map.',
     objectives: [
@@ -266,7 +392,7 @@ export const QUESTS = [
     completeText: 'Connect those walls on a map and you do not get a road. You get the outline of a hand pushing up against Ardun from below. Hallstein widens your building land in the Wendelauen.',
   },
   {
-    id: 'eightNames', kind: 'main', order: 16, act: 3, thread: 'orden', title: 'The Eighth Name', giver: 'kaelen',
+    id: 'eightNames', kind: 'main', order: 25, act: 3, thread: 'orden', title: 'The Eighth Name', giver: 'kaelen',
     requires: ['brokenWeave'], autoStart: true,
     summary: 'Prior Anselm keeps his oath and opens an Order archive deep in the Still Lands—where the oldest register held eight founders, not seven.',
     description: 'Far beyond Hallstein, in a quiet province of the Still Lands, the Order hid pages cut from Hesmet Stillwasser\'s first register. Kaelen suspects the eighth name belongs to someone who wrote "do not search" beside Wendelhain.',
@@ -279,7 +405,7 @@ export const QUESTS = [
     completeText: 'Aleit\'s grandmother never spoke of the Order. Now we know why she was the eighth—and why Maren can now share her elixirs and the old craft of reforging with you.',
   },
   {
-    id: 'crownListens', kind: 'main', order: 17, act: 3, thread: 'krone', title: 'The Crown Listens', giver: 'mirela',
+    id: 'crownListens', kind: 'main', order: 26, act: 3, thread: 'krone', title: 'The Crown Listens', giver: 'mirela',
     requires: ['eightNames'], autoStart: true,
     summary: 'Cold, newly minted coins from Malsken appear wherever a node begins to ring. Tamsin traced a royal courier\'s chest into the Kingdom of Malsken.',
     description: 'Someone at the court of Malsken keeps a map studded with red pins for every ringing node—and a second crystal chair beside the throne. Travel to the assigned province in Malsken and seize the Tactmaster\'s ledger.',
@@ -292,7 +418,7 @@ export const QUESTS = [
     completeText: '"For the Choir." They believe enough ringing nodes can be struck at once—and carved your name into the crystal chair. Tamsin enlarges your province outposts and sends her caravans out to outpace them.',
   },
   {
-    id: 'beyondTheVeil', kind: 'main', order: 18, act: 3, thread: 'schleier', title: 'Seams in the Veil', giver: 'hesk',
+    id: 'beyondTheVeil', kind: 'main', order: 27, act: 3, thread: 'schleier', title: 'Seams in the Veil', giver: 'hesk',
     requires: ['crownListens'], autoStart: true,
     summary: 'In the Prince-Bishopric of Mondrach, near the western Veil, clocks tick louder and warm wind carries light from the far side.',
     description: 'The Veil is not mist—it is dry and warm, like a room someone just left. Gerlach traced a thinning seam to a border province of Mondrach. Seal the breach before the breath on the other side exhales.',
@@ -305,7 +431,7 @@ export const QUESTS = [
     completeText: 'Four hundred years of held breath—and lights on the other side, searching. Border bastions and the smiths\' master recipes now strengthen Hallstein.',
   },
   {
-    id: 'songFromTheDeep', kind: 'main', order: 19, act: 3, thread: 'tiefe', title: 'The Song from the Deep', giver: 'vaelith',
+    id: 'songFromTheDeep', kind: 'main', order: 28, act: 3, thread: 'tiefe', title: 'The Song from the Deep', giver: 'vaelith',
     requires: ['beyondTheVeil'], autoStart: true,
     summary: 'With four realms touched, the Silent Station opens a deeper threshold: the Crystal Hall of Uldrun, where a twenty-year gap in the song awaits your cadence.',
     description: 'Descend past the Silent Station into the Crystal Hall of Uldrun—the first playable chamber of the world beneath the stone. Attune the resonance core bearing "U." and hear what answers from the deep.',
@@ -319,7 +445,7 @@ export const QUESTS = [
   },
   // ── Act IV: Unter dem Stein (Uldrun, Ulrek & die Vollendung der Fäden) ───
   {
-    id: 'uldrunChorus', kind: 'main', order: 20, act: 4, thread: 'tiefe', title: 'The Lamps of Uldrun', giver: 'vaelith',
+    id: 'uldrunChorus', kind: 'main', order: 29, act: 4, thread: 'tiefe', title: 'The Lamps of Uldrun', giver: 'vaelith',
     requires: ['songFromTheDeep'], autoStart: true,
     summary: 'In Uldrun the halls stay bright because people sing in turns—yet three lamps at the outer threshold have flickered for twenty years.',
     description: 'Step deeper into the Crystal Hall of Uldrun. Three resonance lamps stand dimmed along the outer ring because one voice has been missing for two decades. Attune all three lamps, weather the guardian surge, and listen to what answers from the smithies below.',
@@ -332,8 +458,21 @@ export const QUESTS = [
     completeText: 'The lamps burn steady again—and a smith from Uldrun answered from behind the inner gate. Uldrun crystal-forging recipes are now yours.',
   },
   {
-    id: 'handUnderArdun', kind: 'main', order: 21, act: 4, thread: 'stein', title: 'The Outline of a Hand', giver: 'hesk',
+    id: 'erzhaldenEcho', kind: 'main', order: 30, act: 4, thread: 'tiefe', title: 'The Forge-Halls of Erzhalden', giver: 'aldric',
     requires: ['uldrunChorus'], autoStart: true,
+    summary: 'Deep in the Crystal Hall of Uldrun, old crystal constructs still patrol the ore rails of Erzhalden.',
+    description: 'Hedda\'s eyes shine at the thought of Uldrun\'s crystal forges, yet the awakened constructs in the side galleries block every cart. Enter Uldrun, clear 8 crystal constructs, and report back to Hedda.',
+    objectives: [
+      { id: 'constructs', type: 'killType', target: 'knight', count: 8, area: 'uldrun', text: 'Defeat 8 crystal constructs in Uldrun', marker: { area: 'uldrun', target: 'uldrunLamp' } },
+      { id: 'report', type: 'talk', target: 'aldric', count: 1, area: 'town', text: 'Report to Hedda Brunnhart in Hallstein', marker: { area: 'town', target: 'aldric' } },
+    ],
+    rewards: { xp: 21700, gold: 6100 },
+    turnIn: 'aldric',
+    completeText: 'Now the rails are quiet, and my hammer knows what kind of anvil awaits below.',
+  },
+  {
+    id: 'handUnderArdun', kind: 'main', order: 31, act: 4, thread: 'stein', title: 'The Outline of a Hand', giver: 'hesk',
+    requires: ['erzhaldenEcho'], autoStart: true,
     summary: 'The last stone wall from this very year stands in a remote province of Mondrach—with fresh mortar, a larger thumbprint matching yours, and a Rift echoing nearby.',
     description: 'Gerlach plotted every mason\'s hollow on his chart: one finger was missing. Travel to the assigned border province of Mondrach, inspect the stone with fresh mortar, then enter a Weave Rift via Hallstein\'s obelisk to free the trapped echo.',
     objectives: [
@@ -346,7 +485,7 @@ export const QUESTS = [
     completeText: 'Fresh mortar from this year—and the echo carried your father\'s cadence. Rift attunement is now unlocked.',
   },
   {
-    id: 'tactmasterChoir', kind: 'main', order: 22, act: 4, thread: 'krone', title: 'The Tactmaster of Malsken', giver: 'mirela',
+    id: 'tactmasterChoir', kind: 'main', order: 32, act: 4, thread: 'krone', title: 'The Tactmaster of Malsken', giver: 'mirela',
     requires: ['handUnderArdun'], autoStart: true,
     summary: 'The Crown\'s Tactmaster is attempting to strike a province node by force in Malsken—risking another vanished village.',
     description: 'Tamsin\'s scouts bring urgent news from Malsken: royal resonance anchors have been driven around a province sanctuary. Travel to the threatened Malsken province, douse both anchors, and defeat the Tactmaster\'s Crystal Construct.',
@@ -359,8 +498,21 @@ export const QUESTS = [
     completeText: 'Two anchors shattered and the village still stands on every map. The free provinces have granted Hallstein a Royal Charter.',
   },
   {
-    id: 'kingBeneathStone', kind: 'main', order: 23, act: 4, thread: 'schleier', title: 'The King Beneath the Stone', giver: 'vaelith',
+    id: 'brokenLineSurvey', kind: 'main', order: 33, act: 4, thread: 'tiefe', title: 'The Broken Lines', giver: 'vaelith',
     requires: ['tactmasterChoir'], autoStart: true,
+    summary: 'Before opening King Ulrek\'s northern lectern, walk the Crystal Hall of Uldrun and speak with Maren about what the old stones demand.',
+    description: 'Four sealed lines still lie silent beneath Uldrun. Vaelith asks you to enter the Crystal Hall once more to test the air around the sealed tracks, then speak with Maren before approaching Ulrek\'s lectern.',
+    objectives: [
+      { id: 'uldrun', type: 'reach', target: 'uldrun', count: 1, area: 'uldrun', text: 'Survey the sealed tracks in the Crystal Hall of Uldrun', marker: { area: 'uldrun', target: 'ulrekLectern' } },
+      { id: 'maren', type: 'talk', target: 'oda', count: 1, area: 'town', text: 'Speak with Maren Lichtweg in Hallstein', marker: { area: 'town', target: 'oda' } },
+    ],
+    rewards: { xp: 27200, gold: 8200 },
+    turnIn: 'oda',
+    completeText: 'Maren nods slowly. "Whatever your father wrote at that lectern, read it with steady hands."',
+  },
+  {
+    id: 'kingBeneathStone', kind: 'main', order: 34, act: 4, thread: 'schleier', title: 'The King Beneath the Stone', giver: 'vaelith',
+    requires: ['brokenLineSurvey'], autoStart: true,
     summary: 'At the northern lectern of the Crystal Hall lies the truth about King Ulrek of Uldrun—why he never returned, and what he holds back beneath the stone.',
     description: 'Return to the Crystal Hall of Uldrun and breach the northern vault. Face the Deep Vault Seal Warden and read King Ulrek\'s final ledger—the plan written for a child of both worlds.',
     objectives: [
@@ -370,6 +522,101 @@ export const QUESTS = [
     rewards: { xp: 29500, gold: 10000, item: { rarity: 'unique', slot: 'shoulders' } },
     turnIn: 'vaelith',
     completeText: 'King Ulrek did not vanish—he is holding the deepest seal until you are ready to share the weight. Uldrun\'s legacy stands open before you.',
+  },
+  // ── Act V: Der erste Schleier (Yeonewenia, Stillwasser & die Krone) ─────
+  {
+    id: 'firstVeilSeam', kind: 'main', order: 35, act: 5, thread: 'schleier', title: 'The First Seam of the Veil', giver: 'vaelith',
+    requires: ['kingBeneathStone'], autoStart: true,
+    summary: 'Ulrek\'s ledger points beyond the western Veil toward Yeonewenia. Enter a Weave Rift and stabilize the first veil anchor.',
+    description: 'Now that King Ulrek\'s plan is no longer a secret, the western Veil is thinning faster. Enter a Weave Rift through Hallstein\'s obelisk, touch the Veil Seam Anchor, and defeat 10 rift-born constructs.',
+    objectives: [
+      { id: 'seam', type: 'interact', target: 'riftVeilSeam', count: 1, area: 'rift', text: 'Stabilize the Veil Seam Anchor inside a Weave Rift', marker: { area: 'rift', target: 'riftVeilSeam' } },
+      { id: 'foes', type: 'killType', target: 'knight', count: 10, area: 'rift', text: 'Defeat 10 rift-born constructs' },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Return to Vaelith in Hallstein', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 33500, gold: 12000, item: { rarity: 'legendary', slot: 'weapon' } },
+    turnIn: 'vaelith',
+    completeText: 'Through the stabilized seam, the warm wind of Yeonewenia carries the scent of pine and salt—someone is waiting on the far side.',
+  },
+  {
+    id: 'stillwaterLedger', kind: 'main', order: 36, act: 5, thread: 'orden', title: 'The Stillwater Ledger', giver: 'hesk',
+    requires: ['firstVeilSeam'], autoStart: true,
+    summary: 'Gerlach discovers a hidden vault in the deepest level of the Sunken Archive holding Hesmet Stillwater\'s original survey.',
+    description: 'Hesmet Stillwater sealed the Silent Station alongside Solvar four centuries ago. Gerlach believes her own survey lies in a dry alcove on the third level of the Sunken Archive. Recover it and bring it to Maren.',
+    objectives: [
+      { id: 'vault', type: 'interact', target: 'stillwaterVault', count: 1, area: 'catacombs', level: 3, text: 'Open Hesmet Stillwater\'s vault in the Sunken Archive (Level 3)', marker: { area: 'catacombs', target: 'stillwaterVault', level: 3 } },
+      { id: 'report', type: 'talk', target: 'oda', count: 1, area: 'town', text: 'Bring Stillwater\'s ledger to Maren in Hallstein', marker: { area: 'town', target: 'oda' } },
+    ],
+    rewards: { xp: 36000, gold: 13500, item: { rarity: 'legendary', slot: 'offhand' } },
+    turnIn: 'oda',
+    completeText: 'Stillwater did not seal Uldrun out of hatred—she sealed it to buy Ardun four hundred winters to heal.',
+  },
+  {
+    id: 'crownAndSteam', kind: 'main', order: 37, act: 5, thread: 'krone', title: 'Crown and Steam', giver: 'mirela',
+    requires: ['stillwaterLedger'], autoStart: true,
+    summary: 'Malsken\'s Crown marches on the border provinces with steam-driven anchors. Secure the border post and forge neutral seals with Hedda.',
+    description: 'Tamsin\'s riders report royal surveyors planting boundary posts in the open provinces. Inspect the Crown Border Post on the world map, then speak with Hedda Brunnhart to stamp neutral guild seals for Hallstein.',
+    objectives: [
+      { id: 'post', type: 'interact', target: 'crownBorderPost', count: 1, text: 'Neutralize the Crown Border Post in the outer provinces (world map)' },
+      { id: 'hedda', type: 'talk', target: 'aldric', count: 1, area: 'town', text: 'Speak with Hedda Brunnhart at the smithy', marker: { area: 'town', target: 'aldric' } },
+    ],
+    rewards: { xp: 39000, gold: 15000, item: { rarity: 'legendary', slot: 'chest' } },
+    turnIn: 'aldric',
+    completeText: 'Let the Crown keep its crystal chair—the free provinces now answer to Hallstein\'s seal.',
+  },
+  {
+    id: 'shatteredLine', kind: 'main', order: 38, act: 5, thread: 'tiefe', title: 'The Shattered Line', giver: 'vaelith',
+    requires: ['crownAndSteam'], autoStart: true,
+    summary: 'In Uldrun, the sealed Silent Lines stir. Clear the obsidian shieldbearers and strike the deep chime to open the way toward Last Halt.',
+    description: 'The sealed tracks of Uldrun are waking on their own. Descend into the Crystal Hall, defeat 8 shieldbearers guarding the deep chime, and sound the chime to clear the line.',
+    objectives: [
+      { id: 'guards', type: 'killType', target: 'shieldbearer', count: 8, area: 'uldrun', text: 'Defeat 8 shieldbearers in Uldrun', marker: { area: 'uldrun', target: 'uldrunDeepChime' } },
+      { id: 'chime', type: 'interact', target: 'uldrunDeepChime', count: 1, area: 'uldrun', text: 'Sound the Deep Chime of Uldrun', marker: { area: 'uldrun', target: 'uldrunDeepChime' } },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Report to Vaelith in Hallstein', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 42500, gold: 17000, item: { rarity: 'unique', slot: 'boots' } },
+    turnIn: 'vaelith',
+    completeText: 'A low note rolls down the dark rails—for the first time in four centuries, Last Halt answers.',
+  },
+  // ── Act VI: Die Bruchlande & Okumiras Herz ───────────────────────────────
+  {
+    id: 'lastHaltUldrun', kind: 'main', order: 39, act: 6, thread: 'stein', title: 'Last Halt at the Fracture', giver: 'vaelith',
+    requires: ['shatteredLine'], autoStart: true,
+    summary: 'Reach the beacon of Last Halt in Uldrun and retrieve King Ulrek\'s counterweight before the Fracture widens.',
+    description: 'At the far end of the Crystal Hall lies the beacon of Last Halt. Activate the beacon, recover Ulrek\'s counterweight, and bring it to Vaelith.',
+    objectives: [
+      { id: 'beacon', type: 'interact', target: 'uldrunLastHalt', count: 1, area: 'uldrun', text: 'Awaken the Last Halt Beacon in Uldrun', marker: { area: 'uldrun', target: 'uldrunLastHalt' } },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Deliver the counterweight to Vaelith', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 46000, gold: 19000, item: { rarity: 'unique', slot: 'gloves' } },
+    turnIn: 'vaelith',
+    completeText: 'Stone and crystal balance once more. Only one riddle remains: why the Seven Realms were veiled.',
+  },
+  {
+    id: 'archiveOfCersia', kind: 'main', order: 40, act: 6, thread: 'schleier', title: 'The Glass Archives of Cersia', giver: 'hesk',
+    requires: ['lastHaltUldrun'], autoStart: true,
+    summary: 'Recover a Cersian glass-tablet from a deep Weave Rift to learn why the Seven Realms were hidden behind the Veil.',
+    description: 'Gerlach\'s chronometer trembles toward the east: Cersia\'s glass libraries drifted into the Weave during the Breaking. Enter a Weave Rift, claim the glass-tablet, and bring it to Gerlach.',
+    objectives: [
+      { id: 'tablet', type: 'interact', target: 'cersiaTablet', count: 1, area: 'rift', text: 'Recover the Cersian Glass-Tablet inside a Weave Rift', marker: { area: 'rift', target: 'cersiaTablet' } },
+      { id: 'report', type: 'talk', target: 'hesk', count: 1, area: 'town', text: 'Bring the glass-tablet to Gerlach in Hallstein', marker: { area: 'town', target: 'hesk' } },
+    ],
+    rewards: { xp: 50000, gold: 22000, item: { rarity: 'unique', slot: 'helm' } },
+    turnIn: 'hesk',
+    completeText: 'The Seven Realms were never banished—they were sheltered until Ardun learned to sing in five voices instead of one.',
+  },
+  {
+    id: 'okumiraHeart', kind: 'main', order: 41, act: 6, thread: 'tiefe', title: 'The Heart of Okumira', giver: 'vaelith',
+    requires: ['archiveOfCersia'], autoStart: true,
+    summary: 'All five threads converge at the Heart Anchor in Uldrun. Attune the anchor and usher in the First Dawn of Ardun.',
+    description: 'Stone, Order, Crown, Veil, and Deep—every thread you have woven meets at the Heart Anchor beneath Uldrun. Descend one final time, attune the anchor, and return to Vaelith in Hallstein.',
+    objectives: [
+      { id: 'heart', type: 'interact', target: 'okumiraAnchor', count: 1, area: 'uldrun', text: 'Attune the Heart Anchor beneath Uldrun', marker: { area: 'uldrun', target: 'okumiraAnchor' } },
+      { id: 'report', type: 'talk', target: 'vaelith', count: 1, area: 'town', text: 'Speak with Vaelith in Hallstein', marker: { area: 'town', target: 'vaelith' } },
+    ],
+    rewards: { xp: 60000, gold: 30000, item: { rarity: 'unique', slot: 'weapon' } },
+    turnIn: 'vaelith',
+    completeText: 'The five threads hold—not as chains, but as a bridge. Across Ardun and Uldrun, the First Dawn breaks.',
   },
   // ── side quests ─────────────────────────────────────────────────────────
   {

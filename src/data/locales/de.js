@@ -1046,6 +1046,197 @@ export default {
         "report": "Sprich mit Vaelith in Hallstein"
       }
     },
+    "roadToWendelhain": {
+      "title": "Spuren nach Wendelhain",
+      "summary": "Vertreibe die verbliebenen Welklinge entlang der Straßen von Wendelhain und prüfe den Ost- und den Westhof, ehe du vor Marens Rat trittst.",
+      "description": "Das Tor hält, doch Hauptmann Oswin Hagen will die äußeren Höfe nicht ungesehen brennen lassen. Folge der Straße durch die Wendelauen zum Osthof und zum Markhof, schlag die Welklinge zurück und berichte Maren Lichtweg in Hallstein.",
+      "completeText": "Die äußeren Höfe atmen wieder auf. Maren nimmt den Splitter deiner Mutter in beide Hände und blickt nach Norden zum Klangturm.",
+      "objectives": {
+        "east": "Prüfe den Osthof in den Wendelauen",
+        "west": "Prüfe den Westhof (Markhof)",
+        "clear": "Bezwinge 8 Welklinge entlang der Straßen der Wendelauen",
+        "report": "Berichte Maren Lichtweg in Hallstein"
+      }
+    },
+    "stonesOfHallgrub": {
+      "title": "Die Keile von Hallgrub",
+      "summary": "Hole resonierende Steinbruchkeile aus dem Steinbruch Hallgrub, damit Hedda den Abstieg unter dem Klangturm abstützen kann.",
+      "description": "Die Treppen unter dem Klangturm haben sich in der Feuchtigkeit verschoben. Schmiedin Hedda Brunnhart erinnert sich an alte Resonanzkeile im Steinbruch Hallgrub östlich der Wendelauen. Räume die Sohle und bring ihr Nachricht.",
+      "completeText": "Guter Stein vergisst sein Gewicht nie. Heddas Stützen halten den Weg ins Versunkene Archiv sicher.",
+      "objectives": {
+        "quarry": "Erreiche den Steinbruch Hallgrub östlich der Wendelauen",
+        "floor": "Untersuche die Bruchsohle und vertreibe die Verwerfungen",
+        "report": "Berichte Hedda an der Schmiede in Hallstein"
+      }
+    },
+    "hermitByTheBrook": {
+      "title": "Das kalte Buch des Bachs",
+      "summary": "Folge dem kalten Zug von Morvels Schlüssel zur alten Klause am Wendelbach, ehe du dich der Flutwächterin stellst.",
+      "description": "Morvels Kristallschlüssel summt, wann immer du dich nach Westen zum Wendelbach wendest. Maren rät dir, die verlassene Klause und die Furt zu prüfen, bevor du die tiefe Flutkammer öffnest.",
+      "completeText": "Der Bach fließt kälter, als es der Jahreszeit zusteht. Was Nereth unten zurückhält, ist mit diesem Wasser verknüpft.",
+      "objectives": {
+        "brook": "Reise zur Klause am Wendelbach",
+        "ford": "Untersuche die Furt am Wendelbach",
+        "report": "Kehr zu Maren nach Hallstein zurück"
+      }
+    },
+    "moorAndGorge": {
+      "title": "Moor und Klamm",
+      "summary": "Ehe du in die Glutschächte hinabsteigst, kundschafte das Welkmoor und die Rabenklamm aus, wo sich glutgezeichnete Welklinge sammeln.",
+      "description": "Der Riss unter dem Archiv hat in den äußeren Marken Kreaturen aufgeschreckt. Oswin bittet dich, den Knüppeldamm im Welkmoor und die Enge der Rabenklamm abzugehen und ihre Zahl zu lichten.",
+      "completeText": "Die äußeren Straßen sind ruhiger – und das rote Glühen unter dem Archiv ruft aus der Tiefe.",
+      "objectives": {
+        "moor": "Überquere den Knüppeldamm im Welkmoor",
+        "gorge": "Kundschafte die Enge der Rabenklamm aus",
+        "hunt": "Bezwinge 10 Welklinge in den äußeren Marken"
+      }
+    },
+    "barrowsOfTheFirst": {
+      "title": "Die Hügelgräber der Ersten",
+      "summary": "Durchsuche das westliche und das östliche Hügelgrab nach älteren Steinmetzzeichen in der Handschrift deines Vaters.",
+      "description": "Gerlach vergleicht deine Steinbruch-Abriebe mit den ältesten Karten in seiner Tasche. Vor dem Bruch errichteten die Ersten Erbauer Hügelgräber nördlich der Wendelauen. Geh beide Gräber ab und prüfe die Zeichen.",
+      "completeText": "Dieselbe Hand, Jahrhunderte früher – und dein Vater konnte sie lesen. Jetzt sieh dir die Peilsteine an.",
+      "objectives": {
+        "west": "Untersuche das westliche Hügelgrab",
+        "east": "Untersuche das östliche Hügelgrab",
+        "report": "Bring deine Notizen zu Gerlach nach Hallstein"
+      }
+    },
+    "gorgeOfRibs": {
+      "title": "Unter dem Rippentor",
+      "summary": "Untersuche das uralte Rippentor im Stromschlund, wo die unterirdische Strömung ans Licht tritt.",
+      "description": "Ehe du dem Wendelbach bis zu seiner Quelle folgst, will Gerlach Gewissheit über den Stromschlund – dort ragen rippenförmige Bögen aus dunklem Stein aus dem Kies. Vertreibe die Wühler unter dem Tor.",
+      "completeText": "Diese Rippen sind Leitungen, Kind – genau wie die Glutschächte, nur für Wasser statt für Feuer behauen.",
+      "objectives": {
+        "gate": "Erreiche das Rippentor im Stromschlund",
+        "burrowers": "Bezwinge 6 Wühler rund um den Schlund",
+        "report": "Berichte Gerlach in Hallstein"
+      }
+    },
+    "threeProvincesWait": {
+      "title": "Drei offene Grenzen",
+      "summary": "Sprich mit Tamsin und Gerlach über die drei Reiche jenseits der Wendelauen, ehe du die drei Knoten erweckst.",
+      "description": "Tamsins Reiter bringen Kunde aus der Brannmark, aus Malsken und aus den Stillen Landen: Die äußeren Provinzen spüren das Summen bereits im Boden. Sprich mit Tamsin und Gerlach zur Abstimmung.",
+      "completeText": "Alle drei Grenzen lauschen. Jetzt geh und wecke die drei Ströme.",
+      "objectives": {
+        "tamsin": "Sprich mit Tamsin Weel über die äußeren Provinzen",
+        "gerlach": "Bestätige die Peilung bei Gerlach"
+      }
+    },
+    "cloisterCourt": {
+      "title": "Der Hof von Stillfurt",
+      "summary": "Kehr in den inneren Klosterhof von Stillfurt zurück und prüfe den Stillschrein, ehe der Orden die Stille Station abschaltet.",
+      "description": "Bridas Späher haben mehr zurückgelassen als Stillsteine. Vaelith bittet dich, den Klosterhof von Stillfurt zu betreten und den Stillschrein zu prüfen, damit du weißt, was Anselm vorbereitet.",
+      "completeText": "Sie haben den Zunder bereits entzündet. Eile zur Stillen Station, ehe sie deinen Namen vergisst.",
+      "objectives": {
+        "court": "Betritt den Klosterhof von Stillfurt",
+        "shrine": "Untersuche den Stillschrein",
+        "report": "Berichte Vaelith in Hallstein"
+      }
+    },
+    "provincialEchoes": {
+      "title": "Echos in den Rissen",
+      "summary": "Ehe du in die äußeren Provinzen aufbrichst, betritt über Hallsteins Obelisken einen Geflechtriss und beruhige das gebrochene Echo.",
+      "description": "Vaeliths Schwur schickte eine Welle durch jede ausgefranste Naht in Ardun. Betritt einen Geflechtriss durch Hallsteins Obelisken und bezwinge 8 rissgeborene Welklinge, damit die Provinzen antworten können.",
+      "completeText": "Der Riss glättet sich wie kaltes Wasser. Jetzt blicke nach außen – die Mauern der Brannmark rufen.",
+      "objectives": {
+        "enter": "Betritt einen Geflechtriss über Hallsteins Obelisken",
+        "clear": "Bezwinge 8 rissgeborene Welklinge im Geflechtriss",
+        "report": "Sprich mit Vaelith in Hallstein"
+      }
+    },
+    "erzhaldenEcho": {
+      "title": "Die Werkhallen von Erzhalden",
+      "summary": "Tief in der Kristallhalle von Uldrun patrouillieren noch immer erwachte Kristall-Wachwerke auf den Erzgleisen von Erzhalden.",
+      "description": "Heddas Augen leuchten beim Gedanken an Uldruns Kristallschmieden, doch erwachte Wachwerke in den Seitengängen versperren jede Lore. Betritt Uldrun, bezwinge 8 Wachwerke und berichte Hedda.",
+      "completeText": "Jetzt sind die Gleise still, und mein Hammer weiß, welcher Amboss unten wartet.",
+      "objectives": {
+        "constructs": "Bezwinge 8 Wachwerke in Uldrun",
+        "report": "Berichte Hedda Brunnhart in Hallstein"
+      }
+    },
+    "brokenLineSurvey": {
+      "title": "Die gebrochenen Linien",
+      "summary": "Ehe du König Ulreks nördliches Pult öffnest, schreite die Kristallhalle von Uldrun ab und sprich mit Maren über das, was der Stein verlangt.",
+      "description": "Vier versiegelte Linien liegen noch stumm unter Uldrun. Vaelith bittet dich, die Kristallhalle noch einmal zu betreten, die Luft an den versiegelten Gleisen zu prüfen und anschließend mit Maren zu sprechen.",
+      "completeText": "Maren nickt langsam. „Was dein Vater an jenem Pult niederschrieb – lies es mit ruhigen Händen.“",
+      "objectives": {
+        "uldrun": "Prüfe die versiegelten Gleise in der Kristallhalle von Uldrun",
+        "maren": "Sprich mit Maren Lichtweg in Hallstein"
+      }
+    },
+    "firstVeilSeam": {
+      "title": "Die erste Naht im Schleier",
+      "summary": "Ulreks Hauptbuch weist über den westlichen Schleier hinaus nach Yeonewenia. Betritt einen Geflechtriss und stabilisiere den ersten Schleier-Anker.",
+      "description": "Nun, da König Ulreks Plan kein Geheimnis mehr ist, dünnt der westliche Schleier schneller aus. Betritt einen Geflechtriss durch Hallsteins Obelisken, berühre den Schleier-Nahtanker und bezwinge 10 rissgeborene Wachwerke.",
+      "completeText": "Durch die gefestigte Naht trägt der warme Wind von Yeonewenia den Duft von Kiefern und Salz – auf der anderen Seite wartet jemand.",
+      "objectives": {
+        "seam": "Stabilisiere den Schleier-Nahtanker in einem Geflechtriss",
+        "foes": "Bezwinge 10 rissgeborene Wachwerke",
+        "report": "Kehr zu Vaelith nach Hallstein zurück"
+      }
+    },
+    "stillwaterLedger": {
+      "title": "Das Hauptbuch der Stillwasser",
+      "summary": "Gerlach entdeckt in der tiefsten Ebene des Versunkenen Archivs einen verborgenen Tresor mit Hesmet Stillwassers ursprünglicher Vermessung.",
+      "description": "Hesmet Stillwasser versiegelte die Stille Station vor vier Jahrhunderten gemeinsam mit Solvar. Gerlach vermutet ihre eigene Niederschrift in einer trockenen Nische der dritten Ebene des Versunkenen Archivs. Birg sie und bring sie Maren.",
+      "completeText": "Stillwasser versiegelte Uldrun nicht aus Zorn – sie versiegelte es, um Ardun vierhundert Winter Zeit zum Heilen zu erkaufen.",
+      "objectives": {
+        "vault": "Öffne Hesmet Stillwassers Tresor im Versunkenen Archiv (Ebene 3)",
+        "report": "Bring Stillwassers Hauptbuch zu Maren nach Hallstein"
+      }
+    },
+    "crownAndSteam": {
+      "title": "Krone und Dampf",
+      "summary": "Malskens Krone rückt mit dampfgetriebenen Ankern auf die Grenzprovinzen vor. Sichert den Grenzpfosten und schmiede mit Hedda neutrale Siegel.",
+      "description": "Tamsins Reiter melden königliche Landmesser, die Grenzpfosten in die offenen Provinzen treiben. Neutralisiere den Grenzpfosten der Krone auf der Weltkarte und sprich mit Hedda Brunnhart, um neutrale Gildensiegel für Hallstein zu prägen.",
+      "completeText": "Soll die Krone ihren Kristallstuhl behalten – die freien Provinzen antworten nun auf Hallsteins Siegel.",
+      "objectives": {
+        "post": "Neutralisiere den Grenzpfosten der Krone in den äußeren Provinzen (Weltkarte)",
+        "hedda": "Sprich mit Hedda Brunnhart an der Schmiede"
+      }
+    },
+    "shatteredLine": {
+      "title": "Die gebrochene Linie",
+      "summary": "In Uldrun regen sich die versiegelten Stillen Linien. Räume die Obsidian-Schildwerke und schlag das Tiefengeläut, um den Weg nach Letzter Halt zu öffnen.",
+      "description": "Die versiegelten Gleise von Uldrun erwachen von selbst. Steige in die Kristallhalle hinab, bezwinge 8 Schildwerke am Tiefengeläut und schlag die Glocke an, um die Linie zu räumen.",
+      "completeText": "Ein tiefer Ton rollt die dunklen Schienen hinab – zum ersten Mal seit vier Jahrhunderten antwortet Letzter Halt.",
+      "objectives": {
+        "guards": "Bezwinge 8 Schildwerke in Uldrun",
+        "chime": "Schlag das Tiefengeläut von Uldrun an",
+        "report": "Berichte Vaelith in Hallstein"
+      }
+    },
+    "lastHaltUldrun": {
+      "title": "Letzter Halt vor der Bruchkante",
+      "summary": "Erreiche das Leuchtfeuer von Letzter Halt in Uldrun und birg König Ulreks Gegengewicht, ehe die Bruchkante sich weitet.",
+      "description": "Am fernsten Ende der Kristallhalle steht das Leuchtfeuer von Letzter Halt. Entfache das Feuer, birg Ulreks Gegengewicht und bring es zu Vaelith.",
+      "completeText": "Stein und Kristall stehen wieder im Gleichgewicht. Nur noch ein Rätsel bleibt: warum die Sieben Reiche verschleiert wurden.",
+      "objectives": {
+        "beacon": "Erwecke das Leuchtfeuer von Letzter Halt in Uldrun",
+        "report": "Überbringe das Gegengewicht Vaelith"
+      }
+    },
+    "archiveOfCersia": {
+      "title": "Die verglasten Archive von Cersia",
+      "summary": "Birg eine cersische Glastafel aus einem tiefen Geflechtriss, um zu erfahren, warum die Sieben Reiche hinter dem Schleier verborgen wurden.",
+      "description": "Gerlachs Chronometer zittert nach Osten: Cersias Glasbibliotheken trieben während des Bruchs ins Geflecht. Betritt einen Geflechtriss, birg die Glastafel und bring sie Gerlach.",
+      "completeText": "Die Sieben Reiche wurden nie verbannt – sie wurden behütet, bis Ardun wieder lernte, fünfstimmig statt einstimmig zu singen.",
+      "objectives": {
+        "tablet": "Birg die Glastafel von Cersia in einem Geflechtriss",
+        "report": "Bring die Glastafel zu Gerlach nach Hallstein"
+      }
+    },
+    "okumiraHeart": {
+      "title": "Das Herz von Okumira",
+      "summary": "Alle fünf Fäden laufen am Herzanker in Uldrun zusammen. Stimme den Anker ein und führe Arduns Erste Morgenröte herauf.",
+      "description": "Stein, Orden, Krone, Schleier und Tiefe – jeder Faden, den du geknüpft hast, trifft sich am Herzanker unter Uldrun. Steige ein letztes Mal hinab, stimme den Anker ein und kehr zu Vaelith nach Hallstein zurück.",
+      "completeText": "Die fünf Fäden halten – nicht als Ketten, sondern als Brücke. Über Ardun und Uldrun bricht die Erste Morgenröte an.",
+      "objectives": {
+        "heart": "Stimme den Herzanker unter Uldrun ein",
+        "report": "Sprich mit Vaelith in Hallstein"
+      }
+    },
     "wildTamer": {
       "title": "Spuren im Geflecht",
       "summary": "Wilde Reittiere in der Brannmark hinterlassen glimmende Hufspuren, wo das Geflecht das Gras berührt.",

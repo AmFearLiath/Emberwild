@@ -21,7 +21,7 @@ const T = (k, p) => G.t?.(`quests_ui.${k}`, p) ?? k;
 const S = (k, d) => G.t?.(`saga.${k}`) || d;
 const num = (v) => Number(v).toLocaleString(G.i18n?.getLocale?.() === 'en' ? 'en-US' : 'de-DE');
 const CHAPTERS = [['main', 'saga'], ['side', 'tasks'], ['tales', 'tales'], ['frags', 'frags']];
-const PART_TWO = 7;      // ab dieser Hauptaufgabe: „Die vergessene Vergangenheit“
+const PART_TWO = 11;     // ab dieser Hauptaufgabe: „Die vergessene Vergangenheit“
 const qt = (q) => G.t?.(`quests.${q.id}.title`) || q.title;
 
 /** Belohnungen als Karten; auch für das Gesprächsfenster. */

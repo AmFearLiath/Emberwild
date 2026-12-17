@@ -138,9 +138,15 @@ export class Laboratory extends BeastWindow {
   onOpen() {
     const c = A().creature(this.pick);
     this.pick = null; this.born = null; this._openDd = null;
+    if (this.field === 'vaelith' && !this._isVaelithUnlocked()) this.field = 'mutate';
+    this._buildNav();
     if (c) this.sel = c.id;
     else if (!this.cur) this.sel = A().getDesignatedMountId() || A().getDesignatedPetId() || this.list[0]?.id || null;
     for (const x of A().getStabledAnimals()) lab.note(x);
+  }
+
+  _isVaelithUnlocked() {
+    return !!(G.character?.unlocks?.all || G.unlocks?.has?.('feat_lab_vaelith') || G.quests?.state?.('vaelithUnbound') === 'done');
   }
 
   build() {
@@ -191,6 +197,7 @@ export class Laboratory extends BeastWindow {
     for (const grp of NAV_GROUPS) {
       this.nav.append(el('div', { class: 'lb-nav-grp', text: grp.label() }));
       for (const item of grp.items) {
+        if (item.id === 'vaelith' && !this._isVaelithUnlocked()) continue;
         this.nav.append(el('button', {
           type: 'button',
           dataset: { f: item.id },
